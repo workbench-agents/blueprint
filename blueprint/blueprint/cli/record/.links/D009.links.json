@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 147,
+      "end": 157,
+      "name": "create: a name taken",
+      "fingerprint": "f4f7be92b6e2284b"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "start": 52,
+      "end": 58,
+      "name": "find: a duplicate name",
+      "fingerprint": "11f30fe971401f2b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "start": 59,
+      "end": 67,
+      "name": "test_a_name_two_records_hold_refuses_the_command",
+      "fingerprint": "3eb3ade3072d7e05"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "start": 84,
+      "end": 88,
+      "name": "test_create_refuses_a_name_a_nested_record_holds",
+      "fingerprint": "b96ce32315a0594e"
+    }
+  ],
   "references": {}
 }

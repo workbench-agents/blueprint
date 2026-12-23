@@ -1,7 +1,7 @@
 {
   "id": "C003.01",
   "title": "A list a record and its code both hold is the record's decision",
-  "statement": "Where a record and its code both hold a list, such as the types and the topics each requires, the record holds it as the decision and the code implements it. A difference is drift, settled by judgement (D008), unless the record compiles the code as a generated target (D020).",
+  "statement": "Where a record and its code both hold a list, such as the types and the topics each requires, the record holds it as the decision and the code implements it. A difference is drift, settled by judgement ([[D008]]), unless the record compiles the code as a generated target ([[D020]]).",
   "why": "Which items the list holds is what the system should do, which the record owns. A list in the code alone would be a decision with no reason beside it, and no rejected item to say why not.",
   "of": "D002"
 }

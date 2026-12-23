@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "start": 27,
+      "end": 30,
+      "name": "NewRecord.types",
+      "fingerprint": "fa36f66d4f901a2c"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 82,
+      "end": 90,
+      "name": "read_record: strict",
+      "fingerprint": "b2fb8c42804c9269"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 200,
+      "end": 206,
+      "name": "test_a_record_of_a_type_the_cli_does_not_know_is_not_created",
+      "fingerprint": "00f03c004496e2f8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "start": 98,
+      "end": 123,
+      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field",
+      "fingerprint": "11d9e35efaa16dc4"
+    }
+  ],
   "references": {}
 }

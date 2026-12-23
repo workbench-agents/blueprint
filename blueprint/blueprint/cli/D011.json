@@ -1,7 +1,7 @@
 {
   "id": "D011.01",
   "title": "A partial reply names its cause",
-  "statement": "A partial reply is the command's fields with `status`, `hint` and `next`, and no error code or `message`. Its cause is the field `faulty`, `faulty_outline` or both: it names at least one file there, and an `ok` reply has neither. The CLI crashes rather than send a reply that breaks this.",
+  "statement": "A partial reply is the command's fields with `status`, `hint` and `next`, and no error code or `message`. Its cause is `faulty`, `faulty_outline` or `faulty_links`, alone or together: it names at least one file there, and an `ok` reply has none of them. The CLI crashes rather than send a reply that breaks this.",
   "why": "The status and the cause can then never disagree.",
   "topic": "conventions"
 }

@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "start": 33,
+      "end": 52,
+      "name": "Coverage.outline",
+      "fingerprint": "ff888eadee733e2b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "start": 69,
+      "end": 76,
+      "name": "outline_fields",
+      "fingerprint": "b61568f0922f4881"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "start": 38,
+      "end": 45,
+      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing",
+      "fingerprint": "c7f9aa3bf65c87bf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "start": 82,
+      "end": 89,
+      "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections",
+      "fingerprint": "11fca999261098a7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "start": 92,
+      "end": 98,
+      "name": "test_a_mark_on_a_section_is_carried_by_the_section",
+      "fingerprint": "36d208a9ff3830ad"
+    }
+  ],
   "references": {}
 }

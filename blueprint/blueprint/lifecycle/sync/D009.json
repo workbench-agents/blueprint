@@ -2,6 +2,6 @@
   "id": "D009.01",
   "title": "A rewording is judged before it reaches the CLI",
   "statement": "A rewording that sync proposes goes to the judge, which rates it against the rules code cannot check, purity among them, before the CLI writes it.",
-  "why": "A rewording written after reading the code drifts toward describing it (blueprint:D012). Writing is judgement, so judgement rates it.",
+  "why": "A rewording written after reading the code drifts toward describing it ([[blueprint:D012]]). Writing is judgement, so judgement rates it.",
   "topic": "flow"
 }

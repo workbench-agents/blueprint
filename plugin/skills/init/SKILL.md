@@ -1,6 +1,6 @@
 ---
 name: init
-description: "Set up a repository to keep its design in Blueprint records, step by step with the user: check what Blueprint needs, pin the repository to a Blueprint release with blueprint repo setup, create the top record of the tree with blueprint tree init, add the first records beneath it, and tell future sessions about them in CLAUDE.md. Use it when the user wants to start using Blueprint in a repository, or asks how to begin."
+description: "Set up a repository to keep its design in Blueprint records, step by step with the user: check what Blueprint needs, pin the repository to a Blueprint release with blueprint repo setup, create the top record of the tree with blueprint tree init, and add the first records beneath it; the plugin, not CLAUDE.md, tells later sessions about them. Use it when the user wants to start using Blueprint in a repository, or asks how to begin."
 allowed-tools: Bash(blueprint *)
 ---
 
@@ -30,7 +30,7 @@ It writes `.blueprint.toml` at the repository's root, pinning the repository to 
 The tree of records has one top record: a `system` record for the whole of what the repository builds. Ask the user for:
 
 - its name, as a person would say it, such as "Acme billing";
-- its short name, at most 40 lowercase letters, digits and hyphens, starting with a letter, which names its folder and prefixes references to its units (`billing:D003`).
+- its short name, at most 40 lowercase letters, digits and hyphens, starting with a letter, which names its folder and prefixes links to its units from other records (`[[billing:D003]]`).
 
 ```bash
 blueprint tree init <<'EOF'
@@ -55,8 +55,8 @@ EOF
 ## 5. Check and commit
 
 - `blueprint record validate` checks every record: it should answer `"valid": true`, with `checked` the number of records made. A record with no units yet is valid; covering the topics its types require is the work of design. If a record is invalid, its `invalid` entry says what is wrong; fix it through the command.
-- Add a line to the repository's `CLAUDE.md`, creating it if there is none: "This repository keeps its design in Blueprint records in `blueprint/`; they change only through the `blueprint` command." Once records exist, the plugin tells each session this too.
-- Commit `.blueprint.toml`, `blueprint/` and `CLAUDE.md`, as the repository usually works; in a repository that uses caliper, through an issue and its branch (`/caliper:caliper`).
+- Nothing goes into `CLAUDE.md`: once records exist, the plugin tells each session and each subagent that they change only through the `blueprint` command. A repository that uses Blueprint is assumed to have its plugin.
+- Commit `.blueprint.toml` and `blueprint/`, as the repository usually works; in a repository that uses caliper, through an issue and its branch (`/caliper:caliper`).
 
 ## 6. Next
 

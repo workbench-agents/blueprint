@@ -1,7 +1,46 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 166,
+      "end": 176,
+      "name": "has_links, write_links",
+      "fingerprint": "b7331a815e8b1886"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 206,
+      "end": 212,
+      "name": "create: the links file",
+      "fingerprint": "44c7c2f55cf6012c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 584,
+      "end": 590,
+      "name": "test_a_created_decision_or_constraint_of_a_component_gets_a_planned_links_file_and_a_rejection_none",
+      "fingerprint": "435d56e43818aba8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 593,
+      "end": 598,
+      "name": "test_the_units_of_a_system_get_no_links_file",
+      "fingerprint": "2f5339e7b0f20a0c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 601,
+      "end": 609,
+      "name": "test_a_links_folder_that_cannot_be_made_fails_the_create_before_anything_is_written",
+      "fingerprint": "74550b4d63da5fa0"
+    }
+  ],
+  "references": {
+    "links:D013": "D013.01"
+  }
 }

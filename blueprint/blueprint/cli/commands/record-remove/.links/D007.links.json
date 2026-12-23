@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 228,
+      "end": 228,
+      "name": "remove: the repository's lock",
+      "fingerprint": "f40a474f070e5fd6"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "start": 79,
+      "end": 80,
+      "name": "remove: the record's lock",
+      "fingerprint": "5c43f96d29e4224f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 358,
+      "end": 362,
+      "name": "test_remove_waits_for_the_records_lock",
+      "fingerprint": "4f70ebe3d6c0b931"
+    }
+  ],
   "references": {}
 }

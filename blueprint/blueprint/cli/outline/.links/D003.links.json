@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "start": 27,
+      "end": 29,
+      "name": "Places.marked",
+      "fingerprint": "30b067f7b630c9dd"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "start": 84,
+      "end": 104,
+      "name": "test_applied_adds_the_declared_sections_and_a_mark_on_a_topic_covers_its_sections",
+      "fingerprint": "54acf688dcb7f632"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "start": 82,
+      "end": 89,
+      "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections",
+      "fingerprint": "11fca999261098a7"
+    }
+  ],
   "references": {}
 }

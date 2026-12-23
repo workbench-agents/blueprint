@@ -1,7 +1,46 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 161,
+      "end": 164,
+      "name": "show: the state",
+      "fingerprint": "379b56cb7b0d6472"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "start": 13,
+      "end": 81,
+      "name": "RecordState, state_of",
+      "fingerprint": "2a596fbd155d8a94"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "start": 46,
+      "end": 52,
+      "name": "test_a_system_counts_the_components_beneath_it_at_any_depth_and_none_of_its_systems_units",
+      "fingerprint": "b189d4b6e81bcddb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "start": 68,
+      "end": 82,
+      "name": "test_the_state_follows_the_counts",
+      "fingerprint": "c4721f1180bb2987"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "start": 110,
+      "end": 115,
+      "name": "test_show_with_unit_leaves_the_state_out",
+      "fingerprint": "eadcd98c74f123ee"
+    }
+  ],
+  "references": {
+    "blueprint:D023": "D023.01"
+  }
 }

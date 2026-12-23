@@ -1,7 +1,24 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "start": 90,
+      "end": 94,
+      "name": "folder_issues: a folder with no record file",
+      "fingerprint": "4f0ed7e128a4c032"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "start": 145,
+      "end": 146,
+      "name": "structure_issues: no record",
+      "fingerprint": "a3133cb8680ebfc8"
+    }
+  ],
   "proofs": [],
-  "references": {}
+  "references": {
+    "record-validate:D010": "D010.01"
+  }
 }

@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 163,
+      "end": 170,
+      "name": "take_number",
+      "fingerprint": "00939e6adbfb5710"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 65,
+      "end": 70,
+      "name": "test_the_number_of_a_deleted_unit_is_not_handed_out_again",
+      "fingerprint": "4dcfe0c08c4bd76e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 73,
+      "end": 86,
+      "name": "test_a_refused_create_writes_nothing_and_uses_up_no_number",
+      "fingerprint": "820def3e53fe3d98"
+    }
+  ],
   "references": {}
 }

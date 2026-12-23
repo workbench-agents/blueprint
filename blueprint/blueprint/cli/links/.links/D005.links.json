@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 81,
+      "end": 84,
+      "name": "NewLinks.proofs",
+      "fingerprint": "0832d9f6c0b532df"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 325,
+      "end": 325,
+      "name": "link: the proofs taken",
+      "fingerprint": "36608c099f2531a2"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 972,
+      "end": 976,
+      "name": "test_a_proof_is_checked_like_an_anchor",
+      "fingerprint": "65dcad686921ff62"
+    }
+  ],
   "references": {}
 }

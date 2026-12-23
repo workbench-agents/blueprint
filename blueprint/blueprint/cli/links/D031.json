@@ -1,0 +1,8 @@
+{
+  "id": "D031.01",
+  "title": "A place is a file git holds and the working tree has, found once",
+  "statement": "`unit link` refuses a place whose file is not in the working tree as a file, a symbolic link included, a place in a file of a .links folder, a place whose lines stand more than once in its file, and a place given twice.",
+  "why": "A fingerprint is taken from the file as it is now; a place whose lines stand twice could hide an edit behind its copy once it moves ([[D006]]); one given twice would count code as two; a links file is rewritten by linking. Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

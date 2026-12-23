@@ -1,0 +1,7 @@
+{
+  "id": "D028.01",
+  "title": "The reply of unit link names the unit's gaps",
+  "statement": "The reply of `unit link` holds the links as written, whether the file was written, and gaps: no_proof when the unit has no proof ([[D014]]).",
+  "why": "The caller counts the units with no proof from the reply, without reading the file. This was delegated (U4).",
+  "topic": "interface"
+}

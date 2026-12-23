@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "start": 14,
+      "end": 19,
+      "name": "unit_lines",
+      "fingerprint": "0aa57afbfd376108"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "start": 78,
+      "end": 80,
+      "name": "flat_text",
+      "fingerprint": "1017c7ea93db2c1d"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "start": 87,
+      "end": 101,
+      "name": "test_units_named_with_unit_are_flat_in_the_order_asked_and_carry_their_of",
+      "fingerprint": "964e412576ad5342"
+    }
+  ],
   "references": {}
 }

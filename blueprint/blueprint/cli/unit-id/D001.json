@@ -1,7 +1,7 @@
 {
   "id": "D001.01",
   "title": "A unit's id is its kind, its number and its revision",
-  "statement": "An id reads `D003.01`: `D` for a decision, `C` for a constraint or `R` for a rejected approach, then the number, then the revision. A reference uses the kind and number alone, as in `D003`; from outside the record it is prefixed with the short name, as in `auth:D003`.",
+  "statement": "An id reads `D003.01`: `D` for a decision, `C` for a constraint or `R` for a rejected approach, then the number, then the revision. A reference names the kind and number alone, in a wikilink: `[[D003]]` inside the record, `[[auth:D003]]` from another.",
   "why": "The number is the unit's identity for life, and the revision is what changes.",
   "topic": "data"
 }

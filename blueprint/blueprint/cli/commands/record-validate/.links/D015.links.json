@@ -1,7 +1,23 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 96,
+      "end": 119,
+      "name": "of_issues",
+      "fingerprint": "cad0f76ac39e4242"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 190,
+      "end": 205,
+      "name": "test_of_has_to_name_another_unit_that_is_there_and_not_lead_back",
+      "fingerprint": "203bcff3e97b8e4f"
+    }
+  ],
   "references": {}
 }

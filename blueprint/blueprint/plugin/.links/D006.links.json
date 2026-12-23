@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 1,
+      "end": 63,
+      "name": "the skill init",
+      "fingerprint": "9d472c53b260d9ca"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/skills/init/test_skill.py",
+      "start": 18,
+      "end": 22,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it",
+      "fingerprint": "9894479a6b0a8138"
+    },
+    {
+      "file": "tests/plugin/skills/init/test_skill.py",
+      "start": 25,
+      "end": 28,
+      "name": "test_every_command_the_skill_names_exists",
+      "fingerprint": "43e1276bbdc5b622"
+    },
+    {
+      "file": "tests/plugin/skills/init/test_skill.py",
+      "start": 38,
+      "end": 50,
+      "name": "test_the_skills_examples_set_up_a_valid_tree_in_an_empty_repository",
+      "fingerprint": "e3756647bbc5c57e"
+    }
+  ],
   "references": {}
 }

@@ -404,6 +404,19 @@ def test_a_file_in_the_links_folder_that_is_not_a_links_file_is_an_issue_and_a_d
     assert (issue["file"], "unit" in issue) == (".links/notes.txt", False)
 
 
+@pytest.mark.parametrize("unit", ["D001", "R001"])
+def test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired(repo, auth, cli, unit):
+    add_unit(repo, unit)
+    edit_record(repo, next_number={"D": 2, "C": 1, "R": 2})
+    links_file(repo, unit).parent.mkdir(exist_ok=True)
+    links_file(repo, unit).write_text("{")
+    sound = unit_file(repo, unit).read_text()
+    unit_file(repo, unit).write_text("{")
+    assert [(issue["unit"], issue["kind"]) for issue in issues(cli)] == [(unit, "unit_file")]
+    unit_file(repo, unit).write_text(sound)
+    assert [found for found, _ in links_issues(cli)] == [unit]
+
+
 def test_a_faulty_record_file_leaves_the_links_files_unchecked(repo, cli):
     cli("tree", "init", stdin=SYSTEM)
     cli("unit", "create", "blueprint", "--kind", "D", stdin={"title": "t", "statement": "s.", "why": "w."})
@@ -412,3 +425,39 @@ def test_a_faulty_record_file_leaves_the_links_files_unchecked(repo, cli):
     found = validated(cli, "blueprint")["issues"]
     assert [issue["kind"] for issue in found] == ["record_file"]
     assert "the links files" in found[0]["fix"]
+
+
+def test_a_link_that_names_no_unit_is_a_reference_issue(repo, auth, cli):
+    add_unit(repo, "D001")
+    add_unit(repo, "D002", why="As [[D001]] and [[D009]] say; see [[nobody:D001]].")
+    issues = validated(cli, "auth")["issues"]
+    linked = [issue for issue in issues if issue["kind"] == "reference"]
+    assert linked == [
+        {
+            "file": "D002.json",
+            "unit": "D002",
+            "kind": "reference",
+            "problem": "Its links: why: [[D009]] names no unit: the record has no unit D009; why: [[nobody:D001]] "
+            "names no unit: there is no record named 'nobody'.",
+            "fix": "Send all its fields, with each link named corrected or removed, to "
+            f"`blueprint {REVISE.replace('D001', 'D002')}`. A link is [[D003]] for a unit of this record, "
+            "[[auth:D003]] for a unit of another.",
+        }
+    ]
+
+
+@pytest.mark.parametrize(
+    ("fields", "problem"),
+    [
+        ({"why": "As [[D002]] says."}, "why: [[D002]] is the unit itself, which cannot cite itself"),
+        ({"title": "As [[D001]]"}, "title: a title holds no link"),
+        ({"statement": "See [[D001.01]]."}, "statement: [[D001.01]] names no unit; a link is"),
+        ({"statement": "See [[auth:D001]]."}, "statement: [[auth:D001]] names this record; write [[D001]]"),
+    ],
+)
+def test_every_fault_the_write_refuses_is_a_reference_issue(repo, auth, cli, fields, problem):
+    add_unit(repo, "D001")
+    add_unit(repo, "D002", **fields)
+    issues = [issue for issue in validated(cli, "auth")["issues"] if issue["kind"] == "reference"]
+    assert len(issues) == 1
+    assert problem in issues[0]["problem"]

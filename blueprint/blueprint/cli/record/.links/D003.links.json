@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 140,
+      "end": 192,
+      "name": "show",
+      "fingerprint": "da3cf31bf5c8def4"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 23,
+      "end": 39,
+      "name": "test_a_created_record_is_returned_by_show",
+      "fingerprint": "b72aa4cb8f49e452"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 63,
+      "end": 81,
+      "name": "test_show_returns_all_units_or_only_the_ones_asked_for",
+      "fingerprint": "7cd3b7298e894648"
+    }
+  ],
   "references": {}
 }

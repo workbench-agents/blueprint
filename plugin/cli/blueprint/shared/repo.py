@@ -53,10 +53,14 @@ def locked(folder: Path) -> Generator[None]:
         os.close(handle)
 
 
+def json_text(data: object) -> str:
+    return json.dumps(data, indent=2) + "\n"
+
+
 def write_json(path: Path, data: object) -> None:
     temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
     try:
-        temporary.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        temporary.write_text(json_text(data), encoding="utf-8")
         # A process killed here leaves the old file or the new one, never half of one.
         temporary.replace(path)
     except OSError as error:

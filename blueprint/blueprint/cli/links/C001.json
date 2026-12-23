@@ -1,0 +1,8 @@
+{
+  "id": "C001.01",
+  "title": "A refusal about links never sends the agent back to where it came from",
+  "statement": "The fix a refusal or an issue about links names is a command that does not need the step refused: a unit is revised before it is linked, linked again before another unit is removed, and a fault that no command can repair is left to the user.",
+  "why": "When one part of the links fails, a hint that points to a command that fails for the same reason leaves the agent in a loop. The user's decision.",
+  "topic": "interface",
+  "section": "failure"
+}

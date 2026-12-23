@@ -1,7 +1,7 @@
 {
   "id": "D025.01",
-  "title": "A faulty links file is repaired by hand until units can be linked",
-  "statement": "A links file that does not fit its model is reported, and repaired by hand until the command that links a unit to its code can rewrite it.",
-  "why": "Only that command can say what the file should hold; repeating a unit's create writes only a missing file. This was delegated (U4).",
+  "title": "A faulty links file is written anew by unit link",
+  "statement": "A links file that does not fit its model is reported, and `unit link` writes it anew from the anchors and proofs it is given, as it writes a missing one. For a unit with no code yet no command writes it: the fix says so, and leaves the repair to the user.",
+  "why": "Only that command can say what the file should hold, and it needs an anchor; repeating a unit's create writes only a missing file. A fix no command can carry out would loop ([[C001]]). The user's decision, #432.",
   "topic": "data"
 }

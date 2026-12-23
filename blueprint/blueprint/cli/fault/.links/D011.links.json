@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/outline/store.py",
+      "start": 26,
+      "end": 30,
+      "name": "read_outline: no file",
+      "fingerprint": "0b61c872257eb86f"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "start": 33,
+      "end": 43,
+      "name": "file_errors_refused",
+      "fingerprint": "251eba0e46c2caab"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 146,
+      "end": 152,
+      "name": "test_a_folder_where_the_outline_file_should_be_is_named_in_the_refusal",
+      "fingerprint": "0c55afce1a8693dc"
+    }
+  ],
   "references": {}
 }

@@ -2,6 +2,6 @@
   "id": "D012.01",
   "title": "record show gives the computed state and the count of units in each state",
   "statement": "For a whole record, `record` carries `state` (planned, partly_built or built) and `unit_states`, the count of decisions and constraints planned, implemented and verified; `--unit` leaves both out. A system's state comes from those of the components beneath it, and its counts are theirs summed.",
-  "why": "The record stores no state (blueprint:D023), so the reply is where a caller reads it, and the counts say how far a partly built record has come.",
+  "why": "The record stores no state ([[blueprint:D023]]), so the reply is where a caller reads it, and the counts say how far a partly built record has come.",
   "of": "D006"
 }

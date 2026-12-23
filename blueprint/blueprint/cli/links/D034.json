@@ -1,0 +1,7 @@
+{
+  "id": "D034.01",
+  "title": "links check also returns the planned units and each record's spread",
+  "statement": "Beside stale, `links check` returns planned, every planned unit, a unit whose links file cannot be read among them, and records, each record's state, its units' states and how many are stale. A stale unit is its answer, in an ok reply; a links or unit file it cannot read makes the reply partial.",
+  "why": "The merge gate counts stale units from the reply and lets the planned ones through ([[lifecycle:D009]]), so a stale unit is no failure of the command itself. A unit file that cannot be read is faulty, never revised. This was delegated (U4).",
+  "topic": "interface"
+}

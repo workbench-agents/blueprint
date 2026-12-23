@@ -1,7 +1,23 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/reply.py",
+      "start": 14,
+      "end": 21,
+      "name": "ErrorCode",
+      "fingerprint": "84dab219d01607e3"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_reply.py",
+      "start": 68,
+      "end": 77,
+      "name": "test_the_error_codes_are_the_fixed_list",
+      "fingerprint": "a679e576df0da192"
+    }
+  ],
   "references": {}
 }

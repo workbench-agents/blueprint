@@ -1,7 +1,7 @@
 {
   "id": "D004.01",
   "title": "The CLI always sets the revision, once per change that reaches main",
-  "statement": "The revision is zero-padded and starts at `.01`. The CLI always sets it, once for each change of the unit that reaches main, whether design or sync (sync:D008) writes the change.",
+  "statement": "The revision is zero-padded and starts at `.01`. The CLI always sets it, once for each change of the unit that reaches main, whether design or sync ([[sync:D008]]) writes the change.",
   "why": "A check can then require each changed unit to be exactly one revision higher than on main, so two branches that revise one unit cannot both merge. No writer picks a number itself.",
   "topic": "data"
 }

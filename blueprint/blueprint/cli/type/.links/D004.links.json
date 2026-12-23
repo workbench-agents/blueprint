@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "start": 91,
+      "end": 97,
+      "name": "applied",
+      "fingerprint": "925a0a7fabadd2da"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "start": 17,
+      "end": 48,
+      "name": "Section, the required sections",
+      "fingerprint": "1215f3b51909bfbd"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "start": 84,
+      "end": 104,
+      "name": "test_applied_adds_the_declared_sections_and_a_mark_on_a_topic_covers_its_sections",
+      "fingerprint": "54acf688dcb7f632"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "start": 67,
+      "end": 71,
+      "name": "test_a_section_two_types_require_is_one_place",
+      "fingerprint": "e19aaef3051a80b5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "start": 41,
+      "end": 46,
+      "name": "test_a_section_two_types_require_is_one_section_with_one_description",
+      "fingerprint": "7569b83a493a4fea"
+    }
+  ],
   "references": {}
 }

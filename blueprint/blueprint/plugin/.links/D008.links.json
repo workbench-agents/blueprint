@@ -1,7 +1,51 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/bin/blueprint",
+      "start": 30,
+      "end": 100,
+      "name": "the pinned release",
+      "fingerprint": "566b86b5a7d1e740"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 233,
+      "end": 239,
+      "name": "test_a_pin_to_another_release_runs_that_release",
+      "fingerprint": "7f8b99e6fe9c97f9"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 289,
+      "end": 303,
+      "name": "test_from_a_git_hook_git_is_never_pointed_at_the_users_repository",
+      "fingerprint": "43c5847ceccd80c9"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 306,
+      "end": 319,
+      "name": "test_the_bundled_cli_runs_with_no_lookup",
+      "fingerprint": "cadfe6617e426128"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 322,
+      "end": 328,
+      "name": "test_a_pin_file_below_the_repository_root_is_not_read",
+      "fingerprint": "7ecc9e692b45561a"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 331,
+      "end": 340,
+      "name": "test_in_its_own_checkout_the_launcher_runs_its_own_cli_whatever_the_pin",
+      "fingerprint": "c9f4faf6604944e1"
+    }
+  ],
   "references": {}
 }

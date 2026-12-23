@@ -1,7 +1,46 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "start": 32,
+      "end": 35,
+      "name": "lines_of",
+      "fingerprint": "87fbaf82a648f220"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 26,
+      "end": 56,
+      "name": "NewPlace",
+      "fingerprint": "3754b19ce0331873"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_model.py",
+      "start": 53,
+      "end": 55,
+      "name": "test_a_path_runs_from_the_repository_root",
+      "fingerprint": "9b1175143cd819e1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_model.py",
+      "start": 58,
+      "end": 61,
+      "name": "test_a_path_that_does_not_run_from_the_root_with_slashes_is_refused",
+      "fingerprint": "4f6200c1d607ad5d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 960,
+      "end": 967,
+      "name": "test_lines_are_counted_as_git_counts_them_so_a_lone_cr_ends_no_line",
+      "fingerprint": "9e0f090eb4825bef"
+    }
+  ],
+  "references": {
+    "links:D006": "D006.01"
+  }
 }

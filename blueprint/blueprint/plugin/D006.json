@@ -1,7 +1,7 @@
 {
   "id": "D006.01",
   "title": "A skill, init, sets up a repository for Blueprint with the user",
-  "statement": "The plugin ships a skill, init, that walks the user through starting records, a step at a time: it checks uv and the git repository, says what Blueprint cannot do yet, creates the top record and the first ones beneath it, validates them, and notes them in CLAUDE.md. It stops where records exist.",
+  "statement": "The plugin ships a skill, init, that walks the user through starting records, a step at a time: it checks uv and the git repository, says what Blueprint cannot do yet, creates the top record and the ones beneath it, and validates them. It writes no CLAUDE.md line, and stops where records exist.",
   "why": "The first records shape the tree, and the commands that make them take JSON a user does not know; a guided start, with the user naming the system and its parts, gets them right and leaves the command to keep the books. The skill records says how to change them later.",
   "topic": "interface"
 }

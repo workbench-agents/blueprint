@@ -12,6 +12,7 @@ from tests.plugin.cli.blueprint.support import (
     add_unit,
     commit_all,
     edit_record,
+    links_file,
     lock_is_held,
     outline_file,
     record_file,
@@ -244,6 +245,126 @@ def two_records(repo, cli) -> Path:
     return repo / "blueprint" / "blueprint"
 
 
+def test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it(two_records, repo, cli):
+    edit = {"title": "Bill", "statement": "Signs in as [[auth:D001]] says.", "why": "Unlike [[D001]]."}
+    cli("unit", "create", "billing", "--kind", "C", stdin=UNIT | edit)
+    code, reply = cli("record", "show", "auth", "--citations")
+    assert code == 0, reply
+    assert reply["citations"] == {"D001": {"cites": [], "cited_by": ["billing:C001"]}}
+
+    code, reply = cli("record", "show", "billing", "--unit", "C001", "--citations", "--format", "text")
+    assert code == 0, reply
+    assert reply["citations"] == {"C001": {"cites": ["auth:D001", "billing:D001"], "cited_by": []}}
+    assert "citations" not in cli("record", "show", "billing")[1]
+
+
+def test_citations_of_a_faulty_unit_are_read_from_its_file_and_the_reply_is_partial(two_records, repo, cli):
+    path = repo / "blueprint" / "blueprint" / "billing" / "D001.json"
+    path.write_text(json.dumps({"id": "D001.01", "statement": "As [[auth:D001]] says."}))
+    code, reply = cli("record", "show", "billing", "--unit", "D001", "--citations")
+    assert (code, reply["status"]) == (0, "partial"), reply
+    assert reply["citations"]["D001"]["cites"] == ["auth:D001"]
+    assert cli("record", "show", "auth", "--citations")[1]["citations"]["D001"]["cited_by"] == ["billing:D001"]
+
+
+LINKED = {
+    "state": "implemented",
+    "revision": 2,
+    "anchors": [
+        {"file": "src/login.py", "start": 6, "end": 7, "fingerprint": "0" * 16},
+        {"file": "src/login.py", "start": 1, "end": 2, "name": "login", "fingerprint": "a" * 16},
+    ],
+    "proofs": [{"file": "tests/test_login.py", "start": 1, "end": 2, "name": "test_login", "fingerprint": "b" * 16}],
+    "references": {"auth:D002": "D002.01"},
+}
+SHOWN = {
+    "state": "implemented",
+    "revision": 2,
+    "anchors": [
+        {"file": "src/login.py", "start": 1, "end": 2, "name": "login"},
+        {"file": "src/login.py", "start": 6, "end": 7},
+    ],
+    "proofs": [{"file": "tests/test_login.py", "start": 1, "end": 2, "name": "test_login"}],
+}
+PLANNED_SHOWN = {"state": "planned", "revision": None, "anchors": [], "proofs": []}
+
+
+@pytest.fixture
+def linked(repo, cli) -> Path:
+    # auth, a component: D001 linked to code and a test, D002 planned, and R001, which no code implements.
+    cli("tree", "init", stdin=AUTH)
+    add_unit(repo, "D001", id="D001.02", statement="As [[D002]] says.")
+    add_unit(repo, "D002")
+    add_unit(repo, "R001")
+    links_file(repo, "D001").write_text(json.dumps(LINKED))
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 2})
+    return repo
+
+
+def test_show_with_links_returns_the_state_code_and_tests_of_each_unit_that_has_links(linked, cli):
+    code, reply = cli("record", "show", "auth", "--links")
+    assert (code, reply["status"]) == (0, "ok"), reply
+    assert reply["links"] == {"D001": SHOWN, "D002": PLANNED_SHOWN}
+    assert set(reply["units"]) == {"D001", "D002", "R001"}
+
+    assert "links" not in cli("record", "show", "auth")[1]
+
+
+def test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for(linked, cli):
+    code, reply = cli("record", "show", "auth", "--unit", "D001", "--links", "--format", "text")
+    assert code == 0, reply
+    assert reply["links"] == {"D001": SHOWN}
+    assert "text" in reply
+
+    assert cli("record", "show", "auth", "--unit", "R001", "--links")[1]["links"] == {}
+
+
+def test_the_places_show_with_links_returns_are_taken_by_unit_link_as_they_are(linked, cli):
+    (linked / "src").mkdir()
+    (linked / "src" / "login.py").write_text(
+        "def login(user):\n    return check(user)\n\n\n\ndef check(user):\n    return True\n"
+    )
+    (linked / "tests").mkdir()
+    (linked / "tests" / "test_login.py").write_text("def test_login():\n    assert login('ann')\n")
+    commit_all(linked)
+    shown = cli("record", "show", "auth", "--unit", "D001", "--links")[1]["links"]["D001"]
+
+    code, reply = cli("unit", "link", "auth", "--unit", "D001", stdin={k: shown[k] for k in ("anchors", "proofs")})
+    assert code == 0, reply
+    assert cli("record", "show", "auth", "--unit", "D001", "--links")[1]["links"]["D001"] == shown
+
+
+def test_a_unit_with_no_links_file_is_shown_as_planned(linked, cli):
+    links_file(linked, "D002").unlink()
+    code, reply = cli("record", "show", "auth", "--links")
+    assert (code, reply["status"]) == (0, "ok"), reply
+    assert reply["links"]["D002"] == PLANNED_SHOWN
+
+
+def test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired(linked, cli):
+    links_file(linked, "D002").write_text(json.dumps(LINKED | {"state": "planned"}))
+    code, reply = cli("record", "show", "auth", "--links")
+    assert (code, reply["status"]) == (0, "partial"), reply
+    assert reply["links"] == {"D001": SHOWN}
+    assert set(reply["faulty_links"]) == {"D002"}
+    assert reply["faulty_links"]["D002"]["file"] == ".links/D002.links.json"
+    assert "a planned unit has no revision" in reply["faulty_links"]["D002"]["problems"]
+    assert "`blueprint unit link auth --unit <number>` writes it anew when the unit has code" in reply["hint"]
+    assert "tell the user that .links/<number>.links.json needs a repair by hand" in reply["hint"]
+
+    # Only --links reads the links files, and only those of the units asked for.
+    assert cli("record", "show", "auth")[1]["status"] == "ok"
+    assert cli("record", "show", "auth", "--unit", "D001", "--links")[1]["status"] == "ok"
+
+
+def test_a_system_has_no_links_to_show(two_records, cli):
+    assert cli("unit", "create", "blueprint", "--kind", "D", stdin=UNIT | {"topic": "purpose"})[0] == 0
+    code, reply = cli("record", "show", "blueprint", "--links")
+    assert code == 0, reply
+    assert set(reply["units"]) == {"D001"}
+    assert reply["links"] == {}
+
+
 def test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing(two_records, repo, cli):
     code, reply = cli("record", "remove", "auth")
     assert code == 0, reply
@@ -267,7 +388,7 @@ def test_remove_refuses_a_record_another_record_refers_to(two_records, cli, wher
     if where.startswith(".links"):
         data["references"] = {"auth:D001": "D001.01"}
     else:
-        data["statement"] = "Billing signs in as auth:D001 says; authors:D002 is another record."
+        data["statement"] = "Billing signs in as [[auth:D001]] says; [[authors:D002]] is another record."
     path.write_text(json.dumps(data))
 
     code, reply = cli("record", "remove", "auth")
@@ -275,7 +396,7 @@ def test_remove_refuses_a_record_another_record_refers_to(two_records, cli, wher
     assert reply["error"] == "not_allowed_now"
     assert f"billing/{where} names auth:D001" in reply["message"]
     assert "authors" not in reply["message"]
-    assert ("no command changes it" in reply["hint"]) == where.startswith(".links")
+    assert ("blueprint unit link" in reply["hint"]) == where.startswith(".links")
     assert (two_records / "auth").is_dir()
 
 

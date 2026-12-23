@@ -1,7 +1,51 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 38,
+      "end": 48,
+      "name": "the release note's hook",
+      "fingerprint": "d287d1ee8f16e678"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "start": 1,
+      "end": 69,
+      "name": "release-note.sh",
+      "fingerprint": "93723bd7e64ec2fe"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "start": 86,
+      "end": 98,
+      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move",
+      "fingerprint": "cff48d6060cd37c9"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "start": 101,
+      "end": 103,
+      "name": "test_a_repo_at_or_ahead_of_the_newest_release_is_not_told",
+      "fingerprint": "43eab5ea5ce8b007"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "start": 141,
+      "end": 144,
+      "name": "test_the_newest_release_is_asked_at_most_once_a_day",
+      "fingerprint": "037976b42a731f47"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "start": 162,
+      "end": 166,
+      "name": "test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only",
+      "fingerprint": "2e33fe7cab2a0700"
+    }
+  ],
   "references": {}
 }

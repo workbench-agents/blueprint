@@ -2,6 +2,6 @@
   "id": "D023.01",
   "title": "A structure issue can be missed with no record, or seen during a create",
   "statement": "With no record found, a fault in `blueprint/` has no record to go on and is not reported. A folder that `record create` has made but not yet written its `record.json` into is reported as holding none, until the write ends.",
-  "why": "The tree has nowhere to put a fault before it has a record, and `tree init` creates the first. `record validate` takes no lock (D010), so it may see a write under way, and the next run no longer reports it.",
+  "why": "The tree has nowhere to put a fault before it has a record, and `tree init` creates the first. `record validate` takes no lock ([[D010]]), so it may see a write under way, and the next run no longer reports it.",
   "of": "D019"
 }

@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "start": 73,
+      "end": 77,
+      "name": "belongs",
+      "fingerprint": "07a77d62e214d25e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 82,
+      "end": 93,
+      "name": "file_name_issues",
+      "fingerprint": "9e6c5cb43f7d1f56"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 155,
+      "end": 161,
+      "name": "test_a_file_named_as_a_unit_in_another_case_is_an_issue",
+      "fingerprint": "753ad246eb49b0a4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 171,
+      "end": 187,
+      "name": "test_the_record_or_outline_file_in_another_case_is_a_file_name_issue_and_no_structure_one",
+      "fingerprint": "9943f1fd37309bbc"
+    }
+  ],
   "references": {}
 }

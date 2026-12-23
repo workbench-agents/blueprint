@@ -1,7 +1,54 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 354,
+      "end": 355,
+      "name": "remove: the record's lock",
+      "fingerprint": "5a443a2524c9656c"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/removal.py",
+      "start": 33,
+      "end": 70,
+      "name": "remove",
+      "fingerprint": "17651ad6da38742c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 686,
+      "end": 698,
+      "name": "test_remove_refuses_units_git_does_not_hold",
+      "fingerprint": "114c73f29f18df02"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 701,
+      "end": 705,
+      "name": "test_remove_holds_the_records_lock",
+      "fingerprint": "485e569593c200ea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 726,
+      "end": 731,
+      "name": "test_remove_refuses_a_links_file_git_does_not_hold",
+      "fingerprint": "935157c4e0b27e23"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 734,
+      "end": 739,
+      "name": "test_one_missing_unit_removes_none",
+      "fingerprint": "7d04236207021d89"
+    }
+  ],
+  "references": {
+    "record-remove:C002": "C002.01",
+    "record-remove:D006": "D006.01"
+  }
 }

@@ -1,7 +1,46 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "start": 80,
+      "end": 87,
+      "name": "remove: what git does not hold",
+      "fingerprint": "fbe6bbb76ccdd6ca"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "start": 73,
+      "end": 101,
+      "name": "uncommitted",
+      "fingerprint": "561eed72fe6ae1b4"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 335,
+      "end": 346,
+      "name": "test_remove_refuses_a_record_with_files_git_does_not_hold",
+      "fingerprint": "b9e31342fb367f97"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 349,
+      "end": 355,
+      "name": "test_remove_outside_a_working_git_repository_is_refused",
+      "fingerprint": "88c1f680c7c5189f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "start": 64,
+      "end": 70,
+      "name": "test_a_staged_rename_counts_once_by_its_new_path",
+      "fingerprint": "e64d317fd4de8663"
+    }
+  ],
+  "references": {
+    "record-remove:D001": "D001.01"
+  }
 }

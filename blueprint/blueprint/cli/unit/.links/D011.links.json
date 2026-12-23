@@ -1,0 +1,67 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "start": 11,
+      "end": 28,
+      "name": "LINK, TARGET, cited",
+      "fingerprint": "4c58319a33f3aa06"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "start": 65,
+      "end": 88,
+      "name": "problems",
+      "fingerprint": "3a63c6acb26b0234"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 98,
+      "end": 108,
+      "name": "check_links",
+      "fingerprint": "86fff667c6fa34f2"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 751,
+      "end": 755,
+      "name": "test_a_link_to_a_unit_of_the_record_or_of_another_is_written_as_it_is",
+      "fingerprint": "9252004c40338d83"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 758,
+      "end": 783,
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written",
+      "fingerprint": "0bab8ddcf948cc97"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 786,
+      "end": 789,
+      "name": "test_a_unit_cannot_cite_itself",
+      "fingerprint": "041b7a7669fc45d9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 800,
+      "end": 806,
+      "name": "test_a_link_in_backticks_is_an_example_that_is_not_checked_and_cites_nothing",
+      "fingerprint": "267adaa3ce0b82c5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 809,
+      "end": 818,
+      "name": "test_a_backtick_in_one_field_never_pairs_with_one_in_another",
+      "fingerprint": "4ff79cede34c3d53"
+    }
+  ],
+  "references": {
+    "unit:D007": "D007.01"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "id": "D008.01",
   "title": "The baseline is the commit that last wrote the links file",
-  "statement": "The baseline for following a range is the commit that last wrote the unit's links file.",
-  "why": "It survives squash merges.",
+  "statement": "The baseline from which git names a place's file, renamed since, is the commit that last wrote the unit's links file.",
+  "why": "The links file is written when its unit is linked, so that commit holds the file under the name the place has. It survives a squash merge for lines that moved within a file; a rename does not ([[C003]]).",
   "of": "D003"
 }

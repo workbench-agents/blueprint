@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 158,
+      "end": 159,
+      "name": "create: record.json",
+      "fingerprint": "58fe753142f74ad9"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "start": 84,
+      "end": 85,
+      "name": "unit_file",
+      "fingerprint": "09ab70c042fa2551"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "start": 25,
+      "end": 33,
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under",
+      "fingerprint": "b39e58e8e84aa737"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "start": 16,
+      "end": 22,
+      "name": "test_a_unit_file_holds_its_id_and_its_written_fields",
+      "fingerprint": "b0d24cdb277cfbf2"
+    }
+  ],
   "references": {}
 }

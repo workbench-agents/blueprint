@@ -1,7 +1,32 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/shared/faults.py",
+      "start": 8,
+      "end": 54,
+      "name": "answered",
+      "fingerprint": "eebb95c8e364854f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 344,
+      "end": 357,
+      "name": "test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired",
+      "fingerprint": "2227e899d16d171f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 560,
+      "end": 570,
+      "name": "test_the_hint_of_a_partial_reply_is_in_the_order_of_repair",
+      "fingerprint": "4addea6df2521b2f"
+    }
+  ],
+  "references": {
+    "links:C001": "C001.01"
+  }
 }

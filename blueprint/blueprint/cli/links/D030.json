@@ -1,0 +1,7 @@
+{
+  "id": "D030.01",
+  "title": "Linking a unit, stale or not, marks it implemented",
+  "statement": "`unit link` marks a unit implemented, also when it returns a stale unit to its code. Only a verifier, a separate agent not yet built, can mark a unit verified, and the CLI records nothing for it until then.",
+  "why": "Linking says where the code is, not that its proofs test the claim; that takes a second judgement ([[blueprint:D026]]). The user's decision.",
+  "topic": "interface"
+}

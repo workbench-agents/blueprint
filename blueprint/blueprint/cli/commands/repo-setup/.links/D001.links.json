@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
+      "start": 13,
+      "end": 25,
+      "name": "setup: the first pin",
+      "fingerprint": "42b1b83275ec135a"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "start": 20,
+      "end": 26,
+      "name": "text",
+      "fingerprint": "135414238f22d356"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "start": 11,
+      "end": 19,
+      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it",
+      "fingerprint": "8dfbdfaeca64f306"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "start": 22,
+      "end": 29,
+      "name": "test_setup_from_a_folder_inside_the_repository_pins_its_root",
+      "fingerprint": "4c53885bf8976663"
+    }
+  ],
   "references": {}
 }

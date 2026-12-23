@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 127,
+      "end": 135,
+      "name": "under_folder",
+      "fingerprint": "2312c922d6e52ad6"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 145,
+      "end": 157,
+      "name": "create: under the lock",
+      "fingerprint": "fb7fad2971fbfc63"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "start": 80,
+      "end": 87,
+      "name": "test_under_has_to_name_a_system",
+      "fingerprint": "7adcf7a3fd155793"
+    }
+  ],
   "references": {}
 }

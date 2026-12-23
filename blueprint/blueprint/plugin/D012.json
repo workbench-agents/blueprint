@@ -1,0 +1,7 @@
+{
+  "id": "D012.01",
+  "title": "After a commit or a push, Claude is told which units are stale",
+  "statement": "After a command of the agent's with git commit or git push, a failed one too, a hook runs links check and tells Claude the stale units and the folder checked: the one git -C or a leading cd names, else the session's. It blocks nothing. It is silent when it cannot enter that folder or the check gives no answer.",
+  "why": "It is the warning of [[lifecycle:D010]]. A commit may land before the rest of its command fails, and agents often work in a worktree the session is not in. It is the one hook that needs uv, as only the CLI can tell what is stale (the user's decision, #320); a missing uv has a note of its own ([[D005]]). Delegated (U4).",
+  "topic": "interface"
+}

@@ -1,4 +1,5 @@
 from blueprint.cli.reply import Partial
+from blueprint.links import store as links
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
 from blueprint.unit.store import Faulty, Repair, Units, by_hand_fix, revise_fix
@@ -12,6 +13,7 @@ def answered(
     wrote: str | None = None,
     content_of: frozenset[str] = frozenset(),
     outline_content: bool = False,
+    faulty_links: dict[str, Faulty] | None = None,
 ) -> dict[str, object] | Partial:
     # A reply computed from a file that is still faulty is partial (cli:D008); otherwise the fields go as they are.
     cause: dict[str, object] = {}
@@ -42,4 +44,11 @@ def answered(
             hint.append(f"A unit in `faulty` with repair `{Repair.REVISE}`: {revise_fix(short_name, '<number>')}")
         if Repair.BY_HAND in repairs:
             hint.append(f"A unit in `faulty` with repair `{Repair.BY_HAND}`: {by_hand_fix('<number>')}")
+    if faulty_links:
+        # Only `record show --links` reads the links files, so only it names a faulty one.
+        cause["faulty_links"] = {
+            number: {"file": links.relative(number), "problems": found.problems}
+            for number, found in faulty_links.items()
+        }
+        hint.append(f"A unit in `faulty_links` has no links shown: {links.link_fix(short_name, '<number>')}")
     return Partial(fields | cause, " ".join(hint)) if cause else fields

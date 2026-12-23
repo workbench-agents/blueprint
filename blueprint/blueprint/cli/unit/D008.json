@@ -2,6 +2,6 @@
   "id": "D008.01",
   "title": "A unit no longer wanted is deleted, and the reason goes in the commit",
   "statement": "Any kind of unit can be removed. It is deleted with its links file and leaves no trace in the record; the agent writes the reason in its commit message. When it was replaced, its lesson is written first as a rejected approach.",
-  "why": "The record holds the current state and git the history (blueprint:D015, blueprint:D016). The user's decision, #78 and #236.",
+  "why": "The record holds the current state and git the history ([[blueprint:D015]], [[blueprint:D016]]). The user's decision, #78 and #236.",
   "topic": "interface"
 }

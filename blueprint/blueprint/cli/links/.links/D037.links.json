@@ -1,0 +1,30 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 83,
+      "end": 93,
+      "name": "renamer",
+      "fingerprint": "1eb34cc1672d1e86"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/history.py",
+      "start": 29,
+      "end": 37,
+      "name": "check_full_history",
+      "fingerprint": "85b8acc99a40d7f5"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 442,
+      "end": 452,
+      "name": "test_a_shallow_clone_is_refused_only_when_a_file_must_be_found_in_history",
+      "fingerprint": "9ccccad9f57216ec"
+    }
+  ],
+  "references": {}
+}

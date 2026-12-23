@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 165,
+      "end": 165,
+      "name": "show: coverage from the sound units",
+      "fingerprint": "b0a7a9e2f06f4c69"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 179,
+      "end": 179,
+      "name": "outline_issues: coverage from the sound units",
+      "fingerprint": "b3d6ee9cc7a0dcd8"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

@@ -1,7 +1,23 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 187,
+      "end": 203,
+      "name": "validate_all",
+      "fingerprint": "9213c64a3c7a4529"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 258,
+      "end": 275,
+      "name": "test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised",
+      "fingerprint": "efd285a88a6c4e21"
+    }
+  ],
   "references": {}
 }

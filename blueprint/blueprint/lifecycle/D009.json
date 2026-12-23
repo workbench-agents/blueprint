@@ -1,7 +1,7 @@
 {
   "id": "D009.01",
   "title": "The merge gate: no implemented or verified unit may be stale",
-  "statement": "The stale check (links:D020) runs on every push to a pull request, as a check of its own beside the check of the records, and refuses the merge while an implemented or verified unit is stale. It blocks nothing before the merge.",
+  "statement": "The stale check ([[links:D020]]) runs on every push to a pull request, as a check of its own beside the check of the records, and refuses the merge while an implemented or verified unit is stale. It blocks nothing before the merge.",
   "why": "A squash merge folds a branch into one commit, so a unit stale on the branch would look intact on main, where its baseline is the commit that last wrote its links file. The gate keeps that baseline sound, and counts the planned units without refusing them.",
   "topic": "conventions"
 }

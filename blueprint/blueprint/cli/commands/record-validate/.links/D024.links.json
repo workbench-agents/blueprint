@@ -1,7 +1,67 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 186,
+      "end": 257,
+      "name": "the links issues",
+      "fingerprint": "e68aff48347ebf9f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 338,
+      "end": 346,
+      "name": "test_a_decision_or_constraint_without_its_links_file_is_an_issue",
+      "fingerprint": "51efa17b61ef2e34"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 349,
+      "end": 360,
+      "name": "test_a_links_file_without_its_unit_is_an_issue",
+      "fingerprint": "365630ccdf355ac1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 363,
+      "end": 374,
+      "name": "test_the_units_of_a_system_have_no_links_files",
+      "fingerprint": "4242a48cb84fbf6f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 377,
+      "end": 394,
+      "name": "test_a_links_file_that_does_not_fit_its_model_is_an_issue",
+      "fingerprint": "7fdf3c871378d279"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 397,
+      "end": 404,
+      "name": "test_a_file_in_the_links_folder_that_is_not_a_links_file_is_an_issue_and_a_dot_file_is_not",
+      "fingerprint": "54e837ca5db76e05"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 407,
+      "end": 417,
+      "name": "test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired",
+      "fingerprint": "75098609f67e7a30"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 420,
+      "end": 427,
+      "name": "test_a_faulty_record_file_leaves_the_links_files_unchecked",
+      "fingerprint": "1832cb3aed7f8f31"
+    }
+  ],
+  "references": {
+    "links:D013": "D013.01"
+  }
 }

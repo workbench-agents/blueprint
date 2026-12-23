@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Contributing
-    url: https://github.com/dima-lurie/blueprint/blob/main/CONTRIBUTING.md
+    url: https://github.com/workbench-agents/blueprint/blob/main/CONTRIBUTING.md
     about: How to propose something or report a bug, and why pull requests are not open.
   - name: Report a security vulnerability
-    url: https://github.com/dima-lurie/blueprint/blob/main/SECURITY.md
+    url: https://github.com/workbench-agents/blueprint/blob/main/SECURITY.md
     about: Report it privately, never in an issue.

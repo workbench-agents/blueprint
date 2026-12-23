@@ -1,7 +1,23 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 26,
+      "end": 56,
+      "name": "NewPlace",
+      "fingerprint": "3754b19ce0331873"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_model.py",
+      "start": 31,
+      "end": 34,
+      "name": "test_a_place_ends_at_or_after_its_start",
+      "fingerprint": "4a8e7c2d15e5a969"
+    }
+  ],
   "references": {}
 }

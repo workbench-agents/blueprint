@@ -1,0 +1,7 @@
+{
+  "id": "R005.01",
+  "title": "A command of its own, or a flag that chooses the direction",
+  "statement": "Citations would come from a command of their own, or from a flag whose value names cites or cited by.",
+  "why": "A flag on `record show` is where the agent already reads units, and a direction is a choice it can get wrong or make twice. The user's decision, #312.",
+  "of": "D013"
+}

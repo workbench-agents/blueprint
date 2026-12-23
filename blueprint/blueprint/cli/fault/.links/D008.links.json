@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 87,
+      "end": 95,
+      "name": "check_of",
+      "fingerprint": "51189608f7a3c542"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "start": 46,
+      "end": 53,
+      "name": "Units.titles",
+      "fingerprint": "069de72a7f8075c2"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 208,
+      "end": 212,
+      "name": "test_of_may_name_a_unit_whose_file_is_faulty",
+      "fingerprint": "2e3529c21bf8047c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 326,
+      "end": 332,
+      "name": "test_the_title_and_presence_of_a_faulty_unit_still_count",
+      "fingerprint": "088f576f529adaa9"
+    }
+  ],
   "references": {}
 }

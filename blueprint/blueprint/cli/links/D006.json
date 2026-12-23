@@ -1,7 +1,7 @@
 {
   "id": "D006.01",
-  "title": "An anchor is followed through the diff since its baseline",
-  "statement": "The diff since the baseline moves each anchor: a changed block above the range shifts it, one below is ignored, and one inside it changes the lines, which the fingerprint shows. Renames are followed; code moved elsewhere loses its anchor.",
-  "why": "An anchor then survives changes elsewhere in its file without being attached again.",
+  "title": "An anchor is found by its fingerprint in its file, as git names it",
+  "statement": "A place whose lines are where its links file says, as they were, is intact. Any other is looked for by its fingerprint in its file, taken nearest to where it was; only when the file is gone from its path is git asked for its new name since the baseline.",
+  "why": "Lines that only moved are found whichever commit moved them, a squash merge's included, and a check whose files are all in place asks git nothing. The user left this to the agent, from the reviews of #447.",
   "of": "D003"
 }

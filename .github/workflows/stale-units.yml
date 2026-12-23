@@ -1,0 +1,47 @@
+# The merge gate (lifecycle:D009): `blueprint links check` on every PR, which fails while an implemented or verified
+# unit of Blueprint's own records is stale, and when the reply is not `ok`, as a file it could not read may hide one.
+# Each stale unit is printed with its reasons, and marked on the lines that changed.
+# Runs on every commit to main too (pr-check:D004): protect-main does not require a PR to be up to date with main, so
+# two PRs that each pass can leave a stale unit there together, and this run shows it at once.
+name: Stale units
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# The CLI in this checkout, the code under review, and not the release .blueprint.toml pins (blueprint:plugin).
+env:
+  BLUEPRINT_RELEASE: bundled
+
+jobs:
+  stale-units:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0  # a renamed file is looked for from the commit that last wrote the links file (links:D037)
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+      - name: Refuse stale units
+        run: |
+          reply=$(plugin/bin/blueprint links check) || true
+          if jq -e '.status == "ok" and .stale == []' <<< "$reply" > /dev/null; then
+            jq -r '"No unit is stale; \(.planned | length) are planned."' <<< "$reply"
+            exit 0
+          fi
+          jq -r '.stale // [] | .[] | .unit as $unit | (.reasons | join(", ")) as $why
+            | "::error::\($unit) is stale: \($why)",
+              (.cited // [] | .[] | "  \(.unit) was \(.kept), now \(.now // "gone")"),
+              (.places[] | select(.state == "changed" or .state == "lost")
+                | "::error file=\(.file),line=\(.start),endLine=\(.end)::\($unit): \(.kind) \(.state) (\(.name // "no name"))")' \
+            <<< "$reply" || echo "$reply"
+          if ! jq -e '.status == "ok"' <<< "$reply" > /dev/null; then
+            echo "::error::blueprint links check could not check every unit."
+            jq 'del(.next, .stale, .planned, .records)' <<< "$reply" || true
+          fi
+          echo "A unit that still holds is linked again with blueprint unit link; one that does not is revised, or the code is fixed."
+          exit 1

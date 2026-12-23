@@ -3,7 +3,7 @@
 # shows the user one line and tells Claude how the repository moves to that release; anywhere else, and when it
 # cannot tell, it says nothing. It never fails the session: every exit is 0. Like every hook it needs only the shell
 # and POSIX tools, and git, which it asks for the newest release at most once a day.
-SOURCE_URL=https://github.com/dima-lurie/blueprint
+SOURCE_URL=https://github.com/workbench-agents/blueprint
 case ${XDG_CACHE_HOME-} in
   /*) cache=$XDG_CACHE_HOME/blueprint ;;
   *) cache=${HOME:-/tmp}/.cache/blueprint ;;

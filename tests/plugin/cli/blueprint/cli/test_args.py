@@ -21,6 +21,8 @@ from tests.plugin.cli.blueprint.support import AUTH, UNIT
         ["record", "show", "auth", "--format"],
         ["record", "show", "auth", "--format", "--unit", "D001"],
         ["record", "show", "auth", "--format=text"],
+        ["record", "show", "auth", "--citations", "--citations"],
+        ["record", "show", "auth", "--citations=yes"],
         ["record", "create", "--under", "auth", "auth"],
         ["record", "create", "--under", "auth", "--under", "auth"],
         ["record", "create", "--under"],
@@ -48,3 +50,10 @@ def test_a_positional_that_may_be_left_out_is_empty_when_it_is():
     usage = Usage("blueprint thing check [<name>]", positional="name", positional_optional=True)
     assert not parse([], usage).positional
     assert parse(["auth"], usage).positional == "auth"
+
+
+def test_a_switch_takes_no_value_and_leaves_the_next_argument_alone():
+    usage = Usage("x <name> [--all]", positional="name", switches=frozenset({"all"}))
+    assert parse(["--all", "auth"], usage).switches == frozenset({"all"})
+    assert parse(["--all", "auth"], usage).positional == "auth"
+    assert parse(["auth"], usage).switches == frozenset()

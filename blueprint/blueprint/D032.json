@@ -2,6 +2,6 @@
   "id": "D032.01",
   "title": "A convention sits at the top of the smallest branch that contains everything it binds",
   "statement": "A convention sits in the top record of the smallest branch that contains every component it binds. A convention binds a component when that component's own units must follow from it.",
-  "why": "A component is held to the units of every record above it (D018), so a convention placed below what it binds holds only part of it, and one placed above binds more than it should.",
+  "why": "A component is held to the units of every record above it ([[D018]]), so a convention placed below what it binds holds only part of it, and one placed above binds more than it should.",
   "of": "D017"
 }

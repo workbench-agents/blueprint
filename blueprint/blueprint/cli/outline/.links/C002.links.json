@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "start": 31,
+      "end": 45,
+      "name": "Places.problem",
+      "fingerprint": "6a5af93a7ae43c16"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 111,
+      "end": 129,
+      "name": "check_place",
+      "fingerprint": "92c0f9b826b7f193"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 426,
+      "end": 446,
+      "name": "test_a_place_the_record_does_not_allow_is_refused_with_the_places_it_allows",
+      "fingerprint": "884c5df939d070fe"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 449,
+      "end": 456,
+      "name": "test_a_section_the_record_declares_is_a_place",
+      "fingerprint": "55504b11e7926528"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 459,
+      "end": 478,
+      "name": "test_a_place_marked_not_applicable_takes_no_unit",
+      "fingerprint": "d4d34b302f9d72ef"
+    }
+  ],
   "references": {}
 }

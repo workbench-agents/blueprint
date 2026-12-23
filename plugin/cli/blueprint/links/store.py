@@ -9,6 +9,15 @@ from blueprint.unit.model import Kind
 from blueprint.unit.store import Faulty, as_far_as_read
 
 
+# Told when a links file still names a unit about to go: the unit's citation is revised away first, then the unit
+# is linked again, which takes its references from what it cites now (links:D012).
+RELINK = (
+    f" A file in {LINKS_FOLDER} keeps the units its unit cited when it was linked: once that unit no longer cites "
+    "them, `blueprint unit link <short_name> --unit <number>`, sent the anchors and proofs its links file holds, "
+    "writes its references anew."
+)
+
+
 def links_file(folder: Path, number: str) -> Path:
     return folder / LINKS_FOLDER / f"{number}{LINKS_SUFFIX}"
 
@@ -36,6 +45,34 @@ def read_links(path: Path) -> LinksFile | Faulty:
         return LinksFile.model_validate_json(data, strict=True)
     except ValidationError as error:
         return Faulty(field_errors(error), as_far_as_read(data))
+
+
+def of_units(folder: Path, numbers: list[str]) -> tuple[dict[str, LinksFile], dict[str, Faulty]]:
+    # The links of each decision and constraint named, and the files that cannot be read as one. A unit with no
+    # file is planned, as its state is counted (blueprint:D023): validate reports the missing file.
+    sound: dict[str, LinksFile] = {}
+    faulty: dict[str, Faulty] = {}
+    for number in numbers:
+        if not is_linked(number):
+            continue
+        path = links_file(folder, number)
+        found = read_links(path) if path.is_file() else PLANNED
+        if isinstance(found, LinksFile):
+            sound[number] = found
+        else:
+            faulty[number] = found
+    return sound, faulty
+
+
+def link_fix(short_name: str, number: str) -> str:
+    # A unit with no code yet has no anchor to send, and no command writes its file: that repair is the user's
+    # (links:C001).
+    return (
+        f"`blueprint unit link {short_name} --unit {number}` writes it anew when the unit has code: send the "
+        f"unit's anchors and proofs, as far as {relative(number)} still shows them, or as the code and its tests "
+        f"are now. With no code yet, no command writes it: tell the user that {relative(number)} needs a repair by "
+        "hand, such as restoring it from git."
+    )
 
 
 def make_folder(folder: Path) -> None:

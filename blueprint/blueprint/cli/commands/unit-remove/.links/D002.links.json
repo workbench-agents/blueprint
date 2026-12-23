@@ -1,7 +1,47 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 41,
+      "end": 45,
+      "name": "REMOVE",
+      "fingerprint": "491bbab1015f0ada"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 343,
+      "end": 352,
+      "name": "remove: the units named",
+      "fingerprint": "5f6fc9796e876c40"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/removal.py",
+      "start": 37,
+      "end": 43,
+      "name": "remove: a unit not there",
+      "fingerprint": "88455a4fb9d3e313"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 708,
+      "end": 712,
+      "name": "test_remove_needs_a_record_and_well_formed_units",
+      "fingerprint": "eb1016b1133ef14a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 734,
+      "end": 739,
+      "name": "test_one_missing_unit_removes_none",
+      "fingerprint": "7d04236207021d89"
+    }
+  ],
+  "references": {
+    "commands:D015": "D015.01",
+    "commands:D016": "D016.01"
+  }
 }

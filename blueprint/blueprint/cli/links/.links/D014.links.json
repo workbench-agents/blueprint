@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 78,
+      "end": 80,
+      "name": "NewLinks.anchors",
+      "fingerprint": "b434feafce2e3ca0"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 107,
+      "end": 109,
+      "name": "fits_its_state",
+      "fingerprint": "fde1d4f9d5732c90"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 338,
+      "end": 339,
+      "name": "link: the gap",
+      "fingerprint": "ea74facf25b08dd5"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_model.py",
+      "start": 84,
+      "end": 86,
+      "name": "test_an_implemented_unit_may_lack_a_proof_and_a_verified_one_has_one",
+      "fingerprint": "80ee2520a1438ea9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 931,
+      "end": 934,
+      "name": "test_a_unit_linked_with_no_proof_is_implemented_and_reported_as_a_gap",
+      "fingerprint": "ca34c2df3c04f4c7"
+    }
+  ],
   "references": {}
 }

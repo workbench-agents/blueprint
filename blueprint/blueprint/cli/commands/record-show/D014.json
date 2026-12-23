@@ -1,0 +1,8 @@
+{
+  "id": "D014.01",
+  "title": "--links returns the state, code and tests of each unit shown",
+  "statement": "With `--links`, `record show` adds `links`: for each decision and constraint shown, its `state`, `revision`, `anchors` and `proofs`, each place as `unit link` takes it. A unit with no links file is planned; a system's units have none. Without the switch the reply is unchanged.",
+  "why": "A reader then never opens a file in `.links`, and sends a place it read back to `unit link`. No fingerprint or reference is returned: whether a link still holds is the stale check's answer ([[links:D020]]), which follows an anchor through the diff. The user's decision, #432.",
+  "topic": "interface",
+  "section": "output"
+}

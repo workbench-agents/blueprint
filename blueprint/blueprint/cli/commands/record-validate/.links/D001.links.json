@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 206,
+      "end": 221,
+      "name": "validate",
+      "fingerprint": "8501d72026be2b0a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 37,
+      "end": 46,
+      "name": "Issue",
+      "fingerprint": "1a8bad03a4fcc5f3"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 320,
+      "end": 331,
+      "name": "test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer",
+      "fingerprint": "a4b20bb4b91491d6"
+    }
+  ],
   "references": {}
 }

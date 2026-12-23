@@ -8,6 +8,7 @@ from blueprint.cli.args import Usage, parse
 from blueprint.cli.command import Command
 from blueprint.cli.reply import ErrorCode, Partial, RefusalError, field_errors
 from blueprint.cli.stdin import read_input
+from blueprint.links import store as links
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
 from blueprint.record import store
@@ -23,6 +24,7 @@ from blueprint.shared.faults import answered
 from blueprint.topics.model import TYPES, TypeName
 from blueprint.tree import store as tree
 from blueprint.tree.store import TREE_INIT
+from blueprint.unit import citations
 from blueprint.unit.store import Faulty, check_numbers, read_units, unit_numbers
 
 SCHEMA_COMMAND = "blueprint record schema"
@@ -39,10 +41,11 @@ class Format(StrEnum):
 
 
 SHOW = Usage(
-    f"blueprint record show <short_name> [--unit <number>]... [--format {'|'.join(Format)}]",
+    f"blueprint record show <short_name> [--unit <number>]... [--format {'|'.join(Format)}] [--citations] [--links]",
     positional="short_name",
     lists=frozenset({"unit"}),
     singles=frozenset({"format"}),
+    switches=frozenset({"citations", "links"}),
 )
 REMOVE = Usage("blueprint record remove <short_name>", positional="short_name")
 VALIDATE = Usage(
@@ -167,6 +170,16 @@ def show(args: list[str]) -> dict[str, object] | Partial:
             if shape is Format.TEXT
             else stored | coverage.outline_fields()
         )
+    if "citations" in parsed.switches:
+        # Both directions at once, for every unit shown; what cites a unit is read from the whole tree.
+        with repo.file_errors_refused():
+            shown["citations"] = citations.of_units(root, folder, asked)
+    faulty_links = None
+    if "links" in parsed.switches:
+        # A system's units have no links (links:D013), so its reply holds none; a faulty file makes it partial.
+        with repo.file_errors_refused():
+            found, faulty_links = ({}, {}) if SYSTEM in loaded.types else links.of_units(folder, asked)
+        shown["links"] = {number: unit_links.shown() for number, unit_links in found.items()}
     # What a unit's file holds can be large, so it is returned only for a unit asked for by name; the outline is small.
     return answered(
         shown,
@@ -175,6 +188,7 @@ def show(args: list[str]) -> dict[str, object] | Partial:
         outline,
         content_of=frozenset(faulty) if flat else frozenset(),
         outline_content=True,
+        faulty_links=faulty_links,
     )
 
 
@@ -184,7 +198,7 @@ def validate_all(root: Path) -> dict[str, object]:
     structure = structure_issues(root)
     counted: dict[str, Counter[str]] = {}
     for folder in folders:
-        found = issues_of(folder) + structure[folder]
+        found = issues_of(root, folder) + structure[folder]
         if found:
             # A name two folders hold sums their issues: the summary is by name, and a name is meant to be unique.
             counted.setdefault(folder.name, Counter()).update(issue.kind.value for issue in found)
@@ -207,7 +221,7 @@ def validate(args: list[str]) -> dict[str, object]:
             return validate_all(root)
         folder = tree.find(root, short_name)
         # The whole tree is looked at: what sits beside the top record is the top record's fault.
-        found = issues_of(folder) + structure_issues(root)[folder]
+        found = issues_of(root, folder) + structure_issues(root)[folder]
     return {
         "folder": str(folder),
         "valid": not found,
@@ -238,7 +252,11 @@ COMMANDS = [
         create,
     ),
     Command(
-        "record", "show", "Return a record: all its units, or the ones named with --unit, as JSON or as text.", show
+        "record",
+        "show",
+        "Return a record: all its units, or the ones named with --unit, as JSON or as text; --citations adds what "
+        "each unit cites and what cites it, --links its state, code and tests.",
+        show,
     ),
     Command(
         "record",

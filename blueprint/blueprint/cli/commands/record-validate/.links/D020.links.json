@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "start": 133,
+      "end": 166,
+      "name": "tops, structure_issues",
+      "fingerprint": "2f115ba4fdee639d"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 105,
+      "end": 112,
+      "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record",
+      "fingerprint": "f3b615ac31e17b28"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 115,
+      "end": 120,
+      "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record",
+      "fingerprint": "9c4e56bf1d429733"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 123,
+      "end": 128,
+      "name": "test_two_top_records_each_report_the_other",
+      "fingerprint": "4e74ffea6345617a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 131,
+      "end": 140,
+      "name": "test_two_records_with_one_short_name_are_each_reported_and_the_name_is_refused",
+      "fingerprint": "fc559bece11229d4"
+    }
+  ],
   "references": {}
 }

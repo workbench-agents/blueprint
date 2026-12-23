@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "start": 108,
+      "end": 109,
+      "name": "in_order",
+      "fingerprint": "830c671d3382afc9"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "start": 43,
+      "end": 70,
+      "name": "gaps, outline_blocks",
+      "fingerprint": "fa52b7b078201c90"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "start": 226,
+      "end": 232,
+      "name": "test_the_units_of_one_place_are_listed_by_kind_and_number",
+      "fingerprint": "f77268eed1cd11fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "start": 156,
+      "end": 200,
+      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last",
+      "fingerprint": "7ac526e2832a5d92"
+    }
+  ],
   "references": {}
 }

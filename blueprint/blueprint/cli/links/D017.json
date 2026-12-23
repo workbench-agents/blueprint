@@ -1,7 +1,7 @@
 {
   "id": "D017.01",
   "title": "A fingerprint is SHA-256 over the lines, cut to 16 hex characters",
-  "statement": "The fingerprint is SHA-256 over the lines with LF line endings, written as its first 16 hex characters. A change of whitespace counts.",
+  "statement": "The fingerprint is SHA-256 over the lines, each with its LF ending and a CR before it dropped, and a last line without one as it is, written as its first 16 hex characters. A change of whitespace counts, a final newline added or dropped among it.",
   "why": "It is in every standard library and gives the same answer on every machine, and 16 characters are plenty to tell one range's versions apart. This was delegated (U4).",
   "topic": "data"
 }

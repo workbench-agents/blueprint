@@ -16,7 +16,7 @@ SYSTEM_TOOLS = (
 
 GIT = """#!/bin/sh
 case "$*" in
-  "ls-remote --tags https://github.com/dima-lurie/blueprint blueprint--v*")
+  "ls-remote --tags https://github.com/workbench-agents/blueprint blueprint--v*")
     echo call >> "$HOME/ls-remote.log"
     [ -n "$FAKE_OFFLINE" ] && exit 128
     [ -n "$FAKE_HANG" ] && exec sleep 30
@@ -94,7 +94,7 @@ def test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_m
     assert "do not set aside the task this session was started for, nor start the move unasked" in context
     assert 'set version = "0.10.0" in the [blueprint] table' in context
     assert "blueprint record validate" in context
-    assert "https://github.com/dima-lurie/blueprint/releases/tag/blueprint--v0.10.0" in context
+    assert "https://github.com/workbench-agents/blueprint/releases/tag/blueprint--v0.10.0" in context
     assert "runs on Blueprint 0.10.0" in context
 
 

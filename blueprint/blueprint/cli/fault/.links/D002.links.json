@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 100,
+      "end": 109,
+      "name": "load",
+      "fingerprint": "982dbf3c795e467b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 261,
+      "end": 272,
+      "name": "record_issues",
+      "fingerprint": "6fb37fa225d1d9a0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "start": 98,
+      "end": 123,
+      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field",
+      "fingerprint": "11d9e35efaa16dc4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 91,
+      "end": 113,
+      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked",
+      "fingerprint": "9e75e5357b16f3a7"
+    }
+  ],
   "references": {}
 }

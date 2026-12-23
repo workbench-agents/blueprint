@@ -2,6 +2,6 @@
   "id": "D008.01",
   "title": "Sync revises a unit's wording on its own, and lists it",
   "statement": "When a unit's wording must change and the verdict may be applied alone, sync writes the revision through the CLI, which sets its number, and returns the unit to implemented against it. The revision is listed in the pull request like every other verdict.",
-  "why": "A rewording of an unconstrained, uncited unit costs little if wrong (D007), and the list keeps every revision in sight. Until the judge exists, every revision goes to the user instead (C001).",
+  "why": "A rewording of an unconstrained, uncited unit costs little if wrong ([[D007]]), and the list keeps every revision in sight. Until the judge exists, every revision goes to the user instead ([[C001]]).",
   "topic": "flow"
 }

@@ -2,18 +2,18 @@
 
 ## Report a vulnerability
 
-Please report a vulnerability privately, never in an issue, a Proposal, a Bug report or a pull request: on the repo's Security tab, choose **Report a vulnerability**, or go straight to [the form](https://github.com/dima-lurie/blueprint/security/advisories/new). Only I can read what you send there. Say what you found, how to reproduce it, and which version or commit you ran.
+Please report a vulnerability privately, never in an issue, a Proposal, a Bug report or a pull request: on the repo's Security tab, choose **Report a vulnerability**, or go straight to [the form](https://github.com/workbench-agents/blueprint/security/advisories/new). Only I can read what you send there. Say what you found, how to reproduce it, and which version or commit you ran.
 
 If the button is missing or the form refuses you, email [dimalurie@gmail.com](mailto:dimalurie@gmail.com), without details in the subject.
 
 ## What is covered
 
-- The plugin, the folder [`plugin/`](https://github.com/dima-lurie/blueprint/tree/main/plugin): what a user installs, which today is the `blueprint` launcher and its command-line tool.
-- What builds and publishes it: the workflows in [`.github/`](https://github.com/dima-lurie/blueprint/tree/main/.github), the release step of [caliper](https://github.com/dima-lurie/caliper), at the version [`.caliper.toml`](https://github.com/dima-lurie/blueprint/blob/main/.caliper.toml) pins, and its entry in the marketplace, [dima-lurie/workbench](https://github.com/dima-lurie/workbench). A flaw there can reach what users install.
+- The plugin, the folder [`plugin/`](https://github.com/workbench-agents/blueprint/tree/main/plugin): what a user installs, which today is the `blueprint` launcher and its command-line tool.
+- What builds and publishes it: the workflows in [`.github/`](https://github.com/workbench-agents/blueprint/tree/main/.github), the release step of [caliper](https://github.com/workbench-agents/caliper), at the version [`.caliper.toml`](https://github.com/workbench-agents/blueprint/blob/main/.caliper.toml) pins, and its entry in the marketplace, [workbench-agents/workbench](https://github.com/workbench-agents/workbench). A flaw there can reach what users install.
 
 A flaw in the latest release, or on `main` before it is released, is looked at, and a fix ships in a new release; an older release is not patched.
 
-Blueprint is not usable yet (see the [README](https://github.com/dima-lurie/blueprint#readme)), so no one should depend on it today.
+Blueprint is not usable yet (see the [README](https://github.com/workbench-agents/blueprint#readme)), so no one should depend on it today.
 
 ## What to expect
 

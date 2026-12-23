@@ -35,6 +35,10 @@ def unit_id(number: str, revision: int) -> str:
     return f"{number}.{revision:02}"
 
 
+def unit_revision(id_: str) -> int:
+    return int(id_.partition(".")[2])
+
+
 def kind_order(number: str) -> tuple[int, int]:
     return list(Kind).index(Kind(number[0])), int(number[1:])
 
@@ -64,12 +68,19 @@ Statement = Annotated[str, TRIMMED, Field(json_schema_extra={"maxLength": STATEM
 Why = Annotated[str, TRIMMED, Field(json_schema_extra={"maxLength": WHY_LIMIT}), within(WHY_LIMIT)]
 
 
+# Told with the fields that may hold a link, so the agent learns the form before a refusal.
+CITE = (
+    "Cite another unit with a link: [[D003]] for one of this record, [[auth:D003]] for one of another. "
+    "Plain auth:D003 is no citation; a link in backticks is an example and is not read."
+)
+
+
 class NewUnit(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     title: Title = Field(description="The unit's title, as a person would say it.")
-    statement: Statement = Field(description="What is decided, what must hold, or what was rejected.")
-    why: Why = Field(description="Why: the reason for the decision, the constraint or the rejection.")
+    statement: Statement = Field(description=f"What is decided, what must hold, or what was rejected. {CITE}")
+    why: Why = Field(description=f"Why: the reason for the decision, the constraint or the rejection. {CITE}")
     of: str | None = Field(
         default=None,
         pattern=f"^{NUMBER_PATTERN}$",

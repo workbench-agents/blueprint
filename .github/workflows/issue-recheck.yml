@@ -1,4 +1,4 @@
-# caliper 0.6.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.11.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # The issue-link check (issue-link.yml) is a snapshot taken at PR events. When a PR closes, or
 # an issue closes or reopens, this reruns it on every open PR linked to the issues involved,
 # so no stale result stands (.caliper/contracts/issues.md E1). A separate workflow, so these events
@@ -9,7 +9,7 @@ on:
     types: [closed]
   issues:
     types: [closed, reopened]
-# Each job holds its own permissions (Scorecard's Token-Permissions, dima-lurie/blueprint#262).
+# Each job holds its own permissions (Scorecard's Token-Permissions, workbench-agents/blueprint#262).
 permissions: {}
 jobs:
   recheck:

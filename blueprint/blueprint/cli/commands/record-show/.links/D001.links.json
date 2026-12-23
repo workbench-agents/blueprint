@@ -1,7 +1,51 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 37,
+      "end": 39,
+      "name": "Format",
+      "fingerprint": "394cfa3339d706f6"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 129,
+      "end": 136,
+      "name": "chosen_format",
+      "fingerprint": "ddac9933f6e70187"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 159,
+      "end": 171,
+      "name": "show: json or text",
+      "fingerprint": "3f0a5bbd7e62c62d"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 103,
+      "end": 111,
+      "name": "test_json_is_the_format_when_none_is_named_and_may_be_named",
+      "fingerprint": "d4e0952db7d23fd2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 114,
+      "end": 119,
+      "name": "test_the_text_format_replaces_the_units_with_text",
+      "fingerprint": "63e7f5fa7cad35cc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 122,
+      "end": 127,
+      "name": "test_an_unknown_format_is_refused_with_the_list",
+      "fingerprint": "0b80f5a687958349"
+    }
+  ],
   "references": {}
 }

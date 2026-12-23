@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "start": 14,
+      "end": 30,
+      "name": "repo_root",
+      "fingerprint": "f8c411b156898cc3"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "start": 9,
+      "end": 15,
+      "name": "test_the_repository_is_found_from_a_folder_inside_it",
+      "fingerprint": "cf10fc3fc4554dcd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "start": 18,
+      "end": 24,
+      "name": "test_outside_a_git_repository_is_an_environment_error",
+      "fingerprint": "99ae28250f086614"
+    }
+  ],
   "references": {}
 }

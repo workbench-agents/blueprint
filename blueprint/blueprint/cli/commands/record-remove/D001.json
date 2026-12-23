@@ -2,6 +2,6 @@
   "id": "D001.01",
   "title": "A record no longer wanted is deleted, and leaves no trace",
   "statement": "`record remove <short_name>` deletes the record's folder. Nothing in the tree says it existed: no retired or superseded state, no list of removed records. The reason goes in the commit message.",
-  "why": "The records show the system as it is now, and git holds what came before (blueprint:D015). The user's decision, #78.",
+  "why": "The records show the system as it is now, and git holds what came before ([[blueprint:D015]]). The user's decision, #78.",
   "topic": "purpose"
 }

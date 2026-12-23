@@ -1,7 +1,51 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 4,
+      "end": 15,
+      "name": "the warning's hook",
+      "fingerprint": "94264f0e87c34782"
+    },
+    {
+      "file": "plugin/hooks/session-start.sh",
+      "start": 1,
+      "end": 49,
+      "name": "session-start.sh",
+      "fingerprint": "a3bde4ad3fbc0e79"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "start": 50,
+      "end": 52,
+      "name": "test_the_warning_runs_when_a_session_starts",
+      "fingerprint": "fedc899d6ac39fa5"
+    },
+    {
+      "file": "tests/plugin/hooks/test_session_start.py",
+      "start": 42,
+      "end": 47,
+      "name": "test_the_user_is_warned_that_the_installed_release_is_not_usable_yet",
+      "fingerprint": "0ef10899a1d3b12b"
+    },
+    {
+      "file": "tests/plugin/hooks/test_session_start.py",
+      "start": 50,
+      "end": 54,
+      "name": "test_claude_is_told_the_same_in_its_context",
+      "fingerprint": "7fd7bf3f0613ae11"
+    },
+    {
+      "file": "tests/plugin/hooks/test_session_start.py",
+      "start": 57,
+      "end": 60,
+      "name": "test_the_version_is_read_from_the_manifest_when_the_hook_runs",
+      "fingerprint": "84574ae53395bc96"
+    }
+  ],
   "references": {}
 }

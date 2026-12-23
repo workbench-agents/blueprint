@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/outline/model.py",
+      "start": 35,
+      "end": 35,
+      "name": "NotApplicable.reason",
+      "fingerprint": "79c7ffb17f745b44"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "start": 67,
+      "end": 88,
+      "name": "problems",
+      "fingerprint": "d680a02343fea208"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "start": 15,
+      "end": 45,
+      "name": "test_what_the_types_do_not_require_is_refused_and_nothing_is_written",
+      "fingerprint": "ef218b296918470a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "start": 76,
+      "end": 81,
+      "name": "test_a_declared_section_under_a_topic_marked_not_applicable_is_refused",
+      "fingerprint": "2a10ea50b5034b6c"
+    }
+  ],
   "references": {}
 }

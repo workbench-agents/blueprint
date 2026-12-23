@@ -11,6 +11,8 @@ class Usage:
     positional_optional: bool = False
     lists: frozenset[str] = frozenset()
     singles: frozenset[str] = frozenset()
+    # A switch takes no value: given or not.
+    switches: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -18,6 +20,7 @@ class Parsed:
     positional: str
     lists: dict[str, list[str]]
     singles: dict[str, str]
+    switches: frozenset[str] = frozenset()
 
 
 def refusal(usage: Usage, message: str) -> RefusalError:
@@ -28,12 +31,19 @@ def parse(args: list[str], usage: Usage) -> Parsed:
     positional: str | None = None
     lists: dict[str, list[str]] = {name: [] for name in usage.lists}
     singles: dict[str, str] = {}
+    switches: set[str] = set()
     rest = iter(args)
     for arg in rest:
         if arg.startswith("-"):
             name = arg.removeprefix("--")
-            if not arg.startswith("--") or (name not in lists and name not in usage.singles):
+            known = name in lists or name in usage.singles or name in usage.switches
+            if not arg.startswith("--") or not known:
                 raise refusal(usage, f"{arg!r} is not a flag of this command.")
+            if name in usage.switches:
+                if name in switches:
+                    raise refusal(usage, f"{arg} is given twice; it is a switch, given once or left out.")
+                switches.add(name)
+                continue
             value = next(rest, None)
             if value is None or value.startswith("-"):
                 raise refusal(usage, f"{arg} needs a value after it.")
@@ -52,4 +62,4 @@ def parse(args: list[str], usage: Usage) -> Parsed:
             positional = arg
     if usage.positional and positional is None and not usage.positional_optional:
         raise refusal(usage, f"<{usage.positional}> is missing.")
-    return Parsed(positional or "", lists, singles)
+    return Parsed(positional or "", lists, singles, frozenset(switches))

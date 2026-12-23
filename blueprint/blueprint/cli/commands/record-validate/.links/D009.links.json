@@ -1,7 +1,25 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 253,
+      "end": 258,
+      "name": "the command record validate",
+      "fingerprint": "8885ab388c449bb9"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 306,
+      "end": 309,
+      "name": "test_an_extra_or_malformed_argument_is_refused",
+      "fingerprint": "e1c4e116c68fed2d"
+    }
+  ],
+  "references": {
+    "links:D020": "D020.01"
+  }
 }

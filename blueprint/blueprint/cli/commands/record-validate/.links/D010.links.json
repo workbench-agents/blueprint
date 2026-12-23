@@ -1,7 +1,23 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 206,
+      "end": 221,
+      "name": "validate",
+      "fingerprint": "8501d72026be2b0a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 312,
+      "end": 317,
+      "name": "test_validating_writes_nothing_and_a_repeat_answers_the_same",
+      "fingerprint": "68f45148895db165"
+    }
+  ],
   "references": {}
 }

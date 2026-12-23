@@ -2,6 +2,6 @@
   "id": "D022.01",
   "title": "record validate skips a dot-name, unless a folder that holds a record",
   "statement": "A file or folder whose name starts with a dot is no `structure` issue, except a folder that holds a `record.json`.",
-  "why": "The walk skips such names (record:D008), as ripgrep and fd skip hidden files. The system leaves them (`.DS_Store`), and a write leaves a temporary dot-file that `record validate`, taking no lock (D010), could see. A dot-folder with a `record.json` hides a record.",
+  "why": "The walk skips such names ([[record:D008]]), as ripgrep and fd skip hidden files. The system leaves them (`.DS_Store`), and a write leaves a temporary dot-file that `record validate`, taking no lock ([[D010]]), could see. A dot-folder with a `record.json` hides a record.",
   "of": "D019"
 }

@@ -2,7 +2,7 @@
   "id": "D002.01",
   "title": "unit remove names the record, and each unit with --unit",
   "statement": "`unit remove <short_name> --unit <number>`, the flag repeated for each unit; a number given twice counts once. A unit the record does not have is `not_found`, and nothing is removed, so a repeat removes nothing.",
-  "why": "A list repeats its flag (commands:D015); a repeat never acts twice (commands:D016).",
+  "why": "A list repeats its flag ([[commands:D015]]); a repeat never acts twice ([[commands:D016]]).",
   "topic": "interface",
   "section": "input"
 }

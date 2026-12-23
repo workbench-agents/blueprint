@@ -1,7 +1,7 @@
 {
   "id": "D034.01",
   "title": "A system's responsibilities assign each component its job",
-  "statement": "A system's section responsibilities assigns each of its components its job. A component's purpose answers to that assignment and refines it; where the two differ, the component is held to its parent, as to any unit above it (D018).",
+  "statement": "A system's section responsibilities assigns each of its components its job. A component's purpose answers to that assignment and refines it; where the two differ, the component is held to its parent, as to any unit above it ([[D018]]).",
   "why": "A part's job is then stated from above and from inside, as arc42's building blocks and the C4 model's containers are, and the inside is checked against the assignment, not left as a summary that drifts.",
   "of": "D031"
 }

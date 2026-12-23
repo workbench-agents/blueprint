@@ -1,7 +1,25 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/removal.py",
+      "start": 23,
+      "end": 70,
+      "name": "files_of, remove",
+      "fingerprint": "8e3c2f0f34ef35aa"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 622,
+      "end": 637,
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers",
+      "fingerprint": "cd5baff9ab37d8e9"
+    }
+  ],
+  "references": {
+    "unit-id:C001": "C001.01"
+  }
 }

@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 57,
+      "end": 61,
+      "name": "chosen_kind",
+      "fingerprint": "4ebec32005e2bf95"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 183,
+      "end": 183,
+      "name": "create: --kind",
+      "fingerprint": "718ff92a3e59b7a0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 157,
+      "end": 162,
+      "name": "test_a_missing_or_unknown_kind_is_refused_with_the_three_letters_and_their_meaning",
+      "fingerprint": "148d28732c75f614"
+    }
+  ],
   "references": {}
 }

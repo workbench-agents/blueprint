@@ -54,10 +54,7 @@ def remove(root: Path, folder: Path, numbers: list[str]) -> None:
             "When a unit was replaced, the lesson goes in a rejected approach."
         )
         if any(f"/{LINKS_FOLDER}/" in path for path in referring):
-            hint += (
-                f" A file in {LINKS_FOLDER} is the record of a unit's code, and no command changes it yet: tell the "
-                "user which ones name the units."
-            )
+            hint += links.RELINK
         raise RefusalError(
             ErrorCode.NOT_ALLOWED_NOW,
             f"Other units still refer to the ones to remove: {'; '.join(listed)}. Nothing was removed.",

@@ -1,0 +1,7 @@
+{
+  "id": "R010.01",
+  "title": "Following lines with git blame",
+  "statement": "The stale check would ask git blame where each line of the baseline is now, in place of looking for the place's lines in its file.",
+  "why": "Blame follows a line through each commit, so a line that reaches the target through a merge's other parent, or a file deleted and added back, is given to another commit, and the whole file read as changed. It was built and then dropped in #440.",
+  "of": "D006"
+}

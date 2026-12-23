@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "start": 121,
+      "end": 136,
+      "name": "revise: the faulty units",
+      "fingerprint": "e8afccb494900f7e"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 192,
+      "end": 193,
+      "name": "create: the outline",
+      "fingerprint": "40f43cbd3cd5434e"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 228,
+      "end": 229,
+      "name": "revise: the outline",
+      "fingerprint": "40f43cbd3cd5434e"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 275,
+      "end": 289,
+      "name": "test_revise_with_a_faulty_unit_file_is_written_and_answers_partial_naming_it",
+      "fingerprint": "611f68eb9f966d86"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 541,
+      "end": 557,
+      "name": "test_a_write_while_the_outline_is_faulty_is_partial_whether_the_unit_is_placed_or_not",
+      "fingerprint": "5cb8a315443f0eeb"
+    }
+  ],
   "references": {}
 }

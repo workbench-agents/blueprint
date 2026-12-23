@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 30,
+      "end": 31,
+      "name": "TOLERANCE_PERCENT",
+      "fingerprint": "a9eec81fc56ebc27"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 46,
+      "end": 58,
+      "name": "within",
+      "fingerprint": "a48b1dc0bbc57eb3"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "start": 28,
+      "end": 32,
+      "name": "test_a_text_a_little_over_its_limit_is_accepted",
+      "fingerprint": "d5d40cf5f882c8dc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "start": 35,
+      "end": 44,
+      "name": "test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else",
+      "fingerprint": "c2a1ce0d62b6dc4e"
+    }
+  ],
   "references": {}
 }

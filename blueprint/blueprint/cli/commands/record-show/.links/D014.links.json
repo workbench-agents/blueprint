@@ -1,0 +1,67 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 138,
+      "end": 151,
+      "name": "LinksFile.shown",
+      "fingerprint": "512a3f972bd2c253"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "start": 50,
+      "end": 64,
+      "name": "of_units",
+      "fingerprint": "c146bd63b5a6ae2b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 177,
+      "end": 182,
+      "name": "show: --links",
+      "fingerprint": "68463708b9a1c25a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 304,
+      "end": 310,
+      "name": "test_show_with_links_returns_the_state_code_and_tests_of_each_unit_that_has_links",
+      "fingerprint": "e87e22d120e2be26"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 313,
+      "end": 319,
+      "name": "test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for",
+      "fingerprint": "ba0bdfa3d9d1871c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 322,
+      "end": 334,
+      "name": "test_the_places_show_with_links_returns_are_taken_by_unit_link_as_they_are",
+      "fingerprint": "f03d4ace7aff7e1c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 337,
+      "end": 341,
+      "name": "test_a_unit_with_no_links_file_is_shown_as_planned",
+      "fingerprint": "6c570425ff6bbc94"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 359,
+      "end": 364,
+      "name": "test_a_system_has_no_links_to_show",
+      "fingerprint": "d330c58c4a8147ac"
+    }
+  ],
+  "references": {
+    "links:D020": "D020.01"
+  }
+}

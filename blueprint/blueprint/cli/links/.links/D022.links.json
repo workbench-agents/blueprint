@@ -1,7 +1,39 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 91,
+      "end": 92,
+      "name": "LinksFile.revision",
+      "fingerprint": "10cadd7e22cd3c6e"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 323,
+      "end": 323,
+      "name": "link: the revision",
+      "fingerprint": "35c17e45e47df7dd"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_model.py",
+      "start": 13,
+      "end": 14,
+      "name": "test_a_planned_links_file_has_every_field_with_its_lists_empty_and_no_revision",
+      "fingerprint": "ab3c6c61d6677775"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 854,
+      "end": 899,
+      "name": "test_link_marks_the_unit_implemented_with_its_revision_fingerprints_and_cited_revisions",
+      "fingerprint": "58e65b74ebd26012"
+    }
+  ],
+  "references": {
+    "links:D019": "D019.01"
+  }
 }

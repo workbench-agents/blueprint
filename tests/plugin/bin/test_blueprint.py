@@ -176,7 +176,7 @@ def test_an_unreadable_lock_is_an_environment_error(tmp_path):
 
 
 OWN = json.loads((BIN.parent / ".claude-plugin" / "plugin.json").read_text())["version"]
-SOURCE_URL = "https://github.com/dima-lurie/blueprint"
+SOURCE_URL = "https://github.com/workbench-agents/blueprint"
 
 
 def git(*args: str, cwd: Path) -> str:

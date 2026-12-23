@@ -1,7 +1,23 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 154,
+      "end": 163,
+      "name": "coverage_issues",
+      "fingerprint": "be8f359964ec9913"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 70,
+      "end": 88,
+      "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none",
+      "fingerprint": "b5dd89c937f8fcb2"
+    }
+  ],
   "references": {}
 }

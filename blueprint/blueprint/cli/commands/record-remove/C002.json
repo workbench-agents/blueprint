@@ -2,7 +2,7 @@
   "id": "C002.01",
   "title": "Nothing git does not hold is removed",
   "statement": "`record remove` refuses, as `not_allowed_now`, while the record's folder holds files that are untracked, changed or staged, and names them. A file only deleted does not count. Outside a working git repository it is `environment`.",
-  "why": "The removal rests on git holding what came before (D001); a file it does not hold would be lost for good.",
+  "why": "The removal rests on git holding what came before ([[D001]]); a file it does not hold would be lost for good.",
   "topic": "interface",
   "section": "failure"
 }

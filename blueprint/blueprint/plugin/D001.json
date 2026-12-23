@@ -2,6 +2,6 @@
   "id": "D001.01",
   "title": "The plugin is how Blueprint is distributed to Claude Code",
   "statement": "The plugin is the folder a user installs into Claude Code: its manifest, which names it and holds its one version, the hooks Claude Code runs, and what it carries to the user's machine, the CLI, the skills and later the agents.",
-  "why": "Blueprint is a Claude Code plugin (blueprint:D004). How it reaches Claude Code is a concern of its own: the CLI is an interface, and the plugin a way of distributing it, so each has its own record.",
+  "why": "Blueprint is a Claude Code plugin ([[blueprint:D004]]). How it reaches Claude Code is a concern of its own: the CLI is an interface, and the plugin a way of distributing it, so each has its own record.",
   "topic": "purpose"
 }

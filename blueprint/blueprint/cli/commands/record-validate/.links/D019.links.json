@@ -1,7 +1,67 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "start": 80,
+      "end": 130,
+      "name": "folder_issues, not_a_system, beside_top, duplicate",
+      "fingerprint": "285a6bac437675d2"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 35,
+      "end": 44,
+      "name": "test_a_file_that_is_no_part_of_the_record_is_a_structure_issue",
+      "fingerprint": "213be497205932a5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 57,
+      "end": 65,
+      "name": "test_a_folder_without_a_record_file_is_a_structure_issue_and_what_it_holds_is_not",
+      "fingerprint": "b5319eae2e94c355"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 68,
+      "end": 72,
+      "name": "test_a_linked_folder_is_a_structure_issue",
+      "fingerprint": "32bab9112daf433d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 75,
+      "end": 85,
+      "name": "test_a_dot_folder_that_holds_a_record_file_is_a_structure_issue",
+      "fingerprint": "c2eca86be79c0e67"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 88,
+      "end": 95,
+      "name": "test_a_record_that_holds_records_and_is_no_system_is_a_structure_issue",
+      "fingerprint": "d863371e60eb79f0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 105,
+      "end": 112,
+      "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record",
+      "fingerprint": "f3b615ac31e17b28"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 131,
+      "end": 140,
+      "name": "test_two_records_with_one_short_name_are_each_reported_and_the_name_is_refused",
+      "fingerprint": "fc559bece11229d4"
+    }
+  ],
+  "references": {
+    "record:D009": "D009.01"
+  }
 }

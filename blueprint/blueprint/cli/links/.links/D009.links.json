@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 12,
+      "end": 14,
+      "name": "LINKS_FOLDER, LINKS_SUFFIX, LINKS_FILE",
+      "fingerprint": "1f3fa24b4546b4d3"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "start": 21,
+      "end": 22,
+      "name": "links_file",
+      "fingerprint": "840c8ffdd6d98b62"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 584,
+      "end": 590,
+      "name": "test_a_created_decision_or_constraint_of_a_component_gets_a_planned_links_file_and_a_rejection_none",
+      "fingerprint": "435d56e43818aba8"
+    }
+  ],
   "references": {}
 }

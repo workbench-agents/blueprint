@@ -37,8 +37,8 @@ class RefusalError(Exception):
 
 # "ok" was the envelope's first name; it stays reserved so that no command brings it back as a field.
 ENVELOPE_KEYS = frozenset({"status", "ok", "error", "message", "hint", "next"})
-# The fields that say why a reply is partial: a partial reply has one of them, and an ok reply has neither.
-CAUSE_KEYS = frozenset({"faulty", "faulty_outline"})
+# The fields that say why a reply is partial: a partial reply has one of them, and an ok reply has none.
+CAUSE_KEYS = frozenset({"faulty", "faulty_outline", "faulty_links"})
 
 
 def check_fields(fields: dict[str, object]) -> None:

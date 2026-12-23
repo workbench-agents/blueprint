@@ -1,0 +1,7 @@
+{
+  "id": "C003.01",
+  "title": "A file renamed on a branch after linking is lost after a squash merge",
+  "statement": "A unit whose file was renamed on a branch after its links file was written reads as stale on the branch's squash commit, with the anchor lost, until it is linked again.",
+  "why": "The squash commit is the baseline ([[D008]]), and in it the file already has its new name, so git sees no rename. Linking again after a rename, before the merge, avoids it. A known limit, from the second review of #447.",
+  "topic": "data"
+}

@@ -2,6 +2,6 @@
   "id": "D016.01",
   "title": "A system's design seeds the records of its components",
   "statement": "A design session on a system creates the records of the components it decides on. A seeded record holds no unit of its own until its own design session, and may stay incomplete until then.",
-  "why": "A component is designed from the units of the records above it (D007), so its place in the tree exists before its design starts.",
+  "why": "A component is designed from the units of the records above it ([[D007]]), so its place in the tree exists before its design starts.",
   "topic": "scope"
 }

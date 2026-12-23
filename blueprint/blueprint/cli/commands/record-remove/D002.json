@@ -2,6 +2,6 @@
   "id": "D002.01",
   "title": "A record replaced by another leaves its lesson as a rejected approach",
   "statement": "When a record is removed because another record replaces it, as when records are merged or split, the lesson worth keeping is written first as a rejected approach in the record that replaces it. The new record names no record it came from.",
-  "why": "A rejected approach already holds the lesson of a removed decision (blueprint:D016); the user's decision, #78.",
+  "why": "A rejected approach already holds the lesson of a removed decision ([[blueprint:D016]]); the user's decision, #78.",
   "topic": "purpose"
 }

@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 49,
+      "end": 51,
+      "name": "main: the exit status",
+      "fingerprint": "2b2a2b09ea36b4e7"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 43,
+      "end": 46,
+      "name": "test_a_refusal_exits_with_1",
+      "fingerprint": "678abd8b9edc10b1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_reply.py",
+      "start": 34,
+      "end": 43,
+      "name": "test_a_partial_reply_is_the_fields_with_a_hint_and_exits_zero",
+      "fingerprint": "94365c1acf0c59e7"
+    },
+    {
+      "file": "tests/plugin/cli/test_run.py",
+      "start": 26,
+      "end": 32,
+      "name": "test_run_exits_with_the_status_of_the_reply",
+      "fingerprint": "463e31355850cea8"
+    }
+  ],
   "references": {}
 }

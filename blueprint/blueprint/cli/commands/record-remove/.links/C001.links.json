@@ -1,7 +1,33 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "start": 15,
+      "end": 49,
+      "name": "references_to, referred_to",
+      "fingerprint": "91f6ee39c10d8339"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "start": 75,
+      "end": 78,
+      "name": "remove: references",
+      "fingerprint": "03d6257eff3297b2"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 285,
+      "end": 301,
+      "name": "test_remove_refuses_a_record_another_record_refers_to",
+      "fingerprint": "c4dac5145245972e"
+    }
+  ],
+  "references": {
+    "links:D012": "D012.01",
+    "unit:C003": "C003.01"
+  }
 }

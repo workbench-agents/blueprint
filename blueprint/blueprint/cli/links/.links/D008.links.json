@@ -1,7 +1,39 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 83,
+      "end": 93,
+      "name": "renamer",
+      "fingerprint": "1eb34cc1672d1e86"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/history.py",
+      "start": 40,
+      "end": 45,
+      "name": "last_written",
+      "fingerprint": "57e568c0b7a72eca"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 336,
+      "end": 339,
+      "name": "test_a_renamed_file_moves_its_anchor_and_the_unit_stays_intact",
+      "fingerprint": "7dc2b508edc149a2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 397,
+      "end": 410,
+      "name": "test_a_file_renamed_after_its_links_file_was_merged_in_is_found",
+      "fingerprint": "446be39c04462d97"
+    }
+  ],
+  "references": {
+    "links:C003": "C003.01"
+  }
 }

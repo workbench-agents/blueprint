@@ -1,0 +1,67 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "start": 120,
+      "end": 146,
+      "name": "revisions",
+      "fingerprint": "a0fd6ec7a9653d4d"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 271,
+      "end": 291,
+      "name": "linkable",
+      "fingerprint": "3d6237de8bd057f5"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 314,
+      "end": 320,
+      "name": "link: the cited units",
+      "fingerprint": "f0473e284315489f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1030,
+      "end": 1034,
+      "name": "test_a_faulty_unit_is_repaired_before_it_is_linked",
+      "fingerprint": "57cbd3ac09e42dcf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1043,
+      "end": 1050,
+      "name": "test_a_cited_unit_whose_id_cannot_be_read_is_repaired_by_hand_first",
+      "fingerprint": "320484e21a078890"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1053,
+      "end": 1058,
+      "name": "test_a_faulty_cited_unit_whose_id_is_read_is_kept_at_that_revision",
+      "fingerprint": "cd2f780568c8cadb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1061,
+      "end": 1076,
+      "name": "test_a_citation_of_no_unit_is_fixed_by_revising_the_unit_and_then_it_links",
+      "fingerprint": "4b5682953b3a6a77"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1079,
+      "end": 1088,
+      "name": "test_a_citation_of_a_short_name_two_records_share_is_left_to_the_user",
+      "fingerprint": "24081327d218c71e"
+    }
+  ],
+  "references": {
+    "links:D012": "D012.01"
+  }
+}

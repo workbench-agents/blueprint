@@ -1,7 +1,7 @@
 {
   "id": "D009.01",
   "title": "The verb is validate",
-  "statement": "The command is `record validate`. The word check is kept for the stale check of code against a record (links:D020) and for the check of a pull request.",
+  "statement": "The command is `record validate`. The word check is kept for the stale check of code against a record ([[links:D020]]) and for the check of a pull request.",
   "why": "Two things with one name would be confused.",
   "topic": "interface"
 }

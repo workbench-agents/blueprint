@@ -1,7 +1,7 @@
 {
   "id": "D010.01",
-  "title": "The stale check also runs before a commit and a push, as a warning",
-  "statement": "A Claude Code hook in the plugin runs the stale check before the agent commits and before it pushes, and only warns.",
-  "why": "The agent then hears of a stale unit in the session and at the commit that made it stale. The plugin cannot install git hooks in a user's clone; the hook was delegated (U4).",
+  "title": "The stale check also runs after a commit and a push, as a warning",
+  "statement": "A Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes, and only warns.",
+  "why": "The agent then hears of a stale unit in the session and at the commit that made it stale, before the push. Claude Code hands over a hook's note with the command's result, so a check before the command warns no sooner. The plugin cannot install git hooks in a user's clone; the hook was delegated (U4).",
   "topic": "conventions"
 }

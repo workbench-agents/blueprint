@@ -1,7 +1,46 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "start": 67,
+      "end": 75,
+      "name": "link_fix",
+      "fingerprint": "52dcc10dafdf01e1"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 208,
+      "end": 215,
+      "name": "faulty_links",
+      "fingerprint": "f706279078fa9bfd"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 328,
+      "end": 332,
+      "name": "link: the file written",
+      "fingerprint": "dc7204fef25e3307"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1123,
+      "end": 1130,
+      "name": "test_link_writes_a_links_file_that_is_missing_or_faulty",
+      "fingerprint": "2e04f18c90339ec0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1133,
+      "end": 1138,
+      "name": "test_a_faulty_links_file_is_reported_with_unit_link_as_its_fix",
+      "fingerprint": "51c7d649d5448ebe"
+    }
+  ],
+  "references": {
+    "links:C001": "C001.01"
+  }
 }

@@ -8,7 +8,7 @@ Blueprint beside four well-known tools for spec-driven development, as their own
 | --- | --- | --- |
 | **The record's format** | The CLI stores units and records, and refuses a unit that does not fit. It reports the topics a record has not covered. No model is involved. | No change |
 | **Code against the record** | Nothing: Blueprint holds no code to its record yet. | The CLI keeps the links from each unit to its code and tests, and marks a unit stale when its code, a test, the unit itself or a unit it cites changes. Sync judges each unit the check reports, and writing and verifying the code is left to the user's own workflow. |
-| **Sync after a change** | Nothing. | Just before the merge, judges each unit the CLI's check reports stale and brings the record up to date, raising with the user what it is unsure of. Designed; its build is planned in [#211](https://github.com/dima-lurie/blueprint/issues/211). |
+| **Sync after a change** | Nothing. | Just before the merge, judges each unit the CLI's check reports stale and brings the record up to date, raising with the user what it is unsure of. Designed; its build is planned in [#211](https://github.com/workbench-agents/blueprint/issues/211). |
 
 ### The four tools
 

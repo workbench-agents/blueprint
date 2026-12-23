@@ -1,7 +1,51 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 231,
+      "end": 239,
+      "name": "revise: an id that cannot be read",
+      "fingerprint": "725027642d5d2bc9"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "start": 21,
+      "end": 34,
+      "name": "Repair, revise_fix, by_hand_fix",
+      "fingerprint": "087d111bdb460a92"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "start": 76,
+      "end": 81,
+      "name": "Units.repair",
+      "fingerprint": "75bfb22034844968"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 297,
+      "end": 312,
+      "name": "test_revise_repairs_each_of_several_faulty_units_and_keeps_its_id",
+      "fingerprint": "35371d66cfaebf4f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 315,
+      "end": 323,
+      "name": "test_a_faulty_unit_whose_id_cannot_be_read_is_not_revised",
+      "fingerprint": "427327631e05b131"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "start": 70,
+      "end": 97,
+      "name": "test_a_faulty_unit_comes_with_what_its_file_holds_and_how_to_repair_it",
+      "fingerprint": "a4c8a9974a9b45b5"
+    }
+  ],
   "references": {}
 }

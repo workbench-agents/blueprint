@@ -1,7 +1,7 @@
 {
   "id": "D011.01",
   "title": "The agent chooses an anchor's lines, and the CLI checks and writes them",
-  "statement": "The agent gives each anchor's and proof's file, lines and optional name. The CLI refuses a file git does not track, or lines the file does not have or that are empty, takes the fingerprints, sets the state and revisions, and writes the file. Nothing else writes it.",
+  "statement": "The agent gives each anchor's and proof's file, lines and optional name. The CLI refuses a file git does not track, or lines the file does not have or that are all empty, takes the fingerprints, sets the state and revisions, and writes the file. Nothing else writes it.",
   "why": "An anchor must be real code and not a guess. Where its lines begin and end is judgement, to be measured against other ways of choosing them. Refusing empty lines was delegated (U4).",
   "topic": "data"
 }

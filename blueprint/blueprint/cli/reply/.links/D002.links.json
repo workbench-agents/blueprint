@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/index.py",
+      "start": 15,
+      "end": 16,
+      "name": "next_actions",
+      "fingerprint": "8b971c47113ef01f"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 9,
+      "end": 22,
+      "name": "dispatch",
+      "fingerprint": "f6b66e339a6d66cc"
+    },
+    {
+      "file": "plugin/cli/blueprint/status/commands.py",
+      "start": 31,
+      "end": 33,
+      "name": "status show",
+      "fingerprint": "abc43823fc66fbfe"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "start": 70,
+      "end": 72,
+      "name": "test_every_reply_names_every_command_as_next",
+      "fingerprint": "6033f8f50ff7b94a"
+    }
+  ],
   "references": {}
 }

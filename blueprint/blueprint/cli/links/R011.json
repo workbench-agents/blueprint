@@ -1,0 +1,7 @@
+{
+  "id": "R011.01",
+  "title": "Moving a range through git diff's hunks",
+  "statement": "The stale check would move each range through the hunks of git diff from the baseline, as above, below or inside it.",
+  "why": "A squash merge lands a links file with code its branch moved later, so the diff from that commit is empty and the range is left where it was; and where git places a hunk among equal lines turned on settings of the user's. It was built and then dropped in #447.",
+  "of": "D006"
+}

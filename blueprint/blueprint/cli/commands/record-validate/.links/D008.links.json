@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 52,
+      "end": 60,
+      "name": "newer",
+      "fingerprint": "6ccfb42b1904e2ce"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 77,
+      "end": 81,
+      "name": "read_record: a newer file",
+      "fingerprint": "76c4dfdeba32db18"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 292,
+      "end": 297,
+      "name": "test_a_record_from_a_newer_blueprint_fails_the_call",
+      "fingerprint": "aa4d37db0cfe06cb"
+    }
+  ],
   "references": {}
 }

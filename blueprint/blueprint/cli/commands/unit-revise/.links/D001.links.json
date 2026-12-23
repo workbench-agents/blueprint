@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 216,
+      "end": 247,
+      "name": "revise",
+      "fingerprint": "29243ddd61c1664e"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 178,
+      "end": 188,
+      "name": "test_revise_overwrites_the_unit_and_keeps_its_id",
+      "fingerprint": "b7ba482c6b80c433"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 191,
+      "end": 199,
+      "name": "test_revising_twice_changes_nothing",
+      "fingerprint": "0cae3f380742e419"
+    }
+  ],
   "references": {}
 }

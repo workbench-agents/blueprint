@@ -1,7 +1,23 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 89,
+      "end": 114,
+      "name": "NewUnit.topic, NewUnit.section",
+      "fingerprint": "9ec81904efc1647b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "start": 91,
+      "end": 94,
+      "name": "test_a_section_without_its_topic_is_refused",
+      "fingerprint": "17aa3317571a8891"
+    }
+  ],
   "references": {}
 }

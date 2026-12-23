@@ -2,6 +2,6 @@
   "id": "R006.01",
   "title": "The links inside the unit's own file",
   "statement": "The anchors, proofs and state would sit in a section of the unit's own file.",
-  "why": "File paths would enter the unit (blueprint:D012), every code change would touch unit files, and an unchanged section is as invisible to git as an unchanged file.",
+  "why": "File paths would enter the unit ([[blueprint:D012]]), every code change would touch unit files, and an unchanged section is as invisible to git as an unchanged file.",
   "of": "D001"
 }

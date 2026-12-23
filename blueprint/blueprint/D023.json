@@ -1,8 +1,8 @@
 {
   "id": "D023.01",
   "title": "A record's state is computed from its units",
-  "statement": "A record stores no status. Its state is computed from its units' (D026): planned while every unit is planned, built when every unit is verified or declared unproven, partly built otherwise, given with the counts. A system's state is computed from the records beneath it.",
-  "why": "The unit is the atomic source of truth for a decision, so whether it is built is said by the unit. A system's units are implemented by no code directly (D018), so its state comes from what does implement them.",
+  "statement": "A record stores no status. Its state is computed from its units' ([[D026]]): planned while every unit is planned, built when every unit is verified or declared unproven, partly built otherwise, given with the counts. A system's state is computed from the records beneath it.",
+  "why": "The unit is the atomic source of truth for a decision, so whether it is built is said by the unit. A system's units are implemented by no code directly ([[D018]]), so its state comes from what does implement them.",
   "topic": "conventions",
   "section": "lifecycle"
 }

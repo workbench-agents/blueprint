@@ -1,7 +1,23 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 216,
+      "end": 221,
+      "name": "validate: one list",
+      "fingerprint": "029650729adf5793"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 239,
+      "end": 255,
+      "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order",
+      "fingerprint": "a2a18c94b4c28bce"
+    }
+  ],
   "references": {}
 }

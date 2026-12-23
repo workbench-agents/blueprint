@@ -1,7 +1,7 @@
 {
   "id": "D002.01",
   "title": "Sync judges what the stale check reports, and writes through the CLI",
-  "statement": "Finding what changed is the CLI's stale check (links:D020): fingerprints, anchors, revisions and the revisions of cited units. Sync judges only the units it reports stale, and every change it makes to a unit or a links file goes through the CLI.",
-  "why": "What moved can be computed the same way on every machine; what it means takes judgement, which is the lifecycle's, and keeping the books is the CLI's (lifecycle:D002).",
+  "statement": "Finding what changed is the CLI's stale check ([[links:D020]]): fingerprints, anchors, revisions and the revisions of cited units. Sync judges only the units it reports stale, and every change it makes to a unit or a links file goes through the CLI.",
+  "why": "What moved can be computed the same way on every machine; what it means takes judgement, which is the lifecycle's, and keeping the books is the CLI's ([[lifecycle:D002]]).",
   "topic": "scope"
 }

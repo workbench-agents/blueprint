@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 24,
+      "end": 34,
+      "name": "IssueKind",
+      "fingerprint": "b52b80ed3aca4f50"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

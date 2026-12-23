@@ -1,0 +1,7 @@
+{
+  "id": "D011.01",
+  "title": "A unit cites another with a wikilink, checked on every write",
+  "statement": "A unit cites another in its statement or why as `[[D003]]` in its own record and `[[auth:D003]]` from another. Create and revise refuse a link that names no unit or the unit itself, or is malformed. A link in backticks is an example and is not read.",
+  "why": "A mistyped citation is refused by the call that made it ([[D007]]). Citations are read from the prose when needed, so nothing kept beside it drifts. The user's decision, #304; one spelling and backticks were delegated (U4).",
+  "topic": "interface"
+}

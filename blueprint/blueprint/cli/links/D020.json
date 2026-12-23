@@ -2,6 +2,6 @@
   "id": "D020.01",
   "title": "The stale check is the command links check",
   "statement": "The command `links check` computes, for every unit with a links file, whether it is stale and why, and each record's spread of states. It is the stale check, apart from the check of a pull request, which validates the records.",
-  "why": "A command the agent and CI call by name gives one answer in both places. The word check stays with code against a record (record-validate:D009), which this command is.",
+  "why": "A command the agent and CI call by name gives one answer in both places. The word check stays with code against a record ([[record-validate:D009]]), which this command is.",
   "topic": "data"
 }

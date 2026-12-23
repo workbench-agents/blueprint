@@ -1,0 +1,23 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/history.py",
+      "start": 40,
+      "end": 45,
+      "name": "last_written",
+      "fingerprint": "57e568c0b7a72eca"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 397,
+      "end": 410,
+      "name": "test_a_file_renamed_after_its_links_file_was_merged_in_is_found",
+      "fingerprint": "446be39c04462d97"
+    }
+  ],
+  "references": {}
+}

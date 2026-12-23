@@ -1,0 +1,40 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/reply.py",
+      "start": 40,
+      "end": 41,
+      "name": "CAUSE_KEYS",
+      "fingerprint": "5693878249472ef2"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "start": 67,
+      "end": 75,
+      "name": "link_fix",
+      "fingerprint": "52dcc10dafdf01e1"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/faults.py",
+      "start": 47,
+      "end": 53,
+      "name": "answered: faulty_links",
+      "fingerprint": "cda0d2adb8771a46"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 344,
+      "end": 357,
+      "name": "test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired",
+      "fingerprint": "2227e899d16d171f"
+    }
+  ],
+  "references": {
+    "cli:D008": "D008.01",
+    "links:D025": "D025.01"
+  }
+}

@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 57,
+      "end": 77,
+      "name": "chosen_types, schema",
+      "fingerprint": "725dea625a28ad8a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 163,
+      "end": 168,
+      "name": "test_the_schema_lists_every_type_with_its_description_alone",
+      "fingerprint": "b23eb67b99289181"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 171,
+      "end": 179,
+      "name": "test_type_adds_the_topics_and_sections_of_the_types_named_only",
+      "fingerprint": "03a6a39bff4c3207"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 182,
+      "end": 188,
+      "name": "test_an_unknown_type_is_refused_with_the_types",
+      "fingerprint": "74428e71e231bd46"
+    }
+  ],
   "references": {}
 }

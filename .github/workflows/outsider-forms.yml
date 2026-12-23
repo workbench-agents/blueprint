@@ -1,9 +1,9 @@
-# caliper 0.6.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.11.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # GitHub cannot limit an issue form to some people, so anyone can pick any form. An outsider comes in through Proposal
-# or Bug report, the two forms open to anyone (CONTRIBUTING.md, issues dima-lurie/blueprint#136, dima-lurie/blueprint#286); every other form is the
-# maintainer's, whichever forms a repo adds (dima-lurie/blueprint#343). When someone who is not a collaborator opens an issue through a
+# or Bug report, the two forms open to anyone (CONTRIBUTING.md, issues workbench-agents/blueprint#136, workbench-agents/blueprint#286); every other form is the
+# maintainer's, whichever forms a repo adds (workbench-agents/blueprint#343). When someone who is not a collaborator opens an issue through a
 # form other than those two (it has labels, but neither of theirs), this explains why, labels it a proposal in place
-# of the labels it had, and closes it (issue dima-lurie/blueprint#295). An issue with no label, opened without a form, is left alone.
+# of the labels it had, and closes it (issue workbench-agents/blueprint#295). An issue with no label, opened without a form, is left alone.
 # A repo needs the labels proposal and bug for its two open forms. Nothing from the issue reaches the shell: only
 # its number and labels.
 name: Outsider forms

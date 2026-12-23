@@ -2,7 +2,7 @@
   "id": "D026.01",
   "title": "The life of a unit's implementation: planned, implemented, verified, stale",
   "statement": "A unit is planned until it is linked, by attaching anchors, at least one, and proofs; it is then implemented. It is verified when a verifier confirms that its proofs test the claim, recorded through the CLI. It is stale when the anchored code, a proof, the unit or a unit it cites changes.",
-  "why": "A change to the code, to a test or to the unit puts the implementation back in question. Who links and verifies is the code workflow's choice (D003); the CLI keeps the states, so a verified unit is never out of date without saying so.",
+  "why": "A change to the code, to a test or to the unit puts the implementation back in question. Who links and verifies is the code workflow's choice ([[D003]]); the CLI keeps the states, so a verified unit is never out of date without saying so.",
   "topic": "conventions",
   "section": "proofs"
 }

@@ -1,0 +1,8 @@
+{
+  "id": "D029.01",
+  "title": "A unit is linked only when it and the units it cites can be read",
+  "statement": "`unit link` refuses a unit whose own file is faulty, or that cites a unit it cannot read: one missing, one whose id cannot be read, or one of a short name two records share. Each refusal names the fix for its cause.",
+  "why": "The links file keeps the unit's revision and those of the units it cites ([[D012]]), so neither can be guessed. This was delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

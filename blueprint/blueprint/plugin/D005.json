@@ -2,6 +2,6 @@
   "id": "D005.01",
   "title": "Each session start warns when what Blueprint needs is missing",
   "statement": "At the start of every session, a resumed, cleared or forked one included, the plugin checks that uv and git are installed and that the system is macOS or Linux. When one is not, it shows the user one note with a fix for each, and tells Claude the same; when all hold, it says nothing. The check never fails the session.",
-  "why": "Without uv the blueprint command cannot run, and without git a pinned release cannot be fetched (D008); the failure would come later, with less to go on. A note only when something is wrong keeps a healthy session quiet.",
+  "why": "Without uv the blueprint command cannot run, and without git a pinned release cannot be fetched ([[D008]]); the failure would come later, with less to go on. A note only when something is wrong keeps a healthy session quiet.",
   "topic": "interface"
 }

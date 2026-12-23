@@ -1,7 +1,53 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 84,
+      "end": 102,
+      "name": "since",
+      "fingerprint": "66325eb287b444da"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/history.py",
+      "start": 65,
+      "end": 78,
+      "name": "dirty",
+      "fingerprint": "ae4040b2067991e9"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 505,
+      "end": 512,
+      "name": "test_a_stale_unit_names_its_baseline_and_none_of_its_files_when_the_change_is_committed",
+      "fingerprint": "92a61fb3a71df05c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 515,
+      "end": 518,
+      "name": "test_a_stale_unit_names_its_files_with_a_change_not_committed_yet",
+      "fingerprint": "a5a39683667d61a0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 521,
+      "end": 527,
+      "name": "test_a_unit_whose_links_file_is_not_committed_names_the_commit_that_last_wrote_it",
+      "fingerprint": "e2142c46e2b34fdd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 530,
+      "end": 535,
+      "name": "test_a_cited_unit_revised_but_not_committed_is_named_by_its_file",
+      "fingerprint": "d8636db6c5dde7e8"
+    }
+  ],
+  "references": {
+    "lifecycle:D010": "D010.01"
+  }
 }

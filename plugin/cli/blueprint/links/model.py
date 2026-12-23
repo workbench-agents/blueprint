@@ -1,7 +1,7 @@
 import re
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from blueprint.record.model import SHORT_NAME_PATTERN
 from blueprint.shared.described import DescribedEnum
@@ -23,15 +23,17 @@ class UnitState(DescribedEnum):
     VERIFIED = "verified", "A verifier confirmed that the proofs test the unit's claim."
 
 
-class Place(BaseModel):
-    # An anchor or a proof: lines from 1, both ends included, and a path from the repository root (links:D015).
+class NewPlace(BaseModel):
+    # An anchor or a proof as the agent gives it: lines from 1, both ends included, and a path from the repository
+    # root (links:D015).
     model_config = ConfigDict(extra="forbid")
 
-    file: str
-    start: Annotated[int, Field(ge=1)]
-    end: Annotated[int, Field(ge=1)]
-    name: Annotated[str, Field(min_length=1)] | None = None
-    fingerprint: Annotated[str, Field(pattern=FINGERPRINT_PATTERN)]
+    file: str = Field(description="The file, by its path from the repository root with /, as in src/auth/login.py.")
+    start: Annotated[int, Field(ge=1)] = Field(description="The first line, counted from 1.")
+    end: Annotated[int, Field(ge=1)] = Field(description="The last line, included: the same as start for one line.")
+    name: Annotated[str, Field(min_length=1)] | None = Field(
+        default=None, description="What the lines are, such as the function or the test they hold."
+    )
 
     @field_validator("file")
     @classmethod
@@ -43,11 +45,43 @@ class Place(BaseModel):
         return value
 
     @model_validator(mode="after")
-    def in_order(self) -> "Place":
+    def in_order(self) -> "NewPlace":
         if self.end < self.start:
             msg = "end comes before start"
             raise ValueError(msg)
         return self
+
+    @property
+    def key(self) -> tuple[str, int, int]:
+        return self.file, self.start, self.end
+
+
+class Place(NewPlace):
+    # As it is stored: with the fingerprint of its lines, taken when the unit was linked (links:D010).
+    fingerprint: Annotated[str, Field(pattern=FINGERPRINT_PATTERN)]
+
+
+def distinct(places: list[NewPlace]) -> list[NewPlace]:
+    seen: set[tuple[str, int, int]] = set()
+    for place in places:
+        if place.key in seen:
+            msg = f"{place.file} lines {place.start} to {place.end} are given twice"
+            raise ValueError(msg)
+        seen.add(place.key)
+    return places
+
+
+class NewLinks(BaseModel):
+    # What `unit link` takes: every anchor and proof of the unit, replacing those it had (links:D011).
+    model_config = ConfigDict(extra="forbid")
+
+    anchors: Annotated[list[NewPlace], Field(min_length=1), AfterValidator(distinct)] = Field(
+        description="The lines of code that carry out the unit's claim: one at least."
+    )
+    proofs: Annotated[list[NewPlace], AfterValidator(distinct)] = Field(
+        default_factory=list,
+        description="The lines of the tests that prove the claim. A unit with none is linked, and reported as a gap.",
+    )
 
 
 class LinksFile(BaseModel):
@@ -90,7 +124,7 @@ class LinksFile(BaseModel):
     def stored(self) -> dict[str, object]:
         # Keys in a fixed order and places sorted, so a rewrite changes only what changed (links:D019).
         def places(found: list[Place]) -> list[dict[str, object]]:
-            ordered = sorted(found, key=lambda place: (place.file, place.start, place.end))
+            ordered = sorted(found, key=lambda place: place.key)
             return [place.model_dump(exclude_none=True) for place in ordered]
 
         return {
@@ -99,6 +133,20 @@ class LinksFile(BaseModel):
             "anchors": places(self.anchors),
             "proofs": places(self.proofs),
             "references": dict(sorted(self.references.items())),
+        }
+
+    def shown(self) -> dict[str, object]:
+        # What `record show --links` returns: where the unit is carried out, with no fingerprint and no reference,
+        # which only the stale check reads (record-show:D014). A place is as `unit link` takes it.
+        def places(found: list[Place]) -> list[dict[str, object]]:
+            ordered = sorted(found, key=lambda place: place.key)
+            return [place.model_dump(exclude={"fingerprint"}, exclude_none=True) for place in ordered]
+
+        return {
+            "state": self.state.value,
+            "revision": self.revision,
+            "anchors": places(self.anchors),
+            "proofs": places(self.proofs),
         }
 
 

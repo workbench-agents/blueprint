@@ -1,7 +1,32 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
+      "start": 10,
+      "end": 41,
+      "name": "setup",
+      "fingerprint": "b08f65180d454d97"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "start": 32,
+      "end": 43,
+      "name": "test_a_repeat_changes_nothing",
+      "fingerprint": "de702ecb4205e6b1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "start": 89,
+      "end": 94,
+      "name": "test_unexpected_arguments_are_invalid_input",
+      "fingerprint": "b9b86bc410ab67ad"
+    }
+  ],
+  "references": {
+    "commands:D016": "D016.01"
+  }
 }

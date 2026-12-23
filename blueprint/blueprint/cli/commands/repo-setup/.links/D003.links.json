@@ -1,7 +1,32 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
+      "start": 26,
+      "end": 40,
+      "name": "setup: a pin it does not write",
+      "fingerprint": "5e1a4368126e0776"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "start": 46,
+      "end": 56,
+      "name": "test_a_pin_to_another_release_is_a_conflict_and_is_kept",
+      "fingerprint": "57c78f5d5f0f9ae4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "start": 59,
+      "end": 76,
+      "name": "test_a_pin_file_that_cannot_be_read_is_an_environment_error",
+      "fingerprint": "14cd9ca24e34740b"
+    }
+  ],
+  "references": {
+    "plugin:D009": "D009.01"
+  }
 }

@@ -1,7 +1,36 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 96,
+      "end": 104,
+      "fingerprint": "581057ec895fd3a2"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 134,
+      "end": 143,
+      "name": "test_a_newer_revision_of_a_cited_unit_makes_it_stale",
+      "fingerprint": "6777ca212818a050"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 196,
+      "end": 201,
+      "name": "test_a_cited_unit_that_is_gone_counts_as_revised",
+      "fingerprint": "e381a6ca131ac6de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 230,
+      "end": 240,
+      "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised",
+      "fingerprint": "568ff9e5001c8589"
+    }
+  ],
   "references": {}
 }

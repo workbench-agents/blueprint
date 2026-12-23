@@ -1,7 +1,7 @@
 {
   "id": "C003.01",
   "title": "A unit is not removed while it is referenced",
-  "statement": "The CLI refuses to remove a unit while a unit left behind names it in `of`, or a unit or links file anywhere in the tree names it, as in `auth:D003`. A unit removed in the same call does not count.",
+  "statement": "The CLI refuses to remove a unit while a unit left behind names it in `of`, a unit anywhere in the tree links to it, as in `[[auth:D003]]`, or a links file names it in its references. A unit removed in the same call does not count.",
   "why": "A reference would otherwise point at a unit that is gone; removing several together lets a unit go with the ones that belong to it.",
   "of": "D008"
 }

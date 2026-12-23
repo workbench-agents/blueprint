@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/outline/store.py",
+      "start": 26,
+      "end": 45,
+      "name": "read_outline, places_of",
+      "fingerprint": "47d78faafe980b63"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 153,
+      "end": 171,
+      "name": "show: the outline and the coverage",
+      "fingerprint": "c51021cb1d63ae95"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_store.py",
+      "start": 31,
+      "end": 37,
+      "name": "test_an_outline_file_that_fits_the_model_but_not_the_types_is_faulty",
+      "fingerprint": "d2d7bf2b4d1674f6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "start": 147,
+      "end": 173,
+      "name": "test_a_faulty_outline_is_reported_and_the_outline_is_the_one_the_types_give",
+      "fingerprint": "85b9ed4c91e15b6b"
+    }
+  ],
   "references": {}
 }

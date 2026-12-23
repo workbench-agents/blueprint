@@ -1,0 +1,7 @@
+{
+  "id": "D025.01",
+  "title": "A link that names no unit is a reference issue",
+  "statement": "A link in a unit's statement or why that names no unit, names its own record, is the unit itself or is malformed, and a link in a title, are issues of the kind `reference`, on the unit that holds the link.",
+  "why": "The checks of `unit create` and `unit revise` find a link that a hand edit, a merge or a removed unit broke after it was written ([[unit:D003]]).",
+  "of": "D005"
+}

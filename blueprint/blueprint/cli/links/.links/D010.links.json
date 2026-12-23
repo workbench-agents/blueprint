@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "start": 73,
+      "end": 79,
+      "name": "taken",
+      "fingerprint": "c14c89cf10ca8234"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 59,
+      "end": 61,
+      "name": "Place",
+      "fingerprint": "7caeee4e592f8f86"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 937,
+      "end": 942,
+      "name": "test_a_changed_line_gives_another_fingerprint",
+      "fingerprint": "b8ebc5dda1afd3bd"
+    }
+  ],
   "references": {}
 }

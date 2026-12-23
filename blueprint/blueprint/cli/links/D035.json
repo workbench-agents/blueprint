@@ -1,0 +1,7 @@
+{
+  "id": "D035.01",
+  "title": "A links file not yet committed takes the commit that last wrote it, if any",
+  "statement": "A unit whose links file git does not hold as it is, changed, staged or new, takes as its baseline the commit that last wrote the file, and one that no commit holds has none, so a file of its that is gone is lost.",
+  "why": "A rename staged since that commit is still named by git from it. This was delegated (U4), from the second review of #447.",
+  "of": "D008"
+}

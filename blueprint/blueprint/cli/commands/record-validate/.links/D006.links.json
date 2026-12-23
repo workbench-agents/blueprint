@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 216,
+      "end": 216,
+      "name": "validate: structure",
+      "fingerprint": "d49f3f7c21611a1d"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 96,
+      "end": 119,
+      "name": "of_issues",
+      "fingerprint": "cad0f76ac39e4242"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

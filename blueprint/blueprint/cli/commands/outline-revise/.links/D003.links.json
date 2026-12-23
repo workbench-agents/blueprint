@@ -1,7 +1,65 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "start": 46,
+      "end": 99,
+      "name": "held_marks, held_sections",
+      "fingerprint": "cdc49f4b3375330a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 84,
+      "end": 103,
+      "name": "test_a_mark_on_a_place_that_has_units_is_a_conflict",
+      "fingerprint": "0f0c1995f39b3691"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 106,
+      "end": 118,
+      "name": "test_a_declared_section_that_has_units_cannot_be_left_out",
+      "fingerprint": "fa3e0d47464b5a03"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 131,
+      "end": 135,
+      "name": "test_a_unit_already_out_of_place_does_not_block_the_outline",
+      "fingerprint": "f288b06ae574f9a6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 155,
+      "end": 163,
+      "name": "test_a_unit_already_in_a_marked_place_does_not_block_keeping_the_mark",
+      "fingerprint": "8acf6c1f30f8b113"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 166,
+      "end": 170,
+      "name": "test_a_mark_the_outline_adds_is_held_to_a_unit_already_there",
+      "fingerprint": "73fc86eb34454a4b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 186,
+      "end": 204,
+      "name": "test_a_unit_whose_place_is_not_in_the_outline_does_not_block_it",
+      "fingerprint": "4b8a265c729f2d89"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 248,
+      "end": 264,
+      "name": "test_a_changed_mark_is_held_only_to_the_units_it_newly_covers",
+      "fingerprint": "8f51646db5464f64"
+    }
+  ],
   "references": {}
 }

@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "start": 39,
+      "end": 70,
+      "name": "faulty_lines, gaps, outline_blocks",
+      "fingerprint": "aa3a25fb0c6cf346"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "start": 83,
+      "end": 87,
+      "name": "outline_text",
+      "fingerprint": "2bf66a2825bb809a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "start": 126,
+      "end": 135,
+      "name": "test_the_text_names_the_faulty_units_after_the_sound_ones",
+      "fingerprint": "d61ca4366a7a3729"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "start": 156,
+      "end": 200,
+      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last",
+      "fingerprint": "7ac526e2832a5d92"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "start": 219,
+      "end": 234,
+      "name": "test_misplaced_units_follow_those_with_no_topic_and_a_faulty_outline_is_named_first",
+      "fingerprint": "5520635daa19d20a"
+    }
+  ],
   "references": {}
 }

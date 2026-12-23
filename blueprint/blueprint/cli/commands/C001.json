@@ -1,7 +1,7 @@
 {
   "id": "C001.01",
   "title": "Any other form of argument is refused",
-  "statement": "`--name=value`, a short or abbreviated flag, an unknown flag, a repeated single-value flag and an extra argument are refused as `invalid_input`.",
+  "statement": "`--name=value`, a short or abbreviated flag, an unknown flag, a repeated single-value flag or switch and an extra argument are refused as `invalid_input`.",
   "why": "A form accepted in one place and refused in another is a second spelling.",
   "of": "D015"
 }

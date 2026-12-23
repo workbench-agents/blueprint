@@ -1,0 +1,32 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 20,
+      "end": 23,
+      "name": "UnitState",
+      "fingerprint": "c567666f07e1da73"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 321,
+      "end": 327,
+      "name": "link: implemented",
+      "fingerprint": "918cc7f5bb6713b5"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 854,
+      "end": 899,
+      "name": "test_link_marks_the_unit_implemented_with_its_revision_fingerprints_and_cited_revisions",
+      "fingerprint": "58e65b74ebd26012"
+    }
+  ],
+  "references": {
+    "blueprint:D026": "D026.01"
+  }
+}

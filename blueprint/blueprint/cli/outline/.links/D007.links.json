@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/tree.py",
+      "start": 24,
+      "end": 36,
+      "name": "trees",
+      "fingerprint": "3233b9ba8b00c44c"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 99,
+      "end": 105,
+      "name": "not_with_of",
+      "fingerprint": "fc4a830db3de200a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "start": 48,
+      "end": 58,
+      "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent",
+      "fingerprint": "6d6d95c360d063b7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "start": 97,
+      "end": 103,
+      "name": "test_a_unit_with_of_names_no_topic_since_it_sits_where_its_parent_does",
+      "fingerprint": "01051926e91bd181"
+    }
+  ],
   "references": {}
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Warns at the start of each session that this release of Blueprint is not usable yet; in a repository with Blueprint records, tells Claude that they change only through the blueprint command; warns when uv or git is missing or the system is not macOS or Linux; and in a repository pinned behind the newest Blueprint release, says so and tells Claude how to move it.",
+  "description": "Warns at the start of each session that this release of Blueprint is not usable yet; in a repository with Blueprint records, tells Claude, and each subagent, that they change only through the blueprint command; warns when uv or git is missing or the system is not macOS or Linux; and in a repository pinned behind the newest Blueprint release, says so and tells Claude how to move it; and after the agent commits or pushes, names the stale units to Claude.",
   "hooks": {
     "SessionStart": [
       {
@@ -19,7 +19,9 @@
           {
             "type": "command",
             "command": "${CLAUDE_PLUGIN_ROOT}/hooks/records-note.sh",
-            "args": [],
+            "args": [
+              "SessionStart"
+            ],
             "timeout": 10
           }
         ]
@@ -42,6 +44,52 @@
             "type": "command",
             "command": "${CLAUDE_PLUGIN_ROOT}/hooks/release-note.sh",
             "args": [],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/records-note.sh",
+            "args": [
+              "SubagentStart"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/stale-warning.sh",
+            "args": [
+              "PostToolUse"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/stale-warning.sh",
+            "args": [
+              "PostToolUseFailure"
+            ],
             "timeout": 10
           }
         ]

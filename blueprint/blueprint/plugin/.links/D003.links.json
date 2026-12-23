@@ -1,7 +1,39 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/records/SKILL.md",
+      "start": 1,
+      "end": 70,
+      "name": "the skill records",
+      "fingerprint": "e3dbcbed7db54980"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/skills/records/test_skill.py",
+      "start": 16,
+      "end": 21,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it",
+      "fingerprint": "042c47cdfd2dd483"
+    },
+    {
+      "file": "tests/plugin/skills/records/test_skill.py",
+      "start": 24,
+      "end": 27,
+      "name": "test_every_command_the_skill_names_exists",
+      "fingerprint": "0c430db7a7286bd8"
+    },
+    {
+      "file": "tests/plugin/skills/records/test_skill.py",
+      "start": 30,
+      "end": 33,
+      "name": "test_every_command_that_changes_a_record_is_in_the_skill",
+      "fingerprint": "d0f42481142b5aa1"
+    }
+  ],
+  "references": {
+    "commands:D009": "D009.01"
+  }
 }

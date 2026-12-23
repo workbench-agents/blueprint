@@ -2,6 +2,6 @@
   "id": "C002.01",
   "title": "A pinned run resolves dependencies afresh, and offline once fetched",
   "statement": "uvx cannot apply a release's uv.lock: a pinned run takes the newest pydantic within pyproject's range, from PyPI only. Once a release is in uv's cache it runs offline; the network is asked only when it is not.",
-  "why": "uvx installs a package by its requirements, not by a project's lock; a known limit, accepted (delegated, U4). The bundled run keeps its lock (commands:D013). uv rechecks an index every few minutes, so offline goes first.",
+  "why": "uvx installs a package by its requirements, not by a project's lock; a known limit, accepted (delegated, U4). The bundled run keeps its lock ([[commands:D013]]). uv rechecks an index every few minutes, so offline goes first.",
   "topic": "interface"
 }

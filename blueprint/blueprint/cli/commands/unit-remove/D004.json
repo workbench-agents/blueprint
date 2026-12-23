@@ -1,7 +1,7 @@
 {
   "id": "D004.01",
   "title": "unit remove is all or nothing, under the record's lock",
-  "statement": "`unit remove` checks every unit before it removes any, under the record's own lock, and removes them through the step `record remove` uses (record-remove:D006). It refuses, as `not_allowed_now`, files git does not hold, as `record remove` does (record-remove:C002).",
+  "statement": "`unit remove` checks every unit before it removes any, under the record's own lock, and removes them through the step `record remove` uses ([[record-remove:D006]]). It refuses, as `not_allowed_now`, files git does not hold, as `record remove` does ([[record-remove:C002]]).",
   "why": "A call that removed some units and refused the rest would leave the record halfway, with no command to finish it.",
   "topic": "interface",
   "section": "failure"

@@ -9,9 +9,9 @@ SYSTEM_PATH = "/usr/bin:/bin"
 STARTUP = json.dumps({"session_id": "s", "hook_event_name": "SessionStart", "source": "startup"})
 
 
-def note(folder: Path) -> str:
+def note(folder: Path, *args: str) -> str:
     result = subprocess.run(
-        [HOOK],
+        [HOOK, *args],
         check=False,
         cwd=folder,
         env={"PATH": SYSTEM_PATH},
@@ -71,3 +71,9 @@ def test_records_of_an_enclosing_repository_do_not_count_for_a_nested_one(tmp_pa
     nested = repo_with_records(tmp_path) / "vendor" / "lib"
     (nested / ".git").mkdir(parents=True)
     assert not note(nested)
+
+
+def test_a_subagent_gets_the_note_under_its_own_event(tmp_path):
+    output = json.loads(note(repo_with_records(tmp_path), "SubagentStart"))["hookSpecificOutput"]
+    assert output["hookEventName"] == "SubagentStart"
+    assert "change only through the blueprint command" in output["additionalContext"]

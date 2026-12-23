@@ -2,6 +2,6 @@
   "id": "D013.01",
   "title": "The CLI's dependencies are a uv project, locked, in the user's cache",
   "statement": "`plugin/cli` is a uv project: `pyproject.toml` lists pydantic and `uv.lock` pins it with hashes. The launcher runs the bundled CLI with `--locked` and keeps the environment in the user's cache, one per lock, never in the plugin's folder.",
-  "why": "Every user of the bundled CLI runs the versions the tests ran (a pinned release cannot, plugin:C002), and Dependabot can update a uv.lock. The plugin's folder may be read-only. Keying by the lock was delegated (U4).",
+  "why": "Every user of the bundled CLI runs the versions the tests ran (a pinned release cannot, [[plugin:C002]]), and Dependabot can update a uv.lock. The plugin's folder may be read-only. Keying by the lock was delegated (U4).",
   "of": "D007"
 }

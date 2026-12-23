@@ -1,0 +1,32 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "start": 14,
+      "end": 15,
+      "name": "LINKED_FIELDS",
+      "fingerprint": "49675eca741d67d1"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "start": 68,
+      "end": 81,
+      "name": "problems: title and own record",
+      "fingerprint": "837610a89a9069ba"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 758,
+      "end": 783,
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written",
+      "fingerprint": "0bab8ddcf948cc97"
+    }
+  ],
+  "references": {
+    "unit:D009": "D009.01"
+  }
+}

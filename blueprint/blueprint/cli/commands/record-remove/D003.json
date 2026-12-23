@@ -2,7 +2,7 @@
   "id": "D003.01",
   "title": "record remove takes the record by short name, and nothing else",
   "statement": "`record remove` takes one positional argument, the record's short name, and no flag or standard input. A short name no record holds is `not_found`, so a repeat removes nothing.",
-  "why": "A record is named the same way by every command, and a repeat never acts twice (commands:D016).",
+  "why": "A record is named the same way by every command, and a repeat never acts twice ([[commands:D016]]).",
   "topic": "interface",
   "section": "input"
 }

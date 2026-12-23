@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 189,
+      "end": 189,
+      "name": "validate_all: every folder",
+      "fingerprint": "c364a64da21be703"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 283,
+      "end": 291,
+      "name": "issues_of: a name that is no short name",
+      "fingerprint": "ea788e474b0c3e9b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 283,
+      "end": 289,
+      "name": "test_a_record_folder_whose_name_is_no_short_name_is_invalid_in_the_summary",
+      "fingerprint": "0023eb2ef646ed25"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "start": 51,
+      "end": 56,
+      "name": "test_validate_without_a_name_checks_a_nested_record",
+      "fingerprint": "3b53b9e1548ad98a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "start": 70,
+      "end": 81,
+      "name": "test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name",
+      "fingerprint": "1b9ed9263d10af76"
+    }
+  ],
   "references": {}
 }

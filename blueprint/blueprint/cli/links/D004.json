@@ -1,7 +1,7 @@
 {
   "id": "D004.01",
   "title": "A unit goes stale when its code, a proof, the unit or a cited unit changes",
-  "statement": "A unit is stale when an anchor or a proof changed or was lost, its revision is newer than its links file's, or a unit it cites is newer than the revision kept for it. The stale check computes it and never stores it.",
-  "why": "A stored stale would be wrong as soon as the code changed, since a commit that changes the code does not touch the links file.",
+  "statement": "A unit is stale when an anchor or a proof changed or was lost, its revision differs from its links file's, or a unit it cites has another revision than the one kept for it. The stale check computes it and never stores it.",
+  "why": "A stored stale would be wrong as soon as the code changed, since a commit that changes the code does not touch the links file. Any other revision counts, older too, as the unit no longer reads as it did when checked.",
   "topic": "data"
 }

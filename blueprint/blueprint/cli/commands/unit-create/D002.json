@@ -2,7 +2,7 @@
   "id": "D002.01",
   "title": "A new decision or constraint of a component comes with its links file",
   "statement": "Creating a decision or a constraint in a record that is not a system also writes its planned links file. A rejected approach and the units of a system get none. A .links folder that cannot be made fails the create before anything is written.",
-  "why": "Every such unit has its links file from the start (links:D013), so the pairing holds without a step of its own.",
+  "why": "Every such unit has its links file from the start ([[links:D013]]), so the pairing holds without a step of its own.",
   "topic": "interface",
   "section": "output"
 }

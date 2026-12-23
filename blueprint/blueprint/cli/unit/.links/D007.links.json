@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 87,
+      "end": 95,
+      "name": "check_of",
+      "fingerprint": "51189608f7a3c542"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 165,
+      "end": 175,
+      "name": "test_of_names_a_unit_that_is_in_the_record",
+      "fingerprint": "96d42b539abbdd65"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 212,
+      "end": 217,
+      "name": "test_a_unit_cannot_belong_to_itself",
+      "fingerprint": "778c6a5ec7afa6c9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 220,
+      "end": 224,
+      "name": "test_revise_checks_of_like_create",
+      "fingerprint": "44cb1525c617c452"
+    }
+  ],
   "references": {}
 }

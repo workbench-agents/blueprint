@@ -2,6 +2,6 @@
   "id": "D022.01",
   "title": "A links file keeps its revision as a number",
   "statement": "A links file keeps the revision of its unit as a number, as 2 for D003.02, and null while planned.",
-  "why": "The file names no unit (D019), so the number is all it needs, with one spelling. This was delegated (U4).",
+  "why": "The file names no unit ([[D019]]), so the number is all it needs, with one spelling. This was delegated (U4).",
   "topic": "data"
 }

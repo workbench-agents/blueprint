@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 183,
+      "end": 192,
+      "name": "show: content only for a unit asked for",
+      "fingerprint": "60218a0ccb822693"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/faults.py",
+      "start": 37,
+      "end": 40,
+      "name": "answered: faulty units",
+      "fingerprint": "b2291304a1e241df"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "start": 70,
+      "end": 97,
+      "name": "test_a_faulty_unit_comes_with_what_its_file_holds_and_how_to_repair_it",
+      "fingerprint": "a4c8a9974a9b45b5"
+    }
+  ],
   "references": {}
 }

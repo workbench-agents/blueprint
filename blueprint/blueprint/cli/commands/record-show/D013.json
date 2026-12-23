@@ -1,0 +1,8 @@
+{
+  "id": "D013.01",
+  "title": "--citations returns both directions of each unit shown",
+  "statement": "With `--citations`, `record show` adds `citations`: for each unit shown, the units it cites (`cites`) and the units anywhere in the tree that cite it (`cited_by`), each as `auth:D003`. It reads the whole tree, with `--unit` too; without the switch the reply is unchanged.",
+  "why": "Sync and the stale check need both directions, so the agent never chooses one or calls twice. What cites a unit is read from the prose of every record, which is quick, and only when asked. The user's decision, #312.",
+  "topic": "interface",
+  "section": "output"
+}

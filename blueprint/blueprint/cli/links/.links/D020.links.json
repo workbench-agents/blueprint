@@ -1,7 +1,39 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 31,
+      "end": 81,
+      "name": "check",
+      "fingerprint": "2ea090ac6909258e"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 146,
+      "end": 154,
+      "name": "COMMANDS",
+      "fingerprint": "4f959cff2e75f8ad"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 69,
+      "end": 76,
+      "name": "test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread",
+      "fingerprint": "e0262c4ea327a40a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 294,
+      "end": 296,
+      "name": "test_an_extra_argument_is_refused",
+      "fingerprint": "bb03a6f102e7908b"
+    }
+  ],
+  "references": {
+    "record-validate:D009": "D009.01"
+  }
 }

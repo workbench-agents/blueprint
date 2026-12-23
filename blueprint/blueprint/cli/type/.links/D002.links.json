@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "start": 7,
+      "end": 14,
+      "name": "Topic",
+      "fingerprint": "14cbc323a3ce0992"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "start": 78,
+      "end": 107,
+      "name": "TYPES",
+      "fingerprint": "9bd78ffaced70c88"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "start": 30,
+      "end": 38,
+      "name": "test_the_topics_are_one_list_in_reading_order_each_described_once",
+      "fingerprint": "9f0999d2ec53ba4c"
+    }
+  ],
   "references": {}
 }

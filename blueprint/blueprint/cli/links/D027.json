@@ -1,0 +1,7 @@
+{
+  "id": "D027.01",
+  "title": "unit schema also returns the schema of a link",
+  "statement": "`unit schema` returns the schema of what `unit link` takes, as link_schema, beside the schema of a unit.",
+  "why": "The agent reads every input of the unit's commands from one command. This was delegated (U4).",
+  "topic": "interface"
+}

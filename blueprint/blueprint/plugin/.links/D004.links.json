@@ -1,7 +1,65 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 19,
+      "end": 26,
+      "name": "the records note's hook",
+      "fingerprint": "15217086d579f212"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 55,
+      "end": 62,
+      "name": "the records note's subagent hook",
+      "fingerprint": "1334aa9eb5d201d9"
+    },
+    {
+      "file": "plugin/hooks/records-note.sh",
+      "start": 1,
+      "end": 22,
+      "name": "records-note.sh",
+      "fingerprint": "f230ed162a730191"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "start": 65,
+      "end": 67,
+      "name": "test_the_records_note_runs_when_a_session_starts_and_after_a_compaction",
+      "fingerprint": "bbb33fe3af963e37"
+    },
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "start": 99,
+      "end": 110,
+      "name": "test_each_subagent_is_told_that_records_change_only_through_the_cli",
+      "fingerprint": "0f34b3fe37180833"
+    },
+    {
+      "file": "tests/plugin/hooks/test_records_note.py",
+      "start": 37,
+      "end": 41,
+      "name": "test_claude_is_told_that_records_change_only_through_the_cli",
+      "fingerprint": "e2d1073a6369acde"
+    },
+    {
+      "file": "tests/plugin/hooks/test_records_note.py",
+      "start": 57,
+      "end": 61,
+      "name": "test_a_repository_without_records_gets_no_note",
+      "fingerprint": "26667d069d060e09"
+    },
+    {
+      "file": "tests/plugin/hooks/test_records_note.py",
+      "start": 76,
+      "end": 79,
+      "name": "test_a_subagent_gets_the_note_under_its_own_event",
+      "fingerprint": "f4009ef8971d17da"
+    }
+  ],
   "references": {}
 }

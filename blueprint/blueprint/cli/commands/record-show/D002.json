@@ -1,7 +1,7 @@
 {
   "id": "D002.01",
   "title": "record show --unit answers about the units asked for and nothing else",
-  "statement": "With `--unit`, `record show` reads only the files of the units asked for and returns no outline, no missing places and no misplaced units. Its reply is partial only when a unit asked for is faulty.",
+  "statement": "With `--unit`, `record show` reads only the files of the units asked for, the tree only for `--citations` ([[D013]]) and their links files only for `--links` ([[D014]]), and returns no outline, missing places or misplaced units. It is partial only when a file read for a unit asked for is faulty.",
   "why": "An agent that asked for one unit and got it whole can go on. A faulty file elsewhere is the concern of `record show` without `--unit`, where the coverage is.",
   "topic": "interface",
   "section": "output"

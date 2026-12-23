@@ -2,7 +2,7 @@
   "id": "D004.01",
   "title": "The reply names the record removed and its folder",
   "statement": "On success the reply gives `removed`, the short name, and `folder`, the full path that was deleted. The CLI does not commit: the agent commits the deletion, with the reason, as it commits any change.",
-  "why": "A reply that names a record names its folder in full (commands:D012); no command of the CLI commits.",
+  "why": "A reply that names a record names its folder in full ([[commands:D012]]); no command of the CLI commits.",
   "topic": "interface",
   "section": "output"
 }

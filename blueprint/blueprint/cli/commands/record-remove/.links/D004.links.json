@@ -1,7 +1,25 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 230,
+      "end": 230,
+      "name": "remove: the reply",
+      "fingerprint": "0f7421aef66179e2"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 269,
+      "end": 282,
+      "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing",
+      "fingerprint": "694558318a0f414d"
+    }
+  ],
+  "references": {
+    "commands:D012": "D012.01"
+  }
 }

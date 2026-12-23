@@ -1,7 +1,7 @@
 {
   "id": "D012.01",
   "title": "A links file keeps the revision of each unit its unit cites",
-  "statement": "For each unit its unit cites, the links file keeps the revision it was checked against, as in auth:D003 at D003.02, always with the short name. A newer revision of a cited unit makes the unit stale, and returning it to implemented updates that revision only.",
+  "statement": "For each unit its unit cites, the links file keeps the revision it was checked against, as in auth:D003 at D003.02, always with the short name. Another revision of a cited unit makes the unit stale, and returning it to implemented updates that revision only.",
   "why": "A change upstream can break a decision downstream. The unit's own wording is untouched, so the change goes further down only where a unit is revised. Writing the short name always was delegated (U4).",
   "topic": "data"
 }

@@ -1,7 +1,60 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 27,
+      "end": 37,
+      "name": "the requirements hook",
+      "fingerprint": "e61b4757a779dcb7"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 1,
+      "end": 24,
+      "name": "requirements.sh",
+      "fingerprint": "3e14b3124ac83dde"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "start": 75,
+      "end": 79,
+      "name": "test_the_requirements_check_runs_when_a_session_starts_but_not_after_a_compaction",
+      "fingerprint": "87c2795d6739708d"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 42,
+      "end": 46,
+      "name": "test_with_uv_on_a_supported_system_it_says_nothing",
+      "fingerprint": "f821f8297eb263a8"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 49,
+      "end": 56,
+      "name": "test_without_uv_it_says_how_to_install_it",
+      "fingerprint": "12df94d32df47836"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 59,
+      "end": 65,
+      "name": "test_on_another_system_it_says_so_and_names_both_problems_in_one_note",
+      "fingerprint": "49554ff8f3cb1c9d"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 68,
+      "end": 76,
+      "name": "test_without_git_it_says_how_to_get_it",
+      "fingerprint": "4d4e4ea48af4b9e4"
+    }
+  ],
+  "references": {
+    "plugin:D008": "D008.01"
+  }
 }

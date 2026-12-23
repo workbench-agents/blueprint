@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "start": 25,
+      "end": 32,
+      "name": "schema",
+      "fingerprint": "ae0ab88cc72a001b"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "start": 102,
+      "end": 136,
+      "name": "revise",
+      "fingerprint": "58fd0c52ddebc637"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 25,
+      "end": 31,
+      "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder",
+      "fingerprint": "3a19b3690b71b091"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 34,
+      "end": 38,
+      "name": "test_revise_replaces_the_outline_and_what_is_left_out_is_gone",
+      "fingerprint": "940305d28bd8c4bb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 41,
+      "end": 48,
+      "name": "test_revising_twice_changes_nothing",
+      "fingerprint": "6aa3ffefc940f9e2"
+    }
+  ],
   "references": {}
 }

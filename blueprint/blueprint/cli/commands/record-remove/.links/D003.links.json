@@ -1,7 +1,39 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 49,
+      "end": 49,
+      "name": "REMOVE",
+      "fingerprint": "a8815c6e0b6217ea"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 224,
+      "end": 227,
+      "name": "remove: the short name",
+      "fingerprint": "36575d946f463b6a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 269,
+      "end": 282,
+      "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing",
+      "fingerprint": "694558318a0f414d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 365,
+      "end": 371,
+      "name": "test_remove_takes_one_record_and_nothing_else",
+      "fingerprint": "3e48dd6b76922a94"
+    }
+  ],
+  "references": {
+    "commands:D016": "D016.01"
+  }
 }

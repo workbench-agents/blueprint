@@ -2,6 +2,6 @@
   "id": "D024.01",
   "title": "A links file fits its state",
   "statement": "A planned unit's file has no revision, anchors, proofs or references. An implemented one has a revision and at least one anchor. A verified one also has at least one proof.",
-  "why": "The state is then never claimed beyond what the file shows: a verifier confirms that the proofs test the claim (blueprint:D026), so a unit with none cannot be verified.",
+  "why": "The state is then never claimed beyond what the file shows: a verifier confirms that the proofs test the claim ([[blueprint:D026]]), so a unit with none cannot be verified.",
   "topic": "data"
 }

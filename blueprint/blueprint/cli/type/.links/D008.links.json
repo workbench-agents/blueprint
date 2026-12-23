@@ -1,7 +1,23 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "start": 98,
+      "end": 101,
+      "name": "the type code",
+      "fingerprint": "b6b319bf6616e85a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "start": 23,
+      "end": 27,
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections",
+      "fingerprint": "4b15684afb9c2640"
+    }
+  ],
   "references": {}
 }

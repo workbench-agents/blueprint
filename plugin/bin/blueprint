@@ -33,7 +33,7 @@ command -v uv >/dev/null 2>&1 ||
 # installed. With no pin, a pin to this release, or BLUEPRINT_RELEASE=bundled (CI), the CLI here runs; so does it in
 # the checkout this launcher is part of, Blueprint's own, whose code is the one under work. [ \t] rather than a
 # character class, for old awks.
-SOURCE_URL=https://github.com/dima-lurie/blueprint
+SOURCE_URL=https://github.com/workbench-agents/blueprint
 case ${XDG_CACHE_HOME-} in
   /*) cache=$XDG_CACHE_HOME/blueprint ;;
   *) cache=$HOME/.cache/blueprint ;;

@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 25,
+      "end": 32,
+      "name": "Reason",
+      "fingerprint": "172fe1973b48d379"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 105,
+      "end": 107,
+      "name": "test_whitespace_and_a_final_newline_count_as_a_change",
+      "fingerprint": "964b13c5e39158fb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 121,
+      "end": 124,
+      "name": "test_a_deleted_test_loses_the_proof",
+      "fingerprint": "6552e26627797d47"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 127,
+      "end": 131,
+      "name": "test_a_newer_revision_of_the_unit_makes_it_stale",
+      "fingerprint": "6d39dd4577564d51"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 134,
+      "end": 143,
+      "name": "test_a_newer_revision_of_a_cited_unit_makes_it_stale",
+      "fingerprint": "6777ca212818a050"
+    }
+  ],
   "references": {}
 }

@@ -2,6 +2,6 @@
   "id": "D021.01",
   "title": "A structure issue outside a record's folder has no file",
   "statement": "A `structure` issue in a record's folder names the entry in `file`, a folder's name too. One outside it, beside the top record or for a duplicate name, has no `file`, and its problem names the path. Structure issues come last in a record's list.",
-  "why": "`file` always means an entry in the record's folder, as a coverage issue, which has no file to name, has none (D013).",
+  "why": "`file` always means an entry in the record's folder, as a coverage issue, which has no file to name, has none ([[D013]]).",
   "of": "D019"
 }

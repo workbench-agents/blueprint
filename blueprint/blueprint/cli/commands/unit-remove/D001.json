@@ -1,7 +1,7 @@
 {
   "id": "D001.01",
   "title": "unit remove deletes units no longer wanted, several in one call",
-  "statement": "`unit remove` deletes units of a record with their links files. Their numbers are never handed out again: the record's counters stay as they are (unit-id:C001).",
+  "statement": "`unit remove` deletes units of a record with their links files. Their numbers are never handed out again: the record's counters stay as they are ([[unit-id:C001]]).",
   "why": "A removal often takes a unit with the units that belong to it, and one call for each would cost the agent a tool call each. The user's decision, #236.",
   "topic": "purpose"
 }

@@ -1,7 +1,7 @@
 {
   "id": "D015.01",
-  "title": "Lines count from 1 and paths run from the repository root",
-  "statement": "An anchor's lines count from 1, with both ends included, and its path runs from the repository root with /.",
-  "why": "One way of naming a place gives the same file on every machine. This was delegated (U4).",
+  "title": "Lines count from 1, as git counts them, and paths run from the repository root",
+  "statement": "An anchor's lines count from 1, with both ends included, and a line ends only at LF, as git counts lines; its path runs from the repository root with /.",
+  "why": "One way of naming a place gives the same file on every machine, and the lines are those git and an editor show: a file with a lone CR is one line to git, and to Blueprint. This was delegated (U4).",
   "topic": "data"
 }

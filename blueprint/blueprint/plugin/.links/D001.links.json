@@ -1,7 +1,39 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/.claude-plugin/plugin.json",
+      "start": 1,
+      "end": 2,
+      "name": "the manifest, but its version",
+      "fingerprint": "35b5066111ed710f"
+    },
+    {
+      "file": "plugin/.claude-plugin/plugin.json",
+      "start": 4,
+      "end": 6,
+      "name": "the manifest, but its version",
+      "fingerprint": "088eeab03bf1852f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/status/test_commands.py",
+      "start": 9,
+      "end": 12,
+      "name": "test_status_show_returns_the_plugin_version",
+      "fingerprint": "fecb6f58d716059d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/status/test_commands.py",
+      "start": 22,
+      "end": 23,
+      "name": "test_the_plugin_manifest_names_the_plugin",
+      "fingerprint": "90a8c3986197e24c"
+    }
+  ],
+  "references": {
+    "blueprint:D004": "D004.01"
+  }
 }

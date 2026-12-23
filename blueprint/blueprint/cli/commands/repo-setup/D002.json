@@ -2,7 +2,7 @@
   "id": "D002.01",
   "title": "It takes no arguments and writes one file",
   "statement": "It takes no argument or flag. It writes .blueprint.toml with a [blueprint] table and version, and replies with file, version and written, which is false when the pin already names this release and nothing was written.",
-  "why": "The release is the one running, so there is nothing to give. written lets a caller tell a first setup from a repeat, which changes nothing (commands:D016). Delegated (U4).",
+  "why": "The release is the one running, so there is nothing to give. written lets a caller tell a first setup from a repeat, which changes nothing ([[commands:D016]]). Delegated (U4).",
   "topic": "interface",
   "section": "output"
 }

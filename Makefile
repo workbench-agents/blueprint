@@ -8,5 +8,5 @@ setup:
 	@git config core.hooksPath .githooks || { echo "make setup failed: could not point git at .githooks/" >&2; exit 1; }
 	@echo "git: hooks in .githooks/"
 	@command -v uv >/dev/null 2>&1 || echo "uv is not installed: install it (https://docs.astral.sh/uv/); the hooks need it"
-	@echo "caliper: install the Claude Code plugin (/plugin marketplace add dima-lurie/workbench, then /plugin install caliper@workbench),"
-	@echo "         or run the pinned release with uvx --from git+https://github.com/dima-lurie/caliper@caliper--v<pin> caliper"
+	@echo "caliper: install the Claude Code plugin (/plugin marketplace add workbench-agents/workbench, then /plugin install caliper@workbench),"
+	@echo "         or run the pinned release with uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<pin> caliper"

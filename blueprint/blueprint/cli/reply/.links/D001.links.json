@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/reply.py",
+      "start": 8,
+      "end": 11,
+      "name": "Status",
+      "fingerprint": "8562a014c8796f79"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/reply.py",
+      "start": 89,
+      "end": 105,
+      "name": "to_json",
+      "fingerprint": "c1b67f975677a649"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_reply.py",
+      "start": 17,
+      "end": 18,
+      "name": "test_the_statuses_are_the_fixed_list",
+      "fingerprint": "d39b5098954e9781"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_reply.py",
+      "start": 21,
+      "end": 31,
+      "name": "test_status_is_the_first_name_of_every_reply",
+      "fingerprint": "7825409d933e67ca"
+    }
+  ],
   "references": {}
 }

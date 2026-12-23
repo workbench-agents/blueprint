@@ -2,7 +2,7 @@
   "id": "D011.01",
   "title": "A raised unit stays stale until the record or the code is fixed",
   "statement": "A unit sync raises stays stale, and the pull request cannot merge, until the user and the agent revise the unit or fix the code and the unit is returned to implemented.",
-  "why": "Only a unit that is no longer stale passes the merge gate (lifecycle:D009), so a pull request never lands with a conflict it knows of.",
+  "why": "Only a unit that is no longer stale passes the merge gate ([[lifecycle:D009]]), so a pull request never lands with a conflict it knows of.",
   "topic": "interface",
   "section": "failure"
 }

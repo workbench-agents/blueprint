@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "start": 92,
+      "end": 105,
+      "name": "misplaced_fix",
+      "fingerprint": "9e80886fd83ac0dc"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "start": 194,
+      "end": 211,
+      "name": "test_a_misplaced_units_fix_names_the_outline_change_that_works",
+      "fingerprint": "81dd05d71811bf02"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "start": 214,
+      "end": 223,
+      "name": "test_the_fix_of_a_misplaced_unit_while_the_outline_is_faulty_says_to_repair_the_outline_first",
+      "fingerprint": "9c2c061313cad5b6"
+    }
+  ],
   "references": {}
 }

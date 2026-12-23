@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": ".blueprint.toml",
+      "start": 1,
+      "end": 3,
+      "name": "Blueprint's own pin",
+      "fingerprint": "3271eaf68d97dbab"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "start": 6,
+      "end": 26,
+      "name": "PIN_FILE, PinFile, text",
+      "fingerprint": "ad40a805daaa3051"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "start": 11,
+      "end": 19,
+      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it",
+      "fingerprint": "8dfbdfaeca64f306"
+    }
+  ],
   "references": {}
 }

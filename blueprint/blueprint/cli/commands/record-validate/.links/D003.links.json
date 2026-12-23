@@ -1,7 +1,23 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 206,
+      "end": 215,
+      "name": "validate: the record found",
+      "fingerprint": "bbafe4f8ca1cc270"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 300,
+      "end": 303,
+      "name": "test_a_record_that_is_not_there_is_not_found",
+      "fingerprint": "696ec3e5162d6f5c"
+    }
+  ],
   "references": {}
 }

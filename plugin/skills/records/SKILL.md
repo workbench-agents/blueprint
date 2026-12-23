@@ -15,6 +15,8 @@ A repository that uses Blueprint keeps its design in records, in the `blueprint/
 - `blueprint status show`: what can be done now.
 - `blueprint record show <record> --format text`: a record's units and outline, readable. Leave out `--format text` for JSON; add `--unit D003` for one unit.
 - `blueprint record validate`: every record, as a summary.
+- `blueprint record show <record> --unit D003 --citations`: what the unit cites and which units cite it, anywhere in the tree.
+- `blueprint record show <record> --unit D003 --links`: the unit's state, and the lines of code and of tests it is linked to. Read them here, never from the files in `.links/`.
 
 `<record>` is the record's short name, which is its folder's name.
 
@@ -30,6 +32,8 @@ A repository that uses Blueprint keeps its design in records, in the `blueprint/
    ```
 
    Don't choose a number: the command takes the next one from the record and returns the unit with its id. A rejected approach (`R`) usually names the decision it was rejected for in `of`, such as `"of": "D002"`.
+
+3. Cite another unit in the statement or the why with a link: `[[D003]]` for a unit of the same record, `[[auth:D003]]` for a unit of another. Only a link counts as a citation: plain `auth:D003` is not checked and does not stop the unit it names from being removed. The command refuses a link that names no unit, and a link in backticks is an example, which it does not read.
 
 ## Change a unit
 
@@ -48,8 +52,8 @@ EOF
 - A record's outline, its own sections and its not-applicable marks: `blueprint outline revise <record>`, with the whole outline on standard input (`blueprint outline schema` for its fields).
 - A new record beneath another: `blueprint record create --under <record>`, with the record on standard input (`blueprint record schema` for its fields and types).
 - The first record of a repository: `blueprint tree init`, with the record on standard input, as `record create` takes it.
-- Units no longer wanted: `blueprint unit remove <record> --unit D002 --unit R001`, all in one call, deletes them with their links files; the reason goes in the commit message. It refuses while a unit left behind belongs to one of them or names it, so remove those together, and while their files are not committed yet. When a unit was replaced, write its lesson as a rejected approach first.
-- A record no longer wanted: `blueprint record remove <record>` deletes its folder; the reason goes in the commit message. It refuses while another record refers to its units, a record sits inside it, or its folder holds files not committed yet: commit them first. When it was replaced by another record, first write the lesson as a rejected approach in the record that replaces it.
+- Units no longer wanted: `blueprint unit remove <record> --unit D002 --unit R001`, all in one call, deletes them with their links files; the reason goes in the commit message. It refuses while a unit left behind belongs to one of them or links to it, so remove those together, and while their files are not committed yet. When a unit was replaced, write its lesson as a rejected approach first.
+- A record no longer wanted: `blueprint record remove <record>` deletes its folder; the reason goes in the commit message. It refuses while a unit of another record links to its units, a record sits inside it, or its folder holds files not committed yet: commit them first. When it was replaced by another record, first write the lesson as a rejected approach in the record that replaces it.
 
 ## After a change
 

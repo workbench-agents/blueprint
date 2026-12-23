@@ -1,7 +1,7 @@
 {
   "id": "D007.01",
   "title": "The hint is in the order of repair",
-  "statement": "The hint is in the order of repair: that a write happened and was checked only against the files that could be read, then the outline, then the units repaired through the CLI, then those repaired by hand. It says once what each kind of repair means.",
-  "why": "A faulty outline comes first because a unit placed in a section it declares is refused until the outline is repaired.",
+  "statement": "The hint is in the order of repair: that a write happened and was checked only against the files that could be read, then the outline, then the units repaired through the CLI, then those repaired by hand, then the links files. It says once what each kind of repair means.",
+  "why": "A faulty outline comes first because a unit placed in a section it declares is refused until the outline is repaired. A links file comes last because a unit is repaired before it is linked ([[links:C001]]).",
   "of": "D001"
 }

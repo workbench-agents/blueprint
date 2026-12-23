@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 87,
+      "end": 95,
+      "name": "check_of",
+      "fingerprint": "51189608f7a3c542"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 84,
+      "end": 88,
+      "name": "NewUnit.of",
+      "fingerprint": "1c1ff41f9e40f5a7"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 165,
+      "end": 175,
+      "name": "test_of_names_a_unit_that_is_in_the_record",
+      "fingerprint": "96d42b539abbdd65"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "start": 54,
+      "end": 74,
+      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused",
+      "fingerprint": "5734784157e8365e"
+    }
+  ],
   "references": {}
 }

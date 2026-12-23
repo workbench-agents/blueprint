@@ -1,7 +1,23 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "start": 104,
+      "end": 120,
+      "name": "discard",
+      "fingerprint": "8d3764d812491f72"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "start": 53,
+      "end": 61,
+      "name": "test_discard_puts_everything_back_when_one_move_fails",
+      "fingerprint": "bbae851bb183a1f3"
+    }
+  ],
   "references": {}
 }

@@ -1,7 +1,7 @@
 {
   "id": "D004.01",
-  "title": "In a repository with records, each session start says they change only through the CLI",
-  "statement": "At the start of every session, and after a compaction, the plugin tells Claude that the repository's records change only through the blueprint command and names the skill records. It says this only when a folder beneath blueprint/ holds a record.json.",
-  "why": "Claude knows the rule before its first edit, and a compaction drops what it was told. In a repository without records the note would be noise.",
+  "title": "Sessions and subagents are told records change only through the CLI",
+  "statement": "At the start of every session, after a compaction, and at the start of every subagent, the plugin tells Claude that the repository's records change only through the blueprint command and names the skill records. It says this only when a folder beneath blueprint/ holds a record.json.",
+  "why": "Claude knows the rule before its first edit, and a compaction drops what it was told; a subagent sees no session start's text (caliper#75). In a repository without records the note would be noise.",
   "topic": "interface"
 }

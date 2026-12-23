@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 68,
+      "end": 77,
+      "name": "schema",
+      "fingerprint": "a314c7ba80d5caf9"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "start": 65,
+      "end": 75,
+      "name": "RecordType.detail",
+      "fingerprint": "2b1d4f639cd37d74"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 163,
+      "end": 168,
+      "name": "test_the_schema_lists_every_type_with_its_description_alone",
+      "fingerprint": "b23eb67b99289181"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 171,
+      "end": 179,
+      "name": "test_type_adds_the_topics_and_sections_of_the_types_named_only",
+      "fingerprint": "03a6a39bff4c3207"
+    }
+  ],
   "references": {}
 }

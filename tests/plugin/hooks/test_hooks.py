@@ -23,8 +23,8 @@ def run_registered(group: dict, tmp_path: Path, stdin: str) -> subprocess.Comple
     [hook] = group["hooks"]
     assert hook["type"] == "command"
     # Exec form: Claude Code puts the plugin's folder in place of the variable and runs the command with no shell,
-    # so a path with a space stays one argument.
-    assert hook["args"] == []
+    # so a path with a space stays one argument. The only arguments a hook takes are event names.
+    assert set(hook["args"]) <= {"SessionStart", "SubagentStart", "PostToolUse", "PostToolUseFailure"}
     root = tmp_path / "plugin root"
     root.symlink_to(PLUGIN)
     command = hook["command"].replace("${CLAUDE_PLUGIN_ROOT}", str(root))
@@ -37,8 +37,13 @@ def run_registered(group: dict, tmp_path: Path, stdin: str) -> subprocess.Comple
     )  # fmt: skip
 
 
-def test_the_plugin_registers_its_four_hooks():
-    assert set(json.loads(HOOKS.read_text(encoding="utf-8"))["hooks"]) == {"SessionStart"}
+def test_the_plugin_registers_its_hooks():
+    assert set(json.loads(HOOKS.read_text(encoding="utf-8"))["hooks"]) == {
+        "SessionStart",
+        "SubagentStart",
+        "PostToolUse",
+        "PostToolUseFailure",
+    }
     assert [group["hooks"][0]["command"] for group in groups("SessionStart")] == [
         "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh",
         "${CLAUDE_PLUGIN_ROOT}/hooks/records-note.sh",
@@ -94,3 +99,27 @@ def test_the_release_note_runs_when_a_session_starts_but_not_after_a_compaction(
 def test_the_registered_release_note_runs_from_the_plugin_root(tmp_path):
     result = run_registered(group_running("SessionStart", "release-note.sh"), tmp_path, "{}")
     assert result.returncode == 0, result.stderr
+
+
+def test_each_subagent_is_told_that_records_change_only_through_the_cli(tmp_path):
+    [group] = json.loads(HOOKS.read_text(encoding="utf-8"))["hooks"]["SubagentStart"]
+    assert group["hooks"][0]["command"] == "${CLAUDE_PLUGIN_ROOT}/hooks/records-note.sh"
+    assert group["hooks"][0]["args"] == ["SubagentStart"]
+    assert group_running("SessionStart", "records-note.sh")["hooks"][0]["args"] == ["SessionStart"]
+    repo = tmp_path / "repo"
+    (repo / "blueprint" / "top").mkdir(parents=True)
+    (repo / ".git").mkdir()
+    (repo / "blueprint" / "top" / "record.json").write_text("{}", encoding="utf-8")
+    result = run_registered(group, repo, "{}")
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["hookSpecificOutput"]["hookEventName"] == "SubagentStart"
+
+
+@pytest.mark.parametrize("event", ["PostToolUse", "PostToolUseFailure"])
+def test_the_stale_warning_is_registered_for_git_commands_that_worked_and_that_failed(tmp_path, event):
+    group = group_running(event, "stale-warning.sh")
+    assert group["hooks"][0]["args"] == [event]
+    assert group["matcher"] == "Bash"
+    assert group["hooks"][0]["if"] == "Bash(git *)"
+    result = run_registered(group, tmp_path, '{"tool_input": {"command": "git push"}}')
+    assert (result.returncode, result.stdout) == (0, "")

@@ -2,7 +2,7 @@
   "id": "D003.01",
   "title": "The reply names the units removed and the record's folder",
   "statement": "On success the reply gives `removed`, the numbers in the order given, and `folder`, the record's full path. The CLI does not commit.",
-  "why": "A reply that names a record names its folder in full (commands:D012).",
+  "why": "A reply that names a record names its folder in full ([[commands:D012]]).",
   "topic": "interface",
   "section": "output"
 }

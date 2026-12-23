@@ -1,7 +1,39 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 216,
+      "end": 216,
+      "name": "validate: structure issues last",
+      "fingerprint": "d49f3f7c21611a1d"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "start": 113,
+      "end": 130,
+      "name": "beside_top, duplicate",
+      "fingerprint": "cd470f12139f1920"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 105,
+      "end": 112,
+      "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record",
+      "fingerprint": "f3b615ac31e17b28"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 143,
+      "end": 146,
+      "name": "test_structure_issues_come_last_in_a_records_list",
+      "fingerprint": "f39750f81f4c0ea3"
+    }
+  ],
+  "references": {
+    "record-validate:D013": "D013.01"
+  }
 }

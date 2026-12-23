@@ -1,0 +1,37 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 172,
+      "end": 175,
+      "name": "show: --citations",
+      "fingerprint": "7ad8684876b6be67"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "start": 91,
+      "end": 111,
+      "name": "citing, of_units",
+      "fingerprint": "b292e94bff89d155"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 247,
+      "end": 257,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it",
+      "fingerprint": "50382924d3aeface"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 260,
+      "end": 266,
+      "name": "test_citations_of_a_faulty_unit_are_read_from_its_file_and_the_reply_is_partial",
+      "fingerprint": "09f9f9e6e238d670"
+    }
+  ],
+  "references": {}
+}

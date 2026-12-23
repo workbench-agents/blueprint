@@ -2,7 +2,7 @@
   "id": "D024.01",
   "title": "A links file out of its pairing is a links issue",
   "statement": "A decision or constraint of a component without its links file; a links file in a system, for a rejected approach or with no unit; one that does not fit its model; and any file in .links but a dot-file are links issues. None is checked while record.json or the unit's own file is faulty.",
-  "why": "Every such unit has its links file and every links file its unit (links:D013). A missing one is written by repeating its unit's create; a dot-file is a write's temporary file.",
+  "why": "Every such unit has its links file and every links file its unit ([[links:D013]]). A missing one is written by repeating its unit's create; a dot-file is a write's temporary file.",
   "topic": "interface",
   "section": "output"
 }

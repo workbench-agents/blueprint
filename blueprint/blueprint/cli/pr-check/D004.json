@@ -1,0 +1,7 @@
+{
+  "id": "D004.01",
+  "title": "Stale units are refused by a check of their own, on main too",
+  "statement": "A check apart from the one of the records runs links check on every pull request and passes only when the reply is ok and names no stale unit. It prints each stale unit with its reasons and lines. It also runs on each commit to main.",
+  "why": "It is the merge gate ([[lifecycle:D009]]). A partial reply may hide a stale unit in a file it could not read. Two pull requests that each pass can leave main stale together; a run on main shows it, with no need for branches to be up to date. Delegated (U4), approved with the plan of #320.",
+  "topic": "interface"
+}

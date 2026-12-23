@@ -1,7 +1,58 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "start": 51,
+      "end": 51,
+      "name": "held_marks: an old outline unread",
+      "fingerprint": "52898db0a279802f"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "start": 65,
+      "end": 66,
+      "name": "held_marks: the refusal",
+      "fingerprint": "aa14ef9c5e468676"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "start": 76,
+      "end": 80,
+      "name": "held_sections: an old outline unread",
+      "fingerprint": "41d65aa43f4d789e"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "start": 90,
+      "end": 95,
+      "name": "held_sections: the refusal",
+      "fingerprint": "a8b4c5564813e568"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 121,
+      "end": 128,
+      "name": "test_while_the_old_outline_is_faulty_a_section_that_has_units_is_kept",
+      "fingerprint": "c06d6a18008d276b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 173,
+      "end": 183,
+      "name": "test_while_the_old_outline_is_faulty_a_unit_out_of_place_is_named_as_maybe_declared",
+      "fingerprint": "5ddd1d606e15788f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 231,
+      "end": 241,
+      "name": "test_while_the_old_outline_is_faulty_a_mark_on_a_place_with_units_may_be_new",
+      "fingerprint": "92ab2a833c2f8b12"
+    }
+  ],
   "references": {}
 }

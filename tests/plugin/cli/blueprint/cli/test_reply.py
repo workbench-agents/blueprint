@@ -49,9 +49,10 @@ def test_a_partial_reply_is_the_fields_with_a_hint_and_exits_zero(capsys, monkey
         # An ok reply never names a faulty file: the caller would have to notice the field.
         lambda args: {"faulty": {"D001": {}}},
         lambda args: {"faulty_outline": {}},
+        lambda args: {"faulty_links": {"D001": {}}},
         # A partial reply says what is faulty and what to do about it.
         lambda args: Partial({"value": 1}, "Repair."),
-        lambda args: Partial({"faulty": {}, "faulty_outline": {}}, "Repair."),
+        lambda args: Partial({"faulty": {}, "faulty_outline": {}, "faulty_links": {}}, "Repair."),
         lambda args: Partial({"faulty": {"D001": {}}}, ""),
         lambda args: Partial({"faulty": {"D001": {}}, "hint": "x"}, "Repair."),
     ],

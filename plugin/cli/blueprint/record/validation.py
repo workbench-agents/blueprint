@@ -12,6 +12,7 @@ from blueprint.record.coverage import Coverage, cover, misplaced_fix
 from blueprint.record.model import SHORT_NAME, SHORT_NAME_SHAPE, SYSTEM, RecordFile
 from blueprint.record.state import RecordState, state_of
 from blueprint.record.tree import in_loop
+from blueprint.unit import citations
 from blueprint.unit.model import NUMBER_PATTERN
 from blueprint.unit.store import Units, read_units, unit_numbers
 
@@ -118,6 +119,25 @@ def of_issues(units: Units, short_name: str) -> list[Issue]:
     return found
 
 
+def citation_issues(root: Path, units: Units, short_name: str) -> list[Issue]:
+    lookup = citations.Lookup(root, short_name, units.numbers)
+    found = []
+    for number, unit in units.sound.items():
+        problems = citations.problems(unit.model_dump(include={"title", "statement", "why"}), number, lookup)
+        if problems:
+            found.append(
+                Issue(
+                    file=f"{number}.json",
+                    unit=number,
+                    kind=IssueKind.REFERENCE,
+                    problem=f"Its links: {'; '.join(problems)}.",
+                    fix=f"Send all its fields, with each link named corrected or removed, to "
+                    f"`blueprint unit revise {short_name} --unit {number}`. A link is {citations.SHAPE}.",
+                )
+            )
+    return found
+
+
 def place_issues(coverage: Coverage, short_name: str) -> list[Issue]:
     return [
         Issue(
@@ -185,13 +205,13 @@ def unwanted_links(number: str, why: str) -> Issue:
     )
 
 
-def faulty_links(number: str, problems: str) -> Issue:
+def faulty_links(number: str, short_name: str, problems: str) -> Issue:
     return Issue(
         file=links.relative(number),
         unit=number,
         kind=IssueKind.LINKS,
         problem=problems,
-        fix=f"Tell the user that {links.relative(number)} has to be repaired by hand: only the CLI writes it.",
+        fix=links.link_fix(short_name, number),
     )
 
 
@@ -209,7 +229,7 @@ def links_issues(folder: Path, record: RecordFile, units: Units) -> list[Issue]:
     # Every decision and constraint of a component record has its links file, and every links file its unit
     # (links:D013). A unit whose own file is faulty is repaired first, and its unit_file issue says how.
     system = SYSTEM in record.types
-    kept = links.links_numbers(folder)
+    kept = [number for number in links.links_numbers(folder) if number not in units.faulty]
     present = units.numbers
     found = [
         missing_links(number, folder.name)
@@ -226,7 +246,7 @@ def links_issues(folder: Path, record: RecordFile, units: Units) -> list[Issue]:
         else:
             read = links.read_links(links.links_file(folder, number))
             if not isinstance(read, LinksFile):
-                found.append(faulty_links(number, read.problems))
+                found.append(faulty_links(number, folder.name, read.problems))
     hidden = folder / LINKS_FOLDER
     if hidden.is_dir():
         found += [
@@ -256,7 +276,7 @@ def record_issues(folder: Path, record: RecordFile | store.Fault, present: list[
     return counters + outline_issues(record, units, folder)
 
 
-def issues_of(folder: Path) -> list[Issue]:
+def issues_of(root: Path, folder: Path) -> list[Issue]:
     # Every fault of the record as it stands on disk; the tree found the folder, so its record.json is a file.
     short_name = folder.name
     if not SHORT_NAME.fullmatch(short_name):
@@ -277,5 +297,6 @@ def issues_of(folder: Path) -> list[Issue]:
         *unit_file_issues(units, short_name),
         *file_name_issues(folder),
         *of_issues(units, short_name),
+        *citation_issues(root, units, short_name),
         *(links_issues(folder, record, units) if isinstance(record, RecordFile) else []),
     ]

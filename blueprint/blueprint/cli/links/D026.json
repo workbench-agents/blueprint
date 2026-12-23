@@ -1,0 +1,7 @@
+{
+  "id": "D026.01",
+  "title": "unit link replaces all of a unit's anchors and proofs",
+  "statement": "`unit link` takes all of a unit's anchors and proofs as JSON, an anchor at least, replaces what its links file held and marks the unit implemented. A call that would write the same file writes nothing.",
+  "why": "One call states the whole link, so a file never mixes two. An unchanged file keeps the commit that wrote it as its baseline ([[D008]]). This was delegated (U4).",
+  "topic": "interface"
+}

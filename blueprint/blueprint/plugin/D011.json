@@ -1,0 +1,7 @@
+{
+  "id": "D011.01",
+  "title": "A repository that uses Blueprint is assumed to have its plugin",
+  "statement": "Blueprint tells Claude about records only through the plugin's hooks; it adds no line to CLAUDE.md. Without the plugin, blueprint/ is just a folder.",
+  "why": "The user's decision (2026-12-14, blueprint#417): a tool's wiring stays out of the user's CLAUDE.md, as with caliper and level.",
+  "topic": "scope"
+}

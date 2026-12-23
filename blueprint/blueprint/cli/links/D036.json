@@ -1,0 +1,7 @@
+{
+  "id": "D036.01",
+  "title": "The stale check finds renames with no limit of the user's",
+  "statement": "The stale check asks git for renames with -M and a rename limit of its own, so no setting of the user's changes which file a place is looked for in.",
+  "why": "It answers the same on any machine for the same commit only when no user setting changes what git says; each setting is kept only while a test shows it changes the answer. Aligning on git was the user's decision, #440.",
+  "of": "D006"
+}

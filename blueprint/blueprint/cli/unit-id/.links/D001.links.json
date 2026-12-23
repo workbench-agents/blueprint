@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 11,
+      "end": 35,
+      "name": "Kind, the number and id patterns, unit_id",
+      "fingerprint": "dbee1b2c408a6dbf"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "start": 9,
+      "end": 11,
+      "name": "test_a_unit_number_is_a_kind_and_a_padded_number",
+      "fingerprint": "b43d956c13ca21b0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "start": 14,
+      "end": 16,
+      "name": "test_any_other_spelling_is_not_a_unit_number",
+      "fingerprint": "ed3d45db73a37401"
+    }
+  ],
   "references": {}
 }

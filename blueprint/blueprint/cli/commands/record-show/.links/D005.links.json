@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "start": 14,
+      "end": 36,
+      "name": "unit_lines, tree",
+      "fingerprint": "36c2c57120cd2cda"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "start": 73,
+      "end": 75,
+      "name": "joined",
+      "fingerprint": "2660b215b954ea10"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "start": 28,
+      "end": 34,
+      "name": "test_the_heading_is_the_short_name_the_name_and_the_computed_state",
+      "fingerprint": "7ee2859e109a4fb7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "start": 37,
+      "end": 84,
+      "name": "test_units_are_a_tree_ordered_by_kind_then_number",
+      "fingerprint": "7f42c84062a0bd54"
+    }
+  ],
   "references": {}
 }

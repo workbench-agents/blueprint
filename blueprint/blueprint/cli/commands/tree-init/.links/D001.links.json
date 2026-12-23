@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 112,
+      "end": 124,
+      "name": "top_folder",
+      "fingerprint": "a21d0328e7f80cf1"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/commands.py",
+      "start": 7,
+      "end": 22,
+      "name": "init",
+      "fingerprint": "c442149ad89e2da0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "start": 6,
+      "end": 13,
+      "name": "test_init_creates_the_top_record_and_replies_as_record_create",
+      "fingerprint": "d9ef0d9ee1906e71"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "start": 16,
+      "end": 19,
+      "name": "test_the_top_record_need_not_be_a_system",
+      "fingerprint": "dc8572a58ff211e3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "start": 22,
+      "end": 31,
+      "name": "test_a_second_init_is_a_conflict_that_names_the_top_record",
+      "fingerprint": "4bd652d4f65590f4"
+    }
+  ],
   "references": {}
 }

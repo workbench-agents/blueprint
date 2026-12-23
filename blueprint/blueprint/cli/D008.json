@@ -1,7 +1,7 @@
 {
   "id": "D008.01",
   "title": "A partial reply may be used but not relied on",
-  "statement": "A reply is `partial` when, after the command, a unit file or `outline.json` it was computed from still cannot be used as written. The agent may use it, but must not rely on it until it has done what its `hint` says.",
+  "statement": "A reply is `partial` when, after the command, a unit file, `outline.json` or a links file it was computed from still cannot be used as written. The agent may use it, but must not rely on it until it has done what its `hint` says.",
   "why": "A faulty file named in a field of an `ok` reply is what an agent overlooks.",
   "topic": "conventions"
 }

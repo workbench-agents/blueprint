@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 231,
+      "end": 246,
+      "name": "revise: the id kept",
+      "fingerprint": "71685da37fa498dc"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

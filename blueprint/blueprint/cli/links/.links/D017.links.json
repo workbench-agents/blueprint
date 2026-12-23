@@ -1,7 +1,51 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "start": 10,
+      "end": 10,
+      "name": "FINGERPRINT_LENGTH",
+      "fingerprint": "ce05e3defa953ff4"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "start": 32,
+      "end": 35,
+      "name": "lines_of",
+      "fingerprint": "87fbaf82a648f220"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "start": 38,
+      "end": 41,
+      "name": "fingerprint",
+      "fingerprint": "b096ca777b7111aa"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 937,
+      "end": 942,
+      "name": "test_a_changed_line_gives_another_fingerprint",
+      "fingerprint": "b8ebc5dda1afd3bd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 945,
+      "end": 949,
+      "name": "test_a_fingerprint_reads_crlf_line_endings_as_lf",
+      "fingerprint": "847d846c8026a486"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 952,
+      "end": 957,
+      "name": "test_a_final_newline_added_or_dropped_gives_another_fingerprint",
+      "fingerprint": "573d930ce86c9bae"
+    }
+  ],
   "references": {}
 }

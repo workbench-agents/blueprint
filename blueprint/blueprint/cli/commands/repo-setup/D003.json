@@ -2,7 +2,7 @@
   "id": "D003.01",
   "title": "A pin to another release is kept and refused",
   "statement": "When the repository pins another release, it refuses as conflict and changes nothing; the hint says a move is a change to the version line in a PR of its own. A pin file it cannot read is refused as environment, with the form it must have.",
-  "why": "Moving a repository is the user's decision, made in a PR (plugin:D009), so a command run by the wrong release never moves it; met only with the pin set aside, as the launcher runs the pin. Delegated (U4).",
+  "why": "Moving a repository is the user's decision, made in a PR ([[plugin:D009]]), so a command run by the wrong release never moves it; met only with the pin set aside, as the launcher runs the pin. Delegated (U4).",
   "topic": "interface",
   "section": "failure"
 }

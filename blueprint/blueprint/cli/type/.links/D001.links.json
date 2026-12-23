@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "start": 27,
+      "end": 30,
+      "name": "NewRecord.types",
+      "fingerprint": "fa36f66d4f901a2c"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "start": 51,
+      "end": 75,
+      "name": "TypeName, RecordType",
+      "fingerprint": "5b4b05ba4d7510f1"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "start": 110,
+      "end": 120,
+      "name": "required",
+      "fingerprint": "2163e852c375a996"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "start": 23,
+      "end": 27,
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections",
+      "fingerprint": "4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "start": 49,
+      "end": 52,
+      "name": "test_a_records_required_topics_are_the_union_of_its_types_in_reading_order",
+      "fingerprint": "7748886f90fe2fcc"
+    }
+  ],
   "references": {}
 }

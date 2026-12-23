@@ -2,6 +2,6 @@
   "id": "D003.01",
   "title": "A skill says how to read and change records through the CLI",
   "statement": "The plugin carries the skill records (/blueprint:records). It tells Claude to change records only through the blueprint command, how to add and revise a unit and the other changes, how to read a reply, and to run record validate after a change.",
-  "why": "An agent in a repository with records needs the rule and the commands before the lifecycle's skills exist. The limits of each field are not restated: the schema commands return them (commands:D009).",
+  "why": "An agent in a repository with records needs the rule and the commands before the lifecycle's skills exist. The limits of each field are not restated: the schema commands return them ([[commands:D009]]).",
   "topic": "interface"
 }

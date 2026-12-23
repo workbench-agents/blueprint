@@ -1,7 +1,23 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 122,
+      "end": 138,
+      "name": "citation_issues",
+      "fingerprint": "17a4667fd870e09f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 417,
+      "end": 433,
+      "name": "test_a_link_that_names_no_unit_is_a_reference_issue",
+      "fingerprint": "9eb89aeb4905eed0"
+    }
+  ],
   "references": {}
 }

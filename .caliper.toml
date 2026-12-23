@@ -1,14 +1,14 @@
 # The repo's settings for its tooling, caliper (.caliper/contracts/core.md E2); caliper's .caliper.example.toml lists
-# every key: https://github.com/dima-lurie/caliper/blob/main/.caliper.example.toml
+# every key: https://github.com/workbench-agents/caliper/blob/main/.caliper.example.toml
 
 # The release of caliper the repo runs on: the caliper plugin runs it, and caliper repo setup writes it.
 [caliper]
-version = "0.6.0"
+version = "0.11.0"
 
 # The facts several pieces of the tooling read.
 [repo]
-owner = "dima-lurie"  # the account the GitHub Project belongs to
-project = 3  # the number of that Project, the board of E3
+owner = "workbench-agents"  # the account the GitHub Project belongs to
+project = 1  # the number of that Project, the board of E3
 
 # What the repo releases (E7, E8).
 [release]

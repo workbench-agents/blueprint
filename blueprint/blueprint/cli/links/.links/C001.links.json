@@ -1,0 +1,65 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "start": 12,
+      "end": 18,
+      "name": "RELINK",
+      "fingerprint": "14a911fcd633eceb"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "start": 67,
+      "end": 75,
+      "name": "link_fix",
+      "fingerprint": "52dcc10dafdf01e1"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 208,
+      "end": 215,
+      "name": "faulty_links",
+      "fingerprint": "f706279078fa9bfd"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "start": 120,
+      "end": 146,
+      "name": "revisions: each fix",
+      "fingerprint": "a0fd6ec7a9653d4d"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1098,
+      "end": 1113,
+      "name": "test_a_citation_of_no_unit_is_fixed_by_revising_the_unit_and_then_it_links",
+      "fingerprint": "4b5682953b3a6a77"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1116,
+      "end": 1125,
+      "name": "test_a_citation_of_a_short_name_two_records_share_is_left_to_the_user",
+      "fingerprint": "24081327d218c71e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1145,
+      "end": 1157,
+      "name": "test_a_unit_removed_from_a_links_file_by_linking_again_after_its_citation_is_revised",
+      "fingerprint": "9d204dfdd74a64d5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1170,
+      "end": 1175,
+      "name": "test_a_faulty_links_file_is_reported_with_unit_link_as_its_fix",
+      "fingerprint": "51c7d649d5448ebe"
+    }
+  ],
+  "references": {}
+}

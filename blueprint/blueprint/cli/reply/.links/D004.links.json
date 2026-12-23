@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 43,
+      "end": 45,
+      "name": "main: a refusal",
+      "fingerprint": "b1c76f739ad2836d"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/reply.py",
+      "start": 30,
+      "end": 35,
+      "name": "RefusalError",
+      "fingerprint": "60dd9dd64d1d2e01"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/reply.py",
+      "start": 78,
+      "end": 83,
+      "name": "Failure",
+      "fingerprint": "63775344ed1ca80c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_reply.py",
+      "start": 80,
+      "end": 89,
+      "name": "test_every_refusal_code_uses_the_failure_envelope",
+      "fingerprint": "eb17521e544fdfb0"
+    }
+  ],
   "references": {}
 }

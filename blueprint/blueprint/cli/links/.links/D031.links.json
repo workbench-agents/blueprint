@@ -1,0 +1,67 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "start": 13,
+      "end": 29,
+      "name": "tracked",
+      "fingerprint": "479ecb6d78b45476"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "start": 44,
+      "end": 68,
+      "name": "problem",
+      "fingerprint": "e2f70334c49c9c2e"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 64,
+      "end": 71,
+      "name": "distinct",
+      "fingerprint": "4cba10090daa371c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 970,
+      "end": 977,
+      "name": "test_lines_that_stand_twice_in_their_file_are_refused_until_widened",
+      "fingerprint": "48bf726d0ebf6378"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 980,
+      "end": 986,
+      "name": "test_a_place_in_a_links_folder_is_refused",
+      "fingerprint": "95dfeaf051663da7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1016,
+      "end": 1020,
+      "name": "test_a_tracked_file_deleted_from_the_working_tree_is_refused",
+      "fingerprint": "de484489c1277e80"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1023,
+      "end": 1040,
+      "name": "test_links_that_do_not_fit_the_schema_are_refused",
+      "fingerprint": "af828296e2c3b39a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1135,
+      "end": 1142,
+      "name": "test_a_symlink_git_holds_is_no_file_to_anchor",
+      "fingerprint": "6ef4d13d9d0d1c39"
+    }
+  ],
+  "references": {
+    "links:D006": "D006.01"
+  }
+}
