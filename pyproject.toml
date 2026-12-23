@@ -13,7 +13,7 @@ dev = [
     "pytest",
     "pytest-xdist>=3.9.0",
     "ruff",
-    "ty>=1.0.0",
+    "ty>=1.2.0",
 ]
 
 [tool.uv]
