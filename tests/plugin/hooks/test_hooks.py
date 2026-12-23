@@ -38,7 +38,11 @@ def run_registered(group: dict, tmp_path: Path, stdin: str) -> subprocess.Comple
 
 
 def test_the_plugin_registers_its_hooks():
-    assert set(json.loads(HOOKS.read_text(encoding="utf-8"))["hooks"]) == {"SessionStart", "SubagentStart"}
+    assert set(json.loads(HOOKS.read_text(encoding="utf-8"))["hooks"]) == {
+        "SessionStart",
+        "SubagentStart",
+        "PostToolUse",
+    }
     assert [group["hooks"][0]["command"] for group in groups("SessionStart")] == [
         "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh",
         "${CLAUDE_PLUGIN_ROOT}/hooks/records-note.sh",
@@ -108,3 +112,11 @@ def test_each_subagent_is_told_that_records_change_only_through_the_cli(tmp_path
     result = run_registered(group, repo, "{}")
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)["hookSpecificOutput"]["hookEventName"] == "SubagentStart"
+
+
+def test_the_stale_warning_runs_after_a_git_command_and_blocks_nothing(tmp_path):
+    group = group_running("PostToolUse", "stale-warning.sh")
+    assert group["matcher"] == "Bash"
+    assert group["hooks"][0]["if"] == "Bash(git *)"
+    result = run_registered(group, tmp_path, '{"tool_input": {"command": "git push"}}')
+    assert (result.returncode, result.stdout) == (0, "")

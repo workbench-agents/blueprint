@@ -1,5 +1,5 @@
 {
-  "description": "Warns at the start of each session that this release of Blueprint is not usable yet; in a repository with Blueprint records, tells Claude, and each subagent, that they change only through the blueprint command; warns when uv or git is missing or the system is not macOS or Linux; and in a repository pinned behind the newest Blueprint release, says so and tells Claude how to move it.",
+  "description": "Warns at the start of each session that this release of Blueprint is not usable yet; in a repository with Blueprint records, tells Claude, and each subagent, that they change only through the blueprint command; warns when uv or git is missing or the system is not macOS or Linux; and in a repository pinned behind the newest Blueprint release, says so and tells Claude how to move it; and after the agent commits or pushes, names the units its changes left stale.",
   "hooks": {
     "SessionStart": [
       {
@@ -58,6 +58,20 @@
             "args": [
               "SubagentStart"
             ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/stale-warning.sh",
+            "args": [],
             "timeout": 10
           }
         ]

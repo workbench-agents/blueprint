@@ -1,0 +1,61 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 66,
+      "end": 79,
+      "name": "the stale warning's hook",
+      "fingerprint": "721ee4ff86eb5687"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "start": 1,
+      "end": 42,
+      "name": "stale-warning.sh",
+      "fingerprint": "b47a88cf4d0c2bfe"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "start": 66,
+      "end": 81,
+      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units",
+      "fingerprint": "1d7be67a915109ae"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "start": 90,
+      "end": 93,
+      "name": "test_with_no_stale_unit_it_says_nothing",
+      "fingerprint": "1a143ff5f8a99c9d"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "start": 96,
+      "end": 99,
+      "name": "test_without_an_answer_from_the_check_it_says_nothing",
+      "fingerprint": "9a592f140c9198b3"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "start": 108,
+      "end": 124,
+      "name": "test_the_repository_the_command_worked_in_is_the_one_checked",
+      "fingerprint": "aff5cc17315bc7cd"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "start": 134,
+      "end": 162,
+      "name": "test_it_reads_the_reply_of_the_real_command",
+      "fingerprint": "3a88d2b399279bfc"
+    }
+  ],
+  "references": {
+    "lifecycle:D010": "D010.01",
+    "plugin:D005": "D005.01"
+  }
+}
