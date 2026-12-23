@@ -2,6 +2,6 @@
   "id": "D021.01",
   "title": "The stale check says where to look for what made a unit stale",
   "statement": "For each stale unit, the stale check names its baseline, from which git log names the commits since, and those of its files, its code, tests and unit files, that the working tree or the index has otherwise than HEAD.",
-  "why": "git already follows lines through renames and merges, with git log -L; a walk of our own named the wrong commit after them, and nothing reads it yet. A warning before a commit needs only whether the change is in the files being committed. The user's decision to align on git, from the reviews of #448.",
+  "why": "git already follows lines through renames and merges, with git log -L; a walk of our own named the wrong commit after them, and nothing reads it yet. The warning after a commit names every stale unit ([[lifecycle:D010]]), so it needs no more. The user's decision to align on git, from the reviews of #448.",
   "topic": "data"
 }

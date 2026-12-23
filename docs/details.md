@@ -30,7 +30,7 @@ Paste these into Claude Code:
 
 - **A record is made of units.** Each decision, constraint or rejected approach is one numbered unit with its why. A record holds what was decided, never how the code works today, so it stays true when the code is rewritten.
 - **The model judges; a CLI keeps the books.** Skills and agents will do the judgement with you. A deterministic CLI, which calls no model, checks, stores and places the units, so the format never depends on a model getting it right.
-- **Records are tied to the code that proves them.** Blueprint has two skills, design and sync, and leaves writing the code to any workflow, which links each unit it implements to its code and tests; a check in the CLI finds the units whose code, tests, wording or cited units changed, and blocks the merge until none of them is stale. *(Planned: sync is designed, and its build is planned in [#211](https://github.com/workbench-agents/blueprint/issues/211).)*
+- **Records are tied to the code that proves them.** Blueprint has two skills, design and sync, and leaves writing the code to any workflow, which links each unit it implements to its code and tests; a check in the CLI finds the units whose code, tests, wording or cited units changed, and the plugin names them to Claude after each commit and push. In this repository that check also blocks the merge until none of them is stale. *(Planned: that check for a user's repository, in [#64](https://github.com/workbench-agents/blueprint/issues/64); sync, which is designed, in [#211](https://github.com/workbench-agents/blueprint/issues/211).)*
 
 ## What is in this repo
 

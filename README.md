@@ -53,7 +53,7 @@ Needs macOS or Linux, [uv](https://docs.astral.sh/uv/) and git. Built for [Claud
 | `blueprint unit create` | A new unit in a record, its number filled in. |
 | `blueprint unit revise` | A unit overwritten, its id kept. |
 | `blueprint unit link` | A unit tied to the lines of code and tests that carry it out, checked and fingerprinted. |
-| `blueprint links check` | Every unit whose code, tests or cited units changed since it was linked, why, and the commit that did it. |
+| `blueprint links check` | Every unit whose code, tests or cited units changed since it was linked, why, and the commit to look from. |
 | `blueprint unit remove` | Units no longer wanted, deleted in one call. |
 | `blueprint record show` | A record, as JSON or as text. |
 | `blueprint record validate` | What is wrong, in one record or in all of them. |
@@ -67,7 +67,7 @@ Input is JSON on standard input, and every reply is JSON. `blueprint status show
 - **The model judges, a CLI keeps the books.** The CLI checks, stores and places the units. The format never depends on a model getting it right.
 - **One way to do it.** Three kinds of unit, a closed list of topics, length limits. Blueprint is opinionated.
 - **The spec, not the code.** Blueprint writes the spec and keeps it true. Writing the code is left to any workflow, which links the units it implements.
-- **Records tied to the code that proves them.** Each unit links to its code and tests, and `links check` finds the units gone stale. Planned: a stale unit blocks the merge.
+- **Records tied to the code that proves them.** Each unit links to its code and tests, and `links check` finds the units gone stale. The plugin names them to Claude after each commit and push, and in this repository a stale unit blocks the merge. Planned: that check for your repository too.
 
 ## Not yet
 

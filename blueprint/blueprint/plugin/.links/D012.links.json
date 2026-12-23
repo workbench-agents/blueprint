@@ -1,0 +1,75 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 66,
+      "end": 97,
+      "name": "the stale warning's hooks",
+      "fingerprint": "0a7d68a4b99418b7"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "start": 1,
+      "end": 48,
+      "name": "stale-warning.sh",
+      "fingerprint": "7edc7ad022326304"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "start": 118,
+      "end": 125,
+      "name": "test_the_stale_warning_is_registered_for_git_commands_that_worked_and_that_failed",
+      "fingerprint": "87f3a081a7eb2feb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "start": 66,
+      "end": 84,
+      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units",
+      "fingerprint": "96974167e88088cb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "start": 93,
+      "end": 96,
+      "name": "test_with_no_stale_unit_it_says_nothing",
+      "fingerprint": "1a143ff5f8a99c9d"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "start": 99,
+      "end": 102,
+      "name": "test_without_an_answer_from_the_check_it_says_nothing",
+      "fingerprint": "9a592f140c9198b3"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "start": 111,
+      "end": 130,
+      "name": "test_the_repository_the_command_worked_in_is_the_one_checked",
+      "fingerprint": "4db7528b6c552109"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "start": 133,
+      "end": 136,
+      "name": "test_a_folder_it_cannot_enter_is_not_guessed_at",
+      "fingerprint": "f43a553c2bf1f573"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "start": 166,
+      "end": 194,
+      "name": "test_it_reads_the_reply_of_the_real_command",
+      "fingerprint": "3a88d2b399279bfc"
+    }
+  ],
+  "references": {
+    "lifecycle:D010": "D010.01",
+    "plugin:D005": "D005.01"
+  }
+}
