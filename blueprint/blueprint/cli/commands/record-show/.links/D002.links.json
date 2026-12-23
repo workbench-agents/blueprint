@@ -42,9 +42,9 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "start": 344,
-      "end": 356,
+      "end": 357,
       "name": "test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired",
-      "fingerprint": "92177d8ece03c3f6"
+      "fingerprint": "2227e899d16d171f"
     }
   ],
   "references": {

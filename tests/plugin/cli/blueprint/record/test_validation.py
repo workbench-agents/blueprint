@@ -404,6 +404,19 @@ def test_a_file_in_the_links_folder_that_is_not_a_links_file_is_an_issue_and_a_d
     assert (issue["file"], "unit" in issue) == (".links/notes.txt", False)
 
 
+@pytest.mark.parametrize("unit", ["D001", "R001"])
+def test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired(repo, auth, cli, unit):
+    add_unit(repo, unit)
+    edit_record(repo, next_number={"D": 2, "C": 1, "R": 2})
+    links_file(repo, unit).parent.mkdir(exist_ok=True)
+    links_file(repo, unit).write_text("{")
+    sound = unit_file(repo, unit).read_text()
+    unit_file(repo, unit).write_text("{")
+    assert [(issue["unit"], issue["kind"]) for issue in issues(cli)] == [(unit, "unit_file")]
+    unit_file(repo, unit).write_text(sound)
+    assert [found for found, _ in links_issues(cli)] == [unit]
+
+
 def test_a_faulty_record_file_leaves_the_links_files_unchecked(repo, cli):
     cli("tree", "init", stdin=SYSTEM)
     cli("unit", "create", "blueprint", "--kind", "D", stdin={"title": "t", "statement": "s.", "why": "w."})
