@@ -24,7 +24,7 @@ def hook(tmp_path: Path) -> Path:
     (plugin / "bin").mkdir()
     shutil.copy(HOOK, plugin / "hooks")
     launcher = plugin / "bin" / "blueprint"
-    launcher.write_text(f'#!/bin/sh\npwd -P >>"{tmp_path}/ran"\ncat "{tmp_path}/reply.json"\n')
+    launcher.write_text(f'#!/bin/sh\npwd -P >>"{tmp_path}/ran"\ncat "{tmp_path}/reply.json"\necho noise >&2\n')
     launcher.chmod(0o755)
     answer(tmp_path, [STALE])
     return plugin / "hooks" / HOOK.name
@@ -47,7 +47,7 @@ def repo(tmp_path: Path) -> Path:
 
 
 def note(hook: Path, cwd: Path, command: str, env: dict[str, str] | None = None) -> str | None:
-    event = {"tool_name": "Bash", "tool_input": {"command": command}, "tool_response": {"stdout": "git push"}}
+    event = {"tool_name": "Bash", "tool_input": {"command": command}, "tool_response": {"command": "ls"}}
     result = subprocess.run(
         [hook], check=False, cwd=cwd, env=env or {"PATH": SYSTEM_PATH, "HOME": str(cwd.parent)},
         input=json.dumps(event), capture_output=True, text=True, timeout=30,
@@ -72,6 +72,9 @@ def note(hook: Path, cwd: Path, command: str, env: dict[str, str] | None = None)
         "git add -A\ngit push -u origin x",
         "git -c user.name=x commit",
         "GIT_TRACE=1 git push",
+        "git --no-pager commit -m x",
+        "git\tcommit -m x",
+        "/usr/bin/git push",
     ],
 )
 def test_after_a_commit_or_a_push_claude_is_told_the_stale_units(hook, repo, command):
@@ -114,6 +117,9 @@ def test_a_repository_without_records_is_not_checked(hook, tmp_path):
         "cd ~/other && git push",
         "git -C '{other}' push",
         "git -C ../other commit -m x",
+        "git -C ../other -c user.name=x commit",
+        "git -c user.name=x -C ../other --no-pager commit",
+        "git -C ../other commit -m 'git -C /elsewhere push'",
     ],
 )
 def test_the_repository_the_command_worked_in_is_the_one_checked(hook, repo, tmp_path, command):
@@ -122,6 +128,32 @@ def test_the_repository_the_command_worked_in_is_the_one_checked(hook, repo, tmp
     assert told is not None
     assert f"stale units in {other}: " in told
     assert (tmp_path / "ran").read_text().splitlines() == [str(other.resolve())]
+
+
+@pytest.mark.parametrize("command", ['cd "$THERE" && git push', "cd gone && git push", "git -C $THERE push"])
+def test_a_folder_it_cannot_enter_is_not_guessed_at(hook, repo, tmp_path, command):
+    assert note(hook, repo, command) is None
+    assert not (tmp_path / "ran").exists()
+
+
+def test_a_cd_claude_code_has_already_followed_is_not_followed_again(hook, repo):
+    told = note(hook, repo / "blueprint", "cd blueprint && git push")
+    assert told is not None
+    assert f"stale units in {repo}: " in told
+
+
+def test_cdpath_puts_nothing_before_the_note(hook, repo):
+    env = {"PATH": SYSTEM_PATH, "CDPATH": str(repo)}
+    told = note(hook, repo, "cd blueprint && git push", env)
+    assert told is not None
+    assert f"stale units in {repo}: " in told
+
+
+def test_a_path_with_quotes_backslashes_and_tabs_is_named_as_it_is(hook, tmp_path):
+    odd = repository(tmp_path / 'an "odd"\\path\there')
+    told = note(hook, odd, "git push")
+    assert told is not None
+    assert f"stale units in {odd}: " in told
 
 
 def test_many_stale_units_are_named_up_to_twenty(hook, repo, tmp_path):

@@ -23,8 +23,8 @@ def run_registered(group: dict, tmp_path: Path, stdin: str) -> subprocess.Comple
     [hook] = group["hooks"]
     assert hook["type"] == "command"
     # Exec form: Claude Code puts the plugin's folder in place of the variable and runs the command with no shell,
-    # so a path with a space stays one argument. The only arguments a hook takes are the event names the note uses.
-    assert set(hook["args"]) <= {"SessionStart", "SubagentStart"}
+    # so a path with a space stays one argument. The only arguments a hook takes are event names.
+    assert set(hook["args"]) <= {"SessionStart", "SubagentStart", "PostToolUse", "PostToolUseFailure"}
     root = tmp_path / "plugin root"
     root.symlink_to(PLUGIN)
     command = hook["command"].replace("${CLAUDE_PLUGIN_ROOT}", str(root))
@@ -42,6 +42,7 @@ def test_the_plugin_registers_its_hooks():
         "SessionStart",
         "SubagentStart",
         "PostToolUse",
+        "PostToolUseFailure",
     }
     assert [group["hooks"][0]["command"] for group in groups("SessionStart")] == [
         "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh",
@@ -114,8 +115,10 @@ def test_each_subagent_is_told_that_records_change_only_through_the_cli(tmp_path
     assert json.loads(result.stdout)["hookSpecificOutput"]["hookEventName"] == "SubagentStart"
 
 
-def test_the_stale_warning_runs_after_a_git_command_and_blocks_nothing(tmp_path):
-    group = group_running("PostToolUse", "stale-warning.sh")
+@pytest.mark.parametrize("event", ["PostToolUse", "PostToolUseFailure"])
+def test_the_stale_warning_is_registered_for_git_commands_that_worked_and_that_failed(tmp_path, event):
+    group = group_running(event, "stale-warning.sh")
+    assert group["hooks"][0]["args"] == [event]
     assert group["matcher"] == "Bash"
     assert group["hooks"][0]["if"] == "Bash(git *)"
     result = run_registered(group, tmp_path, '{"tool_input": {"command": "git push"}}')

@@ -47,5 +47,7 @@
       "fingerprint": "d8636db6c5dde7e8"
     }
   ],
-  "references": {}
+  "references": {
+    "lifecycle:D010": "D010.01"
+  }
 }

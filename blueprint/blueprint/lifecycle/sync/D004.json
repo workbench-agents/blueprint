@@ -1,7 +1,7 @@
 {
   "id": "D004.01",
   "title": "The session in charge of the pull request runs sync just before the merge",
-  "statement": "The session in charge of a pull request runs sync when the pull request is ready to merge and the stale check refuses it. A warning before a commit or a push does not start it, so a branch may collect several code commits first.",
+  "statement": "The session in charge of a pull request runs sync when the pull request is ready to merge and the stale check refuses it. A warning after a commit or a push does not start it, so a branch may collect several code commits first.",
   "why": "A pull request that is still changing would have sync judge code that moves again, which is noise. The merge is where the code and its record must agree.",
   "topic": "interface",
   "section": "trigger"
