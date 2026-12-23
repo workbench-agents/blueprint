@@ -10,6 +10,13 @@
       "fingerprint": "14a911fcd633eceb"
     },
     {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "start": 67,
+      "end": 75,
+      "name": "link_fix",
+      "fingerprint": "52dcc10dafdf01e1"
+    },
+    {
       "file": "plugin/cli/blueprint/record/validation.py",
       "start": 208,
       "end": 215,
