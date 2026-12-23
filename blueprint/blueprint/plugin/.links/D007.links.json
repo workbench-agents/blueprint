@@ -5,9 +5,9 @@
     {
       "file": ".blueprint.toml",
       "start": 1,
-      "end": 4,
+      "end": 3,
       "name": "Blueprint's own pin",
-      "fingerprint": "e66523ee9915a016"
+      "fingerprint": "3271eaf68d97dbab"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",

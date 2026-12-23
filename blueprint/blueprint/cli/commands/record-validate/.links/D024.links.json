@@ -5,9 +5,9 @@
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "start": 186,
-      "end": 258,
+      "end": 257,
       "name": "the links issues",
-      "fingerprint": "2beca5c49f06226d"
+      "fingerprint": "e68aff48347ebf9f"
     }
   ],
   "proofs": [
@@ -49,7 +49,14 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "start": 407,
-      "end": 414,
+      "end": 417,
+      "name": "test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired",
+      "fingerprint": "75098609f67e7a30"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 420,
+      "end": 427,
       "name": "test_a_faulty_record_file_leaves_the_links_files_unchecked",
       "fingerprint": "1832cb3aed7f8f31"
     }

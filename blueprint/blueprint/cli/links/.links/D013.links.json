@@ -14,7 +14,7 @@
       "start": 229,
       "end": 247,
       "name": "links_issues",
-      "fingerprint": "1efa9785c9ef0b0d"
+      "fingerprint": "9883ae69ce459503"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
@@ -41,15 +41,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1011,
-      "end": 1014,
+      "start": 1048,
+      "end": 1051,
       "name": "test_a_rejected_approach_is_not_linked",
       "fingerprint": "0a94c863de64cf6d"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1017,
-      "end": 1021,
+      "start": 1054,
+      "end": 1058,
       "name": "test_a_unit_of_a_system_is_not_linked",
       "fingerprint": "f9573499cedcead7"
     }
