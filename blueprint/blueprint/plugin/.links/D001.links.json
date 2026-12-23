@@ -5,9 +5,16 @@
     {
       "file": "plugin/.claude-plugin/plugin.json",
       "start": 1,
+      "end": 2,
+      "name": "the manifest, but its version",
+      "fingerprint": "35b5066111ed710f"
+    },
+    {
+      "file": "plugin/.claude-plugin/plugin.json",
+      "start": 4,
       "end": 6,
-      "name": "the manifest",
-      "fingerprint": "8cb518afc27cf666"
+      "name": "the manifest, but its version",
+      "fingerprint": "088eeab03bf1852f"
     }
   ],
   "proofs": [

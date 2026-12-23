@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 176,
-      "end": 184,
+      "start": 183,
+      "end": 192,
       "name": "show: content only for a unit asked for",
-      "fingerprint": "dccd0d38f3264758"
+      "fingerprint": "60218a0ccb822693"
     },
     {
       "file": "plugin/cli/blueprint/shared/faults.py",
-      "start": 35,
-      "end": 38,
+      "start": 37,
+      "end": 40,
       "name": "answered: faulty units",
       "fingerprint": "b2291304a1e241df"
     }
