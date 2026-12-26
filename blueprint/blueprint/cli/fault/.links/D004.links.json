@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 165,
-      "end": 165,
+      "start": 168,
+      "end": 168,
       "name": "show: coverage from the sound units",
       "fingerprint": "b0a7a9e2f06f4c69"
     },
@@ -17,6 +17,14 @@
       "fingerprint": "b3d6ee9cc7a0dcd8"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 80,
+      "end": 94,
+      "name": "test_a_faulty_unit_covers_no_topic_and_no_section_when_shown_and_when_validated",
+      "fingerprint": "31ccc5dee3e3ad66"
+    }
+  ],
   "references": {}
 }

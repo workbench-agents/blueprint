@@ -10,6 +10,14 @@
       "fingerprint": "71685da37fa498dc"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 202,
+      "end": 219,
+      "name": "test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again",
+      "fingerprint": "2189e34a72c3261a"
+    }
+  ],
   "references": {}
 }

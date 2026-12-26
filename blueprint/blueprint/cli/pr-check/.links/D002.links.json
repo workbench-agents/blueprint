@@ -10,6 +10,14 @@
       "fingerprint": "04f1e2068d5a25a0"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/github/workflows/test_records.py",
+      "start": 35,
+      "end": 48,
+      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status",
+      "fingerprint": "fcecf97e0dd6de7f"
+    }
+  ],
   "references": {}
 }
