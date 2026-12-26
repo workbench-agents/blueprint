@@ -27,7 +27,8 @@ def dispatch(argv: list[str]) -> Ok | Partial:
 def internal_error(exc: Exception, argv: list[str]) -> Failure:
     saved = crash.save(exc, argv)
     report = (
-        f"The report to put in it is saved in {saved}; it holds nothing of the user's project."
+        f"Put in it the text of the report saved in {saved}, which holds nothing of the user's project, and not this "
+        "reply, which names a folder of theirs."
         if saved
         else "The details could not be saved to a file, so name the command that failed."
     )
