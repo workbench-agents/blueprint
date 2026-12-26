@@ -1,8 +1,8 @@
 {
   "id": "D039.01",
   "title": "unit link refuses the old lines of code that moved in its file",
-  "statement": "`unit link` refuses a place sent at the lines the unit's links file holds when the code linked there now stands elsewhere in its file, as the stale check finds it ([[D006]]), and names its lines now. It passes when those lines are sent too, as the same kind. Lines edited in place are linked.",
-  "why": "The old lines hold other code, and linking them would give it a new fingerprint, so the stale check would find nothing wrong. Refused where the link is written, it catches old lines wherever the agent got them. The code is not followed silently, as the agent may mean what stands there now. Delegated (U4), #474.",
+  "statement": "`unit link` refuses a place at lines the unit's links file holds when the code linked there is now elsewhere in its file, as the stale check finds it ([[D006]]), and names its lines now. It takes the place when those lines now hold other code of the unit, sent under the name that code has in the file.",
+  "why": "The old lines hold other code, whose new fingerprint would hide the mistake from the stale check. The code is not followed silently, as the agent may mean what stands there now. A search cannot tell an edit from a move when the old text is also elsewhere: the hint says how to link that. Delegated (U4), #474.",
   "topic": "interface",
   "section": "failure"
 }

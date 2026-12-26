@@ -302,9 +302,8 @@ def check_shifted(root: Path, folder: Path, number: str, new: NewLinks) -> None:
         raise RefusalError(
             ErrorCode.INVALID_INPUT,
             f"The unit was not linked. {'; '.join(shifted)}.",
-            "This code moved within its file since the unit was linked. Send it with the lines it is at "
-            "now. To link what stands at the old lines instead, link the unit to where its code is now first, then "
-            "send the old lines.",
+            "The file changed since the unit was linked. Send each place with the lines its code is at now. If you "
+            "mean what stands at the old lines, link them with one line more first, then send them as they are.",
         )
 
 
@@ -320,6 +319,7 @@ def link(args: list[str]) -> dict[str, object]:
         with repo.locked(folder):
             record = records.load(folder)
             unit = linkable(folder, record, store.read_units(folder, store.unit_numbers(folder)), number)
+            check_shifted(root, folder, number, new)
             wrong = code.problems(root, {"anchors": new.anchors, "proofs": new.proofs})
             if wrong:
                 raise RefusalError(
@@ -329,7 +329,6 @@ def link(args: list[str]) -> dict[str, object]:
                     "all empty, and found only once in the file. Name the lines the code or the test is on, with its "
                     "path from the repository root, then send it again.",
                 )
-            check_shifted(root, folder, number, new)
             references, unread = citations.revisions(root, folder, number)
             if unread:
                 raise RefusalError(

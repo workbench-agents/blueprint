@@ -980,32 +980,58 @@ def test_a_proof_that_moved_is_refused_too_also_when_it_is_sent_as_an_anchor(cod
         assert f"{name}: the code linked at tests/test_login.py lines 1 to 2 is now at lines 2 to 3" in reply["message"]
 
 
-def test_the_lines_at_the_old_place_are_linked_once_the_unit_is_linked_to_where_its_code_is(code, cli):
-    assert cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)[0] == 0
-    (code / "src" / "login.py").write_text("def logout(user):\n    return None\n" + LOGIN)
-    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)
+def link_d001(cli, *anchors: dict) -> tuple[int, dict]:
+    return cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": list(anchors)})
+
+
+def test_code_whose_old_lines_are_past_the_end_of_its_file_is_refused_with_its_lines_now(code, cli):
+    assert link_d001(cli, lines(6, 7))[0] == 0
+    (code / "src" / "login.py").write_text("def check(user):\n    return True\n")
+    code_, reply = link_d001(cli, lines(6, 7))
     assert code_ == 1
-    assert "link the unit to where its code is now first, then send the old lines" in reply["hint"]
-    for sent in ({"anchors": [lines(3, 4)]}, ANCHORED):
-        assert cli("unit", "link", "auth", "--unit", "D001", stdin=sent)[0] == 0
+    assert "lines 6 to 7 is now at lines 1 to 2" in reply["message"]
+
+
+def test_lines_edited_in_place_while_their_old_text_stands_elsewhere_are_linked_as_the_hint_says(code, cli):
+    file = code / "src" / "login.py"
+    assert link_d001(cli, lines(2, 2))[0] == 0
+    copy = "def other(user):\n    return check(user)\n"
+    file.write_text(LOGIN.replace("return check(user)", "return check(user) and audit(user)") + copy + copy)
+    code_, reply = link_d001(cli, lines(2, 2))
+    assert code_ == 1
+    assert "link them with one line more first, then send them as they are" in reply["hint"]
+    assert link_d001(cli, lines(1, 2))[0] == 0
+    assert link_d001(cli, lines(2, 2))[0] == 0
     kept = linked(code, "D001")["anchors"][0]["fingerprint"]
-    assert kept == fingerprint("def logout(user):\n    return None\n")
+    assert kept == fingerprint("    return check(user) and audit(user)\n")
 
 
-def test_two_places_that_swapped_lines_are_linked_and_two_that_shifted_onto_each_other_are_refused(code, cli):
-    both = {"anchors": [lines(1, 1), lines(2, 2)]}
+@pytest.fixture
+def abc(code, cli) -> Path:
+    # D001 linked to two lines that stand side by side, each under its name.
     file = code / "src" / "login.py"
     file.write_text("a = 1\nb = 2\nc = 3\n")
-    commit_all(code)
-    assert cli("unit", "link", "auth", "--unit", "D001", stdin=both)[0] == 0
-    file.write_text("z = 0\na = 1\nb = 2\nc = 3\n")
-    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=both)
+    assert link_d001(cli, lines(1, 1) | {"name": "a"}, lines(2, 2) | {"name": "b"})[0] == 0
+    return file
+
+
+@pytest.mark.parametrize("now", ["z = 0\na = 1\nb = 2\nc = 3\n", "z = 0\na = 1\nb = 22\nc = 3\n", "z = 0\na = 1\n"])
+def test_a_place_that_shifted_onto_its_neighbours_old_lines_is_refused(abc, cli, now):
+    abc.write_text(now)
+    code_, reply = link_d001(cli, lines(1, 1) | {"name": "a"}, lines(2, 2) | {"name": "b"})
     assert code_ == 1
-    assert "lines 1 to 1 is now at lines 2 to 2" in reply["message"]
-    assert "lines 2 to 2 is now at lines 3 to 3" in reply["message"]
-    assert cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": [lines(2, 2), lines(3, 3)]})[0] == 0
-    file.write_text("z = 0\nb = 2\na = 1\nc = 3\n")
-    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": [lines(2, 2), lines(3, 3)]})
+    assert "anchors.0: the code linked at src/login.py lines 1 to 1 is now at lines 2 to 2" in reply["message"]
+
+
+def test_a_place_at_its_lines_now_is_linked_though_its_neighbour_stood_there(abc, cli):
+    abc.write_text("z = 0\na = 1\nb = 2\nc = 3\n")
+    assert link_d001(cli, lines(2, 2) | {"name": "a"})[0] == 0
+
+
+def test_two_places_that_swapped_lines_are_linked_under_their_own_names_and_refused_under_the_others(abc, cli):
+    abc.write_text("b = 2\na = 1\nc = 3\n")
+    assert link_d001(cli, lines(1, 1) | {"name": "a"}, lines(2, 2) | {"name": "b"})[0] == 1
+    code_, reply = link_d001(cli, lines(1, 1) | {"name": "b"}, lines(2, 2) | {"name": "a"})
     assert (code_, reply.get("written")) == (0, True), reply
 
 
