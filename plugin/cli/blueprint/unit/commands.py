@@ -9,6 +9,7 @@ from blueprint.cli.stdin import read_input
 from blueprint.links import store as links
 from blueprint.links import code
 from blueprint.links.model import LINKED_KINDS, LinksFile, NewLinks, UnitState
+from blueprint.links.stale import shifted_since
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
 from blueprint.record import store as records
@@ -291,6 +292,22 @@ def linkable(folder: Path, record: RecordFile, units: Units, number: str) -> Uni
     return unit
 
 
+def check_shifted(root: Path, folder: Path, number: str, new: NewLinks) -> None:
+    path = links.links_file(folder, number)
+    kept = links.read_links(path) if path.is_file() else None
+    if not isinstance(kept, LinksFile):
+        return
+    shifted = shifted_since(root, kept, {"anchors": new.anchors, "proofs": new.proofs})
+    if shifted:
+        raise RefusalError(
+            ErrorCode.INVALID_INPUT,
+            f"The unit was not linked. {'; '.join(shifted)}.",
+            "The file changed since the unit was linked. Send each place with the lines its code is at now. If you "
+            "mean what stands at the old lines, link them with one line more, above or below, first, then send them as "
+            "they are.",
+        )
+
+
 def link(args: list[str]) -> dict[str, object]:
     parsed = parse(args, LINK)
     short_name = parsed.positional
@@ -303,6 +320,7 @@ def link(args: list[str]) -> dict[str, object]:
         with repo.locked(folder):
             record = records.load(folder)
             unit = linkable(folder, record, store.read_units(folder, store.unit_numbers(folder)), number)
+            check_shifted(root, folder, number, new)
             wrong = code.problems(root, {"anchors": new.anchors, "proofs": new.proofs})
             if wrong:
                 raise RefusalError(
