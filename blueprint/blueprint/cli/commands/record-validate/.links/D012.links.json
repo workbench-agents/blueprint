@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 248,
-      "end": 271,
+      "start": 256,
+      "end": 279,
       "name": "test_the_fields_of_a_unit_file_that_does_not_fit_are_checked_by_the_revise_that_repairs_it",
       "fingerprint": "a08ea1592bfbbc00"
     }
