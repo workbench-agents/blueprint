@@ -83,10 +83,12 @@ def read_record(folder: Path, *, newer_refused: bool = True) -> RecordFile | Fau
         # Strict, from the text: true is not a counter and "3" is not a number, as the PR check will also hold.
         record = RecordFile.model_validate_json(data, strict=True)
     except ValidationError as error:
+        # The fix names no cause: an earlier Blueprint may have written the file so, or it was changed by hand.
         return Fault(
             ErrorCode.INVALID_INPUT,
             f"{path} is not a valid record file.",
-            f"Tell the user that {path} was changed outside Blueprint. To fix in it: {field_errors(error)}",
+            f"Tell the user that {path} does not fit the format this Blueprint reads and has to be repaired by hand. "
+            f"To fix in it: {field_errors(error, unknown_field='remove this field')}.",
         )
     if record.short_name != folder.name:
         return Fault(
