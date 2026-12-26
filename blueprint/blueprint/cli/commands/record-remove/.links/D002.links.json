@@ -10,7 +10,22 @@
       "fingerprint": "8d8377c328ad71fe"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 403,
+      "end": 408,
+      "name": "test_the_lesson_of_a_replaced_record_goes_in_a_rejected_approach_of_its_replacement",
+      "fingerprint": "50e29b844bc9d349"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 411,
+      "end": 417,
+      "name": "test_a_record_has_no_field_for_a_record_it_came_from",
+      "fingerprint": "616deeeec3b7a3be"
+    }
+  ],
   "references": {
     "blueprint:D016": "D016.01"
   }

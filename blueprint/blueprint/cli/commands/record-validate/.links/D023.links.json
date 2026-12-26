@@ -17,7 +17,22 @@
       "fingerprint": "a3133cb8680ebfc8"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 70,
+      "end": 74,
+      "name": "test_with_no_record_a_fault_in_the_records_folder_is_not_reported",
+      "fingerprint": "395ebcf141ee1429"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 77,
+      "end": 93,
+      "name": "test_a_folder_record_create_has_not_written_into_yet_is_reported_until_the_write_ends",
+      "fingerprint": "5c38ec690f6f4dda"
+    }
+  ],
   "references": {
     "record-validate:D010": "D010.01"
   }

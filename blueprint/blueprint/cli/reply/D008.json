@@ -1,0 +1,8 @@
+{
+  "id": "D008.01",
+  "title": "A crash report holds nothing of the user's project",
+  "statement": "The report holds the time, Blueprint's release, the command and its flags with `<value>` for every other argument, the Python and the system, and the traceback without the exceptions' messages, its files named from their package.",
+  "why": "It is made to go in a public issue. An argument, an exception's message or a full path can hold the project's text or a person's name; the code's own lines cannot.",
+  "topic": "interface",
+  "section": "failure"
+}

@@ -107,7 +107,7 @@ def test_json_is_the_format_when_none_is_named_and_may_be_named(repo, cli, flags
     cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
     code, reply = cli("record", "show", "auth", *flags)
     assert code == 0, reply
-    assert set(reply) == {"status", "record", "folder", "units", "outline", "missing", "next"}
+    assert set(reply) == {"status", "record", "folder", "size", "units", "outline", "missing", "next"}
     assert reply["status"] == "ok"
     assert reply["units"] == {"D001": {"id": "D001.01"} | UNIT}
 
@@ -116,7 +116,7 @@ def test_the_text_format_replaces_the_units_with_text(repo, cli):
     cli("tree", "init", stdin=AUTH)
     code, reply = cli("record", "show", "auth", "--format", "text")
     assert code == 0, reply
-    assert set(reply) == {"status", "record", "folder", "text", "next"}
+    assert set(reply) == {"status", "record", "folder", "size", "text", "next"}
     assert reply["text"] == "auth: Sign-in (planned)\n\nMissing: purpose, scope, interface, interface / failure, data"
 
 
@@ -398,6 +398,23 @@ def test_remove_refuses_a_record_another_record_refers_to(two_records, cli, wher
     assert "authors" not in reply["message"]
     assert ("blueprint unit link" in reply["hint"]) == where.startswith(".links")
     assert (two_records / "auth").is_dir()
+
+
+def test_the_lesson_of_a_replaced_record_goes_in_a_rejected_approach_of_its_replacement(two_records, cli):
+    citing = UNIT | {"statement": "Billing signs in as [[auth:D001]] says."}
+    cli("unit", "revise", "billing", "--unit", "D001", stdin=citing)
+    code, reply = cli("record", "remove", "auth")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "the lesson goes in a rejected approach of the record that replaces it" in reply["hint"]
+
+
+def test_a_record_has_no_field_for_a_record_it_came_from(two_records, cli):
+    _, reply = cli("record", "schema")
+    assert set(reply["schema"]["properties"]) == {"name", "short_name", "types"}
+    replacing = AUTH | {"short_name": "sign-in", "replaces": "auth"}
+    code, refused = cli("record", "create", "--under", "blueprint", stdin=replacing)
+    assert (code, refused["error"]) == (1, "invalid_input")
+    assert "replaces" in refused["message"]
 
 
 def test_remove_refuses_a_record_that_holds_another(two_records, cli):

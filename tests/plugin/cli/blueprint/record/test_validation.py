@@ -3,6 +3,7 @@ import json
 import pytest
 
 from blueprint.record.state import RecordState
+from blueprint.record.validation import IssueKind
 
 from tests.plugin.cli.blueprint.support import (
     AUTH,
@@ -61,6 +62,38 @@ def test_a_built_record_that_covers_its_outline_is_valid(repo, auth, cli, built)
     assert issues(cli) == []
 
 
+def test_the_kinds_of_issue_are_the_fixed_list():
+    assert [kind.value for kind in IssueKind] == [
+        "record_file",
+        "outline",
+        "unit_file",
+        "file_name",
+        "counter",
+        "reference",
+        "place",
+        "coverage",
+        "structure",
+        "links",
+    ]
+
+
+def test_a_faulty_unit_covers_no_topic_and_no_section_when_shown_and_when_validated(repo, auth, cli, built):
+    cover_all(cli)
+    assert cli("record", "show", "auth")[1]["missing"] == []
+    assert issues(cli) == []
+
+    for path in (repo / "blueprint" / "auth").glob("D*.json"):
+        # The file still names its topic and section, but no longer fits the model.
+        path.write_text(json.dumps(json.loads(path.read_text()) | {"title": ""}))
+    _, shown = cli("record", "show", "auth")
+    uncovered = [" / ".join(place.values()) for place in shown["missing"]]
+    assert uncovered == ["purpose", "scope", "interface", "interface / failure", "data"]
+    assert all(topic["units"] == [] for topic in shown["outline"])
+    assert all(section["units"] == [] for topic in shown["outline"] for section in topic["sections"])
+    found = [issue["problem"] for issue in issues(cli) if issue["kind"] == "coverage"]
+    assert [problem.split(",")[0] for problem in found] == [f"No unit covers {place}" for place in uncovered]
+
+
 def test_a_valid_unit_file_written_by_hand_passes(repo, auth, cli):
     edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
     add_unit(repo, "D001", topic="purpose")
@@ -113,13 +146,21 @@ def test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked(repo, 
     assert (second["file"], second["unit"], second["kind"]) == ("D001.json", "D001", "unit_file")
 
 
+def test_the_fix_of_a_record_file_that_does_not_fit_reads_as_separate_sentences(repo, auth, cli):
+    edit_record(repo, parent=None)
+    [issue] = issues(cli)
+    assert issue["kind"] == "record_file"
+    assert "To fix in it: parent: remove this field. The counters, outline.json" in issue["fix"]
+    assert "outside Blueprint" not in issue["fix"]
+
+
 def test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind(repo, auth, cli):
     add_unit(repo, "D002")
     add_unit(repo, "R001")
     found = issues(cli)
     assert kinds(found) == ["counter", "counter"]
     assert [issue["file"] for issue in found] == ["record.json", "record.json"]
-    assert "next_number.D has to be 3" in found[0]["fix"]
+    assert "record.json was changed outside Blueprint: next_number.D has to be 3" in found[0]["fix"]
     assert "next_number.R has to be 2" in found[1]["fix"]
 
 
@@ -210,6 +251,51 @@ def test_of_may_name_a_unit_whose_file_is_faulty(repo, auth, cli):
     add_unit(repo, "D001", title="")
     add_unit(repo, "D002", of="D001")
     assert kinds(issues(cli)) == ["unit_file"]
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "problem"),
+    [
+        ("of", "D009", "has no unit D009"),
+        ("why", "As [[D009]] says.", "[[D009]] names no unit"),
+        ("topic", "flow", "flow"),
+    ],
+)
+def test_the_fields_of_a_unit_file_that_does_not_fit_are_checked_by_the_revise_that_repairs_it(
+    repo, auth, cli, field, value, problem
+):
+    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
+    add_unit(repo, "D001", **{"title": "", field: value})
+    [issue] = issues(cli)
+    assert issue["kind"] == "unit_file"
+    assert problem not in issue["problem"]
+
+    sound = {"title": "Mended", "statement": "A statement.", "why": "A reason."}
+    code, reply = cli("unit", "revise", "auth", "--unit", "D001", stdin=sound | {field: value})
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert problem in reply["message"]
+    code, reply = cli("unit", "revise", "auth", "--unit", "D001", stdin=sound)
+    assert code == 0, reply
+    assert issues(cli) == []
+
+
+def test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_when_shown(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    add_unit(repo, "D001", of="D002")
+    add_unit(repo, "D002")
+    _, sound = cli("record", "show", "auth")
+    add_unit(repo, "D001", of="D009")
+    (repo / "blueprint" / "auth" / "notes.md").write_text("")
+    assert [(issue["kind"], issue["file"]) for issue in issues(cli)] == [
+        ("reference", "D001.json"),
+        ("structure", "notes.md"),
+    ]
+
+    code, shown = cli("record", "show", "auth")
+    assert (code, shown["status"]) == (0, "ok")
+    # The unit is returned with its of as it stands; nothing else in the reply differs from a sound record's.
+    assert (shown["units"]["D001"].pop("of"), sound["units"]["D001"].pop("of")) == ("D009", "D002")
+    assert shown == sound
 
 
 def test_a_misplaced_unit_is_an_issue_with_the_problem_and_fix_of_record_show(repo, auth, cli):

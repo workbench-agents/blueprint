@@ -1,0 +1,79 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "start": 17,
+      "end": 21,
+      "name": "release",
+      "fingerprint": "9a0a77dc0e3e793a"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "start": 24,
+      "end": 27,
+      "name": "command_line",
+      "fingerprint": "20af8bf4e05d8ca3"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "start": 30,
+      "end": 33,
+      "name": "short_path",
+      "fingerprint": "0cc6367a7b3f1b0c"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "start": 36,
+      "end": 42,
+      "name": "raised",
+      "fingerprint": "247afeec93fbbead"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "start": 45,
+      "end": 51,
+      "name": "trace",
+      "fingerprint": "5b476caaf126d4f8"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "start": 54,
+      "end": 74,
+      "name": "save",
+      "fingerprint": "ef969a0d9068afcb"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "start": 67,
+      "end": 80,
+      "name": "test_the_report_holds_the_failure_and_nothing_of_the_project",
+      "fingerprint": "9aa374112d8622fe"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "start": 96,
+      "end": 106,
+      "name": "test_the_report_names_each_chained_exception_once_the_first_one_first",
+      "fingerprint": "615402dc0c3b12b5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "start": 109,
+      "end": 110,
+      "name": "test_a_file_outside_the_import_path_is_named_without_its_folder",
+      "fingerprint": "22b59d635f560ab7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "start": 113,
+      "end": 127,
+      "name": "test_a_crash_is_reported_when_the_release_is_not_known",
+      "fingerprint": "a52203d5bd89ec3f"
+    }
+  ],
+  "references": {}
+}

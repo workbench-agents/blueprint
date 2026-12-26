@@ -1,0 +1,23 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/reply.py",
+      "start": 108,
+      "end": 120,
+      "name": "field_errors",
+      "fingerprint": "c98cb3ebfbec2154"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "start": 152,
+      "end": 155,
+      "name": "test_an_unknown_field_in_the_input_is_not_said_to_be_one_to_remove",
+      "fingerprint": "a592b7281ef64703"
+    }
+  ],
+  "references": {}
+}
