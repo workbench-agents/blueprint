@@ -1,8 +1,10 @@
 import json
 import shutil
+from pathlib import Path
 
 import pytest
 
+from blueprint.shared import repo as repo_module
 from tests.plugin.cli.blueprint.support import AUTH, SYSTEM, add_unit, record_file
 
 
@@ -63,6 +65,32 @@ def test_a_folder_without_a_record_file_is_a_structure_issue_and_what_it_holds_i
     assert list(structure(found)) == ["d001.json", "drafts"]
     assert "holds no record.json" in found[1]["problem"]
     assert "record create --under" in found[1]["fix"]
+
+
+def test_with_no_record_a_fault_in_the_records_folder_is_not_reported(repo, cli):
+    (repo / "blueprint" / "drafts").mkdir(parents=True)
+    (repo / "blueprint" / "notes.md").write_text("")
+    reply = validated(cli)
+    assert (reply["valid"], reply["checked"], reply["invalid"]) == (True, 0, {})
+
+
+def test_a_folder_record_create_has_not_written_into_yet_is_reported_until_the_write_ends(repo, cli, monkeypatch):
+    cli("tree", "init", stdin=SYSTEM)
+    write = repo_module.write_json
+    during: list[dict] = []
+
+    def validated_first(path: Path, data: object) -> None:
+        during.append(validated(cli, "blueprint"))
+        write(path, data)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(repo_module, "write_json", validated_first)
+        code, reply = cli("record", "create", "--under", "blueprint", stdin=AUTH)
+    assert code == 0, reply
+    [seen] = during
+    assert list(structure(seen["issues"])) == ["auth"]
+    assert "holds no record.json" in seen["issues"][0]["problem"]
+    assert validated(cli, "blueprint")["issues"] == []
 
 
 def test_a_linked_folder_is_a_structure_issue(repo, auth, cli):

@@ -400,6 +400,32 @@ def test_remove_refuses_a_record_another_record_refers_to(two_records, cli, wher
     assert (two_records / "auth").is_dir()
 
 
+def test_the_lesson_of_a_replaced_record_goes_in_a_rejected_approach_of_its_replacement(two_records, repo, cli):
+    citing = UNIT | {"statement": "Billing signs in as [[auth:D001]] says."}
+    cli("unit", "revise", "billing", "--unit", "D001", stdin=citing)
+    code, reply = cli("record", "remove", "auth")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "the lesson goes in a rejected approach of the record that replaces it" in reply["hint"]
+
+    # What the hint says to do, and then the removal is allowed.
+    cli("unit", "revise", "billing", "--unit", "D001", stdin=UNIT)
+    lesson = {"title": "Sign-in apart from billing", "statement": "Two records.", "why": "They never differed."}
+    code, reply = cli("unit", "create", "billing", "--kind", "R", stdin=lesson)
+    assert code == 0, reply
+    commit_all(repo)
+    code, reply = cli("record", "remove", "auth")
+    assert code == 0, reply
+
+
+def test_a_record_has_no_field_for_a_record_it_came_from(two_records, cli):
+    _, reply = cli("record", "schema")
+    assert set(reply["schema"]["properties"]) == {"name", "short_name", "types"}
+    replacing = AUTH | {"short_name": "sign-in", "replaces": "auth"}
+    code, refused = cli("record", "create", "--under", "blueprint", stdin=replacing)
+    assert (code, refused["error"]) == (1, "invalid_input")
+    assert "replaces" in refused["message"]
+
+
 def test_remove_refuses_a_record_that_holds_another(two_records, cli):
     cli("record", "create", "--under", "blueprint", stdin=SYSTEM | {"short_name": "lifecycle"})
     cli("record", "create", "--under", "lifecycle", stdin=AUTH | {"short_name": "design"})

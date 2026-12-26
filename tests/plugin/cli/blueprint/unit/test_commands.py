@@ -199,6 +199,26 @@ def test_revising_twice_changes_nothing(repo, auth, cli):
     assert unit_file(repo, "D001").read_text() == written
 
 
+def test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again(repo, auth, cli):
+    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
+    commit_all(repo)
+    written = unit_file(repo, "D001").read_text()
+    for argv, sent, error in (
+        (["--unit", "D001", "--kind", "C"], UNIT, "invalid_input"),
+        (["--unit", "D001"], UNIT | {"kind": "C"}, "invalid_input"),
+        (["--unit", "D001"], UNIT | {"id": "C001.01"}, "invalid_input"),
+        (["--unit", "C001"], UNIT, "not_found"),
+    ):
+        code, reply = cli("unit", "revise", "auth", *argv, stdin=sent)
+        assert (code, reply["error"]) == (1, error)
+    assert unit_file(repo, "D001").read_text() == written
+    assert not unit_file(repo, "C001").exists()
+
+    assert cli("unit", "remove", "auth", "--unit", "D001")[0] == 0
+    code, reply = cli("unit", "create", "auth", "--kind", "C", stdin=UNIT)
+    assert (code, reply["unit"]) == (0, {"id": "C001.01"} | UNIT)
+
+
 def test_revise_refuses_a_title_another_unit_of_its_kind_has(repo, auth, cli):
     cli("unit", "create", "auth", "--kind", "D", stdin=titled("one"))
     cli("unit", "create", "auth", "--kind", "D", stdin=titled("two"))
