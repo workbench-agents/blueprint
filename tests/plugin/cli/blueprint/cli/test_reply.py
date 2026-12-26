@@ -113,4 +113,4 @@ def test_a_reply_that_would_not_be_strict_json_is_an_internal_error(capsys, monk
     assert reply["error"] == "internal"
     [saved] = (tmp_path / "blueprint" / "crashes").iterdir()
     assert str(saved) in reply["hint"]
-    assert "not JSON compliant" in saved.read_text()
+    assert "\nValueError\n" in saved.read_text()

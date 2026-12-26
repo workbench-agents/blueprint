@@ -5,6 +5,8 @@ from blueprint.cli import crash
 from blueprint.cli.index import COMMANDS, next_actions
 from blueprint.cli.reply import ErrorCode, Failure, Ok, Partial, RefusalError, Reply, to_json
 
+BUG_FORM = "https://github.com/workbench-agents/blueprint/issues/new?template=bug.yml"
+
 
 def dispatch(argv: list[str]) -> Ok | Partial:
     # A command is its first two words, matched exactly; the arguments after them go to the command's parser.
@@ -24,11 +26,18 @@ def dispatch(argv: list[str]) -> Ok | Partial:
 
 def internal_error(exc: Exception, argv: list[str]) -> Failure:
     saved = crash.save(exc, argv)
-    where = f"The details are saved in {saved}." if saved else "The details could not be saved to a file."
+    report = (
+        f"Put in it the text of the report saved in {saved}, which holds nothing of the user's project, and not this "
+        "reply, which names a folder of theirs."
+        if saved
+        else "The details could not be saved to a file, so name the command that failed."
+    )
     return Failure(
         ErrorCode.INTERNAL,
         "Blueprint failed with an internal error; this is a bug in Blueprint, not in the input.",
-        f"Tell the user that Blueprint hit a bug. {where} Do not retry the same command.",
+        f"Tell the user that Blueprint hit a bug, and offer to file it as a public issue with the form {BUG_FORM}. "
+        f"File it only if they agree. {report} Add nothing else from the project unless they agree to that too. "
+        "Do not retry the same command.",
         [],
     )
 
