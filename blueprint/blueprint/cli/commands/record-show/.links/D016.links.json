@@ -1,7 +1,61 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 167,
+      "end": 167,
+      "name": "show: the size",
+      "fingerprint": "b0bff9b8bac3d3eb"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/size.py",
+      "start": 4,
+      "end": 4,
+      "name": "SIGNAL",
+      "fingerprint": "1e2f8d9a9342286a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/size.py",
+      "start": 7,
+      "end": 17,
+      "name": "size_fields",
+      "fingerprint": "614cf5bd8ea3a104"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_size.py",
+      "start": 20,
+      "end": 24,
+      "name": "test_a_record_at_the_signal_is_not_over_it_and_gets_no_hint",
+      "fingerprint": "960b40b6af219014"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_size.py",
+      "start": 27,
+      "end": 34,
+      "name": "test_a_record_over_the_signal_says_so_with_a_hint_that_names_the_rule",
+      "fingerprint": "5f0805924c43da32"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_size.py",
+      "start": 37,
+      "end": 44,
+      "name": "test_a_record_over_the_signal_still_validates_and_still_takes_a_unit",
+      "fingerprint": "5354acd4425b9bd7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_size.py",
+      "start": 47,
+      "end": 53,
+      "name": "test_a_faulty_unit_is_not_counted_and_unit_leaves_the_size_out",
+      "fingerprint": "2dc4fc009d837311"
+    }
+  ],
+  "references": {
+    "blueprint:D029": "D029.01",
+    "reply:D004": "D004.01"
+  }
 }
