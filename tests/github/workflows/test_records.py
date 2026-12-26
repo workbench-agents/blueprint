@@ -14,9 +14,10 @@ STEP = "      - name: Validate every record\n        run: |\n"
 
 
 def script() -> str:
-    # The step is the last of the workflow, so its script is the rest of the file.
     _, found, rest = WORKFLOW.read_text(encoding="utf-8").partition(STEP)
     assert found, "the step that validates the records was renamed or moved"
+    # The script is the rest of the file only while no other step or key follows it.
+    assert all(line.startswith(" " * 10) for line in rest.splitlines() if line), "the script no longer ends the file"
     return textwrap.dedent(rest)
 
 

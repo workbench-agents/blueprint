@@ -272,8 +272,9 @@ def test_the_fields_of_a_unit_file_that_does_not_fit_are_checked_by_the_revise_t
 
 
 def test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_when_shown(repo, auth, cli):
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    add_unit(repo, "D001")
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    add_unit(repo, "D001", of="D002")
+    add_unit(repo, "D002")
     _, sound = cli("record", "show", "auth")
     add_unit(repo, "D001", of="D009")
     (repo / "blueprint" / "auth" / "notes.md").write_text("")
@@ -285,7 +286,7 @@ def test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_w
     code, shown = cli("record", "show", "auth")
     assert (code, shown["status"]) == (0, "ok")
     # The unit is returned with its of as it stands; nothing else in the reply differs from a sound record's.
-    assert shown["units"]["D001"].pop("of") == "D009"
+    assert (shown["units"]["D001"].pop("of"), sound["units"]["D001"].pop("of")) == ("D009", "D002")
     assert shown == sound
 
 
