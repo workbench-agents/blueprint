@@ -15,6 +15,7 @@ from blueprint.record import store
 from blueprint.record.coverage import cover
 from blueprint.record import removal
 from blueprint.record.model import SYSTEM, NewRecord
+from blueprint.record.size import size_fields
 from blueprint.record.state import state_of
 from blueprint.record.text import flat_text, outline_text
 from blueprint.record.structure import structure_issues
@@ -163,6 +164,7 @@ def show(args: list[str]) -> dict[str, object] | Partial:
         with repo.file_errors_refused():
             state = state_of(folder, loaded)
         record |= state.fields()
+        shown |= size_fields(units.sound)
         coverage = cover(outlines.places_of(outline, loaded.types), units.sound)
         shown |= coverage.misplaced_fields(short_name, isinstance(outline, Faulty))
         shown |= (
