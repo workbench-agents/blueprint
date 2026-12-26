@@ -11,10 +11,10 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 153,
-      "end": 171,
+      "start": 154,
+      "end": 174,
       "name": "show: the outline and the coverage",
-      "fingerprint": "c51021cb1d63ae95"
+      "fingerprint": "d5adf5c541c5fa87"
     }
   ],
   "proofs": [
