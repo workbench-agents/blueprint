@@ -20,7 +20,7 @@ Paste these into Claude Code:
 - Runs on macOS and Linux, and needs [uv](https://docs.astral.sh/uv/). Windows is not supported.
 - At the start of each session, the plugin says so when uv or git is missing or the system is not macOS or Linux, and says nothing when all is well.
 - A repository pins the Blueprint release it uses in `.blueprint.toml`, which `blueprint repo setup` (or the skill `/blueprint:init`) writes. The `blueprint` command runs that release there, whatever release of the plugin is installed; the skills and hooks are the installed plugin's ([#387](https://github.com/workbench-agents/blueprint/issues/387)). When a newer release is out, the session start says so, and Claude knows how to move the repository to it in a PR of its own.
-- Installs the latest release, from the `release` branch. Today that is 0.12.0: the CLI, which can now tie units to their code and tests and find the ones gone stale, the skills records and init, session-start notes that steer Claude to it for records and say when a newer release is out, and a note after each commit or push that names the stale units; no design or sync skill yet.
+- Installs the latest release, from the `release` branch. Today that is 0.12.0: the CLI, which ties units to their code and tests, finds the ones gone stale and reports how large a record is, the skills records and init, session-start notes that steer Claude to it for records and say when a newer release is out, and a note after each commit or push that names the stale units; no design or sync skill yet.
 
 ## With caliper
 
