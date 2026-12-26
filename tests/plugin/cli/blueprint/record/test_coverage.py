@@ -183,6 +183,7 @@ def test_the_text_form_names_what_is_misplaced_and_a_faulty_outline_in_fields(re
         "status",
         "record",
         "folder",
+        "size",
         "text",
         "misplaced",
         "faulty_outline",
