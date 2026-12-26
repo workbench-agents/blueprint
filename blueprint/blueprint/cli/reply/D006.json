@@ -1,7 +1,7 @@
 {
   "id": "D006.01",
   "title": "An internal error asks the user to report it",
-  "statement": "After a crash no traceback is printed. The CLI saves the details to a local file, and the hint tells the agent to tell the user and offer to file a bug on the Blueprint repo. The agent does not file it unasked.",
+  "statement": "After a crash no traceback is printed. The CLI saves a report to a local file ([[D008]]), and the hint tells the agent to tell the user and offer to file a bug, with a link to the Bug report form of the Blueprint repo. The agent does not file it unasked.",
   "why": "The agent acts on a hint and not on a traceback, and the report leaves the user's project, so the user decides whether it is filed.",
   "topic": "interface",
   "section": "failure"
