@@ -24,6 +24,13 @@
       "end": 152,
       "name": "test_a_folder_where_the_outline_file_should_be_is_named_in_the_refusal",
       "fingerprint": "0c55afce1a8693dc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 155,
+      "end": 166,
+      "name": "test_an_outline_file_that_is_a_link_to_nothing_reads_as_no_outline_and_is_replaced_by_a_file",
+      "fingerprint": "f3bd29774ceb4d80"
     }
   ],
   "references": {}
