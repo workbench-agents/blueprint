@@ -1,0 +1,72 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/reply.py",
+      "start": 108,
+      "end": 120,
+      "name": "field_errors",
+      "fingerprint": "c98cb3ebfbec2154"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 35,
+      "end": 48,
+      "name": "counter_faults",
+      "fingerprint": "1d29b7e2c21f5c93"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 72,
+      "end": 76,
+      "name": "read_record: not JSON",
+      "fingerprint": "0ae79e61626e59cd"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 85,
+      "end": 92,
+      "name": "read_record: does not fit",
+      "fingerprint": "8f1074be345bc128"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "start": 126,
+      "end": 134,
+      "name": "test_a_field_a_record_file_may_not_hold_is_to_be_removed_and_no_one_is_said_to_have_added_it",
+      "fingerprint": "bd556d7be49ebd58"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "start": 137,
+      "end": 149,
+      "name": "test_any_name_a_record_file_may_not_hold_is_named_as_one_to_remove",
+      "fingerprint": "be692c15654662a8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "start": 158,
+      "end": 162,
+      "name": "test_a_record_file_no_blueprint_writes_is_said_to_be_changed_outside_it",
+      "fingerprint": "62035be0c7c19dea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 116,
+      "end": 121,
+      "name": "test_the_fix_of_a_record_file_that_does_not_fit_reads_as_separate_sentences",
+      "fingerprint": "d2b51916aa93547f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 124,
+      "end": 131,
+      "name": "test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind",
+      "fingerprint": "ac369357c25bcb4c"
+    }
+  ],
+  "references": {}
+}
