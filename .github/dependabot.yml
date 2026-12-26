@@ -1,5 +1,5 @@
 # Dependabot version updates (issue #54, #274). Its PRs come from dependabot/... branches with no issue; issue-link
-# lets a genuine one through (.caliper/contracts/issues.md E1). Titles are Conventional Commits for commit-format (E7).
+# lets a genuine one through (caliper's contract issues E1). Titles are Conventional Commits for commit-format (E7).
 # Its PRs are labelled pr:dependencies alone (E5), in place of the labels it would create on its own.
 # A cooldown keeps a release from being proposed in its first week, when a hijacked one is most likely caught.
 version: 2

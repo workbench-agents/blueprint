@@ -1,9 +1,9 @@
-# The repo's settings for its tooling, caliper (.caliper/contracts/core.md E2); caliper's .caliper.example.toml lists
+# The repo's settings for its tooling, caliper (caliper's contract core E2); caliper's .caliper.example.toml lists
 # every key: https://github.com/workbench-agents/caliper/blob/main/.caliper.example.toml
 
 # The release of caliper the repo runs on: the caliper plugin runs it, and caliper repo setup writes it.
 [caliper]
-version = "0.11.1"
+version = "0.12.0"
 
 # The facts several pieces of the tooling read.
 [repo]
@@ -16,6 +16,6 @@ name = "blueprint"  # tags are blueprint--v<version>, releases are titled "bluep
 paths = ["plugin"]  # the project: a feat or fix changes it, and a release needs a change in it
 version = { file = "plugin/.claude-plugin/plugin.json", key = "version" }  # caliper repo setup writes it into release.yml
 
-# The Python gate's own settings (.caliper/contracts/gate.md C4).
+# The Python gate's own settings (caliper's contract gate C4).
 [gate]
 unset = ["BLUEPRINT_LIVE", "BLUEPRINT_RELEASE", "BLUEPRINT_VERSION", "BLUEPRINT_PINNED"]  # the live Claude Code test runs by hand only (C3); the launcher tests set the pin aside themselves
