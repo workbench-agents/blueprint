@@ -1,7 +1,53 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 8,
+      "end": 8,
+      "name": "BUG_FORM",
+      "fingerprint": "ddd9e7d794ffc5a8"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 27,
+      "end": 42,
+      "name": "internal_error",
+      "fingerprint": "05d3a20a759f35fc"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 55,
+      "end": 57,
+      "name": "main: a crash",
+      "fingerprint": "3ae822a6f5715243"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "start": 17,
+      "end": 38,
+      "name": "test_a_crash_is_an_internal_error_with_the_details_in_a_file",
+      "fingerprint": "2caa01b877aef6de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "start": 41,
+      "end": 49,
+      "name": "test_the_hint_of_a_crash_offers_to_file_a_bug_if_the_user_agrees",
+      "fingerprint": "730b1c8a7efcb436"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "start": 130,
+      "end": 140,
+      "name": "test_a_crash_still_answers_when_the_details_cannot_be_saved",
+      "fingerprint": "4778b1b6f521d251"
+    }
+  ],
+  "references": {
+    "reply:D008": "D008.01"
+  }
 }
