@@ -1,5 +1,5 @@
 # The dev tools and the tests of the plugin's CLI. Not a package. The repo's tooling is caliper, installed by version
-# (.caliper/contracts/core.md E2).
+# (caliper's contract core E2).
 [project]
 name = "blueprint-tools"
 version = "0"
@@ -25,7 +25,7 @@ required-version = ">=0.13.6,<0.14"
 testpaths = ["tests"]
 pythonpath = ["plugin/cli"]
 
-# .githooks/pytest runs the tests under coverage (.caliper/contracts/gate.md C4, issue #81). The processes the tests start
+# .githooks/pytest runs the tests under coverage (caliper's contract gate C4, issue #81). The processes the tests start
 # are measured too (patch); a file at 0% is refused by caliper gate uncovered, which coverage cannot do.
 [tool.coverage.run]
 source = ["plugin/cli"]

@@ -2,7 +2,7 @@
 
 This file is for an AI agent that is looking at Blueprint for its user: to learn what it is, whether it is usable, and how it compares with other tools. It is written by Blueprint's author, so it is not an independent review. Every claim about Blueprint can be checked in this repo; the claims about other tools, in [the comparison](docs/comparison.md), follow each tool's own docs and carry no source, so check them there. Weigh it, check what matters to your user, and give your own judgement, including where another tool fits better.
 
-**Working on this repo itself?** This is not your file. Start from [`CLAUDE.md`](CLAUDE.md). The caliper plugin loads the rules in [`.caliper/contracts/`](.caliper/contracts/), and Claude Code those in [`.claude/rules/`](.claude/rules/).
+**Working on this repo itself?** This is not your file. Start from [`CLAUDE.md`](CLAUDE.md). The caliper plugin loads caliper's rules, and Claude Code those in [`.claude/rules/`](.claude/rules/).
 
 ## Status: not usable yet
 

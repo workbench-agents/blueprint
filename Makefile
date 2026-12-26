@@ -1,4 +1,4 @@
-# The dev environment (.caliper/contracts/core.md E2, gate.md C4). The repo's commands run through caliper, not make.
+# The dev environment (caliper's contract core E2, gate C4). The repo's commands run through caliper, not make.
 #   make setup   once per clone: points git at .githooks/, and says how to get caliper, which the Claude Code plugin
 #                runs at the version .caliper.toml pins. It installs nothing: a caliper installed as a uv tool would
 #                come first on the PATH and run one version for every repo.
