@@ -303,7 +303,8 @@ def check_shifted(root: Path, folder: Path, number: str, new: NewLinks) -> None:
             ErrorCode.INVALID_INPUT,
             f"The unit was not linked. {'; '.join(shifted)}.",
             "The file changed since the unit was linked. Send each place with the lines its code is at now. If you "
-            "mean what stands at the old lines, link them with one line more first, then send them as they are.",
+            "mean what stands at the old lines, link them with one line more, above or below, first, then send them as "
+            "they are.",
         )
 
 

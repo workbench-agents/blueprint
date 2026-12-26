@@ -72,21 +72,23 @@ def found_in(content: list[bytes], place: Place) -> tuple[int, int] | None:
 
 def shifted_since(root: Path, kept: LinksFile, kinds: dict[str, list[NewPlace]]) -> list[str]:
     # The places sent at the lines the unit's links file holds, whose code now stands elsewhere in its file
-    # (links:D039). One whose lines now hold other code of the unit, sent under that code's name, was read from the
-    # file as it is, such as after two places swapped. Git is not asked for the new name of a file that is gone: a
-    # place in it is refused for that.
-    places = [*kept.anchors, *kept.proofs]
-    held = {place.key: place for place in places}
-    named = {(place.fingerprint, place.name) for place in places}
+    # (links:D039). One whose lines now hold another place of its file and kind was read from the file as it is, such
+    # as after two places swapped, unless it is sent under the name of the code that left. Git is not asked for the
+    # new name of a file that is gone: a place in it is refused for that.
+    held = {place.key: place for place in [*kept.anchors, *kept.proofs]}
+    of_kind = {"anchors": kept.anchors, "proofs": kept.proofs}
     found = []
     for kind, sent in kinds.items():
         for index, place in enumerate(sent):
             was = held.get(place.key)
-            state = None if was is None else place_state(root, lambda _: None, was)
+            if was is None:
+                continue
+            state = place_state(root, lambda _: None, was)
             if state is None or state[1] is None:
                 continue
             there = fingerprint((content_of(root, place.file) or [])[place.start - 1 : place.end])
-            if (there, place.name) in named:
+            here = [other for other in of_kind[kind] if (other.file, other.fingerprint) == (place.file, there)]
+            if any(place.name == other.name or place.name != was.name for other in here):
                 continue
             _, start, end = state[1]
             found.append(

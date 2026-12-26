@@ -999,7 +999,7 @@ def test_lines_edited_in_place_while_their_old_text_stands_elsewhere_are_linked_
     file.write_text(LOGIN.replace("return check(user)", "return check(user) and audit(user)") + copy + copy)
     code_, reply = link_d001(cli, lines(2, 2))
     assert code_ == 1
-    assert "link them with one line more first, then send them as they are" in reply["hint"]
+    assert "link them with one line more, above or below, first, then send them as they are" in reply["hint"]
     assert link_d001(cli, lines(1, 2))[0] == 0
     assert link_d001(cli, lines(2, 2))[0] == 0
     kept = linked(code, "D001")["anchors"][0]["fingerprint"]
@@ -1023,9 +1023,31 @@ def test_a_place_that_shifted_onto_its_neighbours_old_lines_is_refused(abc, cli,
     assert "anchors.0: the code linked at src/login.py lines 1 to 1 is now at lines 2 to 2" in reply["message"]
 
 
-def test_a_place_at_its_lines_now_is_linked_though_its_neighbour_stood_there(abc, cli):
+@pytest.mark.parametrize("name", [{"name": "a"}, {"name": "renamed"}, {}])
+def test_a_place_at_its_lines_now_is_linked_though_its_neighbour_stood_there(abc, cli, name):
     abc.write_text("z = 0\na = 1\nb = 2\nc = 3\n")
-    assert link_d001(cli, lines(2, 2) | {"name": "a"})[0] == 0
+    assert link_d001(cli, lines(2, 2) | name)[0] == 0
+
+
+def test_old_lines_that_now_hold_the_text_of_a_place_in_another_file_or_of_another_kind_are_refused(code, cli):
+    file = code / "src" / "login.py"
+    file.write_text("login()\n")
+    (code / "src" / "other.py").write_text("import os\nregister(app)\n")
+    commit_all(code)
+    sent = [lines(1, 1), lines(2, 2, "src/other.py")]
+    assert link_d001(cli, *sent)[0] == 0
+    file.write_text("register(app)\nlogin()\n")
+    code_, reply = link_d001(cli, *sent)
+    assert code_ == 1
+    assert "src/login.py lines 1 to 1 is now at lines 2 to 2" in reply["message"]
+    both = {"anchors": [lines(1, 1)], "proofs": [lines(2, 2)]}
+    file.write_text("login()\nassert login()\n")
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=both)[0] == 0
+    file.write_text("assert login()\nlogin()\n")
+    code_, reply = cli("unit", "link", "auth", "--unit", "D002", stdin=both)
+    assert code_ == 1
+    assert "anchors.0: the code" in reply["message"]
+    assert "proofs.0: the code" in reply["message"]
 
 
 def test_two_places_that_swapped_lines_are_linked_under_their_own_names_and_refused_under_the_others(abc, cli):
