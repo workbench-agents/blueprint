@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 166,
-      "end": 166,
+      "start": 168,
+      "end": 168,
       "name": "show: coverage from the sound units",
       "fingerprint": "b0a7a9e2f06f4c69"
     },
