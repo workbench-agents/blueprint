@@ -9,6 +9,7 @@ from blueprint.cli.stdin import read_input
 from blueprint.links import store as links
 from blueprint.links import code
 from blueprint.links.model import LINKED_KINDS, LinksFile, NewLinks, UnitState
+from blueprint.links.stale import shifted_since
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
 from blueprint.record import store as records
@@ -291,6 +292,22 @@ def linkable(folder: Path, record: RecordFile, units: Units, number: str) -> Uni
     return unit
 
 
+def check_shifted(root: Path, folder: Path, number: str, new: NewLinks) -> None:
+    path = links.links_file(folder, number)
+    kept = links.read_links(path) if path.is_file() else None
+    if not isinstance(kept, LinksFile):
+        return
+    shifted = shifted_since(root, kept, {"anchors": new.anchors, "proofs": new.proofs})
+    if shifted:
+        raise RefusalError(
+            ErrorCode.INVALID_INPUT,
+            f"The unit was not linked. {'; '.join(shifted)}.",
+            "This code moved within its file since the unit was linked. Send it with the lines it is at "
+            "now. To link what stands at the old lines instead, link the unit to where its code is now first, then "
+            "send the old lines.",
+        )
+
+
 def link(args: list[str]) -> dict[str, object]:
     parsed = parse(args, LINK)
     short_name = parsed.positional
@@ -312,6 +329,7 @@ def link(args: list[str]) -> dict[str, object]:
                     "all empty, and found only once in the file. Name the lines the code or the test is on, with its "
                     "path from the repository root, then send it again.",
                 )
+            check_shifted(root, folder, number, new)
             references, unread = citations.revisions(root, folder, number)
             if unread:
                 raise RefusalError(

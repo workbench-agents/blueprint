@@ -4,24 +4,24 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 294,
-      "end": 341,
+      "start": 311,
+      "end": 359,
       "name": "link",
-      "fingerprint": "8e7fedd494bd8832"
+      "fingerprint": "c0f4e2d4f6d957ab"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 912,
-      "end": 918,
+      "start": 932,
+      "end": 938,
       "name": "test_a_repeated_link_writes_nothing",
       "fingerprint": "67a9a3f643c5e6ea"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 921,
-      "end": 928,
+      "start": 941,
+      "end": 948,
       "name": "test_linking_again_replaces_the_anchors_and_proofs_the_unit_had",
       "fingerprint": "d8521e7a11550676"
     }

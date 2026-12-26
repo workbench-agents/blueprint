@@ -3,7 +3,7 @@ from enum import StrEnum
 from pathlib import Path
 
 from blueprint.links.code import fingerprint, lines_of
-from blueprint.links.model import LinksFile, Place
+from blueprint.links.model import LinksFile, NewPlace, Place
 from blueprint.unit.model import unit_revision
 
 
@@ -68,6 +68,29 @@ def found_in(content: list[bytes], place: Place) -> tuple[int, int] | None:
         return None
     first = min(starts, key=lambda candidate: (abs(candidate - place.start), candidate))
     return first, first + size - 1
+
+
+def shifted_since(root: Path, kept: LinksFile, kinds: dict[str, list[NewPlace]]) -> list[str]:
+    # The places sent at the lines the unit's links file holds, whose code now stands elsewhere in its file
+    # (links:D039). When the lines it stands at now are sent too, under the same kind, the call is about the file as it
+    # is, such as after two places swapped. Each file sent is there, so git is not asked for a new name.
+    held = {place.key: place for place in [*kept.anchors, *kept.proofs]}
+    found = []
+    unseen = False
+    for kind, places in kinds.items():
+        sent = {place.key for place in places}
+        for index, place in enumerate(places):
+            was = held.get(place.key)
+            state = None if was is None else place_state(root, lambda _: None, was)
+            if state is None or state[1] is None:
+                continue
+            _, start, end = state[1]
+            unseen = unseen or state[1] not in sent
+            found.append(
+                f"{kind}.{index}: the code linked at {place.file} lines {place.start} to {place.end} is now at lines "
+                f"{start} to {end}"
+            )
+    return found if unseen else []
 
 
 def stale_unit(
