@@ -123,6 +123,24 @@ def test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field(repo, c
     assert "blueprint/auth/record.json" in reply["message"]
 
 
+def test_a_field_a_record_file_may_not_hold_is_to_be_removed_and_no_one_is_said_to_have_added_it(repo, cli):
+    # As an earlier Blueprint wrote it, before `parent` and `components` were dropped.
+    cli("tree", "init", stdin=AUTH)
+    edit_record(repo, parent=None, components=[])
+    _, reply = cli("record", "show", "auth")
+    assert reply["hint"].endswith(
+        "blueprint/auth/record.json does not fit the format this Blueprint reads and has to be repaired by hand. "
+        "To fix in it: parent: remove this field; components: remove this field."
+    )
+
+
+def test_a_record_file_no_blueprint_writes_is_said_to_be_changed_outside_it(repo, cli):
+    cli("tree", "init", stdin=AUTH)
+    record_file(repo).write_text("{")
+    _, reply = cli("record", "show", "auth")
+    assert "was changed outside Blueprint" in reply["hint"]
+
+
 @pytest.mark.parametrize("text", ["{", "[]", "null", "5", ""])
 def test_a_record_file_that_is_not_a_json_object_is_refused(repo, cli, text):
     cli("tree", "init", stdin=AUTH)

@@ -12,16 +12,16 @@
     {
       "file": "plugin/cli/blueprint/record/store.py",
       "start": 82,
-      "end": 90,
+      "end": 92,
       "name": "read_record: strict",
-      "fingerprint": "b2fb8c42804c9269"
+      "fingerprint": "268180442f13f24b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 200,
-      "end": 206,
+      "start": 201,
+      "end": 207,
       "name": "test_a_record_of_a_type_the_cli_does_not_know_is_not_created",
       "fingerprint": "00f03c004496e2f8"
     },

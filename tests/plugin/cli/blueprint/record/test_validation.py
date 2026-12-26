@@ -113,6 +113,14 @@ def test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked(repo, 
     assert (second["file"], second["unit"], second["kind"]) == ("D001.json", "D001", "unit_file")
 
 
+def test_the_fix_of_a_record_file_that_does_not_fit_reads_as_separate_sentences(repo, auth, cli):
+    edit_record(repo, parent=None)
+    [issue] = issues(cli)
+    assert issue["kind"] == "record_file"
+    assert "To fix in it: parent: remove this field. The counters, outline.json" in issue["fix"]
+    assert "outside Blueprint" not in issue["fix"]
+
+
 def test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind(repo, auth, cli):
     add_unit(repo, "D002")
     add_unit(repo, "R001")
