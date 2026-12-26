@@ -109,8 +109,12 @@ def field_errors(error: ValidationError, *, unknown_field: str | None = None) ->
     # unknown_field is what to say of a field the model does not have, in place of pydantic's words.
     lines = []
     for item in error.errors():
-        where = ".".join(str(part) for part in item["loc"]) or "input"
+        *parents, last = item["loc"] or ("input",)
+        unknown = item["type"] == "extra_forbidden"
+        if last == "[key]" and not unknown:  # pydantic's mark of a key the field may not hold, not of its value
+            last, unknown = parents.pop(), True
+        where = ".".join(str(part) or '""' for part in [*parents, last])
         count = f" (it has {len(item['input'])})" if item["type"] in {"string_too_long", "string_too_short"} else ""
-        problem = unknown_field if unknown_field and item["type"] == "extra_forbidden" else item["msg"]
+        problem = unknown_field if unknown_field and unknown else item["msg"]
         lines.append(f"{where}: {problem}{count}")
     return "; ".join(lines)

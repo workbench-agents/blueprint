@@ -127,7 +127,7 @@ def test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind(repo, auth, cl
     found = issues(cli)
     assert kinds(found) == ["counter", "counter"]
     assert [issue["file"] for issue in found] == ["record.json", "record.json"]
-    assert "next_number.D has to be 3" in found[0]["fix"]
+    assert "record.json was changed outside Blueprint: next_number.D has to be 3" in found[0]["fix"]
     assert "next_number.R has to be 2" in found[1]["fix"]
 
 
