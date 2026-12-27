@@ -20,7 +20,7 @@ Paste these into Claude Code:
 - Runs on macOS and Linux, and needs [uv](https://docs.astral.sh/uv/). Windows is not supported.
 - At the start of each session, the plugin says so when uv or git is missing or the system is not macOS or Linux, and says nothing when all is well.
 - A repository pins the Blueprint release it uses in the section `[blueprint]` of `.workbench.toml`, the file the workbench's tools share, which `blueprint repo setup` (or the skill `/blueprint:init`) writes. The `blueprint` command runs that release there, whatever release of the plugin is installed; the skills and hooks are the installed plugin's ([#387](https://github.com/workbench-agents/blueprint/issues/387)). When a newer release is out, the session start says so, and Claude knows how to move the repository to it in a PR of its own.
-- Installs the latest release, from the `release` branch. Today that is 0.13.0: the CLI, which ties units to their code and tests, finds the ones gone stale and reports how large a record is, the skills records and init, session-start notes that steer Claude to it for records and say when a newer release is out, and a note after each commit or push that names the stale units; no design or sync skill yet.
+- Installs the latest release, from the `release` branch. Today that is 0.14.0: the CLI, which ties units to their code and tests, finds the ones gone stale and reports how large a record is, the skills records and init, session-start notes that steer Claude to it for records and say when a newer release is out, and a note after each commit or push that names the stale units; no design or sync skill yet.
 
 ## With caliper
 
@@ -38,9 +38,9 @@ Paste these into Claude Code:
 | --- | --- | --- |
 | [`plugin/`](../plugin/) | What a user installs: the manifest, the `blueprint` launcher and the CLI, a Python program | Yes |
 | [`blueprint/`](../blueprint/) | Blueprint's own records: the system in [`blueprint/blueprint`](../blueprint/blueprint/), and one record for each component | No |
-| [`.blueprint.toml`](../.blueprint.toml) | The Blueprint release this repo's own records are kept with; CI checks them with the CLI in the tree | No |
+| [`.workbench.toml`](../.workbench.toml) | The settings of the workbench's tools: the releases of caliper, level and Blueprint this repo runs on, and caliper's settings. Its own records are kept with the Blueprint release named there; CI checks them with the CLI in the tree | No |
 | [`.claude/rules/`](../.claude/rules/) | The repo's own rules for the agents working on it, each with its why and what enforces it; caliper's and level's come from their plugins | No |
-| [`.caliper.toml`](../.caliper.toml), [`Makefile`](../Makefile), [`.githooks/`](../.githooks/), [`.github/`](../.github/), [`tests/`](../tests/) | The repo's tooling is [caliper](https://github.com/workbench-agents/caliper), at the version `.caliper.toml` pins, which the caliper plugin runs; `make setup` points git at the hooks; most of `.githooks/` and `.github/` is written by `caliper repo setup`. The tests | No |
+| [`Makefile`](../Makefile), [`.githooks/`](../.githooks/), [`.github/`](../.github/), [`tests/`](../tests/) | The repo's tooling is [caliper](https://github.com/workbench-agents/caliper), at the version `.workbench.toml` pins, which the caliper plugin runs; `make setup` points git at the hooks; most of `.githooks/` and `.github/` is written by `caliper repo setup`. The tests | No |
 
 - Read the records as text: `plugin/bin/blueprint record show blueprint --format text | jq -r .text` (needs [uv](https://docs.astral.sh/uv/) and [jq](https://jqlang.org/)).
 - An agent that works on the repo starts from [`CLAUDE.md`](../CLAUDE.md); the caliper and level plugins load their rules, at the versions the repo pins.

@@ -3,11 +3,11 @@
   "revision": 1,
   "anchors": [
     {
-      "file": ".blueprint.toml",
-      "start": 1,
-      "end": 3,
+      "file": ".workbench.toml",
+      "start": 27,
+      "end": 30,
       "name": "Blueprint's own pin",
-      "fingerprint": "3271eaf68d97dbab"
+      "fingerprint": "c2b2dfc8e1cb5938"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
