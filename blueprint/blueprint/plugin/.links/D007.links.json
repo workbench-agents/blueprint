@@ -5,9 +5,9 @@
     {
       "file": ".workbench.toml",
       "start": 27,
-      "end": 30,
+      "end": 29,
       "name": "Blueprint's own pin",
-      "fingerprint": "c2b2dfc8e1cb5938"
+      "fingerprint": "3271eaf68d97dbab"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",

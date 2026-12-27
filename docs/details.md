@@ -38,7 +38,7 @@ Paste these into Claude Code:
 | --- | --- | --- |
 | [`plugin/`](../plugin/) | What a user installs: the manifest, the `blueprint` launcher and the CLI, a Python program | Yes |
 | [`blueprint/`](../blueprint/) | Blueprint's own records: the system in [`blueprint/blueprint`](../blueprint/blueprint/), and one record for each component | No |
-| [`.workbench.toml`](../.workbench.toml) | The settings of the workbench's tools: the releases of caliper, level and Blueprint this repo runs on, and caliper's settings. Its own records are kept with the Blueprint release named there; CI checks them with the CLI in the tree | No |
+| [`.workbench.toml`](../.workbench.toml) | The settings of the workbench's tools: the releases of caliper, level and Blueprint this repo runs on, and caliper's settings. This repo's own records are kept with the Blueprint release named there; CI checks them with the CLI in the tree | No |
 | [`.claude/rules/`](../.claude/rules/) | The repo's own rules for the agents working on it, each with its why and what enforces it; caliper's and level's come from their plugins | No |
 | [`Makefile`](../Makefile), [`.githooks/`](../.githooks/), [`.github/`](../.github/), [`tests/`](../tests/) | The repo's tooling is [caliper](https://github.com/workbench-agents/caliper), at the version `.workbench.toml` pins, which the caliper plugin runs; `make setup` points git at the hooks; most of `.githooks/` and `.github/` is written by `caliper repo setup`. The tests | No |
 
