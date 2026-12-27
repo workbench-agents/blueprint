@@ -5,7 +5,7 @@
 # needed only on a private repo; they are read-only).
 # A workflow, not CodeQL's default setup (a setting with no file): the OpenSSF Scorecard's SAST check credits a
 # workflow that runs github/codeql-action/analyze at once, and default setup only through the merged PRs it
-# checked, of the last 30. It is not a required check: protect-main requires tests, commit-format and issue-link.
+# checked, of the last 30. It is not one of the checks protect-main requires.
 # Every action is pinned to a commit: this job holds security-events: write.
 name: CodeQL
 

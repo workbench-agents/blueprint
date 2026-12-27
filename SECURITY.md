@@ -8,7 +8,7 @@ If the button is missing or the form refuses you, email [dimalurie@gmail.com](ma
 
 ## What is covered
 
-- The plugin, the folder [`plugin/`](https://github.com/workbench-agents/blueprint/tree/main/plugin): what a user installs, which today is the `blueprint` launcher and its command-line tool.
+- The plugin, the folder [`plugin/`](https://github.com/workbench-agents/blueprint/tree/main/plugin), which is what a user installs: the `blueprint` launcher and its command-line tool, the hooks and the skills.
 - What builds and publishes it: the workflows in [`.github/`](https://github.com/workbench-agents/blueprint/tree/main/.github), the release step of [caliper](https://github.com/workbench-agents/caliper), at the version [`.workbench.toml`](https://github.com/workbench-agents/blueprint/blob/main/.workbench.toml) pins, and its entry in the marketplace, [workbench-agents/workbench](https://github.com/workbench-agents/workbench). A flaw there can reach what users install.
 
 A flaw in the latest release, or on `main` before it is released, is looked at, and a fix ships in a new release; an older release is not patched.

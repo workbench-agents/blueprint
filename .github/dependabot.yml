@@ -22,4 +22,5 @@ updates:
         patterns: ["*"]
 
   # The actions the workflows pin are not updated here: most workflows are caliper's, written by caliper repo setup,
-  # so their pins move with caliper's version (#359). Blueprint's own (codeql, scorecard, units) are moved by hand.
+  # so their pins move with caliper's version (#359). Blueprint's own (codeql, records, scorecard,
+  # stale-units, units) are moved by hand.
