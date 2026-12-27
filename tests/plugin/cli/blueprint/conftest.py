@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.plugin.cli.blueprint.support import run
+from tests.plugin.cli.blueprint.support import AUTH, run
 
 
 @pytest.fixture
@@ -22,3 +22,10 @@ def cli(capsys, monkeypatch):
         return run(capsys, *argv)
 
     return call
+
+
+@pytest.fixture
+def auth(repo, cli) -> Path:
+    """The repository with the record auth at the top of its tree; gives the record's folder."""
+    cli("tree", "init", stdin=AUTH)
+    return repo / "blueprint" / "auth"

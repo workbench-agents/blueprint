@@ -7,11 +7,6 @@ from blueprint.topics.model import Topic, TypeName
 from tests.plugin.cli.blueprint.support import AUTH, NO_DATA, RETRIES, outline_file
 
 
-@pytest.fixture
-def auth(repo, cli) -> None:
-    cli("tree", "init", stdin=AUTH)
-
-
 @pytest.mark.parametrize(
     ("outline", "problem"),
     [

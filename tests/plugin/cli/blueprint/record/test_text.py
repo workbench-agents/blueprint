@@ -1,5 +1,3 @@
-import pytest
-
 from blueprint.record.state import RecordState
 
 from tests.plugin.cli.blueprint.support import AUTH, NO_DATA, RETRIES, add_unit, edit_record, outline_file
@@ -18,11 +16,6 @@ def made(cli, kind: str, title: str, of: str | None = None) -> None:
 
 
 MISSING = "Missing: purpose, scope, interface, interface / failure, data"
-
-
-@pytest.fixture
-def auth(repo, cli) -> None:
-    cli("tree", "init", stdin=AUTH)
 
 
 def test_the_heading_is_the_short_name_the_name_and_the_computed_state(auth, cli, monkeypatch):

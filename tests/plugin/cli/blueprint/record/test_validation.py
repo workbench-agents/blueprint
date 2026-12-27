@@ -5,6 +5,7 @@ import pytest
 from blueprint.record.state import RecordState
 from blueprint.record.validation import IssueKind
 
+from tests.plugin.cli.blueprint.record.support import issues, kinds, validated
 from tests.plugin.cli.blueprint.support import (
     AUTH,
     NO_DATA,
@@ -21,11 +22,6 @@ REVISE = "unit revise auth --unit D001"
 PLACES = [("purpose", None), ("scope", None), ("interface", "failure"), ("data", None)]
 
 
-@pytest.fixture
-def auth(repo, cli) -> None:
-    cli("tree", "init", stdin=AUTH)
-
-
 def cover_all(cli, short_name: str = "auth") -> None:
     for index, (topic, section) in enumerate(PLACES):
         unit = {"title": f"unit {index}", "statement": "A statement.", "why": "A reason.", "topic": topic}
@@ -33,22 +29,6 @@ def cover_all(cli, short_name: str = "auth") -> None:
             "unit", "create", short_name, "--kind", "D", stdin=unit | ({"section": section} if section else {})
         )
         assert code == 0, reply
-
-
-def validated(cli, *argv: str) -> dict:
-    code, reply = cli("record", "validate", *argv)
-    assert code == 0, reply
-    return reply
-
-
-def issues(cli) -> list[dict]:
-    reply = validated(cli, "auth")
-    assert reply["valid"] is (not reply["issues"])
-    return reply["issues"]
-
-
-def kinds(found: list[dict]) -> list[str]:
-    return [issue["kind"] for issue in found]
 
 
 def test_a_new_planned_record_is_valid(repo, auth, cli):

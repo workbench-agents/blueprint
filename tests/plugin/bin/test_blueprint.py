@@ -92,13 +92,16 @@ def copied_plugin(tmp_path: Path) -> Path:
     return plugin
 
 
+def uv_cache() -> str:
+    return subprocess.run(["uv", "cache", "dir"], check=True, capture_output=True, text=True).stdout.strip()
+
+
 def launch(plugin: Path, tmp_path: Path, **env: str) -> subprocess.CompletedProcess[str]:
     """Runs the copied plugin's launcher from tmp_path. uv keeps its own cache, so packages are not fetched again."""
-    uv_cache = subprocess.run(["uv", "cache", "dir"], check=True, capture_output=True, text=True).stdout.strip()
     return subprocess.run(
         [plugin / "bin" / "blueprint", "status", "show"],
         check=False,
-        env={**os.environ, "UV_CACHE_DIR": uv_cache, "XDG_CACHE_HOME": str(tmp_path / "cache"), **env},
+        env={**os.environ, "UV_CACHE_DIR": uv_cache(), "XDG_CACHE_HOME": str(tmp_path / "cache"), **env},
         cwd=tmp_path,
         capture_output=True,
         text=True,
@@ -210,12 +213,11 @@ def pinned(tmp_path: Path, source: Path, text: str | None, *args: str, **env: st
     (repo / "sub").mkdir(exist_ok=True)
     if text is not None:
         (repo / ".workbench.toml").write_text(text)
-    uv_cache = subprocess.run(["uv", "cache", "dir"], check=True, capture_output=True, text=True).stdout.strip()
     return subprocess.run(
         [BIN / "blueprint", *(args or ("status", "show"))],
         check=False,
         env={
-            **os.environ, "UV_CACHE_DIR": uv_cache, "XDG_CACHE_HOME": str(tmp_path / "cache"),
+            **os.environ, "UV_CACHE_DIR": uv_cache(), "XDG_CACHE_HOME": str(tmp_path / "cache"),
             # Sent to source through the user's own git config in the environment, which the launcher must keep.
             "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": f"url.{source}.insteadOf", "GIT_CONFIG_VALUE_0": SOURCE_URL,
             **env,

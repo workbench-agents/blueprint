@@ -31,12 +31,6 @@ from tests.plugin.cli.blueprint.support import (
 )
 
 
-@pytest.fixture
-def auth(repo, cli) -> Path:
-    cli("tree", "init", stdin=AUTH)
-    return repo / "blueprint" / "auth"
-
-
 def counters(repo: Path) -> dict[str, int]:
     return json.loads(record_file(repo).read_text())["next_number"]
 

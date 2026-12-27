@@ -13,22 +13,22 @@
   "proofs": [
     {
       "file": "tests/plugin/skills/init/test_skill.py",
-      "start": 18,
-      "end": 22,
+      "start": 12,
+      "end": 16,
       "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it",
-      "fingerprint": "9894479a6b0a8138"
+      "fingerprint": "dd78929736de26f2"
     },
     {
       "file": "tests/plugin/skills/init/test_skill.py",
-      "start": 25,
-      "end": 28,
+      "start": 19,
+      "end": 22,
       "name": "test_every_command_the_skill_names_exists",
-      "fingerprint": "43e1276bbdc5b622"
+      "fingerprint": "a0a1835dd8cca93b"
     },
     {
       "file": "tests/plugin/skills/init/test_skill.py",
-      "start": 38,
-      "end": 50,
+      "start": 32,
+      "end": 44,
       "name": "test_the_skills_examples_set_up_a_valid_tree_in_an_empty_repository",
       "fingerprint": "e3756647bbc5c57e"
     }

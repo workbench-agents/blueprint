@@ -5,11 +5,6 @@ import pytest
 from tests.plugin.cli.blueprint.support import AUTH, NO_DATA, RETRIES, add_unit, edit_record, outline_file
 
 
-@pytest.fixture
-def auth(repo, cli) -> None:
-    cli("tree", "init", stdin=AUTH)
-
-
 def made(cli, kind: str, title: str, **fields: str) -> None:
     unit = {"title": title, "statement": "A statement.", "why": "A reason."} | fields
     code, reply = cli("unit", "create", "auth", "--kind", kind, stdin=unit)

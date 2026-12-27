@@ -2,12 +2,7 @@ import json
 
 import pytest
 
-from tests.plugin.cli.blueprint.support import AUTH, NO_DATA, RETRIES, outline_file
-
-
-@pytest.fixture
-def auth(repo, cli) -> None:
-    cli("tree", "init", stdin=AUTH)
+from tests.plugin.cli.blueprint.support import NO_DATA, RETRIES, outline_file
 
 
 def revised(cli, outline: object) -> tuple[int, dict]:
