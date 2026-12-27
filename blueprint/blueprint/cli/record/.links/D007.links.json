@@ -11,17 +11,17 @@
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 49,
-      "end": 64,
+      "start": 44,
+      "end": 56,
       "name": "state_of",
-      "fingerprint": "d571fc5bff9bab17"
+      "fingerprint": "8a517ac3b8715733"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 22,
-      "end": 38,
+      "start": 23,
+      "end": 39,
       "name": "test_a_created_record_is_returned_by_show",
       "fingerprint": "b72aa4cb8f49e452"
     },
@@ -30,7 +30,7 @@
       "start": 68,
       "end": 82,
       "name": "test_the_state_follows_the_counts",
-      "fingerprint": "c4721f1180bb2987"
+      "fingerprint": "1f06f81eeb7d6830"
     }
   ],
   "references": {}

@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 25,
-      "end": 32,
+      "start": 23,
+      "end": 30,
       "name": "schema",
       "fingerprint": "ae0ab88cc72a001b"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 102,
-      "end": 136,
+      "start": 89,
+      "end": 123,
       "name": "revise",
-      "fingerprint": "58fd0c52ddebc637"
+      "fingerprint": "55e19fa51ef469e3"
     }
   ],
   "proofs": [

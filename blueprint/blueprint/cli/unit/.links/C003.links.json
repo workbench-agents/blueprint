@@ -14,7 +14,7 @@
       "start": 13,
       "end": 20,
       "name": "owners",
-      "fingerprint": "9db88e3df7259dd1"
+      "fingerprint": "63f8d7a9b30ae8be"
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
@@ -27,29 +27,29 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 640,
-      "end": 650,
+      "start": 660,
+      "end": 670,
       "name": "test_remove_refuses_a_unit_another_belongs_to_unless_both_go",
       "fingerprint": "303ffc7a19dfe939"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 660,
-      "end": 675,
+      "start": 680,
+      "end": 695,
       "name": "test_remove_refuses_a_unit_named_elsewhere",
       "fingerprint": "96401006783cb459"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 678,
-      "end": 683,
+      "start": 698,
+      "end": 703,
       "name": "test_a_reference_from_a_unit_removed_with_it_does_not_count",
       "fingerprint": "01d25f8470a7f20a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 715,
-      "end": 723,
+      "start": 735,
+      "end": 743,
       "name": "test_remove_refuses_a_unit_another_record_names",
       "fingerprint": "6c47170610987a81"
     }

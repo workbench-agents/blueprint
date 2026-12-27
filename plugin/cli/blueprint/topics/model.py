@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from dataclasses import dataclass
 
 from blueprint.shared.described import DescribedEnum
 
@@ -14,9 +14,8 @@ class Topic(DescribedEnum):
     DATA = "data", "What it stores, where, and in what format."
 
 
-class Section(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
+@dataclass(frozen=True)
+class Section:
     name: str
     description: str
 
@@ -56,9 +55,8 @@ class TypeName(DescribedEnum):
     COMMAND = "command", "One command of a command-line tool, as its caller sees it."
 
 
-class RecordType(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
+@dataclass(frozen=True)
+class RecordType:
     name: TypeName
     topics: dict[Topic, tuple[Section, ...]]
 

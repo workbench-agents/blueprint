@@ -1,9 +1,7 @@
-from pydantic import ValidationError
-
 from blueprint.cli.args import Usage, parse
 from blueprint.cli.command import Command
-from blueprint.cli.reply import ErrorCode, Partial, RefusalError, field_errors
-from blueprint.cli.stdin import read_input
+from blueprint.cli.reply import ErrorCode, Partial, RefusalError
+from blueprint.cli.stdin import read_model
 from blueprint.outline import store
 from blueprint.outline.model import Outline, place_name
 from blueprint.outline.places import applied, problems, required_places
@@ -30,17 +28,6 @@ def schema(args: list[str]) -> dict[str, object]:
         "`blueprint record schema --type <name>`. `blueprint outline revise` replaces the whole file, so send both "
         "lists, the one that did not change as well.",
     }
-
-
-def written() -> Outline:
-    try:
-        return Outline.model_validate(read_input(SCHEMA.text))
-    except ValidationError as error:
-        raise RefusalError(
-            ErrorCode.INVALID_INPUT,
-            f"The outline was not revised. {field_errors(error)}",
-            f"Fix every field named and send it again. `{SCHEMA.text}` returns the schema.",
-        ) from None
 
 
 def held_marks(
@@ -102,7 +89,7 @@ def held_sections(
 def revise(args: list[str]) -> dict[str, object] | Partial:
     short_name = parse(args, REVISE).positional
     records.check_short_name(short_name)
-    outline = written()
+    outline = read_model(Outline, SCHEMA.text, "The outline was not revised.")
     root = repo.repo_root()
     with repo.file_errors_refused():
         folder = tree.find(root, short_name)

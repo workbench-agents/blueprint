@@ -4,24 +4,24 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 39,
-      "end": 41,
+      "start": 37,
+      "end": 39,
       "name": "Format",
       "fingerprint": "394cfa3339d706f6"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 131,
-      "end": 138,
+      "start": 122,
+      "end": 129,
       "name": "chosen_format",
       "fingerprint": "ddac9933f6e70187"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 158,
-      "end": 174,
+      "start": 149,
+      "end": 165,
       "name": "show: json or text",
-      "fingerprint": "9090b0ee5abcc2ad"
+      "fingerprint": "c2121a7446c51494"
     }
   ],
   "proofs": [

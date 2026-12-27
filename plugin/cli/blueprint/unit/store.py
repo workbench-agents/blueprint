@@ -17,6 +17,11 @@ class Faulty:
     problems: str
     content: object
 
+    def text(self, field: str) -> str | None:
+        # What a field still says, when the file reads as a JSON object and the field holds text.
+        value = self.content.get(field) if isinstance(self.content, dict) else None
+        return value if isinstance(value, str) else None
+
 
 class Repair(StrEnum):
     REVISE = "revise"
@@ -47,8 +52,8 @@ class Units:
         # A faulty file still holds its title when it is too long or another field is at fault.
         found = {number: unit.title for number, unit in self.sound.items()}
         for number, unit in self.faulty.items():
-            title = unit.content.get("title") if isinstance(unit.content, dict) else None
-            if isinstance(title, str):
+            title = unit.text("title")
+            if title is not None:
                 found[number] = title
         return found
 
@@ -58,20 +63,16 @@ class Units:
             number: (unit.topic.value, unit.section) for number, unit in self.sound.items() if unit.topic is not None
         }
         for number, unit in self.faulty.items():
-            content = unit.content if isinstance(unit.content, dict) else {}
-            topic, section = content.get("topic"), content.get("section")
-            if isinstance(topic, str):
-                found[number] = (topic, section if isinstance(section, str) else None)
+            topic = unit.text("topic")
+            if topic is not None:
+                found[number] = (topic, unit.text("section"))
         return found
 
     def id_of(self, number: str) -> str | None:
         if number in self.sound:
             return self.sound[number].id
-        content = self.faulty[number].content
-        found = content.get("id") if isinstance(content, dict) else None
-        if isinstance(found, str) and re.fullmatch(ID_PATTERN, found) and found.startswith(f"{number}."):
-            return found
-        return None
+        found = self.faulty[number].text("id") or ""
+        return found if re.fullmatch(ID_PATTERN, found) and found.startswith(f"{number}.") else None
 
     def repair(self, number: str) -> Repair:
         # unit revise keeps a unit's id, so a file whose id cannot be read, or is another unit's, is out of its reach.

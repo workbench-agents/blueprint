@@ -77,7 +77,7 @@ def test_a_record_beneath_a_system_whose_file_cannot_be_read_is_counted_as_a_com
     ],
 )
 def test_the_state_follows_the_counts(planned_units, implemented, verified, expected):
-    # No command links a unit to code yet (#317), so the rule is tested on its own.
+    # No command marks a unit verified yet, so the rule is tested on its own.
     counts = {UnitState.PLANNED: planned_units, UnitState.IMPLEMENTED: implemented, UnitState.VERIFIED: verified}
     assert computed(counts) is expected
 

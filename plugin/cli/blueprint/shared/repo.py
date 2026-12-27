@@ -3,7 +3,7 @@ import json
 import os
 import shutil
 import subprocess
-from collections.abc import Generator
+from collections.abc import Collection, Generator
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -58,9 +58,15 @@ def json_text(data: object) -> str:
 
 
 def write_json(path: Path, data: object) -> None:
+    write_text(path, json_text(data))
+
+
+def write_text(path: Path, text: str, *, keep_mode: bool = False) -> None:
     temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
     try:
-        temporary.write_text(json_text(data), encoding="utf-8")
+        temporary.write_bytes(text.encode())
+        if keep_mode and path.exists():
+            shutil.copymode(path, temporary)
         # A process killed here leaves the old file or the new one, never half of one.
         temporary.replace(path)
     except OSError as error:
@@ -70,25 +76,28 @@ def write_json(path: Path, data: object) -> None:
         temporary.unlink(missing_ok=True)
 
 
+def git(root: Path, *args: str, failed: str = "", allowed: Collection[int] = (0,)) -> bytes:
+    # What git answers, or a refusal that opens with failed: what git could not do, when its command's name says little.
+    result = subprocess.run(
+        ["git", *args], cwd=root, capture_output=True, env=os.environ | {"LC_ALL": "C"}, check=False
+    )
+    if result.returncode not in allowed:
+        raise RefusalError(
+            ErrorCode.ENVIRONMENT,
+            f"{failed or f'git {args[0]} failed'}: {result.stderr.decode(errors='replace').strip()}",
+            "Run the command in a git repository, where git works.",
+        )
+    return result.stdout
+
+
 def uncommitted(root: Path, paths: list[Path]) -> list[str]:
     # What git does not hold in the files and folders: changed, staged or untracked files, by path from the root. A file
     # only deleted is not one of them, as git holds what it was.
-    result = subprocess.run(
-        ["git", "status", "--porcelain", "-z", "--untracked-files=all", "--", *map(str, paths)],
-        cwd=root,
-        capture_output=True,
-        env=os.environ | {"LC_ALL": "C"},
-        check=False,
-    )
-    if result.returncode != 0:
-        raise RefusalError(
-            ErrorCode.ENVIRONMENT,
-            f"git could not tell what is committed in {', '.join(map(str, paths))}: "
-            f"{result.stderr.decode(errors='replace').strip()}",
-            "Run the command in a git repository, where git works.",
-        )
+    named = [str(path) for path in paths]
+    failed = f"git could not tell what is committed in {', '.join(named)}"
+    answer = git(root, "status", "--porcelain", "-z", "--untracked-files=all", "--", *named, failed=failed)
     # Each entry is two status letters, a space and the path; a rename carries its old path as the next entry.
-    entries = result.stdout.decode(errors="replace").split("\0")
+    entries = answer.decode(errors="replace").split("\0")
     found: list[str] = []
     skip = False
     for entry in entries:

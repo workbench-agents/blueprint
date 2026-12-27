@@ -1,11 +1,9 @@
 import hashlib
 import io
-import os
-import subprocess
 from pathlib import Path
 
-from blueprint.cli.reply import ErrorCode, RefusalError
 from blueprint.links.model import LINKS_FOLDER, NewPlace, Place
+from blueprint.shared import repo
 
 FINGERPRINT_LENGTH = 16
 
@@ -13,20 +11,9 @@ FINGERPRINT_LENGTH = 16
 def tracked(root: Path, files: list[str]) -> set[str]:
     # The files git holds, of those named. Literal, so a * or a ? in a name is that character and not a pattern; a
     # folder is not among them, as git lists only the files beneath it.
-    result = subprocess.run(
-        ["git", "--literal-pathspecs", "ls-files", "-z", "--full-name", "--", *files],
-        cwd=root,
-        capture_output=True,
-        env=os.environ | {"LC_ALL": "C"},
-        check=False,
-    )
-    if result.returncode != 0:
-        raise RefusalError(
-            ErrorCode.ENVIRONMENT,
-            f"git could not tell which files it holds: {result.stderr.decode(errors='replace').strip()}",
-            "Run the command in a git repository, where git works.",
-        )
-    return set(result.stdout.decode(errors="replace").split("\0")) - {""}
+    failed = "git could not tell which files it holds"
+    held = repo.git(root, "--literal-pathspecs", "ls-files", "-z", "--full-name", "--", *files, failed=failed)
+    return set(held.decode(errors="replace").split("\0")) - {""}
 
 
 def lines_of(data: bytes) -> list[bytes]:

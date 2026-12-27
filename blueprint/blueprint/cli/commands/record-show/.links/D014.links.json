@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 138,
-      "end": 151,
+      "start": 139,
+      "end": 147,
       "name": "LinksFile.shown",
-      "fingerprint": "512a3f972bd2c253"
+      "fingerprint": "f9b20ea0eb3975ec"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
@@ -18,8 +18,8 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 177,
-      "end": 182,
+      "start": 170,
+      "end": 175,
       "name": "show: --links",
       "fingerprint": "68463708b9a1c25a"
     }
@@ -55,8 +55,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 359,
-      "end": 364,
+      "start": 360,
+      "end": 365,
       "name": "test_a_system_has_no_links_to_show",
       "fingerprint": "d330c58c4a8147ac"
     }

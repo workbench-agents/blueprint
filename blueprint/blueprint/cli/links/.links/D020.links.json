@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 31,
-      "end": 81,
+      "start": 30,
+      "end": 83,
       "name": "check",
-      "fingerprint": "2ea090ac6909258e"
+      "fingerprint": "fa8d76399a81accc"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 146,
-      "end": 154,
+      "start": 137,
+      "end": 145,
       "name": "COMMANDS",
       "fingerprint": "4f959cff2e75f8ad"
     }

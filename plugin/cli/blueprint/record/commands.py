@@ -2,12 +2,10 @@ from collections import Counter
 from enum import StrEnum
 from pathlib import Path
 
-from pydantic import ValidationError
-
 from blueprint.cli.args import Usage, parse
 from blueprint.cli.command import Command
-from blueprint.cli.reply import ErrorCode, Partial, RefusalError, field_errors
-from blueprint.cli.stdin import read_input
+from blueprint.cli.reply import ErrorCode, Partial, RefusalError
+from blueprint.cli.stdin import read_model
 from blueprint.links import store as links
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
@@ -81,14 +79,7 @@ def schema(args: list[str]) -> dict[str, object]:
 
 def created(root: Path, under: str | None) -> dict[str, object]:
     # What record create and tree init share: the record from standard input, written at its place.
-    try:
-        new = NewRecord.model_validate(read_input(SCHEMA_COMMAND))
-    except ValidationError as error:
-        raise RefusalError(
-            ErrorCode.INVALID_INPUT,
-            f"The record was not created. {field_errors(error)}",
-            f"Fix every field named and send it again. `{SCHEMA_COMMAND}` returns the schema.",
-        ) from None
+    new = read_model(NewRecord, SCHEMA_COMMAND, "The record was not created.")
     with repo.file_errors_refused():
         record, folder = store.create(root, new, under)
     return {"record": record.model_dump(mode="json"), "folder": str(folder)}
@@ -162,7 +153,7 @@ def show(args: list[str]) -> dict[str, object] | Partial:
     else:
         # The state of a system is read from every record beneath it, so a call about some units skips it.
         with repo.file_errors_refused():
-            state = state_of(folder, loaded)
+            state = state_of(folder, SYSTEM in loaded.types)
         record |= state.fields()
         shown |= size_fields(units.sound)
         coverage = cover(outlines.places_of(outline, loaded.types), units.sound)

@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/faults.py",
-      "start": 8,
-      "end": 54,
+      "start": 16,
+      "end": 58,
       "name": "answered",
-      "fingerprint": "eebb95c8e364854f"
+      "fingerprint": "11fea40f826e4741"
     }
   ],
   "proofs": [
@@ -20,8 +20,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 560,
-      "end": 570,
+      "start": 580,
+      "end": 590,
       "name": "test_the_hint_of_a_partial_reply_is_in_the_order_of_repair",
       "fingerprint": "4addea6df2521b2f"
     }

@@ -14,8 +14,8 @@ def owners(units: Units, numbers: frozenset[str]) -> dict[str, str]:
     # The units left behind that name one being removed in of, a faulty one too when its file still names it.
     found = {number: unit.of for number, unit in units.sound.items() if unit.of in numbers}
     for number, unit in units.faulty.items():
-        named = unit.content.get("of") if isinstance(unit.content, dict) else None
-        if isinstance(named, str) and named in numbers:
+        named = unit.text("of")
+        if named in numbers:
             found[number] = named
     return {number: of for number, of in found.items() if number not in numbers}
 

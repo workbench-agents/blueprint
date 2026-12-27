@@ -71,6 +71,11 @@ def distinct(places: list[NewPlace]) -> list[NewPlace]:
     return places
 
 
+def in_order(places: list[Place], without: set[str] | None = None) -> list[dict[str, object]]:
+    ordered = sorted(places, key=lambda place: place.key)
+    return [place.model_dump(exclude=without, exclude_none=True) for place in ordered]
+
+
 class NewLinks(BaseModel):
     # What `unit link` takes: every anchor and proof of the unit, replacing those it had (links:D011).
     model_config = ConfigDict(extra="forbid")
@@ -123,30 +128,22 @@ class LinksFile(BaseModel):
 
     def stored(self) -> dict[str, object]:
         # Keys in a fixed order and places sorted, so a rewrite changes only what changed (links:D019).
-        def places(found: list[Place]) -> list[dict[str, object]]:
-            ordered = sorted(found, key=lambda place: place.key)
-            return [place.model_dump(exclude_none=True) for place in ordered]
-
         return {
             "state": self.state.value,
             "revision": self.revision,
-            "anchors": places(self.anchors),
-            "proofs": places(self.proofs),
+            "anchors": in_order(self.anchors),
+            "proofs": in_order(self.proofs),
             "references": dict(sorted(self.references.items())),
         }
 
     def shown(self) -> dict[str, object]:
         # What `record show --links` returns: where the unit is carried out, with no fingerprint and no reference,
         # which only the stale check reads (record-show:D014). A place is as `unit link` takes it.
-        def places(found: list[Place]) -> list[dict[str, object]]:
-            ordered = sorted(found, key=lambda place: place.key)
-            return [place.model_dump(exclude={"fingerprint"}, exclude_none=True) for place in ordered]
-
         return {
             "state": self.state.value,
             "revision": self.revision,
-            "anchors": places(self.anchors),
-            "proofs": places(self.proofs),
+            "anchors": in_order(self.anchors, without={"fingerprint"}),
+            "proofs": in_order(self.proofs, without={"fingerprint"}),
         }
 
 

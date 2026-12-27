@@ -11,15 +11,15 @@
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "start": 51,
-      "end": 75,
+      "start": 50,
+      "end": 73,
       "name": "TypeName, RecordType",
-      "fingerprint": "5b4b05ba4d7510f1"
+      "fingerprint": "dfa0d13e42e21403"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "start": 110,
-      "end": 120,
+      "start": 108,
+      "end": 118,
       "name": "required",
       "fingerprint": "2163e852c375a996"
     }

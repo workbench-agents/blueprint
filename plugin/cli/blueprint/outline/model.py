@@ -15,6 +15,13 @@ def place_name(topic: Topic, section: str | None) -> str:
     return topic.value if section is None else f"{topic.value} / {section}"
 
 
+def refuse_twice(what: str, names: list[str]) -> None:
+    twice = sorted({name for name in names if names.count(name) > 1})
+    if twice:
+        msg = f"{what} more than once: {', '.join(twice)}"
+        raise ValueError(msg)
+
+
 class DeclaredSection(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -50,21 +57,14 @@ class Outline(BaseModel):
     @field_validator("declared_sections")
     @classmethod
     def declared_once(cls, value: list[DeclaredSection]) -> list[DeclaredSection]:
-        names = [place_name(declared.topic, declared.section) for declared in value]
-        twice = sorted({name for name in names if names.count(name) > 1})
-        if twice:
-            msg = f"declared more than once: {', '.join(twice)}"
-            raise ValueError(msg)
+        refuse_twice("declared", [place_name(declared.topic, declared.section) for declared in value])
         return value
 
     @field_validator("not_applicable")
     @classmethod
     def marked_once(cls, value: list[NotApplicable]) -> list[NotApplicable]:
         names = [place_name(mark.topic, mark.section) for mark in value]
-        twice = sorted({name for name in names if names.count(name) > 1})
-        if twice:
-            msg = f"marked more than once: {', '.join(twice)}"
-            raise ValueError(msg)
+        refuse_twice("marked", names)
         # A mark on a topic covers its sections, so a second mark under it would be a second reason for one place.
         marked = {mark.topic for mark in value if mark.section is None}
         covered = [name for mark, name in zip(value, names) if mark.section is not None and mark.topic in marked]

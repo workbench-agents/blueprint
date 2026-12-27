@@ -5,7 +5,7 @@ from blueprint.record import store
 from blueprint.record.model import SYSTEM, RecordFile
 from blueprint.shared.described import DescribedEnum
 from blueprint.links import store as links
-from blueprint.links.model import LinksFile, UnitState
+from blueprint.links.model import UnitState
 from blueprint.tree import store as tree
 from blueprint.unit.store import unit_numbers
 
@@ -29,15 +29,10 @@ class State:
         return {"state": self.state.value, "unit_states": {state.value: count for state, count in self.units.items()}}
 
 
-def unit_state(folder: Path, number: str) -> UnitState:
-    # A unit is planned until its links file says otherwise; a missing or faulty one is for validate to report.
-    path = links.links_file(folder, number)
-    found = links.read_links(path) if path.is_file() else None
-    return found.state if isinstance(found, LinksFile) else UnitState.PLANNED
-
-
 def unit_states(folder: Path) -> list[UnitState]:
-    return [unit_state(folder, number) for number in unit_numbers(folder) if links.is_linked(number)]
+    # A unit is planned until its links file says otherwise; a missing or faulty one is for validate to report.
+    sound, faulty = links.of_units(folder, unit_numbers(folder))
+    return [*(found.state for found in sound.values()), *(UnitState.PLANNED for _ in faulty)]
 
 
 def is_system(folder: Path) -> bool:
@@ -46,13 +41,10 @@ def is_system(folder: Path) -> bool:
     return isinstance(record, RecordFile) and SYSTEM in record.types
 
 
-def state_of(folder: Path, record: RecordFile) -> State:
+def state_of(folder: Path, system: bool) -> State:
     # A system's own units constrain the components beneath it and no code implements them (D018); its state
     # comes from theirs (D023), so one empty component keeps it from being built.
-    if SYSTEM in record.types:
-        components = [found for found in tree.records_under(folder) if not is_system(found)]
-    else:
-        components = [folder]
+    components = [found for found in tree.records_under(folder) if not is_system(found)] if system else [folder]
     counts = dict.fromkeys(UnitState, 0)
     states = []
     for component in components:
@@ -65,7 +57,7 @@ def state_of(folder: Path, record: RecordFile) -> State:
 
 
 def computed(counts: dict[UnitState, int]) -> RecordState:
-    # Declared unproven counts as verified (D023) once a links file can say it (#317).
+    # Declared unproven counts as verified (D023) once a links file can say it.
     if counts[UnitState.IMPLEMENTED] + counts[UnitState.VERIFIED] == 0:
         return RecordState.PLANNED
     if counts[UnitState.VERIFIED] == sum(counts.values()):

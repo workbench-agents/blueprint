@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
-      "start": 14,
-      "end": 31,
+      "start": 11,
+      "end": 20,
       "name": "setup: the first pin",
-      "fingerprint": "922050f0225e8203"
+      "fingerprint": "30ab4e6a60a4bfc3"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",

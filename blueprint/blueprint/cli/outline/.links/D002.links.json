@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/model.py",
-      "start": 18,
+      "start": 25,
       "end": 74,
       "name": "DeclaredSection, NotApplicable, Outline",
-      "fingerprint": "baab2e12dd20a042"
+      "fingerprint": "a18942b7e93abe6b"
     }
   ],
   "proofs": [
