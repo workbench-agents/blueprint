@@ -2,31 +2,10 @@ import json
 import shutil
 from pathlib import Path
 
-import pytest
 
 from blueprint.shared import repo as repo_module
+from tests.plugin.cli.blueprint.record.support import issues, kinds, validated
 from tests.plugin.cli.blueprint.support import AUTH, SYSTEM, add_unit, record_file
-
-
-@pytest.fixture
-def auth(repo, cli) -> None:
-    cli("tree", "init", stdin=AUTH)
-
-
-def validated(cli, *argv: str) -> dict:
-    code, reply = cli("record", "validate", *argv)
-    assert code == 0, reply
-    return reply
-
-
-def issues(cli) -> list[dict]:
-    reply = validated(cli, "auth")
-    assert reply["valid"] is (not reply["issues"])
-    return reply["issues"]
-
-
-def kinds(found: list[dict]) -> list[str]:
-    return [issue["kind"] for issue in found]
 
 
 def structure(found: list[dict]) -> dict[str | None, str]:

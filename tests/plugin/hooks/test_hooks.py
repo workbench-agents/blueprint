@@ -72,8 +72,9 @@ def test_the_records_note_runs_when_a_session_starts_and_after_a_compaction(sour
     assert re.fullmatch(group_running("SessionStart", "records-note.sh")["matcher"], source)
 
 
-def test_the_registered_records_note_runs_from_the_plugin_root(tmp_path):
-    result = run_registered(group_running("SessionStart", "records-note.sh"), tmp_path, "{}")
+@pytest.mark.parametrize("script", ["records-note.sh", "requirements.sh", "release-note.sh"])
+def test_each_other_registered_hook_runs_from_the_plugin_root(tmp_path, script):
+    result = run_registered(group_running("SessionStart", script), tmp_path, "{}")
     assert result.returncode == 0, result.stderr
 
 
@@ -84,21 +85,11 @@ def test_the_requirements_check_runs_when_a_session_starts_but_not_after_a_compa
     assert not re.fullmatch(matcher, "compact")
 
 
-def test_the_registered_requirements_check_runs_from_the_plugin_root(tmp_path):
-    result = run_registered(group_running("SessionStart", "requirements.sh"), tmp_path, "{}")
-    assert result.returncode == 0, result.stderr
-
-
 @pytest.mark.parametrize("source", ["startup", "resume", "clear", "fork"])
 def test_the_release_note_runs_when_a_session_starts_but_not_after_a_compaction(source):
     matcher = group_running("SessionStart", "release-note.sh")["matcher"]
     assert re.fullmatch(matcher, source)
     assert not re.fullmatch(matcher, "compact")
-
-
-def test_the_registered_release_note_runs_from_the_plugin_root(tmp_path):
-    result = run_registered(group_running("SessionStart", "release-note.sh"), tmp_path, "{}")
-    assert result.returncode == 0, result.stderr
 
 
 def test_each_subagent_is_told_that_records_change_only_through_the_cli(tmp_path):

@@ -6,7 +6,6 @@ import pytest
 from blueprint.outline import store
 from blueprint.outline.model import Outline
 from tests.plugin.cli.blueprint.support import (
-    AUTH,
     NO_DATA,
     RETRIES,
     add_unit,
@@ -15,11 +14,6 @@ from tests.plugin.cli.blueprint.support import (
     outline_file,
     unit_file,
 )
-
-
-@pytest.fixture
-def auth(repo, cli) -> None:
-    cli("tree", "init", stdin=AUTH)
 
 
 def test_revise_writes_the_whole_outline_and_returns_it_with_the_folder(repo, auth, cli):
