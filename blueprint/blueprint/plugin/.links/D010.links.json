@@ -7,7 +7,7 @@
       "start": 21,
       "end": 24,
       "name": "a release with no entry point",
-      "fingerprint": "d0f200eea7d72038"
+      "fingerprint": "3d5c004ed3caf1ff"
     },
     {
       "file": "plugin/cli/blueprint/status/commands.py",
@@ -27,8 +27,8 @@
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 274,
-      "end": 286,
+      "start": 297,
+      "end": 309,
       "name": "test_a_pinned_release_that_is_not_a_package_is_refused_and_does_not_call_itself",
       "fingerprint": "27590c97bf319dcc"
     },

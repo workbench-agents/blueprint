@@ -47,7 +47,7 @@ def repo(tmp_path: Path) -> Path:
     folder = tmp_path / "repo"
     (folder / "sub").mkdir(parents=True)
     (folder / ".git").mkdir()
-    (folder / ".blueprint.toml").write_text('[blueprint]\nversion = "0.2.0"\n')
+    (folder / ".workbench.toml").write_text('[blueprint]\nversion = "0.2.0"\n')
     return folder
 
 
@@ -109,25 +109,54 @@ def test_outside_a_pinned_repo_nothing_is_asked_or_said(bin_dir, tmp_path):
 
 
 def test_a_pin_file_that_names_no_release_is_not_asked_about(bin_dir, repo):
-    (repo / ".blueprint.toml").write_text('[other]\nversion = "0.2.0"\n')
+    (repo / ".workbench.toml").write_text('[other]\nversion = "0.2.0"\n')
 
     assert run(bin_dir, repo, FAKE_TAGS="9.0.0") is None
     assert asks(bin_dir) == 0
 
 
+@pytest.mark.parametrize("shared", [None, '[caliper]\nversion = "9.9.9"\n'])
+def test_a_repo_with_its_pin_in_the_old_file_is_told_to_move(bin_dir, repo, shared):
+    (repo / ".workbench.toml").unlink()
+    (repo / ".blueprint.toml").write_text('[blueprint]\nversion = "0.2.0"\n')
+    if shared:
+        (repo / ".workbench.toml").write_text(shared)
+
+    reply = run(bin_dir, repo / "sub", FAKE_TAGS="9.0.0")
+
+    assert "pin is in .blueprint.toml, which Blueprint no longer reads" in note(reply)
+    assert reply is not None
+    assert "run blueprint repo setup" in reply["hookSpecificOutput"]["additionalContext"]
+    assert asks(bin_dir) == 0
+
+
+def test_an_old_file_left_behind_in_a_repo_that_moved_changes_nothing(bin_dir, repo):
+    (repo / ".blueprint.toml").write_text('[blueprint]\nversion = "0.1.0"\n')
+
+    assert "this repository pins 0.2.0" in note(run(bin_dir, repo, FAKE_TAGS="0.3.0"))
+
+
+def test_the_pin_is_blueprints_own_among_the_other_tools_sections(bin_dir, repo):
+    (repo / ".workbench.toml").write_text(
+        '[caliper]\nversion = "9.9.9"\n[blueprint]\nversion = "0.2.0"\n[level]\nversion = "8.8.8"\n'
+    )
+
+    assert "this repository pins 0.2.0" in note(run(bin_dir, repo, FAKE_TAGS="0.3.0"))
+
+
 def test_a_pin_file_below_the_repository_root_is_not_read(bin_dir, repo):
-    (repo / ".blueprint.toml").rename(repo / "sub" / ".blueprint.toml")
+    (repo / ".workbench.toml").rename(repo / "sub" / ".workbench.toml")
 
     assert run(bin_dir, repo / "sub", FAKE_TAGS="9.0.0") is None
     assert asks(bin_dir) == 0
 
 
 def test_a_pin_file_that_cannot_be_read_is_passed_over_quietly(bin_dir, repo):
-    (repo / ".blueprint.toml").chmod(0)
+    (repo / ".workbench.toml").chmod(0)
     try:
         assert run(bin_dir, repo, FAKE_TAGS="9.0.0") is None
     finally:
-        (repo / ".blueprint.toml").chmod(0o644)
+        (repo / ".workbench.toml").chmod(0o644)
     assert asks(bin_dir) == 0
 
 
@@ -203,7 +232,7 @@ def test_the_cache_follows_an_absolute_cache_home(bin_dir, repo, tmp_path):
 
 
 def test_a_pin_in_single_quotes_is_read(bin_dir, repo):
-    (repo / ".blueprint.toml").write_text("[blueprint]\nversion = '0.2.0'\n")
+    (repo / ".workbench.toml").write_text("[blueprint]\nversion = '0.2.0'\n")
 
     assert "this repository pins 0.2.0" in note(run(bin_dir, repo, FAKE_TAGS="0.3.0"))
 

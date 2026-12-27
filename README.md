@@ -39,7 +39,7 @@ You now have:
 - **A tree of records** in `blueprint/`: one for the system, one for each part of it.
 - **Units.** Each decision, constraint or rejected approach is one numbered unit, with its why.
 - **A strict CLI.** It refuses a unit that does not fit, and calls no model.
-- **A pinned release** in `.blueprint.toml`, so the format does not move under you.
+- **A pinned release** in `.workbench.toml`, so the format does not move under you.
 - **A Claude that knows the rule**: records change only through the `blueprint` command.
 
 Needs macOS or Linux, [uv](https://docs.astral.sh/uv/) and git. Built for [Claude Code](https://code.claude.com/docs/en/overview) only.

@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
-      "start": 10,
-      "end": 41,
+      "start": 13,
+      "end": 35,
       "name": "setup",
-      "fingerprint": "b08f65180d454d97"
+      "fingerprint": "0eaee958bd6d0325"
     }
   ],
   "proofs": [
@@ -16,14 +16,21 @@
       "start": 32,
       "end": 43,
       "name": "test_a_repeat_changes_nothing",
-      "fingerprint": "de702ecb4205e6b1"
+      "fingerprint": "47a4aa2d92d4b083"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
-      "start": 89,
-      "end": 94,
+      "start": 68,
+      "end": 86,
+      "name": "test_setup_adds_its_section_to_a_file_other_tools_share_and_changes_nothing_else",
+      "fingerprint": "473acc09a2a65aff"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "start": 128,
+      "end": 133,
       "name": "test_unexpected_arguments_are_invalid_input",
-      "fingerprint": "b9b86bc410ab67ad"
+      "fingerprint": "a11d1d2179298eac"
     }
   ],
   "references": {

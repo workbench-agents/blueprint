@@ -1,0 +1,23 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "start": 42,
+      "end": 48,
+      "name": "the old pin file",
+      "fingerprint": "9f15da17e8b40208"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "start": 118,
+      "end": 130,
+      "name": "test_a_repo_with_its_pin_in_the_old_file_is_told_to_move",
+      "fingerprint": "a6b1c9838e08942b"
+    }
+  ],
+  "references": {}
+}

@@ -15,28 +15,22 @@ def setup(args: list[str]) -> dict[str, object]:
     own = version()
     path = repo.repo_root() / pin.PIN_FILE
     with repo.file_errors_refused():
-        if not path.exists():
+        pinned = pin.read(path)
+        if pinned is None:
+            text = pin.with_pin(pin.text_of(path), own)
             temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
             try:
-                temporary.write_text(pin.text(own), encoding="utf-8")
+                temporary.write_bytes(text.encode("utf-8"))
                 temporary.replace(path)
             finally:
                 temporary.unlink(missing_ok=True)
             return {"file": str(path), "version": own, "written": True}
-        pinned = pin.read(path)
-    if pinned is None:
-        raise RefusalError(
-            ErrorCode.ENVIRONMENT,
-            f"{path} cannot be read as a Blueprint pin.",
-            f'Tell the user: it must hold a [blueprint] table with one key, version = "x.y.z". '
-            f"Delete it to have `{SETUP.text}` write it again for Blueprint {own}.",
-        )
     if pinned != own:
         raise RefusalError(
             ErrorCode.CONFLICT,
             f"This repository pins Blueprint {pinned} in {path}, and this is Blueprint {own}.",
             f'Leave the pin as it is. A move to {own} is a change of its own: set version = "{own}" in that file '
-            "in a PR of its own, as the repository's rules say.",
+            "[blueprint] table in a PR of its own, as the repository's rules say.",
         )
     return {"file": str(path), "version": own, "written": False}
 
@@ -45,7 +39,7 @@ COMMANDS = [
     Command(
         "repo",
         "setup",
-        "Pin this repository to the Blueprint release that runs the command, in .blueprint.toml.",
+        "Pin this repository to the Blueprint release that runs the command, in .workbench.toml.",
         setup,
     ),
 ]

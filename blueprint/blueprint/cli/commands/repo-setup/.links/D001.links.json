@@ -5,16 +5,16 @@
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
       "start": 13,
-      "end": 25,
+      "end": 27,
       "name": "setup: the first pin",
-      "fingerprint": "42b1b83275ec135a"
+      "fingerprint": "07bf5bc05a2b02e8"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
-      "start": 20,
-      "end": 26,
-      "name": "text",
-      "fingerprint": "135414238f22d356"
+      "start": 30,
+      "end": 40,
+      "name": "with_pin",
+      "fingerprint": "81507717a81a721d"
     }
   ],
   "proofs": [
@@ -23,14 +23,14 @@
       "start": 11,
       "end": 19,
       "name": "test_setup_pins_the_repository_to_the_release_that_runs_it",
-      "fingerprint": "8dfbdfaeca64f306"
+      "fingerprint": "33df907613de5e85"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "start": 22,
       "end": 29,
       "name": "test_setup_from_a_folder_inside_the_repository_pins_its_root",
-      "fingerprint": "4c53885bf8976663"
+      "fingerprint": "ac1c20288f4980db"
     }
   ],
   "references": {}

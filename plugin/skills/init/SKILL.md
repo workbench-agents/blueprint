@@ -15,7 +15,7 @@ Tell the user first, plainly: Blueprint is under active development, its skills 
 - uv on the PATH (`uv --version`): the plugin's `blueprint` runs with it, and fetches what it needs on first run.
 - git on the PATH (`git --version`): a repository pinned to another release than the plugin's fetches that release with it.
 - A git repository: Blueprint keeps its records in `blueprint/` at the repository's root. `git rev-parse --show-toplevel` finds it; if there is none, ask whether to `git init`.
-- `blueprint record validate` says how many records the repository has (`checked`). If it has any, it is set up: run step 2 if `.blueprint.toml` is missing, then stop, as `/blueprint:records` is the skill to use. With none, it answers `"checked": 0`.
+- `blueprint record validate` says how many records the repository has (`checked`). If it has any, it is set up: run step 2 if `.workbench.toml` has no `[blueprint]` section, then stop, as `/blueprint:records` is the skill to use. With none, it answers `"checked": 0`.
 
 ## 2. The release it runs on
 
@@ -23,7 +23,7 @@ Tell the user first, plainly: Blueprint is under active development, its skills 
 blueprint repo setup
 ```
 
-It writes `.blueprint.toml` at the repository's root, pinning the repository to the Blueprint release that runs it (`version` in the reply). From then on the `blueprint` command runs that release in this repository, whatever release of the plugin is installed, and each session start says when a newer one is out. Moving to a newer release is a change to that file's version line, in a PR of its own. If it answers `conflict`, the repository already pins another release: leave it as it is.
+It adds the section `[blueprint]` to `.workbench.toml` at the repository's root, the file the workbench's tools share, and changes nothing else in it, pinning the repository to the Blueprint release that runs it (`version` in the reply). From then on the `blueprint` command runs that release in this repository, whatever release of the plugin is installed, and each session start says when a newer one is out. Moving to a newer release is a change to that section's version line, in a PR of its own. If it answers `conflict`, the repository already pins another release: leave it as it is.
 
 ## 3. The top record
 
@@ -56,7 +56,7 @@ EOF
 
 - `blueprint record validate` checks every record: it should answer `"valid": true`, with `checked` the number of records made. A record with no units yet is valid; covering the topics its types require is the work of design. If a record is invalid, its `invalid` entry says what is wrong; fix it through the command.
 - Nothing goes into `CLAUDE.md`: once records exist, the plugin tells each session and each subagent that they change only through the `blueprint` command. A repository that uses Blueprint is assumed to have its plugin.
-- Commit `.blueprint.toml` and `blueprint/`, as the repository usually works; in a repository that uses caliper, through an issue and its branch (`/caliper:caliper`).
+- Commit `.workbench.toml` and `blueprint/`, as the repository usually works; in a repository that uses caliper, through an issue and its branch (`/caliper:caliper`).
 
 ## 6. Next
 

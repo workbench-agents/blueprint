@@ -4,6 +4,8 @@ from dataclasses import replace
 from blueprint.cli import crash
 from blueprint.cli.index import COMMANDS, next_actions
 from blueprint.cli.reply import ErrorCode, Failure, Ok, Partial, RefusalError, Reply, to_json
+from blueprint.repo import pin
+from blueprint.shared import repo
 
 BUG_FORM = "https://github.com/workbench-agents/blueprint/issues/new?template=bug.yml"
 
@@ -18,10 +20,22 @@ def dispatch(argv: list[str]) -> Ok | Partial:
             f"There is no command named {given!r}." if argv else "No command was given.",
             f"Run one of: {', '.join(command.spelling for command in COMMANDS.values())}.",
         )
+    refuse_bad_settings()
     answer = command.run(argv[2:])
     if isinstance(answer, Partial):
         return replace(answer, next=next_actions())
     return Ok(answer, next_actions())
+
+
+def refuse_bad_settings() -> None:
+    # A settings file that cannot be read stops every command, as it does the workbench's other tools. A command that
+    # needs no repository runs outside one too.
+    try:
+        root = repo.repo_root()
+    except RefusalError:
+        return
+    with repo.file_errors_refused():
+        pin.read(root / pin.PIN_FILE)
 
 
 def internal_error(exc: Exception, argv: list[str]) -> Failure:

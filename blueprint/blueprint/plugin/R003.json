@@ -2,6 +2,6 @@
   "id": "R003.01",
   "title": "A pin file named .blueprint",
   "statement": "The pin would be a file named .blueprint, as #385 first put it.",
-  "why": "Named .blueprint.toml, editors read it as TOML and it matches caliper's .caliper.toml (the user's choice).",
+  "why": "Named .blueprint.toml, editors read it as TOML and it matched caliper's .caliper.toml (the user's choice); both are now sections of .workbench.toml.",
   "of": "D007"
 }

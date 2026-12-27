@@ -12,7 +12,7 @@ def test_setup_pins_the_repository_to_the_release_that_runs_it(repo, cli):
     code, reply = cli("repo", "setup")
 
     assert code == 0, reply
-    path = repo / ".blueprint.toml"
+    path = repo / ".workbench.toml"
     assert reply["file"] == str(path)
     assert reply["version"] == OWN
     assert reply["written"] is True
@@ -26,12 +26,12 @@ def test_setup_from_a_folder_inside_the_repository_pins_its_root(repo, cli, monk
     code, reply = cli("repo", "setup")
 
     assert code == 0, reply
-    assert reply["file"] == str(repo / ".blueprint.toml")
+    assert reply["file"] == str(repo / ".workbench.toml")
 
 
 def test_a_repeat_changes_nothing(repo, cli):
     cli("repo", "setup")
-    path = repo / ".blueprint.toml"
+    path = repo / ".workbench.toml"
     path.write_text(path.read_text() + "# the user's own note\n")
     before = path.read_text()
 
@@ -40,11 +40,11 @@ def test_a_repeat_changes_nothing(repo, cli):
     assert code == 0, reply
     assert reply["written"] is False
     assert path.read_text() == before
-    assert sorted(p.name for p in repo.iterdir()) == [".blueprint.toml", ".git"]
+    assert sorted(p.name for p in repo.iterdir()) == [".git", ".workbench.toml"]
 
 
 def test_a_pin_to_another_release_is_a_conflict_and_is_kept(repo, cli):
-    path = repo / ".blueprint.toml"
+    path = repo / ".workbench.toml"
     path.write_text('[blueprint]\nversion = "0.0.1"\n')
 
     code, reply = cli("repo", "setup")
@@ -56,24 +56,63 @@ def test_a_pin_to_another_release_is_a_conflict_and_is_kept(repo, cli):
     assert path.read_text() == '[blueprint]\nversion = "0.0.1"\n'
 
 
-@pytest.mark.parametrize(
-    "text",
-    [
-        "not toml [",
-        '[blueprint]\nversion = "1.2"\n',
-        "[blueprint]\nversion = 1\n",
-        '[blueprint]\nversion = "1.2.3"\nextra = true\n',
-        '[other]\nversion = "1.2.3"\n',
-    ],
-)
-def test_a_pin_file_that_cannot_be_read_is_an_environment_error(repo, cli, text):
-    (repo / ".blueprint.toml").write_text(text)
+OTHERS = """# shared by the tools
+[caliper]
+version = "1.0.0"  # caliper's own
+
+[level]
+version = '2.0.0'
+"""
+
+
+@pytest.mark.parametrize("end", ["\n", "\r\n"])
+@pytest.mark.parametrize("text", [OTHERS, OTHERS.rstrip("\n"), OTHERS + '# "[blueprint]"\n'])
+def test_setup_adds_its_section_to_a_file_other_tools_share_and_changes_nothing_else(repo, cli, text, end):
+    path = repo / ".workbench.toml"
+    before = text.replace("\n", end).encode()
+    path.write_bytes(before)
 
     code, reply = cli("repo", "setup")
 
-    assert code == 1
-    assert reply["error"] == "environment"
-    assert "[blueprint] table" in reply["hint"]
+    assert code == 0, reply
+    assert reply["written"] is True
+    after = path.read_bytes()
+    assert after.startswith(before)
+    assert after.count(b"\n") == after.count(end.encode())
+    assert tomllib.loads(after.decode()) == {
+        "caliper": {"version": "1.0.0"},
+        "level": {"version": "2.0.0"},
+        "blueprint": {"version": OWN},
+    }
+
+
+@pytest.mark.parametrize(
+    ("text", "says"),
+    [
+        (b"not toml [", "is not valid TOML"),
+        (b"[caliper\n", "is not valid TOML"),  # another tool's section, but the whole file cannot be read
+        (b"\xff\xfe", "is not UTF-8"),
+        (b'[blueprint]\nversion = "1.2"\n', "[blueprint] in"),
+        (b"[blueprint]\nversion = 1\n", "[blueprint] in"),
+        (b"[blueprint]\n", "[blueprint] in"),
+        (b"blueprint = 1\n", "[blueprint] in"),
+        (b'blueprint = { version = "1.2.3" }\n', "[blueprint] in"),  # valid, but the launcher's shell cannot read it
+        (b'[blueprint]\nversion = "1.2.3"\nextra = true\n', "[blueprint] in"),
+        (b'[blueprint]\nversion = "1.2.3"\n[blueprint.x]\ny = 1\n', "[blueprint] in"),
+    ],
+)
+def test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named(repo, cli, text, says):
+    path = repo / ".workbench.toml"
+    path.write_bytes(text)
+
+    for command in (("repo", "setup"), ("record", "validate"), ("status", "show")):
+        code, reply = cli(*command)
+
+        assert code == 1
+        assert reply["error"] == "environment"
+        assert says in reply["message"]
+        assert str(path) in reply["message"]
+    assert path.read_bytes() == text
 
 
 def test_outside_a_git_repository_nothing_is_written(tmp_path, cli, monkeypatch):
@@ -91,4 +130,4 @@ def test_unexpected_arguments_are_invalid_input(repo, cli):
 
     assert code == 1
     assert reply["error"] == "invalid_input"
-    assert not (repo / ".blueprint.toml").exists()
+    assert not (repo / ".workbench.toml").exists()
