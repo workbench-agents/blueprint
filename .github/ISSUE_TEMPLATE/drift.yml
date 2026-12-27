@@ -24,7 +24,7 @@ body:
     id: code-does
     attributes:
       label: Code does
-      description: Include the anchor (path::symbol) and anchor state if known.
+      description: Name the file and its lines, and what `blueprint links check` says of the unit, if anything.
     validations:
       required: true
   - type: dropdown

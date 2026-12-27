@@ -7,7 +7,7 @@ Blueprint beside four well-known tools for spec-driven development, as their own
 | | Today | Planned |
 | --- | --- | --- |
 | **The record's format** | The CLI stores units and records, and refuses a unit that does not fit. It reports the topics a record has not covered. No model is involved. | No change |
-| **Code against the record** | Nothing: Blueprint holds no code to its record yet. | The CLI keeps the links from each unit to its code and tests, and marks a unit stale when its code, a test, the unit itself or a unit it cites changes. Sync judges each unit the check reports, and writing and verifying the code is left to the user's own workflow. |
+| **Code against the record** | The CLI keeps the links from each unit to its code and tests, and reports a unit stale when its code, a test, the unit itself or a unit it cites changes. The plugin names the stale units to Claude after each commit and push. Whether a unit still holds is judged by hand. | A check that blocks a pull request with a stale unit, for a user's repository ([#64](https://github.com/workbench-agents/blueprint/issues/64)); this repo has one already. Sync judges each unit the check reports. Writing and verifying the code is left to the user's own workflow. |
 | **Sync after a change** | Nothing. | Just before the merge, judges each unit the CLI's check reports stale and brings the record up to date, raising with the user what it is unsure of. Designed; its build is planned in [#211](https://github.com/workbench-agents/blueprint/issues/211). |
 
 ### The four tools
@@ -27,7 +27,7 @@ Blueprint beside four well-known tools for spec-driven development, as their own
 | OpenSpec | The CLI | The model, advisory | A change folder | Change to spec on archive; code to spec by editing |
 | BMAD-METHOD | A script | Model reviewers, on the diff | Yes, the diff since the build began | Code against the plan; a flaw in the plan amends it |
 | Kiro | Its requirements analysis | Generated property tests, optional; in its Crew task runner, an independent reviewer of each step's git diff | Per step, in the Crew task runner | Requirements to tasks, and tasks marked done from the codebase; a failing test can change the code or the spec |
-| **Blueprint** | The CLI, no model (today) | Planned: the CLI marks a unit stale, and the model judges it in sync | Planned | Planned: both ways |
+| **Blueprint** | The CLI, no model | The CLI reports a stale unit (today); the model judges it in sync (planned) | Planned | Planned: both ways |
 
 None of the four, as their docs describe them, has in its core a sync that starts from a version-control change and runs both ways; that is what Blueprint's sync skill is meant to be. The closest pieces elsewhere: BMAD's build review; [Spec Kit Canon](https://github.com/maximiliamus/spec-kit-canon), a community extension for Spec Kit; and, outside spec-driven development, [Tracey](https://github.com/bearcove/tracey) and [Duvet](https://github.com/awslabs/duvet).
 
