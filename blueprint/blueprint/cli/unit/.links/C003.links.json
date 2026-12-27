@@ -22,6 +22,13 @@
       "end": 62,
       "name": "remove: what refers to the units",
       "fingerprint": "612f7934653acbf1"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "start": 20,
+      "end": 23,
+      "name": "Faulty.text",
+      "fingerprint": "213ebd674ee396bd"
     }
   ],
   "proofs": [

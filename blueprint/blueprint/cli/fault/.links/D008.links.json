@@ -11,6 +11,13 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
+      "start": 20,
+      "end": 23,
+      "name": "Faulty.text",
+      "fingerprint": "213ebd674ee396bd"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
       "start": 51,
       "end": 58,
       "name": "Units.titles",

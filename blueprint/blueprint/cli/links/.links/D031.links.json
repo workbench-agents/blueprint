@@ -22,6 +22,13 @@
       "end": 71,
       "name": "distinct",
       "fingerprint": "4cba10090daa371c"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "start": 79,
+      "end": 90,
+      "name": "git",
+      "fingerprint": "68542cb9ac789b3a"
     }
   ],
   "proofs": [

@@ -8,6 +8,13 @@
       "end": 28,
       "name": "setup",
       "fingerprint": "4b3aea9e9836a07c"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "start": 64,
+      "end": 76,
+      "name": "write_text",
+      "fingerprint": "cece8859ca873899"
     }
   ],
   "proofs": [

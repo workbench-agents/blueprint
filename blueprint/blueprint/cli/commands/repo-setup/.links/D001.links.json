@@ -15,6 +15,13 @@
       "end": 61,
       "name": "with_pin",
       "fingerprint": "81507717a81a721d"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "start": 64,
+      "end": 76,
+      "name": "write_text",
+      "fingerprint": "cece8859ca873899"
     }
   ],
   "proofs": [

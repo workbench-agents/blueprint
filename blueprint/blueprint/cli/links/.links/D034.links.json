@@ -22,6 +22,27 @@
       "end": 134,
       "name": "spread_of",
       "fingerprint": "083075b1a0de0e99"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "start": 32,
+      "end": 35,
+      "name": "unit_states",
+      "fingerprint": "63f9cd7168ba6311"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "start": 44,
+      "end": 56,
+      "name": "state_of",
+      "fingerprint": "8a517ac3b8715733"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/faults.py",
+      "start": 10,
+      "end": 13,
+      "name": "repair_hints",
+      "fingerprint": "4988aa89b1b4c7c6"
     }
   ],
   "proofs": [
