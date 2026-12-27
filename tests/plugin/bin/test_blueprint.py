@@ -265,6 +265,12 @@ READ_ALIKE = {
     "quotes in a basic string": ('[other]\nx = "it\'\'\'s # \\" ["\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
     "the other quotes in a long string": ('[other]\nx = """\n\'\'\'\n"""\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
     "an escaped quote in a long string": ('[other]\nx = """a \\""" b"""\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
+    "a long string that ends in a quote": (
+        '[other]\nx = ["""a"""", 1] # "[\n[blueprint]\nversion = "9.9.9"\n',
+        "9.9.9",
+    ),
+    "a literal one that ends in two": ("[other]\nx = ['''a''''', 1]\n[blueprint]\nversion = \"9.9.9\"\n", "9.9.9"),
+    "a backslash after a long string": ('[other]\nx = ["""a""", \'c:\\\']\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
     "a header in a long string": ("[other]\nx = '''\n[blueprint]\nversion = \"8.8.8\"\n'''\n", None),
     "a header in an array": ('[other]\nx = [\n["blueprint"]\n]\nversion = "8.8.8"\n', None),
     "a header in an array, then one": (

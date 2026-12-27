@@ -21,7 +21,7 @@
       "start": 9,
       "end": 61,
       "name": "PIN_FILE, Release, with_pin",
-      "fingerprint": "634a6f33e69e126b"
+      "fingerprint": "291a97f5e4af9646"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
