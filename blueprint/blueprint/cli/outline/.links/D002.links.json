@@ -5,9 +5,16 @@
     {
       "file": "plugin/cli/blueprint/outline/model.py",
       "start": 18,
+      "end": 22,
+      "name": "refuse_twice",
+      "fingerprint": "878deb11bc6aeb02"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/model.py",
+      "start": 25,
       "end": 74,
       "name": "DeclaredSection, NotApplicable, Outline",
-      "fingerprint": "baab2e12dd20a042"
+      "fingerprint": "a18942b7e93abe6b"
     }
   ],
   "proofs": [

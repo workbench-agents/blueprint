@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 216,
-      "end": 247,
+      "start": 204,
+      "end": 235,
       "name": "revise",
-      "fingerprint": "29243ddd61c1664e"
+      "fingerprint": "28aab643472d3d57"
     }
   ],
   "proofs": [

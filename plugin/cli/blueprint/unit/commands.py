@@ -1,11 +1,9 @@
 from pathlib import Path
 
-from pydantic import ValidationError
-
 from blueprint.cli.args import Usage, parse
 from blueprint.cli.command import Command
-from blueprint.cli.reply import ErrorCode, Partial, RefusalError, field_errors
-from blueprint.cli.stdin import read_input
+from blueprint.cli.reply import ErrorCode, Partial, RefusalError
+from blueprint.cli.stdin import read_model
 from blueprint.links import store as links
 from blueprint.links import code
 from blueprint.links.model import LINKED_KINDS, LinksFile, NewLinks, UnitState
@@ -67,17 +65,6 @@ def chosen_unit(given: str | None, usage: Usage) -> str:
         raise RefusalError(ErrorCode.INVALID_INPUT, "No unit was given.", f"Run it as: {usage.text}")
     store.check_numbers([given])
     return given
-
-
-def written(number: str | None) -> NewUnit:
-    try:
-        return NewUnit.model_validate(read_input(SCHEMA.text))
-    except ValidationError as error:
-        raise RefusalError(
-            ErrorCode.INVALID_INPUT,
-            f"The unit was not {done(number)}. {field_errors(error)}",
-            f"Fix every field named and send it again. `{SCHEMA.text}` returns the schema.",
-        ) from None
 
 
 def done(number: str | None) -> str:
@@ -182,7 +169,7 @@ def create(args: list[str]) -> dict[str, object] | Partial:
     short_name = parsed.positional
     records.check_short_name(short_name)
     kind = chosen_kind(parsed.singles.get("kind"))
-    new = written(None)
+    new = read_model(NewUnit, SCHEMA.text, "The unit was not created.")
     root = repo.repo_root()
     with repo.file_errors_refused():
         folder = tree.find(root, short_name)
@@ -219,7 +206,7 @@ def revise(args: list[str]) -> dict[str, object] | Partial:
     short_name = parsed.positional
     records.check_short_name(short_name)
     number = chosen_unit(parsed.singles.get("unit"), REVISE)
-    new = written(number)
+    new = read_model(NewUnit, SCHEMA.text, "The unit was not revised.")
     root = repo.repo_root()
     with repo.file_errors_refused():
         folder = tree.find(root, short_name)
@@ -256,17 +243,6 @@ def check_present(folder: Path, units: Units, number: str) -> None:
             f"Its units: {', '.join(units.numbers) or 'none yet'}. "
             f"`blueprint unit create {folder.name} --kind <letter>` adds a new one.",
         )
-
-
-def to_link() -> NewLinks:
-    try:
-        return NewLinks.model_validate(read_input(SCHEMA.text))
-    except ValidationError as error:
-        raise RefusalError(
-            ErrorCode.INVALID_INPUT,
-            f"The unit was not linked. {field_errors(error)}",
-            f"Fix every field named and send it again. `{SCHEMA.text}` returns the schema, as link_schema.",
-        ) from None
 
 
 def linkable(folder: Path, record: RecordFile, units: Units, number: str) -> UnitFile:
@@ -313,7 +289,7 @@ def link(args: list[str]) -> dict[str, object]:
     short_name = parsed.positional
     records.check_short_name(short_name)
     number = chosen_unit(parsed.singles.get("unit"), LINK)
-    new = to_link()
+    new = read_model(NewLinks, SCHEMA.text, "The unit was not linked.", where=", as link_schema")
     root = repo.repo_root()
     with repo.file_errors_refused():
         folder = tree.find(root, short_name)

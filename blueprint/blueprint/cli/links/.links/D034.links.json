@@ -4,24 +4,45 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 31,
-      "end": 81,
+      "start": 30,
+      "end": 83,
       "name": "check",
-      "fingerprint": "2ea090ac6909258e"
+      "fingerprint": "fa8d76399a81accc"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 118,
-      "end": 128,
+      "start": 120,
+      "end": 124,
       "name": "hint",
-      "fingerprint": "c7c29d90f76a0fd1"
+      "fingerprint": "122dba17a4638e28"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 131,
-      "end": 143,
+      "start": 127,
+      "end": 134,
       "name": "spread_of",
-      "fingerprint": "814e238456bab453"
+      "fingerprint": "083075b1a0de0e99"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "start": 32,
+      "end": 35,
+      "name": "unit_states",
+      "fingerprint": "63f9cd7168ba6311"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "start": 44,
+      "end": 56,
+      "name": "state_of",
+      "fingerprint": "8a517ac3b8715733"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/faults.py",
+      "start": 10,
+      "end": 13,
+      "name": "repair_hints",
+      "fingerprint": "4988aa89b1b4c7c6"
     }
   ],
   "proofs": [

@@ -1,29 +1,11 @@
-import os
-import subprocess
 from pathlib import Path
 
 from blueprint.cli.reply import ErrorCode, RefusalError
+from blueprint.shared.repo import git
 
 # Renames are found with no practical limit, so that no setting of the user's changes which file a place is looked for
 # in (links:D036).
 RENAMES = ["-M", "-l32767"]
-
-
-def git(root: Path, *args: str, allowed: set[int] | None = None) -> bytes:
-    result = subprocess.run(
-        ["git", *args],
-        cwd=root,
-        capture_output=True,
-        env=os.environ | {"LC_ALL": "C"},
-        check=False,
-    )
-    if result.returncode not in (allowed or {0}):
-        raise RefusalError(
-            ErrorCode.ENVIRONMENT,
-            f"git {args[0]} failed: {result.stderr.decode(errors='replace').strip()}",
-            "Run the command in a git repository, where git works.",
-        )
-    return result.stdout
 
 
 def check_full_history(root: Path) -> None:
@@ -40,7 +22,7 @@ def check_full_history(root: Path) -> None:
 def last_written(root: Path, path: str) -> str | None:
     # The commit that last wrote a file, as git names it for that file alone (links:D008, D038); None when no commit
     # holds it, or there is no commit yet.
-    if not git(root, "rev-parse", "--verify", "--quiet", "HEAD", allowed={0, 1}).strip():
+    if not git(root, "rev-parse", "--verify", "--quiet", "HEAD", allowed=(0, 1)).strip():
         return None
     return git(root, "rev-list", "-1", "HEAD", "--", path).decode().strip() or None
 

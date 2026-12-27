@@ -1,6 +1,3 @@
-import os
-import shutil
-
 from blueprint.cli.args import Usage, parse
 from blueprint.cli.command import Command
 from blueprint.cli.reply import ErrorCode, RefusalError
@@ -19,15 +16,7 @@ def setup(args: list[str]) -> dict[str, object]:
         pinned = pin.read(path)
         if pinned is None:
             text = pin.with_pin(pin.text_of(path), own)
-            target = path.resolve()  # a link stays one
-            temporary = target.with_name(f".{path.name}.{os.getpid()}.tmp")
-            try:
-                temporary.write_bytes(text.encode("utf-8"))
-                if target.exists():
-                    shutil.copymode(target, temporary)
-                temporary.replace(target)
-            finally:
-                temporary.unlink(missing_ok=True)
+            repo.write_text(path.resolve(), text, keep_mode=True)  # resolved: a link stays one
             return {"file": str(path), "version": own, "written": True}
     if pinned != own:
         raise RefusalError(

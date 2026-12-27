@@ -7,14 +7,14 @@
       "start": 181,
       "end": 183,
       "name": "outline_issues: a planned record",
-      "fingerprint": "32a503674e5dd8b0"
+      "fingerprint": "b0f4a0e91f3d470b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 70,
-      "end": 88,
+      "start": 103,
+      "end": 121,
       "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none",
       "fingerprint": "b5dd89c937f8fcb2"
     }

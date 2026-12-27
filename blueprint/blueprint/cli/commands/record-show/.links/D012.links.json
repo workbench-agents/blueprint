@@ -3,18 +3,25 @@
   "revision": 1,
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "start": 50,
+      "end": 64,
+      "name": "of_units",
+      "fingerprint": "c146bd63b5a6ae2b"
+    },
+    {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 161,
-      "end": 164,
+      "start": 154,
+      "end": 157,
       "name": "show: the state",
-      "fingerprint": "379b56cb7b0d6472"
+      "fingerprint": "c855242f2b0a96b2"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
       "start": 13,
-      "end": 81,
+      "end": 73,
       "name": "RecordState, state_of",
-      "fingerprint": "2a596fbd155d8a94"
+      "fingerprint": "973c5275a45937a3"
     }
   ],
   "proofs": [
@@ -30,7 +37,7 @@
       "start": 68,
       "end": 82,
       "name": "test_the_state_follows_the_counts",
-      "fingerprint": "c4721f1180bb2987"
+      "fingerprint": "1f06f81eeb7d6830"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",

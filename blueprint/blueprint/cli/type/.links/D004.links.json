@@ -12,9 +12,9 @@
     {
       "file": "plugin/cli/blueprint/topics/model.py",
       "start": 17,
-      "end": 48,
+      "end": 47,
       "name": "Section, the required sections",
-      "fingerprint": "1215f3b51909bfbd"
+      "fingerprint": "9a7f60a8b595d24c"
     }
   ],
   "proofs": [

@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 310,
-      "end": 358,
+      "start": 287,
+      "end": 335,
       "name": "link",
-      "fingerprint": "0d120a99515857a7"
+      "fingerprint": "3725bd99f2f81364"
     }
   ],
   "proofs": [

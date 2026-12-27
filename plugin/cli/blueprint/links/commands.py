@@ -10,11 +10,10 @@ from blueprint.links import store as links
 from blueprint.links.model import LinksFile, UnitState
 from blueprint.links.stale import stale_unit
 from blueprint.record import state as states
-from blueprint.record import store as records
-from blueprint.record.model import RecordFile
 from blueprint.shared import repo
+from blueprint.shared.faults import repair_hints
 from blueprint.tree import store as tree
-from blueprint.unit.store import Repair, by_hand_fix, read_units, revise_fix, unit_file, unit_numbers
+from blueprint.unit.store import Repair, read_units, unit_file, unit_numbers
 
 CHECK = Usage("blueprint links check")
 
@@ -35,6 +34,7 @@ def check(args: list[str]) -> dict[str, object] | Partial:
     linked: dict[str, tuple[LinksFile, str]] = {}
     planned: list[str] = []
     faulty: dict[str, dict[str, object]] = {}
+    repairs: set[Repair] = set()
     faulty_links: dict[str, object] = {}
     with repo.file_errors_refused():
         found = the_records(root)
@@ -44,10 +44,12 @@ def check(args: list[str]) -> dict[str, object] | Partial:
             ids |= {f"{short_name}:{number}": unit.id for number, unit in units.sound.items()}
             # Every unit file counts, as any of them may be one a linked unit cites.
             for number, unit in units.faulty.items():
+                repair = units.repair(number)
+                repairs.add(repair)
                 faulty[f"{short_name}:{number}"] = {
                     "file": unit_file(folder, number).relative_to(root).as_posix(),
                     "problems": unit.problems,
-                    "repair": units.repair(number).value,
+                    "repair": repair.value,
                 }
             if states.is_system(folder):
                 continue
@@ -78,7 +80,7 @@ def check(args: list[str]) -> dict[str, object] | Partial:
         spread = {short_name: spread_of(folder, stale_count) for short_name, folder in found.items()}
     fields: dict[str, object] = {"stale": stale, "planned": sorted(planned), "records": spread}
     cause = {key: value for key, value in (("faulty", faulty), ("faulty_links", faulty_links)) if value}
-    return Partial(fields | cause, hint(faulty, bool(faulty_links))) if cause else fields
+    return Partial(fields | cause, hint(repairs, bool(faulty_links))) if cause else fields
 
 
 def since(
@@ -115,14 +117,8 @@ def renamer(
     return renamed
 
 
-def hint(faulty: dict[str, dict[str, object]], links_faulty: bool) -> str:
-    # One sentence for each kind of repair, as the other commands give it (shared/faults.py).
-    found = []
-    repairs = {unit["repair"] for unit in faulty.values()}
-    if Repair.REVISE in repairs:
-        found.append(f"A unit in `faulty` with repair `{Repair.REVISE}`: {revise_fix('<short_name>', '<number>')}")
-    if Repair.BY_HAND in repairs:
-        found.append(f"A unit in `faulty` with repair `{Repair.BY_HAND}`: {by_hand_fix('<number>')}")
+def hint(repairs: set[Repair], links_faulty: bool) -> str:
+    found = repair_hints(repairs, "<short_name>")
     if links_faulty:
         found.append(f"A unit in `faulty_links` was not checked: {links.link_fix('<short_name>', '<number>')}")
     return " ".join(found)
@@ -131,16 +127,11 @@ def hint(faulty: dict[str, dict[str, object]], links_faulty: bool) -> str:
 def spread_of(folder: Path, stale_count: dict[str, int]) -> dict[str, object]:
     # Each record's spread of states (links:D020): a system's comes from its components, as its state does, and a
     # record whose file cannot be read counts as a component.
-    record = records.read_record(folder, newer_refused=False)
-    if isinstance(record, RecordFile):
-        counted = states.state_of(folder, record)
-    else:
-        counts = dict.fromkeys(UnitState, 0)
-        for found in states.unit_states(folder):
-            counts[found] += 1
-        counted = states.State(states.computed(counts), counts)
-    below = tree.records_under(folder) if states.is_system(folder) else []
-    return counted.fields() | {"stale": stale_count[folder.name] + sum(stale_count[found.name] for found in below)}
+    system = states.is_system(folder)
+    below = tree.records_under(folder) if system else []
+    return states.state_of(folder, system).fields() | {
+        "stale": stale_count[folder.name] + sum(stale_count[found.name] for found in below)
+    }
 
 
 COMMANDS = [

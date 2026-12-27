@@ -179,7 +179,7 @@ def outline_issues(record: RecordFile, units: Units, folder: Path) -> list[Issue
     coverage = cover(outlines.places_of(outline, record.types), units.sound)
     found = place_issues(coverage, short_name)
     # A planned record may be incomplete (record-validate:D014).
-    planned = state_of(folder, record).state is RecordState.PLANNED
+    planned = state_of(folder, SYSTEM in record.types).state is RecordState.PLANNED
     return found + ([] if planned else coverage_issues(coverage, short_name))
 
 
