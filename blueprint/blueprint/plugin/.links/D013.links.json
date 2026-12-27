@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/hooks/release-note.sh",
-      "start": 42,
-      "end": 48,
+      "start": 34,
+      "end": 38,
       "name": "the old pin file",
-      "fingerprint": "9f15da17e8b40208"
+      "fingerprint": "e23b155ee8e4dd21"
     }
   ],
   "proofs": [

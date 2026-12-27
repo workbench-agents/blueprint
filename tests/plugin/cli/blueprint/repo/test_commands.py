@@ -43,6 +43,20 @@ def test_a_repeat_changes_nothing(repo, cli):
     assert sorted(p.name for p in repo.iterdir()) == [".git", ".workbench.toml"]
 
 
+def test_setup_keeps_the_files_link_and_mode(repo, cli):
+    real = repo / "settings.toml"
+    real.write_text('[level]\nversion = "2.0.0"\n')
+    real.chmod(0o600)
+    (repo / ".workbench.toml").symlink_to(real)
+
+    code, reply = cli("repo", "setup")
+
+    assert code == 0, reply
+    assert (repo / ".workbench.toml").is_symlink()
+    assert tomllib.loads(real.read_text())["blueprint"] == {"version": OWN}
+    assert real.stat().st_mode & 0o777 == 0o600
+
+
 def test_a_pin_to_another_release_is_a_conflict_and_is_kept(repo, cli):
     path = repo / ".workbench.toml"
     path.write_text('[blueprint]\nversion = "0.0.1"\n')
@@ -78,7 +92,9 @@ def test_setup_adds_its_section_to_a_file_other_tools_share_and_changes_nothing_
     assert reply["written"] is True
     after = path.read_bytes()
     assert after.startswith(before)
-    assert after.count(b"\n") == after.count(end.encode())
+    assert b"\r" not in after.replace(b"\r\n", b"")
+    assert (b"\r\n" in after) == (end == "\r\n")
+    assert end == "\n" or after.count(b"\n") == after.count(b"\r\n")
     assert tomllib.loads(after.decode()) == {
         "caliper": {"version": "1.0.0"},
         "level": {"version": "2.0.0"},

@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from blueprint.repo import pin as pin_file
+
 BIN = Path(__file__).parents[3] / "plugin" / "bin"
 
 
@@ -251,6 +253,40 @@ def test_the_pin_is_blueprints_own_among_the_other_tools_sections(tmp_path, sour
     result = pinned(tmp_path, source, text)
 
     assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
+
+
+# What the shell and the Python read of the same text: the pin, or None for no section, or for one Python refuses.
+READ_ALIKE = {
+    "a comment that ends with quotes": (
+        '[other]\nversion = "8.8.8"  # see """\n[blueprint]\nversion = "9.9.9"\n',
+        "9.9.9",
+    ),
+    "quotes in a literal string": ('[other]\nx = \'say """hi\'\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
+    "quotes in a basic string": ('[other]\nx = "it\'\'\'s # \\" ["\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
+    "the other quotes in a long string": ('[other]\nx = """\n\'\'\'\n"""\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
+    "an escaped quote in a long string": ('[other]\nx = """a \\""" b"""\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
+    "a header in a long string": ("[other]\nx = '''\n[blueprint]\nversion = \"8.8.8\"\n'''\n", None),
+    "a header in an array": ('[other]\nx = [\n["blueprint"]\n]\nversion = "8.8.8"\n', None),
+    "a header in an array, then one": (
+        '[other]\nx = [ # [\n["blueprint"],\n]\n[blueprint]\nversion = "9.9.9"\n',
+        "9.9.9",
+    ),
+    "an array of tables before it": ('[[other]]\nx = [[1], [2]]\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
+    "a version in a comment": ('[blueprint]\n# version = "8.8.8"\nversion = "9.9.9"  # "8.8.8"\n', "9.9.9"),
+}
+PIN = BIN.parent / "lib" / "pin.sh"
+
+
+@pytest.mark.parametrize(("text", "pin"), READ_ALIKE.values(), ids=READ_ALIKE.keys())
+def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str, pin: str | None):
+    path = tmp_path / ".workbench.toml"
+    path.write_text(text)
+
+    script = f'. "{PIN}"; pin_of <"$1"; has_section <"$1" && echo section'
+    told = subprocess.run(["sh", "-c", script, "sh", path], capture_output=True, text=True, check=False).stdout.split()
+
+    assert told == ([] if pin is None else [pin, "section"])
+    assert pin_file.read(path) == pin
 
 
 def test_the_old_pin_file_is_not_read(tmp_path, source):

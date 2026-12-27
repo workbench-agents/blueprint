@@ -27,19 +27,13 @@ command -v uv >/dev/null 2>&1 ||
   refuse "uv is not installed or not on the path." \
     "Tell the user to install uv (https://docs.astral.sh/uv/), then run the command again."
 
-# The start of the awk programs below: passes over comments and the inside of multi-line strings, where a line that
-# looks like a header is not one.
-SKIP='
-  !quoted && /^[ \t]*#/ { next }
-  { was = quoted; if (gsub(/"""|\047\047\047/, "&") % 2) quoted = !quoted; if (was) next }'
-
-# The release this repository pins: the version key of the [blueprint] table of .workbench.toml at the root of
-# the git repository the command runs in. The workbench's tools share that file, so the version of another table, such
-# as [caliper], is not it, and a file with no [blueprint] pins no release. A pin to another release than this plugin's runs that release's CLI, as a
-# package uvx installs from the commit of its tag, so a repository runs the release it pins whatever plugin is
-# installed. With no pin, a pin to this release, or BLUEPRINT_RELEASE=bundled (CI), the CLI here runs; so does it in
-# the checkout this launcher is part of, Blueprint's own, whose code is the one under work. [ \t] rather than a
-# character class, for old awks.
+# The release this repository pins: the version key of the [blueprint] table of .workbench.toml at the root of the git
+# repository the command runs in. The workbench's tools share that file, so the version of another table, such as
+# [caliper], is not it, and a file with no [blueprint] pins no release. A pin to another release than this plugin's
+# runs that release's CLI, as a package uvx installs from the commit of its tag, so a repository runs the release it
+# pins whatever plugin is installed. With no pin, a pin to this release, or BLUEPRINT_RELEASE=bundled (CI), the CLI
+# here runs; so does it in the checkout this launcher is part of, Blueprint's own, whose code is the one under work.
+. "$root/lib/pin.sh"
 SOURCE_URL=https://github.com/workbench-agents/blueprint
 case ${XDG_CACHE_HOME-} in
   /*) cache=$XDG_CACHE_HOME/blueprint ;;
@@ -54,14 +48,8 @@ if [ "${BLUEPRINT_RELEASE-}" != bundled ] && [ -n "$top" ] && [ -f "$top/.workbe
   [ "$(cd "$top/plugin" 2>/dev/null && pwd -P)" != "$(cd "$root" && pwd -P)" ]; then
   text=$({ tr -d '\r' <"$top/.workbench.toml"; } 2>/dev/null) ||
     refuse "$top/.workbench.toml cannot be read." "Tell the user: that file has to be readable, then run the command again."
-  pin=$(printf '%s\n' "$text" | awk "$SKIP"'
-    /^[ \t]*\[/ { inside = ($0 ~ /^[ \t]*\[[ \t]*["\047]?blueprint["\047]?[ \t]*\][ \t]*(#.*)?$/); next }
-    inside && /^[ \t]*version[ \t]*=/ {
-      if (match($0, /["\047][0-9]+\.[0-9]+\.[0-9]+["\047]/)) { print substr($0, RSTART + 1, RLENGTH - 2); exit }
-    }')
-  if [ -z "$pin" ] && printf '%s\n' "$text" | awk "$SKIP"'
-    /^[ \t]*\[[ \t]*["\047]?blueprint["\047]?[ \t]*[].]/ { found = 1; exit }
-    END { exit !found }'; then
+  pin=$(printf '%s\n' "$text" | pin_of)
+  if [ -z "$pin" ] && printf '%s\n' "$text" | has_section; then
     refuse "$top/.workbench.toml names no Blueprint release." \
       "Tell the user: its [blueprint] table needs a line such as version = \"1.2.3\", the release this repository uses."
   fi

@@ -17,9 +17,30 @@ class Release(BaseModel):
     version: str = Field(pattern=VERSION)
 
 
+# What a header can be mistaken in: a string, a comment, or an array's brackets.
+TOKEN = re.compile(
+    r'''"""(?:\\.|[^\\])*?"""|\'{3}.*?\'{3}|"(?:\\.|[^"\\\r\n])*"|\'[^\'\r\n]*\'|#[^\r\n]*|[\[\]]''', re.DOTALL
+)
+
+
+def code_of(text: str) -> str:
+    """The text at the same length, with multi-line strings and what is within an array blanked: a line in them that
+    looks like a header is not one."""
+    out, depth = [], 0
+    at = 0
+    for m in TOKEN.finditer(text):
+        within = depth > 0
+        if m[0] == "[" and (within or text[text.rfind("\n", 0, m.start()) + 1 : m.start()].strip()):
+            depth += 1
+        elif m[0] == "]":
+            depth = max(0, depth - 1)
+        blank = within or m[0].startswith(('"""', "'''"))
+        out += [text[at : m.start()], re.sub(r"[^\r\n]", " ", m[0]) if blank else m[0]]
+        at = m.end()
+    return "".join([*out, text[at:]])
+
+
 # The section as the launcher's shell reads it: the header on a line of its own, then the version line.
-# A string or a comment, whichever starts first, so quotes in a comment open no string.
-TOKEN = re.compile(r'''"""(?s:.*?)"""|\'{3}(?s:.*?)\'{3}|"(?:\\.|[^"\\\r\n])*"|\'[^\'\r\n]*\'|#[^\r\n]*''')
 WRITTEN = re.compile(
     r"""^[ \t]*\[[ \t]*["']?blueprint["']?[ \t]*\][ \t]*(?:#[^\r\n]*)?\r?\n"""
     r"""(?:(?![ \t]*\[)[^\n]*\n)*?[ \t]*version[ \t]*=[ \t]*["']([0-9.]+)["']""",
@@ -67,8 +88,7 @@ def read(path: Path) -> str | None:
         ) from None
     if SECTION not in data:
         return None
-    # The inside of a multi-line string is no header, whatever it looks like.
-    written = WRITTEN.search(TOKEN.sub(lambda m: "" if m[0].startswith(('"""', "'''")) else m[0], text))
+    written = WRITTEN.search(code_of(text))
     try:
         version = Release.model_validate(data[SECTION]).version
     except ValidationError:

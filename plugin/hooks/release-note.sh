@@ -10,11 +10,7 @@ case ${XDG_CACHE_HOME-} in
   *) cache=${HOME:-/tmp}/.cache/blueprint ;;
 esac
 
-# The start of the awk programs below: passes over comments and the inside of multi-line strings, where a line that
-# looks like a header is not one.
-SKIP='
-  !quoted && /^[ \t]*#/ { next }
-  { was = quoted; if (gsub(/"""|\047\047\047/, "&") % 2) quoted = !quoted; if (was) next }'
+. "$(dirname -- "$0")/../lib/pin.sh"
 
 # The pin, read as the launcher reads it: the [blueprint] table of .workbench.toml at the root of the git repository
 # the session is in, the first folder up that holds .git.
@@ -25,11 +21,7 @@ while [ ! -e "$root/.git" ]; do
 done
 [ -f "$root/.workbench.toml" ] && [ ! -r "$root/.workbench.toml" ] && exit 0  # the command names it
 text=$({ tr -d '\r' <"$root/.workbench.toml"; } 2>/dev/null) || text=
-pin=$(printf '%s\n' "$text" | awk "$SKIP"'
-  /^[ \t]*\[/ { inside = ($0 ~ /^[ \t]*\[[ \t]*["\047]?blueprint["\047]?[ \t]*\][ \t]*(#.*)?$/); next }
-  inside && /^[ \t]*version[ \t]*=/ {
-    if (match($0, /["\047][0-9]+\.[0-9]+\.[0-9]+["\047]/)) { print substr($0, RSTART + 1, RLENGTH - 2); exit }
-  }')
+pin=$(printf '%s\n' "$text" | pin_of)
 
 # Into JSON: escape backslashes, quotes and tabs, and join the lines with \n.
 json() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g; s/	/\\t/g' | awk 'NR > 1 { printf "\\n" } { printf "%s", $0 }'; }
@@ -39,12 +31,10 @@ tell() {
   exit 0
 }
 
-if [ -f "$root/.blueprint.toml" ] && ! printf '%s\n' "$text" | awk "$SKIP"'
-  /^[ \t]*\[[ \t]*["\047]?blueprint["\047]?[ \t]*[].]/ { found = 1; exit }
-  END { exit !found }'; then
+if [ -f "$root/.blueprint.toml" ] && ! printf '%s\n' "$text" | has_section; then
   message="Blueprint: this repository's pin is in .blueprint.toml, which Blueprint no longer reads: ask Claude to move it to .workbench.toml, in a PR of its own."
   tell "$message" "$message
-The user was shown this note when the session started. Until the pin moves, the blueprint command runs the installed plugin's release here, whatever .blueprint.toml says. If the repository's main branch has .workbench.toml already, bring it in. If not, when to move is the user's to decide: tell them once, where it fits, and do not start the move unasked. When they say to move: delete .blueprint.toml and run blueprint repo setup, which adds the section [blueprint] to .workbench.toml, the file the workbench's tools share, with the release that runs it; then run blueprint record validate."
+The user was shown this note when the session started. Until the pin moves, the blueprint command runs the installed plugin's release here, whatever .blueprint.toml says. If the repository's main branch has .workbench.toml already, bring it in. If not, when to move is the user's to decide: tell them once, where it fits, and do not start the move unasked. When they say to move: delete .blueprint.toml and run blueprint repo setup, which adds the section [blueprint] to .workbench.toml, the file the workbench's tools share, with the release that runs it; then run blueprint record validate. That release may be newer than the one .blueprint.toml names: compare the two, tell the user, and read the release notes of those between them ($SOURCE_URL/releases)."
 fi
 [ -n "$pin" ] && command -v git >/dev/null 2>&1 || exit 0
 

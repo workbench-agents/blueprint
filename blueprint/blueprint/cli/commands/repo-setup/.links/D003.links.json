@@ -4,24 +4,24 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
-      "start": 28,
-      "end": 35,
+      "start": 32,
+      "end": 39,
       "name": "setup: a pin it does not write",
-      "fingerprint": "e907408a7080298e"
+      "fingerprint": "d71f6d26581e40b8"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
-      "start": 46,
-      "end": 56,
+      "start": 60,
+      "end": 70,
       "name": "test_a_pin_to_another_release_is_a_conflict_and_is_kept",
       "fingerprint": "94d5c84174fa0822"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
-      "start": 89,
-      "end": 115,
+      "start": 105,
+      "end": 131,
       "name": "test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named",
       "fingerprint": "88d8037acdb4a2b6"
     }
