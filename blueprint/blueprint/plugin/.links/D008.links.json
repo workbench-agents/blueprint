@@ -8,6 +8,13 @@
       "end": 98,
       "name": "the pinned release",
       "fingerprint": "829a35146090fae1"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "start": 1,
+      "end": 50,
+      "name": "how the shell reads the pin",
+      "fingerprint": "9930d22af11d0528"
     }
   ],
   "proofs": [
@@ -17,6 +24,13 @@
       "end": 241,
       "name": "test_a_pin_to_another_release_runs_that_release",
       "fingerprint": "7f8b99e6fe9c97f9"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 280,
+      "end": 289,
+      "name": "test_the_shell_and_the_python_read_the_same_pin",
+      "fingerprint": "6ac4bcf902725ab9"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
