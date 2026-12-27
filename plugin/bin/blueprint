@@ -21,18 +21,19 @@ refuse() {
 # Run by uvx in place of a pinned release that has no blueprint entry point (see below).
 [ -z "${BLUEPRINT_PINNED-}" ] ||
   refuse "Blueprint $BLUEPRINT_PINNED, the release this repository pins, cannot run as a pinned release: it is from before Blueprint's CLI was a package." \
-    "Tell the user: the repository has to move to a newer release, by changing the version line of its .blueprint.toml in a PR of its own."
+    "Tell the user: the repository has to move to a newer release, by changing the version in [blueprint] of its .workbench.toml in a PR of its own."
 
 command -v uv >/dev/null 2>&1 ||
   refuse "uv is not installed or not on the path." \
     "Tell the user to install uv (https://docs.astral.sh/uv/), then run the command again."
 
-# The release this repository pins: the version key of the [blueprint] table of .blueprint.toml at the root of the
-# git repository the command runs in. A pin to another release than this plugin's runs that release's CLI, as a
-# package uvx installs from the commit of its tag, so a repository runs the release it pins whatever plugin is
-# installed. With no pin, a pin to this release, or BLUEPRINT_RELEASE=bundled (CI), the CLI here runs; so does it in
-# the checkout this launcher is part of, Blueprint's own, whose code is the one under work. [ \t] rather than a
-# character class, for old awks.
+# The release this repository pins: the version key of the [blueprint] table of .workbench.toml at the root of the git
+# repository the command runs in. The workbench's tools share that file, so the version of another table, such as
+# [caliper], is not it, and a file with no [blueprint] pins no release. A pin to another release than this plugin's
+# runs that release's CLI, as a package uvx installs from the commit of its tag, so a repository runs the release it
+# pins whatever plugin is installed. With no pin, a pin to this release, or BLUEPRINT_RELEASE=bundled (CI), the CLI
+# here runs; so does it in the checkout this launcher is part of, Blueprint's own, whose code is the one under work.
+. "$root/lib/pin.sh"
 SOURCE_URL=https://github.com/workbench-agents/blueprint
 case ${XDG_CACHE_HOME-} in
   /*) cache=$XDG_CACHE_HOME/blueprint ;;
@@ -43,18 +44,15 @@ top=$(pwd -P 2>/dev/null) || top=
 while [ -n "$top" ] && [ ! -e "$top/.git" ]; do
   [ "$top" = / ] && top= || top=$(dirname -- "$top")
 done
-if [ "${BLUEPRINT_RELEASE-}" != bundled ] && [ -n "$top" ] && [ -f "$top/.blueprint.toml" ] &&
+if [ "${BLUEPRINT_RELEASE-}" != bundled ] && [ -n "$top" ] && [ -f "$top/.workbench.toml" ] &&
   [ "$(cd "$top/plugin" 2>/dev/null && pwd -P)" != "$(cd "$root" && pwd -P)" ]; then
-  text=$({ tr -d '\r' <"$top/.blueprint.toml"; } 2>/dev/null) ||
-    refuse "$top/.blueprint.toml cannot be read." "Tell the user: that file has to be readable, then run the command again."
-  pin=$(printf '%s\n' "$text" | awk '
-    /^[ \t]*\[/ { inside = ($0 ~ /^[ \t]*\[[ \t]*"?blueprint"?[ \t]*\][ \t]*(#.*)?$/); next }
-    inside && /^[ \t]*version[ \t]*=/ {
-      if (match($0, /["\047][0-9]+\.[0-9]+\.[0-9]+["\047]/)) { print substr($0, RSTART + 1, RLENGTH - 2); exit }
-    }')
-  [ -n "$pin" ] ||
-    refuse "$top/.blueprint.toml names no Blueprint release." \
+  text=$({ tr -d '\r' <"$top/.workbench.toml"; } 2>/dev/null) ||
+    refuse "$top/.workbench.toml cannot be read." "Tell the user: that file has to be readable, then run the command again."
+  pin=$(printf '%s\n' "$text" | pin_of)
+  if [ -z "$pin" ] && printf '%s\n' "$text" | has_section; then
+    refuse "$top/.workbench.toml names no Blueprint release." \
       "Tell the user: its [blueprint] table needs a line such as version = \"1.2.3\", the release this repository uses."
+  fi
 fi
 own=$(sed -n 's/^[[:space:]]*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$root/.claude-plugin/plugin.json" | head -n 1)
 if [ -n "$pin" ] && [ "$pin" != "$own" ]; then
@@ -73,7 +71,7 @@ if [ -n "$pin" ] && [ "$pin" != "$own" ]; then
       ref=$(GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' git ls-remote "$SOURCE_URL" \
         "refs/tags/blueprint--v$pin" 2>/dev/null </dev/null | cut -f1)
       [ -n "$ref" ] ||
-        refuse "Blueprint $pin, the release this repository pins in .blueprint.toml, cannot be found at $SOURCE_URL." \
+        refuse "Blueprint $pin, the release this repository pins in .workbench.toml, cannot be found at $SOURCE_URL." \
           "The first run of a pinned release needs git and network access. If there is both, the pin names no release: check its version line against the tags blueprint--v*."
       { mkdir -p "$cache" && printf '%s\n' "$ref" >"$cache/blueprint--v$pin"; } 2>/dev/null ;;
   esac

@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/index.py",
-      "start": 15,
-      "end": 16,
+      "start": 16,
+      "end": 17,
       "name": "next_actions",
       "fingerprint": "8b971c47113ef01f"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 9,
-      "end": 22,
+      "start": 13,
+      "end": 27,
       "name": "dispatch",
-      "fingerprint": "f6b66e339a6d66cc"
+      "fingerprint": "9a97726593c28106"
     },
     {
       "file": "plugin/cli/blueprint/status/commands.py",

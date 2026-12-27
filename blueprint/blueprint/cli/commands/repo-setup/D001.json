@@ -1,7 +1,7 @@
 {
   "id": "D001.01",
   "title": "repo setup pins the repository to the release that runs it",
-  "statement": "`blueprint repo setup` writes .blueprint.toml at the repository's root with the release that runs it (blueprint:plugin), for the skill init and for a user starting by hand.",
+  "statement": "`blueprint repo setup` writes [blueprint] in .workbench.toml at the repository's root with the release that runs it (blueprint:plugin), for the skill init and for a user starting by hand.",
   "why": "The pin belongs to the repository, not to the tree of records, so it has a noun of its own, as in caliper's repo setup (the user's choice, #385).",
   "topic": "purpose"
 }

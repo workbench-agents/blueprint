@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from blueprint.repo import pin as pin_file
+
 BIN = Path(__file__).parents[3] / "plugin" / "bin"
 
 
@@ -202,12 +204,12 @@ def source(tmp_path: Path) -> Path:
 
 
 def pinned(tmp_path: Path, source: Path, text: str | None, *args: str, **env: str) -> subprocess.CompletedProcess[str]:
-    """Runs this plugin's launcher in a repository whose .blueprint.toml holds text, with GitHub sent to source."""
+    """Runs this plugin's launcher in a repository whose .workbench.toml holds text, with GitHub sent to source."""
     repo = tmp_path / "repo"
     (repo / ".git").mkdir(parents=True, exist_ok=True)
     (repo / "sub").mkdir(exist_ok=True)
     if text is not None:
-        (repo / ".blueprint.toml").write_text(text)
+        (repo / ".workbench.toml").write_text(text)
     uv_cache = subprocess.run(["uv", "cache", "dir"], check=True, capture_output=True, text=True).stdout.strip()
     return subprocess.run(
         [BIN / "blueprint", *(args or ("status", "show"))],
@@ -237,6 +239,69 @@ def test_a_pin_to_another_release_runs_that_release(tmp_path, source):
     assert (tmp_path / "cache" / "blueprint" / "blueprint--v9.9.9").read_text().strip() == git(
         "rev-parse", "blueprint--v9.9.9", cwd=source
     )
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '[blueprint]\nversion = "9.9.9"\n[caliper]\nversion = "1.0.0"\n[level]\nversion = "2.0.0"\n',
+        '# """\n[level]\nnote = """\n[blueprint]\nversion = "1.0.0"\n"""\n[blueprint]\nversion = "9.9.9"\n',
+        '[caliper]\nversion = "1.0.0"\n[caliper.release]\nversion = "3.0.0"\n["blueprint"]\nversion = \'9.9.9\'\n',
+    ],
+)
+def test_the_pin_is_blueprints_own_among_the_other_tools_sections(tmp_path, source, text):
+    result = pinned(tmp_path, source, text)
+
+    assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
+
+
+# What the shell and the Python read of the same text: the pin, or None for no section, or for one Python refuses.
+READ_ALIKE = {
+    "a comment that ends with quotes": (
+        '[other]\nversion = "8.8.8"  # see """\n[blueprint]\nversion = "9.9.9"\n',
+        "9.9.9",
+    ),
+    "quotes in a literal string": ('[other]\nx = \'say """hi\'\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
+    "quotes in a basic string": ('[other]\nx = "it\'\'\'s # \\" ["\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
+    "the other quotes in a long string": ('[other]\nx = """\n\'\'\'\n"""\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
+    "an escaped quote in a long string": ('[other]\nx = """a \\""" b"""\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
+    "a long string that ends in a quote": (
+        '[other]\nx = ["""a"""", 1] # "[\n[blueprint]\nversion = "9.9.9"\n',
+        "9.9.9",
+    ),
+    "a literal one that ends in two": ("[other]\nx = ['''a''''', 1]\n[blueprint]\nversion = \"9.9.9\"\n", "9.9.9"),
+    "a backslash after a long string": ('[other]\nx = ["""a""", \'c:\\\']\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
+    "a header in a long string": ("[other]\nx = '''\n[blueprint]\nversion = \"8.8.8\"\n'''\n", None),
+    "a header in an array": ('[other]\nx = [\n["blueprint"]\n]\nversion = "8.8.8"\n', None),
+    "a header in an array, then one": (
+        '[other]\nx = [ # [\n["blueprint"],\n]\n[blueprint]\nversion = "9.9.9"\n',
+        "9.9.9",
+    ),
+    "an array of tables before it": ('[[other]]\nx = [[1], [2]]\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
+    "a version in a comment": ('[blueprint]\n# version = "8.8.8"\nversion = "9.9.9"  # "8.8.8"\n', "9.9.9"),
+}
+PIN = BIN.parent / "lib" / "pin.sh"
+
+
+@pytest.mark.parametrize(("text", "pin"), READ_ALIKE.values(), ids=READ_ALIKE.keys())
+def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str, pin: str | None):
+    path = tmp_path / ".workbench.toml"
+    path.write_text(text)
+
+    script = f'. "{PIN}"; pin_of <"$1"; has_section <"$1" && echo section'
+    told = subprocess.run(["sh", "-c", script, "sh", path], capture_output=True, text=True, check=False).stdout.split()
+
+    assert told == ([] if pin is None else [pin, "section"])
+    assert pin_file.read(path) == pin
+
+
+def test_the_old_pin_file_is_not_read(tmp_path, source):
+    (tmp_path / "repo").mkdir()
+    (tmp_path / "repo" / ".blueprint.toml").write_text('[blueprint]\nversion = "9.9.9"\n')
+
+    result = pinned(tmp_path, source, None)
+
+    assert json.loads(result.stdout)["version"] == OWN, result.stdout
 
 
 def spy_on(tmp_path: Path, name: str, line: str) -> Path:
@@ -310,6 +375,7 @@ def test_from_a_git_hook_git_is_never_pointed_at_the_users_repository(tmp_path, 
         (None, {}),  # no pin
         ('[blueprint]\nversion = "9.9.9"\n', {"BLUEPRINT_RELEASE": "bundled"}),  # the pin is set aside
         ('[other]\nversion = "9.9.9"\n[blueprint] # the release\nversion = "' + OWN + '"\n', {}),
+        ('[caliper]\nversion = "9.9.9"\n[level]\nversion = "9.9.9"\n', {}),  # a repository that uses other tools only
     ],
 )
 def test_the_bundled_cli_runs_with_no_lookup(tmp_path, source, text, env):
@@ -321,7 +387,7 @@ def test_the_bundled_cli_runs_with_no_lookup(tmp_path, source, text, env):
 
 def test_a_pin_file_below_the_repository_root_is_not_read(tmp_path, source):
     (tmp_path / "repo" / "sub").mkdir(parents=True)
-    (tmp_path / "repo" / "sub" / ".blueprint.toml").write_text('[blueprint]\nversion = "9.9.9"\n')
+    (tmp_path / "repo" / "sub" / ".workbench.toml").write_text('[blueprint]\nversion = "9.9.9"\n')
 
     result = pinned(tmp_path, source, None)
 
@@ -332,7 +398,7 @@ def test_in_its_own_checkout_the_launcher_runs_its_own_cli_whatever_the_pin(tmp_
     checkout = tmp_path / "blueprint"
     (checkout / ".git").mkdir(parents=True)
     plugin = copied_plugin(checkout)
-    (checkout / ".blueprint.toml").write_text('[blueprint]\nversion = "0.0.1"\n')
+    (checkout / ".workbench.toml").write_text('[blueprint]\nversion = "0.0.1"\n')
 
     result = launch(plugin, checkout)
 
@@ -356,13 +422,13 @@ def test_a_pin_file_that_names_no_release_is_an_environment_error(tmp_path, sour
 
     reply = json.loads(result.stdout)
     assert reply["error"] == "environment"
-    assert ".blueprint.toml names no Blueprint release" in reply["message"]
+    assert ".workbench.toml names no Blueprint release" in reply["message"]
     assert 'version = "1.2.3"' in reply["hint"]
 
 
 def test_a_pin_file_that_cannot_be_read_is_named_and_stays_quiet(tmp_path, source):
     pinned(tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', "status", "show", BLUEPRINT_RELEASE="bundled")
-    pin = tmp_path / "repo" / ".blueprint.toml"
+    pin = tmp_path / "repo" / ".workbench.toml"
     pin.chmod(0)
     try:
         result = pinned(tmp_path, source, None)
@@ -371,7 +437,7 @@ def test_a_pin_file_that_cannot_be_read_is_named_and_stays_quiet(tmp_path, sourc
 
     reply = json.loads(result.stdout)
     assert reply["error"] == "environment"
-    assert ".blueprint.toml cannot be read" in reply["message"]
+    assert ".workbench.toml cannot be read" in reply["message"]
     assert not result.stderr
 
 

@@ -11,29 +11,29 @@
     },
     {
       "file": "plugin/bin/blueprint",
-      "start": 95,
-      "end": 97,
+      "start": 105,
+      "end": 107,
       "name": "no reply from a pinned release",
       "fingerprint": "b687697c03f78424"
     },
     {
       "file": "plugin/bin/blueprint",
-      "start": 98,
-      "end": 99,
+      "start": 108,
+      "end": 109,
       "name": "the pinned exit status",
       "fingerprint": "1624955fad3562a2"
     },
     {
       "file": "plugin/bin/blueprint",
-      "start": 116,
-      "end": 118,
+      "start": 126,
+      "end": 128,
       "name": "no reply from the bundled CLI",
       "fingerprint": "1d1da9fb4621d1e7"
     },
     {
       "file": "plugin/bin/blueprint",
-      "start": 119,
-      "end": 120,
+      "start": 129,
+      "end": 130,
       "name": "the bundled exit status",
       "fingerprint": "6cbf9952372729b8"
     }
@@ -55,24 +55,24 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 343,
-      "end": 351,
+      "start": 367,
+      "end": 375,
       "name": "test_a_pin_to_a_release_that_does_not_exist_is_an_environment_error",
       "fingerprint": "b4361cab53be2775"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 354,
-      "end": 360,
+      "start": 378,
+      "end": 384,
       "name": "test_a_pin_file_that_names_no_release_is_an_environment_error",
-      "fingerprint": "75f2a3f686dff8a0"
+      "fingerprint": "1882b470b564b63a"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 363,
-      "end": 375,
+      "start": 387,
+      "end": 399,
       "name": "test_a_pin_file_that_cannot_be_read_is_named_and_stays_quiet",
-      "fingerprint": "e3fc564fa09ce52a"
+      "fingerprint": "48bb2fd22d17f268"
     }
   ],
   "references": {}

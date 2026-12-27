@@ -10,11 +10,25 @@
       "fingerprint": "3271eaf68d97dbab"
     },
     {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 30,
+      "end": 38,
+      "name": "refuse_bad_settings",
+      "fingerprint": "9645d6240b49fcbb"
+    },
+    {
       "file": "plugin/cli/blueprint/repo/pin.py",
-      "start": 6,
-      "end": 26,
-      "name": "PIN_FILE, PinFile, text",
-      "fingerprint": "ad40a805daaa3051"
+      "start": 9,
+      "end": 61,
+      "name": "PIN_FILE, Release, with_pin",
+      "fingerprint": "291a97f5e4af9646"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "start": 78,
+      "end": 103,
+      "name": "read",
+      "fingerprint": "ece31b12741a10fa"
     }
   ],
   "proofs": [
@@ -23,7 +37,21 @@
       "start": 11,
       "end": 19,
       "name": "test_setup_pins_the_repository_to_the_release_that_runs_it",
-      "fingerprint": "8dfbdfaeca64f306"
+      "fingerprint": "33df907613de5e85"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "start": 82,
+      "end": 102,
+      "name": "test_setup_adds_its_section_to_a_file_other_tools_share_and_changes_nothing_else",
+      "fingerprint": "e09597b6d47ecafe"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "start": 105,
+      "end": 131,
+      "name": "test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named",
+      "fingerprint": "88d8037acdb4a2b6"
     }
   ],
   "references": {}
