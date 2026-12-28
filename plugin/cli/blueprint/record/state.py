@@ -42,7 +42,7 @@ def is_system(folder: Path) -> bool:
 
 
 def state_of(folder: Path, system: bool) -> State:
-    # A system's own units constrain the components beneath it and no code implements them (D018); its state
+    # A system's own units constrain the components beneath it and mostly no code implements them (D018); its state
     # comes from theirs (D023), so one empty component keeps it from being built.
     components = [found for found in tree.records_under(folder) if not is_system(found)] if system else [folder]
     counts = dict.fromkeys(UnitState, 0)

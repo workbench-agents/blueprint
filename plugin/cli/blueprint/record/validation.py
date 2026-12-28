@@ -4,7 +4,7 @@ from enum import StrEnum
 from pathlib import Path
 
 from blueprint.links import store as links
-from blueprint.links.model import LINKS_FILE, LINKS_FOLDER, LinksFile
+from blueprint.links.model import LINKS_FILE, LINKS_FOLDER, LinksFile, UnitState
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline, place_name
 from blueprint.record import store
@@ -246,6 +246,8 @@ def links_issues(folder: Path, record: RecordFile, units: Units) -> list[Issue]:
             read = links.read_links(links.links_file(folder, number))
             if not isinstance(read, LinksFile):
                 found.append(faulty_links(number, folder.name, read.problems))
+            elif system and read.state is UnitState.PLANNED:
+                found.append(unwanted_links(number, "a system's unit has one only once it is linked"))
     hidden = folder / LINKS_FOLDER
     if hidden.is_dir():
         found += [

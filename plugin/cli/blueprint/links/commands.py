@@ -13,6 +13,7 @@ from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
 from blueprint.shared.reply import Partial
 from blueprint.tree import store as tree
+from blueprint.unit import citations
 from blueprint.unit.store import Repair, read_units, unit_file, unit_numbers
 
 CHECK = Usage("blueprint links check")
@@ -32,6 +33,7 @@ def check(args: list[str]) -> dict[str, object] | Partial:
     root = repo.repo_root()
     wordings: dict[str, str] = {}
     linked: dict[str, tuple[LinksFile, str]] = {}
+    cites: dict[str, set[str]] = {}
     planned: list[str] = []
     faulty: dict[str, dict[str, object]] = {}
     repairs: set[Repair] = set()
@@ -63,16 +65,20 @@ def check(args: list[str]) -> dict[str, object] | Partial:
                     planned.append(f"{short_name}:{number}")
             for number, unit_links in sound.items():
                 if unit_links.state is UnitState.PLANNED:
-                    planned.append(f"{short_name}:{number}")
+                    if not system:
+                        planned.append(f"{short_name}:{number}")
                 else:
                     path = links.links_file(folder, number).relative_to(root).as_posix()
                     linked[f"{short_name}:{number}"] = (unit_links, path)
+                    cites[f"{short_name}:{number}"] = citations.in_file(unit_file(folder, number), short_name)
         changes = cache(lambda base: history.changes(root, base))
         stale = []
         dirty = cache(lambda: history.dirty(root))
         moved = []
         for name, (kept, path) in linked.items():
-            shown = checked(Elsewhere(root, *searched(root, path, changes)), name, kept, wordings, set(faulty))
+            shown = checked(
+                Elsewhere(root, *searched(root, path, changes)), name, kept, cites[name], wordings, set(faulty)
+            )
             if shown["reasons"]:
                 stale.append(shown | since(root, found, shown, kept, history.last_written(root, path), dirty()))
             elif gone := elsewhere_now(shown["places"]):

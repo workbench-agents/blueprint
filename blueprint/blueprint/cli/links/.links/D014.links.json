@@ -11,10 +11,10 @@
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 105,
-      "end": 119,
+      "start": 113,
+      "end": 115,
       "name": "fits_its_state",
-      "fingerprint": "e5b8471aabce3a8d"
+      "fingerprint": "e158d6af27c1bb45"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",

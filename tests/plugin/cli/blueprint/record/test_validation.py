@@ -427,7 +427,10 @@ def test_a_links_file_without_its_unit_is_an_issue(repo, auth, cli, unit, why):
     assert why in problem
 
 
-def test_a_unit_of_a_system_needs_no_links_file_and_may_have_one_that_fits(repo, cli):
+ANCHOR = {"file": "a.py", "start": 1, "end": 1, "fingerprint": "0" * 16}
+
+
+def test_a_unit_of_a_system_has_a_links_file_only_once_it_is_linked(repo, cli):
     cli("tree", "init", stdin=SYSTEM)
     cli("unit", "create", "blueprint", "--kind", "D", stdin={"title": "t", "statement": "s.", "why": "w."})
     folder = repo / "blueprint" / "blueprint"
@@ -438,6 +441,10 @@ def test_a_unit_of_a_system_needs_no_links_file_and_may_have_one_that_fits(repo,
     assert links_problems() == []
     (folder / ".links").mkdir()
     (folder / ".links" / "D001.links.json").write_text(json.dumps(PLANNED_LINKS))
+    [problem] = links_problems()
+    assert "a system's unit has one only once it is linked" in problem
+    linked = {"state": "implemented", "wording": "0" * 16, "anchors": [ANCHOR], "proofs": [], "references": {}}
+    (folder / ".links" / "D001.links.json").write_text(json.dumps(linked))
     assert links_problems() == []
     (folder / ".links" / "D001.links.json").write_text("{}")
     [problem] = links_problems()

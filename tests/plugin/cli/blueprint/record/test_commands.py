@@ -356,12 +356,20 @@ def test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_r
     assert cli("record", "show", "auth", "--unit", "D001", "--links")[1]["status"] == "ok"
 
 
-def test_a_system_has_no_links_to_show(two_records, cli):
-    assert cli("unit", "create", "blueprint", "--kind", "D", stdin=UNIT | {"topic": "purpose"})[0] == 0
+def test_a_system_shows_the_links_of_the_units_that_have_them(two_records, repo, cli):
+    for title in ("One", "Two"):
+        sent = UNIT | {"topic": "purpose", "title": title}
+        assert cli("unit", "create", "blueprint", "--kind", "D", stdin=sent)[0] == 0
     code, reply = cli("record", "show", "blueprint", "--links")
     assert code == 0, reply
-    assert set(reply["units"]) == {"D001"}
-    assert reply["links"] == {}
+    assert (set(reply["units"]), reply["links"]) == ({"D001", "D002"}, {})
+    folder = repo / "blueprint" / "blueprint" / ".links"
+    folder.mkdir()
+    (folder / "D001.links.json").write_text(json.dumps(LINKED))
+    assert cli("record", "show", "blueprint", "--links")[1]["links"] == {"D001": SHOWN}
+    (folder / "D002.links.json").write_text("{}")
+    code, reply = cli("record", "show", "blueprint", "--links")
+    assert (code, reply["status"], set(reply["faulty_links"])) == (0, "partial", {"D002"})
 
 
 def test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing(two_records, repo, cli):
