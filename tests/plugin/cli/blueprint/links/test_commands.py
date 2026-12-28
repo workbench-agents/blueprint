@@ -106,6 +106,13 @@ def test_a_deleted_test_loses_the_proof(linked, cli):
     assert stale(cli)["auth:D001"]["reasons"] == ["proof_lost"]
 
 
+def test_a_stale_unit_has_its_impact_with_why_it_is_high(linked, cli):
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    assert stale(cli)["auth:D001"]["impact"] == {"level": "low", "because": []}
+    edit(linked, "tests/test_login.py", "'ann'", "'bob'")
+    assert stale(cli)["auth:D001"]["impact"] == {"level": "high", "because": ["proof_changed"]}
+
+
 @pytest.mark.parametrize("field", ["title", "statement"])
 def test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time(linked, cli, field):
     # The second time too, with no commit between: the wording is compared, not a revision.

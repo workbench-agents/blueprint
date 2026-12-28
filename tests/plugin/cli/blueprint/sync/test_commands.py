@@ -38,6 +38,8 @@ def test_schema_returns_the_form_and_what_each_word_means(cli):
     code, reply = cli("sync", "schema")
     assert code == 0
     assert "units" in reply["schema"]["properties"]
+    claim = reply["schema"]["$defs"]["Claim"]["properties"]["claim"]
+    assert claim["maxLength"] == 160
     assert set(reply["marks"]) == {"holds", "differs", "not_built", "not_code"}
     assert list(reply["verdicts"]) == ["conflict", "revise", "not_built", "in_step", "not_code"]
     assert set(reply["confidence"]) == {"high", "medium", "low"}
@@ -145,13 +147,35 @@ def test_a_linked_constraint_waits_for_the_user_and_one_never_linked_does_not(li
     assert (unit["action"], unit["impact"]["because"]) == ("ask", ["constraint"])
 
 
-def test_a_unit_whose_code_moved_is_linked_when_the_agent_is_sure_whatever_depends_on_it(linked, cli):
+@pytest.fixture
+def moved(linked, cli) -> Path:
+    # D001 is cited, so its impact is high, and its code moved to another file.
     assert cli("unit", "revise", "auth", "--unit", "D002", stdin=UNIT | {"title": "Two", "why": "As [[D001]]."})[0] == 0
     commit(linked, "cite D001")
     git(linked, "mv", "src/login.py", "src/signin.py")
-    claim = {"claim": "login checks", "mark": "holds", "anchors": [ANCHOR | {"file": "src/signin.py"}]}
-    assert judge(cli, judged("auth:D001", claim, confidence="medium"))["units"][0]["action"] == "ask"
-    assert judge(cli, judged("auth:D001", claim))["units"][0]["action"] == "linked"
+    return linked
+
+
+THERE = {"claim": "login checks", "mark": "holds", "anchors": [ANCHOR | {"file": "src/signin.py"}], "proofs": [PROOF]}
+
+
+@pytest.mark.parametrize(
+    ("claim", "confidence", "action"),
+    [
+        (THERE, "high", "linked"),
+        (THERE, "medium", "ask"),
+        # Other lines than the ones that moved, or no proof where there was one: another link, not the same one moved.
+        (THERE | {"anchors": [{"file": "src/signin.py", "start": 8, "end": 9}]}, "high", "ask"),
+        (THERE | {"proofs": []}, "high", "ask"),
+    ],
+)
+def test_a_unit_is_linked_where_its_code_moved_whatever_depends_on_it(moved, cli, claim, confidence, action):
+    assert judge(cli, judged("auth:D001", claim, confidence=confidence))["units"][0]["action"] == action
+
+
+def test_a_moved_unit_waits_too_while_a_file_cannot_be_read(moved, cli):
+    unit_file(moved, "R001").write_text("not json")
+    assert judge(cli, judged("auth:D001", THERE))["units"][0]["action"] == "ask"
 
 
 def test_a_file_that_cannot_be_read_leaves_a_stale_unit_to_the_user_and_makes_the_reply_partial(linked, cli):
@@ -220,6 +244,8 @@ def test_every_faulty_judgement_is_told_at_once_and_nothing_is_written(linked, c
     code, reply = cli("sync", "judge", stdin={"units": sent})
     assert code == 1
     assert all(name in reply["message"] for name in ("auth:D001", "auth:D009", "auth:R001"))
+    # Their codes differ, so the refusal takes the one that says the input is at fault.
+    assert reply["error"] == "invalid_input"
     assert state(linked, "D002") == "planned"
 
 
@@ -227,6 +253,16 @@ def test_a_unit_judged_twice_is_refused(linked, cli):
     code, reply = cli("sync", "judge", stdin={"units": [judged(), judged()]})
     assert (code, reply["error"]) == (1, "invalid_input")
     assert "judged twice: auth:D002" in reply["message"]
+
+
+def test_a_unit_that_is_not_there_is_refused_whatever_its_verdict(linked, cli):
+    code, reply = cli("sync", "judge", stdin={"units": [judged("auth:D009", {"claim": "x", "mark": "not_built"})]})
+    assert (code, reply["error"]) == (1, "not_found")
+
+
+def test_a_record_whose_file_is_faulty_is_refused(linked, cli):
+    (linked / "blueprint" / "auth" / "record.json").write_text("not json")
+    assert cli("sync", "judge", stdin={"units": [judged()]})[0] == 1
 
 
 def test_a_record_that_is_not_there_is_refused(linked, cli):

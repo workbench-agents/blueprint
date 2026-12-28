@@ -58,7 +58,9 @@ def check_places(root: Path, folder: Path, number: str, new: NewLinks) -> None:
     path = links.links_file(folder, number)
     kept = links.read_links(path) if path.is_file() else None
     shifted = shifted_since(root, kept, sent) if isinstance(kept, LinksFile) else []
-    wrong = code.problems(root, sent)
+    # What stands at the old lines of a place that shifted is not what was meant, so it is not judged too.
+    moved = {told.partition(": ")[0] for told in shifted}
+    wrong = [told for told in code.problems(root, sent) if told.partition(": ")[0] not in moved]
     if shifted or wrong:
         hints = [hint for hint, found in ((SHIFTED, shifted), (NO_PLACE, wrong)) if found]
         raise RefusalError(

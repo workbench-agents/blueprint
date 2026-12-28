@@ -6,7 +6,7 @@ from blueprint.unit.model import Kind
 
 
 class HighImpact(DescribedEnum):
-    # Why a wrong judgement of a stale unit would cost much or spread (sync:D007), each a fact read from the files.
+    # Why a wrong judgement of a unit would cost much or spread (sync:D007), each a fact read from the files.
     CONSTRAINT = "constraint", "The unit is a constraint."
     CITED = "cited", "Other units cite it."
     OWNS = "owns", "Other units belong to it."

@@ -79,7 +79,8 @@ class Claim(BaseModel):
     )
     anchors: list[NewPlace] = Field(
         default_factory=list,
-        description="For a claim that holds: the lines of code that carry it out. None for one about an absence.",
+        description="For a claim that holds: the lines of code that carry it out. None for one about an "
+        f"absence. A name of a place, at most {CLAIM_LIMIT} characters, comes before the claim in its name.",
     )
     proofs: list[NewPlace] = Field(
         default_factory=list, description="For a claim that holds: the tests that would fail if it broke."

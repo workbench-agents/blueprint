@@ -47,8 +47,8 @@ class Report:
     # Why the impact of a unit is high, from what the stale check found of it and from what depends on it.
     impact_of: Callable[[str], list[HighImpact]]
 
-    # Every unit whose links file, read, names code; planned also holds those whose file cannot be read.
-    linked: frozenset[str]
+    # The links file of every unit that has one that names code; planned also holds those whose file cannot be read.
+    linked: dict[str, LinksFile]
 
     def never_linked(self, name: str) -> bool:
         faulty = self.cause.get("faulty_links")
@@ -134,8 +134,16 @@ def report(root: Path) -> Report:
     cause: dict[str, object] = {
         key: value for key, value in (("faulty", faulty), ("faulty_links", faulty_links)) if value
     }
+    kept_links = {name: kept for name, (kept, _) in linked.items()}
     return Report(
-        stale, moved, sorted(planned), spread, cause, hint(repairs, bool(faulty_links)), impact_of, frozenset(linked)
+        stale,
+        moved,
+        sorted(planned),
+        spread,
+        cause,
+        hint(repairs, bool(faulty_links)),
+        impact_of,
+        kept_links,
     )
 
 

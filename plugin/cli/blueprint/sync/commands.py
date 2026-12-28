@@ -49,21 +49,31 @@ def schema(args: list[str]) -> dict[str, object]:
     }
 
 
-def action_of(judged: Judgement, found: Report, approved: bool) -> Action:
+def only_moved(unit: str, found: Report, new: LinksFile) -> bool:
+    # Whether the unit's code went to another file and the places sent hold all of what was linked, as it was.
+    if unit not in {moved["unit"] for moved in found.moved}:
+        return False
+    kept = found.linked[unit]
+    return all(
+        {place.fingerprint for place in was} <= {place.fingerprint for place in now}
+        for was, now in ((kept.anchors, new.anchors), (kept.proofs, new.proofs))
+    )
+
+
+def action_of(judged: Judgement, found: Report, new: LinksFile | None, approved: bool) -> Action:
     # A unit in step that was never linked is linked when the agent could tell at all; one with a link that a wrong one
-    # would replace, only when it is sure and little depends on the unit (sync:D006). Code that only moved is the code
-    # that was linked, so there it is enough to be sure.
-    if verdict_of(judged.claims) is not Verdict.IN_STEP:
+    # would replace, only when it is sure and little depends on the unit, or its code only moved (sync:D006). new is
+    # what a unit in step would be linked to.
+    if new is None:
         return Action.RAISE
     if approved:
         return Action.LINKED
     if found.never_linked(judged.unit):
         sure = judged.confidence is not Confidence.LOW
-    elif judged.unit in {moved["unit"] for moved in found.moved}:
-        sure = judged.confidence is Confidence.HIGH
     else:
+        little = not found.impact_of(judged.unit) or only_moved(judged.unit, found, new)
         # A file that cannot be read may hold a unit that depends on this one.
-        sure = judged.confidence is Confidence.HIGH and not found.impact_of(judged.unit) and not found.cause
+        sure = judged.confidence is Confidence.HIGH and little and not found.cause
     return Action.LINKED if sure else Action.ASK
 
 
@@ -197,7 +207,7 @@ def judge(args: list[str]) -> dict[str, object] | Partial:
             locks.enter_context(repo.locked(folder))
         ready = prepared(root, folders, judged)
         found = report(root)
-        actions = {one.unit: action_of(one, found, one.unit in approved) for one in judged}
+        actions = {one.unit: action_of(one, found, ready.get(one.unit), one.unit in approved) for one in judged}
         # Before the write, as what a unit's impact was is told, and a unit just linked was never linked until now.
         lines = table(judged, actions, found)
         written = write(folders, [one for one in judged if actions[one.unit] is Action.LINKED], ready)
