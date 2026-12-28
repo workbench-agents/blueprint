@@ -963,6 +963,18 @@ def test_a_place_whose_code_moved_since_it_was_linked_is_refused_with_its_lines_
     assert reply["links"]["anchors"][0]["fingerprint"] == json.loads(before)["anchors"][0]["fingerprint"]
 
 
+def test_a_place_that_shifted_and_one_that_is_no_place_are_told_together_each_once(code, cli):
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)[0] == 0
+    (code / "src" / "login.py").write_text("\n\n" + LOGIN)
+    commit_all(code)
+    sent = {"anchors": ANCHORED["anchors"], "proofs": [lines(1, 99, "tests/test_login.py")]}
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=sent)
+    assert (code_, reply["error"]) == (1, "invalid_input"), reply
+    assert reply["message"].count("anchors.0: ") == 1
+    assert "is now at lines" in reply["message"]
+    assert "proofs.0: " in reply["message"]
+
+
 def test_a_proof_that_moved_is_refused_too_also_when_it_is_sent_as_an_anchor(code, cli):
     test = lines(1, 2, "tests/test_login.py")
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [test]})[0] == 0

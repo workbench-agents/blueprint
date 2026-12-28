@@ -1,0 +1,7 @@
+{
+  "id": "D001.01",
+  "title": "The agent judges, and sync judge does all that follows from it",
+  "statement": "`sync judge` takes the judgement of units: their claims, what the code makes of each, the places that carry them and how sure the agent is. It gives each unit its verdict and its impact, says what happens next, links what may be linked, and returns the table of the report.",
+  "why": "What follows from a judgement is the same every time, so code does it, where it is tested and can be extended; only the judgement is the skill's. The user's decision, #533.",
+  "topic": "purpose"
+}

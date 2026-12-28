@@ -1,0 +1,74 @@
+{
+  "state": "implemented",
+  "wording": "198af98def8714f8",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 52,
+      "end": 60,
+      "name": "the rule of sync:D006 for code that only moved",
+      "fingerprint": "f9923e6107f69dbf"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 63,
+      "end": 77,
+      "name": "read from the confidence, the impact and whether the unit was ever linked; a unit with a link waits while a file cannot be read",
+      "fingerprint": "fef5a3ba76771f27"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 80,
+      "end": 88,
+      "name": "one judged otherwise cannot be approved",
+      "fingerprint": "69cb06d2be0c89a0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 106,
+      "end": 112,
+      "name": "from the confidence",
+      "fingerprint": "0ff30a86ea41e26c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 115,
+      "end": 125,
+      "name": "from the impact, and linked with --approved",
+      "fingerprint": "3c20d94bbc514230"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 128,
+      "end": 133,
+      "name": "refused for a unit judged otherwise",
+      "fingerprint": "05ff20e360b1f48a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 143,
+      "end": 147,
+      "name": "from whether the unit was ever linked",
+      "fingerprint": "7f92f2c1ce1c3aa5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 176,
+      "end": 178,
+      "name": "a unit with a link waits while a file cannot be read",
+      "fingerprint": "23634cf07b78286a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 181,
+      "end": 187,
+      "name": "a unit with a link waits while a file cannot be read",
+      "fingerprint": "6dc41c7c8d24f766"
+    }
+  ],
+  "references": {
+    "sync:D006": "18230c6d0eaae7c7"
+  }
+}

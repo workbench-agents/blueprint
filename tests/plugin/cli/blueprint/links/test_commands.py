@@ -5,44 +5,13 @@ from pathlib import Path
 
 import pytest
 
+from tests.plugin.cli.blueprint.links.support import LINK, LOGIN, commit, edit, git, linked_repo
 from tests.plugin.cli.blueprint.support import AUTH, UNIT, links_file, unit_file
-
-GIT = ["git", "-c", "user.name=T", "-c", "user.email=t@example.com"]
-LOGIN = "import os\n\n\ndef login(user):\n    return check(user)\n\n\ndef check(user):\n    return True\n"
-TEST = "def test_login():\n    assert login('ann')\n"
-LINK = {
-    "anchors": [{"file": "src/login.py", "start": 4, "end": 5, "name": "login"}],
-    "proofs": [{"file": "tests/test_login.py", "start": 1, "end": 2}],
-}
-
-
-def git(repo: Path, *args: str) -> str:
-    return subprocess.run([*GIT, *args], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
-
-
-def commit(repo: Path, message: str) -> str:
-    git(repo, "add", "-A")
-    git(repo, "commit", "-q", "--allow-empty", "-m", message)
-    return git(repo, "rev-parse", "HEAD")
 
 
 @pytest.fixture
 def linked(repo, cli) -> Path:
-    # auth with D001 linked to login and its test, D002 planned, and R001; all committed.
-    git(repo, "init", "-q")
-    cli("tree", "init", stdin=AUTH)
-    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
-    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Hash them"})
-    cli("unit", "create", "auth", "--kind", "R", stdin=UNIT | {"title": "Plain text"})
-    (repo / "src").mkdir()
-    (repo / "src" / "login.py").write_text(LOGIN)
-    (repo / "tests").mkdir()
-    (repo / "tests" / "test_login.py").write_text(TEST)
-    commit(repo, "code")
-    code, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)
-    assert code == 0, reply
-    commit(repo, "link")
-    return repo
+    return linked_repo(repo, cli)
 
 
 def check(cli) -> dict:
@@ -53,11 +22,6 @@ def check(cli) -> dict:
 
 def stale(cli) -> dict[str, dict]:
     return {unit["unit"]: unit for unit in check(cli)["stale"]}
-
-
-def edit(repo: Path, path: str, old: str, new: str) -> None:
-    file = repo / path
-    file.write_text(file.read_text().replace(old, new, 1))
 
 
 def revised(repo: Path, unit: str, **fields: str) -> None:
@@ -140,6 +104,13 @@ def test_a_deleted_test_loses_the_proof(linked, cli):
     (linked / "tests" / "test_login.py").unlink()
     commit(linked, "drop the test")
     assert stale(cli)["auth:D001"]["reasons"] == ["proof_lost"]
+
+
+def test_a_stale_unit_has_its_impact_with_why_it_is_high(linked, cli):
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    assert stale(cli)["auth:D001"]["impact"] == {"level": "low", "because": []}
+    edit(linked, "tests/test_login.py", "'ann'", "'bob'")
+    assert stale(cli)["auth:D001"]["impact"] == {"level": "high", "because": ["proof_changed"]}
 
 
 @pytest.mark.parametrize("field", ["title", "statement"])

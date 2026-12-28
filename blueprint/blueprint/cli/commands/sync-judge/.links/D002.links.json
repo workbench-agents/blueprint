@@ -1,0 +1,32 @@
+{
+  "state": "implemented",
+  "wording": "204523d8e4e27710",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 36,
+      "end": 49,
+      "name": "about and schema: and the lists of marks, confidence, verdicts, actions and high impact, each word with its meaning",
+      "fingerprint": "204d906736e691cb"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 40,
+      "end": 49,
+      "name": "schema: sync schema returns the schema of what sync judge takes",
+      "fingerprint": "9782b9b229111e9e"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 37,
+      "end": 49,
+      "name": "sync schema returns the schema of what sync judge takes; and the lists of marks, confidence, verdicts, actions and high impact, each word with its meaning",
+      "fingerprint": "704e07004a44a183"
+    }
+  ],
+  "references": {
+    "commands:D009": "5e39d3543acbe441"
+  }
+}

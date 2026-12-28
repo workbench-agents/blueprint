@@ -1,75 +1,118 @@
 {
   "state": "implemented",
-  "wording": "24bea0d18c21241c",
+  "wording": "886518128d338e5a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 129,
       "end": 165,
-      "name": "checked: fingerprints, anchors, revisions, cited revisions",
+      "name": "checked: finding what changed is the CLI's stale check, links check",
       "fingerprint": "feeca1eb83513389"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 134,
+      "end": 155,
+      "name": "shown: the CLI gives the verdict and the impact",
+      "fingerprint": "d56989c67350512d"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 172,
+      "end": 179,
+      "name": "verdict_of: the CLI gives the verdict and the impact",
+      "fingerprint": "9d500b30e7474029"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 3,
+      "end": 3,
+      "name": "sync judges the units it reports stale, moved or planned",
+      "fingerprint": "c60961eb691237a5"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 4,
+      "end": 4,
+      "name": "every change it makes to a unit or a links file goes through the CLI",
+      "fingerprint": "23d1c4f28d7a888c"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
       "start": 11,
       "end": 11,
-      "name": "writes through the blueprint command alone",
-      "fingerprint": "dfa75ba8ddd71ce4"
+      "name": "every change it makes to a unit or a links file goes through the CLI",
+      "fingerprint": "3a0ddb4dcc2fa391"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 15,
-      "end": 15,
-      "name": "judges the stale and planned units the CLI's check reports",
-      "fingerprint": "5e59950e66349b16"
+      "start": 16,
+      "end": 16,
+      "name": "finding what changed is the CLI's stale check, links check; sync judges the units it reports stale, moved or planned",
+      "fingerprint": "dab655c6d382f347"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 65,
-      "end": 65,
-      "name": "links through blueprint unit link",
-      "fingerprint": "f26de95328124dde"
+      "start": 43,
+      "end": 43,
+      "name": "every change it makes to a unit or a links file goes through the CLI",
+      "fingerprint": "a7d86c92d92d416f"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 77,
-      "end": 77,
-      "name": "revises through blueprint unit revise, once the user agrees",
-      "fingerprint": "bb24b8ba86920cb4"
+      "start": 55,
+      "end": 55,
+      "name": "every change it makes to a unit or a links file goes through the CLI",
+      "fingerprint": "080d892107033e4c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 84,
-      "end": 100,
-      "name": "an edited anchor makes its unit stale",
+      "start": 48,
+      "end": 64,
+      "name": "finding what changed is the CLI's stale check, links check",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 139,
-      "end": 142,
-      "name": "a deleted test loses the proof",
+      "start": 103,
+      "end": 106,
+      "name": "finding what changed is the CLI's stale check, links check",
       "fingerprint": "6552e26627797d47"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 145,
-      "end": 152,
-      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time",
+      "start": 116,
+      "end": 123,
+      "name": "finding what changed is the CLI's stale check, links check",
       "fingerprint": "4d8113df1eb8d209"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 172,
-      "end": 181,
-      "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
+      "start": 143,
+      "end": 152,
+      "name": "finding what changed is the CLI's stale check, links check",
       "fingerprint": "046729cf60aa6e49"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 115,
+      "end": 125,
+      "name": "the CLI gives the verdict and the impact",
+      "fingerprint": "3c20d94bbc514230"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "start": 20,
+      "end": 35,
+      "name": "the CLI gives the verdict and the impact",
+      "fingerprint": "3e8979691b82a580"
     }
   ],
   "references": {
     "lifecycle:D002": "d9ff99702eadbcbb",
-    "links:D020": "d415cb177a2e815b"
+    "links:D020": "d415cb177a2e815b",
+    "sync-judge:D001": "7dc4ad0df41d1703"
   }
 }

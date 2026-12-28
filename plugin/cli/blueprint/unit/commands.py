@@ -1,9 +1,7 @@
 from pathlib import Path
 
-from blueprint.links import code
 from blueprint.links import store as links
-from blueprint.links.model import LINKED_KINDS, LinksFile, NewLinks, UnitState
-from blueprint.links.stale import shifted_since
+from blueprint.links.model import LINKED_KINDS, NewLinks
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
 from blueprint.record import store as records
@@ -15,7 +13,7 @@ from blueprint.shared.command import Command
 from blueprint.shared.reply import ErrorCode, Partial, RefusalError
 from blueprint.shared.stdin import read_model
 from blueprint.tree import store as tree
-from blueprint.unit import citations, removal, store
+from blueprint.unit import citations, linking, removal, store
 from blueprint.unit.model import FIRST_REVISION, Kind, NewUnit, UnitFile, unit_id
 from blueprint.unit.store import Faulty, Units
 
@@ -215,7 +213,7 @@ def revise(args: list[str]) -> dict[str, object] | Partial:
             units = store.read_units(folder, store.unit_numbers(folder))
             # Read for every unit, placed or not, so the reply says the same of one record whatever the unit.
             outline = outlines.read_outline(folder, record.types)
-            check_present(folder, units, number)
+            linking.check_present(folder, units, number)
             kept = units.id_of(number)
             if kept is None:
                 path = store.unit_file(folder, number)
@@ -235,50 +233,6 @@ def revise(args: list[str]) -> dict[str, object] | Partial:
     return reply(folder, unit, units, outline, f"{number} was revised.")
 
 
-def check_present(folder: Path, units: Units, number: str) -> None:
-    if number not in units.numbers:
-        raise RefusalError(
-            ErrorCode.NOT_FOUND,
-            f"The record in {folder} has no unit {number}.",
-            f"Its units: {', '.join(units.numbers) or 'none yet'}. "
-            f"`blueprint unit create {folder.name} --kind <letter>` adds a new one.",
-        )
-
-
-def linkable(folder: Path, units: Units, number: str) -> UnitFile:
-    check_present(folder, units, number)
-    if number[0] not in LINKED_KINDS:
-        raise RefusalError(
-            ErrorCode.INVALID_INPUT,
-            f"The unit was not linked. {number} of {folder.name} is a rejected approach, which no code carries out.",
-            "Link a decision or a constraint instead.",
-        )
-    unit = units.sound.get(number)
-    if unit is None:
-        raise RefusalError(
-            ErrorCode.NOT_ALLOWED_NOW,
-            f"The unit was not linked. {number}.json is faulty: {units.faulty[number].problems}",
-            f"Repair the unit first. {units.fix(folder.name, number)}",
-        )
-    return unit
-
-
-def check_shifted(root: Path, folder: Path, number: str, new: NewLinks) -> None:
-    path = links.links_file(folder, number)
-    kept = links.read_links(path) if path.is_file() else None
-    if not isinstance(kept, LinksFile):
-        return
-    shifted = shifted_since(root, kept, {"anchors": new.anchors, "proofs": new.proofs})
-    if shifted:
-        raise RefusalError(
-            ErrorCode.INVALID_INPUT,
-            f"The unit was not linked. {'; '.join(shifted)}.",
-            "The file changed since the unit was linked. Send each place with the lines its code is at now. If you "
-            "mean what stands at the old lines, link them with one line more, above or below, first, then send them as "
-            "they are.",
-        )
-
-
 def link(args: list[str]) -> dict[str, object]:
     parsed = parse(args, LINK)
     short_name = parsed.positional
@@ -290,36 +244,8 @@ def link(args: list[str]) -> dict[str, object]:
         folder = tree.find(root, short_name)
         with repo.locked(folder):
             records.load(folder)  # refused when the record cannot be used
-            unit = linkable(folder, store.read_units(folder, store.unit_numbers(folder)), number)
-            check_shifted(root, folder, number, new)
-            wrong = code.problems(root, {"anchors": new.anchors, "proofs": new.proofs})
-            if wrong:
-                raise RefusalError(
-                    ErrorCode.INVALID_INPUT,
-                    f"The unit was not linked. {'; '.join(wrong)}.",
-                    "An anchor or a proof is lines of a file git holds, outside a .links folder, counted from 1, not "
-                    "all empty, and found only once in the file. Name the lines the code or the test is on, with its "
-                    "path from the repository root, then send it again.",
-                )
-            references, unread = citations.wordings(root, folder, number)
-            if unread:
-                raise RefusalError(
-                    ErrorCode.NOT_ALLOWED_NOW,
-                    f"The unit was not linked. Of the units it cites: {'; '.join(problem for problem, _ in unread)}.",
-                    f"{' '.join(dict.fromkeys(fix for _, fix in unread))} Then link it again.",
-                )
-            links_now = LinksFile(
-                state=UnitState.IMPLEMENTED,
-                wording=unit.wording,
-                anchors=code.taken(root, new.anchors),
-                proofs=code.taken(root, new.proofs),
-                references=references,
-            )
-            path = links.links_file(folder, number)
-            # A repeated call writes nothing, so the commit that last wrote the file stays its baseline (links:D008).
-            written_now = not path.is_file() or path.read_bytes() != repo.json_text(links_now.stored()).encode()
-            if written_now:
-                links.write_links(folder, number, links_now)
+            links_now = linking.prepared(root, folder, number, new)
+            written_now = linking.write(folder, number, links_now)
     return {
         "unit": number,
         "links": links_now.stored(),

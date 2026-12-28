@@ -6,44 +6,44 @@
       "file": "plugin/cli/blueprint/links/store.py",
       "start": 49,
       "end": 52,
-      "name": "kept_for",
+      "name": "the stale check checks a system's linked unit; such a unit has a links file only once linked, and none is not counted planned",
       "fingerprint": "d9acaaf6b9999c70"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 154,
-      "end": 156,
-      "name": "has_links",
+      "start": 152,
+      "end": 154,
+      "name": "such a unit has a links file only once linked, and none is not counted planned",
       "fingerprint": "9a1d8133c94219a1"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 248,
-      "end": 263,
-      "name": "linkable",
+      "file": "plugin/cli/blueprint/unit/linking.py",
+      "start": 26,
+      "end": 41,
+      "name": "unit link takes a decision or constraint of a system record",
       "fingerprint": "009cfcabd800d8aa"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 196,
-      "end": 209,
-      "name": "test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are_checked",
+      "start": 160,
+      "end": 173,
+      "name": "the stale check checks a system's linked unit",
       "fingerprint": "9c30d4def6afbd7d"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 212,
-      "end": 217,
-      "name": "test_a_faulty_links_file_of_a_systems_unit_is_named_and_not_counted_as_planned",
+      "start": 176,
+      "end": 181,
+      "name": "such a unit has a links file only once linked, and none is not counted planned",
       "fingerprint": "115544bf8ad839b5"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
       "start": 1176,
       "end": 1181,
-      "name": "test_a_unit_of_a_system_is_linked_and_gets_its_links_file_then",
+      "name": "unit link takes a decision or constraint of a system record; such a unit has a links file only once linked, and none is not counted planned",
       "fingerprint": "17df48d22f531bbf"
     }
   ],

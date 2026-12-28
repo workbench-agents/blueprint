@@ -6,25 +6,40 @@
       "file": ".github/workflows/stale-units.yml",
       "start": 29,
       "end": 47,
-      "name": "the merge is refused while a unit is stale",
-      "fingerprint": "e6b4a8390eaf2f7e"
+      "name": "the merge gate: the pull request cannot merge while it is stale",
+      "fingerprint": "73ea9a8129151dc9"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 65,
+      "end": 68,
+      "name": "action_of: a raised unit is not linked, so it stays stale",
+      "fingerprint": "9499eafbd3106b76"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 213,
+      "end": 213,
+      "name": "only linked units are written: a raised unit is not linked, so it stays stale",
+      "fingerprint": "5efd01eb65769e79"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 57,
+      "start": 55,
       "end": 57,
-      "name": "a unit not linked stays stale and holds the merge",
-      "fingerprint": "1d3156996ab09126"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 77,
-      "end": 77,
-      "name": "revised once the user agrees, and linked",
-      "fingerprint": "bb24b8ba86920cb4"
+      "name": "until the unit is revised or the code fixed, and it is returned to implemented",
+      "fingerprint": "11de3dee3bbb67a6"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 69,
+      "end": 80,
+      "name": "a raised unit is not linked, so it stays stale",
+      "fingerprint": "839f65dd1e45d9e0"
+    }
+  ],
   "references": {
     "lifecycle:D009": "66c4ff4d42353e8e"
   }

@@ -1,0 +1,86 @@
+{
+  "state": "implemented",
+  "wording": "7dc4ad0df41d1703",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 63,
+      "end": 77,
+      "name": "action_of: says what happens next",
+      "fingerprint": "fef5a3ba76771f27"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 134,
+      "end": 155,
+      "name": "shown: gives each unit its verdict and its impact",
+      "fingerprint": "d56989c67350512d"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 166,
+      "end": 174,
+      "name": "table: returns the table of the report",
+      "fingerprint": "a03a391ef05561da"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 201,
+      "end": 201,
+      "name": "read on standard input: takes the judgement: claims, marks, places and confidence",
+      "fingerprint": "2ef097b80d6d0b31"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 213,
+      "end": 213,
+      "name": "only linked units are written: links what may be linked",
+      "fingerprint": "5efd01eb65769e79"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 163,
+      "end": 169,
+      "name": "Judgements: takes the judgement: claims, marks, places and confidence",
+      "fingerprint": "613d4ce977f56cfd"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 52,
+      "end": 58,
+      "name": "takes the judgement: claims, marks, places and confidence; links what may be linked",
+      "fingerprint": "8412752cbc89d918"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 69,
+      "end": 80,
+      "name": "gives each unit its verdict and its impact",
+      "fingerprint": "839f65dd1e45d9e0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 106,
+      "end": 112,
+      "name": "says what happens next",
+      "fingerprint": "0ff30a86ea41e26c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 115,
+      "end": 125,
+      "name": "gives each unit its verdict and its impact",
+      "fingerprint": "3c20d94bbc514230"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 272,
+      "end": 280,
+      "name": "returns the table of the report",
+      "fingerprint": "769dea6c6d053acc"
+    }
+  ],
+  "references": {}
+}

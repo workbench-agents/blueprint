@@ -1,15 +1,93 @@
 {
   "state": "implemented",
-  "wording": "d213449b1ef8b82e",
+  "wording": "18230c6d0eaae7c7",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 52,
+      "end": 60,
+      "name": "or when its code only moved",
+      "fingerprint": "f9923e6107f69dbf"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 63,
+      "end": 77,
+      "name": "action_of: a linked unit in step, stale or not, is linked again alone when highly sure and of low impact; action_of: or when its code only moved; action_of: it asks the user first otherwise; action_of: one never linked is linked without asking, unless the agent could not tell",
+      "fingerprint": "fef5a3ba76771f27"
+    },
+    {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 55,
-      "end": 55,
-      "name": "stale in step linked alone when high and low impact; planned without asking",
-      "fingerprint": "90ebf373de5d61e4"
+      "start": 43,
+      "end": 43,
+      "name": "it asks the user first otherwise",
+      "fingerprint": "a7d86c92d92d416f"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 93,
+      "end": 98,
+      "name": "one never linked is linked without asking, unless the agent could not tell",
+      "fingerprint": "623d76d8f8e04606"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 106,
+      "end": 112,
+      "name": "a linked unit in step, stale or not, is linked again alone when highly sure and of low impact",
+      "fingerprint": "0ff30a86ea41e26c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 115,
+      "end": 125,
+      "name": "it asks the user first otherwise",
+      "fingerprint": "3c20d94bbc514230"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 136,
+      "end": 140,
+      "name": "a linked unit in step, stale or not, is linked again alone when highly sure and of low impact",
+      "fingerprint": "5863d6195160f586"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 143,
+      "end": 147,
+      "name": "it asks the user first otherwise",
+      "fingerprint": "7f92f2c1ce1c3aa5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 162,
+      "end": 173,
+      "name": "or when its code only moved",
+      "fingerprint": "34a23fccd010dff8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 176,
+      "end": 178,
+      "name": "it asks the user first otherwise",
+      "fingerprint": "23634cf07b78286a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 181,
+      "end": 187,
+      "name": "it asks the user first otherwise",
+      "fingerprint": "6dc41c7c8d24f766"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 190,
+      "end": 193,
+      "name": "it asks the user first otherwise",
+      "fingerprint": "dbbeb0e7e68587c3"
+    }
+  ],
   "references": {}
 }

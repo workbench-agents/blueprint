@@ -5,11 +5,13 @@ from blueprint.repo.commands import COMMANDS as REPO
 from blueprint.shared.command import Command
 from blueprint.shared.reply import NextAction
 from blueprint.status.commands import COMMANDS as STATUS
+from blueprint.sync.commands import COMMANDS as SYNC
 from blueprint.tree.commands import COMMANDS as TREE
 from blueprint.unit.commands import COMMANDS as UNIT
 
 COMMANDS: dict[tuple[str, str], Command] = {
-    (command.noun, command.verb): command for command in (*STATUS, *REPO, *TREE, *RECORD, *UNIT, *OUTLINE, *LINKS)
+    (command.noun, command.verb): command
+    for command in (*STATUS, *REPO, *TREE, *RECORD, *UNIT, *OUTLINE, *LINKS, *SYNC)
 }
 
 
