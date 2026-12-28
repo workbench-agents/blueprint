@@ -10,6 +10,20 @@
       "fingerprint": "121cb10965761b69"
     },
     {
+      "file": "plugin/lib/common.sh",
+      "start": 7,
+      "end": 16,
+      "name": "the repository's root",
+      "fingerprint": "bcd4e08f6f061c83"
+    },
+    {
+      "file": "plugin/lib/common.sh",
+      "start": 21,
+      "end": 25,
+      "name": "the plugin's own version",
+      "fingerprint": "824297c0013118c6"
+    },
+    {
       "file": "plugin/lib/pin.sh",
       "start": 1,
       "end": 24,

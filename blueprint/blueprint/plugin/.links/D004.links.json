@@ -22,6 +22,20 @@
       "end": 14,
       "name": "records-note.sh",
       "fingerprint": "721a3929dd387529"
+    },
+    {
+      "file": "plugin/lib/common.sh",
+      "start": 7,
+      "end": 16,
+      "name": "the repository's root",
+      "fingerprint": "bcd4e08f6f061c83"
+    },
+    {
+      "file": "plugin/lib/common.sh",
+      "start": 18,
+      "end": 19,
+      "name": "whether it holds records",
+      "fingerprint": "cdac559e22096098"
     }
   ],
   "proofs": [
