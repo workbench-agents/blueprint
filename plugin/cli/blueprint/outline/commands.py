@@ -1,15 +1,15 @@
-from blueprint.cli.args import Usage, parse
-from blueprint.cli.command import Command
-from blueprint.cli.reply import ErrorCode, Partial, RefusalError
-from blueprint.cli.stdin import read_model
 from blueprint.outline import store
 from blueprint.outline.model import Outline, place_name
 from blueprint.outline.places import applied, problems, required_places
 from blueprint.record import store as records
-from blueprint.tree import store as tree
+from blueprint.record.faults import answered
 from blueprint.shared import repo
-from blueprint.shared.faults import answered
+from blueprint.shared.args import Usage, parse
+from blueprint.shared.command import Command
+from blueprint.shared.reply import ErrorCode, Partial, RefusalError
+from blueprint.shared.stdin import read_model
 from blueprint.topics.model import Topic, TypeName
+from blueprint.tree import store as tree
 from blueprint.unit.model import kind_order
 from blueprint.unit.store import Faulty, read_units, unit_numbers
 

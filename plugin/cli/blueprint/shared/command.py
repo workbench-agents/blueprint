@@ -1,7 +1,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from blueprint.cli.reply import Partial
+from blueprint.shared.reply import Partial
 
 
 @dataclass(frozen=True)

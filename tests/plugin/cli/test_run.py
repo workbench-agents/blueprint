@@ -1,4 +1,5 @@
 import json
+import re
 import runpy
 import sys
 import tomllib
@@ -30,3 +31,13 @@ def test_run_exits_with_the_status_of_the_reply(monkeypatch, capsys, argv, statu
         runpy.run_path(str(CLI / "run.py"), run_name="__main__")
     assert exited.value.code == status
     assert json.loads(capsys.readouterr().out)["status"] == ("ok" if status == 0 else "failed")
+
+
+def test_shared_imports_no_other_package_and_only_run_imports_the_entry_point():
+    package = CLI / "blueprint"
+    imported: dict[str, set[str]] = {}
+    for module in package.rglob("*.py"):
+        found = re.findall(r"^\s*(?:from|import) blueprint(?:\.| import )(\w+)", module.read_text(), re.MULTILINE)
+        imported.setdefault(module.relative_to(package).parts[0], set()).update(found)
+    assert imported["shared"] == {"shared"}
+    assert [folder for folder, found in imported.items() if "cli" in found] == ["cli"]

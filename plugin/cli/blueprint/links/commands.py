@@ -2,16 +2,16 @@ from collections.abc import Callable
 from functools import cache
 from pathlib import Path
 
-from blueprint.cli.args import Usage, parse
-from blueprint.cli.command import Command
-from blueprint.cli.reply import Partial
 from blueprint.links import history
 from blueprint.links import store as links
 from blueprint.links.model import LinksFile, UnitState
 from blueprint.links.stale import stale_unit
 from blueprint.record import state as states
+from blueprint.record.faults import repair_hints
 from blueprint.shared import repo
-from blueprint.shared.faults import repair_hints
+from blueprint.shared.args import Usage, parse
+from blueprint.shared.command import Command
+from blueprint.shared.reply import Partial
 from blueprint.tree import store as tree
 from blueprint.unit.store import Repair, read_units, unit_file, unit_numbers
 

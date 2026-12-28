@@ -3,9 +3,9 @@ import json
 import pytest
 from pydantic import BaseModel
 
-from blueprint.cli.command import Command
 from blueprint.cli.crash import short_path
 from blueprint.cli.main import BUG_FORM, main
+from blueprint.shared.command import Command
 from blueprint.status import commands as status
 from tests.plugin.cli.blueprint.support import FAILURE_KEYS, parse_reply, register, run
 

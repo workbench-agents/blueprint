@@ -7,8 +7,7 @@ from collections.abc import Collection, Generator
 from contextlib import contextmanager
 from pathlib import Path
 
-from blueprint.cli.reply import ErrorCode, RefusalError
-from blueprint.tree.store import RECORDS_FOLDER
+from blueprint.shared.reply import ErrorCode, RefusalError
 
 
 def repo_root() -> Path:
@@ -110,10 +109,10 @@ def uncommitted(root: Path, paths: list[Path]) -> list[str]:
     return found
 
 
-def discard(root: Path, paths: list[Path]) -> None:
-    # All or nothing: each path is moved into one hidden folder first, and moved back if any move fails; only
-    # then is that folder deleted. The tree walk skips a dot-folder, so a leftover is never read as a record.
-    holding = root / RECORDS_FOLDER / f".removing-{os.getpid()}"
+def discard(records: Path, paths: list[Path]) -> None:
+    # All or nothing: each path is moved into one hidden folder of the records folder first, and moved back if any move
+    # fails; only then is that folder deleted. The tree walk skips a dot-folder, so a leftover is not read as a record.
+    holding = records / f".removing-{os.getpid()}"
     holding.mkdir()
     moved: list[tuple[Path, Path]] = []
     try:

@@ -2,9 +2,9 @@ import json
 import os
 from pathlib import Path
 
-from blueprint.cli.args import Usage, parse
-from blueprint.cli.command import Command
-from blueprint.cli.reply import ErrorCode, RefusalError
+from blueprint.shared.args import Usage, parse
+from blueprint.shared.command import Command
+from blueprint.shared.reply import ErrorCode, RefusalError
 
 PLUGIN_MANIFEST = Path(__file__).resolve().parents[3] / ".claude-plugin" / "plugin.json"
 # A release run as a package, for a repository that pins it (bin/blueprint), has no manifest beside it: the launcher

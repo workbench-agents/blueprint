@@ -1,8 +1,8 @@
-from blueprint.cli.args import Usage, parse
-from blueprint.cli.command import Command
-from blueprint.cli.reply import ErrorCode, RefusalError
 from blueprint.repo import pin
 from blueprint.shared import repo
+from blueprint.shared.args import Usage, parse
+from blueprint.shared.command import Command
+from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.status.commands import version
 
 SETUP = Usage("blueprint repo setup")

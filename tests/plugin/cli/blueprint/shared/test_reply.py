@@ -2,8 +2,8 @@ import math
 
 import pytest
 
-from blueprint.cli.command import Command
-from blueprint.cli.reply import ErrorCode, Partial, RefusalError, Status
+from blueprint.shared.command import Command
+from blueprint.shared.reply import ErrorCode, Partial, RefusalError, Status
 from tests.plugin.cli.blueprint.support import FAILURE_KEYS, register, run
 
 

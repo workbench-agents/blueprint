@@ -1,7 +1,7 @@
-from blueprint.cli.args import Usage, parse
-from blueprint.cli.command import Command
 from blueprint.record.commands import created
 from blueprint.shared import repo
+from blueprint.shared.args import Usage, parse
+from blueprint.shared.command import Command
 from blueprint.tree.store import TREE_INIT
 
 INIT = Usage(f"{TREE_INIT}, with the top record as JSON on standard input")

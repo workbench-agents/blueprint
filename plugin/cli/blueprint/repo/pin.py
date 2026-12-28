@@ -4,7 +4,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from blueprint.cli.reply import ErrorCode, RefusalError
+from blueprint.shared.reply import ErrorCode, RefusalError
 
 # One file for the workbench's tools, a section each: Blueprint reads and writes [blueprint] and ignores the rest.
 PIN_FILE = ".workbench.toml"

@@ -3,7 +3,7 @@ import sys
 
 from pydantic import BaseModel, ValidationError
 
-from blueprint.cli.reply import ErrorCode, RefusalError, field_errors
+from blueprint.shared.reply import ErrorCode, RefusalError, field_errors
 
 
 def read_input(schema_command: str) -> object:
