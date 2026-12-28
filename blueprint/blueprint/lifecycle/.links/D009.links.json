@@ -17,15 +17,7 @@
       "fingerprint": "73ea9a8129151dc9"
     }
   ],
-  "proofs": [
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 116,
-      "end": 123,
-      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: It fails while an implemented or verified unit is stale",
-      "fingerprint": "4d8113df1eb8d209"
-    }
-  ],
+  "proofs": [],
   "references": {
     "links:D020": "d415cb177a2e815b"
   }

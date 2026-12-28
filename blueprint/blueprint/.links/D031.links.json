@@ -18,10 +18,10 @@
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "start": 100,
-      "end": 108,
+      "start": 102,
+      "end": 110,
       "name": "not_a_system: the top record of a branch is of type system",
-      "fingerprint": "5af40f35aa6d04ea"
+      "fingerprint": "c438361be74a627a"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
@@ -35,9 +35,9 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
       "start": 80,
-      "end": 86,
+      "end": 87,
       "name": "test_under_has_to_name_a_system: the top record of a branch is of type system",
-      "fingerprint": "022c5f573ec6c8d1"
+      "fingerprint": "7adcf7a3fd155793"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",

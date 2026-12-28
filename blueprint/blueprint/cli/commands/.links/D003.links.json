@@ -31,13 +31,6 @@
       "end": 48,
       "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: The check of a pull request calls the commands through the launcher",
       "fingerprint": "fcecf97e0dd6de7f"
-    },
-    {
-      "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 471,
-      "end": 496,
-      "name": "test_claude_code_puts_the_plugin_bin_folder_on_the_path: Skills call the commands through the launcher on the path",
-      "fingerprint": "4a4c940adde5b5fd"
     }
   ],
   "references": {}
