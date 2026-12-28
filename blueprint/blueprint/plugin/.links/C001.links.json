@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/bin/blueprint",
+      "start": 38,
+      "end": 52,
+      "name": "the CLI reads the pin and compares it",
+      "fingerprint": "ef07cc7f7d74fc3b"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "start": 77,
+      "end": 80,
+      "name": "the CLI runs the pinned release",
+      "fingerprint": "12d7e13ab8e88242"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 10,
+      "end": 10,
+      "name": "a hook runs from the installed plugin's folder",
+      "fingerprint": "95d6fcc6dd4f9c8a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 238,
+      "end": 244,
+      "name": "test_a_pin_to_another_release_runs_that_release",
+      "fingerprint": "7f8b99e6fe9c97f9"
+    }
+  ],
   "references": {}
 }

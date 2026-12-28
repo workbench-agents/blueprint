@@ -1,7 +1,114 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 11,
+      "end": 11,
+      "name": "decisions and constraints are linked",
+      "fingerprint": "f6ca90894aaa12e7"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 92,
+      "end": 101,
+      "name": "links file: all of the implementation",
+      "fingerprint": "f933b4ad4506e9e7"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 139,
+      "end": 147,
+      "name": "the joined view of a links file",
+      "fingerprint": "f9b20ea0eb3975ec"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "start": 20,
+      "end": 21,
+      "name": "one links file per unit",
+      "fingerprint": "840c8ffdd6d98b62"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 170,
+      "end": 174,
+      "name": "show --links joins the two",
+      "fingerprint": "3426cf52ebf082d8"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 228,
+      "end": 238,
+      "name": "a missing links file is an issue",
+      "fingerprint": "45d5df000d42aa6d"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 154,
+      "end": 164,
+      "name": "component units get their own file",
+      "fingerprint": "b7331a815e8b1886"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 316,
+      "end": 327,
+      "name": "the CLI writes the links file",
+      "fingerprint": "a7dfafa1b6fe212f"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 78,
+      "end": 97,
+      "name": "unit file: design fields only",
+      "fingerprint": "b90b90b8a1e870a8"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 117,
+      "end": 118,
+      "name": "unit file: id beside the design",
+      "fingerprint": "a25e2c41415c9921"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 304,
+      "end": 310,
+      "name": "test_show_with_links_returns_the_state_code_and_tests_of_each_unit_that_has_links",
+      "fingerprint": "e87e22d120e2be26"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 404,
+      "end": 415,
+      "name": "test_a_decision_or_constraint_without_its_links_file_is_an_issue",
+      "fingerprint": "f7d720b070634d3e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 598,
+      "end": 605,
+      "name": "test_a_created_decision_or_constraint_of_a_component_gets_a_planned_links_file_and_a_rejection_none",
+      "fingerprint": "4b6436f11d2cdf7d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 868,
+      "end": 913,
+      "name": "test_link_marks_the_unit_implemented_with_its_revision_fingerprints_and_cited_revisions",
+      "fingerprint": "58e65b74ebd26012"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "start": 77,
+      "end": 88,
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds",
+      "fingerprint": "20fc979487279bed"
+    }
+  ],
   "references": {}
 }
