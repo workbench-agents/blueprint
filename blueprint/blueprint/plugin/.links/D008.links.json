@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
-      "start": 30,
-      "end": 95,
+      "start": 31,
+      "end": 92,
       "name": "the pinned release",
-      "fingerprint": "3ce50c4b1b7c43e8"
+      "fingerprint": "121cb10965761b69"
     },
     {
       "file": "plugin/lib/pin.sh",

@@ -19,23 +19,23 @@
     {
       "file": "plugin/hooks/records-note.sh",
       "start": 1,
-      "end": 22,
+      "end": 14,
       "name": "records-note.sh",
-      "fingerprint": "f230ed162a730191"
+      "fingerprint": "721a3929dd387529"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_hooks.py",
-      "start": 65,
-      "end": 67,
+      "start": 70,
+      "end": 72,
       "name": "test_the_records_note_runs_when_a_session_starts_and_after_a_compaction",
       "fingerprint": "bbb33fe3af963e37"
     },
     {
       "file": "tests/plugin/hooks/test_hooks.py",
-      "start": 99,
-      "end": 110,
+      "start": 95,
+      "end": 106,
       "name": "test_each_subagent_is_told_that_records_change_only_through_the_cli",
       "fingerprint": "0f34b3fe37180833"
     },

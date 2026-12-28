@@ -10,8 +10,9 @@ while [ -L "$self" ]; do
 done
 root=$(CDPATH= cd -- "$(dirname -- "$self")/.." && pwd)
 
-# A JSON string's text: backslashes, quotes and tabs escaped, and lines joined with \n, as a path may hold any.
-json() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g; s/	/\\t/g' | awk 'NR > 1 { printf "\\n" } { printf "%s", $0 }'; }
+. "$root/lib/common.sh"
+. "$root/lib/pin.sh"
+
 refuse() {
   printf '{"status": "failed", "error": "environment", "message": "%s", "hint": "%s", "next": []}\n' \
     "$(json "$1")" "$(json "$2")"
@@ -33,14 +34,10 @@ command -v uv >/dev/null 2>&1 ||
 # runs that release's CLI, as a package uvx installs from the commit of its tag, so a repository runs the release it
 # pins whatever plugin is installed. With no pin, a pin to this release, or BLUEPRINT_RELEASE=bundled (CI), the CLI
 # here runs; so does it in the checkout this launcher is part of, Blueprint's own, whose code is the one under work.
-. "$root/lib/pin.sh"
 SOURCE_URL=https://github.com/workbench-agents/blueprint
 cache=$(cache_dir blueprint)
 pin=
-top=$(pwd -P 2>/dev/null) || top=
-while [ -n "$top" ] && [ ! -e "$top/.git" ]; do
-  [ "$top" = / ] && top= || top=$(dirname -- "$top")
-done
+top=$(repo_root) || top=
 if [ "${BLUEPRINT_RELEASE-}" != bundled ] && [ -n "$top" ] && [ -f "$top/$SETTINGS" ] &&
   [ "$(cd "$top/plugin" 2>/dev/null && pwd -P)" != "$(cd "$root" && pwd -P)" ]; then
   text=$({ cat "$top/$SETTINGS"; } 2>/dev/null) ||
@@ -51,7 +48,7 @@ if [ "${BLUEPRINT_RELEASE-}" != bundled ] && [ -n "$top" ] && [ -f "$top/$SETTIN
       "Tell the user: below the line [blueprint] it needs a line that starts version = \"1.2.3\", just so, with the release this repository uses."
   fi
 fi
-own=$(sed -n 's/^[[:space:]]*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$root/.claude-plugin/plugin.json" | head -n 1)
+own=$(own_version "$root")
 if [ -n "$pin" ] && [ "$pin" != "$own" ]; then
   # The variables that tie git to a repository (a git hook sets GIT_DIR and GIT_INDEX_FILE) would point uv's own git,
   # and this lookup, at the user's repository. The user's git config (GIT_CONFIG_*) is kept: a proxy or a URL rewrite

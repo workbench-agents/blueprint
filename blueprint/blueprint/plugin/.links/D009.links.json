@@ -12,9 +12,9 @@
     {
       "file": "plugin/hooks/release-note.sh",
       "start": 1,
-      "end": 67,
+      "end": 62,
       "name": "release-note.sh",
-      "fingerprint": "9980c73c06bae9b4"
+      "fingerprint": "66ba184fa0ef6f0a"
     }
   ],
   "proofs": [

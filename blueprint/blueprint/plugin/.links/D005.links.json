@@ -4,24 +4,24 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 27,
-      "end": 37,
+      "start": 29,
+      "end": 39,
       "name": "the requirements hook",
       "fingerprint": "e61b4757a779dcb7"
     },
     {
       "file": "plugin/hooks/requirements.sh",
       "start": 1,
-      "end": 24,
+      "end": 23,
       "name": "requirements.sh",
-      "fingerprint": "3e14b3124ac83dde"
+      "fingerprint": "a4bc988748c8c1fb"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_hooks.py",
-      "start": 75,
-      "end": 79,
+      "start": 81,
+      "end": 85,
       "name": "test_the_requirements_check_runs_when_a_session_starts_but_not_after_a_compaction",
       "fingerprint": "87c2795d6739708d"
     },

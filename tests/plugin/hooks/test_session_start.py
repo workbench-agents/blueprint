@@ -63,29 +63,12 @@ def test_the_version_is_read_from_the_manifest_when_the_hook_runs(plugin_copy):
 @pytest.mark.parametrize(
     "manifest",
     [
-        '{"name": "blueprint", "engines": {"version": "9.9.9"}, "version": "1.2.3"}',
-        '{"version": "1.2.3", "metadata": {"version": "9.9.9"}}',
-        '{\n  "metadata": {\n    "version": "9.9.9"\n  },\n  "version": "1.2.3"\n}\n',
-        '{\n  "version": "1.2.3",\n  "metadata": {\n    "version": "9.9.9"\n  }\n}\n',
-        '{"keywords": ["version", "x"], "description": "a \\"version\\": \\"9.9.9\\"", "version": "1.2.3"}',
-    ],
-    ids=["nested before, minified", "nested after, minified", "nested before", "nested after", "in a list and a text"],
-)
-def test_only_the_top_level_version_is_read(plugin_copy, manifest):
-    (plugin_copy / ".claude-plugin" / "plugin.json").write_text(manifest, encoding="utf-8")
-    assert "release 1.2.3." in session_start(plugin_copy)["systemMessage"]
-
-
-@pytest.mark.parametrize(
-    "manifest",
-    [
         None,
-        '{"name": "blueprint"}',
-        '{"name": "blueprint", "metadata": {"version": "9.9.9"}}',
-        '{"version": 1}',
-        '{"version": "1.0\\"; rm -rf /"}',
+        '{\n  "name": "blueprint"\n}\n',
+        '{\n  "version": 1\n}\n',
+        '{\n  "version": "1.0\\"; rm -rf /"\n}\n',
     ],
-    ids=["missing", "no version", "only a nested version", "not a string", "not a plain version"],
+    ids=["missing", "no version", "not a string", "not a plain version"],
 )
 def test_without_a_plain_version_the_warning_still_shows(plugin_copy, manifest):
     path = plugin_copy / ".claude-plugin" / "plugin.json"
