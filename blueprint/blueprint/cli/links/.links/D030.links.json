@@ -11,10 +11,10 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 321,
-      "end": 327,
+      "start": 316,
+      "end": 321,
       "name": "link: implemented",
-      "fingerprint": "79bc53ef706a1534"
+      "fingerprint": "32823642619a7c7a"
     }
   ],
   "proofs": [
