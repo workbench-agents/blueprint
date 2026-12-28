@@ -5,9 +5,9 @@
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 129,
-      "end": 163,
+      "end": 165,
       "name": "checked",
-      "fingerprint": "72a2293db8e7d0af"
+      "fingerprint": "feeca1eb83513389"
     }
   ],
   "proofs": [
@@ -34,8 +34,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 161,
-      "end": 170,
+      "start": 172,
+      "end": 181,
       "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
       "fingerprint": "046729cf60aa6e49"
     }

@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 45,
-      "end": 57,
+      "start": 46,
+      "end": 58,
       "name": "test_the_kinds_of_issue_are_the_fixed_list",
       "fingerprint": "318d42dc99175300"
     }

@@ -12,9 +12,9 @@
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "start": 228,
-      "end": 256,
+      "end": 258,
       "name": "links_issues",
-      "fingerprint": "81c68cdc616e57e0"
+      "fingerprint": "9dee47363b91c306"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
@@ -27,10 +27,10 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 430,
-      "end": 444,
-      "name": "test_a_unit_of_a_system_needs_no_links_file_and_may_have_one_that_fits",
-      "fingerprint": "ea7731efcb5e7759"
+      "start": 433,
+      "end": 451,
+      "name": "test_a_unit_of_a_system_has_a_links_file_only_once_it_is_linked",
+      "fingerprint": "ebfa08df9ea4d6b0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",

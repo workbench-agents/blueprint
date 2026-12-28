@@ -1,13 +1,13 @@
 {
   "state": "implemented",
-  "wording": "064694d1c4f514fc",
+  "wording": "1310f3823ed13e04",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 152,
-      "end": 162,
+      "start": 153,
+      "end": 164,
       "name": "compared with the wording kept",
-      "fingerprint": "ea0e687ee4cc61ae"
+      "fingerprint": "6d923989d948ab03"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",

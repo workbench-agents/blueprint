@@ -27,15 +27,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 185,
-      "end": 198,
+      "start": 196,
+      "end": 209,
       "name": "test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are_checked",
       "fingerprint": "9c30d4def6afbd7d"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 201,
-      "end": 206,
+      "start": 212,
+      "end": 217,
       "name": "test_a_faulty_links_file_of_a_systems_unit_is_named_and_not_counted_as_planned",
       "fingerprint": "115544bf8ad839b5"
     },

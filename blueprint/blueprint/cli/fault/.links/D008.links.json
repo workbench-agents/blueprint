@@ -27,8 +27,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 229,
-      "end": 233,
+      "start": 230,
+      "end": 234,
       "name": "test_of_may_name_a_unit_whose_file_is_faulty",
       "fingerprint": "2e3529c21bf8047c"
     },

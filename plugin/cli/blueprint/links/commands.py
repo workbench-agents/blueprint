@@ -38,6 +38,7 @@ def report(root: Path) -> dict[str, object] | Partial:
     wordings: dict[str, str] = {}
     owners: set[str] = set()
     linked: dict[str, tuple[LinksFile, str]] = {}
+    cites: dict[str, set[str]] = {}
     planned: list[str] = []
     faulty: dict[str, dict[str, object]] = {}
     repairs: set[Repair] = set()
@@ -70,17 +71,21 @@ def report(root: Path) -> dict[str, object] | Partial:
                     planned.append(f"{short_name}:{number}")
             for number, unit_links in sound.items():
                 if unit_links.state is UnitState.PLANNED:
-                    planned.append(f"{short_name}:{number}")
+                    if not system:
+                        planned.append(f"{short_name}:{number}")
                 else:
                     path = links.links_file(folder, number).relative_to(root).as_posix()
                     linked[f"{short_name}:{number}"] = (unit_links, path)
+                    cites[f"{short_name}:{number}"] = citations.in_file(unit_file(folder, number), short_name)
         changes = cache(lambda base: history.changes(root, base))
         stale = []
         dirty = cache(lambda: history.dirty(root))
         moved = []
         cited = cache(lambda: citations.citing(root))
         for name, (kept, path) in linked.items():
-            shown = checked(Elsewhere(root, *searched(root, path, changes)), name, kept, wordings, set(faulty))
+            shown = checked(
+                Elsewhere(root, *searched(root, path, changes)), name, kept, cites[name], wordings, set(faulty)
+            )
             if shown["reasons"]:
                 why = impact(name, reasons_of(shown), cited(), owners)
                 shown |= {"impact": {"level": "high" if why else "low", "because": [found.value for found in why]}}

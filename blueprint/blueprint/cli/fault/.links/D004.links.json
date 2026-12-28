@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 60,
-      "end": 74,
+      "start": 61,
+      "end": 75,
       "name": "test_a_faulty_unit_covers_no_topic_and_no_section_when_shown_and_when_validated",
       "fingerprint": "31ccc5dee3e3ad66"
     }

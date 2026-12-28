@@ -122,6 +122,17 @@ def test_a_new_why_or_another_place_in_the_outline_leaves_the_unit_intact(linked
     assert stale(cli) == {}
 
 
+@pytest.mark.parametrize(("before", "after"), [("Plain.", "As [[D002]] says."), ("As [[D002]] says.", "Plain.")])
+def test_a_why_that_cites_another_unit_than_before_makes_its_unit_stale(linked, cli, before, after):
+    # Else a unit cited since would be reworded unseen, and one no longer cited would still count.
+    for why in (before, after):
+        assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"why": why})[0] == 0
+        if why == before:
+            assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+            assert stale(cli) == {}
+    assert stale(cli)["auth:D001"]["reasons"] == ["unit_revised"]
+
+
 def test_a_reworded_cited_unit_makes_the_unit_stale(linked, cli):
     cites = UNIT | {"statement": "As [[D002]] says."}
     assert cli("unit", "revise", "auth", "--unit", "D001", stdin=cites)[0] == 0

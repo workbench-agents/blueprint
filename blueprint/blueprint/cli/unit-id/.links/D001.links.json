@@ -5,9 +5,9 @@
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "start": 12,
-      "end": 15,
+      "end": 38,
       "name": "Kind, the number and id patterns, unit_id",
-      "fingerprint": "9b033122716ee37f"
+      "fingerprint": "1e6fa81439b35b1d"
     }
   ],
   "proofs": [
