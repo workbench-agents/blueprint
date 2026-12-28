@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from blueprint.cli.reply import RefusalError
 from blueprint.repo import pin as pin_file
 
 BIN = Path(__file__).parents[3] / "plugin" / "bin"
@@ -247,8 +248,7 @@ def test_a_pin_to_another_release_runs_that_release(tmp_path, source):
     "text",
     [
         '[blueprint]\nversion = "9.9.9"\n[caliper]\nversion = "1.0.0"\n[level]\nversion = "2.0.0"\n',
-        '# """\n[level]\nnote = """\n[blueprint]\nversion = "1.0.0"\n"""\n[blueprint]\nversion = "9.9.9"\n',
-        '[caliper]\nversion = "1.0.0"\n[caliper.release]\nversion = "3.0.0"\n["blueprint"]\nversion = \'9.9.9\'\n',
+        '[caliper]\nversion = "1.0.0"\n[caliper.release]\nversion = "3.0.0"\n[blueprint]\nversion = "9.9.9"\n',
     ],
 )
 def test_the_pin_is_blueprints_own_among_the_other_tools_sections(tmp_path, source, text):
@@ -257,53 +257,69 @@ def test_the_pin_is_blueprints_own_among_the_other_tools_sections(tmp_path, sour
     assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
 
 
-# What the shell and the Python read of the same text: the pin, or None for no section, or for one Python refuses.
-READ_ALIKE = {
-    "a comment that ends with quotes": (
-        '[other]\nversion = "8.8.8"  # see """\n[blueprint]\nversion = "9.9.9"\n',
-        "9.9.9",
-    ),
-    "quotes in a literal string": ('[other]\nx = \'say """hi\'\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
-    "quotes in a basic string": ('[other]\nx = "it\'\'\'s # \\" ["\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
-    "the other quotes in a long string": ('[other]\nx = """\n\'\'\'\n"""\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
-    "an escaped quote in a long string": ('[other]\nx = """a \\""" b"""\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
-    "a long string that ends in a quote": (
-        '[other]\nx = ["""a"""", 1] # "[\n[blueprint]\nversion = "9.9.9"\n',
-        "9.9.9",
-    ),
-    "a literal one that ends in two": ("[other]\nx = ['''a''''', 1]\n[blueprint]\nversion = \"9.9.9\"\n", "9.9.9"),
-    "a backslash after a long string": ('[other]\nx = ["""a""", \'c:\\\']\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
-    "a header in a long string": ("[other]\nx = '''\n[blueprint]\nversion = \"8.8.8\"\n'''\n", None),
-    "a header in an array": ('[other]\nx = [\n["blueprint"]\n]\nversion = "8.8.8"\n', None),
-    "a header in an array, then one": (
-        '[other]\nx = [ # [\n["blueprint"],\n]\n[blueprint]\nversion = "9.9.9"\n',
-        "9.9.9",
-    ),
-    "an array of tables before it": ('[[other]]\nx = [[1], [2]]\n[blueprint]\nversion = "9.9.9"\n', "9.9.9"),
-    "a version in a comment": ('[blueprint]\n# version = "8.8.8"\nversion = "9.9.9"  # "8.8.8"\n', "9.9.9"),
-}
 PIN = BIN.parent / "lib" / "pin.sh"
 
 
-@pytest.mark.parametrize(("text", "pin"), READ_ALIKE.values(), ids=READ_ALIKE.keys())
-def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str, pin: str | None):
+def read_by_the_shell(path: Path) -> list[str]:
+    script = f'. "{PIN}"; pin_of blueprint <"$1"; has_section blueprint <"$1" && echo section'
+    return subprocess.run(["sh", "-c", script, "sh", path], capture_output=True, text=True, check=False).stdout.split()
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '[other]\nx = \'say """hi\'  # see """\n[blueprint]\nversion = "9.9.9"\n',
+        '[other]\nx = """\na [blueprint] b\n"""\n[blueprint]\nversion = "9.9.9"\n',
+        '[other]\nx = [\n["blueprint"],\n]\nversion = "8.8.8"\n[blueprint]\nversion = "9.9.9"\n',
+        '[[other]]\nx = [[1], [2]]\n[blueprint]\nversion = "9.9.9"\n',
+        '[blueprint]\n# version = "8.8.8"\nversion = "9.9.9"  # "8.8.8"\n',
+        '  [blueprint]\nversion = "9.9.9"\n',
+    ],
+)
+def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str) -> None:
     path = tmp_path / ".workbench.toml"
     path.write_text(text)
 
-    script = f'. "{PIN}"; pin_of <"$1"; has_section <"$1" && echo section'
-    told = subprocess.run(["sh", "-c", script, "sh", path], capture_output=True, text=True, check=False).stdout.split()
-
-    assert told == ([] if pin is None else [pin, "section"])
-    assert pin_file.read(path) == pin
+    assert read_by_the_shell(path) == ["9.9.9", "section"]
+    assert pin_file.read(path) == "9.9.9"
 
 
-def test_the_old_pin_file_is_not_read(tmp_path, source):
-    (tmp_path / "repo").mkdir()
-    (tmp_path / "repo" / ".blueprint.toml").write_text('[blueprint]\nversion = "9.9.9"\n')
+# TOML the shell reads otherwise, or not at all: the shell still finds the section, and Python refuses the file.
+@pytest.mark.parametrize(
+    ("text", "shell"),
+    [
+        ('["blueprint"]\nversion = "9.9.9"\n', None),
+        ('[ blueprint ]\nversion = "9.9.9"\n', None),
+        ("[blueprint]\nversion = '9.9.9'\n", None),
+        ('[blueprint]\nversion="9.9.9"\n', None),
+        ('[blueprint]\n  version = "9.9.9"\n', None),
+        ('[blueprint]# ours\nversion = "9.9.9"\n', None),
+        ('[other]\nx = """\n[blueprint]\nversion = "8.8.8"\n"""\n[blueprint]\nversion = "9.9.9"\n', "8.8.8"),
+    ],
+)
+def test_a_pin_in_a_form_the_shell_does_not_follow_is_refused(tmp_path: Path, text: str, shell: str | None) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text(text)
 
-    result = pinned(tmp_path, source, None)
+    assert read_by_the_shell(path) == [*([shell] if shell else []), "section"]
+    with pytest.raises(RefusalError, match="cannot be read as a Blueprint pin"):
+        pin_file.read(path)
 
-    assert json.loads(result.stdout)["version"] == OWN, result.stdout
+
+def test_a_pin_only_the_shell_reads_is_refused(tmp_path: Path) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text('[other]\nx = """\n[blueprint]\nversion = "8.8.8"\n"""\n')
+
+    assert read_by_the_shell(path) == ["8.8.8", "section"]
+    with pytest.raises(RefusalError, match="inside a string"):
+        pin_file.read(path)
+
+
+def test_a_list_that_names_the_tool_is_not_its_section(tmp_path: Path) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text('[other]\nx = [\n["blueprint"],\n]\nversion = "8.8.8"\n')
+
+    assert read_by_the_shell(path) == []
 
 
 def spy_on(tmp_path: Path, name: str, line: str) -> Path:
