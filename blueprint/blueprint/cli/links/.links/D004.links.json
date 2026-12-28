@@ -5,9 +5,9 @@
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 129,
-      "end": 165,
-      "name": "stale_unit",
-      "fingerprint": "c820ed46d651f869"
+      "end": 163,
+      "name": "checked",
+      "fingerprint": "72a2293db8e7d0af"
     }
   ],
   "proofs": [

@@ -286,12 +286,11 @@ def test_a_unit_whose_fields_are_wrong_is_faulty_with_revise_as_its_repair(linke
     assert "A unit in `faulty` with repair `revise`" in reply["hint"]
 
 
-def test_a_symlink_in_place_of_an_anchored_file_is_not_read_through(linked, cli):
+def test_a_symlink_in_place_of_an_anchored_file_loses_the_anchor(linked, cli):
     (linked / "src" / "copy.py").write_text(LOGIN)
     (linked / "src" / "login.py").unlink()
     (linked / "src" / "login.py").symlink_to("copy.py")
-    # The lines count where they really are, once.
-    assert stale(cli) == {}
+    assert stale(cli)["auth:D001"]["reasons"] == ["anchor_lost"]
 
 
 def test_an_extra_argument_is_refused(linked, cli):
@@ -354,56 +353,103 @@ def test_a_renamed_and_shifted_anchor_is_followed(linked, cli):
 
 
 CHECK = "def check(user):\n    return True\n"
+LONG = "def login(user):\n    found = check(user)\n    return found\n"
+LONG_LINK = {"anchors": [{"file": "src/login.py", "start": 1, "end": 3}], "proofs": LINK["proofs"]}
 
 
-def split(repo: Path) -> None:
-    # login moves out of login.py into a file of its own, as it was, and login.py stays.
+@pytest.fixture
+def long(linked, cli) -> Path:
+    # login takes three lines, the fewest that are looked for in other files.
+    (linked / "src" / "login.py").write_text(f"{LONG}\n\n{CHECK}")
+    commit(linked, "longer")
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LONG_LINK)[0] == 0
+    commit(linked, "link it")
+    return linked
+
+
+def split(repo: Path, to: str = "src/enter.py", *, committed: bool = True) -> None:
+    # login moves out of login.py as it was, and login.py stays.
     (repo / "src" / "login.py").write_text(CHECK)
-    (repo / "src" / "enter.py").write_text("import login\n\n\ndef login(user):\n    return check(user)\n")
+    (repo / to).write_text(f"import login\n\n\n{LONG}")
+    git(repo, "add", "-A")
+    if committed:
+        commit(repo, "split")
 
 
 @pytest.mark.parametrize("committed", [True, False])
-def test_lines_moved_to_another_file_as_they_were_leave_their_unit_intact(linked, cli, committed):
-    split(linked)
-    if committed:
-        commit(linked, "split")
-    assert stale(cli) == {}
+def test_lines_moved_to_another_file_as_they_were_leave_their_unit_intact_and_are_named(long, cli, committed):
+    split(long, committed=committed)
+    reply = check(cli)
+    assert reply["stale"] == []
+    [unit] = reply["moved"]
+    assert unit["unit"] == "auth:D001"
+    [anchor] = unit["places"]
+    assert (anchor["state"], anchor["now"]) == ("moved", {"file": "src/enter.py", "start": 4, "end": 6})
 
 
-def test_lines_moved_to_another_file_are_listed_there_when_their_unit_is_stale(linked, cli):
-    split(linked)
-    edit(linked, "tests/test_login.py", "'ann'", "'bob'")
-    commit(linked, "split")
+def test_a_renamed_file_is_named_among_the_moved_ones(linked, cli):
+    git(linked, "mv", "src/login.py", "src/signin.py")
+    reply = check(cli)
+    assert reply["stale"] == []
+    assert [unit["unit"] for unit in reply["moved"]] == ["auth:D001"]
 
-    unit = stale(cli)["auth:D001"]
 
-    assert unit["reasons"] == ["proof_changed"]
+def test_lines_moved_to_another_file_are_listed_there_when_their_unit_is_stale(long, cli):
+    split(long, committed=False)
+    edit(long, "tests/test_login.py", "'ann'", "'bob'")
+    commit(long, "split")
+
+    reply = check(cli)
+
+    [unit] = reply["stale"]
+    assert (unit["reasons"], reply["moved"]) == (["proof_changed"], [])
     [anchor] = [place for place in unit["places"] if place["kind"] == "anchor"]
-    assert (anchor["state"], anchor["now"]) == ("moved", {"file": "src/enter.py", "start": 4, "end": 5})
+    assert (anchor["state"], anchor["now"]) == ("moved", {"file": "src/enter.py", "start": 4, "end": 6})
 
 
-def test_lines_moved_to_two_files_are_not_guessed_at(linked, cli):
-    split(linked)
-    (linked / "src" / "again.py").write_text((linked / "src" / "enter.py").read_text())
-    commit(linked, "split twice")
+def test_lines_moved_and_edited_make_their_unit_stale(long, cli):
+    split(long)
+    edit(long, "src/enter.py", "return found", "return not found")
+    commit(long, "edit")
     assert stale(cli)["auth:D001"]["reasons"] == ["anchor_changed"]
 
 
-def test_lines_moved_and_edited_make_their_unit_stale(linked, cli):
-    split(linked)
-    edit(linked, "src/enter.py", "return check(user)", "return not check(user)")
-    commit(linked, "split")
+@pytest.mark.parametrize("again", ["src/again.py", "src/enter.py"])
+def test_lines_that_now_stand_twice_are_not_guessed_at(long, cli, again):
+    split(long)
+    with (long / again).open("a") as file:
+        file.write(LONG)
+    commit(long, "twice")
     assert stale(cli)["auth:D001"]["reasons"] == ["anchor_changed"]
 
 
-def test_a_copy_that_stood_elsewhere_before_is_not_taken_for_the_moved_lines(linked, cli):
-    # Only a file changed since the unit was linked is looked in.
-    (linked / "src" / "old.py").write_text("def login(user):\n    return check(user)\n")
-    commit(linked, "a copy")
-    cli("unit", "link", "auth", "--unit", "D001", stdin=LINK | {"proofs": []})
-    commit(linked, "link again")
-    (linked / "src" / "login.py").write_text(CHECK)
-    commit(linked, "delete it")
+def test_a_copy_that_stood_there_before_is_not_where_the_lines_went(long, cli):
+    # Its file changed since the unit was linked, though not by taking the lines in.
+    (long / "src" / "old.py").write_text(LONG)
+    commit(long, "a copy")
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LONG_LINK | {"proofs": []})[0] == 0
+    commit(long, "link again")
+    (long / "src" / "old.py").write_text(f"# old\n{LONG}")
+    edit(long, "src/login.py", "return found", "return None")
+    commit(long, "edit")
+    assert stale(cli)["auth:D001"]["reasons"] == ["anchor_changed"]
+
+
+@pytest.mark.parametrize("copy", ["NOTES.md", "src/untracked.py"])
+def test_a_copy_in_another_kind_of_file_or_one_git_does_not_hold_is_not_where_the_lines_went(long, cli, copy):
+    if copy == "NOTES.md":
+        (long / copy).write_text(LONG)
+    edit(long, "src/login.py", "return found", "return None")
+    commit(long, "edit")
+    if copy != "NOTES.md":
+        (long / copy).write_text(LONG)
+    assert stale(cli)["auth:D001"]["reasons"] == ["anchor_changed"]
+
+
+def test_a_place_of_two_lines_is_not_looked_for_in_other_files(linked, cli):
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    (linked / "src" / "enter.py").write_text("def login(user):\n    return check(user)\n")
+    commit(linked, "by chance")
     assert stale(cli)["auth:D001"]["reasons"] == ["anchor_changed"]
 
 
@@ -509,6 +555,18 @@ def test_a_shallow_clone_is_refused_only_when_a_file_must_be_found_in_history(li
     assert check(cli)["stale"] == []
 
 
+def test_a_shallow_clone_is_refused_when_lines_must_be_looked_for_in_the_files_that_changed(
+    long, tmp_path, cli, monkeypatch
+):
+    edit(long, "src/login.py", "return found", "return None")
+    commit(long, "edit")
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{long}", str(clone)], check=True)
+    monkeypatch.chdir(clone)
+    code, reply = cli("links", "check")
+    assert (code, reply["error"]) == (1, "environment")
+
+
 def test_a_repository_with_no_commit_checks_against_the_working_tree(repo, cli):
     git(repo, "init", "-q")
     cli("tree", "init", stdin=AUTH)
@@ -535,9 +593,6 @@ def test_a_links_file_git_never_held_has_no_baseline(repo, cli):
         == 0
     )
     git(repo, "mv", "a.py", "b.py")
-    # With no commit to ask git for the new name from, the lines are found in the files not committed.
-    assert stale(cli) == {}
-    (repo / "b.py").write_text("y = 2\n")
     assert stale(cli)["auth:D001"]["reasons"] == ["anchor_lost"]
 
 
