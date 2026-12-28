@@ -168,9 +168,10 @@ def show(args: list[str]) -> dict[str, object] | Partial:
             shown["citations"] = citations.of_units(root, folder, asked)
     faulty_links = None
     if "links" in parsed.switches:
-        # A system's units have no links (links:D013), so its reply holds none; a faulty file makes it partial.
+        # Of a system's units, only those that were linked are shown (links:D042); a faulty file makes the reply
+        # partial.
         with repo.file_errors_refused():
-            found, faulty_links = ({}, {}) if SYSTEM in loaded.types else links.of_units(folder, asked)
+            found, faulty_links = links.of_units(folder, links.kept_for(folder, asked, SYSTEM in loaded.types))
         shown["links"] = {number: unit_links.shown() for number, unit_links in found.items()}
     # What a unit's file holds can be large, so it is returned only for a unit asked for by name; the outline is small.
     return answered(

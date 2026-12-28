@@ -1,7 +1,7 @@
 {
   "id": "D013.01",
-  "title": "Only decisions and constraints of component records have links files",
-  "statement": "Every decision and constraint of a component record has a links file, and every links file has its unit. A rejected approach and the units of a system record have none.",
-  "why": "A rejected approach has no code, and a system record's units are implemented by no code directly, only through its components ([[blueprint:D018]]).",
+  "title": "A component's decision or constraint always has a links file",
+  "statement": "Every decision and constraint of a component record has a links file, a system's only once it is linked ([[D042]]), and every links file has its unit. A rejected approach has none.",
+  "why": "A rejected approach has no code, and most units of a system record are carried out only through its components ([[blueprint:D018]]).",
   "topic": "data"
 }

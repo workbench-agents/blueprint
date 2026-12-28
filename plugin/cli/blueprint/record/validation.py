@@ -227,7 +227,7 @@ def stray_in_links(name: str) -> Issue:
 
 def links_issues(folder: Path, record: RecordFile, units: Units) -> list[Issue]:
     # Every decision and constraint of a component record has its links file, and every links file its unit
-    # (links:D013). A unit whose own file is faulty is repaired first, and its unit_file issue says how.
+    # (links:D013); a system's unit has one only when it was linked. A unit whose own file is faulty is repaired first, and its unit_file issue says how.
     system = SYSTEM in record.types
     kept = [number for number in links.links_numbers(folder) if number not in units.faulty]
     present = units.numbers
@@ -237,9 +237,7 @@ def links_issues(folder: Path, record: RecordFile, units: Units) -> list[Issue]:
         if not system and links.is_linked(number) and number not in kept
     ]
     for number in kept:
-        if system:
-            found.append(unwanted_links(number, "the record is a system, whose units no code implements"))
-        elif number not in present:
+        if number not in present:
             found.append(unwanted_links(number, f"the record has no unit {number}"))
         elif not links.is_linked(number):
             found.append(unwanted_links(number, f"{number} is a rejected approach, which no code implements"))
