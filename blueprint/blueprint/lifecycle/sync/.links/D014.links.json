@@ -3,20 +3,35 @@
   "wording": "fdc3bbaff974f7e3",
   "anchors": [
     {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 43,
-      "end": 44,
-      "name": "meant tells revise from conflict",
-      "fingerprint": "fbdfa38bb8378ab9"
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 74,
+      "end": 79,
+      "name": "meant: meant when the commit message, a rule, a doc, another unit or a changed test says so; meant: silence and a comment in the code do not",
+      "fingerprint": "536fa1c050e58214"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 173,
+      "end": 175,
+      "name": "verdict_of: this tells revise from conflict",
+      "fingerprint": "939f9a08f7c2723e"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 51,
-      "end": 51,
-      "name": "meant only when something besides the code says so",
-      "fingerprint": "fa033b2729d93f49"
+      "start": 29,
+      "end": 29,
+      "name": "meant when the commit message, a rule, a doc, another unit or a changed test says so; silence and a comment in the code do not",
+      "fingerprint": "51d9ab855ea0103b"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "start": 20,
+      "end": 35,
+      "name": "this tells revise from conflict",
+      "fingerprint": "3e8979691b82a580"
+    }
+  ],
   "references": {}
 }

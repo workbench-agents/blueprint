@@ -1,7 +1,65 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "wording": "1ebad3d5c1161df4",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 81,
+      "end": 121,
+      "name": "together, folders_of, prepared: every fault of every unit is told at once",
+      "fingerprint": "86a74795791b1979"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 174,
+      "end": 186,
+      "name": "write: a failed write names the units linked before it",
+      "fingerprint": "adbb688ef7caf01f"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 191,
+      "end": 191,
+      "name": "read on standard input: the judgement of one or more units goes in one JSON object on standard input",
+      "fingerprint": "2ef097b80d6d0b31"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 198,
+      "end": 203,
+      "name": "prepared before write: nothing is written when a unit cannot be linked as sent",
+      "fingerprint": "a2c997aa15b86cda"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 162,
+      "end": 168,
+      "name": "Judgements: the judgement of one or more units goes in one JSON object on standard input",
+      "fingerprint": "613d4ce977f56cfd"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 187,
+      "end": 191,
+      "name": "every fault of every unit is told at once",
+      "fingerprint": "2389bf0725ee9aca"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 194,
+      "end": 207,
+      "name": "a failed write names the units linked before it",
+      "fingerprint": "b248ea4952dbd865"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 217,
+      "end": 223,
+      "name": "the judgement of one or more units goes in one JSON object on standard input; every fault of every unit is told at once; nothing is written when a unit cannot be linked as sent",
+      "fingerprint": "18be5914669b975e"
+    }
+  ],
   "references": {}
 }

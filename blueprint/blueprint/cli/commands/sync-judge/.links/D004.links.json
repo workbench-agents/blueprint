@@ -1,7 +1,88 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "wording": "a036fb840ee88e7f",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 126,
+      "end": 135,
+      "name": "shown: each unit's verdict, action, confidence, impact and whether its links were written",
+      "fingerprint": "12aa4e6946704587"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 133,
+      "end": 134,
+      "name": "not_proven and not_anchored: the claims with no proof and those with no anchor",
+      "fingerprint": "403bfb055dd38f4f"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 136,
+      "end": 144,
+      "name": "unmet and proposal: the claims that differ or are not built, and the proposal",
+      "fingerprint": "16aabd7af5239228"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 156,
+      "end": 164,
+      "name": "table: table is the report's",
+      "fingerprint": "a03a391ef05561da"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 167,
+      "end": 171,
+      "name": "to_decide: to_decide names the units that wait, the most serious first",
+      "fingerprint": "ba65db2bf9d52ffb"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 50,
+      "end": 56,
+      "name": "each unit's verdict, action, confidence, impact and whether its links were written",
+      "fingerprint": "8412752cbc89d918"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 59,
+      "end": 64,
+      "name": "the claims with no proof and those with no anchor",
+      "fingerprint": "9160de1cea514137"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 81,
+      "end": 88,
+      "name": "the claims that differ or are not built, and the proposal",
+      "fingerprint": "ec663133b4d0d86c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 113,
+      "end": 123,
+      "name": "each unit's verdict, action, confidence, impact and whether its links were written",
+      "fingerprint": "3c20d94bbc514230"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 172,
+      "end": 184,
+      "name": "to_decide names the units that wait, the most serious first",
+      "fingerprint": "63a0d4eaf5aff6b8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 236,
+      "end": 244,
+      "name": "table is the report's",
+      "fingerprint": "769dea6c6d053acc"
+    }
+  ],
+  "references": {
+    "sync:D010": "c52ac6409d415307"
+  }
 }

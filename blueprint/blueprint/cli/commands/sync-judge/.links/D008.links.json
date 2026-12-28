@@ -1,7 +1,58 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "wording": "e71abf98ee5b58c2",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 99,
+      "end": 101,
+      "name": "fits_its_mark: places for a claim that does not hold are refused",
+      "fingerprint": "12b977043ae761a0"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 141,
+      "end": 143,
+      "name": "fits_its_verdict: a meant difference with no new wording is refused",
+      "fingerprint": "8d3e18bd8b79cd51"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 144,
+      "end": 146,
+      "name": "fits_its_verdict: new wording with no difference is refused",
+      "fingerprint": "0af66b30afa169aa"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 147,
+      "end": 149,
+      "name": "fits_its_verdict: a unit in step with no anchor is refused",
+      "fingerprint": "533e16296f0d572b"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 153,
+      "end": 159,
+      "name": "once: a unit judged twice is refused",
+      "fingerprint": "d88e3cf592a590f1"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 226,
+      "end": 229,
+      "name": "a unit judged twice is refused",
+      "fingerprint": "332e9cea42d36f75"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "start": 38,
+      "end": 57,
+      "name": "a meant difference with no new wording is refused; new wording with no difference is refused; a unit in step with no anchor is refused; places for a claim that does not hold are refused",
+      "fingerprint": "2d0115b5cabbeeb7"
+    }
+  ],
   "references": {}
 }

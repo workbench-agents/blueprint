@@ -1,7 +1,32 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "wording": "7a1ab1dad03ed0cb",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 181,
+      "end": 196,
+      "name": "places: each anchor and proof is named after the claim it was sent under; places: after both when two claims share it",
+      "fingerprint": "ce5d98bf9bac161c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 50,
+      "end": 56,
+      "name": "each anchor and proof is named after the claim it was sent under",
+      "fingerprint": "8412752cbc89d918"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "start": 60,
+      "end": 64,
+      "name": "each anchor and proof is named after the claim it was sent under; after both when two claims share it",
+      "fingerprint": "af3a6fc2e44853ec"
+    }
+  ],
+  "references": {
+    "sync:D016": "1b59ea1c35b7d19e"
+  }
 }

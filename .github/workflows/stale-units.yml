@@ -43,5 +43,5 @@ jobs:
             echo "::error::blueprint links check could not check every unit."
             jq 'del(.next, .stale, .planned, .records)' <<< "$reply" || true
           fi
-          echo "A unit that still holds is linked again with blueprint unit link; one that does not is revised, or the code is fixed."
+          echo "A unit that still holds is linked again with blueprint sync judge; one that does not is revised, or the code is fixed."
           exit 1

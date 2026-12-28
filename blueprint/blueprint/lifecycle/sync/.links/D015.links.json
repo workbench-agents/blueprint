@@ -1,22 +1,51 @@
 {
   "state": "implemented",
-  "wording": "1ba40685b515805a",
+  "wording": "7a91f5a839656f89",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 52,
+      "end": 67,
+      "name": "action_of: a claim with no proof does not hold back the link",
+      "fingerprint": "b55862a7e1bdd3b7"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 133,
+      "end": 133,
+      "name": "not_proven: a claim with no proof is reported",
+      "fingerprint": "8f04b4601e0e0970"
+    },
     {
       "file": "plugin/skills/sync/SKILL.md",
       "start": 28,
       "end": 28,
-      "name": "name the break; a word or stand-in test is none; no proof is reported",
-      "fingerprint": "f0314d677fa73b10"
+      "name": "names the break a test would catch before sending it as a proof; a test that only looks for a word or uses a stand-in is no proof",
+      "fingerprint": "34480ac4fabb6a18"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 81,
-      "end": 81,
-      "name": "the claims with no proof in the report",
-      "fingerprint": "501d6d8a8bf6a92c"
+      "start": 51,
+      "end": 51,
+      "name": "a claim with no proof is reported",
+      "fingerprint": "bbb5b9a8ad245cef"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 59,
+      "end": 64,
+      "name": "a claim with no proof is reported",
+      "fingerprint": "9160de1cea514137"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 148,
+      "end": 154,
+      "name": "a claim with no proof does not hold back the link",
+      "fingerprint": "cf557e36b157198e"
+    }
+  ],
   "references": {}
 }

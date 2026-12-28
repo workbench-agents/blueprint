@@ -3,20 +3,56 @@
   "wording": "52b159026cd174e8",
   "anchors": [
     {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 11,
-      "end": 11,
-      "name": "writes no wording of its own",
-      "fingerprint": "dfa75ba8ddd71ce4"
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 56,
+      "end": 57,
+      "name": "action_of: every revise verdict is raised with the user; action_of: only the verdict in step may be applied alone",
+      "fingerprint": "b20dbe374901f4df"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 70,
+      "end": 78,
+      "name": "check_approved: only the verdict in step may be applied alone",
+      "fingerprint": "69cb06d2be0c89a0"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 77,
-      "end": 77,
-      "name": "every revise is raised with the user",
-      "fingerprint": "bb24b8ba86920cb4"
+      "start": 11,
+      "end": 11,
+      "name": "sync applies no revision on its own",
+      "fingerprint": "3a0ddb4dcc2fa391"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 49,
+      "end": 49,
+      "name": "every revise verdict is raised with the user",
+      "fingerprint": "ce410807711023ae"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 55,
+      "end": 55,
+      "name": "sync applies no revision on its own",
+      "fingerprint": "080d892107033e4c"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 67,
+      "end": 78,
+      "name": "only the verdict in step may be applied alone",
+      "fingerprint": "839f65dd1e45d9e0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 126,
+      "end": 131,
+      "name": "only the verdict in step may be applied alone",
+      "fingerprint": "05ff20e360b1f48a"
+    }
+  ],
   "references": {}
 }

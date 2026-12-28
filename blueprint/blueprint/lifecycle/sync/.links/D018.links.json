@@ -3,27 +3,49 @@
   "wording": "e06da5bbfaf53952",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 56,
+      "end": 57,
+      "name": "action_of: a conflict is raised, not fixed",
+      "fingerprint": "b20dbe374901f4df"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 4,
+      "end": 4,
+      "name": "changes no code and no test",
+      "fingerprint": "23d1c4f28d7a888c"
+    },
+    {
       "file": "plugin/skills/sync/SKILL.md",
       "start": 11,
       "end": 11,
       "name": "changes no code and no test",
-      "fingerprint": "dfa75ba8ddd71ce4"
+      "fingerprint": "3a0ddb4dcc2fa391"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 76,
-      "end": 76,
-      "name": "a conflict is raised",
-      "fingerprint": "19a2b4c85513fda2"
+      "start": 49,
+      "end": 49,
+      "name": "a conflict is raised, not fixed",
+      "fingerprint": "ce410807711023ae"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 81,
-      "end": 81,
-      "name": "never breaks code to test a proof, but in a throwaway copy",
-      "fingerprint": "501d6d8a8bf6a92c"
+      "start": 51,
+      "end": 51,
+      "name": "never breaks code to test a proof, unless in a copy with a throwaway home",
+      "fingerprint": "bbb5b9a8ad245cef"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 67,
+      "end": 78,
+      "name": "a conflict is raised, not fixed",
+      "fingerprint": "839f65dd1e45d9e0"
+    }
+  ],
   "references": {}
 }
