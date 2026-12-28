@@ -28,7 +28,7 @@
       "start": 8,
       "end": 15,
       "name": "the reasons are the closed list of sync:D007",
-      "fingerprint": "2a625d4008e910db"
+      "fingerprint": "15a109b69d8ef959"
     },
     {
       "file": "plugin/cli/blueprint/links/impact.py",
@@ -70,21 +70,21 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "start": 37,
-      "end": 47,
+      "end": 49,
       "name": "the reasons are the closed list of sync:D007",
-      "fingerprint": "bf33ee6d5bc37f5c"
+      "fingerprint": "704e07004a44a183"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 104,
-      "end": 110,
+      "start": 106,
+      "end": 112,
       "name": "links check returns the impact of each stale unit, high or low",
       "fingerprint": "0ff30a86ea41e26c"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 113,
-      "end": 123,
+      "start": 115,
+      "end": 125,
       "name": "links check returns the impact of each stale unit, high or low; why high: cited or owns",
       "fingerprint": "3c20d94bbc514230"
     }

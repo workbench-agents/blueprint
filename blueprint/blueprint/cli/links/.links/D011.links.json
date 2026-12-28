@@ -19,21 +19,21 @@
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
       "start": 55,
-      "end": 66,
+      "end": 68,
       "name": "refuses an untracked file, missing lines or all-empty lines",
-      "fingerprint": "d811ce362c8eb30b"
+      "fingerprint": "4d263dfe3df4140d"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 80,
-      "end": 86,
+      "start": 82,
+      "end": 88,
       "name": "the CLI takes the fingerprints, sets state and wordings, writes the file",
       "fingerprint": "177e6e08f66afce1"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 89,
-      "end": 96,
+      "start": 91,
+      "end": 98,
       "name": "the CLI takes the fingerprints, sets state and wordings, writes the file",
       "fingerprint": "3226872550f7033b"
     }
@@ -48,15 +48,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1111,
-      "end": 1128,
+      "start": 1123,
+      "end": 1140,
       "name": "refuses an untracked file, missing lines or all-empty lines",
       "fingerprint": "43304c0a9ff6fc7f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1131,
-      "end": 1135,
+      "start": 1143,
+      "end": 1147,
       "name": "refuses an untracked file, missing lines or all-empty lines",
       "fingerprint": "65dcad686921ff62"
     }

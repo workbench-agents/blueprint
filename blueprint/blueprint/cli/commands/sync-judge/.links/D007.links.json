@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "start": 181,
-      "end": 196,
+      "start": 182,
+      "end": 197,
       "name": "places: each anchor and proof is named after the claim it was sent under; places: after both when two claims share it",
       "fingerprint": "ce5d98bf9bac161c"
     }
@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 50,
-      "end": 56,
+      "start": 52,
+      "end": 58,
       "name": "each anchor and proof is named after the claim it was sent under",
       "fingerprint": "8412752cbc89d918"
     },

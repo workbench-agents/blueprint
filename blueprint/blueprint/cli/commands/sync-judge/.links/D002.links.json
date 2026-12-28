@@ -21,9 +21,9 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "start": 37,
-      "end": 47,
+      "end": 49,
       "name": "sync schema returns the schema of what sync judge takes; and the lists of marks, confidence, verdicts, actions and high impact, each word with its meaning",
-      "fingerprint": "bf33ee6d5bc37f5c"
+      "fingerprint": "704e07004a44a183"
     }
   ],
   "references": {

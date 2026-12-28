@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 56,
-      "end": 57,
+      "start": 65,
+      "end": 68,
       "name": "action_of: a conflict is raised, not fixed",
-      "fingerprint": "b20dbe374901f4df"
+      "fingerprint": "9499eafbd3106b76"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
@@ -28,7 +28,7 @@
       "start": 49,
       "end": 49,
       "name": "a conflict is raised, not fixed",
-      "fingerprint": "ce410807711023ae"
+      "fingerprint": "6aa52e94d1664357"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
@@ -41,8 +41,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 67,
-      "end": 78,
+      "start": 69,
+      "end": 80,
       "name": "a conflict is raised, not fixed",
       "fingerprint": "839f65dd1e45d9e0"
     }

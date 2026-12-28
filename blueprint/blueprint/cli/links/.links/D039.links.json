@@ -12,14 +12,14 @@
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
       "start": 55,
-      "end": 66,
+      "end": 68,
       "name": "refuses old lines whose code moved in its file and names its lines now",
-      "fingerprint": "d811ce362c8eb30b"
+      "fingerprint": "4d263dfe3df4140d"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 69,
-      "end": 86,
+      "start": 71,
+      "end": 88,
       "name": "refuses old lines whose code moved in its file and names its lines now",
       "fingerprint": "87b04193a40aff22"
     }
@@ -35,49 +35,49 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
       "start": 966,
-      "end": 973,
+      "end": 975,
       "name": "refuses old lines whose code moved in its file and names its lines now",
-      "fingerprint": "f1b7065105b7d1ca"
+      "fingerprint": "00a97f09b2d3c414"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 980,
-      "end": 985,
+      "start": 992,
+      "end": 997,
       "name": "refuses old lines whose code moved in its file and names its lines now",
       "fingerprint": "8b63c8665eabe701"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 988,
-      "end": 999,
+      "start": 1000,
+      "end": 1011,
       "name": "refuses old lines whose code moved in its file and names its lines now",
       "fingerprint": "f242c6d7fab22a7f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1011,
-      "end": 1016,
+      "start": 1023,
+      "end": 1028,
       "name": "refuses old lines whose code moved in its file and names its lines now",
       "fingerprint": "acc7fbed0d66a115"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1019,
-      "end": 1022,
+      "start": 1031,
+      "end": 1034,
       "name": "takes old lines that now hold another place of that file and kind, under its own name",
       "fingerprint": "04254db7f47f7e4f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1025,
-      "end": 1043,
+      "start": 1037,
+      "end": 1055,
       "name": "refuses old lines whose code moved in its file and names its lines now",
       "fingerprint": "f46e7b81428ac465"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1046,
-      "end": 1050,
+      "start": 1058,
+      "end": 1062,
       "name": "takes old lines that now hold another place of that file and kind, under its own name",
       "fingerprint": "ef5236e737ce88c8"
     }

@@ -64,6 +64,7 @@ def test_each_claim_with_no_proof_or_no_anchor_is_named(linked, cli):
     [unit] = judge(cli, judged("auth:D002", absent, bare))["units"]
     assert unit["not_proven"] == ["nothing is logged", "login checks"]
     assert unit["not_anchored"] == ["nothing is logged"]
+    assert unit["action"] == "linked"
 
 
 @pytest.mark.parametrize(

@@ -11,15 +11,15 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 124,
-      "end": 145,
+      "start": 134,
+      "end": 155,
       "name": "shown: the CLI gives the verdict and the impact",
       "fingerprint": "d56989c67350512d"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "start": 171,
-      "end": 178,
+      "start": 172,
+      "end": 179,
       "name": "verdict_of: the CLI gives the verdict and the impact",
       "fingerprint": "9d500b30e7474029"
     },
@@ -83,22 +83,22 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 109,
-      "end": 116,
+      "start": 116,
+      "end": 123,
       "name": "finding what changed is the CLI's stale check, links check",
       "fingerprint": "4d8113df1eb8d209"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 136,
-      "end": 145,
+      "start": 143,
+      "end": 152,
       "name": "finding what changed is the CLI's stale check, links check",
       "fingerprint": "046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 113,
-      "end": 123,
+      "start": 115,
+      "end": 125,
       "name": "the CLI gives the verdict and the impact",
       "fingerprint": "3c20d94bbc514230"
     },

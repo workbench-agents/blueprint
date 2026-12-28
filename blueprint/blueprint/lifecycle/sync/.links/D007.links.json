@@ -7,7 +7,7 @@
       "start": 8,
       "end": 34,
       "name": "HighImpact and impact: high when a constraint, cited, owning, an anchor or proof lost, or a proof changed",
-      "fingerprint": "fe72690dfe868bd0"
+      "fingerprint": "a44c25e053a9eee3"
     },
     {
       "file": "plugin/cli/blueprint/links/impact.py",
@@ -27,8 +27,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 365,
-      "end": 373,
+      "start": 372,
+      "end": 380,
       "name": "lines moved to another file unchanged are neither lost nor changed",
       "fingerprint": "d03e1bfcc9fb879d"
     },

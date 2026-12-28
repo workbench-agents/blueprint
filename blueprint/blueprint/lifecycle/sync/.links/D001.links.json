@@ -7,21 +7,21 @@
       "start": 29,
       "end": 47,
       "name": "the merge gate: a pull request lands its code and the decisions it changes together",
-      "fingerprint": "e6b4a8390eaf2f7e"
+      "fingerprint": "73ea9a8129151dc9"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 52,
-      "end": 67,
+      "start": 63,
+      "end": 77,
       "name": "action_of: links it again, has its wording revised, or raises it with the user",
-      "fingerprint": "b55862a7e1bdd3b7"
+      "fingerprint": "fef5a3ba76771f27"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 189,
-      "end": 206,
+      "start": 199,
+      "end": 216,
       "name": "judge: links each planned unit to the code and tests that carry it out",
-      "fingerprint": "0f58ccceb1557345"
+      "fingerprint": "220961c818c470cb"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
@@ -49,7 +49,7 @@
       "start": 49,
       "end": 49,
       "name": "links it again, has its wording revised, or raises it with the user",
-      "fingerprint": "ce410807711023ae"
+      "fingerprint": "6aa52e94d1664357"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
@@ -62,22 +62,22 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 50,
-      "end": 56,
+      "start": 52,
+      "end": 58,
       "name": "links each planned unit to the code and tests that carry it out",
       "fingerprint": "8412752cbc89d918"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 67,
-      "end": 78,
+      "start": 69,
+      "end": 80,
       "name": "links it again, has its wording revised, or raises it with the user",
       "fingerprint": "839f65dd1e45d9e0"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 104,
-      "end": 110,
+      "start": 106,
+      "end": 112,
       "name": "links it again, has its wording revised, or raises it with the user",
       "fingerprint": "0ff30a86ea41e26c"
     }

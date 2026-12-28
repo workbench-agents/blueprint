@@ -5,9 +5,16 @@
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "start": 52,
-      "end": 67,
+      "end": 60,
+      "name": "or when its code only moved",
+      "fingerprint": "f9923e6107f69dbf"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 63,
+      "end": 77,
       "name": "action_of: a linked unit in step, stale or not, is linked again alone when highly sure and of low impact; action_of: or when its code only moved; action_of: it asks the user first otherwise; action_of: one never linked is linked without asking, unless the agent could not tell",
-      "fingerprint": "b55862a7e1bdd3b7"
+      "fingerprint": "fef5a3ba76771f27"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
@@ -20,57 +27,64 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 91,
-      "end": 96,
+      "start": 93,
+      "end": 98,
       "name": "one never linked is linked without asking, unless the agent could not tell",
       "fingerprint": "623d76d8f8e04606"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 104,
-      "end": 110,
+      "start": 106,
+      "end": 112,
       "name": "a linked unit in step, stale or not, is linked again alone when highly sure and of low impact",
       "fingerprint": "0ff30a86ea41e26c"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 113,
-      "end": 123,
+      "start": 115,
+      "end": 125,
       "name": "it asks the user first otherwise",
       "fingerprint": "3c20d94bbc514230"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 134,
-      "end": 138,
+      "start": 136,
+      "end": 140,
       "name": "a linked unit in step, stale or not, is linked again alone when highly sure and of low impact",
       "fingerprint": "5863d6195160f586"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 141,
-      "end": 145,
+      "start": 143,
+      "end": 147,
       "name": "it asks the user first otherwise",
       "fingerprint": "7f92f2c1ce1c3aa5"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 148,
-      "end": 154,
+      "start": 162,
+      "end": 173,
       "name": "or when its code only moved",
-      "fingerprint": "cf557e36b157198e"
+      "fingerprint": "34a23fccd010dff8"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 157,
-      "end": 163,
+      "start": 176,
+      "end": 178,
+      "name": "it asks the user first otherwise",
+      "fingerprint": "23634cf07b78286a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 181,
+      "end": 187,
       "name": "it asks the user first otherwise",
       "fingerprint": "6dc41c7c8d24f766"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 166,
-      "end": 169,
+      "start": 190,
+      "end": 193,
       "name": "it asks the user first otherwise",
       "fingerprint": "dbbeb0e7e68587c3"
     }

@@ -12,21 +12,21 @@
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "start": 67,
-      "end": 139,
+      "end": 147,
       "name": "links check computes for every linked unit whether it is stale and why",
-      "fingerprint": "eb905f3696db8b5a"
+      "fingerprint": "7629bbba3b333a74"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 202,
-      "end": 209,
+      "start": 210,
+      "end": 217,
       "name": "and each record's spread of states",
       "fingerprint": "083075b1a0de0e99"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 212,
-      "end": 220,
+      "start": 220,
+      "end": 228,
       "name": "links check computes for every linked unit whether it is stale and why",
       "fingerprint": "4f959cff2e75f8ad"
     }
@@ -41,8 +41,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 282,
-      "end": 284,
+      "start": 289,
+      "end": 291,
       "name": "links check computes for every linked unit whether it is stale and why",
       "fingerprint": "bb03a6f102e7908b"
     }

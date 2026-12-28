@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 156,
-      "end": 164,
+      "start": 166,
+      "end": 174,
       "name": "table: a table with each unit sync judged; table: its verdict, confidence, impact and a line of reasons",
       "fingerprint": "a03a391ef05561da"
     },
@@ -27,8 +27,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 236,
-      "end": 244,
+      "start": 272,
+      "end": 280,
       "name": "a table with each unit sync judged; its verdict, confidence, impact and a line of reasons",
       "fingerprint": "769dea6c6d053acc"
     }
