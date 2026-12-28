@@ -4,22 +4,22 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 8,
-      "end": 8,
+      "start": 10,
+      "end": 10,
       "name": "BUG_FORM",
       "fingerprint": "ddd9e7d794ffc5a8"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 27,
-      "end": 42,
+      "start": 41,
+      "end": 56,
       "name": "internal_error",
       "fingerprint": "05d3a20a759f35fc"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 55,
-      "end": 57,
+      "start": 69,
+      "end": 71,
       "name": "main: a crash",
       "fingerprint": "3ae822a6f5715243"
     }

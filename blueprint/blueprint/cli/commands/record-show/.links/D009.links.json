@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 87,
-      "end": 101,
+      "start": 80,
+      "end": 94,
       "name": "test_units_named_with_unit_are_flat_in_the_order_asked_and_carry_their_of",
       "fingerprint": "964e412576ad5342"
     }

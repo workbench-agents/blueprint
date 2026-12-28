@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 99,
-      "end": 105,
+      "start": 98,
+      "end": 104,
       "name": "not_with_of",
       "fingerprint": "fc4a830db3de200a"
     }
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 48,
-      "end": 58,
+      "start": 43,
+      "end": 53,
       "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent",
       "fingerprint": "6d6d95c360d063b7"
     },

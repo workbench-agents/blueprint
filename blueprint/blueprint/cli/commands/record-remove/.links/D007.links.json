@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 358,
-      "end": 362,
+      "start": 473,
+      "end": 477,
       "name": "test_remove_waits_for_the_records_lock",
       "fingerprint": "4f70ebe3d6c0b931"
     }

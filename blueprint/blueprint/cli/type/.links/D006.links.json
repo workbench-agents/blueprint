@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "start": 90,
-      "end": 93,
+      "start": 88,
+      "end": 91,
       "name": "the type skill",
       "fingerprint": "f09ae733b3c71864"
     }

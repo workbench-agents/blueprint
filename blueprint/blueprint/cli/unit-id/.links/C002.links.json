@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 87,
-      "end": 95,
+      "start": 75,
+      "end": 83,
       "name": "check_of",
       "fingerprint": "51189608f7a3c542"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 84,
-      "end": 88,
+      "start": 83,
+      "end": 87,
       "name": "NewUnit.of",
       "fingerprint": "1c1ff41f9e40f5a7"
     }
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 165,
-      "end": 175,
+      "start": 159,
+      "end": 169,
       "name": "test_of_names_a_unit_that_is_in_the_record",
       "fingerprint": "96d42b539abbdd65"
     },

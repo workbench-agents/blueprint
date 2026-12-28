@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "start": 127,
-      "end": 135,
+      "start": 129,
+      "end": 137,
       "name": "under_folder",
       "fingerprint": "2312c922d6e52ad6"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "start": 145,
-      "end": 157,
+      "start": 147,
+      "end": 159,
       "name": "create: under the lock",
       "fingerprint": "fb7fad2971fbfc63"
     }

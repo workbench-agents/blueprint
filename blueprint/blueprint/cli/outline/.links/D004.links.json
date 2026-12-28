@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 89,
-      "end": 114,
+      "start": 88,
+      "end": 113,
       "name": "NewUnit.topic, NewUnit.section",
       "fingerprint": "9ec81904efc1647b"
     }

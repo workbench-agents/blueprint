@@ -4,29 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/code.py",
-      "start": 11,
-      "end": 16,
+      "start": 10,
+      "end": 15,
       "name": "tracked",
       "fingerprint": "597a25bc33376d9c"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
-      "start": 31,
-      "end": 55,
+      "start": 30,
+      "end": 54,
       "name": "problem",
       "fingerprint": "e2f70334c49c9c2e"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 64,
-      "end": 71,
+      "start": 65,
+      "end": 72,
       "name": "distinct",
       "fingerprint": "4cba10090daa371c"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 79,
-      "end": 90,
+      "start": 78,
+      "end": 89,
       "name": "git",
       "fingerprint": "68542cb9ac789b3a"
     }
@@ -34,36 +34,36 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1099,
-      "end": 1106,
+      "start": 1092,
+      "end": 1099,
       "name": "test_lines_that_stand_twice_in_their_file_are_refused_until_widened",
       "fingerprint": "48bf726d0ebf6378"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1109,
-      "end": 1115,
+      "start": 1102,
+      "end": 1108,
       "name": "test_a_place_in_a_links_folder_is_refused",
       "fingerprint": "95dfeaf051663da7"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1145,
-      "end": 1149,
+      "start": 1138,
+      "end": 1142,
       "name": "test_a_tracked_file_deleted_from_the_working_tree_is_refused",
       "fingerprint": "de484489c1277e80"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1152,
-      "end": 1169,
+      "start": 1145,
+      "end": 1162,
       "name": "test_links_that_do_not_fit_the_schema_are_refused",
       "fingerprint": "af828296e2c3b39a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1264,
-      "end": 1271,
+      "start": 1257,
+      "end": 1264,
       "name": "test_a_symlink_git_holds_is_no_file_to_anchor",
       "fingerprint": "6ef4d13d9d0d1c39"
     }

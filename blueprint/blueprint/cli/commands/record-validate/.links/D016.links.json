@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 155,
-      "end": 161,
+      "start": 176,
+      "end": 182,
       "name": "test_a_file_named_as_a_unit_in_another_case_is_an_issue",
       "fingerprint": "753ad246eb49b0a4"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 171,
-      "end": 187,
+      "start": 192,
+      "end": 208,
       "name": "test_the_record_or_outline_file_in_another_case_is_a_file_name_issue_and_no_structure_one",
       "fingerprint": "9943f1fd37309bbc"
     }

@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 105,
-      "end": 112,
+      "start": 112,
+      "end": 119,
       "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record",
       "fingerprint": "f3b615ac31e17b28"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 143,
-      "end": 146,
+      "start": 150,
+      "end": 153,
       "name": "test_structure_issues_come_last_in_a_records_list",
       "fingerprint": "f39750f81f4c0ea3"
     }

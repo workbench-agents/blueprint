@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "start": 78,
-      "end": 107,
+      "start": 76,
+      "end": 105,
       "name": "TYPES",
       "fingerprint": "9bd78ffaced70c88"
     }

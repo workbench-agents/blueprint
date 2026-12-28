@@ -11,15 +11,15 @@
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 79,
-      "end": 90,
+      "start": 78,
+      "end": 89,
       "name": "git",
       "fingerprint": "68542cb9ac789b3a"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 93,
-      "end": 110,
+      "start": 92,
+      "end": 109,
       "name": "uncommitted",
       "fingerprint": "82f391d0b334434a"
     }
@@ -27,15 +27,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 451,
-      "end": 462,
+      "start": 450,
+      "end": 461,
       "name": "test_remove_refuses_a_record_with_files_git_does_not_hold",
       "fingerprint": "b9e31342fb367f97"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 465,
-      "end": 471,
+      "start": 464,
+      "end": 470,
       "name": "test_remove_outside_a_working_git_repository_is_refused",
       "fingerprint": "88c1f680c7c5189f"
     },

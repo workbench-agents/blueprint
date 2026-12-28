@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 48,
-      "end": 54,
+      "start": 47,
+      "end": 53,
       "name": "schema",
       "fingerprint": "bf183441da12d265"
     }
@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1006,
-      "end": 1008,
+      "start": 1165,
+      "end": 1167,
       "name": "test_the_schema_of_a_link_is_published",
       "fingerprint": "38181f0a12cf7d80"
     }
