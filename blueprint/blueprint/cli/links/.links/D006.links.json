@@ -11,10 +11,10 @@
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 87,
+      "start": 97,
       "end": 99,
       "name": "found_in",
-      "fingerprint": "b73db44a7d9fa61d"
+      "fingerprint": "f115916a3744aef3"
     }
   ],
   "proofs": [
@@ -41,15 +41,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 300,
-      "end": 311,
+      "start": 299,
+      "end": 310,
       "name": "test_code_edited_only_above_or_below_an_anchor_leaves_its_unit_intact",
       "fingerprint": "c0d899cfa204b32c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 343,
-      "end": 351,
+      "start": 342,
+      "end": 350,
       "name": "test_a_renamed_and_shifted_anchor_is_followed",
       "fingerprint": "b87b1d561234fe2c"
     }

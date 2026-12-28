@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 109,
-      "end": 126,
+      "start": 115,
+      "end": 134,
       "name": "searched",
-      "fingerprint": "9e904486f99e9f39"
+      "fingerprint": "91318297fcbb3667"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 39,
+      "start": 44,
       "end": 67,
       "name": "Elsewhere",
-      "fingerprint": "2317eff5b71d60e1"
+      "fingerprint": "6c67554479c61dcc"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
@@ -27,31 +27,31 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 363,
-      "end": 368,
-      "name": "test_lines_moved_to_another_file_as_they_were_leave_their_unit_intact",
-      "fingerprint": "22b02b20fba663d4"
+      "start": 377,
+      "end": 385,
+      "name": "test_lines_moved_to_another_file_as_they_were_leave_their_unit_intact_and_are_named",
+      "fingerprint": "d03e1bfcc9fb879d"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 371,
-      "end": 380,
-      "name": "test_lines_moved_to_another_file_are_listed_there_when_their_unit_is_stale",
-      "fingerprint": "9cc3410598c5c432"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 383,
-      "end": 387,
-      "name": "test_lines_moved_to_two_files_are_not_guessed_at",
-      "fingerprint": "bc7dd73e6d9e0d5e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 397,
+      "start": 395,
       "end": 405,
-      "name": "test_a_copy_that_stood_elsewhere_before_is_not_taken_for_the_moved_lines",
-      "fingerprint": "064154e6c23a2cfd"
+      "name": "test_lines_moved_to_another_file_are_listed_there_when_their_unit_is_stale",
+      "fingerprint": "4dfe284f1e08cecc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 415,
+      "end": 421,
+      "name": "test_lines_that_now_stand_twice_are_not_guessed_at",
+      "fingerprint": "878d327327715047"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 424,
+      "end": 433,
+      "name": "test_a_copy_that_stood_there_before_is_not_where_the_lines_went",
+      "fingerprint": "692b9f1cc7488933"
     }
   ],
   "references": {}

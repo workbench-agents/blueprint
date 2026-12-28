@@ -5,9 +5,9 @@
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 130,
-      "end": 169,
-      "name": "stale_unit: fingerprints, anchors, revisions, cited revisions",
-      "fingerprint": "994b11d26c0a54ab"
+      "end": 167,
+      "name": "checked: fingerprints, anchors, revisions, cited revisions",
+      "fingerprint": "ebb66e4efce2399b"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
