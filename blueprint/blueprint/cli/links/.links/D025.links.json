@@ -18,10 +18,10 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 44,
-      "end": 48,
+      "start": 58,
+      "end": 60,
       "name": "unit link writes a faulty or missing file anew",
-      "fingerprint": "483933cff432e364"
+      "fingerprint": "bcb1d5677d400443"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",

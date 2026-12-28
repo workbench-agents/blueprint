@@ -18,10 +18,10 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 64,
-      "end": 72,
+      "start": 55,
+      "end": 66,
       "name": "refuses an untracked file, missing lines or all-empty lines",
-      "fingerprint": "5819828099098850"
+      "fingerprint": "d811ce362c8eb30b"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",

@@ -4,50 +4,50 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 64,
-      "end": 75,
+      "start": 57,
+      "end": 64,
+      "name": "a stale unit is an ok reply; an unreadable file makes it partial",
+      "fingerprint": "c33ded23fe48879b"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 94,
+      "end": 105,
       "name": "planned: every planned unit, one whose links file cannot be read among them",
       "fingerprint": "8c6ae9a41867ab45"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 93,
-      "end": 94,
+      "start": 128,
+      "end": 129,
       "name": "returns moved beside stale",
       "fingerprint": "9d24110947a79c4d"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 95,
-      "end": 98,
+      "start": 130,
+      "end": 133,
       "name": "records: each record's state, units' states and stale count",
-      "fingerprint": "001a6b2f7c9d5238"
+      "fingerprint": "8b0c7343069c6f9d"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 99,
-      "end": 101,
-      "name": "a stale unit is an ok reply; an unreadable file makes it partial",
-      "fingerprint": "fc75fb4dfa7970a6"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 109,
-      "end": 111,
+      "start": 147,
+      "end": 149,
       "name": "returns moved beside stale",
       "fingerprint": "7f913762b17ba1e0"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 157,
-      "end": 161,
+      "start": 195,
+      "end": 199,
       "name": "a stale unit is an ok reply; an unreadable file makes it partial",
       "fingerprint": "122dba17a4638e28"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 164,
-      "end": 171,
+      "start": 202,
+      "end": 209,
       "name": "records: each record's state, units' states and stale count",
       "fingerprint": "083075b1a0de0e99"
     },

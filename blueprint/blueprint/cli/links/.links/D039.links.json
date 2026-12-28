@@ -11,17 +11,17 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 44,
-      "end": 57,
+      "start": 55,
+      "end": 66,
       "name": "refuses old lines whose code moved in its file and names its lines now",
-      "fingerprint": "35ae1595593a585d"
+      "fingerprint": "d811ce362c8eb30b"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 63,
-      "end": 63,
+      "start": 69,
+      "end": 86,
       "name": "refuses old lines whose code moved in its file and names its lines now",
-      "fingerprint": "ff13b126d6ee731b"
+      "fingerprint": "87b04193a40aff22"
     }
   ],
   "proofs": [

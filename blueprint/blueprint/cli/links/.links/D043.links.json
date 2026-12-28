@@ -4,24 +4,24 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 52,
-      "end": 52,
+      "start": 82,
+      "end": 82,
       "name": "why high: cited or owns",
       "fingerprint": "ff82cc602f9570d0"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 84,
-      "end": 84,
+      "start": 114,
+      "end": 114,
       "name": "why high: cited or owns",
       "fingerprint": "1fb50c11700b1d76"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 89,
-      "end": 91,
+      "start": 125,
+      "end": 126,
       "name": "links check returns the impact of each stale unit, high or low",
-      "fingerprint": "4fd997345afab31c"
+      "fingerprint": "2e598fa82c0e544c"
     },
     {
       "file": "plugin/cli/blueprint/links/impact.py",
@@ -61,28 +61,35 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/links/test_impact.py",
+      "start": 7,
+      "end": 22,
+      "name": "test_the_impact_is_high_for_each_reason_of_the_closed_list",
+      "fingerprint": "a3c0aa2975e82c95"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 35,
-      "end": 45,
+      "start": 37,
+      "end": 47,
       "name": "the reasons are the closed list of sync:D007",
       "fingerprint": "bf33ee6d5bc37f5c"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 100,
-      "end": 106,
+      "start": 104,
+      "end": 110,
       "name": "links check returns the impact of each stale unit, high or low",
       "fingerprint": "0ff30a86ea41e26c"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 109,
-      "end": 119,
+      "start": 113,
+      "end": 123,
       "name": "links check returns the impact of each stale unit, high or low; why high: cited or owns",
       "fingerprint": "3c20d94bbc514230"
     }
   ],
   "references": {
-    "sync:D007": "8cbf0d4fc282e687"
+    "sync:D007": "5f1ee54b5dabcead"
   }
 }
