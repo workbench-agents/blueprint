@@ -7,6 +7,8 @@
 # After the command, not before it: Claude reads the note with the command's result either way, and only then does
 # the check see what the whole command changed.
 
+. "$(dirname -- "$0")/../lib/common.sh"
+
 # The command, from the JSON on standard input: its first "command", which is the tool's input.
 command=$(grep -oE '"command": *"([^"\\]|\\.)*"' | head -n 1 |
   sed -E 's/^"command": *"//; s/"$//; s/\\n/;/g; s/\\t/ /g; s/\\(.)/\1/g')
@@ -26,12 +28,7 @@ if [ -n "$there" ] && ! CDPATH= cd -- "$there" >/dev/null 2>&1; then
   case $(pwd 2>/dev/null)/ in */"${there%/}"/) ;; *) exit 0 ;; esac
 fi
 
-root=$(pwd -P 2>/dev/null) || exit 0
-while [ ! -e "$root/.git" ]; do
-  [ -z "$root" ] && exit 0
-  root=${root%/*}
-done
-[ -n "$(find "$root/blueprint" -name record.json -type f 2>/dev/null | head -n 1)" ] || exit 0
+root=$(repo_root) && holds_records "$root" || exit 0
 
 # Each stale unit opens with its name and its state; a unit it cites, with its name and a revision.
 stale=$(cd "$root" && "$(dirname -- "$0")/../bin/blueprint" links check 2>/dev/null </dev/null |
@@ -42,7 +39,6 @@ count=$(printf '%s\n' "$stale" | wc -l | tr -d ' ')
 names=$(printf '%s\n' "$stale" | head -n 20 | awk 'NR > 1 { printf ", " } { printf "%s", $0 }')
 [ "$count" -le 20 ] || names="$names and $((count - 20)) more"
 context="Blueprint: stale units in $root: $names. Their code, tests or wording, or a unit they cite, changed since they were linked. Nothing is blocked, and a branch may collect more commits first, but no unit should be stale when its pull request merges. blueprint links check names the lines. A unit that still holds is linked again with blueprint unit link; one that no longer does is raised with the user."
-# Into JSON: escape backslashes, quotes and tabs, which a path may hold.
 printf '{"hookSpecificOutput": {"hookEventName": "%s", "additionalContext": "%s"}}\n' "${1:-PostToolUse}" \
-  "$(printf '%s' "$context" | sed 's/\\/\\\\/g; s/"/\\"/g; s/	/\\t/g')"
+  "$(json "$context")"
 exit 0

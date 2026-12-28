@@ -5,20 +5,15 @@
 # and POSIX tools, and git, which it asks for the newest release at most once a day.
 SOURCE_URL=https://github.com/workbench-agents/blueprint
 . "$(dirname -- "$0")/../lib/pin.sh"
+. "$(dirname -- "$0")/../lib/common.sh"
 cache=$(cache_dir blueprint)
 
 # The pin, read as the launcher reads it: the [blueprint] table of .workbench.toml at the root of the git repository
-# the session is in, the first folder up that holds .git.
-root=$(pwd -P 2>/dev/null) || exit 0
-while [ ! -e "$root/.git" ]; do
-  [ "$root" = / ] && exit 0
-  root=$(dirname -- "$root")
-done
+# the session is in.
+root=$(repo_root) || exit 0
 [ -r "$root/$SETTINGS" ] || exit 0  # the command names one that cannot be read
 pin=$(pin_of blueprint <"$root/$SETTINGS")
 
-# Into JSON: escape backslashes, quotes and tabs, and join the lines with \n.
-json() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g; s/	/\\t/g' | awk 'NR > 1 { printf "\\n" } { printf "%s", $0 }'; }
 tell() {
   printf '{"systemMessage": "%s", "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": "%s"}}\n' \
     "$(json "$1")" "$(json "$2")"

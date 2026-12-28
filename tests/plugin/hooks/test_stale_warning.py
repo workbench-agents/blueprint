@@ -23,6 +23,7 @@ def hook(tmp_path: Path) -> Path:
     (plugin / "hooks").mkdir(parents=True)
     (plugin / "bin").mkdir()
     shutil.copy(HOOK, plugin / "hooks")
+    shutil.copytree(HOOK.parents[1] / "lib", plugin / "lib")
     launcher = plugin / "bin" / "blueprint"
     launcher.write_text(f'#!/bin/sh\npwd -P >>"{tmp_path}/ran"\ncat "{tmp_path}/reply.json"\necho noise >&2\n')
     launcher.chmod(0o755)

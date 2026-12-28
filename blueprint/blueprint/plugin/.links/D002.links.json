@@ -12,16 +12,23 @@
     {
       "file": "plugin/hooks/session-start.sh",
       "start": 1,
-      "end": 49,
+      "end": 15,
       "name": "session-start.sh",
-      "fingerprint": "a3bde4ad3fbc0e79"
+      "fingerprint": "058869184952cbc8"
+    },
+    {
+      "file": "plugin/lib/common.sh",
+      "start": 21,
+      "end": 25,
+      "name": "the plugin's own version",
+      "fingerprint": "824297c0013118c6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_hooks.py",
-      "start": 50,
-      "end": 52,
+      "start": 55,
+      "end": 57,
       "name": "test_the_warning_runs_when_a_session_starts",
       "fingerprint": "fedc899d6ac39fa5"
     },
