@@ -1,0 +1,7 @@
+{
+  "id": "D042.01",
+  "title": "A system's unit is linked when code of its own carries it out",
+  "statement": "`unit link` takes a decision or a constraint of a system record too, and the stale check checks it. Such a unit has a links file only once it is linked, and one with none is not counted as planned.",
+  "why": "Some of a system's units describe real code, such as a plugin's hooks, and a change there went unseen: 24 such records' units in caliper and 13 in level could not be linked (#321). Most are carried out only through the components. The user's decision, #532; the count was delegated (U4).",
+  "topic": "scope"
+}

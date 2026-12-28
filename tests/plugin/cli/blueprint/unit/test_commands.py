@@ -1170,14 +1170,15 @@ def test_the_schema_of_a_link_is_published(cli):
 def test_a_rejected_approach_is_not_linked(code, cli):
     code_, reply = cli("unit", "link", "auth", "--unit", "R001", stdin=ANCHORED)
     assert (code_, reply["error"]) == (1, "invalid_input")
-    assert "a rejected approach is carried out by no code" in reply["message"]
+    assert "a rejected approach, which no code carries out" in reply["message"]
 
 
-def test_a_unit_of_a_system_is_not_linked(code, repo, cli):
+def test_a_unit_of_a_system_is_linked_and_gets_its_links_file_then(code, repo, cli):
     edit_record(repo, types=["system"])
+    links_file(repo, "D001").unlink()
     code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)
-    assert (code_, reply["error"]) == (1, "invalid_input")
-    assert "only through its components" in reply["message"]
+    assert code_ == 0, reply
+    assert linked(repo, "D001")["state"] == "implemented"
 
 
 def test_a_missing_unit_is_not_found(code, cli):

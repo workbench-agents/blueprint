@@ -5,9 +5,9 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "start": 131,
-      "end": 184,
+      "end": 185,
       "name": "show",
-      "fingerprint": "2ab20beb4866f7d9"
+      "fingerprint": "48e3714e31535410"
     }
   ],
   "proofs": [

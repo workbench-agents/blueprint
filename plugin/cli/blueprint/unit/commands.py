@@ -152,7 +152,7 @@ def repeated(units: Units, new: NewUnit, kind: Kind) -> UnitFile | None:
 
 
 def has_links(record: RecordFile, kind: Kind) -> bool:
-    # A system's units are implemented only through its components (links:D013).
+    # A system's unit gets one only when it is linked (links:D042).
     return kind in LINKED_KINDS and SYSTEM not in record.types
 
 
@@ -245,18 +245,13 @@ def check_present(folder: Path, units: Units, number: str) -> None:
         )
 
 
-def linkable(folder: Path, record: RecordFile, units: Units, number: str) -> UnitFile:
+def linkable(folder: Path, units: Units, number: str) -> UnitFile:
     check_present(folder, units, number)
-    if not has_links(record, Kind(number[0])):
-        why = (
-            "a system's units are carried out only through its components"
-            if number[0] in LINKED_KINDS
-            else "a rejected approach is carried out by no code"
-        )
+    if number[0] not in LINKED_KINDS:
         raise RefusalError(
             ErrorCode.INVALID_INPUT,
-            f"The unit was not linked. {number} of {folder.name} has no links file: {why}.",
-            "Link a decision or a constraint of a component record instead.",
+            f"The unit was not linked. {number} of {folder.name} is a rejected approach, which no code carries out.",
+            "Link a decision or a constraint instead.",
         )
     unit = units.sound.get(number)
     if unit is None:
@@ -294,8 +289,8 @@ def link(args: list[str]) -> dict[str, object]:
     with repo.file_errors_refused():
         folder = tree.find(root, short_name)
         with repo.locked(folder):
-            record = records.load(folder)
-            unit = linkable(folder, record, store.read_units(folder, store.unit_numbers(folder)), number)
+            records.load(folder)  # refused when the record cannot be used
+            unit = linkable(folder, store.read_units(folder, store.unit_numbers(folder)), number)
             check_shifted(root, folder, number, new)
             wrong = code.problems(root, {"anchors": new.anchors, "proofs": new.proofs})
             if wrong:

@@ -53,19 +53,20 @@ def check(args: list[str]) -> dict[str, object] | Partial:
                     "problems": unit.problems,
                     "repair": repair.value,
                 }
-            if states.is_system(folder):
-                continue
-            sound, broken = links.of_units(folder, numbers)
+            system = states.is_system(folder)
+            sound, broken = links.of_units(folder, links.kept_for(folder, numbers, system))
             for number, problem in broken.items():
                 faulty_links[f"{short_name}:{number}"] = {
                     "file": links.links_file(folder, number).relative_to(root).as_posix(),
                     "problems": problem.problems,
                 }
                 # Counted as planned, as the record's state counts it, and not checked.
-                planned.append(f"{short_name}:{number}")
+                if not system:
+                    planned.append(f"{short_name}:{number}")
             for number, unit_links in sound.items():
                 if unit_links.state is UnitState.PLANNED:
-                    planned.append(f"{short_name}:{number}")
+                    if not system:
+                        planned.append(f"{short_name}:{number}")
                 else:
                     path = links.links_file(folder, number).relative_to(root).as_posix()
                     linked[f"{short_name}:{number}"] = (unit_links, path)

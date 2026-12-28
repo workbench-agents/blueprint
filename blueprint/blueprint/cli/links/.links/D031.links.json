@@ -62,8 +62,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1257,
-      "end": 1264,
+      "start": 1258,
+      "end": 1265,
       "name": "test_a_symlink_git_holds_is_no_file_to_anchor",
       "fingerprint": "6ef4d13d9d0d1c39"
     }

@@ -46,6 +46,12 @@ def read_links(path: Path) -> LinksFile | Faulty:
         return Faulty(field_errors(error), as_far_as_read(data))
 
 
+def kept_for(folder: Path, numbers: list[str], system: bool) -> list[str]:
+    # The units whose links are read: every one of a component's, and of a system's only those that were linked, as
+    # most of them are carried out by the components beneath (links:D042).
+    return [number for number in links_numbers(folder) if number in numbers] if system else numbers
+
+
 def of_units(folder: Path, numbers: list[str]) -> tuple[dict[str, LinksFile], dict[str, Faulty]]:
     # The links of each decision and constraint named, and the files that cannot be read as one. A unit with no
     # file is planned, as its state is counted (blueprint:D023): validate reports the missing file.

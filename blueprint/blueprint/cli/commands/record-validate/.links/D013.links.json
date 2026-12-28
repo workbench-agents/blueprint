@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 83,
-      "end": 101,
+      "start": 84,
+      "end": 102,
       "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none",
       "fingerprint": "b5dd89c937f8fcb2"
     }

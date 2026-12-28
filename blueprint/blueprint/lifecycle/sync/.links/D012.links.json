@@ -20,8 +20,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 262,
-      "end": 272,
+      "start": 273,
+      "end": 283,
       "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised",
       "fingerprint": "35c46fb62074ffa5"
     }

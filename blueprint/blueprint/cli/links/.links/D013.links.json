@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "528362fdd9cf2e01",
+  "wording": "24d5c3ee1cebc7ec",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
@@ -11,26 +11,26 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 229,
-      "end": 247,
+      "start": 228,
+      "end": 258,
       "name": "links_issues",
-      "fingerprint": "9883ae69ce459503"
+      "fingerprint": "9dee47363b91c306"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
       "start": 154,
       "end": 156,
       "name": "has_links",
-      "fingerprint": "a93eaa10e47a0580"
+      "fingerprint": "9a1d8133c94219a1"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 429,
-      "end": 440,
-      "name": "test_the_units_of_a_system_have_no_links_files",
-      "fingerprint": "4242a48cb84fbf6f"
+      "start": 433,
+      "end": 451,
+      "name": "test_a_unit_of_a_system_has_a_links_file_only_once_it_is_linked",
+      "fingerprint": "ebfa08df9ea4d6b0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
@@ -44,17 +44,11 @@
       "start": 1170,
       "end": 1173,
       "name": "test_a_rejected_approach_is_not_linked",
-      "fingerprint": "0a94c863de64cf6d"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1176,
-      "end": 1180,
-      "name": "test_a_unit_of_a_system_is_not_linked",
-      "fingerprint": "f9573499cedcead7"
+      "fingerprint": "9ef379ecc9c05872"
     }
   ],
   "references": {
-    "blueprint:D018": "1e29199e4db2a45a"
+    "blueprint:D018": "1e29199e4db2a45a",
+    "links:D042": "af3334ff17f96789"
   }
 }

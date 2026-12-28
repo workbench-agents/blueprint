@@ -9,6 +9,7 @@ from tests.plugin.cli.blueprint.record.support import issues, kinds, validated
 from tests.plugin.cli.blueprint.support import (
     AUTH,
     NO_DATA,
+    PLANNED_LINKS,
     SYSTEM,
     add_unit,
     edit_record,
@@ -426,18 +427,28 @@ def test_a_links_file_without_its_unit_is_an_issue(repo, auth, cli, unit, why):
     assert why in problem
 
 
-def test_the_units_of_a_system_have_no_links_files(repo, cli):
+ANCHOR = {"file": "a.py", "start": 1, "end": 1, "fingerprint": "0" * 16}
+
+
+def test_a_unit_of_a_system_has_a_links_file_only_once_it_is_linked(repo, cli):
     cli("tree", "init", stdin=SYSTEM)
     cli("unit", "create", "blueprint", "--kind", "D", stdin={"title": "t", "statement": "s.", "why": "w."})
     folder = repo / "blueprint" / "blueprint"
-    reply = validated(cli, "blueprint")
-    assert [issue for issue in reply["issues"] if issue["kind"] == "links"] == []
 
+    def links_problems() -> list[str]:
+        return [issue["problem"] for issue in validated(cli, "blueprint")["issues"] if issue["kind"] == "links"]
+
+    assert links_problems() == []
     (folder / ".links").mkdir()
+    (folder / ".links" / "D001.links.json").write_text(json.dumps(PLANNED_LINKS))
+    [problem] = links_problems()
+    assert "a system's unit has one only once it is linked" in problem
+    linked = {"state": "implemented", "wording": "0" * 16, "anchors": [ANCHOR], "proofs": [], "references": {}}
+    (folder / ".links" / "D001.links.json").write_text(json.dumps(linked))
+    assert links_problems() == []
     (folder / ".links" / "D001.links.json").write_text("{}")
-    reply = validated(cli, "blueprint")
-    [issue] = [issue for issue in reply["issues"] if issue["kind"] == "links"]
-    assert "the record is a system" in issue["problem"]
+    [problem] = links_problems()
+    assert "state: Field required" in problem
 
 
 @pytest.mark.parametrize(
