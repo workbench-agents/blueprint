@@ -1,15 +1,30 @@
 {
   "state": "implemented",
-  "wording": "a31b1a3e30818d60",
+  "wording": "1b59ea1c35b7d19e",
   "anchors": [
     {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 63,
-      "end": 63,
-      "name": "the claim in each place's name",
-      "fingerprint": "e4fe9c34af219da3"
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 182,
+      "end": 197,
+      "name": "places: the name of each anchor or proof says the claim it carries",
+      "fingerprint": "ce5d98bf9bac161c"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 52,
+      "end": 58,
+      "name": "the name of each anchor or proof says the claim it carries",
+      "fingerprint": "8412752cbc89d918"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "start": 60,
+      "end": 64,
+      "name": "the name of each anchor or proof says the claim it carries",
+      "fingerprint": "af3a6fc2e44853ec"
+    }
+  ],
   "references": {}
 }

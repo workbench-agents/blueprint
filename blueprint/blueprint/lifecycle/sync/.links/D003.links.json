@@ -6,8 +6,8 @@
       "file": "plugin/skills/sync/SKILL.md",
       "start": 20,
       "end": 20,
-      "name": "reads the whole change since the baseline, and the cited units",
-      "fingerprint": "fbda0a15650d8ef8"
+      "name": "reads everything that changed since the baseline and judges what bears on the unit; reads the units it cites",
+      "fingerprint": "73402d4257d1f585"
     }
   ],
   "proofs": [],

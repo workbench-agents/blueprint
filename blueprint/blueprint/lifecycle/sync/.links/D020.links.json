@@ -1,0 +1,44 @@
+{
+  "state": "implemented",
+  "wording": "5994dd9718046564",
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 11,
+      "end": 11,
+      "name": "the skill says how to judge",
+      "fingerprint": "3a0ddb4dcc2fa391"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 15,
+      "end": 15,
+      "name": "the words of a judgement and what each means come from sync schema",
+      "fingerprint": "d9ac21e456d9487b"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 43,
+      "end": 43,
+      "name": "what follows from them comes from the reply of sync judge",
+      "fingerprint": "a7d86c92d92d416f"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 50,
+      "end": 50,
+      "name": "what follows from them comes from the reply of sync judge",
+      "fingerprint": "b4d281cf54449c25"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/skills/sync/test_skill.py",
+      "start": 25,
+      "end": 30,
+      "name": "the words of a judgement and what each means come from sync schema",
+      "fingerprint": "bceb25fce2658923"
+    }
+  ],
+  "references": {}
+}

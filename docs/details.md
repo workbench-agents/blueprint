@@ -27,6 +27,7 @@ A record is made of units: each decision, constraint or rejected approach is one
 | `blueprint unit create` | A new unit in a record, its number filled in. |
 | `blueprint unit revise` | A unit overwritten, its id kept. |
 | `blueprint unit link` | A unit tied to the lines of code and tests that carry it out, checked and fingerprinted. |
+| `blueprint sync judge` | Each judged unit with its verdict, linked when it is in step, and the table for the pull request. `blueprint sync schema` returns the form. |
 | `blueprint links check` | Every unit whose code, tests or cited units changed since it was linked, why, and the commit to look from. |
 | `blueprint unit remove` | Units no longer wanted, deleted in one call. |
 | `blueprint record show` | A record, as JSON or as text. |

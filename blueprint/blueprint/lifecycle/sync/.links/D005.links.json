@@ -1,30 +1,74 @@
 {
   "state": "implemented",
-  "wording": "f50b1f2e49f9c7b9",
+  "wording": "be1db3b5ea42ffbb",
   "anchors": [
     {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 39,
-      "end": 49,
-      "name": "one verdict of five; only in step is linked",
-      "fingerprint": "fb64a6eb3ab48c0f"
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 63,
+      "end": 77,
+      "name": "only a unit in step is linked",
+      "fingerprint": "fef5a3ba76771f27"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 21,
+      "end": 28,
+      "name": "marks each claim",
+      "fingerprint": "3c8bcd2643f6130f"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 31,
+      "end": 34,
+      "name": "high, medium or low",
+      "fingerprint": "40d7b87b6793a8cb"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 37,
+      "end": 43,
+      "name": "the verdicts",
+      "fingerprint": "536cbed0553e42c9"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 172,
+      "end": 179,
+      "name": "the verdict follows from the marks",
+      "fingerprint": "9d500b30e7474029"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 53,
-      "end": 53,
-      "name": "says how sure: high, medium or low",
-      "fingerprint": "9a62fc427e1ec71f"
+      "start": 11,
+      "end": 11,
+      "name": "the agent judges, the CLI gives the verdict",
+      "fingerprint": "3a0ddb4dcc2fa391"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 22,
+      "end": 22,
+      "name": "one agent marks each claim",
+      "fingerprint": "f58550ed7291cf35"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/skills/sync/test_skill.py",
-      "start": 24,
-      "end": 26,
-      "name": "the five verdicts, only in step linked",
-      "fingerprint": "91fa07e1770ab3de"
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 69,
+      "end": 80,
+      "name": "only a unit in step is linked",
+      "fingerprint": "839f65dd1e45d9e0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "start": 20,
+      "end": 35,
+      "name": "the verdict follows from the marks",
+      "fingerprint": "3e8979691b82a580"
     }
   ],
-  "references": {}
+  "references": {
+    "sync-judge:D005": "892a0d230ade21d3"
+  }
 }

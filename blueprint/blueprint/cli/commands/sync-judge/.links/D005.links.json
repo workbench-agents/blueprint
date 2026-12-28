@@ -1,0 +1,51 @@
+{
+  "state": "implemented",
+  "wording": "892a0d230ade21d3",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 114,
+      "end": 115,
+      "name": "Judgement forbids extra fields: the agent sends no verdict",
+      "fingerprint": "9884b36a876a25c3"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 174,
+      "end": 176,
+      "name": "verdict_of: conflict when a claim differs and nothing shows it was meant, else revise",
+      "fingerprint": "939f9a08f7c2723e"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 177,
+      "end": 178,
+      "name": "verdict_of: else not built when a claim has no code",
+      "fingerprint": "ba0c5a89c9543f24"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "start": 179,
+      "end": 179,
+      "name": "verdict_of: else in step when one holds, else not code",
+      "fingerprint": "fddc30a6790bd8c2"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "start": 20,
+      "end": 35,
+      "name": "conflict when a claim differs and nothing shows it was meant, else revise; else not built when a claim has no code; else in step when one holds, else not code",
+      "fingerprint": "3e8979691b82a580"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "start": 38,
+      "end": 57,
+      "name": "the agent sends no verdict",
+      "fingerprint": "2d0115b5cabbeeb7"
+    }
+  ],
+  "references": {}
+}

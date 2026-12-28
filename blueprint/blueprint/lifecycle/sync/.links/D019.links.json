@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 71,
-      "end": 71,
-      "name": "names a decision no unit holds, writes no unit",
-      "fingerprint": "f402ac1d1bb5ee5d"
+      "start": 45,
+      "end": 45,
+      "name": "names to the user a decision no unit holds, with its lines; writes no unit for it",
+      "fingerprint": "41d313b804ae8200"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 79,
-      "end": 79,
-      "name": "reported to the user",
-      "fingerprint": "c7a17ce416741dd6"
+      "start": 49,
+      "end": 49,
+      "name": "names to the user a decision no unit holds, with its lines",
+      "fingerprint": "6aa52e94d1664357"
     }
   ],
   "proofs": [],

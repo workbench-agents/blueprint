@@ -6,15 +6,15 @@
       "file": "plugin/cli/blueprint/links/model.py",
       "start": 87,
       "end": 90,
-      "name": "NewLinks.proofs",
+      "name": "a proof is anchored by its file and range like the code",
       "fingerprint": "0832d9f6c0b532df"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 320,
-      "end": 320,
-      "name": "link: the proofs taken",
-      "fingerprint": "36608c099f2531a2"
+      "file": "plugin/cli/blueprint/unit/linking.py",
+      "start": 84,
+      "end": 84,
+      "name": "a proof is anchored by its file and range like the code",
+      "fingerprint": "1e9e936961f78c6c"
     }
   ],
   "proofs": [
@@ -22,7 +22,7 @@
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
       "start": 1131,
       "end": 1135,
-      "name": "test_a_proof_is_checked_like_an_anchor",
+      "name": "a proof is anchored by its file and range like the code",
       "fingerprint": "65dcad686921ff62"
     }
   ],

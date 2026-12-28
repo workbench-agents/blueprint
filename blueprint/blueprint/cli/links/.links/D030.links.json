@@ -6,15 +6,15 @@
       "file": "plugin/cli/blueprint/links/model.py",
       "start": 21,
       "end": 24,
-      "name": "UnitState",
+      "name": "only a verifier can mark verified; the CLI records nothing for it yet",
       "fingerprint": "c567666f07e1da73"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 316,
-      "end": 321,
-      "name": "link: implemented",
-      "fingerprint": "32823642619a7c7a"
+      "file": "plugin/cli/blueprint/unit/linking.py",
+      "start": 80,
+      "end": 81,
+      "name": "unit link marks a unit implemented, stale or not",
+      "fingerprint": "75a69dd228ea1ba3"
     }
   ],
   "proofs": [
@@ -22,7 +22,7 @@
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
       "start": 873,
       "end": 918,
-      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings",
+      "name": "unit link marks a unit implemented, stale or not",
       "fingerprint": "99c06b6c4de66bfc"
     }
   ],

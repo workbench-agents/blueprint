@@ -4,103 +4,138 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 31,
-      "end": 92,
-      "name": "check",
-      "fingerprint": "fa18d54c4542ac77"
+      "start": 57,
+      "end": 64,
+      "name": "a stale unit is an ok reply; an unreadable file makes it partial",
+      "fingerprint": "c33ded23fe48879b"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 143,
-      "end": 147,
-      "name": "hint",
+      "start": 94,
+      "end": 105,
+      "name": "planned: every planned unit, one whose links file cannot be read among them",
+      "fingerprint": "8c6ae9a41867ab45"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 128,
+      "end": 129,
+      "name": "returns moved beside stale",
+      "fingerprint": "9d24110947a79c4d"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 130,
+      "end": 133,
+      "name": "records: each record's state, units' states and stale count",
+      "fingerprint": "8b0c7343069c6f9d"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 147,
+      "end": 149,
+      "name": "returns moved beside stale",
+      "fingerprint": "7f913762b17ba1e0"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 195,
+      "end": 199,
+      "name": "a stale unit is an ok reply; an unreadable file makes it partial",
       "fingerprint": "122dba17a4638e28"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 150,
-      "end": 157,
-      "name": "spread_of",
+      "start": 202,
+      "end": 209,
+      "name": "records: each record's state, units' states and stale count",
       "fingerprint": "083075b1a0de0e99"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
       "start": 10,
       "end": 13,
-      "name": "repair_hints",
+      "name": "a stale unit is an ok reply; an unreadable file makes it partial",
       "fingerprint": "4988aa89b1b4c7c6"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
       "start": 32,
       "end": 35,
-      "name": "unit_states",
+      "name": "records: each record's state, units' states and stale count",
       "fingerprint": "63f9cd7168ba6311"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
       "start": 44,
       "end": 56,
-      "name": "state_of",
+      "name": "records: each record's state, units' states and stale count",
       "fingerprint": "8fac67760dfd06b9"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 68,
-      "end": 75,
-      "name": "test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread",
+      "start": 32,
+      "end": 39,
+      "name": "planned: every planned unit, one whose links file cannot be read among them; records: each record's state, units' states and stale count",
       "fingerprint": "e0262c4ea327a40a"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 184,
-      "end": 193,
-      "name": "test_a_faulty_links_file_makes_the_reply_partial_and_names_its_repair",
+      "start": 148,
+      "end": 157,
+      "name": "planned: every planned unit, one whose links file cannot be read among them",
       "fingerprint": "aad60a402c2ecaf6"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 196,
-      "end": 209,
-      "name": "test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are_checked",
+      "start": 160,
+      "end": 173,
+      "name": "records: each record's state, units' states and stale count",
       "fingerprint": "9c30d4def6afbd7d"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 220,
-      "end": 228,
-      "name": "test_a_unit_file_that_cannot_be_read_makes_the_reply_partial_and_is_still_checked",
+      "start": 184,
+      "end": 192,
+      "name": "a stale unit is an ok reply; an unreadable file makes it partial",
       "fingerprint": "86efb921687c2bda"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 231,
-      "end": 242,
-      "name": "test_a_cited_unit_that_cannot_be_read_is_reported_as_faulty_and_not_as_revised",
+      "start": 195,
+      "end": 206,
+      "name": "a stale unit is an ok reply; an unreadable file makes it partial",
       "fingerprint": "04ac53ba36c9f811"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 253,
-      "end": 255,
-      "name": "test_a_record_whose_file_cannot_be_read_still_has_its_spread",
+      "start": 217,
+      "end": 219,
+      "name": "records: each record's state, units' states and stale count",
       "fingerprint": "0f5f3ac1c3c8605c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 286,
-      "end": 300,
-      "name": "test_a_unit_file_that_holds_no_id_of_its_own_is_faulty_and_never_revised",
+      "start": 250,
+      "end": 264,
+      "name": "a stale unit is an ok reply; an unreadable file makes it partial",
       "fingerprint": "d2a226a30a6036b3"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 303,
-      "end": 308,
-      "name": "test_a_unit_whose_fields_are_wrong_is_faulty_with_revise_as_its_repair",
+      "start": 267,
+      "end": 272,
+      "name": "a stale unit is an ok reply; an unreadable file makes it partial",
       "fingerprint": "f3fac31ceddb1f12"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 365,
+      "end": 373,
+      "name": "returns moved beside stale",
+      "fingerprint": "d03e1bfcc9fb879d"
     }
   ],
   "references": {

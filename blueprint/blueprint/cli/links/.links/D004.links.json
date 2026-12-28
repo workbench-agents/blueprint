@@ -13,29 +13,29 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 84,
-      "end": 100,
+      "start": 48,
+      "end": 64,
       "name": "test_an_edited_anchor_makes_its_unit_stale",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 139,
-      "end": 142,
+      "start": 103,
+      "end": 106,
       "name": "test_a_deleted_test_loses_the_proof",
       "fingerprint": "6552e26627797d47"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 145,
-      "end": 152,
+      "start": 109,
+      "end": 116,
       "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time",
       "fingerprint": "4d8113df1eb8d209"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 172,
-      "end": 181,
+      "start": 136,
+      "end": 145,
       "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
       "fingerprint": "046729cf60aa6e49"
     }
