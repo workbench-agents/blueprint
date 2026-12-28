@@ -1,16 +1,11 @@
 #!/bin/sh
 # Claude Code runs this at the start of a session. In a repository pinned behind the newest Blueprint release, it
-# shows the user one line and tells Claude how the repository moves to that release; in one whose pin is still in
-# .blueprint.toml, which Blueprint no longer reads, it says so and how the pin moves to .workbench.toml; anywhere else, and when it
-# cannot tell, it says nothing. It never fails the session: every exit is 0. Like every hook it needs only the shell
+# shows the user one line and tells Claude how the repository moves to that release; anywhere else, and when it cannot
+# tell, it says nothing. It never fails the session: every exit is 0. Like every hook it needs only the shell
 # and POSIX tools, and git, which it asks for the newest release at most once a day.
 SOURCE_URL=https://github.com/workbench-agents/blueprint
-case ${XDG_CACHE_HOME-} in
-  /*) cache=$XDG_CACHE_HOME/blueprint ;;
-  *) cache=${HOME:-/tmp}/.cache/blueprint ;;
-esac
-
 . "$(dirname -- "$0")/../lib/pin.sh"
+cache=$(cache_dir blueprint)
 
 # The pin, read as the launcher reads it: the [blueprint] table of .workbench.toml at the root of the git repository
 # the session is in, the first folder up that holds .git.
@@ -19,9 +14,8 @@ while [ ! -e "$root/.git" ]; do
   [ "$root" = / ] && exit 0
   root=$(dirname -- "$root")
 done
-[ -f "$root/.workbench.toml" ] && [ ! -r "$root/.workbench.toml" ] && exit 0  # the command names it
-text=$({ tr -d '\r' <"$root/.workbench.toml"; } 2>/dev/null) || text=
-pin=$(printf '%s\n' "$text" | pin_of)
+[ -r "$root/$SETTINGS" ] || exit 0  # the command names one that cannot be read
+pin=$(pin_of blueprint <"$root/$SETTINGS")
 
 # Into JSON: escape backslashes, quotes and tabs, and join the lines with \n.
 json() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g; s/	/\\t/g' | awk 'NR > 1 { printf "\\n" } { printf "%s", $0 }'; }
@@ -31,18 +25,12 @@ tell() {
   exit 0
 }
 
-if [ -f "$root/.blueprint.toml" ] && ! printf '%s\n' "$text" | has_section; then
-  message="Blueprint: this repository's pin is in .blueprint.toml, which Blueprint no longer reads: ask Claude to move it to .workbench.toml, in a PR of its own."
-  tell "$message" "$message
-The user was shown this note when the session started. Until the pin moves, the blueprint command runs the installed plugin's release here, whatever .blueprint.toml says. If the repository's main branch has .workbench.toml already, bring it in. If not, when to move is the user's to decide: tell them once, where it fits, and do not start the move unasked. When they say to move: delete .blueprint.toml and run blueprint repo setup, which adds the section [blueprint] to .workbench.toml, the file the workbench's tools share, with the release that runs it; then run blueprint record validate. That release may be newer than the one .blueprint.toml names: compare the two, tell the user, and read the release notes of those between them ($SOURCE_URL/releases)."
-fi
 [ -n "$pin" ] && command -v git >/dev/null 2>&1 || exit 0
 
 # The newest release, from the tags of Blueprint's repository: git, not the GitHub API, so it spends no API budget.
 # Asked at most once a day, failed or not, and given 5 seconds, so a slow or missing network never holds the
 # session; a failed ask keeps the version cached before it. The ask is a file in the cache, so a killed git leaves
 # no pipe open.
-newer() { [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -t . -k 1,1n -k 2,2n -k 3,3n | tail -n 1)" = "$2" ]; }
 if [ -z "$(find "$cache/latest" -mtime -1 2>/dev/null)" ] && mkdir -p "$cache" 2>/dev/null && [ -w "$cache" ]; then
   asked=$cache/latest.$$
   newest=
@@ -66,7 +54,7 @@ if [ -z "$(find "$cache/latest" -mtime -1 2>/dev/null)" ] && mkdir -p "$cache" 2
   fi
 fi
 latest=$(head -n 1 "$cache/latest" 2>/dev/null | sed -n '/^[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*$/p')
-[ -n "$latest" ] && newer "$pin" "$latest" || exit 0
+[ -n "$latest" ] && older "$pin" "$latest" || exit 0
 
 message="Blueprint: $latest is out, and this repository pins $pin: ask Claude to move it to $latest, in a PR of its own."
 context="$message

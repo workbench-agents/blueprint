@@ -1,7 +1,0 @@
-{
-  "id": "D013.01",
-  "title": "A session in a repository with only the old pin file is told to move it",
-  "statement": "Where .blueprint.toml is there and .workbench.toml has no [blueprint], the session start tells the user so, and Claude how to move the pin in a PR of its own, never unasked. It does not read the old pin.",
-  "why": "The plugin updates in every repository at once, and the blueprint command would run another release than the old file names with no word. No migration path is the user's decision (workbench-agents/caliper#88); telling is delegated (U4).",
-  "topic": "interface"
-}

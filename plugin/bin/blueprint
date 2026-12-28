@@ -35,23 +35,20 @@ command -v uv >/dev/null 2>&1 ||
 # here runs; so does it in the checkout this launcher is part of, Blueprint's own, whose code is the one under work.
 . "$root/lib/pin.sh"
 SOURCE_URL=https://github.com/workbench-agents/blueprint
-case ${XDG_CACHE_HOME-} in
-  /*) cache=$XDG_CACHE_HOME/blueprint ;;
-  *) cache=$HOME/.cache/blueprint ;;
-esac
+cache=$(cache_dir blueprint)
 pin=
 top=$(pwd -P 2>/dev/null) || top=
 while [ -n "$top" ] && [ ! -e "$top/.git" ]; do
   [ "$top" = / ] && top= || top=$(dirname -- "$top")
 done
-if [ "${BLUEPRINT_RELEASE-}" != bundled ] && [ -n "$top" ] && [ -f "$top/.workbench.toml" ] &&
+if [ "${BLUEPRINT_RELEASE-}" != bundled ] && [ -n "$top" ] && [ -f "$top/$SETTINGS" ] &&
   [ "$(cd "$top/plugin" 2>/dev/null && pwd -P)" != "$(cd "$root" && pwd -P)" ]; then
-  text=$({ tr -d '\r' <"$top/.workbench.toml"; } 2>/dev/null) ||
-    refuse "$top/.workbench.toml cannot be read." "Tell the user: that file has to be readable, then run the command again."
-  pin=$(printf '%s\n' "$text" | pin_of)
-  if [ -z "$pin" ] && printf '%s\n' "$text" | has_section; then
-    refuse "$top/.workbench.toml names no Blueprint release." \
-      "Tell the user: its [blueprint] table needs a line such as version = \"1.2.3\", the release this repository uses."
+  text=$({ cat "$top/$SETTINGS"; } 2>/dev/null) ||
+    refuse "$top/$SETTINGS cannot be read." "Tell the user: that file has to be readable, then run the command again."
+  pin=$(printf '%s\n' "$text" | pin_of blueprint)
+  if [ -z "$pin" ] && printf '%s\n' "$text" | has_section blueprint; then
+    refuse "$top/$SETTINGS names no Blueprint release." \
+      "Tell the user: below the line [blueprint] it needs a line that starts version = \"1.2.3\", just so, with the release this repository uses."
   fi
 fi
 own=$(sed -n 's/^[[:space:]]*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$root/.claude-plugin/plugin.json" | head -n 1)

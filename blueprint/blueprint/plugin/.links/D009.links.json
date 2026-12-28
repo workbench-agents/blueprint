@@ -12,9 +12,9 @@
     {
       "file": "plugin/hooks/release-note.sh",
       "start": 1,
-      "end": 79,
+      "end": 67,
       "name": "release-note.sh",
-      "fingerprint": "95adb7b75fbc66a8"
+      "fingerprint": "9980c73c06bae9b4"
     }
   ],
   "proofs": [
@@ -34,22 +34,15 @@
     },
     {
       "file": "tests/plugin/hooks/test_release_note.py",
-      "start": 118,
-      "end": 130,
-      "name": "test_a_repo_with_its_pin_in_the_old_file_is_told_to_move",
-      "fingerprint": "a6b1c9838e08942b"
-    },
-    {
-      "file": "tests/plugin/hooks/test_release_note.py",
-      "start": 170,
-      "end": 173,
+      "start": 149,
+      "end": 152,
       "name": "test_the_newest_release_is_asked_at_most_once_a_day",
       "fingerprint": "037976b42a731f47"
     },
     {
       "file": "tests/plugin/hooks/test_release_note.py",
-      "start": 191,
-      "end": 195,
+      "start": 170,
+      "end": 174,
       "name": "test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only",
       "fingerprint": "2e33fe7cab2a0700"
     }
