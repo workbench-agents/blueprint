@@ -2,6 +2,6 @@
   "id": "D003.01",
   "title": "Sync reads the whole change, not only the lines under the anchors",
   "statement": "For a stale unit, sync reads everything that changed since its baseline, and the units it cites, and judges what bears on the unit.",
-  "why": "A retry planted in a real change of caliper broke a unit from beside its anchored lines, and only a reading of the whole change found it (#321). It costs more reading on a large change.",
+  "why": "A retry planted in a real change of caliper broke a unit from beside its anchored lines, and only a reading of the whole change found it (#321). It costs more reading on a large change. The user's decision, in place of R003.",
   "topic": "scope"
 }
