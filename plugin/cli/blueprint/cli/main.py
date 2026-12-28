@@ -2,7 +2,7 @@ import sys
 from dataclasses import replace
 
 from blueprint.cli import crash
-from blueprint.cli.index import COMMANDS, next_actions
+from blueprint.cli.index import COMMANDS, every_action, next_actions
 from blueprint.repo import pin
 from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, Failure, Ok, Partial, RefusalError, Reply, to_json
@@ -23,8 +23,8 @@ def dispatch(argv: list[str]) -> Ok | Partial:
     refuse_bad_settings()
     answer = command.run(argv[2:])
     if isinstance(answer, Partial):
-        return replace(answer, next=next_actions())
-    return Ok(answer, next_actions())
+        return replace(answer, next=next_actions(command))
+    return Ok(answer, next_actions(command))
 
 
 def refuse_bad_settings() -> None:
@@ -64,7 +64,9 @@ def main(argv: list[str]) -> int:
     except KeyboardInterrupt:
         return 130  # no reply and no traceback; the launcher reports the missing reply
     except RefusalError as refusal:
-        reply = Failure(refusal.code, refusal.message, refusal.hint, next_actions())
+        unknown = refusal.code is ErrorCode.UNKNOWN_COMMAND
+        actions = every_action() if unknown else next_actions(COMMANDS[argv[0], argv[1]])
+        reply = Failure(refusal.code, refusal.message, refusal.hint, actions)
         text = to_json(reply)
     except Exception as exc:  # the one guard that keeps any crash inside the reply envelope
         reply = internal_error(exc, argv)

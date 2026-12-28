@@ -67,6 +67,16 @@ def test_fields_that_cannot_be_written_as_json_are_an_internal_error(capsys, mon
     assert "TypeError" in saved.read_text()
 
 
-def test_every_reply_names_every_command_as_next(capsys):
-    _, reply = run(capsys, "status", "show")
-    assert reply["next"] == [{"command": c.spelling, "about": c.about} for c in COMMANDS.values()]
+EVERY_COMMAND = [{"command": c.spelling, "about": c.about} for c in COMMANDS.values()]
+
+
+@pytest.mark.parametrize("argv", [["status", "show"], ["status", "nope"], []])
+def test_status_show_and_an_unknown_command_name_every_command_as_next(capsys, argv):
+    _, reply = run(capsys, *argv)
+    assert reply["next"] == EVERY_COMMAND
+
+
+@pytest.mark.parametrize("argv", [["unit", "schema"], ["unit", "schema", "--no-such-flag"]])
+def test_any_other_reply_names_only_status_show_as_next(capsys, argv):
+    _, reply = run(capsys, *argv)
+    assert [action["command"] for action in reply["next"]] == ["blueprint status show"]
