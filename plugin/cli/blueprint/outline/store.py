@@ -2,10 +2,10 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from blueprint.cli.reply import field_errors
 from blueprint.outline.model import Outline
 from blueprint.outline.places import Places, applied, problems, required_places
 from blueprint.shared import repo
+from blueprint.shared.reply import field_errors
 from blueprint.topics.model import TypeName
 from blueprint.unit.store import Faulty, as_far_as_read
 

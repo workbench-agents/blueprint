@@ -3,9 +3,9 @@ from dataclasses import replace
 
 from blueprint.cli import crash
 from blueprint.cli.index import COMMANDS, next_actions
-from blueprint.cli.reply import ErrorCode, Failure, Ok, Partial, RefusalError, Reply, to_json
 from blueprint.repo import pin
 from blueprint.shared import repo
+from blueprint.shared.reply import ErrorCode, Failure, Ok, Partial, RefusalError, Reply, to_json
 
 BUG_FORM = "https://github.com/workbench-agents/blueprint/issues/new?template=bug.yml"
 

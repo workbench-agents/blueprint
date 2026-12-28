@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-from blueprint.cli.reply import ErrorCode, RefusalError
+from blueprint.shared.reply import ErrorCode, RefusalError
 
 RECORDS_FOLDER = "blueprint"
 # What makes a folder a record.

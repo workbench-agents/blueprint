@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 104,
-      "end": 120,
+      "start": 112,
+      "end": 128,
       "name": "discard",
-      "fingerprint": "8d3764d812491f72"
+      "fingerprint": "70c2a17d0a67f403"
     }
   ],
   "proofs": [
@@ -16,7 +16,7 @@
       "start": 53,
       "end": 61,
       "name": "test_discard_puts_everything_back_when_one_move_fails",
-      "fingerprint": "bbae851bb183a1f3"
+      "fingerprint": "ff23de49a69c1f25"
     }
   ],
   "references": {}

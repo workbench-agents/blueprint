@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from blueprint.cli.reply import RefusalError
+from blueprint.shared.reply import RefusalError
 from blueprint.repo import pin as pin_file
 
 BIN = Path(__file__).parents[3] / "plugin" / "bin"

@@ -4,9 +4,9 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from blueprint.cli.reply import ErrorCode, RefusalError, field_errors
 from blueprint.record.model import SCHEMA_VERSION, SHORT_NAME, SHORT_NAME_SHAPE, SYSTEM, NewRecord, RecordFile
 from blueprint.shared import repo
+from blueprint.shared.reply import ErrorCode, RefusalError, field_errors
 from blueprint.tree import store as tree
 from blueprint.tree.store import RECORD_FILE, RECORDS_FOLDER
 from blueprint.unit.model import Kind

@@ -1,4 +1,4 @@
-from blueprint.cli.command import Command
+from blueprint.shared.command import Command
 
 
 def test_a_command_is_spelled_with_the_program_its_noun_and_its_verb():

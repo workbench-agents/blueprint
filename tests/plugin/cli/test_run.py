@@ -1,3 +1,4 @@
+import ast
 import json
 import runpy
 import sys
@@ -30,3 +31,23 @@ def test_run_exits_with_the_status_of_the_reply(monkeypatch, capsys, argv, statu
         runpy.run_path(str(CLI / "run.py"), run_name="__main__")
     assert exited.value.code == status
     assert json.loads(capsys.readouterr().out)["status"] == ("ok" if status == 0 else "failed")
+
+
+def packages_imported(module: Path) -> set[str]:
+    # The packages of the CLI a module imports, by name; ruff refuses the relative form.
+    names = []
+    for node in ast.walk(ast.parse(module.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Import):
+            names += [alias.name for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            names += [f"{node.module}.{alias.name}" for alias in node.names]
+    return {name.split(".")[1] for name in names if name.startswith("blueprint.")}
+
+
+def test_shared_imports_no_other_package_and_no_other_package_imports_the_entry_point():
+    package = CLI / "blueprint"
+    imported: dict[str, set[str]] = {}
+    for module in package.rglob("*.py"):
+        imported.setdefault(module.relative_to(package).parts[0], set()).update(packages_imported(module))
+    assert imported["shared"] == {"shared"}
+    assert [folder for folder, found in imported.items() if "cli" in found] == ["cli"]

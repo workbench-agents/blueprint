@@ -7,8 +7,8 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from blueprint.cli.reply import ErrorCode, RefusalError, field_errors
 from blueprint.shared import repo
+from blueprint.shared.reply import ErrorCode, RefusalError, field_errors
 from blueprint.unit.model import ID_PATTERN, UNIT_NUMBER, UNIT_NUMBER_SHAPE, UnitFile, kind_order
 
 

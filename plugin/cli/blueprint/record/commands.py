@@ -2,24 +2,23 @@ from collections import Counter
 from enum import StrEnum
 from pathlib import Path
 
-from blueprint.cli.args import Usage, parse
-from blueprint.cli.command import Command
-from blueprint.cli.reply import ErrorCode, Partial, RefusalError
-from blueprint.cli.stdin import read_model
 from blueprint.links import store as links
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
-from blueprint.record import store
+from blueprint.record import removal, store
 from blueprint.record.coverage import cover
-from blueprint.record import removal
+from blueprint.record.faults import answered
 from blueprint.record.model import SYSTEM, NewRecord
 from blueprint.record.size import size_fields
 from blueprint.record.state import state_of
-from blueprint.record.text import flat_text, outline_text
 from blueprint.record.structure import structure_issues
+from blueprint.record.text import flat_text, outline_text
 from blueprint.record.validation import issues_of
 from blueprint.shared import repo
-from blueprint.shared.faults import answered
+from blueprint.shared.args import Usage, parse
+from blueprint.shared.command import Command
+from blueprint.shared.reply import ErrorCode, Partial, RefusalError
+from blueprint.shared.stdin import read_model
 from blueprint.topics.model import TYPES, TypeName
 from blueprint.tree import store as tree
 from blueprint.tree.store import TREE_INIT
