@@ -15,6 +15,13 @@
       "end": 80,
       "name": "the CLI runs the pinned release",
       "fingerprint": "12d7e13ab8e88242"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 10,
+      "end": 10,
+      "name": "a hook runs from the installed plugin's folder",
+      "fingerprint": "95d6fcc6dd4f9c8a"
     }
   ],
   "proofs": [
@@ -24,13 +31,6 @@
       "end": 244,
       "name": "test_a_pin_to_another_release_runs_that_release",
       "fingerprint": "7f8b99e6fe9c97f9"
-    },
-    {
-      "file": "tests/plugin/hooks/test_hooks.py",
-      "start": 64,
-      "end": 67,
-      "name": "test_the_registered_command_runs_the_hook_from_the_plugin_root",
-      "fingerprint": "dafc6011035cc528"
     }
   ],
   "references": {}
