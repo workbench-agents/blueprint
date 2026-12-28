@@ -1,7 +1,58 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 2,
+      "end": 3,
+      "name": "links the planned units, judges the ones whose code changed",
+      "fingerprint": "9d8fc5d05004572f"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 15,
+      "end": 15,
+      "name": "takes the units the stale check reports",
+      "fingerprint": "5e59950e66349b16"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 41,
+      "end": 47,
+      "name": "links again, revises or raises",
+      "fingerprint": "41cc3d0bb9ae461d"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 74,
+      "end": 78,
+      "name": "raises with the user",
+      "fingerprint": "16d9a9d0a0562db0"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 84,
+      "end": 84,
+      "name": "has the wording revised",
+      "fingerprint": "ea2e55612c449851"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/skills/sync/test_skill.py",
+      "start": 10,
+      "end": 15,
+      "name": "the skill is named sync and says when to use it",
+      "fingerprint": "6559f5a987d42d2d"
+    },
+    {
+      "file": "tests/plugin/skills/sync/test_skill.py",
+      "start": 24,
+      "end": 26,
+      "name": "only a unit in step is linked",
+      "fingerprint": "91fa07e1770ab3de"
+    }
+  ],
   "references": {}
 }

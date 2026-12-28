@@ -1,7 +1,31 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "start": 29,
+      "end": 47,
+      "name": "the merge is refused while a unit is stale",
+      "fingerprint": "ea15ad0f14dfe64f"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 57,
+      "end": 57,
+      "name": "a unit not linked stays stale and holds the merge",
+      "fingerprint": "c4d8c93477f8669d"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 84,
+      "end": 84,
+      "name": "returned to implemented once revised and linked",
+      "fingerprint": "ea2e55612c449851"
+    }
+  ],
   "proofs": [],
-  "references": {}
+  "references": {
+    "lifecycle:D009": "D009.01"
+  }
 }

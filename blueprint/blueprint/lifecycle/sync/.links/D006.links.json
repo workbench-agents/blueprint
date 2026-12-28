@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 55,
+      "end": 55,
+      "name": "stale in step linked alone when high and low impact; planned without asking",
+      "fingerprint": "cdb1e1555ddf29a1"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

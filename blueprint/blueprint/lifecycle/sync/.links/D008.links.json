@@ -1,7 +1,40 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 11,
+      "end": 11,
+      "name": "the wording changes only when the verdict may be applied alone",
+      "fingerprint": "4e33bad3fb998e08"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 80,
+      "end": 80,
+      "name": "listed with every other verdict",
+      "fingerprint": "b01bb9a505af0b23"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 85,
+      "end": 85,
+      "name": "writes the revision through the CLI, then links it",
+      "fingerprint": "ea2e55612c449851"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/skills/sync/test_skill.py",
+      "start": 18,
+      "end": 21,
+      "name": "the skill names unit revise",
+      "fingerprint": "3b6dd92379a84832"
+    }
+  ],
+  "references": {
+    "sync:C001": "C001.01",
+    "sync:D007": "D007.01"
+  }
 }

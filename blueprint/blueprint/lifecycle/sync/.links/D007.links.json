@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 23,
+      "end": 30,
+      "name": "the lost and changed places the CLI counts",
+      "fingerprint": "172fe1973b48d379"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 55,
+      "end": 55,
+      "name": "high impact: constraint, cited or owning, lost, proof changed; moves excepted",
+      "fingerprint": "cdb1e1555ddf29a1"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

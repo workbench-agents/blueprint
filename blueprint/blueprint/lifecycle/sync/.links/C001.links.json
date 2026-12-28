@@ -1,7 +1,36 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 11,
+      "end": 11,
+      "name": "wording changes only when the user said to go on",
+      "fingerprint": "4e33bad3fb998e08"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 74,
+      "end": 76,
+      "name": "a revise is raised with the user",
+      "fingerprint": "5d3d2146f2655924"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 84,
+      "end": 84,
+      "name": "told to go on: writes it, lists the old and the new",
+      "fingerprint": "ea2e55612c449851"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 86,
+      "end": 86,
+      "name": "a conflict and a not built wait even then",
+      "fingerprint": "77065a697f75c4bc"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

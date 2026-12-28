@@ -17,7 +17,7 @@ Sync writes through the `blueprint` command alone. It changes no code and no tes
 For each unit, read its text and its whole link: `blueprint record show <record> --unit D003 --unit D004 --links`. Read any contract, `CLAUDE.md` or doc that says the same thing: it is the quickest way to tell what was meant.
 
 - **A planned unit:** go to the code. When you doubt what was meant, read the commits that wrote the unit, from `git log -- <the unit's file>`.
-- **A stale unit:** read the whole change since its baseline, not only the lines under its anchors, as what breaks a unit is often beside them. Start with `git log --stat <baseline>..`. In a large change, save `git diff -M -C --color=always --color-moved=zebra --color-moved-ws=ignore-all-space <baseline>` to a file: it colours lines that only moved apart from lines that are new. Read every new line that bears on the unit. A place with `now: null` was edited, or moved to another file, or never was where the link says: search for its name.
+- **A stale unit:** read the whole change since its baseline, not only the lines under its anchors, as what breaks a unit is often beside them. Start with the files its link names, then `git log --stat <baseline>..` for the rest. In a large change, save `git diff -M -C --color=always --color-moved=zebra --color-moved-ws=ignore-all-space <baseline>` to a file: it colours lines that only moved apart from lines that are new. Read every new line that bears on the unit. A place with `now: null` was edited, or moved to another file, or never was where the link says: search for its name.
 
 ## 2. Check each unit, claim by claim
 
@@ -52,7 +52,7 @@ A difference was meant when something besides the code says so: the commit messa
 
 Say how sure you are: `high` when you read the code and the assertion for every claim, `medium` when a claim rests on inference, `low` when you could not tell.
 
-**Link a stale unit that is in step only when you are sure and little depends on it.** Ask the user first when you are less than `high`, or when its impact is high: the unit is a constraint, other units cite it or belong to it, an anchor or a proof was lost, or a proof changed. Lines that moved to another file unchanged are neither lost nor changed, though the check cannot tell. A planned unit in step is linked without asking.
+**Link a stale unit that is in step only when you are sure and little depends on it.** Unless they said to go on without them, ask the user first when you are less than `high`, or when its impact is high: the unit is a constraint, other units cite it or belong to it, an anchor or a proof was lost, or a proof changed. Lines that moved to another file unchanged are neither lost nor changed, though the check cannot tell. A planned unit in step is linked without asking.
 
 A stale unit you do not link stays stale. That is right: it keeps the difference in sight, and holds the merge, until it is settled.
 
@@ -64,6 +64,7 @@ A stale unit you do not link stays stale. That is right: it keeps the difference
 - Lines that stand twice in a file are refused: widen the range until it is the only one.
 - Write the JSON to a temporary file, one for each unit, and run `blueprint unit link <record> --unit D003 < /full/path/D003.json`, one call at a time. `blueprint unit schema` gives the shape, as `link_schema`. The call replaces the unit's whole link.
 - An empty `gaps` in the reply says that the unit has some proof, not that each claim has one.
+- When all are linked, run `blueprint links check` again: only what you left unlinked may still be stale or planned.
 
 ## 5. Look for decisions no unit holds
 
@@ -76,7 +77,7 @@ Did what you read settle something that no unit records, such as a new rule in t
    - A `revise`: the full new statement, and a new why when the change made it untrue, each at most 300 characters by `wc -m`. It says what was decided, never how the code does it. When a rule or a doc still says the old thing, name it.
    - A unit in step that waits for the user's word, why, and the file with the link ready to write.
    - The decisions no unit holds.
-2. **One line for each unit:** verdict, how sure you are, its impact when it was stale, and what you linked. Say so when the old link was wrong. In a pull request, put this table in its description.
+2. **One line for each unit:** verdict, how sure you are, its impact when it was stale, a line of reasons, and what you linked. Say so when the old link was wrong. In a pull request, put this table in its description.
 3. **The claims with no proof**, and whether you ran the proofs. Run them only in an environment that is already set up. Never break code to test a proof, unless in a copy with a throwaway home folder.
 
 ## When the user said to go on without them

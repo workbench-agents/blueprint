@@ -1,7 +1,29 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 20,
+      "end": 20,
+      "name": "reads the whole change since the baseline, judges what bears on the unit",
+      "fingerprint": "e3683c55a91e3b70"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 69,
+      "end": 71,
+      "name": "a decision no unit holds is named, never written",
+      "fingerprint": "697292302128f453"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 79,
+      "end": 79,
+      "name": "reported to the user",
+      "fingerprint": "c7a17ce416741dd6"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

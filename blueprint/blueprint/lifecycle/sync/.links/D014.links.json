@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 43,
+      "end": 44,
+      "name": "meant tells revise from conflict",
+      "fingerprint": "fbdfa38bb8378ab9"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 51,
+      "end": 51,
+      "name": "meant only when something besides the code says so",
+      "fingerprint": "fa033b2729d93f49"
+    }
+  ],
   "proofs": [],
   "references": {}
 }
