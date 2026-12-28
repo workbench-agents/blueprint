@@ -1,11 +1,11 @@
 from collections.abc import Callable
-from functools import cache
+from functools import cache, partial
 from pathlib import Path
 
 from blueprint.links import history
 from blueprint.links import store as links
 from blueprint.links.model import LinksFile, UnitState
-from blueprint.links.stale import stale_unit
+from blueprint.links.stale import Elsewhere, PlaceState, checked
 from blueprint.record import state as states
 from blueprint.record.faults import repair_hints
 from blueprint.shared import repo
@@ -70,17 +70,25 @@ def check(args: list[str]) -> dict[str, object] | Partial:
         changes = cache(lambda base: history.changes(root, base))
         stale = []
         dirty = cache(lambda: history.dirty(root))
+        moved = []
         for name, (kept, path) in linked.items():
-            shown = stale_unit(root, renamer(root, path, changes), name, kept, ids, set(faulty))
-            if shown is not None:
+            shown = checked(Elsewhere(root, *searched(root, path, changes)), name, kept, ids, set(faulty))
+            if shown["reasons"]:
                 stale.append(shown | since(root, found, shown, kept, history.last_written(root, path), dirty()))
+            elif gone := elsewhere_now(shown["places"]):
+                moved.append({"unit": name, "places": gone})
         stale_count = dict.fromkeys(found, 0)
         for shown in stale:
             stale_count[str(shown["unit"]).partition(":")[0]] += 1
         spread = {short_name: spread_of(folder, stale_count) for short_name, folder in found.items()}
-    fields: dict[str, object] = {"stale": stale, "planned": sorted(planned), "records": spread}
+    fields: dict[str, object] = {"stale": stale, "moved": moved, "planned": sorted(planned), "records": spread}
     cause = {key: value for key, value in (("faulty", faulty), ("faulty_links", faulty_links)) if value}
     return Partial(fields | cause, hint(repairs, bool(faulty_links))) if cause else fields
+
+
+def elsewhere_now(places: object) -> list[object]:
+    # The places of a unit that is not stale whose lines are in another file than its links file says (links:D040).
+    return [place for place in places if place["state"] == PlaceState.MOVED] if isinstance(places, list) else []
 
 
 def since(
@@ -104,17 +112,26 @@ def since(
     return {"baseline": baseline, "uncommitted": sorted(files & dirty)}
 
 
-def renamer(
+def searched(
     root: Path, links_path: str, changes: Callable[[str], dict[str, str | None]]
-) -> Callable[[str], str | None]:
-    # The name git gives a file of the unit's now, from the commit that last wrote its links file (links:D008); None
-    # when it was deleted, or there is no such commit to tell from.
-    def renamed(file: str) -> str | None:
+) -> tuple[Callable[[str], str | None], Callable[[], dict[str, Callable[[], list[bytes]]]]]:
+    # From the commit that last wrote the unit's links file (links:D008): the name git gives a file of the unit's now,
+    # None when it was deleted or there is no such commit to tell from; and the files changed since, each with what it
+    # held then.
+    @cache
+    def base() -> str | None:
         history.check_full_history(root)
-        base = history.last_written(root, links_path)
-        return None if base is None else changes(base).get(file)
+        return history.last_written(root, links_path)
 
-    return renamed
+    def renamed(file: str) -> str | None:
+        return None if (since := base()) is None else changes(since).get(file)
+
+    def changed() -> dict[str, Callable[[], list[bytes]]]:
+        if (since := base()) is None:
+            return {}
+        return {now: partial(history.lines_at, root, since, was) for was, now in changes(since).items() if now}
+
+    return renamed, changed
 
 
 def hint(repairs: set[Repair], links_faulty: bool) -> str:

@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 38,
-      "end": 55,
+      "start": 70,
+      "end": 84,
       "name": "place_state",
-      "fingerprint": "45fefa03f543f953"
+      "fingerprint": "9cba01858ff76e53"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 58,
-      "end": 70,
+      "start": 97,
+      "end": 99,
       "name": "found_in",
-      "fingerprint": "b73db44a7d9fa61d"
+      "fingerprint": "f115916a3744aef3"
     }
   ],
   "proofs": [
@@ -54,5 +54,7 @@
       "fingerprint": "b87b1d561234fe2c"
     }
   ],
-  "references": {}
+  "references": {
+    "links:D040": "D040.01"
+  }
 }

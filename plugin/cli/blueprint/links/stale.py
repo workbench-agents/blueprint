@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 
@@ -35,39 +36,67 @@ def content_of(root: Path, file: str) -> list[bytes] | None:
     return lines_of(path.read_bytes()) if path.is_file() and not path.is_symlink() else None
 
 
-def place_state(
-    root: Path, renamed: Callable[[str], str | None], place: Place
-) -> tuple[PlaceState, tuple[str, int, int] | None] | None:
+# Fewer lines than this say too little to tell where they went: the same line or two stands in many files.
+SEARCHED_LINES = 3
+
+
+@dataclass
+class Elsewhere:
+    # Where a unit's place is looked for when its file does not hold it: under the file's new name, then in the files
+    # changed since the unit was linked (links:D040). git is asked only then.
+    root: Path
+    renamed: Callable[[str], str | None] = lambda _: None
+    # The files git holds that changed since, each with what it held then: nothing when it is new.
+    changed: Callable[[], dict[str, Callable[[], list[bytes]]]] = dict
+
+    def found(self, place: Place) -> tuple[str, int, int] | None:
+        # The one place of the changed files, of the same kind of file, whose lines are the place's and were not there
+        # before: a copy that stood there already is not where the lines went, and lines in two places are not guessed
+        # at.
+        if place.end - place.start + 1 < SEARCHED_LINES:
+            return None
+        suffix = Path(place.file).suffix
+        found = [
+            (file, *lines)
+            for file, before in self.changed().items()
+            if Path(file).suffix == suffix
+            and (hits := every_run(content_of(self.root, file) or [], place))
+            and not every_run(before(), place)
+            for lines in hits
+        ]
+        return found[0] if len(found) == 1 else None
+
+
+def place_state(elsewhere: Elsewhere, place: Place) -> tuple[PlaceState, tuple[str, int, int] | None] | None:
     # What became of a place, and where it is now; None when its lines are where they were, as they were. A place
-    # that is not is looked for by its fingerprint in its file (links:D006); git is asked for the file's new name
-    # only when it is gone from where it was.
+    # that is not is looked for by its fingerprint in its file (links:D006), then elsewhere.
+    root = elsewhere.root
     file, start, end = place.key
     content = content_of(root, file)
     if content is not None and end <= len(content) and fingerprint(content[start - 1 : end]) == place.fingerprint:
         return None
-    now_file = file if content is not None else renamed(file)
+    now_file = file if content is not None else elsewhere.renamed(file)
     content = content if now_file == file else (content_of(root, now_file) if now_file is not None else None)
-    if now_file is None or content is None:
-        return PlaceState.LOST, None
-    found = found_in(content, place)
-    if found is None:
-        return PlaceState.CHANGED, None
-    return (PlaceState.MOVED if now_file != file else PlaceState.SHIFTED), (now_file, *found)
+    if now_file is not None and content is not None and (found := found_in(content, place)) is not None:
+        return (PlaceState.MOVED if now_file != file else PlaceState.SHIFTED), (now_file, *found)
+    if (moved := elsewhere.found(place)) is not None:
+        return PlaceState.MOVED, moved
+    return (PlaceState.LOST if content is None else PlaceState.CHANGED), None
 
 
-def found_in(content: list[bytes], place: Place) -> tuple[int, int] | None:
-    # The range of the place's length whose lines have its fingerprint; the nearest to where it was when there are
-    # several.
+def every_run(content: list[bytes], place: Place) -> list[tuple[int, int]]:
+    # Each range of the place's length whose lines have its fingerprint.
     size = place.end - place.start + 1
-    starts = [
-        first
+    return [
+        (first, first + size - 1)
         for first in range(1, len(content) - size + 2)
         if fingerprint(content[first - 1 : first - 1 + size]) == place.fingerprint
     ]
-    if not starts:
-        return None
-    first = min(starts, key=lambda candidate: (abs(candidate - place.start), candidate))
-    return first, first + size - 1
+
+
+def found_in(content: list[bytes], place: Place) -> tuple[int, int] | None:
+    # Where a file holds the place's lines; the nearest to where it was when there are several.
+    return min(every_run(content, place), key=lambda lines: (abs(lines[0] - place.start), lines), default=None)
 
 
 def shifted_since(root: Path, kept: LinksFile, kinds: dict[str, list[NewPlace]]) -> list[str]:
@@ -83,7 +112,7 @@ def shifted_since(root: Path, kept: LinksFile, kinds: dict[str, list[NewPlace]])
             was = held.get(place.key)
             if was is None:
                 continue
-            state = place_state(root, lambda _: None, was)
+            state = place_state(Elsewhere(root), was)
             if state is None or state[1] is None:
                 continue
             there = fingerprint((content_of(root, place.file) or [])[place.start - 1 : place.end])
@@ -98,23 +127,22 @@ def shifted_since(root: Path, kept: LinksFile, kinds: dict[str, list[NewPlace]])
     return found
 
 
-def stale_unit(
-    root: Path,
-    renamed: Callable[[str], str | None],
+def checked(
+    elsewhere: Elsewhere,
     name: str,
     kept: LinksFile,
     ids: dict[str, str],
     faulty: set[str],
-) -> dict[str, object] | None:
-    # The unit as the reply shows it when it is stale (links:D004, D033), else None. ids holds the id of every unit
-    # whose file can be read; faulty names those whose file is there and cannot be.
+) -> dict[str, object]:
+    # The unit as the reply shows it when it is stale (links:D004, D033); with no reason, it is not. ids holds the id of
+    # every unit whose file can be read; faulty names those whose file is there and cannot be.
     places = [
         {"kind": kind.value}
         | place.model_dump(exclude={"fingerprint"}, exclude_none=True)
         | {"state": found[0].value, "now": None if found[1] is None else dict(zip(("file", "start", "end"), found[1]))}
         for kind, kept_places in ((Kind.ANCHOR, kept.anchors), (Kind.PROOF, kept.proofs))
         for place in kept_places
-        if (found := place_state(root, renamed, place)) is not None
+        if (found := place_state(elsewhere, place)) is not None
     ]
     reasons = {
         Reason(f"{place['kind']}_{place['state']}")
@@ -136,6 +164,4 @@ def stale_unit(
     if cited:
         reasons.add(Reason.CITED_UNIT_REVISED)
         shown["cited"] = cited
-    if not reasons:
-        return None
     return shown | {"reasons": [reason.value for reason in Reason if reason in reasons], "places": places}

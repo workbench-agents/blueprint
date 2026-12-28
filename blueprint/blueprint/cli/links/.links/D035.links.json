@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/history.py",
-      "start": 22,
-      "end": 27,
+      "start": 23,
+      "end": 28,
       "name": "last_written",
       "fingerprint": "a053bc06f71095ac"
     }
@@ -13,29 +13,29 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 362,
-      "end": 366,
+      "start": 463,
+      "end": 467,
       "name": "test_a_links_file_not_committed_is_checked_against_the_working_tree",
       "fingerprint": "3185511f9947767d"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 455,
-      "end": 466,
+      "start": 568,
+      "end": 579,
       "name": "test_a_repository_with_no_commit_checks_against_the_working_tree",
       "fingerprint": "27ed97c111b80e10"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 469,
-      "end": 481,
+      "start": 582,
+      "end": 594,
       "name": "test_a_links_file_git_never_held_has_no_baseline",
       "fingerprint": "42c0887b21cfd49e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 484,
-      "end": 487,
+      "start": 597,
+      "end": 600,
       "name": "test_a_staged_rename_is_found_from_a_links_file_not_committed",
       "fingerprint": "46cf197348d7094e"
     }

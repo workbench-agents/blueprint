@@ -1,0 +1,7 @@
+{
+  "id": "D040.01",
+  "title": "Lines that left their file are looked for in the files that changed",
+  "statement": "Three lines or more that their file no longer holds are looked for in the files of the same suffix that git holds and that changed since the baseline. They moved when they stand in one place there, where they did not before. links check names such a unit as moved, not stale.",
+  "why": "A file split made every unit linked to it stale, though no line changed (#321). A line or two, a quote in a doc and an old copy can stand elsewhere while the code itself was edited, so none counts. Naming the unit lets it be linked again. The user's decision, #530; the limits were delegated (U4).",
+  "topic": "interface"
+}
