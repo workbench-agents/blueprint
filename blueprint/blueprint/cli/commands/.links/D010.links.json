@@ -1,0 +1,51 @@
+{
+  "state": "implemented",
+  "wording": "6dab0b47dc81ea27",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 154,
+      "end": 156,
+      "name": "show: the state into record: A record's computed state sits inside record",
+      "fingerprint": "09ae45931e9f83de"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/reply.py",
+      "start": 38,
+      "end": 48,
+      "name": "ENVELOPE_KEYS, check_fields: No command has a reply field named status, ok, error, message, hint or next",
+      "fingerprint": "6a37f892e2d6e79a"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/reply.py",
+      "start": 51,
+      "end": 57,
+      "name": "Ok checks its fields: No command has a reply field named status, ok, error, message, hint or next",
+      "fingerprint": "b2c750f7782710bd"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/reply.py",
+      "start": 64,
+      "end": 72,
+      "name": "Partial checks its fields: No command has a reply field named status, ok, error, message, hint or next",
+      "fingerprint": "ef723dece9a17508"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 23,
+      "end": 39,
+      "name": "test_a_created_record_is_returned_by_show: A record's computed state sits inside record",
+      "fingerprint": "b72aa4cb8f49e452"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
+      "start": 93,
+      "end": 101,
+      "name": "test_a_command_cannot_overwrite_the_envelope: No command has a reply field named status, ok, error, message, hint or next",
+      "fingerprint": "8b0f8462648ab886"
+    }
+  ],
+  "references": {}
+}

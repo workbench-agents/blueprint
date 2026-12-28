@@ -1,0 +1,58 @@
+{
+  "state": "implemented",
+  "wording": "187cfa06f4f3d8db",
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 66,
+      "end": 97,
+      "name": "PostToolUse and PostToolUseFailure: A hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "fingerprint": "0a7d68a4b99418b7"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "start": 13,
+      "end": 18,
+      "name": "only after a commit or a push: A hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "fingerprint": "36a355b88ae8e041"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "start": 34,
+      "end": 35,
+      "name": "runs blueprint links check: A hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "fingerprint": "e6af4861cb634710"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "start": 41,
+      "end": 44,
+      "name": "a note, and exit 0: It only warns",
+      "fingerprint": "35f64a4a3b39218c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "start": 109,
+      "end": 116,
+      "name": "test_the_stale_warning_is_registered_for_git_commands_that_worked_and_that_failed: A hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "fingerprint": "87f3a081a7eb2feb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "start": 67,
+      "end": 85,
+      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: A hook in the plugin runs the stale check after the agent commits and after it pushes; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: It only warns",
+      "fingerprint": "96974167e88088cb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "start": 88,
+      "end": 91,
+      "name": "test_after_any_other_command_nothing_is_checked: A hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "fingerprint": "3c1c55c2a0c9b06f"
+    }
+  ],
+  "references": {}
+}

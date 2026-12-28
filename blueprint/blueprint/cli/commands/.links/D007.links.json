@@ -1,0 +1,81 @@
+{
+  "state": "implemented",
+  "wording": "de7271348b1c9ae6",
+  "anchors": [
+    {
+      "file": "plugin/bin/blueprint",
+      "start": 1,
+      "end": 11,
+      "name": "the launcher finds its plugin: The plugin ships an executable named blueprint in its bin folder",
+      "fingerprint": "0624d527876abaad"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "start": 51,
+      "end": 92,
+      "name": "a pin to another release: It runs, with uv, the bundled program or the release the repository pins",
+      "fingerprint": "2bcc2a0b70de9441"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "start": 77,
+      "end": 80,
+      "name": "pinned: uvx: uv fetches what it needs on first run",
+      "fingerprint": "12d7e13ab8e88242"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "start": 94,
+      "end": 112,
+      "name": "the bundled CLI: It runs, with uv, the bundled program or the release the repository pins",
+      "fingerprint": "6af3e99f8b828013"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "start": 106,
+      "end": 106,
+      "name": "uv run: uv fetches what it needs on first run",
+      "fingerprint": "4b6e92dea7225740"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 4,
+      "end": 4,
+      "name": "allowed-tools: Bash(blueprint *): A skill calls it as blueprint <noun> <verb>",
+      "fingerprint": "23d1c4f28d7a888c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 32,
+      "end": 35,
+      "name": "test_the_command_runs_by_name_from_any_folder: The plugin ships an executable named blueprint in its bin folder",
+      "fingerprint": "87c51f46ada54e3b"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 76,
+      "end": 87,
+      "name": "test_the_command_runs_through_a_symlink: The plugin ships an executable named blueprint in its bin folder",
+      "fingerprint": "e8739f8615c73e0d"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 125,
+      "end": 137,
+      "name": "test_the_environment_is_kept_in_the_cache_of_a_read_only_plugin: uv fetches what it needs on first run",
+      "fingerprint": "fbc975bc3c3dc5d4"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 238,
+      "end": 244,
+      "name": "test_a_pin_to_another_release_runs_that_release: It runs, with uv, the bundled program or the release the repository pins",
+      "fingerprint": "7f8b99e6fe9c97f9"
+    }
+  ],
+  "references": {
+    "plugin:D008": "80cecf667c13e1c9"
+  }
+}

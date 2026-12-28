@@ -1,0 +1,22 @@
+{
+  "state": "implemented",
+  "wording": "e8277396ede55ea3",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/removal.py",
+      "start": 53,
+      "end": 56,
+      "name": "remove's hint: the lesson of a decision removed as wrong goes in a rejected approach",
+      "fingerprint": "c8fe34ea08de16bf"
+    },
+    {
+      "file": "plugin/skills/records/SKILL.md",
+      "start": 55,
+      "end": 55,
+      "name": "records skill: the lesson of a decision removed as wrong goes in a rejected approach",
+      "fingerprint": "d60518118e987823"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

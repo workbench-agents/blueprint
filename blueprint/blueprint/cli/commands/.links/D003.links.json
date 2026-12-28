@@ -1,0 +1,44 @@
+{
+  "state": "implemented",
+  "wording": "8e1ab93f432e3e3e",
+  "anchors": [
+    {
+      "file": ".github/workflows/records.yml",
+      "start": 30,
+      "end": 30,
+      "name": "records: blueprint record validate: The check of a pull request calls the commands through the launcher",
+      "fingerprint": "0b1c7e09e072ed1a"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "start": 31,
+      "end": 31,
+      "name": "stale units: blueprint links check: The check of a pull request calls the commands through the launcher",
+      "fingerprint": "21be7da3d0e06645"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 4,
+      "end": 4,
+      "name": "allowed-tools: Bash(blueprint *): Skills call the commands through the launcher on the path",
+      "fingerprint": "23d1c4f28d7a888c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/github/workflows/test_records.py",
+      "start": 35,
+      "end": 48,
+      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: The check of a pull request calls the commands through the launcher",
+      "fingerprint": "fcecf97e0dd6de7f"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 471,
+      "end": 496,
+      "name": "test_claude_code_puts_the_plugin_bin_folder_on_the_path: Skills call the commands through the launcher on the path",
+      "fingerprint": "4a4c940adde5b5fd"
+    }
+  ],
+  "references": {}
+}

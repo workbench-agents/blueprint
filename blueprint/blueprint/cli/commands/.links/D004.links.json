@@ -1,0 +1,71 @@
+{
+  "state": "implemented",
+  "wording": "f77b754239c44fbf",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/index.py",
+      "start": 12,
+      "end": 15,
+      "name": "COMMANDS: The commands built are exactly the eighteen listed",
+      "fingerprint": "1282edf21a460f56"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 220,
+      "end": 228,
+      "name": "links COMMANDS: The commands built are exactly the eighteen listed",
+      "fingerprint": "4f959cff2e75f8ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "start": 126,
+      "end": 134,
+      "name": "outline COMMANDS: The commands built are exactly the eighteen listed",
+      "fingerprint": "ee6dc01dea488fd7"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 234,
+      "end": 266,
+      "name": "record COMMANDS: The commands built are exactly the eighteen listed",
+      "fingerprint": "eb3ad804657fc520"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
+      "start": 31,
+      "end": 38,
+      "name": "repo COMMANDS: The commands built are exactly the eighteen listed",
+      "fingerprint": "5151ade6c87b908e"
+    },
+    {
+      "file": "plugin/cli/blueprint/status/commands.py",
+      "start": 36,
+      "end": 36,
+      "name": "status COMMANDS: The commands built are exactly the eighteen listed",
+      "fingerprint": "ed7e0dd60d8a6d42"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 219,
+      "end": 233,
+      "name": "sync COMMANDS: The commands built are exactly the eighteen listed",
+      "fingerprint": "c98d051d2a19ff2f"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/commands.py",
+      "start": 15,
+      "end": 22,
+      "name": "tree COMMANDS: The commands built are exactly the eighteen listed",
+      "fingerprint": "5b127ca669f50ce4"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 275,
+      "end": 296,
+      "name": "unit COMMANDS: The commands built are exactly the eighteen listed",
+      "fingerprint": "b3885caa62d9d27d"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

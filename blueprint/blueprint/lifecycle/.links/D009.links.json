@@ -1,0 +1,32 @@
+{
+  "state": "implemented",
+  "wording": "66c4ff4d42353e8e",
+  "anchors": [
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "start": 6,
+      "end": 11,
+      "name": "name and triggers: The stale check runs on every push to a pull request, as a check of its own beside the records check",
+      "fingerprint": "818693ff3d3426cb"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "start": 29,
+      "end": 47,
+      "name": "Refuse stale units: It fails while an implemented or verified unit is stale",
+      "fingerprint": "73ea9a8129151dc9"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 116,
+      "end": 123,
+      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: It fails while an implemented or verified unit is stale",
+      "fingerprint": "4d8113df1eb8d209"
+    }
+  ],
+  "references": {
+    "links:D020": "d415cb177a2e815b"
+  }
+}

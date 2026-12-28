@@ -1,0 +1,37 @@
+{
+  "state": "implemented",
+  "wording": "2ccd975af7658183",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "start": 13,
+      "end": 29,
+      "name": "repo_root: records live in the repository of the code they describe",
+      "fingerprint": "f8c411b156898cc3"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "start": 12,
+      "end": 17,
+      "name": "records: records live in the repository of the code they describe",
+      "fingerprint": "443f7176ac64bb5f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "start": 9,
+      "end": 15,
+      "name": "test_the_repository_is_found_from_a_folder_inside_it: records live in the repository of the code they describe",
+      "fingerprint": "cf10fc3fc4554dcd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "start": 18,
+      "end": 24,
+      "name": "test_outside_a_git_repository_is_an_environment_error: records live in the repository of the code they describe",
+      "fingerprint": "99ae28250f086614"
+    }
+  ],
+  "references": {}
+}

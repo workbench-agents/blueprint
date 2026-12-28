@@ -1,0 +1,30 @@
+{
+  "state": "implemented",
+  "wording": "bd7e09a3fe23543f",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "start": 20,
+      "end": 38,
+      "name": "records_under: no depth is set for a tree of records",
+      "fingerprint": "a3bf8a745b08eede"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "start": 46,
+      "end": 52,
+      "name": "test_a_system_counts_the_components_beneath_it_at_any_depth_and_none_of_its_systems_units: no depth is set for a tree of records",
+      "fingerprint": "b189d4b6e81bcddb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "start": 25,
+      "end": 33,
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: no depth is set for a tree of records",
+      "fingerprint": "b39e58e8e84aa737"
+    }
+  ],
+  "references": {}
+}

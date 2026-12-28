@@ -1,0 +1,15 @@
+{
+  "state": "implemented",
+  "wording": "788eb84459b792ed",
+  "anchors": [
+    {
+      "file": "plugin/cli/pyproject.toml",
+      "start": 9,
+      "end": 9,
+      "name": "dependencies: The CLI calls no model and needs no API key",
+      "fingerprint": "fce46e056bf7ed7f"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}
