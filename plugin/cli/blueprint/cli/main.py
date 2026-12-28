@@ -5,14 +5,19 @@ from blueprint.cli import crash
 from blueprint.cli.index import COMMANDS, next_actions
 from blueprint.repo import pin
 from blueprint.shared import repo
+from blueprint.shared.command import Command
 from blueprint.shared.reply import ErrorCode, Failure, Ok, Partial, RefusalError, Reply, to_json
 
 BUG_FORM = "https://github.com/workbench-agents/blueprint/issues/new?template=bug.yml"
 
 
-def dispatch(argv: list[str]) -> Ok | Partial:
+def command_of(argv: list[str]) -> Command | None:
     # A command is its first two words, matched exactly; the arguments after them go to the command's parser.
-    command = COMMANDS.get((argv[0], argv[1])) if len(argv) >= 2 else None
+    return COMMANDS.get((argv[0], argv[1])) if len(argv) >= 2 else None
+
+
+def dispatch(argv: list[str]) -> Ok | Partial:
+    command = command_of(argv)
     if command is None:
         given = " ".join(argv[:2])
         raise RefusalError(
@@ -23,8 +28,8 @@ def dispatch(argv: list[str]) -> Ok | Partial:
     refuse_bad_settings()
     answer = command.run(argv[2:])
     if isinstance(answer, Partial):
-        return replace(answer, next=next_actions())
-    return Ok(answer, next_actions())
+        return replace(answer, next=next_actions(command))
+    return Ok(answer, next_actions(command))
 
 
 def refuse_bad_settings() -> None:
@@ -64,7 +69,7 @@ def main(argv: list[str]) -> int:
     except KeyboardInterrupt:
         return 130  # no reply and no traceback; the launcher reports the missing reply
     except RefusalError as refusal:
-        reply = Failure(refusal.code, refusal.message, refusal.hint, next_actions())
+        reply = Failure(refusal.code, refusal.message, refusal.hint, next_actions(command_of(argv)))
         text = to_json(reply)
     except Exception as exc:  # the one guard that keeps any crash inside the reply envelope
         reply = internal_error(exc, argv)
