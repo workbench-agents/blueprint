@@ -46,6 +46,7 @@ def test_the_verdict_follows_from_the_marks_and_from_what_was_meant(claims, prop
         ([], {}, "at least 1 item"),
         ([HOLDS | {"claim": "x" * 161}], {}, "at most 160 characters"),
         ([HOLDS], {"reason": "two\nlines"}, "one visible line"),
+        ([HOLDS | {"anchors": [ANCHOR | {"name": "x" * 161}]}], {}, "the name of a place"),
         ([HOLDS], {"unit": "D001"}, "should match pattern"),
         ([HOLDS], {"confidence": "sure"}, "Input should be"),
         ([HOLDS], {"verdict": "in_step"}, "Extra inputs"),

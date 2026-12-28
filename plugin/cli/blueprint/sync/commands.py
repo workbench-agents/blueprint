@@ -1,9 +1,8 @@
-from collections.abc import Iterator
 from contextlib import ExitStack
 from pathlib import Path
 
-from blueprint.links.commands import report
-from blueprint.links.impact import HighImpact
+from blueprint.links.commands import Report, report
+from blueprint.links.impact import HighImpact, level
 from blueprint.links.model import LinksFile, NewLinks
 from blueprint.record import store as records
 from blueprint.shared import repo
@@ -50,25 +49,21 @@ def schema(args: list[str]) -> dict[str, object]:
     }
 
 
-def stale_units(root: Path) -> dict[str, list[str]]:
-    # Each stale unit, with why its impact is high; no reason when it is low.
-    found = report(root)
-    fields = found.fields if isinstance(found, Partial) else found
-    stale = fields["stale"]
-    return {unit["unit"]: unit["impact"]["because"] for unit in stale} if isinstance(stale, list) else {}
-
-
-def action_of(judged: Judgement, stale: dict[str, list[str]], approved: bool) -> Action:
-    # A stale unit in step is linked without the user when the agent is sure and little depends on it; one never
-    # linked, or not stale, when the agent could tell at all (sync:D006).
+def action_of(judged: Judgement, found: Report, approved: bool) -> Action:
+    # A unit in step that was never linked is linked when the agent could tell at all; one with a link that a wrong one
+    # would replace, only when it is sure and little depends on the unit (sync:D006). Code that only moved is the code
+    # that was linked, so there it is enough to be sure.
     if verdict_of(judged.claims) is not Verdict.IN_STEP:
         return Action.RAISE
     if approved:
         return Action.LINKED
-    if judged.unit in stale:
-        sure = judged.confidence is Confidence.HIGH and not stale[judged.unit]
-    else:
+    if found.never_linked(judged.unit):
         sure = judged.confidence is not Confidence.LOW
+    elif judged.unit in {moved["unit"] for moved in found.moved}:
+        sure = judged.confidence is Confidence.HIGH
+    else:
+        # A file that cannot be read may hold a unit that depends on this one.
+        sure = judged.confidence is Confidence.HIGH and not found.impact_of(judged.unit) and not found.cause
     return Action.LINKED if sure else Action.ASK
 
 
@@ -83,42 +78,60 @@ def check_approved(judged: list[Judgement], approved: list[str]) -> None:
         )
 
 
-def prepared(root: Path, folders: dict[str, Path], judged: list[Judgement]) -> dict[str, LinksFile]:
-    # What each unit in step would be linked to, whether it is now or after the user agreed. Every fault of every unit
-    # is told at once, and then nothing is written.
-    found: dict[str, LinksFile] = {}
-    refused: list[RefusalError] = []
-    for one in judged:
-        short_name, _, number = one.unit.partition(":")
-        folder = folders[short_name]
+def together(refused: list[RefusalError]) -> RefusalError:
+    # Every fault of every unit is told at once, and then nothing is written.
+    codes = {refusal.code for refusal in refused}
+    return RefusalError(
+        codes.pop() if len(codes) == 1 else ErrorCode.INVALID_INPUT,
+        f"Nothing was linked. {' '.join(refusal.message for refusal in refused)}",
+        " ".join(dict.fromkeys(refusal.hint for refusal in refused)),
+    )
+
+
+def folders_of(root: Path, judged: list[Judgement]) -> dict[str, Path]:
+    found: dict[str, Path] = {}
+    refused = []
+    for short_name in sorted({one.record for one in judged}):
         try:
-            if verdict_of(one.claims) is Verdict.IN_STEP:
-                found[one.unit] = linking.prepared(root, folder, number, NewLinks(**places(one.claims)))
-            else:
-                linking.linkable(folder, store.read_units(folder, store.unit_numbers(folder)), number)
+            found[short_name] = tree.find(root, short_name)
+            records.load(found[short_name])  # refused when the record cannot be used
         except RefusalError as refusal:
-            refused.append(RefusalError(refusal.code, f"{one.unit}: {refusal.message}", refusal.hint))
+            refused.append(refusal)
     if refused:
-        raise RefusalError(
-            refused[0].code,
-            f"Nothing was linked. {' '.join(refusal.message for refusal in refused)}",
-            " ".join(dict.fromkeys(refusal.hint for refusal in refused)),
-        )
+        raise together(refused)
     return found
 
 
-def shown(judged: Judgement, action: Action, stale: dict[str, list[str]], written: bool) -> dict[str, object]:
-    verdict = verdict_of(judged.claims)
-    because = stale.get(judged.unit)
+def prepared(root: Path, folders: dict[str, Path], judged: list[Judgement]) -> dict[str, LinksFile]:
+    # What each unit in step would be linked to, whether it is now or after the user agreed.
+    found: dict[str, LinksFile] = {}
+    refused = []
+    for one in judged:
+        folder = folders[one.record]
+        try:
+            if verdict_of(one.claims) is Verdict.IN_STEP:
+                found[one.unit] = linking.prepared(root, folder, one.number, NewLinks(**places(one.claims)))
+            else:
+                units = store.read_units(folder, store.unit_numbers(folder))
+                linking.linkable(folder, units, one.number)
+        except RefusalError as refusal:
+            refused.append(RefusalError(refusal.code, f"{one.unit}: {refusal.message}", refusal.hint))
+    if refused:
+        raise together(refused)
+    return found
+
+
+def shown(judged: Judgement, action: Action, found: Report, written: bool) -> dict[str, object]:
+    held = [claim for claim in judged.claims if claim.mark is Mark.HOLDS]
     fields: dict[str, object] = {
         "unit": judged.unit,
-        "verdict": verdict.value,
+        "verdict": verdict_of(judged.claims).value,
         "action": action.value,
         "confidence": judged.confidence.value,
-        "impact": None if because is None else {"level": "high" if because else "low", "because": because},
+        "impact": None if found.never_linked(judged.unit) else level(found.impact_of(judged.unit)),
         "written": written,
-        "not_proven": [claim.claim for claim in judged.claims if claim.mark is Mark.HOLDS and not claim.proofs],
-        "not_anchored": [claim.claim for claim in judged.claims if claim.mark is Mark.HOLDS and not claim.anchors],
+        "not_proven": [claim.claim for claim in held if not claim.proofs],
+        "not_anchored": [claim.claim for claim in held if not claim.anchors],
     }
     unmet = [
         {"claim": claim.claim, "mark": claim.mark.value} | ({"meant": claim.meant} if claim.meant else {})
@@ -132,49 +145,65 @@ def shown(judged: Judgement, action: Action, stale: dict[str, list[str]], writte
     return fields
 
 
-def rows(units: list[dict[str, object]], judged: list[Judgement]) -> Iterator[tuple[str, ...]]:
-    for unit, one in zip(units, judged, strict=True):
-        impact = unit["impact"]
-        shown_impact = "not stale" if not isinstance(impact, dict) else ", ".join([impact["level"], *impact["because"]])
-        yield (
-            one.unit,
-            str(unit["verdict"]).replace("_", " "),
-            one.confidence.value,
-            shown_impact.replace("_", " "),
-            one.reason,
-            {Action.LINKED: "linked", Action.ASK: "waits for the user", Action.RAISE: "the user decides"}[
-                Action(str(unit["action"]))
-            ],
-        )
+HAPPENS = {Action.LINKED: "linked", Action.ASK: "waits for the user", Action.RAISE: "the user decides"}
 
 
-def table(units: list[dict[str, object]], judged: list[Judgement]) -> str:
-    # The table of the report (sync:D010), in Markdown. A | in a cell would end it.
-    lines = [COLUMNS, tuple("---" for _ in COLUMNS), *rows(units, judged)]
-    return "\n".join(f"| {' | '.join(cell.replace('|', chr(92) + '|') for cell in line)} |" for line in lines)
+def cell(text: str) -> str:
+    # A | would end the cell, and a \\ before it would undo its escape.
+    return text.replace("\\", "\\\\").replace("|", "\\|")
 
 
-def judge(args: list[str]) -> dict[str, object]:
+def table(judged: list[Judgement], actions: dict[str, Action], found: Report) -> str:
+    # The table of the report (sync:D010), in Markdown.
+    lines = [COLUMNS, tuple("---" for _ in COLUMNS)]
+    for one in judged:
+        because = [why.value.replace("_", " ") for why in found.impact_of(one.unit)]
+        impact = "never linked" if found.never_linked(one.unit) else ", ".join(["high" if because else "low", *because])
+        verdict = verdict_of(one.claims).value.replace("_", " ")
+        lines.append((one.unit, verdict, one.confidence.value, impact, cell(one.reason), HAPPENS[actions[one.unit]]))
+    return "\n".join(f"| {' | '.join(line)} |" for line in lines)
+
+
+def to_decide(judged: list[Judgement], actions: dict[str, Action]) -> list[str]:
+    # The units that wait for the user, the most serious verdict first; those only to be linked last.
+    order = list(Verdict)
+    waiting = [one for one in judged if actions[one.unit] is not Action.LINKED]
+    return [one.unit for one in sorted(waiting, key=lambda one: order.index(verdict_of(one.claims)))]
+
+
+def write(folders: dict[str, Path], judged: list[Judgement], ready: dict[str, LinksFile]) -> dict[str, bool]:
+    # Whether each unit's links file was written. A write that fails names the ones before it: a repeat is safe.
+    written: dict[str, bool] = {}
+    for one in judged:
+        try:
+            written[one.unit] = linking.write(folders[one.record], one.number, ready[one.unit])
+        except OSError as error:
+            raise RefusalError(
+                ErrorCode.ENVIRONMENT,
+                f"{one.unit} could not be written: {error}. Linked before it: {', '.join(written) or 'none'}.",
+                "Make the file writable, then send the same judgement again: a unit linked already is left as it is.",
+            ) from error
+    return written
+
+
+def judge(args: list[str]) -> dict[str, object] | Partial:
     approved = parse(args, JUDGE).lists["approved"]
     judged = read_model(Judgements, SCHEMA.text, "Nothing was linked.").units
     check_approved(judged, approved)
     root = repo.repo_root()
     with repo.file_errors_refused(), ExitStack() as locks:
-        folders = {name: tree.find(root, name) for name in sorted({one.unit.partition(":")[0] for one in judged})}
+        folders = folders_of(root, judged)
         for folder in folders.values():
             locks.enter_context(repo.locked(folder))
-            records.load(folder)  # refused when the record cannot be used
-        stale = stale_units(root)
         ready = prepared(root, folders, judged)
-        units = []
-        for one in judged:
-            short_name, _, number = one.unit.partition(":")
-            action = action_of(one, stale, one.unit in approved)
-            linked = action is Action.LINKED
-            units.append(
-                shown(one, action, stale, linked and linking.write(folders[short_name], number, ready[one.unit]))
-            )
-    return {"units": units, "table": table(units, judged)}
+        found = report(root)
+        actions = {one.unit: action_of(one, found, one.unit in approved) for one in judged}
+        # Before the write, as what a unit's impact was is told, and a unit just linked was never linked until now.
+        lines = table(judged, actions, found)
+        written = write(folders, [one for one in judged if actions[one.unit] is Action.LINKED], ready)
+        units = [shown(one, actions[one.unit], found, written.get(one.unit, False)) for one in judged]
+    fields: dict[str, object] = {"units": units, "to_decide": to_decide(judged, actions), "table": lines}
+    return Partial(fields | found.cause, found.hint) if found.cause else fields
 
 
 COMMANDS = [

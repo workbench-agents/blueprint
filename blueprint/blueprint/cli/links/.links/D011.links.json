@@ -6,30 +6,58 @@
       "file": "plugin/cli/blueprint/links/code.py",
       "start": 30,
       "end": 65,
-      "name": "problem, problems",
+      "name": "refuses an untracked file, missing lines or all-empty lines",
       "fingerprint": "db7718400161099d"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 300,
-      "end": 307,
-      "name": "link: the places checked",
-      "fingerprint": "a026852db4cd4686"
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 80,
+      "end": 90,
+      "name": "the agent gives each place's file, lines and optional name",
+      "fingerprint": "4ad4f22d8ed23025"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/linking.py",
+      "start": 64,
+      "end": 72,
+      "name": "refuses an untracked file, missing lines or all-empty lines",
+      "fingerprint": "5819828099098850"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/linking.py",
+      "start": 80,
+      "end": 86,
+      "name": "the CLI takes the fingerprints, sets state and wordings, writes the file",
+      "fingerprint": "177e6e08f66afce1"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/linking.py",
+      "start": 89,
+      "end": 96,
+      "name": "the CLI takes the fingerprints, sets state and wordings, writes the file",
+      "fingerprint": "3226872550f7033b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 873,
+      "end": 918,
+      "name": "the agent gives each place's file, lines and optional name; the CLI takes the fingerprints, sets state and wordings, writes the file",
+      "fingerprint": "99c06b6c4de66bfc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
       "start": 1111,
       "end": 1128,
-      "name": "test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written",
+      "name": "refuses an untracked file, missing lines or all-empty lines",
       "fingerprint": "43304c0a9ff6fc7f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
       "start": 1131,
       "end": 1135,
-      "name": "test_a_proof_is_checked_like_an_anchor",
+      "name": "refuses an untracked file, missing lines or all-empty lines",
       "fingerprint": "65dcad686921ff62"
     }
   ],

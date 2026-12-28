@@ -1,7 +1,7 @@
 {
   "id": "D004.01",
   "title": "The reply names each claim with no proof or no anchor",
-  "statement": "For each unit the reply holds its verdict, action, confidence, impact and whether its links were written, the claims with no proof, those with no anchor, those that differ or are not built, and the proposal sent. table is the report's, in Markdown.",
+  "statement": "For each unit the reply holds its verdict, action, confidence, impact and whether its links were written, the claims with no proof, those with no anchor, those that differ or are not built, and the proposal. to_decide names the units that wait, the most serious first; table is the report's.",
   "why": "A unit with one proof can hold claims with none, which `unit link` cannot tell. The table is then the same in every pull request ([[sync:D010]]). Delegated (U4).",
   "topic": "interface",
   "section": "output"

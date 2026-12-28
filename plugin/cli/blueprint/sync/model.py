@@ -49,9 +49,13 @@ class Action(DescribedEnum):
     RAISE = "raise", "The unit is not linked, and the user decides what changes. A stale unit stays stale until then."
 
 
+def fits(value: str, limit: int) -> bool:
+    return len(value) <= limit and bool(value.strip()) and value.isprintable()
+
+
 def within(limit: int) -> AfterValidator:
     def check(value: str) -> str:
-        if len(value) > limit or not value.strip() or not value.isprintable():
+        if not fits(value, limit):
             msg = f"the text is one visible line of at most {limit} characters"
             raise ValueError(msg)
         return value.strip()
@@ -62,12 +66,12 @@ def within(limit: int) -> AfterValidator:
 class Claim(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    claim: Annotated[str, within(CLAIM_LIMIT)] = Field(
+    claim: Annotated[str, Field(json_schema_extra={"maxLength": CLAIM_LIMIT}), within(CLAIM_LIMIT)] = Field(
         description="One thing the unit's title or statement says that is true or false by itself, in a few words. It "
         "names each of its places in the links file."
     )
     mark: Mark = Field(description=f"What the code makes of the claim. {Mark.described()}")
-    meant: Annotated[str, within(REASON_LIMIT)] | None = Field(
+    meant: Annotated[str, Field(json_schema_extra={"maxLength": REASON_LIMIT}), within(REASON_LIMIT)] | None = Field(
         default=None,
         description="For a claim that differs: what besides the code says that the difference was meant, such as the "
         "commit message, or a rule, a doc, another unit or a test changed to expect it. Left out when nothing does; a "
@@ -85,6 +89,12 @@ class Claim(BaseModel):
     def fits_its_mark(self) -> "Claim":
         if self.meant is not None and self.mark is not Mark.DIFFERS:
             msg = f"meant is for a claim that {Mark.DIFFERS}"
+            raise ValueError(msg)
+        long = [
+            place.name for place in [*self.anchors, *self.proofs] if place.name and not fits(place.name, CLAIM_LIMIT)
+        ]
+        if long:
+            msg = f"the name of a place is one visible line of at most {CLAIM_LIMIT} characters"
             raise ValueError(msg)
         if (self.anchors or self.proofs) and self.mark is not Mark.HOLDS:
             msg = f"anchors and proofs are for a claim that {Mark.HOLDS}"
@@ -105,7 +115,9 @@ class Judgement(BaseModel):
 
     unit: str = Field(pattern=REFERENCE_PATTERN, description="The unit with its record, as in auth:D003.")
     confidence: Confidence = Field(description=f"How sure the judgement is. {Confidence.described()}")
-    reason: Annotated[str, within(REASON_LIMIT)] = Field(description="Why, in a line, for the table of the report.")
+    reason: Annotated[str, Field(json_schema_extra={"maxLength": REASON_LIMIT}), within(REASON_LIMIT)] = Field(
+        description="Why, in a line, for the table of the report."
+    )
     claims: Annotated[list[Claim], Field(min_length=1)] = Field(
         description="Every claim of the unit's title and statement."
     )
@@ -114,6 +126,14 @@ class Judgement(BaseModel):
         description="For a unit with a claim that differs: wording that would be true of the code. Needed when the "
         "difference was meant.",
     )
+
+    @property
+    def record(self) -> str:
+        return self.unit.partition(":")[0]
+
+    @property
+    def number(self) -> str:
+        return self.unit.partition(":")[2]
 
     @model_validator(mode="after")
     def fits_its_verdict(self) -> "Judgement":

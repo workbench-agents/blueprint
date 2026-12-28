@@ -1,7 +1,88 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "wording": "6dc87d48aef1412d",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 52,
+      "end": 52,
+      "name": "why high: cited or owns",
+      "fingerprint": "ff82cc602f9570d0"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 84,
+      "end": 84,
+      "name": "why high: cited or owns",
+      "fingerprint": "1fb50c11700b1d76"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 89,
+      "end": 91,
+      "name": "links check returns the impact of each stale unit, high or low",
+      "fingerprint": "4fd997345afab31c"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/impact.py",
+      "start": 8,
+      "end": 15,
+      "name": "the reasons are the closed list of sync:D007",
+      "fingerprint": "2a625d4008e910db"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/impact.py",
+      "start": 18,
+      "end": 22,
+      "name": "why high: constraint, anchor or proof lost, proof changed",
+      "fingerprint": "71cf9537a2a4d2f2"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/impact.py",
+      "start": 27,
+      "end": 29,
+      "name": "why high: constraint, anchor or proof lost, proof changed",
+      "fingerprint": "a7165f103c3ee18d"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/impact.py",
+      "start": 30,
+      "end": 33,
+      "name": "why high: cited or owns",
+      "fingerprint": "1d826a33bd6124d8"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/impact.py",
+      "start": 34,
+      "end": 34,
+      "name": "the reasons are the closed list of sync:D007",
+      "fingerprint": "ba336e8b13e23d63"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 35,
+      "end": 45,
+      "name": "the reasons are the closed list of sync:D007",
+      "fingerprint": "bf33ee6d5bc37f5c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 100,
+      "end": 106,
+      "name": "links check returns the impact of each stale unit, high or low",
+      "fingerprint": "0ff30a86ea41e26c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 109,
+      "end": 119,
+      "name": "links check returns the impact of each stale unit, high or low; why high: cited or owns",
+      "fingerprint": "3c20d94bbc514230"
+    }
+  ],
+  "references": {
+    "sync:D007": "8cbf0d4fc282e687"
+  }
 }

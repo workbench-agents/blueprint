@@ -2,6 +2,6 @@
   "id": "D033.01",
   "title": "links check names each stale unit with what changed",
   "statement": "Each stale unit is named as auth:D003, with its state, its reasons ([[D016]]), each place not intact with its state ([[D007]]) and where it is now, when found, each cited unit that was reworded or is gone, its baseline and files not committed ([[D021]]).",
-  "why": "Sync judges each unit from its reasons and places without reading its links file ([[sync:D002]]). A cited unit that is gone counts as revised, as its wording can no longer be the one kept. What the wording was is in git. This was delegated (U4).",
+  "why": "Sync judges each unit from its reasons and places from the reply, before it reads more ([[sync:D002]]). A cited unit that is gone counts as revised, as its wording can no longer be the one kept. What the wording was is in git. This was delegated (U4).",
   "topic": "interface"
 }

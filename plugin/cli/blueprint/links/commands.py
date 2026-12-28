@@ -1,10 +1,11 @@
 from collections.abc import Callable
+from dataclasses import dataclass
 from functools import cache, partial
 from pathlib import Path
 
 from blueprint.links import history
 from blueprint.links import store as links
-from blueprint.links.impact import impact
+from blueprint.links.impact import HighImpact, impact, level
 from blueprint.links.model import LinksFile, UnitState
 from blueprint.links.stale import Elsewhere, PlaceState, Reason, checked
 from blueprint.record import state as states
@@ -31,10 +32,39 @@ def the_records(root: Path) -> dict[str, Path]:
 
 def check(args: list[str]) -> dict[str, object] | Partial:
     parse(args, CHECK)
-    return report(repo.repo_root())
+    return report(repo.repo_root()).reply()
 
 
-def report(root: Path) -> dict[str, object] | Partial:
+@dataclass(frozen=True)
+class Report:
+    # What the stale check found, for `links check` and for `sync judge`.
+    stale: list[dict[str, object]]
+    moved: list[dict[str, object]]
+    planned: list[str]
+    records: dict[str, object]
+    cause: dict[str, object]
+    hint: str
+    # Why the impact of a unit is high, from what the stale check found of it and from what depends on it.
+    impact_of: Callable[[str], list[HighImpact]]
+
+    # Every unit whose links file, read, names code; planned also holds those whose file cannot be read.
+    linked: frozenset[str]
+
+    def never_linked(self, name: str) -> bool:
+        faulty = self.cause.get("faulty_links")
+        return name not in self.linked and not (isinstance(faulty, dict) and name in faulty)
+
+    def reply(self) -> dict[str, object] | Partial:
+        fields: dict[str, object] = {
+            "stale": self.stale,
+            "moved": self.moved,
+            "planned": self.planned,
+            "records": self.records,
+        }
+        return Partial(fields | self.cause, self.hint) if self.cause else fields
+
+
+def report(root: Path) -> Report:
     wordings: dict[str, str] = {}
     owners: set[str] = set()
     linked: dict[str, tuple[LinksFile, str]] = {}
@@ -78,27 +108,35 @@ def report(root: Path) -> dict[str, object] | Partial:
                     linked[f"{short_name}:{number}"] = (unit_links, path)
                     cites[f"{short_name}:{number}"] = citations.in_file(unit_file(folder, number), short_name)
         changes = cache(lambda base: history.changes(root, base))
-        stale = []
+        stale: list[dict[str, object]] = []
         dirty = cache(lambda: history.dirty(root))
-        moved = []
+        moved: list[dict[str, object]] = []
         cited = cache(lambda: citations.citing(root))
+        reasons: dict[str, list[Reason]] = {}
+
+        def impact_of(name: str) -> list[HighImpact]:
+            return impact(name, reasons.get(name, []), cited(), owners)
+
         for name, (kept, path) in linked.items():
             shown = checked(
                 Elsewhere(root, *searched(root, path, changes)), name, kept, cites[name], wordings, set(faulty)
             )
             if shown["reasons"]:
-                why = impact(name, reasons_of(shown), cited(), owners)
-                shown |= {"impact": {"level": "high" if why else "low", "because": [found.value for found in why]}}
+                reasons[name] = reasons_of(shown)
+                shown |= {"impact": level(impact_of(name))}
                 stale.append(shown | since(root, found, shown, kept, history.last_written(root, path), dirty()))
             elif gone := elsewhere_now(shown["places"]):
                 moved.append({"unit": name, "places": gone})
         stale_count = dict.fromkeys(found, 0)
         for shown in stale:
             stale_count[str(shown["unit"]).partition(":")[0]] += 1
-        spread = {short_name: spread_of(folder, stale_count) for short_name, folder in found.items()}
-    fields: dict[str, object] = {"stale": stale, "moved": moved, "planned": sorted(planned), "records": spread}
-    cause = {key: value for key, value in (("faulty", faulty), ("faulty_links", faulty_links)) if value}
-    return Partial(fields | cause, hint(repairs, bool(faulty_links))) if cause else fields
+        spread: dict[str, object] = {short_name: spread_of(folder, stale_count) for short_name, folder in found.items()}
+    cause: dict[str, object] = {
+        key: value for key, value in (("faulty", faulty), ("faulty_links", faulty_links)) if value
+    }
+    return Report(
+        stale, moved, sorted(planned), spread, cause, hint(repairs, bool(faulty_links)), impact_of, frozenset(linked)
+    )
 
 
 def reasons_of(shown: dict[str, object]) -> list[Reason]:

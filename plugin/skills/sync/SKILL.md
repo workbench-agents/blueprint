@@ -28,8 +28,6 @@ Do this for a stale unit as for a planned one. Never just move the old ranges: t
 3. For each claim, find the test that would fail if it stopped being true, and name to yourself the break it would catch. A test that only looks for a word in a file, or replaces the very code with a stand-in, proves nothing. A claim with no such test has no proof: send none.
 4. When a claim differs, look for what says that it was meant. Silence says nothing. When two sources disagree, say so to the user.
 
-What makes a difference: a wrong number or name, a denied case that happens, a missing case in a list that reads as complete. What makes none: a detail the unit leaves out, as a unit is shorter than its code, and another unit may hold the rest.
-
 **When the code is text**, such as a skill, a prompt or a rule that ships: what an agent does holds only when some text tells it so. The anchor is the whole line or lines that say the claim, or the headings for a claim about the order of a text; one line may carry several units. Tests rarely prove such text, so do not hunt for proofs.
 
 **The places you send:**
@@ -48,12 +46,12 @@ Did what you read settle something that no unit records, such as a new rule in t
 
 ## 4. Report
 
-1. **What the user has to decide**, one item each, most serious first: a conflict, with what the unit says, what the code does and where, and both ways out; a unit to revise, with its new wording, and any rule or doc that still says the old thing; a unit in step that waits for their word, and why; the decisions no unit holds.
+1. **What the user has to decide**, one item each, in the order of the reply's `to_decide`: a conflict, with what the unit says, what the code does and where, and both ways out; a unit to revise, with its new wording, and any rule or doc that still says the old thing; a unit in step that waits for their word, and why; the decisions no unit holds.
 2. **The table** of the reply. In a pull request, put it in the description.
 3. **The claims with no proof**, from the reply, and any old link that was wrong. Say whether you ran the proofs. Run them only in an environment that is already set up. Never break code to test a proof, unless in a copy with a throwaway home folder.
 
 ## 5. Once the user decided
 
-- They agree to new wording: `blueprint unit revise <record> --unit D003`, with every field but `id`, on standard input. Then judge the unit again and send it.
+- They agree to new wording: `blueprint unit revise <record> --unit D003`, with every field but `id`, on standard input. Then judge the unit again and send it, with `--approved`, as they have agreed.
 - They agree to link a unit that waited: send the same judgement with `--approved <record>:D003`.
 - The code was wrong: once it is fixed, judge the unit again.

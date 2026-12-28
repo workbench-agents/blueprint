@@ -4,32 +4,46 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 31,
-      "end": 92,
-      "name": "check",
-      "fingerprint": "fa18d54c4542ac77"
+      "start": 32,
+      "end": 34,
+      "name": "links check computes for every linked unit whether it is stale and why",
+      "fingerprint": "4f20a644c1f70958"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 160,
-      "end": 168,
-      "name": "COMMANDS",
+      "start": 37,
+      "end": 101,
+      "name": "links check computes for every linked unit whether it is stale and why",
+      "fingerprint": "27886e0545f3d299"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 164,
+      "end": 171,
+      "name": "and each record's spread of states",
+      "fingerprint": "083075b1a0de0e99"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 174,
+      "end": 182,
+      "name": "links check computes for every linked unit whether it is stale and why",
       "fingerprint": "4f959cff2e75f8ad"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 68,
-      "end": 75,
-      "name": "test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread",
+      "start": 32,
+      "end": 39,
+      "name": "links check computes for every linked unit whether it is stale and why; and each record's spread of states",
       "fingerprint": "e0262c4ea327a40a"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 318,
-      "end": 320,
-      "name": "test_an_extra_argument_is_refused",
+      "start": 282,
+      "end": 284,
+      "name": "links check computes for every linked unit whether it is stale and why",
       "fingerprint": "bb03a6f102e7908b"
     }
   ],

@@ -1,8 +1,8 @@
 {
   "id": "D006.01",
   "title": "Only a unit in step is linked, and the user is asked by a fixed rule",
-  "statement": "A stale unit in step is linked when the agent is highly sure and the impact is low ([[sync:D007]]), one that is not stale when it could tell at all. Any other in step waits for --approved with its name, which is refused for a unit judged otherwise.",
-  "why": "Who is asked is [[sync:D006]]; a rule in code cannot be talked round. --approved is the word of the user, given by the agent, as the CLI sees no user. Delegated (U4).",
+  "statement": "Who is asked is [[sync:D006]]: the CLI reads it from the confidence, from the impact, and from whether the unit was ever linked. While a file of the tree cannot be read, a unit with a link waits too. One that waits is linked with --approved and its name, refused for a unit judged otherwise.",
+  "why": "A rule in code cannot be talked round. A file that cannot be read may hold a unit that depends on this one. --approved is the user's word, given by the agent, as the CLI sees no user. Delegated (U4).",
   "topic": "interface",
   "section": "output"
 }

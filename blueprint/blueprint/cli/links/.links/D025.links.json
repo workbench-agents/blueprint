@@ -4,39 +4,46 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 66,
-      "end": 74,
-      "name": "link_fix",
+      "start": 72,
+      "end": 80,
+      "name": "with no code yet no command writes it, and the fix says so",
       "fingerprint": "52dcc10dafdf01e1"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "start": 208,
       "end": 215,
-      "name": "faulty_links",
+      "name": "a faulty links file is reported",
       "fingerprint": "f706279078fa9bfd"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 323,
-      "end": 327,
-      "name": "link: the file written",
-      "fingerprint": "dc7204fef25e3307"
+      "file": "plugin/cli/blueprint/unit/linking.py",
+      "start": 44,
+      "end": 48,
+      "name": "unit link writes a faulty or missing file anew",
+      "fingerprint": "483933cff432e364"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/linking.py",
+      "start": 89,
+      "end": 96,
+      "name": "unit link writes a faulty or missing file anew",
+      "fingerprint": "3226872550f7033b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1282,
-      "end": 1289,
-      "name": "test_link_writes_a_links_file_that_is_missing_or_faulty",
+      "start": 1283,
+      "end": 1290,
+      "name": "unit link writes a faulty or missing file anew",
       "fingerprint": "2e04f18c90339ec0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1292,
-      "end": 1297,
-      "name": "test_a_faulty_links_file_is_reported_with_unit_link_as_its_fix",
+      "start": 1293,
+      "end": 1298,
+      "name": "a faulty links file is reported; with no code yet no command writes it, and the fix says so",
       "fingerprint": "51c7d649d5448ebe"
     }
   ],

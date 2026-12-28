@@ -32,3 +32,8 @@ def impact(name: str, reasons: Collection[Reason], cited: Collection[str], owner
     if name in owners:
         found.add(HighImpact.OWNS)
     return [why for why in HighImpact if why in found]
+
+
+def level(because: list[HighImpact]) -> dict[str, object]:
+    # As a reply shows it.
+    return {"level": "high" if because else "low", "because": [why.value for why in because]}
