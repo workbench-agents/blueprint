@@ -13,5 +13,11 @@ COMMANDS: dict[tuple[str, str], Command] = {
 }
 
 
-def next_actions() -> list[NextAction]:
-    return [NextAction(command.spelling, command.about) for command in COMMANDS.values()]
+STATUS_SHOW = COMMANDS["status", "show"]
+
+
+def next_actions(command: Command | None) -> list[NextAction]:
+    # The list of commands is in the replies of `status show` and to a command there is none of (None) alone
+    # (reply:D002): an agent makes many calls, and reads every reply in full.
+    listed = COMMANDS.values() if command in {None, STATUS_SHOW} else [STATUS_SHOW]
+    return [NextAction(found.spelling, found.about) for found in listed]

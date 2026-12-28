@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 66,
-      "end": 68,
+      "start": 64,
+      "end": 79,
       "name": "main: a refusal",
-      "fingerprint": "b1c76f739ad2836d"
+      "fingerprint": "023d1e0c9e29b419"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",

@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 109,
-      "end": 126,
+      "start": 115,
+      "end": 134,
       "name": "searched",
-      "fingerprint": "9e904486f99e9f39"
+      "fingerprint": "91318297fcbb3667"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
-      "start": 11,
-      "end": 19,
+      "start": 12,
+      "end": 20,
       "name": "check_full_history",
       "fingerprint": "85b8acc99a40d7f5"
     }
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 499,
-      "end": 509,
+      "start": 543,
+      "end": 553,
       "name": "test_a_shallow_clone_is_refused_only_when_a_file_must_be_found_in_history",
       "fingerprint": "9ccccad9f57216ec"
     }

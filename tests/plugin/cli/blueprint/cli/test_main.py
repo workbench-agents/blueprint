@@ -3,6 +3,7 @@ import pytest
 from blueprint.cli.index import COMMANDS
 from blueprint.cli.main import main
 from blueprint.shared.command import Command
+from blueprint.shared.reply import Partial
 from tests.plugin.cli.blueprint.support import FAILURE_KEYS, register, run
 
 
@@ -67,6 +68,29 @@ def test_fields_that_cannot_be_written_as_json_are_an_internal_error(capsys, mon
     assert "TypeError" in saved.read_text()
 
 
-def test_every_reply_names_every_command_as_next(capsys):
-    _, reply = run(capsys, "status", "show")
-    assert reply["next"] == [{"command": c.spelling, "about": c.about} for c in COMMANDS.values()]
+EVERY_COMMAND = [{"command": c.spelling, "about": c.about} for c in COMMANDS.values()]
+
+
+@pytest.mark.parametrize("argv", [["status", "show"], ["status", "nope"], []])
+def test_status_show_and_an_unknown_command_name_every_command_as_next(capsys, argv):
+    _, reply = run(capsys, *argv)
+    assert reply["next"] == EVERY_COMMAND
+
+
+def partial(args: list[str]) -> Partial:
+    return Partial({"faulty": {"D001": "x"}}, "Repair it.")
+
+
+@pytest.mark.parametrize(
+    ("argv", "status"),
+    [
+        (["unit", "schema"], "ok"),
+        (["unit", "schema", "--no-such-flag"], "failed"),
+        (["test", "partial"], "partial"),
+    ],
+)
+def test_any_other_reply_names_only_status_show_as_next(capsys, monkeypatch, argv, status):
+    register(monkeypatch, Command("test", "partial", "answers partial", partial))
+    _, reply = run(capsys, *argv)
+    assert reply["status"] == status
+    assert [action["command"] for action in reply["next"]] == ["blueprint status show"]

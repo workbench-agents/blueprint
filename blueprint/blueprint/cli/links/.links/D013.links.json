@@ -12,9 +12,9 @@
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "start": 228,
-      "end": 255,
+      "end": 256,
       "name": "links_issues",
-      "fingerprint": "ca94df8c0822186b"
+      "fingerprint": "81c68cdc616e57e0"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",

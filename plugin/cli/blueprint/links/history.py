@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from blueprint.links.code import lines_of
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.repo import git
 
@@ -42,6 +43,11 @@ def changes(root: Path, base: str) -> dict[str, str | None]:
             found[fields[index + 1]] = None if status[0] == "D" else fields[index + 1]
             index += 2
     return found
+
+
+def lines_at(root: Path, base: str, file: str) -> list[bytes]:
+    # What a file held at base; no line when it was not there.
+    return lines_of(git(root, "show", f"{base}:{file}", allowed=(0, 128)))
 
 
 def dirty(root: Path) -> set[str]:
