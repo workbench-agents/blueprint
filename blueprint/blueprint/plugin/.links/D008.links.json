@@ -14,7 +14,7 @@
       "start": 1,
       "end": 24,
       "name": "how the shell reads the pin",
-      "fingerprint": "d6a401528576e1b1"
+      "fingerprint": "d35af99c9a5c90f5"
     }
   ],
   "proofs": [
@@ -41,29 +41,29 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 356,
-      "end": 370,
+      "start": 372,
+      "end": 386,
       "name": "test_from_a_git_hook_git_is_never_pointed_at_the_users_repository",
       "fingerprint": "43c5847ceccd80c9"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 373,
-      "end": 387,
+      "start": 389,
+      "end": 403,
       "name": "test_the_bundled_cli_runs_with_no_lookup",
       "fingerprint": "5d76c06b89fb25b9"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 390,
-      "end": 396,
+      "start": 406,
+      "end": 412,
       "name": "test_a_pin_file_below_the_repository_root_is_not_read",
       "fingerprint": "90a66f19fd94b46e"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 399,
-      "end": 408,
+      "start": 415,
+      "end": 424,
       "name": "test_in_its_own_checkout_the_launcher_runs_its_own_cli_whatever_the_pin",
       "fingerprint": "4c1eb619abfb76ac"
     }

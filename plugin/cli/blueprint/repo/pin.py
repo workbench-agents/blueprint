@@ -66,9 +66,15 @@ def read(path: Path) -> str | None:
             f"{path} is not valid TOML: {error}.",
             "Tell the user: that file, which the workbench's tools share, has to be corrected by hand.",
         ) from None
-    if SECTION not in data:
-        return None
     written = WRITTEN.search(text)
+    if SECTION not in data:
+        if written is None:
+            return None
+        raise RefusalError(
+            ErrorCode.ENVIRONMENT,
+            f"{path} pins no Blueprint release, but the launcher takes a line inside a string for [{SECTION}].",
+            f"Tell the user: that string has to change, so that no line of it is [{SECTION}].",
+        )
     try:
         version = Release.model_validate(data[SECTION]).version
     except ValidationError:

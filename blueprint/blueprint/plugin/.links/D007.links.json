@@ -26,9 +26,9 @@
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
       "start": 58,
-      "end": 83,
+      "end": 89,
       "name": "read",
-      "fingerprint": "3268232f38a48eb1"
+      "fingerprint": "09eb837e6c2dcb8f"
     }
   ],
   "proofs": [
