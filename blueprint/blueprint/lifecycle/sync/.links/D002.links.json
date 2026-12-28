@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 111,
-      "end": 138,
-      "name": "the check: fingerprints, anchors, revisions, cited revisions",
-      "fingerprint": "4af552be2aa0ab6c"
+      "start": 130,
+      "end": 169,
+      "name": "stale_unit: fingerprints, anchors, revisions, cited revisions",
+      "fingerprint": "994b11d26c0a54ab"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",

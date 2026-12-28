@@ -5,14 +5,14 @@
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "start": 30,
-      "end": 83,
+      "end": 85,
       "name": "check",
-      "fingerprint": "fa8d76399a81accc"
+      "fingerprint": "83cb45a6d982672d"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 137,
-      "end": 145,
+      "start": 146,
+      "end": 154,
       "name": "COMMANDS",
       "fingerprint": "4f959cff2e75f8ad"
     }
@@ -27,8 +27,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 294,
-      "end": 296,
+      "start": 295,
+      "end": 297,
       "name": "test_an_extra_argument_is_refused",
       "fingerprint": "bb03a6f102e7908b"
     }

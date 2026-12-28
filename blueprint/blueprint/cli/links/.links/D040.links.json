@@ -1,0 +1,58 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 109,
+      "end": 126,
+      "name": "searched",
+      "fingerprint": "9e904486f99e9f39"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 39,
+      "end": 67,
+      "name": "Elsewhere",
+      "fingerprint": "2317eff5b71d60e1"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 70,
+      "end": 84,
+      "name": "place_state",
+      "fingerprint": "9cba01858ff76e53"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 363,
+      "end": 368,
+      "name": "test_lines_moved_to_another_file_as_they_were_leave_their_unit_intact",
+      "fingerprint": "22b02b20fba663d4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 371,
+      "end": 380,
+      "name": "test_lines_moved_to_another_file_are_listed_there_when_their_unit_is_stale",
+      "fingerprint": "9cc3410598c5c432"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 383,
+      "end": 387,
+      "name": "test_lines_moved_to_two_files_are_not_guessed_at",
+      "fingerprint": "bc7dd73e6d9e0d5e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 397,
+      "end": 405,
+      "name": "test_a_copy_that_stood_elsewhere_before_is_not_taken_for_the_moved_lines",
+      "fingerprint": "064154e6c23a2cfd"
+    }
+  ],
+  "references": {}
+}

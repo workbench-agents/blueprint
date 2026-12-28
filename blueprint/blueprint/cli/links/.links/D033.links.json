@@ -4,24 +4,24 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 84,
-      "end": 102,
+      "start": 88,
+      "end": 106,
       "name": "since",
       "fingerprint": "66325eb287b444da"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 38,
-      "end": 55,
+      "start": 70,
+      "end": 84,
       "name": "place_state",
-      "fingerprint": "45fefa03f543f953"
+      "fingerprint": "9cba01858ff76e53"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 73,
-      "end": 113,
+      "start": 130,
+      "end": 169,
       "name": "stale_unit",
-      "fingerprint": "c232dd3db346fea4"
+      "fingerprint": "994b11d26c0a54ab"
     }
   ],
   "proofs": [
@@ -41,15 +41,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 380,
-      "end": 387,
+      "start": 435,
+      "end": 442,
       "name": "test_a_shifted_place_of_a_stale_unit_is_listed_with_its_new_lines",
       "fingerprint": "832b2c9011943beb"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 505,
-      "end": 512,
+      "start": 563,
+      "end": 570,
       "name": "test_a_stale_unit_names_its_baseline_and_none_of_its_files_when_the_change_is_committed",
       "fingerprint": "92a61fb3a71df05c"
     }

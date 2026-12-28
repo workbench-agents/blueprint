@@ -5,23 +5,30 @@
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "start": 30,
-      "end": 83,
+      "end": 85,
       "name": "check",
-      "fingerprint": "fa8d76399a81accc"
+      "fingerprint": "83cb45a6d982672d"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 120,
-      "end": 124,
+      "start": 129,
+      "end": 133,
       "name": "hint",
       "fingerprint": "122dba17a4638e28"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 127,
-      "end": 134,
+      "start": 136,
+      "end": 143,
       "name": "spread_of",
       "fingerprint": "083075b1a0de0e99"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/faults.py",
+      "start": 10,
+      "end": 13,
+      "name": "repair_hints",
+      "fingerprint": "4988aa89b1b4c7c6"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
@@ -36,13 +43,6 @@
       "end": 56,
       "name": "state_of",
       "fingerprint": "8a517ac3b8715733"
-    },
-    {
-      "file": "plugin/cli/blueprint/shared/faults.py",
-      "start": 10,
-      "end": 13,
-      "name": "repair_hints",
-      "fingerprint": "4988aa89b1b4c7c6"
     }
   ],
   "proofs": [

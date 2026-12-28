@@ -5,7 +5,7 @@ from pathlib import Path
 from blueprint.links import history
 from blueprint.links import store as links
 from blueprint.links.model import LinksFile, UnitState
-from blueprint.links.stale import stale_unit
+from blueprint.links.stale import Elsewhere, stale_unit
 from blueprint.record import state as states
 from blueprint.record.faults import repair_hints
 from blueprint.shared import repo
@@ -70,8 +70,10 @@ def check(args: list[str]) -> dict[str, object] | Partial:
         changes = cache(lambda base: history.changes(root, base))
         stale = []
         dirty = cache(lambda: history.dirty(root))
+        runs: dict[tuple[str, int], dict[str, list[int]]] = {}
         for name, (kept, path) in linked.items():
-            shown = stale_unit(root, renamer(root, path, changes), name, kept, ids, set(faulty))
+            elsewhere = Elsewhere(root, *searched(root, path, changes, dirty), runs)
+            shown = stale_unit(elsewhere, name, kept, ids, set(faulty))
             if shown is not None:
                 stale.append(shown | since(root, found, shown, kept, history.last_written(root, path), dirty()))
         stale_count = dict.fromkeys(found, 0)
@@ -104,17 +106,24 @@ def since(
     return {"baseline": baseline, "uncommitted": sorted(files & dirty)}
 
 
-def renamer(
-    root: Path, links_path: str, changes: Callable[[str], dict[str, str | None]]
-) -> Callable[[str], str | None]:
-    # The name git gives a file of the unit's now, from the commit that last wrote its links file (links:D008); None
-    # when it was deleted, or there is no such commit to tell from.
-    def renamed(file: str) -> str | None:
+def searched(
+    root: Path, links_path: str, changes: Callable[[str], dict[str, str | None]], dirty: Callable[[], set[str]]
+) -> tuple[Callable[[str], str | None], Callable[[], set[str]]]:
+    # From the commit that last wrote the unit's links file (links:D008): the name git gives a file of the unit's now,
+    # None when it was deleted or there is no such commit to tell from; and the files changed since, those not
+    # committed yet among them.
+    def since_base() -> dict[str, str | None]:
         history.check_full_history(root)
         base = history.last_written(root, links_path)
-        return None if base is None else changes(base).get(file)
+        return {} if base is None else changes(base)
 
-    return renamed
+    def renamed(file: str) -> str | None:
+        return since_base().get(file)
+
+    def changed() -> set[str]:
+        return {file for file in since_base().values() if file is not None} | dirty()
+
+    return renamed, changed
 
 
 def hint(repairs: set[Repair], links_faulty: bool) -> str:
