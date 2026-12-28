@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "efea7b532138596a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 124,
-      "end": 133,
+      "start": 125,
+      "end": 134,
       "name": "read_unit",
       "fingerprint": "5630e4d97d1d6486"
     }

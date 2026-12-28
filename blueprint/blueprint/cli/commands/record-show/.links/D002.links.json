@@ -1,18 +1,18 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "4bb2abaee2d9ce38",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 151,
-      "end": 161,
+      "start": 142,
+      "end": 152,
       "name": "show: --unit",
       "fingerprint": "31dc909457a41b43"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 177,
-      "end": 182,
+      "start": 169,
+      "end": 174,
       "name": "show: --links",
       "fingerprint": "68463708b9a1c25a"
     }
@@ -34,21 +34,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 313,
-      "end": 319,
+      "start": 312,
+      "end": 318,
       "name": "test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for",
       "fingerprint": "ba0bdfa3d9d1871c"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 344,
-      "end": 357,
+      "start": 343,
+      "end": 356,
       "name": "test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired",
-      "fingerprint": "2227e899d16d171f"
+      "fingerprint": "0b4f5336cff950c7"
     }
   ],
   "references": {
-    "record-show:D013": "D013.01",
-    "record-show:D014": "D014.01"
+    "record-show:D013": "f927d8729607eddf",
+    "record-show:D014": "f7c5fd21fd12c44d"
   }
 }

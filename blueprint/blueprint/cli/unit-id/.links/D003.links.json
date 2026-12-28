@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "b7fbb8a50280142a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "start": 163,
-      "end": 170,
+      "start": 165,
+      "end": 172,
       "name": "take_number",
       "fingerprint": "00939e6adbfb5710"
     }
@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 58,
-      "end": 62,
+      "start": 52,
+      "end": 56,
       "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone",
       "fingerprint": "5678af87c9408c43"
     }

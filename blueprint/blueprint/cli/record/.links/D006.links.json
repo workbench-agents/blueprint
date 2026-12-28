@@ -1,25 +1,25 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "e9983d1786d6e7ef",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "start": 145,
-      "end": 145,
+      "start": 147,
+      "end": 147,
       "name": "create: the lock",
       "fingerprint": "554cd448cc663a8b"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 46,
-      "end": 53,
+      "start": 45,
+      "end": 52,
       "name": "locked",
       "fingerprint": "c1bbc063e6b483d0"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 188,
-      "end": 189,
+      "start": 176,
+      "end": 177,
       "name": "create: the lock",
       "fingerprint": "85ca773bcb8a5c30"
     }
@@ -27,15 +27,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 372,
-      "end": 384,
+      "start": 386,
+      "end": 398,
       "name": "test_processes_creating_units_at_once_get_different_numbers",
       "fingerprint": "da8d006988a53a82"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 524,
-      "end": 538,
+      "start": 538,
+      "end": 552,
       "name": "test_a_unit_is_written_under_the_record_folders_lock",
       "fingerprint": "e7a690a27f8d29d3"
     }

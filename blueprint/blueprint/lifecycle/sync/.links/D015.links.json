@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "1ba40685b515805a",
   "anchors": [
     {
       "file": "plugin/skills/sync/SKILL.md",
@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 80,
-      "end": 80,
+      "start": 81,
+      "end": 81,
       "name": "the claims with no proof in the report",
       "fingerprint": "501d6d8a8bf6a92c"
     }

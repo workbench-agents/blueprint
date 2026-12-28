@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "2184fe1a74d81095",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
@@ -27,15 +27,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 249,
-      "end": 253,
+      "start": 229,
+      "end": 233,
       "name": "test_of_may_name_a_unit_whose_file_is_faulty",
       "fingerprint": "2e3529c21bf8047c"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 346,
-      "end": 352,
+      "start": 340,
+      "end": 346,
       "name": "test_the_title_and_presence_of_a_faulty_unit_still_count",
       "fingerprint": "088f576f529adaa9"
     }

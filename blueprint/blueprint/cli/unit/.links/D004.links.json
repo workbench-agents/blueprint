@@ -1,18 +1,18 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "390f9c3c2c995b1e",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 209,
-      "end": 210,
+      "start": 197,
+      "end": 198,
       "name": "create: the id filled in",
       "fingerprint": "abceca26838fa765"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 78,
-      "end": 97,
+      "start": 77,
+      "end": 96,
       "name": "NewUnit",
       "fingerprint": "b90b90b8a1e870a8"
     }
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 48,
-      "end": 55,
+      "start": 42,
+      "end": 49,
       "name": "test_a_created_unit_is_returned_with_its_id_and_the_records_folder",
       "fingerprint": "81a0dede44d271fa"
     },

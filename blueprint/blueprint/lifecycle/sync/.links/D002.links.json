@@ -1,13 +1,13 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "24bea0d18c21241c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 130,
-      "end": 167,
+      "start": 129,
+      "end": 165,
       "name": "checked: fingerprints, anchors, revisions, cited revisions",
-      "fingerprint": "ebb66e4efce2399b"
+      "fingerprint": "feeca1eb83513389"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
@@ -41,35 +41,35 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 85,
-      "end": 101,
+      "start": 84,
+      "end": 100,
       "name": "an edited anchor makes its unit stale",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 140,
-      "end": 143,
+      "start": 139,
+      "end": 142,
       "name": "a deleted test loses the proof",
       "fingerprint": "6552e26627797d47"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 146,
-      "end": 150,
-      "name": "a revised unit is stale",
-      "fingerprint": "6d39dd4577564d51"
+      "start": 145,
+      "end": 152,
+      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time",
+      "fingerprint": "4d8113df1eb8d209"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 153,
-      "end": 162,
-      "name": "a revised cited unit makes it stale",
-      "fingerprint": "6777ca212818a050"
+      "start": 172,
+      "end": 181,
+      "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
+      "fingerprint": "046729cf60aa6e49"
     }
   ],
   "references": {
-    "lifecycle:D002": "D002.01",
-    "links:D020": "D020.01"
+    "lifecycle:D002": "d9ff99702eadbcbb",
+    "links:D020": "d415cb177a2e815b"
   }
 }

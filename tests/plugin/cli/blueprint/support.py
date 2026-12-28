@@ -54,14 +54,14 @@ def edit_record(repo: Path, **changes: object) -> None:
     path.write_text(json.dumps(json.loads(path.read_text()) | changes))
 
 
-PLANNED_LINKS = {"state": "planned", "revision": None, "anchors": [], "proofs": [], "references": {}}
+PLANNED_LINKS = {"state": "planned", "wording": None, "anchors": [], "proofs": [], "references": {}}
 
 
 UNIT = {"title": "Use passwords", "statement": "Users sign in with a password.", "why": "Nothing else is needed yet."}
 
 
-def unit_file(repo: Path, unit: str) -> Path:
-    return repo / "blueprint" / "auth" / f"{unit}.json"
+def unit_file(repo: Path, unit: str, short_name: str = "auth") -> Path:
+    return repo / "blueprint" / short_name / f"{unit}.json"
 
 
 def links_file(repo: Path, unit: str, short_name: str = "auth") -> Path:

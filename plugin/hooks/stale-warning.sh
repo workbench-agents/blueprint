@@ -30,7 +30,7 @@ fi
 
 root=$(repo_root) && holds_records "$root" || exit 0
 
-# Each stale unit opens with its name and its state; a unit it cites, with its name and a revision.
+# Each stale unit opens with its name and its state; a unit it cites, with its name and whether it is gone.
 stale=$(cd "$root" && "$(dirname -- "$0")/../bin/blueprint" links check 2>/dev/null </dev/null |
   grep -oE '\{"unit": "[^"]*", "state": "' | cut -d '"' -f 4)
 [ -n "$stale" ] || exit 0

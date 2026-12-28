@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "33fd39c6a4b83321",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/tree.py",
@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 84,
-      "end": 88,
+      "start": 83,
+      "end": 87,
       "name": "NewUnit.of",
       "fingerprint": "1c1ff41f9e40f5a7"
     }
@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 37,
-      "end": 84,
+      "start": 30,
+      "end": 77,
       "name": "test_units_are_a_tree_ordered_by_kind_then_number",
       "fingerprint": "7f42c84062a0bd54"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 165,
-      "end": 175,
+      "start": 159,
+      "end": 169,
       "name": "test_of_names_a_unit_that_is_in_the_record",
       "fingerprint": "96d42b539abbdd65"
     }

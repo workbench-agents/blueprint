@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "19884b71d60c29bd",
   "anchors": [
     {
       "file": ".github/workflows/records.yml",

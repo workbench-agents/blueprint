@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "01f7b804b0fd04d6",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 132,
-      "end": 185,
+      "start": 131,
+      "end": 184,
       "name": "show",
       "fingerprint": "2ab20beb4866f7d9"
     }

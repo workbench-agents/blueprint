@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "af13dc11124c708a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 65,
-      "end": 77,
+      "start": 45,
+      "end": 57,
       "name": "test_the_kinds_of_issue_are_the_fixed_list",
       "fingerprint": "318d42dc99175300"
     }

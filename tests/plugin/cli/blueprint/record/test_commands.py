@@ -269,24 +269,23 @@ def test_citations_of_a_faulty_unit_are_read_from_its_file_and_the_reply_is_part
 
 LINKED = {
     "state": "implemented",
-    "revision": 2,
+    "wording": "c" * 16,
     "anchors": [
         {"file": "src/login.py", "start": 6, "end": 7, "fingerprint": "0" * 16},
         {"file": "src/login.py", "start": 1, "end": 2, "name": "login", "fingerprint": "a" * 16},
     ],
     "proofs": [{"file": "tests/test_login.py", "start": 1, "end": 2, "name": "test_login", "fingerprint": "b" * 16}],
-    "references": {"auth:D002": "D002.01"},
+    "references": {"auth:D002": "d" * 16},
 }
 SHOWN = {
     "state": "implemented",
-    "revision": 2,
     "anchors": [
         {"file": "src/login.py", "start": 1, "end": 2, "name": "login"},
         {"file": "src/login.py", "start": 6, "end": 7},
     ],
     "proofs": [{"file": "tests/test_login.py", "start": 1, "end": 2, "name": "test_login"}],
 }
-PLANNED_SHOWN = {"state": "planned", "revision": None, "anchors": [], "proofs": []}
+PLANNED_SHOWN = {"state": "planned", "anchors": [], "proofs": []}
 
 
 @pytest.fixture
@@ -348,7 +347,7 @@ def test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_r
     assert reply["links"] == {"D001": SHOWN}
     assert set(reply["faulty_links"]) == {"D002"}
     assert reply["faulty_links"]["D002"]["file"] == ".links/D002.links.json"
-    assert "a planned unit has no revision" in reply["faulty_links"]["D002"]["problems"]
+    assert "a planned unit has no wording" in reply["faulty_links"]["D002"]["problems"]
     assert "`blueprint unit link auth --unit <number>` writes it anew when the unit has code" in reply["hint"]
     assert "tell the user that .links/<number>.links.json needs a repair by hand" in reply["hint"]
 

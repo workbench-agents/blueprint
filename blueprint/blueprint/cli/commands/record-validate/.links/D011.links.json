@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "325699bdb8e34f8c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 239,
-      "end": 255,
+      "start": 305,
+      "end": 321,
       "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order",
       "fingerprint": "a2a18c94b4c28bce"
     }

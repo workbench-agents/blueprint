@@ -1,14 +1,7 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "4d28a20c2f3334ad",
   "anchors": [
-    {
-      "file": "plugin/cli/blueprint/cli/reply.py",
-      "start": 108,
-      "end": 120,
-      "name": "field_errors",
-      "fingerprint": "c98cb3ebfbec2154"
-    },
     {
       "file": "plugin/cli/blueprint/record/store.py",
       "start": 35,
@@ -29,6 +22,13 @@
       "end": 92,
       "name": "read_record: does not fit",
       "fingerprint": "8f1074be345bc128"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/reply.py",
+      "start": 108,
+      "end": 120,
+      "name": "field_errors",
+      "fingerprint": "c98cb3ebfbec2154"
     }
   ],
   "proofs": [
@@ -55,15 +55,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 116,
-      "end": 121,
+      "start": 129,
+      "end": 134,
       "name": "test_the_fix_of_a_record_file_that_does_not_fit_reads_as_separate_sentences",
       "fingerprint": "d2b51916aa93547f"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 124,
-      "end": 131,
+      "start": 137,
+      "end": 144,
       "name": "test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind",
       "fingerprint": "ac369357c25bcb4c"
     }

@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "ecbd766274cb7d70",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/shared/faults.py",
-      "start": 20,
-      "end": 33,
+      "file": "plugin/cli/blueprint/record/faults.py",
+      "start": 30,
+      "end": 43,
       "name": "answered: a faulty outline",
       "fingerprint": "93f36f470a6ca4ee"
     }
@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 147,
-      "end": 173,
+      "start": 142,
+      "end": 168,
       "name": "test_a_faulty_outline_is_reported_and_the_outline_is_the_one_the_types_give",
       "fingerprint": "85b9ed4c91e15b6b"
     }

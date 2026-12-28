@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "e06f1ce29426721c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 333,
-      "end": 340,
+      "start": 328,
+      "end": 335,
       "name": "link: the reply",
       "fingerprint": "d1dd93314e9b92cb"
     }
@@ -13,20 +13,20 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 854,
-      "end": 899,
-      "name": "test_link_marks_the_unit_implemented_with_its_revision_fingerprints_and_cited_revisions",
-      "fingerprint": "58e65b74ebd26012"
+      "start": 873,
+      "end": 918,
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings",
+      "fingerprint": "99c06b6c4de66bfc"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 931,
-      "end": 934,
+      "start": 1053,
+      "end": 1056,
       "name": "test_a_unit_linked_with_no_proof_is_implemented_and_reported_as_a_gap",
       "fingerprint": "ca34c2df3c04f4c7"
     }
   ],
   "references": {
-    "links:D014": "D014.01"
+    "links:D014": "aab48f61a8818ce7"
   }
 }

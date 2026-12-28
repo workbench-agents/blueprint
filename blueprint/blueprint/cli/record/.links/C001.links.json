@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "28301e87abf43f4a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/model.py",
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 55,
-      "end": 59,
+      "start": 56,
+      "end": 60,
       "name": "test_a_name_that_could_leave_the_records_folder_is_refused",
       "fingerprint": "49cfcfe3db278dea"
     },

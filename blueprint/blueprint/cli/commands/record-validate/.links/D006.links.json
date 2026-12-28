@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "2554fb56180e4d24",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 226,
-      "end": 226,
+      "start": 216,
+      "end": 216,
       "name": "validate: structure",
       "fingerprint": "d49f3f7c21611a1d"
     },
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 282,
-      "end": 298,
+      "start": 262,
+      "end": 278,
       "name": "test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_when_shown",
       "fingerprint": "deafdfcfe23ee2e8"
     }

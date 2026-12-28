@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "b0d7a0adddb33677",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/structure.py",
@@ -20,21 +20,21 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 47,
-      "end": 54,
+      "start": 28,
+      "end": 35,
       "name": "test_a_name_that_starts_with_a_dot_is_skipped",
       "fingerprint": "9e3ae2a3132b6528"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 75,
-      "end": 85,
+      "start": 82,
+      "end": 92,
       "name": "test_a_dot_folder_that_holds_a_record_file_is_a_structure_issue",
       "fingerprint": "c2eca86be79c0e67"
     }
   ],
   "references": {
-    "record-validate:D010": "D010.01",
-    "record:D008": "D008.01"
+    "record-validate:D010": "436940c1c4e5628c",
+    "record:D008": "196912bb499dfb81"
   }
 }

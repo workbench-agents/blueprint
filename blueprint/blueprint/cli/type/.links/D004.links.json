@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "cf3ee2ced607786b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/places.py",
@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_places.py",
-      "start": 84,
-      "end": 104,
+      "start": 79,
+      "end": 99,
       "name": "test_applied_adds_the_declared_sections_and_a_mark_on_a_topic_covers_its_sections",
       "fingerprint": "54acf688dcb7f632"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 67,
-      "end": 71,
+      "start": 62,
+      "end": 66,
       "name": "test_a_section_two_types_require_is_one_place",
       "fingerprint": "e19aaef3051a80b5"
     },

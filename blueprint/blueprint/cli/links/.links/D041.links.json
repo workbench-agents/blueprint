@@ -1,0 +1,39 @@
+{
+  "state": "implemented",
+  "wording": "1310f3823ed13e04",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 153,
+      "end": 164,
+      "name": "compared with the wording kept",
+      "fingerprint": "6d923989d948ab03"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 127,
+      "end": 131,
+      "name": "wording",
+      "fingerprint": "47671e2201e019ae"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 145,
+      "end": 152,
+      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time",
+      "fingerprint": "4d8113df1eb8d209"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 155,
+      "end": 158,
+      "name": "test_a_new_why_or_another_place_in_the_outline_leaves_the_unit_intact",
+      "fingerprint": "a0ab18a900abe992"
+    }
+  ],
+  "references": {
+    "links:D017": "c42c2ebf0d742c82"
+  }
+}

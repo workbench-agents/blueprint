@@ -1,18 +1,18 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "0ab1ddb7ef2fb013",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/shared/faults.py",
-      "start": 34,
-      "end": 39,
+      "file": "plugin/cli/blueprint/record/faults.py",
+      "start": 44,
+      "end": 49,
       "name": "answered: faulty units",
       "fingerprint": "8a8304d5bfaad5d7"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 136,
-      "end": 141,
+      "start": 137,
+      "end": 142,
       "name": "read_units",
       "fingerprint": "d029ad2a12453581"
     }
@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 130,
-      "end": 153,
+      "start": 131,
+      "end": 154,
       "name": "test_only_the_files_of_the_units_asked_for_make_the_reply_partial",
       "fingerprint": "9e7a7ecf90ca1789"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 284,
-      "end": 294,
+      "start": 298,
+      "end": 308,
       "name": "test_a_faulty_unit_file_does_not_block_a_write_and_is_named_in_its_reply",
       "fingerprint": "4a1f5b4b595958fb"
     },

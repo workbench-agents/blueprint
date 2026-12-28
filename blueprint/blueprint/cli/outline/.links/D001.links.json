@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "5585654bc41382a5",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/model.py",
-      "start": 38,
-      "end": 48,
+      "start": 45,
+      "end": 55,
       "name": "Outline",
       "fingerprint": "4bef91f924c82029"
     },
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 25,
-      "end": 31,
+      "start": 19,
+      "end": 25,
       "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder",
       "fingerprint": "3a19b3690b71b091"
     },

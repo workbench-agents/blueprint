@@ -1,29 +1,29 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "7eb920bf409601ef",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 130,
-      "end": 138,
+      "start": 153,
+      "end": 164,
       "name": "a revised unit makes the units that cite it stale",
-      "fingerprint": "581057ec895fd3a2"
+      "fingerprint": "6d923989d948ab03"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 153,
-      "end": 162,
-      "name": "a revised cited unit makes the citer stale",
-      "fingerprint": "6777ca212818a050"
+      "start": 172,
+      "end": 181,
+      "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
+      "fingerprint": "046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 249,
-      "end": 259,
-      "name": "a unit cited from a record beneath a system is found there",
-      "fingerprint": "568ff9e5001c8589"
+      "start": 262,
+      "end": 272,
+      "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised",
+      "fingerprint": "35c46fb62074ffa5"
     }
   ],
   "references": {}

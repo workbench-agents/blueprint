@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "24686e1d87760ae3",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
@@ -13,15 +13,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 38,
-      "end": 45,
+      "start": 33,
+      "end": 40,
       "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing",
       "fingerprint": "c7f9aa3bf65c87bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 61,
-      "end": 64,
+      "start": 56,
+      "end": 59,
       "name": "test_a_unit_in_a_section_covers_its_topic_but_not_the_other_sections",
       "fingerprint": "10f0add03fd20281"
     }

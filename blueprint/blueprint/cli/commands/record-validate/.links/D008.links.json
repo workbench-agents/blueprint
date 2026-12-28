@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "3e7356efd576c2c5",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 292,
-      "end": 297,
+      "start": 358,
+      "end": 363,
       "name": "test_a_record_from_a_newer_blueprint_fails_the_call",
       "fingerprint": "aa4d37db0cfe06cb"
     }

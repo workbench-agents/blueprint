@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "6f615137195785a2",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 300,
-      "end": 303,
+      "start": 366,
+      "end": 369,
       "name": "test_a_record_that_is_not_there_is_not_found",
       "fingerprint": "696ec3e5162d6f5c"
     }

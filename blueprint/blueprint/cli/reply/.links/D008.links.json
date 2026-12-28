@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "b2617810ee33d2fd",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/crash.py",

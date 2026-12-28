@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "92985b94698766c7",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/topics/model.py",
@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "start": 78,
-      "end": 107,
+      "start": 76,
+      "end": 105,
       "name": "TYPES",
       "fingerprint": "9bd78ffaced70c88"
     }

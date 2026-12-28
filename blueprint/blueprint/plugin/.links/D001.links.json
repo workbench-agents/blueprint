@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "fdf873918314df63",
   "anchors": [
     {
       "file": "plugin/.claude-plugin/plugin.json",
@@ -34,6 +34,6 @@
     }
   ],
   "references": {
-    "blueprint:D004": "D004.01"
+    "blueprint:D004": "1335af7ac02647b7"
   }
 }

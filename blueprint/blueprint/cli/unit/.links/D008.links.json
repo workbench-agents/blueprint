@@ -1,18 +1,18 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "ef8d3d2da651145f",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 23,
-      "end": 30,
+      "start": 24,
+      "end": 31,
       "name": "files_of",
       "fingerprint": "a9fb57d18669dd58"
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 52,
-      "end": 55,
+      "start": 53,
+      "end": 56,
       "name": "remove: the hint",
       "fingerprint": "c8fe34ea08de16bf"
     }
@@ -20,14 +20,14 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 622,
-      "end": 637,
+      "start": 636,
+      "end": 651,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers",
       "fingerprint": "cd5baff9ab37d8e9"
     }
   ],
   "references": {
-    "blueprint:D015": "D015.01",
-    "blueprint:D016": "D016.01"
+    "blueprint:D015": "6c2f99b42259c2c1",
+    "blueprint:D016": "e8277396ede55ea3"
   }
 }

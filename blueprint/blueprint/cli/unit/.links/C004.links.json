@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "a96406e9c7448a13",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
@@ -20,13 +20,13 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 758,
-      "end": 783,
+      "start": 772,
+      "end": 797,
       "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written",
       "fingerprint": "0bab8ddcf948cc97"
     }
   ],
   "references": {
-    "unit:D009": "D009.01"
+    "unit:D009": "530693ee4c6b9f94"
   }
 }

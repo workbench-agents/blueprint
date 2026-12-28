@@ -1,18 +1,18 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "1f05be70f593ed19",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "start": 100,
-      "end": 109,
+      "start": 102,
+      "end": 111,
       "name": "load",
       "fingerprint": "982dbf3c795e467b"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 261,
-      "end": 272,
+      "start": 260,
+      "end": 271,
       "name": "record_issues",
       "fingerprint": "6fb37fa225d1d9a0"
     }
@@ -27,8 +27,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 91,
-      "end": 113,
+      "start": 104,
+      "end": 126,
       "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked",
       "fingerprint": "9e75e5357b16f3a7"
     }

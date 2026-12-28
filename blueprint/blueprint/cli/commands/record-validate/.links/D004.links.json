@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "d21c1e2ad84cbedd",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 261,
-      "end": 272,
+      "start": 260,
+      "end": 271,
       "name": "record_issues: a faulty record file",
       "fingerprint": "6fb37fa225d1d9a0"
     }
@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 91,
-      "end": 113,
+      "start": 104,
+      "end": 126,
       "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked",
       "fingerprint": "9e75e5357b16f3a7"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 228,
-      "end": 236,
+      "start": 294,
+      "end": 302,
       "name": "test_a_faulty_outline_is_an_issue_and_hides_places_and_coverage",
       "fingerprint": "f331f1d3abe88101"
     }

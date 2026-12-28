@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "13f5364029161618",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
@@ -20,20 +20,20 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 105,
-      "end": 112,
+      "start": 112,
+      "end": 119,
       "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record",
       "fingerprint": "f3b615ac31e17b28"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 143,
-      "end": 146,
+      "start": 150,
+      "end": 153,
       "name": "test_structure_issues_come_last_in_a_records_list",
       "fingerprint": "f39750f81f4c0ea3"
     }
   ],
   "references": {
-    "record-validate:D013": "D013.01"
+    "record-validate:D013": "dea4b7a578fecaa4"
   }
 }

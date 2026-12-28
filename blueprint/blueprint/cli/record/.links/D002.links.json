@@ -1,18 +1,18 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "948c45f77602005c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "start": 158,
-      "end": 159,
+      "start": 160,
+      "end": 161,
       "name": "create: record.json",
       "fingerprint": "58fe753142f74ad9"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 84,
-      "end": 85,
+      "start": 85,
+      "end": 86,
       "name": "unit_file",
       "fingerprint": "09ab70c042fa2551"
     }

@@ -1,9 +1,9 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "1ca44eef1820ef01",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/cli/reply.py",
+      "file": "plugin/cli/blueprint/shared/reply.py",
       "start": 108,
       "end": 120,
       "name": "field_errors",

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "2f617b6a6dded93a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 103,
-      "end": 121,
+      "start": 83,
+      "end": 101,
       "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none",
       "fingerprint": "b5dd89c937f8fcb2"
     }

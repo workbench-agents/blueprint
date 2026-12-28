@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "11dd7b88f913ca64",
   "anchors": [
     {
       "file": ".github/workflows/stale-units.yml",
@@ -14,11 +14,11 @@
       "start": 29,
       "end": 47,
       "name": "refuse stale units",
-      "fingerprint": "ea15ad0f14dfe64f"
+      "fingerprint": "e6b4a8390eaf2f7e"
     }
   ],
   "proofs": [],
   "references": {
-    "lifecycle:D009": "D009.01"
+    "lifecycle:D009": "66c4ff4d42353e8e"
   }
 }

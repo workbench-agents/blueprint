@@ -446,7 +446,7 @@ def test_the_units_of_a_system_have_no_links_files(repo, cli):
         ("{", "Invalid JSON"),
         (json.dumps({"state": "stale"}), "state"),
         (
-            json.dumps({"state": "planned", "revision": 2, "anchors": [], "proofs": [], "references": {}}),
+            json.dumps({"state": "planned", "wording": "0" * 16, "anchors": [], "proofs": [], "references": {}}),
             "a planned unit",
         ),
     ],

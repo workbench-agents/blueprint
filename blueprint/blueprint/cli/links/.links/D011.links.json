@@ -1,18 +1,18 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "20313173137bfcd1",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/code.py",
-      "start": 44,
-      "end": 79,
+      "start": 30,
+      "end": 65,
       "name": "problem, problems",
       "fingerprint": "db7718400161099d"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 306,
-      "end": 313,
+      "start": 300,
+      "end": 307,
       "name": "link: the places checked",
       "fingerprint": "a026852db4cd4686"
     }
@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 989,
-      "end": 1006,
+      "start": 1111,
+      "end": 1128,
       "name": "test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written",
       "fingerprint": "43304c0a9ff6fc7f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1009,
-      "end": 1013,
+      "start": 1131,
+      "end": 1135,
       "name": "test_a_proof_is_checked_like_an_anchor",
       "fingerprint": "65dcad686921ff62"
     }

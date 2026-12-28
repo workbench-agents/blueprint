@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "0fa90b088496e044",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/topics/model.py",
@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 203,
-      "end": 216,
+      "start": 196,
+      "end": 209,
       "name": "test_topics_follow_the_reading_order_whatever_order_the_units_were_made_in",
       "fingerprint": "f61efe507091e54a"
     },

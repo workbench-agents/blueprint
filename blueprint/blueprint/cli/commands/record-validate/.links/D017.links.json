@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "b1d82d321cd182c0",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 283,
-      "end": 291,
+      "start": 282,
+      "end": 290,
       "name": "issues_of: a name that is no short name",
       "fingerprint": "ea788e474b0c3e9b"
     }
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 283,
-      "end": 289,
+      "start": 349,
+      "end": 355,
       "name": "test_a_record_folder_whose_name_is_no_short_name_is_invalid_in_the_summary",
       "fingerprint": "0023eb2ef646ed25"
     },

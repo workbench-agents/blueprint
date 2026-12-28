@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "df4f24771be817ec",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
@@ -37,7 +37,7 @@
       "start": 740,
       "end": 745,
       "name": "test_remove_refuses_a_links_file_git_does_not_hold",
-      "fingerprint": "935157c4e0b27e23"
+      "fingerprint": "cd33ac5f40ace649"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
@@ -48,7 +48,7 @@
     }
   ],
   "references": {
-    "record-remove:C002": "C002.01",
-    "record-remove:D006": "D006.01"
+    "record-remove:C002": "57acf233d505a050",
+    "record-remove:D006": "d103db0ce2d6af94"
   }
 }

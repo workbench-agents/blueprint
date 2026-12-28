@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "4570cc8639e18296",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 156,
-      "end": 200,
+      "start": 149,
+      "end": 193,
       "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last",
       "fingerprint": "7ac526e2832a5d92"
     }

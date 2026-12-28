@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "693e52752f286d71",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 114,
-      "end": 144,
+      "start": 109,
+      "end": 139,
       "name": "test_a_unit_whose_place_the_record_does_not_allow_is_returned_as_misplaced_and_covers_nothing",
       "fingerprint": "8ef784edb92dc52b"
     }

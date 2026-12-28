@@ -1,3 +1,4 @@
+import hashlib
 import re
 from typing import Annotated
 
@@ -23,6 +24,8 @@ UNIT_NUMBER_SHAPE = (
 # The number, then the revision: two digits at least, from 01.
 ID_PATTERN = rf"^{NUMBER_PATTERN}\.(?:0[1-9]|[1-9][0-9]+)$"
 FIRST_REVISION = 1
+# A SHA-256 cut to its first 16 hex characters, of a text or of lines of code (links:D017).
+FINGERPRINT_LENGTH = 16
 
 TITLE_LIMIT = 80
 STATEMENT_LIMIT = 300
@@ -33,10 +36,6 @@ TOLERANCE_PERCENT = 10
 
 def unit_id(number: str, revision: int) -> str:
     return f"{number}.{revision:02}"
-
-
-def unit_revision(id_: str) -> int:
-    return int(id_.partition(".")[2])
 
 
 def kind_order(number: str) -> tuple[int, int]:
@@ -124,6 +123,12 @@ class UnitFile(NewUnit):
     @property
     def kind(self) -> Kind:
         return Kind(self.id[0])
+
+    @property
+    def wording(self) -> str:
+        # A fingerprint of what the unit claims, its title and its statement (links:D041). A new why claims nothing
+        # else, and neither does another place in the outline.
+        return hashlib.sha256(f"{self.title}\n{self.statement}".encode()).hexdigest()[:FINGERPRINT_LENGTH]
 
     def stored(self) -> dict[str, object]:
         return {"id": self.id} | self.model_dump(exclude={"id"}, exclude_none=True)

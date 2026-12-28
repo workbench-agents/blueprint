@@ -1,35 +1,35 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "0a4f5a5b17fddbe7",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 96,
-      "end": 104,
-      "fingerprint": "581057ec895fd3a2"
+      "start": 153,
+      "end": 164,
+      "fingerprint": "6d923989d948ab03"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 134,
-      "end": 143,
-      "name": "test_a_newer_revision_of_a_cited_unit_makes_it_stale",
-      "fingerprint": "6777ca212818a050"
+      "start": 172,
+      "end": 181,
+      "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
+      "fingerprint": "046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 196,
-      "end": 201,
+      "start": 234,
+      "end": 239,
       "name": "test_a_cited_unit_that_is_gone_counts_as_revised",
-      "fingerprint": "e381a6ca131ac6de"
+      "fingerprint": "88290f1e0e3ad16b"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 230,
-      "end": 240,
+      "start": 262,
+      "end": 272,
       "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised",
-      "fingerprint": "568ff9e5001c8589"
+      "fingerprint": "35c46fb62074ffa5"
     }
   ],
   "references": {}

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "396f2fa8082e82af",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/model.py",
@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "start": 138,
-      "end": 160,
+      "start": 140,
+      "end": 162,
       "name": "create",
       "fingerprint": "560956066ffa1699"
     }
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 22,
-      "end": 38,
+      "start": 23,
+      "end": 39,
       "name": "test_a_created_record_is_returned_by_show",
       "fingerprint": "b72aa4cb8f49e452"
     },

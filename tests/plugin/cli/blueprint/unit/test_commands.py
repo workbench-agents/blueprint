@@ -676,7 +676,7 @@ def test_remove_refuses_a_unit_named_elsewhere(three, repo, cli, where):
     path = three / where
     data = json.loads(path.read_text())
     if where.startswith(".links"):
-        data |= {"state": "implemented", "revision": 1, "references": {"auth:R001": "R001.01"}}
+        data |= {"state": "implemented", "wording": "0" * 16, "references": {"auth:R001": "0" * 16}}
     else:
         data["statement"] = "As [[R001]] says, and [[D002]] is gone with it."
     path.write_text(json.dumps(data))
@@ -738,7 +738,7 @@ def test_remove_refuses_a_unit_another_record_names(three, repo, cli):
 
 
 def test_remove_refuses_a_links_file_git_does_not_hold(three, repo, cli):
-    links_file(repo, "D002").write_text(json.dumps(PLANNED_LINKS | {"revision": None}) + " ")
+    links_file(repo, "D002").write_text(json.dumps(PLANNED_LINKS | {"wording": None}) + " ")
     code, reply = cli("unit", "remove", "auth", "--unit", "D002")
     assert code == 1
     assert reply["error"] == "not_allowed_now"
@@ -865,7 +865,12 @@ def linked(repo: Path, unit: str, short_name: str = "auth") -> dict:
     return json.loads(links_file(repo, unit, short_name).read_text())
 
 
-def test_link_marks_the_unit_implemented_with_its_revision_fingerprints_and_cited_revisions(billing, code, cli):
+def wording(repo: Path, unit: str, short_name: str = "auth") -> str:
+    data = json.loads(unit_file(repo, unit, short_name).read_text())
+    return fingerprint(f"{data['title']}\n{data['statement']}")
+
+
+def test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings(billing, code, cli):
     cited = titled("Cites", statement="As [[D001]] and [[auth:D001]] say.")
     assert cli("unit", "create", "billing", "--kind", "C", stdin=cited)[0] == 0
     add_unit(code, "D001", id="D001.03", title=UNIT["title"], statement=UNIT["statement"], why=UNIT["why"])
@@ -878,7 +883,7 @@ def test_link_marks_the_unit_implemented_with_its_revision_fingerprints_and_cite
     assert code_ == 0, reply
     links = {
         "state": "implemented",
-        "revision": 1,
+        "wording": wording(code, "C001", "auth/billing"),
         "anchors": [
             {
                 "file": "src/login.py",
@@ -902,7 +907,7 @@ def test_link_marks_the_unit_implemented_with_its_revision_fingerprints_and_cite
                 "fingerprint": fingerprint(TEST),
             }
         ],
-        "references": {"auth:D001": "D001.03", "billing:D001": "D001.01"},
+        "references": {"auth:D001": wording(code, "D001"), "billing:D001": wording(code, "D001", "auth/billing")},
     }
     assert reply["unit"] == "C001"
     assert reply["links"] == links
@@ -915,12 +920,6 @@ def test_link_marks_the_unit_implemented_with_its_revision_fingerprints_and_cite
 
 def three_folder(repo: Path) -> Path:
     return repo / "blueprint" / "auth"
-
-
-def test_the_revision_kept_is_the_units_own(code, cli):
-    add_unit(code, "D002", id="D002.04", title="Hash them", of="D001")
-    commit_all(code)
-    assert cli("unit", "link", "auth", "--unit", "D002", stdin=ANCHORED)[1]["links"]["revision"] == 4
 
 
 def test_a_repeated_link_writes_nothing(code, cli):
@@ -1200,22 +1199,22 @@ def cites(repo: Path, unit: str, *targets: str) -> None:
     path.write_text(json.dumps(json.loads(path.read_text()) | {"why": f"As {' and '.join(targets)} say."}))
 
 
-def test_a_cited_unit_whose_id_cannot_be_read_is_repaired_by_hand_first(code, cli):
+def test_a_cited_unit_that_cannot_be_read_is_repaired_by_hand_first(code, cli):
     cites(code, "D002", "[[D001]]")
     unit_file(code, "D001").write_text("{")
     code_, reply = cli("unit", "link", "auth", "--unit", "D002", stdin=ANCHORED)
     assert (code_, reply["error"]) == (1, "not_allowed_now")
-    assert "auth:D001: its id cannot be read from its file" in reply["message"]
+    assert "auth:D001: its file is faulty" in reply["message"]
     assert "D001.json has to be repaired by hand" in reply["hint"]
     assert "unit link" not in reply["hint"].removesuffix(" Then link it again.")
 
 
-def test_a_faulty_cited_unit_whose_id_is_read_is_kept_at_that_revision(code, cli):
+def test_a_faulty_cited_unit_is_revised_first(code, cli):
     cites(code, "D002", "[[D001]]")
     add_unit(code, "D001", id="D001.07", why="")
     code_, reply = cli("unit", "link", "auth", "--unit", "D002", stdin=ANCHORED)
-    assert code_ == 0, reply
-    assert reply["links"]["references"] == {"auth:D001": "D001.07"}
+    assert (code_, reply["error"]) == (1, "not_allowed_now")
+    assert "blueprint unit revise auth --unit D001" in reply["hint"]
 
 
 @pytest.mark.parametrize(

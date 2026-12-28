@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "a72ede5340d40ffa",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 64,
-      "end": 76,
+      "start": 63,
+      "end": 75,
       "name": "write_text",
       "fingerprint": "cece8859ca873899"
     }
@@ -41,6 +41,6 @@
     }
   ],
   "references": {
-    "commands:D016": "D016.01"
+    "commands:D016": "859ca89d6a872bf2"
   }
 }

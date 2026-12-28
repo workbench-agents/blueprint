@@ -1,32 +1,32 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "15cf26a5be0290ac",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
       "start": 287,
       "end": 335,
       "name": "link",
-      "fingerprint": "3725bd99f2f81364"
+      "fingerprint": "69f0292b8c910041"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 932,
-      "end": 938,
+      "start": 925,
+      "end": 931,
       "name": "test_a_repeated_link_writes_nothing",
       "fingerprint": "67a9a3f643c5e6ea"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 941,
-      "end": 948,
+      "start": 934,
+      "end": 941,
       "name": "test_linking_again_replaces_the_anchors_and_proofs_the_unit_had",
       "fingerprint": "d8521e7a11550676"
     }
   ],
   "references": {
-    "links:D008": "D008.01"
+    "links:D008": "730029a68bf12a37"
   }
 }

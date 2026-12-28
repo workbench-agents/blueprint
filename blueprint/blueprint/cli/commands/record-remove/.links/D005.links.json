@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "42237484d5da7493",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/removal.py",
@@ -13,15 +13,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 304,
-      "end": 316,
+      "start": 419,
+      "end": 431,
       "name": "test_remove_refuses_a_record_that_holds_another",
       "fingerprint": "faa87f67809fb309"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 319,
-      "end": 332,
+      "start": 434,
+      "end": 447,
       "name": "test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it",
       "fingerprint": "6bccd25580222f7e"
     }

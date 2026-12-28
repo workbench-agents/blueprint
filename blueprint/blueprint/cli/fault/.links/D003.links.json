@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "60b704d1a8840858",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/store.py",
@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 145,
-      "end": 165,
+      "start": 144,
+      "end": 164,
       "name": "show: the outline and the coverage",
       "fingerprint": "14a3d272796a9443"
     }
@@ -27,8 +27,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 147,
-      "end": 173,
+      "start": 142,
+      "end": 168,
       "name": "test_a_faulty_outline_is_reported_and_the_outline_is_the_one_the_types_give",
       "fingerprint": "85b9ed4c91e15b6b"
     }

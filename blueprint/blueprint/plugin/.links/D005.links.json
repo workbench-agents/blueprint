@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "652d64e8649915eb",
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
@@ -55,6 +55,6 @@
     }
   ],
   "references": {
-    "plugin:D008": "D008.01"
+    "plugin:D008": "80cecf667c13e1c9"
   }
 }

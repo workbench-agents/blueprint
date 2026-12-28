@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "18f824b398e04fe2",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "start": 94,
-      "end": 97,
+      "start": 92,
+      "end": 95,
       "name": "the type agent",
       "fingerprint": "be07b8c2e5f95b40"
     }

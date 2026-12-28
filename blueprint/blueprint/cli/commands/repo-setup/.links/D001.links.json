@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "c72ac1bb8cab0580",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
@@ -11,15 +11,15 @@
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
-      "start": 51,
-      "end": 61,
+      "start": 31,
+      "end": 41,
       "name": "with_pin",
       "fingerprint": "81507717a81a721d"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 64,
-      "end": 76,
+      "start": 63,
+      "end": 75,
       "name": "write_text",
       "fingerprint": "cece8859ca873899"
     }

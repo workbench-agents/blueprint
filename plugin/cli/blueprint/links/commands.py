@@ -13,6 +13,7 @@ from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
 from blueprint.shared.reply import Partial
 from blueprint.tree import store as tree
+from blueprint.unit import citations
 from blueprint.unit.store import Repair, read_units, unit_file, unit_numbers
 
 CHECK = Usage("blueprint links check")
@@ -30,8 +31,9 @@ def the_records(root: Path) -> dict[str, Path]:
 def check(args: list[str]) -> dict[str, object] | Partial:
     parse(args, CHECK)
     root = repo.repo_root()
-    ids: dict[str, str] = {}
+    wordings: dict[str, str] = {}
     linked: dict[str, tuple[LinksFile, str]] = {}
+    cites: dict[str, set[str]] = {}
     planned: list[str] = []
     faulty: dict[str, dict[str, object]] = {}
     repairs: set[Repair] = set()
@@ -41,7 +43,7 @@ def check(args: list[str]) -> dict[str, object] | Partial:
         for short_name, folder in found.items():
             numbers = unit_numbers(folder)
             units = read_units(folder, numbers)
-            ids |= {f"{short_name}:{number}": unit.id for number, unit in units.sound.items()}
+            wordings |= {f"{short_name}:{number}": unit.wording for number, unit in units.sound.items()}
             # Every unit file counts, as any of them may be one a linked unit cites.
             for number, unit in units.faulty.items():
                 repair = units.repair(number)
@@ -67,12 +69,15 @@ def check(args: list[str]) -> dict[str, object] | Partial:
                 else:
                     path = links.links_file(folder, number).relative_to(root).as_posix()
                     linked[f"{short_name}:{number}"] = (unit_links, path)
+                    cites[f"{short_name}:{number}"] = citations.in_file(unit_file(folder, number), short_name)
         changes = cache(lambda base: history.changes(root, base))
         stale = []
         dirty = cache(lambda: history.dirty(root))
         moved = []
         for name, (kept, path) in linked.items():
-            shown = checked(Elsewhere(root, *searched(root, path, changes)), name, kept, ids, set(faulty))
+            shown = checked(
+                Elsewhere(root, *searched(root, path, changes)), name, kept, cites[name], wordings, set(faulty)
+            )
             if shown["reasons"]:
                 stale.append(shown | since(root, found, shown, kept, history.last_written(root, path), dirty()))
             elif gone := elsewhere_now(shown["places"]):
