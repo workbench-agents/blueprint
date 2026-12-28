@@ -7,19 +7,19 @@
       "start": 11,
       "end": 11,
       "name": "changes no code and no test",
-      "fingerprint": "4e33bad3fb998e08"
+      "fingerprint": "dfa75ba8ddd71ce4"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 75,
-      "end": 75,
+      "start": 76,
+      "end": 76,
       "name": "a conflict is raised",
       "fingerprint": "19a2b4c85513fda2"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 80,
-      "end": 80,
+      "start": 81,
+      "end": 81,
       "name": "never breaks code to test a proof, but in a throwaway copy",
       "fingerprint": "501d6d8a8bf6a92c"
     }

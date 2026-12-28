@@ -25,34 +25,19 @@
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 74,
-      "end": 78,
+      "start": 75,
+      "end": 79,
       "name": "raises with the user",
-      "fingerprint": "16d9a9d0a0562db0"
+      "fingerprint": "6a6f0c52a7b4ce7a"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 84,
-      "end": 84,
-      "name": "has the wording revised",
-      "fingerprint": "ea2e55612c449851"
+      "start": 77,
+      "end": 77,
+      "name": "has the wording revised, once the user agrees",
+      "fingerprint": "bb24b8ba86920cb4"
     }
   ],
-  "proofs": [
-    {
-      "file": "tests/plugin/skills/sync/test_skill.py",
-      "start": 10,
-      "end": 15,
-      "name": "the skill is named sync and says when to use it",
-      "fingerprint": "6559f5a987d42d2d"
-    },
-    {
-      "file": "tests/plugin/skills/sync/test_skill.py",
-      "start": 24,
-      "end": 26,
-      "name": "only a unit in step is linked",
-      "fingerprint": "91fa07e1770ab3de"
-    }
-  ],
+  "proofs": [],
   "references": {}
 }

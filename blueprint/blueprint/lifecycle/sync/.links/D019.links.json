@@ -1,0 +1,22 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 71,
+      "end": 71,
+      "name": "names a decision no unit holds, writes no unit",
+      "fingerprint": "f402ac1d1bb5ee5d"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 79,
+      "end": 79,
+      "name": "reported to the user",
+      "fingerprint": "c7a17ce416741dd6"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

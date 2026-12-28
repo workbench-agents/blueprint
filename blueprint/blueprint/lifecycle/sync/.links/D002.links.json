@@ -14,7 +14,7 @@
       "start": 11,
       "end": 11,
       "name": "writes through the blueprint command alone",
-      "fingerprint": "4e33bad3fb998e08"
+      "fingerprint": "dfa75ba8ddd71ce4"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
@@ -32,10 +32,10 @@
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 84,
-      "end": 84,
-      "name": "revises through blueprint unit revise",
-      "fingerprint": "ea2e55612c449851"
+      "start": 77,
+      "end": 77,
+      "name": "revises through blueprint unit revise, once the user agrees",
+      "fingerprint": "bb24b8ba86920cb4"
     }
   ],
   "proofs": [
@@ -66,13 +66,6 @@
       "end": 162,
       "name": "a revised cited unit makes it stale",
       "fingerprint": "6777ca212818a050"
-    },
-    {
-      "file": "tests/plugin/skills/sync/test_skill.py",
-      "start": 18,
-      "end": 21,
-      "name": "the skill names links check, unit link, unit revise",
-      "fingerprint": "3b6dd92379a84832"
     }
   ],
   "references": {

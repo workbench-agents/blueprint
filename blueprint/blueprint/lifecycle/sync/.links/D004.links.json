@@ -24,14 +24,6 @@
       "fingerprint": "9d8fc5d05004572f"
     }
   ],
-  "proofs": [
-    {
-      "file": "tests/plugin/skills/sync/test_skill.py",
-      "start": 10,
-      "end": 15,
-      "name": "the description names the merge and the stale check",
-      "fingerprint": "6559f5a987d42d2d"
-    }
-  ],
+  "proofs": [],
   "references": {}
 }

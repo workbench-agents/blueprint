@@ -14,14 +14,14 @@
       "start": 57,
       "end": 57,
       "name": "a unit not linked stays stale and holds the merge",
-      "fingerprint": "c4d8c93477f8669d"
+      "fingerprint": "1d3156996ab09126"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 84,
-      "end": 84,
-      "name": "returned to implemented once revised and linked",
-      "fingerprint": "ea2e55612c449851"
+      "start": 77,
+      "end": 77,
+      "name": "revised once the user agrees, and linked",
+      "fingerprint": "bb24b8ba86920cb4"
     }
   ],
   "proofs": [],

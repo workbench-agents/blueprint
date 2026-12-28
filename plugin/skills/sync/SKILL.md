@@ -8,16 +8,16 @@ allowed-tools: Bash(blueprint *)
 
 A unit is one decision (`D`) or constraint (`C`) of a record. Its link says where its code is (anchors) and which tests prove it (proofs). A link states that the code does what the unit says today, all of it, so link a unit only when that is true.
 
-Sync writes through the `blueprint` command alone. It changes no code and no test, and a unit's wording only when the user said to go on without them.
+Sync writes through the `blueprint` command alone. It changes no code, no test and no unit's wording: those go to the user.
 
 ## 1. Pick the units, and read
 
 `blueprint links check` lists the `stale` units, each with its reasons and its baseline, and the `planned` ones, which have no link. Take the ones the user named; else the stale ones. Past about eight, work in batches, a record at a time.
 
-For each unit, read its text and its whole link: `blueprint record show <record> --unit D003 --unit D004 --links`. Read any contract, `CLAUDE.md` or doc that says the same thing: it is the quickest way to tell what was meant.
+For each unit, read its text and its whole link: `blueprint record show <record> --unit D003 --unit D004 --links --citations`; `cited_by` names the units that cite it. For the units that belong to it, and a readable view, use `--format text` with no `--unit`. Read any contract, `CLAUDE.md` or doc that says the same thing: it is the quickest way to tell what was meant.
 
 - **A planned unit:** go to the code. When you doubt what was meant, read the commits that wrote the unit, from `git log -- <the unit's file>`.
-- **A stale unit:** read the whole change since its baseline, not only the lines under its anchors, as what breaks a unit is often beside them. Start with the files its link names, then `git log --stat <baseline>..` for the rest. In a large change, save `git diff -M -C --color=always --color-moved=zebra --color-moved-ws=ignore-all-space <baseline>` to a file: it colours lines that only moved apart from lines that are new. Read every new line that bears on the unit. A place with `now: null` was edited, or moved to another file, or never was where the link says: search for its name.
+- **A stale unit:** when a unit it cites was revised, read that one as it is now. For its code, read the whole change since its baseline, not only the lines under its anchors, as what breaks a unit is often beside them. Start with the files its link names, then `git log --stat <baseline>..` for the rest. In a large change, save `git diff -M -C --color=always --color-moved=zebra --color-moved-ws=ignore-all-space <baseline>` to a file: it colours lines that only moved apart from lines that are new. Read every new line that bears on the unit. A place with `now: null` was edited, or moved to another file, or never was where the link says: search for its name.
 
 ## 2. Check each unit, claim by claim
 
@@ -52,9 +52,9 @@ A difference was meant when something besides the code says so: the commit messa
 
 Say how sure you are: `high` when you read the code and the assertion for every claim, `medium` when a claim rests on inference, `low` when you could not tell.
 
-**Link a stale unit that is in step only when you are sure and little depends on it.** Unless they said to go on without them, ask the user first when you are less than `high`, or when its impact is high: the unit is a constraint, other units cite it or belong to it, an anchor or a proof was lost, or a proof changed. Lines that moved to another file unchanged are neither lost nor changed, though the check cannot tell. A planned unit in step is linked without asking.
+**Link a stale unit that is in step only when you are sure and little depends on it.** Ask the user first when you are less than `high`, or when its impact is high: the unit is a constraint, other units cite it or belong to it, an anchor or a proof was lost, or a proof changed. Lines that moved to another file unchanged are neither lost nor changed, though the check cannot tell. A planned unit in step is linked without asking, unless you are `low`.
 
-A stale unit you do not link stays stale. That is right: it keeps the difference in sight, and holds the merge, until it is settled.
+A stale unit you do not link stays stale. That is right: it keeps the difference in sight until it is settled, and holds the merge where the repository runs the check on its pull requests.
 
 ## 4. Link the units that are in step
 
@@ -74,14 +74,8 @@ Did what you read settle something that no unit records, such as a new rule in t
 
 1. **What the user has to decide**, one item each, most serious first.
    - A `conflict`: what the unit says, what the code does and where, and both ways out, with the new wording for the one that keeps the code.
-   - A `revise`: the full new statement, and a new why when the change made it untrue, each at most 300 characters by `wc -m`. It says what was decided, never how the code does it. When a rule or a doc still says the old thing, name it.
+   - A `revise`: the full new statement, and a new why when the change made it untrue, each at most 300 characters by `wc -m`. It says what was decided, never how the code does it. When a rule or a doc still says the old thing, name it. Once the user agrees, write it with `blueprint unit revise <record> --unit D003`, every field but `id`, and link the unit.
    - A unit in step that waits for the user's word, why, and the file with the link ready to write.
    - The decisions no unit holds.
 2. **One line for each unit:** verdict, how sure you are, its impact when it was stale, a line of reasons, and what you linked. Say so when the old link was wrong. In a pull request, put this table in its description.
 3. **The claims with no proof**, and whether you ran the proofs. Run them only in an environment that is already set up. Never break code to test a proof, unless in a copy with a throwaway home folder.
-
-## When the user said to go on without them
-
-Link every unit that is in step. Settle a `revise` yourself: `blueprint unit revise <record> --unit D003 < file`, with every field and the wording changed as little as makes it true, then link it. List each old and new statement in the report.
-
-A `conflict` and a `not built` still wait for the user: new wording there would hide a mistake, or drop a decision.
