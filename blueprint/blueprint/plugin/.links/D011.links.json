@@ -1,7 +1,58 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 16,
+      "end": 28,
+      "name": "registered at session start",
+      "fingerprint": "f0d10e71e07ecb5e"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 52,
+      "end": 65,
+      "name": "registered at subagent start",
+      "fingerprint": "aafc873aae9be726"
+    },
+    {
+      "file": "plugin/hooks/records-note.sh",
+      "start": 9,
+      "end": 14,
+      "name": "the hook tells Claude about records",
+      "fingerprint": "fef4f107d800430d"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 58,
+      "end": 58,
+      "name": "nothing goes into CLAUDE.md",
+      "fingerprint": "c30c9196e09a5b24"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "start": 70,
+      "end": 72,
+      "name": "test_the_records_note_runs_when_a_session_starts_and_after_a_compaction",
+      "fingerprint": "bbb33fe3af963e37"
+    },
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "start": 95,
+      "end": 106,
+      "name": "test_each_subagent_is_told_that_records_change_only_through_the_cli",
+      "fingerprint": "0f34b3fe37180833"
+    },
+    {
+      "file": "tests/plugin/hooks/test_records_note.py",
+      "start": 37,
+      "end": 41,
+      "name": "test_claude_is_told_that_records_change_only_through_the_cli",
+      "fingerprint": "e2d1073a6369acde"
+    }
+  ],
   "references": {}
 }
