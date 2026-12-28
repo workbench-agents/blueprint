@@ -5,7 +5,6 @@ from pathlib import Path
 
 from blueprint.links.code import fingerprint, lines_of
 from blueprint.links.model import LinksFile, NewPlace, Place
-from blueprint.unit.model import unit_revision
 
 
 class Kind(StrEnum):
@@ -131,11 +130,11 @@ def stale_unit(
     elsewhere: Elsewhere,
     name: str,
     kept: LinksFile,
-    ids: dict[str, str],
+    wordings: dict[str, str],
     faulty: set[str],
 ) -> dict[str, object] | None:
-    # The unit as the reply shows it when it is stale (links:D004, D033), else None. ids holds the id of every unit
-    # whose file can be read; faulty names those whose file is there and cannot be.
+    # The unit as the reply shows it when it is stale (links:D004, D033), else None. wordings holds that of
+    # every unit whose file can be read; faulty names those whose file is there and cannot be.
     places = [
         {"kind": kind.value}
         | place.model_dump(exclude={"fingerprint"}, exclude_none=True)
@@ -150,16 +149,13 @@ def stale_unit(
         if place["state"] in {PlaceState.CHANGED, PlaceState.LOST}
     }
     shown: dict[str, object] = {"unit": name, "state": kept.state.value}
-    # Any other revision than the one kept counts, newer or older: the unit no longer reads as it was checked.
-    now = ids.get(name)
-    if now is not None and kept.revision is not None and unit_revision(now) != kept.revision:
+    if name in wordings and wordings[name] != kept.wording:
         reasons.add(Reason.UNIT_REVISED)
-        shown["revision"] = {"kept": kept.revision, "now": unit_revision(now)}
     # A cited unit that is gone counts as revised; one whose file cannot be read is faulty, not revised.
     cited = [
-        {"unit": cited_name, "kept": was, "now": ids.get(cited_name)}
+        {"unit": cited_name, "gone": cited_name not in wordings}
         for cited_name, was in sorted(kept.references.items())
-        if cited_name not in faulty and ids.get(cited_name) != was
+        if cited_name not in faulty and wordings.get(cited_name) != was
     ]
     if cited:
         reasons.add(Reason.CITED_UNIT_REVISED)

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "324d81e8ae1eac14",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
@@ -62,6 +62,6 @@
     }
   ],
   "references": {
-    "unit:D007": "D007.01"
+    "unit:D007": "65c5a61be27a1a08"
   }
 }

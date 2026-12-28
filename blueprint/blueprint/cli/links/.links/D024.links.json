@@ -1,13 +1,13 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "eb684cdbfaed88a0",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 98,
-      "end": 113,
+      "start": 105,
+      "end": 119,
       "name": "fits_its_state",
-      "fingerprint": "437b49b95ca6b7a0"
+      "fingerprint": "e5b8471aabce3a8d"
     }
   ],
   "proofs": [
@@ -15,18 +15,18 @@
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "start": 69,
       "end": 81,
-      "name": "test_a_links_file_fits_its_state_and_its_references_name_their_units",
-      "fingerprint": "cc256014fe09c940"
+      "name": "test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites",
+      "fingerprint": "5b6214fb1d890f82"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "start": 84,
       "end": 86,
       "name": "test_an_implemented_unit_may_lack_a_proof_and_a_verified_one_has_one",
-      "fingerprint": "80ee2520a1438ea9"
+      "fingerprint": "561a9b63e42ccd6d"
     }
   ],
   "references": {
-    "blueprint:D026": "D026.01"
+    "blueprint:D026": "9170119ec8aea03e"
   }
 }

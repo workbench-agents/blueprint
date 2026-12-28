@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "d2f93b527aaa8871",
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
@@ -27,6 +27,6 @@
     }
   ],
   "references": {
-    "commands:D013": "D013.01"
+    "commands:D013": "92a423ca60574436"
   }
 }

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "58eb89f845918e62",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
@@ -41,6 +41,6 @@
     }
   ],
   "references": {
-    "links:C001": "C001.01"
+    "links:C001": "a220555253f423f3"
   }
 }

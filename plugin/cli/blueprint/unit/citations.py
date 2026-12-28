@@ -117,9 +117,9 @@ RENAME = (
 )
 
 
-def revisions(root: Path, folder: Path, number: str) -> tuple[dict[str, str], list[tuple[str, str]]]:
-    # The id each unit the unit cites has now, as auth:D003 to D003.02 (links:D023), and for each one that cannot be
-    # read, what is wrong and the fix that repairs it. Each fix is a command that does not lead back to `unit link`.
+def wordings(root: Path, folder: Path, number: str) -> tuple[dict[str, str], list[tuple[str, str]]]:
+    # The wording of each unit the unit cites, as it is now (links:D012), and for each one that cannot be read, what is
+    # wrong and the fix that repairs it. Each fix is a command that does not lead back to `unit link`.
     found: dict[str, str] = {}
     wrong: list[tuple[str, str]] = []
     records = tree.records(root)
@@ -138,9 +138,9 @@ def revisions(root: Path, folder: Path, number: str) -> tuple[dict[str, str], li
             wrong.append((f"{target}: the record {short_name!r} has no unit {cited_number}", revise_own))
         else:
             units = read_units(folders[0], [cited_number])
-            kept = units.id_of(cited_number)
-            if kept is None:
-                wrong.append((f"{target}: its id cannot be read from its file", units.fix(short_name, cited_number)))
+            unit = units.sound.get(cited_number)
+            if unit is None:
+                wrong.append((f"{target}: its file is faulty", units.fix(short_name, cited_number)))
             else:
-                found[target] = kept
+                found[target] = unit.wording
     return found, wrong

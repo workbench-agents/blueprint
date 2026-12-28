@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "1005e5405131e4c6",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/removal.py",
@@ -11,15 +11,15 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 13,
-      "end": 20,
+      "start": 14,
+      "end": 21,
       "name": "owners",
       "fingerprint": "63f8d7a9b30ae8be"
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 44,
-      "end": 62,
+      "start": 45,
+      "end": 63,
       "name": "remove: what refers to the units",
       "fingerprint": "612f7934653acbf1"
     },
@@ -34,29 +34,29 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 660,
-      "end": 670,
+      "start": 654,
+      "end": 664,
       "name": "test_remove_refuses_a_unit_another_belongs_to_unless_both_go",
       "fingerprint": "303ffc7a19dfe939"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 680,
-      "end": 695,
+      "start": 674,
+      "end": 689,
       "name": "test_remove_refuses_a_unit_named_elsewhere",
-      "fingerprint": "96401006783cb459"
+      "fingerprint": "12d54bafb398f85b"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 698,
-      "end": 703,
+      "start": 692,
+      "end": 697,
       "name": "test_a_reference_from_a_unit_removed_with_it_does_not_count",
       "fingerprint": "01d25f8470a7f20a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 735,
-      "end": 743,
+      "start": 729,
+      "end": 737,
       "name": "test_remove_refuses_a_unit_another_record_names",
       "fingerprint": "6c47170610987a81"
     }

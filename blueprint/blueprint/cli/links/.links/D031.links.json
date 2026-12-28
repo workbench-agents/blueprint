@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "f7b6683bc0f7bf15",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/code.py",
@@ -69,6 +69,6 @@
     }
   ],
   "references": {
-    "links:D006": "D006.01"
+    "links:D006": "5cdd82ae5a7cf7c3"
   }
 }

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "a88b579d342d9a81",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
@@ -62,7 +62,7 @@
     }
   ],
   "references": {
-    "blueprint:D029": "D029.01",
-    "cli:D011": "D011.01"
+    "blueprint:D029": "8d88b2f02eb1f2e4",
+    "cli:D011": "2bd875e460aea54d"
   }
 }

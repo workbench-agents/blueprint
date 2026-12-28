@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "2f617b6a6dded93a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",

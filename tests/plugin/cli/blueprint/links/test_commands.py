@@ -60,10 +60,9 @@ def edit(repo: Path, path: str, old: str, new: str) -> None:
     file.write_text(file.read_text().replace(old, new, 1))
 
 
-def revised(repo: Path, unit: str) -> None:
-    # Until the revision rule is built (unit-id:D004), `unit revise` keeps the id: a newer one is written here.
+def revised(repo: Path, unit: str, **fields: str) -> None:
     path = unit_file(repo, unit)
-    path.write_text(json.dumps(json.loads(path.read_text()) | {"id": f"{unit}.02"}))
+    path.write_text(json.dumps(json.loads(path.read_text()) | (fields or {"statement": "Reworded."})))
 
 
 def test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread(linked, cli):
@@ -143,14 +142,23 @@ def test_a_deleted_test_loses_the_proof(linked, cli):
     assert stale(cli)["auth:D001"]["reasons"] == ["proof_lost"]
 
 
-def test_a_newer_revision_of_the_unit_makes_it_stale(linked, cli):
-    revised(linked, "D001")
-    unit = stale(cli)["auth:D001"]
-    assert unit["reasons"] == ["unit_revised"]
-    assert unit["revision"] == {"kept": 1, "now": 2}
+@pytest.mark.parametrize("field", ["title", "statement"])
+def test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time(linked, cli, field):
+    # The second time too, with no commit between: the wording is compared, not a revision.
+    for text in ("Once.", "Twice."):
+        assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {field: text})[0] == 0
+        assert stale(cli)["auth:D001"]["reasons"] == ["unit_revised"]
+        assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+        assert stale(cli) == {}
 
 
-def test_a_newer_revision_of_a_cited_unit_makes_it_stale(linked, cli):
+def test_a_new_why_or_another_place_in_the_outline_leaves_the_unit_intact(linked, cli):
+    moved = UNIT | {"why": "Another reason.", "topic": "scope"}
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=moved)[0] == 0
+    assert stale(cli) == {}
+
+
+def test_a_reworded_cited_unit_makes_the_unit_stale(linked, cli):
     cites = UNIT | {"statement": "As [[D002]] says."}
     assert cli("unit", "revise", "auth", "--unit", "D001", stdin=cites)[0] == 0
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
@@ -159,7 +167,7 @@ def test_a_newer_revision_of_a_cited_unit_makes_it_stale(linked, cli):
     revised(linked, "D002")
     unit = stale(cli)["auth:D001"]
     assert unit["reasons"] == ["cited_unit_revised"]
-    assert unit["cited"] == [{"unit": "auth:D002", "kept": "D002.01", "now": "D002.02"}]
+    assert unit["cited"] == [{"unit": "auth:D002", "gone": False}]
 
 
 def test_a_faulty_links_file_makes_the_reply_partial_and_names_its_repair(linked, cli):
@@ -209,7 +217,7 @@ def test_a_cited_unit_that_cannot_be_read_is_reported_as_faulty_and_not_as_revis
     assert (reply["status"], reply["stale"]) == ("partial", [])
     assert set(reply["faulty"]) == {"auth:D002"}
     revised(linked, "D003")
-    assert stale(cli)["auth:D001"]["cited"] == [{"unit": "auth:D003", "kept": "D003.01", "now": "D003.02"}]
+    assert stale(cli)["auth:D001"]["cited"] == [{"unit": "auth:D003", "gone": False}]
 
 
 def test_a_cited_unit_that_is_gone_counts_as_revised(linked, cli):
@@ -217,7 +225,7 @@ def test_a_cited_unit_that_is_gone_counts_as_revised(linked, cli):
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
     commit(linked, "cite D002")
     unit_file(linked, "D002").unlink()
-    assert stale(cli)["auth:D001"]["cited"] == [{"unit": "auth:D002", "kept": "D002.01", "now": None}]
+    assert stale(cli)["auth:D001"]["cited"] == [{"unit": "auth:D002", "gone": True}]
 
 
 def test_a_record_whose_file_cannot_be_read_still_has_its_spread(linked, cli):
@@ -231,12 +239,6 @@ def test_two_records_with_one_short_name_are_refused(linked, cli):
     (copy / "record.json").write_text((linked / "blueprint" / "auth" / "record.json").read_text())
     code, reply = cli("links", "check")
     assert (code, reply["error"]) == (1, "conflict")
-
-
-def test_an_older_revision_of_the_unit_also_makes_it_stale(linked, cli):
-    path = links_file(linked, "D001")
-    path.write_text(json.dumps(json.loads(path.read_text()) | {"revision": 3}))
-    assert stale(cli)["auth:D001"]["revision"] == {"kept": 3, "now": 1}
 
 
 def test_a_stale_verified_unit_keeps_its_state(linked, cli):
@@ -256,7 +258,7 @@ def test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_g
     assert cli("unit", "link", "billing", "--unit", "D001", stdin=LINK)[0] == 0
     assert check(cli)["stale"] == []
     shutil.rmtree(linked / "blueprint" / "auth" / "pay")
-    assert stale(cli)["billing:D001"]["cited"] == [{"unit": "pay:D001", "kept": "D001.01", "now": None}]
+    assert stale(cli)["billing:D001"]["cited"] == [{"unit": "pay:D001", "gone": True}]
 
 
 @pytest.mark.parametrize(

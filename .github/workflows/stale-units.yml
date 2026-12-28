@@ -35,7 +35,7 @@ jobs:
           fi
           jq -r '.stale // [] | .[] | .unit as $unit | (.reasons | join(", ")) as $why
             | "::error::\($unit) is stale: \($why)",
-              (.cited // [] | .[] | "  \(.unit) was \(.kept), now \(.now // "gone")"),
+              (.cited // [] | .[] | "  it cites \(.unit), which is \(if .gone then "gone" else "reworded" end)"),
               (.places[] | select(.state == "changed" or .state == "lost")
                 | "::error file=\(.file),line=\(.start),endLine=\(.end)::\($unit): \(.kind) \(.state) (\(.name // "no name"))")' \
             <<< "$reply" || echo "$reply"

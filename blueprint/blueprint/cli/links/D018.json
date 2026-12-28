@@ -1,7 +1,7 @@
 {
   "id": "D018.01",
   "title": "A planned unit's links file is written in full",
-  "statement": "A planned unit's links file has every field, with its lists empty and no revision.",
+  "statement": "A planned unit's links file has every field, with its lists empty and no wording.",
   "why": "Every links file then has one shape, which a reader and the stale check can rely on. This was delegated (U4).",
   "topic": "data"
 }

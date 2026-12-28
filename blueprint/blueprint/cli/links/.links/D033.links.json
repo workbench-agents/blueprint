@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "cf27dd7fc19ff3a1",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
@@ -11,53 +11,53 @@
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 70,
-      "end": 84,
+      "start": 69,
+      "end": 83,
       "name": "place_state",
       "fingerprint": "9cba01858ff76e53"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 130,
-      "end": 169,
+      "start": 129,
+      "end": 165,
       "name": "stale_unit",
-      "fingerprint": "994b11d26c0a54ab"
+      "fingerprint": "c820ed46d651f869"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 85,
-      "end": 101,
+      "start": 84,
+      "end": 100,
       "name": "test_an_edited_anchor_makes_its_unit_stale",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 242,
-      "end": 246,
+      "start": 244,
+      "end": 248,
       "name": "test_a_stale_verified_unit_keeps_its_state",
       "fingerprint": "8372d104b5596a50"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 435,
-      "end": 442,
+      "start": 437,
+      "end": 444,
       "name": "test_a_shifted_place_of_a_stale_unit_is_listed_with_its_new_lines",
       "fingerprint": "832b2c9011943beb"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 563,
-      "end": 570,
+      "start": 565,
+      "end": 572,
       "name": "test_a_stale_unit_names_its_baseline_and_none_of_its_files_when_the_change_is_committed",
       "fingerprint": "92a61fb3a71df05c"
     }
   ],
   "references": {
-    "links:D007": "D007.01",
-    "links:D016": "D016.01",
-    "links:D021": "D021.01",
-    "sync:D002": "D002.01"
+    "links:D007": "e6e375ceed4fbe5d",
+    "links:D016": "e74418782137eff3",
+    "links:D021": "9db4422f015d82d8",
+    "sync:D002": "24bea0d18c21241c"
   }
 }

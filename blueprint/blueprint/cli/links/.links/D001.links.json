@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "827627452051bde9",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
@@ -11,17 +11,17 @@
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 92,
-      "end": 101,
+      "start": 93,
+      "end": 138,
       "name": "links file: all of the implementation",
-      "fingerprint": "f933b4ad4506e9e7"
+      "fingerprint": "1c65a45a5f1d08d7"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 139,
-      "end": 147,
+      "start": 131,
+      "end": 138,
       "name": "the joined view of a links file",
-      "fingerprint": "f9b20ea0eb3975ec"
+      "fingerprint": "39cff75ec42e7d11"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
@@ -56,19 +56,19 @@
       "start": 316,
       "end": 327,
       "name": "the CLI writes the links file",
-      "fingerprint": "a7dfafa1b6fe212f"
+      "fingerprint": "4a1a2daded7eb709"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 78,
-      "end": 97,
+      "start": 77,
+      "end": 96,
       "name": "unit file: design fields only",
       "fingerprint": "b90b90b8a1e870a8"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 117,
-      "end": 118,
+      "start": 116,
+      "end": 117,
       "name": "unit file: id beside the design",
       "fingerprint": "a25e2c41415c9921"
     }
@@ -76,8 +76,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 304,
-      "end": 310,
+      "start": 303,
+      "end": 309,
       "name": "test_show_with_links_returns_the_state_code_and_tests_of_each_unit_that_has_links",
       "fingerprint": "e87e22d120e2be26"
     },
@@ -97,10 +97,10 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 868,
-      "end": 913,
-      "name": "test_link_marks_the_unit_implemented_with_its_revision_fingerprints_and_cited_revisions",
-      "fingerprint": "58e65b74ebd26012"
+      "start": 873,
+      "end": 918,
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings",
+      "fingerprint": "99c06b6c4de66bfc"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",

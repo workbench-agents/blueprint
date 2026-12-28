@@ -1,7 +1,7 @@
 {
   "id": "D023.01",
-  "title": "references maps each cited unit to the revision checked",
-  "statement": "references maps each unit the unit cites, as auth:D003, to the id of the revision it was checked against, as D003.02, which is a revision of that same unit.",
-  "why": "The key names the unit with its record and the value names a revision of it, so a stale reference is found by comparing ids. This was delegated (U4).",
+  "title": "references maps each cited unit to the wording checked",
+  "statement": "references maps each unit the unit cites, as auth:D003, to the fingerprint of the wording it was checked against.",
+  "why": "The key names the unit with its record, so a stale reference is found by comparing fingerprints. This was delegated (U4).",
   "of": "D012"
 }

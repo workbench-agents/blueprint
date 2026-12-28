@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "679a323425a2967c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/history.py",

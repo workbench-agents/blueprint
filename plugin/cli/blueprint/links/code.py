@@ -4,8 +4,7 @@ from pathlib import Path
 
 from blueprint.links.model import LINKS_FOLDER, NewPlace, Place
 from blueprint.shared import repo
-
-FINGERPRINT_LENGTH = 16
+from blueprint.unit.model import FINGERPRINT_LENGTH
 
 
 def tracked(root: Path, files: list[str]) -> set[str]:

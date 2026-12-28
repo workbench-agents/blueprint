@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "5ae40aa0391dbd5b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",

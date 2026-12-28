@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "d44ab1bd737638c4",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",

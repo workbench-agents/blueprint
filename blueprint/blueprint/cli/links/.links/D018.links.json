@@ -1,25 +1,25 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "f9da8f2108946115",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 102,
-      "end": 106,
+      "start": 108,
+      "end": 112,
       "name": "fits_its_state: planned",
-      "fingerprint": "7f7b39dd04d59577"
+      "fingerprint": "83a899e6197aa453"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 139,
-      "end": 139,
+      "start": 141,
+      "end": 141,
       "name": "PLANNED",
-      "fingerprint": "da40c069ba330369"
+      "fingerprint": "91e7f4b2c0e5cb27"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 60,
-      "end": 61,
+      "start": 87,
+      "end": 88,
       "name": "write_planned",
       "fingerprint": "68861ecbf1a67a5c"
     }
@@ -29,15 +29,15 @@
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "start": 13,
       "end": 14,
-      "name": "test_a_planned_links_file_has_every_field_with_its_lists_empty_and_no_revision",
-      "fingerprint": "ab3c6c61d6677775"
+      "name": "test_a_planned_links_file_has_every_field_with_its_lists_empty_and_no_wording",
+      "fingerprint": "fec83646b7c22292"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "start": 17,
       "end": 28,
       "name": "test_a_planned_unit_has_nothing_linked",
-      "fingerprint": "b9d795a7ec55366b"
+      "fingerprint": "3e9f90f0e849a38b"
     }
   ],
   "references": {}

@@ -16,7 +16,7 @@ from blueprint.shared.reply import ErrorCode, Partial, RefusalError
 from blueprint.shared.stdin import read_model
 from blueprint.tree import store as tree
 from blueprint.unit import citations, removal, store
-from blueprint.unit.model import FIRST_REVISION, Kind, NewUnit, UnitFile, unit_id, unit_revision
+from blueprint.unit.model import FIRST_REVISION, Kind, NewUnit, UnitFile, unit_id
 from blueprint.unit.store import Faulty, Units
 
 SCHEMA = Usage("blueprint unit schema")
@@ -306,7 +306,7 @@ def link(args: list[str]) -> dict[str, object]:
                     "all empty, and found only once in the file. Name the lines the code or the test is on, with its "
                     "path from the repository root, then send it again.",
                 )
-            references, unread = citations.revisions(root, folder, number)
+            references, unread = citations.wordings(root, folder, number)
             if unread:
                 raise RefusalError(
                     ErrorCode.NOT_ALLOWED_NOW,
@@ -315,7 +315,7 @@ def link(args: list[str]) -> dict[str, object]:
                 )
             links_now = LinksFile(
                 state=UnitState.IMPLEMENTED,
-                revision=unit_revision(unit.id),
+                wording=unit.wording,
                 anchors=code.taken(root, new.anchors),
                 proofs=code.taken(root, new.proofs),
                 references=references,

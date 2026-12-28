@@ -124,7 +124,7 @@ def test_a_unit_takes_its_state_from_its_links_file(tree, repo, cli):
     path = repo / "blueprint" / "blueprint" / "auth" / ".links" / "D001.links.json"
     anchor = {"file": "a.py", "start": 1, "end": 2, "fingerprint": "0123456789abcdef"}
     path.write_text(
-        json.dumps({"state": "implemented", "revision": 1, "anchors": [anchor], "proofs": [], "references": {}})
+        json.dumps({"state": "implemented", "wording": "0" * 16, "anchors": [anchor], "proofs": [], "references": {}})
     )
     assert states(cli, "auth") == ("partly_built", {"planned": 1, "implemented": 1, "verified": 0})
     # A faulty links file is for validate to report; until then its unit counts as planned.

@@ -1,20 +1,20 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "8cd80ff7bcd9adb3",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 59,
-      "end": 61,
+      "start": 60,
+      "end": 62,
       "name": "Place",
-      "fingerprint": "7caeee4e592f8f86"
+      "fingerprint": "2a5d1f18abefd089"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 87,
-      "end": 96,
+      "start": 93,
+      "end": 138,
       "name": "LinksFile",
-      "fingerprint": "f933b4ad4506e9e7"
+      "fingerprint": "1c65a45a5f1d08d7"
     }
   ],
   "proofs": [
@@ -22,16 +22,18 @@
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "start": 13,
       "end": 14,
-      "name": "test_a_planned_links_file_has_every_field_with_its_lists_empty_and_no_revision",
-      "fingerprint": "ab3c6c61d6677775"
+      "name": "test_a_planned_links_file_has_every_field_with_its_lists_empty_and_no_wording",
+      "fingerprint": "fec83646b7c22292"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "start": 69,
       "end": 81,
-      "name": "test_a_links_file_fits_its_state_and_its_references_name_their_units",
-      "fingerprint": "cc256014fe09c940"
+      "name": "test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites",
+      "fingerprint": "5b6214fb1d890f82"
     }
   ],
-  "references": {}
+  "references": {
+    "links:D041": "064694d1c4f514fc"
+  }
 }

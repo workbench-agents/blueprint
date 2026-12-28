@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "399527a4b4fed6e8",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
@@ -83,6 +83,6 @@
     }
   ],
   "references": {
-    "links:D006": "D006.01"
+    "links:D006": "5cdd82ae5a7cf7c3"
   }
 }

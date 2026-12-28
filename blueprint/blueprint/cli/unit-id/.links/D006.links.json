@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "33fd39c6a4b83321",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/tree.py",

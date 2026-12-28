@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "e2e59826f401a66e",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/reply.py",

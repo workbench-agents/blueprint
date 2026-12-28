@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "b0d7a0adddb33677",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/structure.py",
@@ -34,7 +34,7 @@
     }
   ],
   "references": {
-    "record-validate:D010": "D010.01",
-    "record:D008": "D008.01"
+    "record-validate:D010": "436940c1c4e5628c",
+    "record:D008": "196912bb499dfb81"
   }
 }

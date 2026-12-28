@@ -30,7 +30,7 @@ def the_records(root: Path) -> dict[str, Path]:
 def check(args: list[str]) -> dict[str, object] | Partial:
     parse(args, CHECK)
     root = repo.repo_root()
-    ids: dict[str, str] = {}
+    wordings: dict[str, str] = {}
     linked: dict[str, tuple[LinksFile, str]] = {}
     planned: list[str] = []
     faulty: dict[str, dict[str, object]] = {}
@@ -41,7 +41,7 @@ def check(args: list[str]) -> dict[str, object] | Partial:
         for short_name, folder in found.items():
             numbers = unit_numbers(folder)
             units = read_units(folder, numbers)
-            ids |= {f"{short_name}:{number}": unit.id for number, unit in units.sound.items()}
+            wordings |= {f"{short_name}:{number}": unit.wording for number, unit in units.sound.items()}
             # Every unit file counts, as any of them may be one a linked unit cites.
             for number, unit in units.faulty.items():
                 repair = units.repair(number)
@@ -73,7 +73,7 @@ def check(args: list[str]) -> dict[str, object] | Partial:
         runs: dict[tuple[str, int], dict[str, list[int]]] = {}
         for name, (kept, path) in linked.items():
             elsewhere = Elsewhere(root, *searched(root, path, changes, dirty), runs)
-            shown = stale_unit(elsewhere, name, kept, ids, set(faulty))
+            shown = stale_unit(elsewhere, name, kept, wordings, set(faulty))
             if shown is not None:
                 stale.append(shown | since(root, found, shown, kept, history.last_written(root, path), dirty()))
         stale_count = dict.fromkeys(found, 0)

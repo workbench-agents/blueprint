@@ -1,13 +1,13 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "eadd7b8666f10f5c",
   "anchors": [
     {
       "file": ".github/workflows/stale-units.yml",
       "start": 29,
       "end": 47,
       "name": "the merge is refused while a unit is stale",
-      "fingerprint": "ea15ad0f14dfe64f"
+      "fingerprint": "e6b4a8390eaf2f7e"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
@@ -26,6 +26,6 @@
   ],
   "proofs": [],
   "references": {
-    "lifecycle:D009": "D009.01"
+    "lifecycle:D009": "66c4ff4d42353e8e"
   }
 }

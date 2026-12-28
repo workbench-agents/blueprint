@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "cf3ee2ced607786b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/places.py",

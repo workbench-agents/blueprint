@@ -1,16 +1,16 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "e20662217e9afe13",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/shared/faults.py",
+      "file": "plugin/cli/blueprint/record/faults.py",
       "start": 10,
       "end": 13,
       "name": "repair_hints",
       "fingerprint": "4988aa89b1b4c7c6"
     },
     {
-      "file": "plugin/cli/blueprint/shared/faults.py",
+      "file": "plugin/cli/blueprint/record/faults.py",
       "start": 16,
       "end": 58,
       "name": "answered",
@@ -20,20 +20,20 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 344,
-      "end": 357,
+      "start": 343,
+      "end": 356,
       "name": "test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired",
-      "fingerprint": "2227e899d16d171f"
+      "fingerprint": "0b4f5336cff950c7"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 580,
-      "end": 590,
+      "start": 574,
+      "end": 584,
       "name": "test_the_hint_of_a_partial_reply_is_in_the_order_of_repair",
       "fingerprint": "4addea6df2521b2f"
     }
   ],
   "references": {
-    "links:C001": "C001.01"
+    "links:C001": "a220555253f423f3"
   }
 }

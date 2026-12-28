@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "5e39ed320ec840a5",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/main.py",
@@ -48,6 +48,6 @@
     }
   ],
   "references": {
-    "reply:D008": "D008.01"
+    "reply:D008": "b2617810ee33d2fd"
   }
 }

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "60b704d1a8840858",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/store.py",

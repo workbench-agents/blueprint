@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "98abca6330144cd8",
   "anchors": [
     {
       "file": "plugin/skills/records/SKILL.md",
@@ -69,6 +69,6 @@
     }
   ],
   "references": {
-    "commands:D009": "D009.01"
+    "commands:D009": "5e39d3543acbe441"
   }
 }

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "1d4f13abc6e6954a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
@@ -48,6 +48,6 @@
     }
   ],
   "references": {
-    "blueprint:D023": "D023.01"
+    "blueprint:D023": "9924630a66d32848"
   }
 }

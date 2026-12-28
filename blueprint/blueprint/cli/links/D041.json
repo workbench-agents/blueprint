@@ -1,0 +1,7 @@
+{
+  "id": "D041.01",
+  "title": "A unit's wording is kept as a fingerprint of its title and statement",
+  "statement": "A links file keeps the wording its code was checked against, as a fingerprint of the unit's title and statement, made as [[D017]] says. A changed why, or another place in the outline, does not change it.",
+  "why": "Any rewording is then noticed, the second on one branch too, with no revision to count. The why claims nothing of the code. The user asked that a rewording be noticed, #531; the form was delegated (U4).",
+  "topic": "data"
+}

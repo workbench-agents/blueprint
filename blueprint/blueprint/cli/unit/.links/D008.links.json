@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "ef8d3d2da651145f",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
@@ -27,7 +27,7 @@
     }
   ],
   "references": {
-    "blueprint:D015": "D015.01",
-    "blueprint:D016": "D016.01"
+    "blueprint:D015": "6c2f99b42259c2c1",
+    "blueprint:D016": "e8277396ede55ea3"
   }
 }

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "da9fc76844e30872",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
@@ -20,6 +20,6 @@
     }
   ],
   "references": {
-    "unit-id:C001": "C001.01"
+    "unit-id:C001": "29d568377631dfb4"
   }
 }

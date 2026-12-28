@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "d5965763c2500972",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/repo.py",

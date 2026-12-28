@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "22379f285445038b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/topics/model.py",

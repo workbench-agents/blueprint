@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "83041929f5316df7",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
@@ -27,6 +27,6 @@
     }
   ],
   "references": {
-    "plugin:D009": "D009.01"
+    "plugin:D009": "46357f6f448064d3"
   }
 }
