@@ -1,0 +1,31 @@
+# The plugin's shell that is a copy of caliper's stays one: a plugin cannot read another's files, so each carries its own,
+# and caliper's are the originals. Compares them with those of the caliper release .workbench.toml pins, so a change is
+# made in caliper, released, and copied here in the PR that moves the pin.
+name: Shared shell
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  shared-shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Refuse a copy that differs from caliper's
+        run: |
+          . plugin/lib/pin.sh
+          pin=$(pin_of caliper <"$SETTINGS")
+          [ -n "$pin" ] || { echo "::error file=$SETTINGS::no pinned version of caliper"; exit 1; }
+          for file in pin.sh; do
+            original=https://raw.githubusercontent.com/workbench-agents/caliper/caliper--v$pin/plugin/lib/$file
+            curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/$file" "$original"
+            diff -u "$RUNNER_TEMP/$file" "plugin/lib/$file" || differs="${differs-} $file"
+          done
+          [ -z "${differs-}" ] || { echo "::error::differs from caliper $pin's:$differs"; exit 1; }
