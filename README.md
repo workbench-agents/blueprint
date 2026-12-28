@@ -5,7 +5,7 @@
 **Write the spec, keep it true: the model judges, a CLI keeps the books.**
 
 > [!WARNING]
-> **Work in progress.** The design and sync skills, the part that guides a design session and keeps records true, do not exist yet. Today you get the record commands and two skills.
+> **Work in progress, not ready for real work.** You can try recording decisions and linking them to code. The part that guides a design session and keeps the records true does not exist yet, and a new version may break the records an earlier one wrote.
 
 <div align="center">
 
@@ -15,71 +15,37 @@
 
 </div>
 
+Blueprint is a Claude Code plugin that keeps your design decisions, and the reasons for them, in your repo next to the code. It tells Claude when the code behind a decision has changed.
+
 ## Try it
 
-1. **Install the plugin.** Paste into Claude Code:
+1. **Install the plugin.** Paste into [Claude Code](https://code.claude.com/docs/en/overview):
 
    ```
    /plugin marketplace add workbench-agents/workbench
    /plugin install blueprint@workbench
    ```
 
-2. **Set up your repo.** Open it in Claude Code and run:
-
-   ```
-   /blueprint:init
-   ```
-
-   It walks you through each step: the release the repo runs on, the top record, and a record for each part of your system.
+2. **Set up your repo.** Open it in Claude Code and run `/blueprint:init`. It walks you through every step.
 
 3. **Record a decision.** "Record that we chose Postgres over SQLite, and why."
 
-You now have:
+## What you get
 
-- **A tree of records** in `blueprint/`: one for the system, one for each part of it.
-- **Units.** Each decision, constraint or rejected approach is one numbered unit, with its why.
-- **A strict CLI.** It refuses a unit that does not fit, and calls no model.
-- **A pinned release** in `.workbench.toml`, so the format does not move under you.
-- **A Claude that knows the rule**: records change only through the `blueprint` command.
+- **A record for each part of your system**, in the folder `blueprint/`.
+- **Each decision on its own**, as a numbered unit with its reason. Constraints and rejected approaches are units too.
+- **Links from decisions to code and tests.** When the code changes, Claude is told which decisions to look at again.
+- **A strict format**, checked by a command-line tool that calls no model.
 
-Needs macOS or Linux, [uv](https://docs.astral.sh/uv/) and git. Built for [Claude Code](https://code.claude.com/docs/en/overview) only.
-
-## The commands
-
-| You run | You get |
-|---|---|
-| `blueprint tree init` | The top record of the tree. |
-| `blueprint record create` | A record beneath it, for one part of the system. |
-| `blueprint unit create` | A new unit in a record, its number filled in. |
-| `blueprint unit revise` | A unit overwritten, its id kept. |
-| `blueprint unit link` | A unit tied to the lines of code and tests that carry it out, checked and fingerprinted. |
-| `blueprint links check` | Every unit whose code, tests or cited units changed since it was linked, why, and the commit to look from. |
-| `blueprint unit remove` | Units no longer wanted, deleted in one call. |
-| `blueprint record show` | A record, as JSON or as text. |
-| `blueprint record validate` | What is wrong, in one record or in all of them. |
-| `blueprint record remove` | A record no longer wanted, deleted; git keeps its history. |
-
-Input is JSON on standard input, and every reply is JSON. `blueprint status show` says what can be done now.
-
-## The idea
-
-- **Decisions, not descriptions.** A record holds what was decided and why, never how the code works today. It stays true when the code is rewritten.
-- **The model judges, a CLI keeps the books.** The CLI checks, stores and places the units. The format never depends on a model getting it right.
-- **One way to do it.** Three kinds of unit, a closed list of topics, length limits. Blueprint is opinionated.
-- **The spec, not the code.** Blueprint writes the spec and keeps it true. Writing the code is left to any workflow, which links the units it implements.
-- **Records tied to the code that proves them.** Each unit links to its code and tests, and `links check` finds the units gone stale. The plugin names them to Claude after each commit and push, and in this repository a stale unit blocks the merge. Planned: that check for your repository too.
-
-## Not yet
-
-- The skills design and sync, so nothing guides a design session or keeps the records in step with the code.
-- The plan is phases on the [project board](https://github.com/orgs/workbench-agents/projects/1). 1.0.0 ships when the phases planned before it are done. There is no date.
+Needs macOS or Linux, [uv](https://docs.astral.sh/uv/) and git. Works with Claude Code only.
 
 ## More
 
+- [The commands, install notes, and what is in this repo](docs/details.md)
 - [How Blueprint compares](docs/comparison.md) with Spec Kit, OpenSpec, BMAD-METHOD and Kiro, and who it is not for
-- [Install notes, and what is in this repo](docs/details.md)
+- [The plan](https://github.com/orgs/workbench-agents/projects/1), as phases on the project board. There is no date for 1.0.0.
 - [`AGENTS.md`](AGENTS.md), a briefing for an AI agent that looks at this repo for its user
-- [caliper](https://github.com/workbench-agents/caliper), the tooling this repo runs on, is in the same marketplace, [workbench](https://github.com/workbench-agents/workbench).
+- The other workbench tools: [caliper](https://github.com/workbench-agents/caliper) for issues, PRs and releases, [level](https://github.com/workbench-agents/level) for how the agent works with you.
 - Proposals and bug reports are welcome as issues, pull requests are not: [CONTRIBUTING.md](CONTRIBUTING.md). Report a vulnerability privately: [SECURITY.md](SECURITY.md).
 
 ## Get in touch
