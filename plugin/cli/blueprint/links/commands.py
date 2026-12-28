@@ -4,8 +4,9 @@ from pathlib import Path
 
 from blueprint.links import history
 from blueprint.links import store as links
+from blueprint.links.impact import impact
 from blueprint.links.model import LinksFile, UnitState
-from blueprint.links.stale import Elsewhere, PlaceState, checked
+from blueprint.links.stale import Elsewhere, PlaceState, Reason, checked
 from blueprint.record import state as states
 from blueprint.record.faults import repair_hints
 from blueprint.shared import repo
@@ -13,6 +14,7 @@ from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
 from blueprint.shared.reply import Partial
 from blueprint.tree import store as tree
+from blueprint.unit import citations
 from blueprint.unit.store import Repair, read_units, unit_file, unit_numbers
 
 CHECK = Usage("blueprint links check")
@@ -29,8 +31,12 @@ def the_records(root: Path) -> dict[str, Path]:
 
 def check(args: list[str]) -> dict[str, object] | Partial:
     parse(args, CHECK)
-    root = repo.repo_root()
+    return report(repo.repo_root())
+
+
+def report(root: Path) -> dict[str, object] | Partial:
     wordings: dict[str, str] = {}
+    owners: set[str] = set()
     linked: dict[str, tuple[LinksFile, str]] = {}
     planned: list[str] = []
     faulty: dict[str, dict[str, object]] = {}
@@ -42,6 +48,7 @@ def check(args: list[str]) -> dict[str, object] | Partial:
             numbers = unit_numbers(folder)
             units = read_units(folder, numbers)
             wordings |= {f"{short_name}:{number}": unit.wording for number, unit in units.sound.items()}
+            owners |= {f"{short_name}:{unit.of}" for unit in units.sound.values() if unit.of is not None}
             # Every unit file counts, as any of them may be one a linked unit cites.
             for number, unit in units.faulty.items():
                 repair = units.repair(number)
@@ -71,9 +78,12 @@ def check(args: list[str]) -> dict[str, object] | Partial:
         stale = []
         dirty = cache(lambda: history.dirty(root))
         moved = []
+        cited = cache(lambda: citations.citing(root))
         for name, (kept, path) in linked.items():
             shown = checked(Elsewhere(root, *searched(root, path, changes)), name, kept, wordings, set(faulty))
             if shown["reasons"]:
+                why = impact(name, reasons_of(shown), cited(), owners)
+                shown |= {"impact": {"level": "high" if why else "low", "because": [found.value for found in why]}}
                 stale.append(shown | since(root, found, shown, kept, history.last_written(root, path), dirty()))
             elif gone := elsewhere_now(shown["places"]):
                 moved.append({"unit": name, "places": gone})
@@ -84,6 +94,11 @@ def check(args: list[str]) -> dict[str, object] | Partial:
     fields: dict[str, object] = {"stale": stale, "moved": moved, "planned": sorted(planned), "records": spread}
     cause = {key: value for key, value in (("faulty", faulty), ("faulty_links", faulty_links)) if value}
     return Partial(fields | cause, hint(repairs, bool(faulty_links))) if cause else fields
+
+
+def reasons_of(shown: dict[str, object]) -> list[Reason]:
+    reasons = shown["reasons"]
+    return [Reason(reason) for reason in reasons] if isinstance(reasons, list) else []
 
 
 def elsewhere_now(places: object) -> list[object]:

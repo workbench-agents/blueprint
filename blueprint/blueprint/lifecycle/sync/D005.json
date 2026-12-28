@@ -1,7 +1,7 @@
 {
   "id": "D005.01",
   "title": "One agent gives each unit a verdict, and says how sure it is",
-  "statement": "For each unit, one agent gives one verdict: in step, revise (the code differs, and it was meant), conflict (it differs, and nothing shows it was meant), not built, or not code. It says how sure it is: high, medium or low. Only a unit in step is linked.",
+  "statement": "For each unit, one agent marks each claim and says how sure it is: high, medium or low. The verdict follows from the marks ([[sync-judge:D005]]): in step, revise, conflict, not built or not code. Only a unit in step is linked.",
   "why": "A link says that the code does all the unit says, so any other verdict must leave the unit unlinked. One agent is the simple start: whether a second one catches enough more to pay for itself is to be measured. The last two verdicts came with planned units; delegated (U4).",
   "topic": "flow"
 }

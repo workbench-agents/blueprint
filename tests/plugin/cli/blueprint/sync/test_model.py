@@ -1,0 +1,63 @@
+import pytest
+from pydantic import ValidationError
+
+from blueprint.sync.model import Judgement, Verdict, places, verdict_of
+
+ANCHOR = {"file": "a.py", "start": 1, "end": 2}
+HOLDS = {"claim": "it holds", "mark": "holds", "anchors": [ANCHOR]}
+DIFFERS = {"claim": "it differs", "mark": "differs"}
+MEANT = DIFFERS | {"meant": "the commit message says so"}
+NOT_BUILT = {"claim": "it is not there", "mark": "not_built"}
+NOT_CODE = {"claim": "people do it", "mark": "not_code"}
+PROPOSAL = {"statement": "The new wording."}
+
+
+def judged(*claims: dict, **fields: object) -> Judgement:
+    sent = {"unit": "auth:D001", "confidence": "high", "reason": "Read.", "claims": list(claims)} | fields
+    return Judgement.model_validate(sent)
+
+
+@pytest.mark.parametrize(
+    ("claims", "proposal", "verdict"),
+    [
+        ([HOLDS], None, "in_step"),
+        ([HOLDS, NOT_CODE], None, "in_step"),
+        ([NOT_CODE], None, "not_code"),
+        ([HOLDS, NOT_BUILT, NOT_CODE], None, "not_built"),
+        ([MEANT, NOT_BUILT, HOLDS], PROPOSAL, "revise"),
+        ([DIFFERS, HOLDS], None, "conflict"),
+        ([DIFFERS, HOLDS], PROPOSAL, "conflict"),
+        # One difference that nothing shows was meant is enough.
+        ([MEANT, DIFFERS], PROPOSAL, "conflict"),
+    ],
+)
+def test_the_verdict_follows_from_the_marks_and_from_what_was_meant(claims, proposal, verdict):
+    assert verdict_of(judged(*claims, proposal=proposal).claims) is Verdict(verdict)
+
+
+@pytest.mark.parametrize(
+    ("claims", "fields", "problem"),
+    [
+        ([HOLDS | {"meant": "x"}], {}, "meant is for a claim that differs"),
+        ([NOT_BUILT | {"anchors": [ANCHOR]}], {}, "anchors and proofs are for a claim that holds"),
+        ([MEANT], {}, "its new wording goes in proposal"),
+        ([HOLDS], {"proposal": PROPOSAL}, "it takes no proposal"),
+        ([HOLDS | {"anchors": []}], {}, "at least one claim has an anchor"),
+        ([], {}, "at least 1 item"),
+        ([HOLDS | {"claim": "x" * 161}], {}, "at most 160 characters"),
+        ([HOLDS], {"reason": "two\nlines"}, "one visible line"),
+        ([HOLDS], {"unit": "D001"}, "should match pattern"),
+        ([HOLDS], {"confidence": "sure"}, "Input should be"),
+        ([HOLDS], {"verdict": "in_step"}, "Extra inputs"),
+    ],
+)
+def test_a_judgement_that_does_not_fit_itself_is_refused(claims, fields, problem):
+    with pytest.raises(ValidationError, match=problem):
+        judged(*claims, **fields)
+
+
+def test_a_place_is_named_after_every_claim_it_carries():
+    first = HOLDS | {"claim": "one", "anchors": [ANCHOR | {"name": "login"}], "proofs": [ANCHOR]}
+    found = places(judged(first, HOLDS | {"claim": "two"}).claims)
+    assert [(place.key, place.name) for place in found["anchors"]] == [(("a.py", 1, 2), "login: one; two")]
+    assert [place.name for place in found["proofs"]] == ["one"]

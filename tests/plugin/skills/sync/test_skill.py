@@ -1,7 +1,8 @@
-import re
 from pathlib import Path
 
 from blueprint.cli.index import COMMANDS
+from blueprint.links.impact import HighImpact
+from blueprint.sync.model import Action, Confidence, Mark, Verdict
 from tests.plugin.skills.support import commands_named, frontmatter
 
 SKILL = Path(__file__).parents[4] / "plugin" / "skills" / "sync" / "SKILL.md"
@@ -17,10 +18,13 @@ def test_the_skill_is_named_after_its_folder_and_says_when_to_use_it():
 
 def test_every_command_the_skill_names_exists():
     named = commands_named(SKILL)
-    assert {("links", "check"), ("unit", "link"), ("unit", "revise")} <= named
+    assert {("links", "check"), ("sync", "schema"), ("sync", "judge"), ("unit", "revise")} <= named
     assert named <= set(COMMANDS)
 
 
-def test_only_a_unit_in_step_is_linked():
-    rows = re.findall(r"^\| `([a-z ]+)` \|.*\| (yes|no) \|$", SKILL.read_text(encoding="utf-8"), re.MULTILINE)
-    assert dict(rows) == {"conflict": "no", "revise": "no", "not built": "no", "in step": "yes", "not code": "no"}
+def test_the_skill_repeats_no_list_the_cli_holds():
+    # The words of a judgement and what they mean come from `sync schema` (sync:D020), so they have one home.
+    text = SKILL.read_text(encoding="utf-8")
+    words = [*Mark, *Verdict, *Confidence, *Action, *HighImpact]
+    assert [word for word in words if f"`{word.value}`" in text] == []
+    assert [word for word in words if word.about in text] == []

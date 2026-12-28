@@ -2,6 +2,6 @@
   "id": "D010.01",
   "title": "The pull request lists every unit sync judged",
   "statement": "Sync keeps a table in the pull request's description with each unit it judged: its verdict, confidence, impact and a line of reasons.",
-  "why": "The user can see what sync changed without being asked, and each line is a case for measuring how well sync judges. The table form was delegated (U4).",
+  "why": "The user can see what sync changed without being asked, and each line is a case for measuring how well sync judges. The CLI makes the table ([[sync-judge:D004]]).",
   "topic": "interface"
 }

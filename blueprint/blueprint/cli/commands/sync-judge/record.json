@@ -1,0 +1,13 @@
+{
+  "name": "sync judge",
+  "short_name": "sync-judge",
+  "types": [
+    "command"
+  ],
+  "schema_version": 1,
+  "next_number": {
+    "D": 8,
+    "C": 1,
+    "R": 2
+  }
+}

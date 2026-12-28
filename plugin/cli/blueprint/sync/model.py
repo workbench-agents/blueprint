@@ -8,17 +8,24 @@ from blueprint.unit.model import Statement, Title, Why
 
 CLAIM_LIMIT = 160
 REASON_LIMIT = 300
+DIFFERS_ABOUT = (
+    "Someone who relied on the claim would do the wrong thing, or be wrong about what the code does. A detail or "
+    "an exception the unit leaves out is no difference, while what it says stays true."
+)
+ASK_ABOUT = (
+    "The unit is in step and not linked yet: ask the user, and send the same judgement again with --approved and "
+    "the unit's name once they agree."
+)
 
 
 class Mark(DescribedEnum):
     HOLDS = "holds", "The code does what the claim says, or the thing it says is absent was looked for and not found."
-    DIFFERS = (
-        "differs",
-        "Someone who relied on the claim would do the wrong thing, or be wrong about what the code does. A detail or "
-        "an exception the unit leaves out is no difference, while what it says stays true.",
-    )
+    DIFFERS = "differs", DIFFERS_ABOUT
     NOT_BUILT = "not_built", "No code carries the claim out yet."
-    NOT_CODE = "not_code", "No code could: a rule for people, a setting outside the repository, or another system's work."
+    NOT_CODE = (
+        "not_code",
+        "No code could: a rule for people, a setting outside the repository, or another system's work.",
+    )
 
 
 class Confidence(DescribedEnum):
@@ -28,7 +35,7 @@ class Confidence(DescribedEnum):
 
 
 class Verdict(DescribedEnum):
-    # In the order they win: a unit gets the first that fits (sync-judge:D002).
+    # In the order they win: a unit gets the first that fits (sync-judge:D005).
     CONFLICT = "conflict", "A claim differs, and nothing shows that it was meant. The user decides which side is wrong."
     REVISE = "revise", "A claim differs, and it was meant. The user decides on the new wording."
     NOT_BUILT = "not_built", "A claim has no code yet."
@@ -38,11 +45,7 @@ class Verdict(DescribedEnum):
 
 class Action(DescribedEnum):
     LINKED = "linked", "The unit is linked to the places sent."
-    ASK = (
-        "ask",
-        "The unit is in step and not linked yet: ask the user, and send the same judgement again with --approved and "
-        "the unit's name once they agree.",
-    )
+    ASK = "ask", ASK_ABOUT
     RAISE = "raise", "The unit is not linked, and the user decides what changes. A stale unit stays stale until then."
 
 
@@ -166,6 +169,8 @@ def places(claims: list[Claim]) -> dict[str, list[NewPlace]]:
                 if name not in names:
                     names.append(name)
     return {
-        kind: [NewPlace(file=file, start=start, end=end, name="; ".join(names)) for (file, start, end), names in of.items()]
+        kind: [
+            NewPlace(file=file, start=start, end=end, name="; ".join(names)) for (file, start, end), names in of.items()
+        ]
         for kind, of in found.items()
     }
