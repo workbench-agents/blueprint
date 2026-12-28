@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 496,
-      "end": 512,
+      "start": 507,
+      "end": 523,
       "name": "test_a_link_that_names_no_unit_is_a_reference_issue",
       "fingerprint": "9eb89aeb4905eed0"
     }

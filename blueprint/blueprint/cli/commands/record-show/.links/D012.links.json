@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 49,
-      "end": 63,
+      "start": 55,
+      "end": 69,
       "name": "of_units",
       "fingerprint": "c146bd63b5a6ae2b"
     },
@@ -21,7 +21,7 @@
       "start": 13,
       "end": 73,
       "name": "RecordState, state_of",
-      "fingerprint": "973c5275a45937a3"
+      "fingerprint": "2894382d39c22316"
     }
   ],
   "proofs": [

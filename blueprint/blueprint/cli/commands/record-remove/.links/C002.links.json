@@ -27,15 +27,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 450,
-      "end": 461,
+      "start": 458,
+      "end": 469,
       "name": "test_remove_refuses_a_record_with_files_git_does_not_hold",
       "fingerprint": "b9e31342fb367f97"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 464,
-      "end": 470,
+      "start": 472,
+      "end": 478,
       "name": "test_remove_outside_a_working_git_repository_is_refused",
       "fingerprint": "88c1f680c7c5189f"
     },

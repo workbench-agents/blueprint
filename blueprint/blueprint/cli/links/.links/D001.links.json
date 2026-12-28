@@ -32,10 +32,10 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 131,
-      "end": 185,
+      "start": 169,
+      "end": 175,
       "name": "show --links joins the two",
-      "fingerprint": "48e3714e31535410"
+      "fingerprint": "24d3bbaac98c7286"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
@@ -84,16 +84,16 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "start": 405,
-      "end": 416,
+      "end": 413,
       "name": "test_a_decision_or_constraint_without_its_links_file_is_an_issue",
-      "fingerprint": "f7d720b070634d3e"
+      "fingerprint": "51efa17b61ef2e34"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
       "start": 598,
-      "end": 605,
+      "end": 604,
       "name": "test_a_created_decision_or_constraint_of_a_component_gets_a_planned_links_file_and_a_rejection_none",
-      "fingerprint": "4b6436f11d2cdf7d"
+      "fingerprint": "435d56e43818aba8"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",

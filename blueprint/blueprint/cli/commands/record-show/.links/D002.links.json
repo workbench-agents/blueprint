@@ -12,25 +12,25 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "start": 169,
-      "end": 174,
+      "end": 175,
       "name": "show: --links",
-      "fingerprint": "68463708b9a1c25a"
+      "fingerprint": "24d3bbaac98c7286"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 132,
+      "start": 131,
       "end": 154,
       "name": "test_only_the_files_of_the_units_asked_for_make_the_reply_partial",
-      "fingerprint": "e2f7944e0bb51947"
+      "fingerprint": "9e7a7ecf90ca1789"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 222,
+      "start": 221,
       "end": 233,
       "name": "test_with_unit_no_file_but_those_of_the_units_asked_for_is_read",
-      "fingerprint": "f84df9b959b39bbb"
+      "fingerprint": "b59ad47d29cc18e4"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
@@ -49,6 +49,6 @@
   ],
   "references": {
     "record-show:D013": "f927d8729607eddf",
-    "record-show:D014": "f7c5fd21fd12c44d"
+    "record-show:D014": "92c66c1e93acbd91"
   }
 }
