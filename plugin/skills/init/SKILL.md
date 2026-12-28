@@ -8,7 +8,7 @@ allowed-tools: Bash(blueprint *)
 
 Walk the user through these steps in order, one at a time, saying what each does before you run it. Records change only through the `blueprint` command; never write their files by hand (the skill `/blueprint:records` says how to change them later).
 
-Tell the user first, plainly: Blueprint is under active development, its skills design and sync do not exist yet, and a later version may change the records' format without a migration. What works today is keeping records through the command.
+Tell the user first, plainly: Blueprint is under active development, its skill design does not exist yet, and a later version may change the records' format without a migration. What works today is keeping records through the command, and linking them to the code with the skill sync.
 
 ## 1. What Blueprint needs
 
