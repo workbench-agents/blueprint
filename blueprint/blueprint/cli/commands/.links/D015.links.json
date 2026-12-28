@@ -1,0 +1,51 @@
+{
+  "state": "implemented",
+  "wording": "dffb84a04c3fce64",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "start": 37,
+      "end": 55,
+      "name": "parse: flags: Everything else is a long flag: --name value, or a bare --name switch",
+      "fingerprint": "05af89e7a3506951"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "start": 50,
+      "end": 51,
+      "name": "parse: a list: A list repeats the flag",
+      "fingerprint": "49d9ca56956168e6"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "start": 56,
+      "end": 64,
+      "name": "parse: the positional: At most one positional argument, the thing acted on",
+      "fingerprint": "0e380e09c3e6487f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 63,
+      "end": 81,
+      "name": "test_show_returns_all_units_or_only_the_ones_asked_for: A list repeats the flag",
+      "fingerprint": "7cd3b7298e894648"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_args.py",
+      "start": 7,
+      "end": 37,
+      "name": "test_arguments_have_one_spelling: At most one positional argument, the thing acted on",
+      "fingerprint": "59acd07f571594d0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_args.py",
+      "start": 54,
+      "end": 58,
+      "name": "test_a_switch_takes_no_value_and_leaves_the_next_argument_alone: Everything else is a long flag: --name value, or a bare --name switch",
+      "fingerprint": "fa8b2d44ff232f3c"
+    }
+  ],
+  "references": {}
+}

@@ -1,0 +1,51 @@
+{
+  "state": "implemented",
+  "wording": "1b58a00e5a1976c3",
+  "anchors": [
+    {
+      "file": "plugin/bin/blueprint",
+      "start": 16,
+      "end": 20,
+      "name": "refuse: The reply is always one JSON envelope",
+      "fingerprint": "0bb8e233cedfe849"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 64,
+      "end": 79,
+      "name": "main: The reply is always one JSON envelope",
+      "fingerprint": "023d1e0c9e29b419"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/stdin.py",
+      "start": 35,
+      "end": 45,
+      "name": "read_model: Content goes in as JSON on standard input",
+      "fingerprint": "5ab6761c9e098711"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 63,
+      "end": 73,
+      "name": "test_when_the_cli_gives_no_reply_the_launcher_answers: The reply is always one JSON envelope",
+      "fingerprint": "a91f4f95f9aea4c8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
+      "start": 21,
+      "end": 31,
+      "name": "test_status_is_the_first_name_of_every_reply: The reply is always one JSON envelope",
+      "fingerprint": "7825409d933e67ca"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_stdin.py",
+      "start": 9,
+      "end": 14,
+      "name": "test_input_that_is_not_json_is_refused: Content goes in as JSON on standard input",
+      "fingerprint": "737c08b68fe74086"
+    }
+  ],
+  "references": {}
+}

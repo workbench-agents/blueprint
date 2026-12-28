@@ -1,0 +1,86 @@
+{
+  "state": "implemented",
+  "wording": "859ca89d6a872bf2",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 81,
+      "end": 83,
+      "name": "created: read the model, then write: A command validates everything before it writes",
+      "fingerprint": "85f8764a010663ae"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 114,
+      "end": 126,
+      "name": "top_folder: a second top record is a conflict: Run again, it is harmless or refused with a code, and never does the work again",
+      "fingerprint": "a21d0328e7f80cf1"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 142,
+      "end": 149,
+      "name": "repeated: Run again, it is harmless or refused with a code, and never does the work again",
+      "fingerprint": "aaa402ed78c3a7ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 180,
+      "end": 187,
+      "name": "create: a repeat: Run again, it is harmless or refused with a code, and never does the work again",
+      "fingerprint": "908cebd0aad75d47"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 188,
+      "end": 198,
+      "name": "create: checks, then the number and the write: A command validates everything before it writes",
+      "fingerprint": "213d73f32c79d3d6"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "start": 6,
+      "end": 12,
+      "name": "test_every_failing_field_is_named_at_once_and_nothing_is_written: A command validates everything before it writes",
+      "fingerprint": "70caebf4b95385a2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "start": 13,
+      "end": 22,
+      "name": "test_creating_the_same_record_twice_is_a_conflict: Run again, it is harmless or refused with a code, and never does the work again",
+      "fingerprint": "792ad9a9cb3cf9fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "start": 32,
+      "end": 43,
+      "name": "test_a_repeat_changes_nothing: Run again, it is harmless or refused with a code, and never does the work again",
+      "fingerprint": "47a4aa2d92d4b083"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_args.py",
+      "start": 40,
+      "end": 45,
+      "name": "test_a_flag_that_takes_one_value_refuses_a_second: A command validates everything before it writes",
+      "fingerprint": "b86e49d3e426feeb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 83,
+      "end": 89,
+      "name": "test_a_repeated_create_returns_the_unit_and_writes_nothing: Run again, it is harmless or refused with a code, and never does the work again",
+      "fingerprint": "1f0d467ce1fa2d59"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 185,
+      "end": 193,
+      "name": "test_revising_twice_changes_nothing: Run again, it is harmless or refused with a code, and never does the work again",
+      "fingerprint": "0cae3f380742e419"
+    }
+  ],
+  "references": {}
+}

@@ -1,0 +1,44 @@
+{
+  "state": "implemented",
+  "wording": "5aa5e2c6b53fdcaa",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/shared/reply.py",
+      "start": 108,
+      "end": 120,
+      "name": "field_errors: An error lists every failing field at once",
+      "fingerprint": "c98cb3ebfbec2154"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/reply.py",
+      "start": 117,
+      "end": 119,
+      "name": "field_errors: the count: Each failing field comes with the limit and the actual count",
+      "fingerprint": "9de38a8e0052902c"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/stdin.py",
+      "start": 35,
+      "end": 45,
+      "name": "read_model: An error lists every failing field at once",
+      "fingerprint": "5ab6761c9e098711"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "start": 6,
+      "end": 12,
+      "name": "test_every_failing_field_is_named_at_once_and_nothing_is_written: An error lists every failing field at once; test_every_failing_field_is_named_at_once_and_nothing_is_written: Each failing field comes with the limit and the actual count",
+      "fingerprint": "70caebf4b95385a2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "start": 47,
+      "end": 51,
+      "name": "test_every_failing_field_is_named_at_once: An error lists every failing field at once",
+      "fingerprint": "023000864c286d48"
+    }
+  ],
+  "references": {}
+}

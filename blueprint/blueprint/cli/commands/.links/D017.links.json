@@ -1,0 +1,65 @@
+{
+  "state": "implemented",
+  "wording": "91f3d26383803431",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "start": 10,
+      "end": 12,
+      "name": "SHORT_NAME_PATTERN: A value that becomes a file or folder name is matched against a pattern with no separator, leading dot or control character",
+      "fingerprint": "cdf9bad9caeafee6"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 16,
+      "end": 22,
+      "name": "check_short_name: Otherwise it is refused as invalid_input",
+      "fingerprint": "fc044f20cc35993f"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 18,
+      "end": 20,
+      "name": "NUMBER_PATTERN: A value that becomes a file or folder name is matched against a pattern with no separator, leading dot or control character",
+      "fingerprint": "50fde06770c479c3"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "start": 94,
+      "end": 101,
+      "name": "check_numbers: Otherwise it is refused as invalid_input",
+      "fingerprint": "2e3efa88374cc56a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 56,
+      "end": 60,
+      "name": "test_a_name_that_could_leave_the_records_folder_is_refused: A value that becomes a file or folder name is matched against a pattern with no separator, leading dot or control character",
+      "fingerprint": "49cfcfe3db278dea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 95,
+      "end": 101,
+      "name": "test_a_malformed_unit_number_is_refused: A value that becomes a file or folder name is matched against a pattern with no separator, leading dot or control character",
+      "fingerprint": "d402de0c8acaaa0f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "start": 63,
+      "end": 68,
+      "name": "test_under_has_to_be_a_short_name: Otherwise it is refused as invalid_input",
+      "fingerprint": "b9199c28a6a80eea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 264,
+      "end": 271,
+      "name": "test_a_malformed_record_name_is_refused: Otherwise it is refused as invalid_input",
+      "fingerprint": "3383ec8fed8508b4"
+    }
+  ],
+  "references": {}
+}

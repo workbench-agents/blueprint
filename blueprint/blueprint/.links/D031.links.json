@@ -1,0 +1,65 @@
+{
+  "state": "implemented",
+  "wording": "0f2ff7613a2f451e",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "start": 27,
+      "end": 30,
+      "name": "types field: it may have a second type",
+      "fingerprint": "fa36f66d4f901a2c"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 129,
+      "end": 137,
+      "name": "under_folder: the top record of a branch is of type system",
+      "fingerprint": "2312c922d6e52ad6"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "start": 102,
+      "end": 110,
+      "name": "not_a_system: the top record of a branch is of type system",
+      "fingerprint": "c438361be74a627a"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "start": 79,
+      "end": 87,
+      "name": "the system type: it answers purpose, scope with context, components with responsibilities, and conventions",
+      "fingerprint": "17eda9084e96c25f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "start": 80,
+      "end": 87,
+      "name": "test_under_has_to_name_a_system: the top record of a branch is of type system",
+      "fingerprint": "7adcf7a3fd155793"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "start": 95,
+      "end": 102,
+      "name": "test_a_record_that_holds_records_and_is_no_system_is_a_structure_issue: the top record of a branch is of type system",
+      "fingerprint": "d863371e60eb79f0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "start": 23,
+      "end": 27,
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: it answers purpose, scope with context, components with responsibilities, and conventions",
+      "fingerprint": "4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "start": 49,
+      "end": 52,
+      "name": "test_a_records_required_topics_are_the_union_of_its_types_in_reading_order: it may have a second type",
+      "fingerprint": "7748886f90fe2fcc"
+    }
+  ],
+  "references": {}
+}

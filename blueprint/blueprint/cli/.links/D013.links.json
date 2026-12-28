@@ -1,0 +1,58 @@
+{
+  "state": "implemented",
+  "wording": "8e017402a3b964c7",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "start": 22,
+      "end": 22,
+      "name": "NewRecord.name: The edges of a unit's title, statement and why and of a record's name are trimmed before counting, comparing and storing",
+      "fingerprint": "1c919b7cd1a71def"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "start": 49,
+      "end": 51,
+      "name": "RecordFile is a NewRecord: A file written by hand is read the same way",
+      "fingerprint": "bb396c46b75e2dbd"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 60,
+      "end": 67,
+      "name": "TRIMMED, Title, Statement, Why: The edges of a unit's title, statement and why and of a record's name are trimmed before counting, comparing and storing",
+      "fingerprint": "f9d81e4ef9811209"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 116,
+      "end": 117,
+      "name": "UnitFile is a NewUnit: A file written by hand is read the same way",
+      "fingerprint": "a25e2c41415c9921"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 157,
+      "end": 161,
+      "name": "test_the_edges_of_a_record_name_are_trimmed: The edges of a unit's title, statement and why and of a record's name are trimmed before counting, comparing and storing",
+      "fingerprint": "23be4bf6389a6f81"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 410,
+      "end": 420,
+      "name": "test_the_edges_of_a_text_are_trimmed_before_it_is_counted_compared_and_stored: The edges of a unit's title, statement and why and of a record's name are trimmed before counting, comparing and storing",
+      "fingerprint": "a3a354488f071222"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 423,
+      "end": 426,
+      "name": "test_the_schema_says_nothing_about_trimming: The schema does not mention it",
+      "fingerprint": "bb8ab676c4d2c4fc"
+    }
+  ],
+  "references": {}
+}

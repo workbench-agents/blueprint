@@ -1,0 +1,51 @@
+{
+  "state": "implemented",
+  "wording": "0da06eb35070d9e8",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 84,
+      "end": 84,
+      "name": "created: record and folder: A reply that returns a record names its folder by full path",
+      "fingerprint": "a7f2eca21c66284c"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 146,
+      "end": 147,
+      "name": "show: record and folder: A reply that returns a record names its folder by full path",
+      "fingerprint": "073136f194bd98c3"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "start": 63,
+      "end": 99,
+      "name": "read_record: So does a refusal about a record's files",
+      "fingerprint": "87c48e236855826a"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "start": 13,
+      "end": 29,
+      "name": "repo_root: A reply that returns a record names its folder by full path",
+      "fingerprint": "f8c411b156898cc3"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "start": 32,
+      "end": 42,
+      "name": "file_errors_refused: So does a refusal about a record's files",
+      "fingerprint": "251eba0e46c2caab"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 42,
+      "end": 53,
+      "name": "test_a_reply_about_a_record_names_its_folder_in_full: A reply that returns a record names its folder by full path; test_a_reply_about_a_record_names_its_folder_in_full: So does a refusal about a record's files",
+      "fingerprint": "bb7ef0e5aa614d28"
+    }
+  ],
+  "references": {}
+}

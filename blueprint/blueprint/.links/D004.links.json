@@ -1,0 +1,37 @@
+{
+  "state": "implemented",
+  "wording": "1335af7ac02647b7",
+  "anchors": [
+    {
+      "file": "plugin/.claude-plugin/plugin.json",
+      "start": 2,
+      "end": 2,
+      "name": "plugin manifest: Blueprint is a Claude Code plugin",
+      "fingerprint": "d79eb82910b19541"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "start": 94,
+      "end": 112,
+      "name": "runs the bundled CLI: a bundled CLI owns the bookkeeping",
+      "fingerprint": "6af3e99f8b828013"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 1,
+      "end": 4,
+      "name": "sync skill: skills do the judgement work",
+      "fingerprint": "896066873546da08"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 389,
+      "end": 404,
+      "name": "test_the_bundled_cli_runs_with_no_lookup: a bundled CLI owns the bookkeeping",
+      "fingerprint": "b39e02497d022fd6"
+    }
+  ],
+  "references": {}
+}

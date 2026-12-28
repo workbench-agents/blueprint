@@ -1,0 +1,37 @@
+{
+  "state": "implemented",
+  "wording": "96b90e9f8f390389",
+  "anchors": [
+    {
+      "file": "plugin/bin/blueprint",
+      "start": 106,
+      "end": 106,
+      "name": "the launcher runs the bundled CLI: The CLI is a program bundled with the plugin",
+      "fingerprint": "4b6e92dea7225740"
+    },
+    {
+      "file": "plugin/cli/run.py",
+      "start": 1,
+      "end": 3,
+      "name": "run.py: The CLI is a program bundled with the plugin",
+      "fingerprint": "e9a1e967332d4fd5"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 11,
+      "end": 11,
+      "name": "You judge; the blueprint command does the rest: It owns the bookkeeping of records, their checks and anchors; the skills do the judgement",
+      "fingerprint": "3a0ddb4dcc2fa391"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/test_run.py",
+      "start": 27,
+      "end": 33,
+      "name": "test_run_exits_with_the_status_of_the_reply: The CLI is a program bundled with the plugin",
+      "fingerprint": "463e31355850cea8"
+    }
+  ],
+  "references": {}
+}

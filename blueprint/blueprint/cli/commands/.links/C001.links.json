@@ -1,0 +1,58 @@
+{
+  "state": "implemented",
+  "wording": "04396494f71a991a",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "start": 26,
+      "end": 27,
+      "name": "refusal: --name=value, a short flag, an abbreviated flag and an unknown flag are refused as invalid_input",
+      "fingerprint": "9d6996f07b6aa17e"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "start": 37,
+      "end": 41,
+      "name": "parse: unknown flags: --name=value, a short flag, an abbreviated flag and an unknown flag are refused as invalid_input",
+      "fingerprint": "8db1e27ee2092f91"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "start": 42,
+      "end": 53,
+      "name": "parse: repeats: A repeated single-value flag or switch is refused as invalid_input",
+      "fingerprint": "fa87b9a17eb2b5cf"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "start": 56,
+      "end": 57,
+      "name": "parse: an extra argument: An extra argument is refused as invalid_input",
+      "fingerprint": "c923c21015c8658c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "start": 39,
+      "end": 44,
+      "name": "test_every_command_refuses_an_unknown_flag: --name=value, a short flag, an abbreviated flag and an unknown flag are refused as invalid_input",
+      "fingerprint": "aab9896b49956bed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_args.py",
+      "start": 7,
+      "end": 37,
+      "name": "test_arguments_have_one_spelling: --name=value, a short flag, an abbreviated flag and an unknown flag are refused as invalid_input; test_arguments_have_one_spelling: A repeated single-value flag or switch is refused as invalid_input; test_arguments_have_one_spelling: An extra argument is refused as invalid_input",
+      "fingerprint": "59acd07f571594d0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_args.py",
+      "start": 40,
+      "end": 45,
+      "name": "test_a_flag_that_takes_one_value_refuses_a_second: A repeated single-value flag or switch is refused as invalid_input",
+      "fingerprint": "b86e49d3e426feeb"
+    }
+  ],
+  "references": {}
+}

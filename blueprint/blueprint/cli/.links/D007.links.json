@@ -1,0 +1,23 @@
+{
+  "state": "implemented",
+  "wording": "3d3d8377349dcc2b",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 154,
+      "end": 156,
+      "name": "show: the state from the files: Where things stand is worked out from the files",
+      "fingerprint": "09ae45931e9f83de"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "start": 46,
+      "end": 53,
+      "name": "test_a_system_counts_the_components_beneath_it_at_any_depth_and_none_of_its_systems_units: Where things stand is worked out from the files",
+      "fingerprint": "c146199f457fd5ee"
+    }
+  ],
+  "references": {}
+}
