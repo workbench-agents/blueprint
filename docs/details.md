@@ -1,6 +1,6 @@
 # Blueprint, in detail
 
-The [README](../README.md) says what Blueprint is, what works today and what does not yet. This page holds the notes on installing it, and what is in this repo.
+The [README](../README.md) says what Blueprint is, what works today and what does not yet. This page holds the notes on installing it, its commands, and what is in this repo.
 
 ## Install
 
@@ -15,6 +15,23 @@ Paste these into Claude Code:
 - At the start of each session, the plugin says so when uv or git is missing or the system is not macOS or Linux, and says nothing when all is well.
 - A repository pins the Blueprint release it uses in the section `[blueprint]` of `.workbench.toml`, the file the workbench's tools share, which `blueprint repo setup` (or the skill `/blueprint:init`) writes. The `blueprint` command runs that release there, whatever release of the plugin is installed; the skills and hooks are the installed plugin's ([#387](https://github.com/workbench-agents/blueprint/issues/387)). When a newer release is out, the session start says so, and Claude knows how to move the repository to it in a PR of its own.
 - The plugin installs from the `release` branch, which holds the latest release; what each release changed is in its [notes](https://github.com/workbench-agents/blueprint/releases).
+
+## The commands
+
+| You run | You get |
+|---|---|
+| `blueprint tree init` | The top record of the tree. |
+| `blueprint record create` | A record beneath it, for one part of the system. |
+| `blueprint unit create` | A new unit in a record, its number filled in. |
+| `blueprint unit revise` | A unit overwritten, its id kept. |
+| `blueprint unit link` | A unit tied to the lines of code and tests that carry it out, checked and fingerprinted. |
+| `blueprint links check` | Every unit whose code, tests or cited units changed since it was linked, why, and the commit to look from. |
+| `blueprint unit remove` | Units no longer wanted, deleted in one call. |
+| `blueprint record show` | A record, as JSON or as text. |
+| `blueprint record validate` | What is wrong, in one record or in all of them. |
+| `blueprint record remove` | A record no longer wanted, deleted; git keeps its history. |
+
+Input is JSON on standard input, and every reply is JSON. `blueprint status show` says what can be done now.
 
 ## With caliper
 
