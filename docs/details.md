@@ -18,6 +18,8 @@ Paste these into Claude Code:
 
 ## The commands
 
+A record is made of units: each decision, constraint or rejected approach is one numbered unit, with its reason.
+
 | You run | You get |
 |---|---|
 | `blueprint tree init` | The top record of the tree. |

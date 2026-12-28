@@ -5,7 +5,7 @@
 **Write the spec, keep it true: the model judges, a CLI keeps the books.**
 
 > [!WARNING]
-> **Work in progress.** Today you can record decisions and link them to code. The skills that guide a design session and keep the records true do not exist yet.
+> **Work in progress, not ready for real work.** You can try recording decisions and linking them to code. The part that guides a design session and keeps the records true does not exist yet, and a new version may break the records an earlier one wrote.
 
 <div align="center">
 
@@ -33,7 +33,7 @@ Blueprint is a Claude Code plugin that keeps your design decisions, and the reas
 ## What you get
 
 - **A record for each part of your system**, in the folder `blueprint/`.
-- **Each decision on its own**, numbered, with its reason. Rejected approaches are kept too.
+- **Each decision on its own**, as a numbered unit with its reason. Constraints and rejected approaches are units too.
 - **Links from decisions to code and tests.** When the code changes, Claude is told which decisions to look at again.
 - **A strict format**, checked by a command-line tool that calls no model.
 
