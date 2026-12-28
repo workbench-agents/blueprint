@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 30,
-      "end": 86,
+      "start": 31,
+      "end": 91,
       "name": "check",
-      "fingerprint": "9475e2d25419f46a"
+      "fingerprint": "657f1ac636b88b61"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 154,
-      "end": 162,
+      "start": 159,
+      "end": 167,
       "name": "COMMANDS",
       "fingerprint": "4f959cff2e75f8ad"
     }
@@ -27,8 +27,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 296,
-      "end": 298,
+      "start": 307,
+      "end": 309,
       "name": "test_an_extra_argument_is_refused",
       "fingerprint": "bb03a6f102e7908b"
     }

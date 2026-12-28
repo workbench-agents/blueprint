@@ -130,6 +130,7 @@ def checked(
     elsewhere: Elsewhere,
     name: str,
     kept: LinksFile,
+    cites: set[str],
     wordings: dict[str, str],
     faulty: set[str],
 ) -> dict[str, object]:
@@ -149,7 +150,8 @@ def checked(
         if place["state"] in {PlaceState.CHANGED, PlaceState.LOST}
     }
     shown: dict[str, object] = {"unit": name, "state": kept.state.value}
-    if name in wordings and wordings[name] != kept.wording:
+    # Citing another unit than when it was linked counts as a new wording: that unit's own would not be watched.
+    if name in wordings and (wordings[name] != kept.wording or cites != kept.references.keys()):
         reasons.add(Reason.UNIT_REVISED)
     # A cited unit that is gone counts as revised; one whose file cannot be read is faulty, not revised.
     cited = [

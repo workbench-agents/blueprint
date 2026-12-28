@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 93,
-      "end": 138,
+      "start": 96,
+      "end": 98,
       "name": "LinksFile.references",
-      "fingerprint": "1c65a45a5f1d08d7"
+      "fingerprint": "472ff2257a5d483b"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
