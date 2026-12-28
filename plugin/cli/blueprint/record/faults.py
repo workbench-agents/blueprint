@@ -1,9 +1,9 @@
 from collections.abc import Collection
 
-from blueprint.cli.reply import Partial
 from blueprint.links import store as links
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
+from blueprint.shared.reply import Partial
 from blueprint.unit.store import Faulty, Repair, Units, by_hand_fix, revise_fix
 
 

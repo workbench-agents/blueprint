@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from blueprint.cli.reply import ErrorCode, RefusalError
+from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.repo import git
 
 # Renames are found with no practical limit, so that no setting of the user's changes which file a place is looked for

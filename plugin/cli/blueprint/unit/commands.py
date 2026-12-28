@@ -1,20 +1,20 @@
 from pathlib import Path
 
-from blueprint.cli.args import Usage, parse
-from blueprint.cli.command import Command
-from blueprint.cli.reply import ErrorCode, Partial, RefusalError
-from blueprint.cli.stdin import read_model
-from blueprint.links import store as links
 from blueprint.links import code
+from blueprint.links import store as links
 from blueprint.links.model import LINKED_KINDS, LinksFile, NewLinks, UnitState
 from blueprint.links.stale import shifted_since
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
 from blueprint.record import store as records
-from blueprint.tree import store as tree
+from blueprint.record.faults import answered
 from blueprint.record.model import SYSTEM, RecordFile
 from blueprint.shared import repo
-from blueprint.shared.faults import answered
+from blueprint.shared.args import Usage, parse
+from blueprint.shared.command import Command
+from blueprint.shared.reply import ErrorCode, Partial, RefusalError
+from blueprint.shared.stdin import read_model
+from blueprint.tree import store as tree
 from blueprint.unit import citations, removal, store
 from blueprint.unit.model import FIRST_REVISION, Kind, NewUnit, UnitFile, unit_id, unit_revision
 from blueprint.unit.store import Faulty, Units

@@ -2,12 +2,11 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from blueprint.cli.reply import field_errors
 from blueprint.links.model import LINKED_KINDS, LINKS_FILE, LINKS_FOLDER, LINKS_SUFFIX, PLANNED, LinksFile
 from blueprint.shared import repo
+from blueprint.shared.reply import field_errors
 from blueprint.unit.model import Kind
 from blueprint.unit.store import Faulty, as_far_as_read
-
 
 # Told when a links file still names a unit about to go: the unit's citation is revised away first, then the unit
 # is linked again, which takes its references from what it cites now (links:D012).

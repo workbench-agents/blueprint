@@ -56,7 +56,7 @@ def test_discard_puts_everything_back_when_one_move_fails(repo):
     first.mkdir()
     (first / "D001.json").write_text("{}")
     with pytest.raises(OSError):
-        discard(repo, [first, second])
+        discard(repo / "blueprint", [first, second])
     assert (first / "D001.json").is_file()
     assert [path.name for path in (repo / "blueprint").iterdir()] == ["a"]
 

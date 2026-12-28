@@ -1,7 +1,6 @@
 import pytest
 
-from blueprint.cli.args import Usage, parse
-
+from blueprint.shared.args import Usage, parse
 from tests.plugin.cli.blueprint.support import AUTH, UNIT
 
 

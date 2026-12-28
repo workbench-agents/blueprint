@@ -1,10 +1,10 @@
 import re
 from pathlib import Path
 
-from blueprint.cli.reply import ErrorCode, RefusalError
 from blueprint.links import store as links
 from blueprint.links.model import LINKS_FOLDER
 from blueprint.shared import repo
+from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.tree import store as tree
 from blueprint.tree.store import RECORDS_FOLDER
 from blueprint.unit.citations import in_file
@@ -85,5 +85,5 @@ def remove(root: Path, short_name: str) -> Path:
                 f"The record in {folder} has files git does not hold yet: {', '.join(changed)}.",
                 "Commit them first, so that git keeps what the removal deletes, then remove the record.",
             )
-        repo.discard(root, [folder])
+        repo.discard(root / RECORDS_FOLDER, [folder])
     return folder

@@ -1,8 +1,8 @@
 import pytest
 
-from blueprint.cli.command import Command
 from blueprint.cli.index import COMMANDS
 from blueprint.cli.main import main
+from blueprint.shared.command import Command
 from tests.plugin.cli.blueprint.support import FAILURE_KEYS, register, run
 
 
