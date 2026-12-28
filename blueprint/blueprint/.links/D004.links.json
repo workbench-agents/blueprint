@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/.claude-plugin/plugin.json",
-      "start": 1,
-      "end": 6,
+      "start": 2,
+      "end": 2,
       "name": "plugin manifest: Blueprint is a Claude Code plugin",
-      "fingerprint": "ca53a89895ceaf04"
+      "fingerprint": "d79eb82910b19541"
     },
     {
       "file": "plugin/bin/blueprint",
