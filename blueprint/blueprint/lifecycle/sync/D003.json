@@ -1,7 +1,7 @@
 {
   "id": "D003.01",
-  "title": "Sync looks only at code that a unit's anchors reach",
-  "statement": "Sync looks at the code a unit's anchors cover, at the tests its proofs cover, and at the units it cites. Code that no anchor covers is not looked at, so a decision made only in such code is not found.",
-  "why": "Finding a new decision in uncovered code is noisy, and the user deferred it to a design of its own. Until then the record claims no more than the merge gate guards.",
+  "title": "Sync reads the whole change, not only the lines under the anchors",
+  "statement": "For a stale unit, sync reads everything that changed since its baseline, and judges what bears on the unit. A decision it meets that no unit holds is named to the user, never written. Code that did not change is not searched for such decisions.",
+  "why": "A retry planted in a real change of caliper broke a unit from beside its anchored lines, and only a reading of the whole change found it (#321). Why a decision was made is the user's to say. Searching all the code is #467. The user has not ruled on this: delegated (U4).",
   "topic": "scope"
 }

@@ -1,7 +1,7 @@
 {
   "id": "C001.01",
-  "title": "Until the judge exists, every revision goes to the user",
-  "statement": "Until the judge can rate a rewording, sync applies no revision on its own: every revise verdict is raised with the user, and only a clear verdict may be applied alone.",
-  "why": "Without the judge, nothing but the user would read a rewording before it lands. The user chose to be that check until the judge exists, so that a slip such as a rewording that describes the code does not reach main.",
+  "title": "Until the judge exists, every revision goes to the user, unless they said to go on",
+  "statement": "Until the judge can rate a rewording, every revise verdict is raised with the user. When the user said to go on without them, sync writes the revision and lists the old and the new statement. A conflict and a unit not built wait for the user even then.",
+  "why": "Without the judge, nothing but the user would read a rewording before it lands, and the user chose to be that check. On 2026-12-28 they had sync go on without them over five repositories. New wording for a conflict would hide a mistake.",
   "of": "D009"
 }

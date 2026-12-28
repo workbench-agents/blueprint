@@ -1,0 +1,7 @@
+{
+  "id": "R003.01",
+  "title": "Look only at the code under the anchors",
+  "statement": "Sync would look at the lines a unit's anchors and proofs cover, and at the units it cites, and at nothing else.",
+  "why": "It was the first design. Two mistakes put into real changes of caliper both lay outside every link, so it would have missed them (#321).",
+  "of": "D003"
+}
