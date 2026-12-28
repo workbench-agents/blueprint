@@ -1,0 +1,15 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 63,
+      "end": 63,
+      "name": "the claim in each place's name",
+      "fingerprint": "e4fe9c34af219da3"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

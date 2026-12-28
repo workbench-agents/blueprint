@@ -1,0 +1,29 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 11,
+      "end": 11,
+      "name": "changes no code and no test",
+      "fingerprint": "dfa75ba8ddd71ce4"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 76,
+      "end": 76,
+      "name": "a conflict is raised",
+      "fingerprint": "19a2b4c85513fda2"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 81,
+      "end": 81,
+      "name": "never breaks code to test a proof, but in a throwaway copy",
+      "fingerprint": "501d6d8a8bf6a92c"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

@@ -1,7 +1,29 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "start": 29,
+      "end": 47,
+      "name": "the stale check refuses the merge",
+      "fingerprint": "ea15ad0f14dfe64f"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "start": 41,
+      "end": 41,
+      "name": "the warning does not start it; commits may collect first",
+      "fingerprint": "2c9a788b7acf4191"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 2,
+      "end": 3,
+      "name": "run when a pull request is about to merge and stale units block it",
+      "fingerprint": "9d8fc5d05004572f"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 20,
+      "end": 20,
+      "name": "reads the whole change since the baseline, and the cited units",
+      "fingerprint": "fbda0a15650d8ef8"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

@@ -16,7 +16,7 @@ A repository that uses Blueprint keeps its design in records, in the `blueprint/
 - `blueprint record show <record> --format text`: a record's units and outline, readable. Leave out `--format text` for JSON; add `--unit D003` for one unit.
 - `blueprint record validate`: every record, as a summary.
 - `blueprint record show <record> --unit D003 --citations`: what the unit cites and which units cite it, anywhere in the tree.
-- `blueprint record show <record> --unit D003 --links`: the unit's state, and the lines of code and of tests it is linked to. Read them here, never from the files in `.links/`.
+- `blueprint record show <record> --unit D003 --links`: the unit's state, and the lines of code and of tests it is linked to. Read them here, never from the files in `.links/`. To link a unit, or to judge one that went stale, use `/blueprint:sync`.
 
 `<record>` is the record's short name, which is its folder's name.
 

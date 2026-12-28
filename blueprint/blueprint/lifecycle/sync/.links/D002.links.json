@@ -1,7 +1,75 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 111,
+      "end": 138,
+      "name": "the check: fingerprints, anchors, revisions, cited revisions",
+      "fingerprint": "4af552be2aa0ab6c"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 11,
+      "end": 11,
+      "name": "writes through the blueprint command alone",
+      "fingerprint": "dfa75ba8ddd71ce4"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 15,
+      "end": 15,
+      "name": "judges the stale and planned units the CLI's check reports",
+      "fingerprint": "5e59950e66349b16"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 65,
+      "end": 65,
+      "name": "links through blueprint unit link",
+      "fingerprint": "f26de95328124dde"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 77,
+      "end": 77,
+      "name": "revises through blueprint unit revise, once the user agrees",
+      "fingerprint": "bb24b8ba86920cb4"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 85,
+      "end": 101,
+      "name": "an edited anchor makes its unit stale",
+      "fingerprint": "4031fe754a182c0e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 140,
+      "end": 143,
+      "name": "a deleted test loses the proof",
+      "fingerprint": "6552e26627797d47"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 146,
+      "end": 150,
+      "name": "a revised unit is stale",
+      "fingerprint": "6d39dd4577564d51"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 153,
+      "end": 162,
+      "name": "a revised cited unit makes it stale",
+      "fingerprint": "6777ca212818a050"
+    }
+  ],
+  "references": {
+    "lifecycle:D002": "D002.01",
+    "links:D020": "D020.01"
+  }
 }

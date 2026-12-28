@@ -1,7 +1,7 @@
 {
   "id": "D006.01",
-  "title": "A verdict of high confidence and low impact is applied without the user",
-  "statement": "Sync applies a clear or a revise verdict on its own, through the CLI, when its confidence is high and its impact is low, and returns the unit to implemented. Every other verdict is raised with the user.",
-  "why": "A model's stated confidence runs high, so anything short of high goes to the user, and so does a mistake that would cost much or spread.",
+  "title": "A stale unit in step is linked again without the user when sure and of low impact",
+  "statement": "Sync links a stale unit in step again on its own when it is highly sure and the impact is low, and asks the user first otherwise. A planned unit in step is linked without asking, unless the agent could not tell.",
+  "why": "A model's stated confidence runs high, so anything short of high goes to the user, and so does a mistake that would cost much or spread. A planned unit has no link a wrong one could replace; that part was delegated (U4).",
   "topic": "flow"
 }

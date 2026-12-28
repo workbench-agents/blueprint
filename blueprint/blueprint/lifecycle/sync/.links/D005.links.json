@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 39,
+      "end": 49,
+      "name": "one verdict of five; only in step is linked",
+      "fingerprint": "fb64a6eb3ab48c0f"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 53,
+      "end": 53,
+      "name": "says how sure: high, medium or low",
+      "fingerprint": "9a62fc427e1ec71f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/skills/sync/test_skill.py",
+      "start": 24,
+      "end": 26,
+      "name": "the five verdicts, only in step linked",
+      "fingerprint": "91fa07e1770ab3de"
+    }
+  ],
   "references": {}
 }

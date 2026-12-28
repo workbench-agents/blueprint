@@ -5,7 +5,7 @@
 **Write the spec, keep it true: the model judges, a CLI keeps the books.**
 
 > [!WARNING]
-> **Work in progress, not ready for real work.** You can try recording decisions and linking them to code. The part that guides a design session and keeps the records true does not exist yet, and a new version may break the records an earlier one wrote.
+> **Work in progress, not ready for real work.** You can try recording decisions and linking them to code. The skill that keeps the records true to the code is new, the one that guides a design session does not exist yet, and a new version may break the records an earlier one wrote.
 
 <div align="center">
 

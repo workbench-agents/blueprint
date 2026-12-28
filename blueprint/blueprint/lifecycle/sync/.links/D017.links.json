@@ -1,0 +1,15 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 37,
+      "end": 37,
+      "name": "text that ships is code: whole lines, no hunt for proofs",
+      "fingerprint": "c17ab46eba34844e"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

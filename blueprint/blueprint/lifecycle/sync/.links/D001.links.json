@@ -1,7 +1,43 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 2,
+      "end": 3,
+      "name": "links the planned units, judges the ones whose code changed",
+      "fingerprint": "9d8fc5d05004572f"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 15,
+      "end": 15,
+      "name": "takes the units the stale check reports",
+      "fingerprint": "5e59950e66349b16"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 41,
+      "end": 47,
+      "name": "links again, revises or raises",
+      "fingerprint": "41cc3d0bb9ae461d"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 75,
+      "end": 79,
+      "name": "raises with the user",
+      "fingerprint": "6a6f0c52a7b4ce7a"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 77,
+      "end": 77,
+      "name": "has the wording revised, once the user agrees",
+      "fingerprint": "bb24b8ba86920cb4"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

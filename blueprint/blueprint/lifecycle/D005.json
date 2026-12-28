@@ -1,7 +1,7 @@
 {
   "id": "D005.01",
   "title": "Design writes the units, sync keeps them true; the judge and reviewer check",
-  "statement": "Design settles what each unit means, with the user, and commits it to the record. Sync judges the units the stale check reports, revising one on its own where it may. The judge judges one unit, and the reviewer the set.",
+  "statement": "Design settles what each unit means, with the user, and commits it to the record. Sync links the units to their code and judges the ones the stale check reports. The judge judges one unit, and the reviewer the set.",
   "why": "Each component then has one job, and its own record says how it does it.",
   "topic": "components",
   "section": "responsibilities"

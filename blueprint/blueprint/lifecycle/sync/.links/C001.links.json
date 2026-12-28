@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 11,
+      "end": 11,
+      "name": "writes no wording of its own",
+      "fingerprint": "dfa75ba8ddd71ce4"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 77,
+      "end": 77,
+      "name": "every revise is raised with the user",
+      "fingerprint": "bb24b8ba86920cb4"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

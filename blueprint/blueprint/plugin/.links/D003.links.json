@@ -4,10 +4,45 @@
   "anchors": [
     {
       "file": "plugin/skills/records/SKILL.md",
-      "start": 1,
+      "start": 2,
+      "end": 3,
+      "name": "the plugin carries the skill records",
+      "fingerprint": "fe732248727f8346"
+    },
+    {
+      "file": "plugin/skills/records/SKILL.md",
+      "start": 11,
+      "end": 11,
+      "name": "records change only through the blueprint command",
+      "fingerprint": "97eb8d0917e4f39f"
+    },
+    {
+      "file": "plugin/skills/records/SKILL.md",
+      "start": 23,
+      "end": 48,
+      "name": "how to add and revise a unit",
+      "fingerprint": "e765490e992aabd3"
+    },
+    {
+      "file": "plugin/skills/records/SKILL.md",
+      "start": 50,
+      "end": 56,
+      "name": "the other changes",
+      "fingerprint": "ef339030fbb4a3a0"
+    },
+    {
+      "file": "plugin/skills/records/SKILL.md",
+      "start": 58,
+      "end": 60,
+      "name": "record validate after a change",
+      "fingerprint": "a6697ee51c7c2d30"
+    },
+    {
+      "file": "plugin/skills/records/SKILL.md",
+      "start": 62,
       "end": 70,
-      "name": "the skill records",
-      "fingerprint": "e3dbcbed7db54980"
+      "name": "how to read a reply",
+      "fingerprint": "b4771635bdfa2e36"
     }
   ],
   "proofs": [
@@ -15,21 +50,21 @@
       "file": "tests/plugin/skills/records/test_skill.py",
       "start": 9,
       "end": 14,
-      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it",
+      "name": "the skill is named records and says when to use it",
       "fingerprint": "e9d9bea398542a24"
     },
     {
       "file": "tests/plugin/skills/records/test_skill.py",
       "start": 17,
       "end": 20,
-      "name": "test_every_command_the_skill_names_exists",
+      "name": "every command it names exists",
       "fingerprint": "8e12eb84c395bd15"
     },
     {
       "file": "tests/plugin/skills/records/test_skill.py",
       "start": 23,
       "end": 26,
-      "name": "test_every_command_that_changes_a_record_is_in_the_skill",
+      "name": "every command that changes a record is in it",
       "fingerprint": "0ab3564892bf259a"
     }
   ],

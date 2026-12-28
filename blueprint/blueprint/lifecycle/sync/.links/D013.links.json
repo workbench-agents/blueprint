@@ -1,0 +1,15 @@
+{
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 24,
+      "end": 28,
+      "name": "claim by claim, code and test for each; never move old ranges",
+      "fingerprint": "8e424d9b1f4d3d5e"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}
