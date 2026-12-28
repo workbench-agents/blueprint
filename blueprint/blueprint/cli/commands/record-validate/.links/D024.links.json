@@ -5,63 +5,63 @@
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "start": 186,
-      "end": 257,
+      "end": 255,
       "name": "the links issues",
-      "fingerprint": "e68aff48347ebf9f"
+      "fingerprint": "4c70db051e4fda8e"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 404,
-      "end": 412,
+      "start": 405,
+      "end": 413,
       "name": "test_a_decision_or_constraint_without_its_links_file_is_an_issue",
       "fingerprint": "51efa17b61ef2e34"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 415,
-      "end": 426,
+      "start": 416,
+      "end": 427,
       "name": "test_a_links_file_without_its_unit_is_an_issue",
       "fingerprint": "365630ccdf355ac1"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 429,
-      "end": 440,
-      "name": "test_the_units_of_a_system_have_no_links_files",
-      "fingerprint": "4242a48cb84fbf6f"
+      "start": 430,
+      "end": 444,
+      "name": "test_a_unit_of_a_system_needs_no_links_file_and_may_have_one_that_fits",
+      "fingerprint": "ea7731efcb5e7759"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 443,
-      "end": 460,
+      "start": 447,
+      "end": 464,
       "name": "test_a_links_file_that_does_not_fit_its_model_is_an_issue",
       "fingerprint": "bd41e3a95f9dfe02"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 463,
-      "end": 470,
+      "start": 467,
+      "end": 474,
       "name": "test_a_file_in_the_links_folder_that_is_not_a_links_file_is_an_issue_and_a_dot_file_is_not",
       "fingerprint": "54e837ca5db76e05"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 473,
-      "end": 483,
+      "start": 477,
+      "end": 487,
       "name": "test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired",
       "fingerprint": "75098609f67e7a30"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 486,
-      "end": 493,
+      "start": 490,
+      "end": 497,
       "name": "test_a_faulty_record_file_leaves_the_links_files_unchecked",
       "fingerprint": "1832cb3aed7f8f31"
     }
   ],
   "references": {
-    "links:D013": "528362fdd9cf2e01"
+    "links:D013": "24d5c3ee1cebc7ec"
   }
 }

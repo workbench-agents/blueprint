@@ -32,29 +32,29 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 170,
-      "end": 174,
+      "start": 131,
+      "end": 185,
       "name": "show --links joins the two",
-      "fingerprint": "3426cf52ebf082d8"
+      "fingerprint": "48e3714e31535410"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "start": 228,
       "end": 238,
       "name": "a missing links file is an issue",
-      "fingerprint": "45d5df000d42aa6d"
+      "fingerprint": "06db1039739bf7fb"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
       "start": 154,
       "end": 164,
       "name": "component units get their own file",
-      "fingerprint": "b7331a815e8b1886"
+      "fingerprint": "a2fbb03b18c77f6f"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 316,
-      "end": 327,
+      "start": 311,
+      "end": 322,
       "name": "the CLI writes the links file",
       "fingerprint": "4a1a2daded7eb709"
     },
@@ -83,8 +83,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 404,
-      "end": 415,
+      "start": 405,
+      "end": 416,
       "name": "test_a_decision_or_constraint_without_its_links_file_is_an_issue",
       "fingerprint": "f7d720b070634d3e"
     },

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "eac8c811a6def9a7",
+  "wording": "cacfc0854a0ab4a1",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
@@ -18,17 +18,17 @@
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 49,
-      "end": 63,
+      "start": 55,
+      "end": 69,
       "name": "of_units",
       "fingerprint": "c146bd63b5a6ae2b"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 169,
-      "end": 174,
+      "start": 131,
+      "end": 185,
       "name": "show: --links",
-      "fingerprint": "68463708b9a1c25a"
+      "fingerprint": "48e3714e31535410"
     }
   ],
   "proofs": [

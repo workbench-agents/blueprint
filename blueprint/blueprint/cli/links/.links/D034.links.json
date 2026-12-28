@@ -7,7 +7,7 @@
       "start": 30,
       "end": 85,
       "name": "check",
-      "fingerprint": "82a259990e0e26ae"
+      "fingerprint": "0e16d094d113d84b"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
@@ -63,42 +63,42 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 185,
-      "end": 195,
-      "name": "test_a_systems_spread_comes_from_its_components",
-      "fingerprint": "642a9178948783d8"
+      "end": 198,
+      "name": "test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are_checked",
+      "fingerprint": "9c30d4def6afbd7d"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 198,
-      "end": 206,
+      "start": 209,
+      "end": 217,
       "name": "test_a_unit_file_that_cannot_be_read_makes_the_reply_partial_and_is_still_checked",
       "fingerprint": "86efb921687c2bda"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 209,
-      "end": 220,
+      "start": 220,
+      "end": 231,
       "name": "test_a_cited_unit_that_cannot_be_read_is_reported_as_faulty_and_not_as_revised",
       "fingerprint": "04ac53ba36c9f811"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 231,
-      "end": 233,
+      "start": 242,
+      "end": 244,
       "name": "test_a_record_whose_file_cannot_be_read_still_has_its_spread",
       "fingerprint": "0f5f3ac1c3c8605c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 264,
-      "end": 278,
+      "start": 275,
+      "end": 289,
       "name": "test_a_unit_file_that_holds_no_id_of_its_own_is_faulty_and_never_revised",
       "fingerprint": "d2a226a30a6036b3"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 281,
-      "end": 286,
+      "start": 292,
+      "end": 297,
       "name": "test_a_unit_whose_fields_are_wrong_is_faulty_with_revise_as_its_repair",
       "fingerprint": "f3fac31ceddb1f12"
     }

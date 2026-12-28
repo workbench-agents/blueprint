@@ -7,7 +7,7 @@
       "start": 30,
       "end": 85,
       "name": "check",
-      "fingerprint": "82a259990e0e26ae"
+      "fingerprint": "0e16d094d113d84b"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
@@ -27,8 +27,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 297,
-      "end": 299,
+      "start": 308,
+      "end": 310,
       "name": "test_an_extra_argument_is_refused",
       "fingerprint": "bb03a6f102e7908b"
     }

@@ -1,7 +1,51 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "wording": "af3334ff17f96789",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "start": 49,
+      "end": 52,
+      "name": "kept_for",
+      "fingerprint": "d9acaaf6b9999c70"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 154,
+      "end": 156,
+      "name": "has_links",
+      "fingerprint": "9a1d8133c94219a1"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 248,
+      "end": 263,
+      "name": "linkable",
+      "fingerprint": "009cfcabd800d8aa"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 185,
+      "end": 198,
+      "name": "test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are_checked",
+      "fingerprint": "9c30d4def6afbd7d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 201,
+      "end": 206,
+      "name": "test_a_faulty_links_file_of_a_systems_unit_is_named_and_not_counted_as_planned",
+      "fingerprint": "115544bf8ad839b5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1176,
+      "end": 1181,
+      "name": "test_a_unit_of_a_system_is_linked_and_gets_its_links_file_then",
+      "fingerprint": "17df48d22f531bbf"
+    }
+  ],
   "references": {}
 }

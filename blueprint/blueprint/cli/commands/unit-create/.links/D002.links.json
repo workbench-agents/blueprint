@@ -5,9 +5,9 @@
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
       "start": 154,
-      "end": 164,
+      "end": 156,
       "name": "has_links, write_links",
-      "fingerprint": "b7331a815e8b1886"
+      "fingerprint": "9a1d8133c94219a1"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
@@ -41,6 +41,6 @@
     }
   ],
   "references": {
-    "links:D013": "528362fdd9cf2e01"
+    "links:D013": "24d5c3ee1cebc7ec"
   }
 }
