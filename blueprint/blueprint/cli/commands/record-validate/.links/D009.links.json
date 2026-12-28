@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 306,
-      "end": 309,
+      "start": 372,
+      "end": 375,
       "name": "test_an_extra_or_malformed_argument_is_refused",
       "fingerprint": "e1c4e116c68fed2d"
     }

@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 70,
-      "end": 84,
+      "start": 69,
+      "end": 83,
       "name": "place_state",
       "fingerprint": "9cba01858ff76e53"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 87,
-      "end": 99,
+      "start": 86,
+      "end": 98,
       "name": "found_in",
       "fingerprint": "b73db44a7d9fa61d"
     }
@@ -20,36 +20,36 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 109,
-      "end": 114,
+      "start": 108,
+      "end": 113,
       "name": "test_an_anchor_moved_within_its_file_is_found_there",
       "fingerprint": "c64b4aabb9a357de"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 117,
-      "end": 123,
+      "start": 116,
+      "end": 122,
       "name": "test_lines_found_twice_are_taken_where_they_were_nearest",
       "fingerprint": "741f549c901c40c6"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 126,
-      "end": 137,
+      "start": 125,
+      "end": 136,
       "name": "test_a_unit_shifted_in_the_commit_that_wrote_its_links_file_is_found_after_a_squash_merge",
       "fingerprint": "af79817388a70579"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 300,
-      "end": 311,
+      "start": 302,
+      "end": 313,
       "name": "test_code_edited_only_above_or_below_an_anchor_leaves_its_unit_intact",
       "fingerprint": "c0d899cfa204b32c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 343,
-      "end": 351,
+      "start": 345,
+      "end": 353,
       "name": "test_a_renamed_and_shifted_anchor_is_followed",
       "fingerprint": "b87b1d561234fe2c"
     }

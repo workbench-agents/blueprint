@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 280,
-      "end": 303,
+      "start": 279,
+      "end": 302,
       "name": "issues_of",
       "fingerprint": "bed3c4c03282c46e"
     }
@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 91,
-      "end": 113,
+      "start": 104,
+      "end": 126,
       "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked",
       "fingerprint": "9e75e5357b16f3a7"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 146,
-      "end": 152,
+      "start": 167,
+      "end": 173,
       "name": "test_a_unit_file_that_is_not_json_is_an_issue",
       "fingerprint": "666422942f932e14"
     }

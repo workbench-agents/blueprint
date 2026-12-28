@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
-      "start": 32,
-      "end": 39,
+      "start": 21,
+      "end": 28,
       "name": "setup: a pin it does not write",
       "fingerprint": "d71f6d26581e40b8"
     }

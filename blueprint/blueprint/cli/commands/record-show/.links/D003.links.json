@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 165,
-      "end": 171,
+      "start": 158,
+      "end": 164,
       "name": "show: the coverage",
       "fingerprint": "0731ed3df85c754c"
     },
@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 38,
-      "end": 45,
+      "start": 33,
+      "end": 40,
       "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing",
       "fingerprint": "c7f9aa3bf65c87bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 82,
-      "end": 89,
+      "start": 77,
+      "end": 84,
       "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections",
       "fingerprint": "11fca999261098a7"
     }

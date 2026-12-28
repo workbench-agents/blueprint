@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 33,
-      "end": 43,
+      "start": 32,
+      "end": 42,
       "name": "file_errors_refused",
       "fingerprint": "251eba0e46c2caab"
     }
@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 146,
-      "end": 152,
+      "start": 140,
+      "end": 146,
       "name": "test_a_folder_where_the_outline_file_should_be_is_named_in_the_refusal",
       "fingerprint": "0c55afce1a8693dc"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 155,
-      "end": 166,
+      "start": 149,
+      "end": 160,
       "name": "test_an_outline_file_that_is_a_link_to_nothing_reads_as_no_outline_and_is_replaced_by_a_file",
       "fingerprint": "f3bd29774ceb4d80"
     }

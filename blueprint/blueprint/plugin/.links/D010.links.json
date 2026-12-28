@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
-      "start": 21,
-      "end": 24,
+      "start": 22,
+      "end": 25,
       "name": "a release with no entry point",
       "fingerprint": "3d5c004ed3caf1ff"
     },
@@ -27,8 +27,8 @@
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 297,
-      "end": 309,
+      "start": 357,
+      "end": 369,
       "name": "test_a_pinned_release_that_is_not_a_package_is_refused_and_does_not_call_itself",
       "fingerprint": "27590c97bf319dcc"
     },

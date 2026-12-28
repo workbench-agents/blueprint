@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "start": 112,
-      "end": 124,
+      "start": 114,
+      "end": 126,
       "name": "top_folder",
       "fingerprint": "a21d0328e7f80cf1"
     },

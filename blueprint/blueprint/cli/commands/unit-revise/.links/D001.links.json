@@ -13,15 +13,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 178,
-      "end": 188,
+      "start": 172,
+      "end": 182,
       "name": "test_revise_overwrites_the_unit_and_keeps_its_id",
       "fingerprint": "b7ba482c6b80c433"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 191,
-      "end": 199,
+      "start": 185,
+      "end": 193,
       "name": "test_revising_twice_changes_nothing",
       "fingerprint": "0cae3f380742e419"
     }

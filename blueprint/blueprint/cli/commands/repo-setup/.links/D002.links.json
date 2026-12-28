@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 64,
-      "end": 76,
+      "start": 63,
+      "end": 75,
       "name": "write_text",
       "fingerprint": "cece8859ca873899"
     }

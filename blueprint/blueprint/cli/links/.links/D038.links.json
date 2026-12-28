@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 397,
-      "end": 410,
+      "start": 454,
+      "end": 467,
       "name": "test_a_file_renamed_after_its_links_file_was_merged_in_is_found",
       "fingerprint": "446be39c04462d97"
     }

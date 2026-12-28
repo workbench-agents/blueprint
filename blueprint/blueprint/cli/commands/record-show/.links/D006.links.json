@@ -20,22 +20,22 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 38,
-      "end": 45,
+      "start": 33,
+      "end": 40,
       "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing",
       "fingerprint": "c7f9aa3bf65c87bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 82,
-      "end": 89,
+      "start": 77,
+      "end": 84,
       "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections",
       "fingerprint": "11fca999261098a7"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 92,
-      "end": 98,
+      "start": 87,
+      "end": 93,
       "name": "test_a_mark_on_a_section_is_carried_by_the_section",
       "fingerprint": "36d208a9ff3830ad"
     }

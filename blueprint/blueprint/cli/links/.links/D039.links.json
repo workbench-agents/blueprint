@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 102,
-      "end": 127,
+      "start": 101,
+      "end": 126,
       "name": "shifted_since",
       "fingerprint": "e187f42a50368353"
     },
@@ -27,57 +27,57 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 949,
-      "end": 964,
+      "start": 948,
+      "end": 963,
       "name": "test_a_place_whose_code_moved_since_it_was_linked_is_refused_with_its_lines_now",
       "fingerprint": "87ba6cf91a7a8cfb"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 967,
-      "end": 974,
+      "start": 966,
+      "end": 973,
       "name": "test_a_proof_that_moved_is_refused_too_also_when_it_is_sent_as_an_anchor",
       "fingerprint": "f1b7065105b7d1ca"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 981,
-      "end": 986,
+      "start": 980,
+      "end": 985,
       "name": "test_code_whose_old_lines_are_past_the_end_of_its_file_is_refused_with_its_lines_now",
       "fingerprint": "8b63c8665eabe701"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 989,
-      "end": 1000,
+      "start": 988,
+      "end": 999,
       "name": "test_lines_edited_in_place_while_their_old_text_stands_elsewhere_are_linked_as_the_hint_says",
       "fingerprint": "f242c6d7fab22a7f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1012,
-      "end": 1017,
+      "start": 1011,
+      "end": 1016,
       "name": "test_a_place_that_shifted_onto_its_neighbours_old_lines_is_refused",
       "fingerprint": "acc7fbed0d66a115"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1020,
-      "end": 1023,
+      "start": 1019,
+      "end": 1022,
       "name": "test_a_place_at_its_lines_now_is_linked_though_its_neighbour_stood_there",
       "fingerprint": "04254db7f47f7e4f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1026,
-      "end": 1044,
+      "start": 1025,
+      "end": 1043,
       "name": "test_old_lines_that_now_hold_the_text_of_a_place_in_another_file_or_of_another_kind_are_refused",
       "fingerprint": "f46e7b81428ac465"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1047,
-      "end": 1051,
+      "start": 1046,
+      "end": 1050,
       "name": "test_two_places_that_swapped_lines_are_linked_under_their_own_names_and_refused_under_the_others",
       "fingerprint": "ef5236e737ce88c8"
     }

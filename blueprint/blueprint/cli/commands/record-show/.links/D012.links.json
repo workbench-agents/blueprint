@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 50,
-      "end": 64,
+      "start": 49,
+      "end": 63,
       "name": "of_units",
       "fingerprint": "c146bd63b5a6ae2b"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 154,
-      "end": 157,
+      "start": 153,
+      "end": 156,
       "name": "show: the state",
       "fingerprint": "c855242f2b0a96b2"
     },

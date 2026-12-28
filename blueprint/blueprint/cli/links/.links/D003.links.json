@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 26,
-      "end": 56,
+      "start": 27,
+      "end": 57,
       "name": "NewPlace",
       "fingerprint": "3754b19ce0331873"
     }

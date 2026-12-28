@@ -13,29 +13,29 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 417,
-      "end": 421,
+      "start": 419,
+      "end": 423,
       "name": "test_a_links_file_not_committed_is_checked_against_the_working_tree",
       "fingerprint": "3185511f9947767d"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 510,
-      "end": 521,
+      "start": 512,
+      "end": 523,
       "name": "test_a_repository_with_no_commit_checks_against_the_working_tree",
       "fingerprint": "27ed97c111b80e10"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 524,
-      "end": 539,
+      "start": 526,
+      "end": 541,
       "name": "test_a_links_file_git_never_held_has_no_baseline",
       "fingerprint": "77ec29c0f67a3df6"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 542,
-      "end": 545,
+      "start": 544,
+      "end": 547,
       "name": "test_a_staged_rename_is_found_from_a_links_file_not_committed",
       "fingerprint": "46cf197348d7094e"
     }

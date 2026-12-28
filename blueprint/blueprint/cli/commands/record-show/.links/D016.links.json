@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 167,
-      "end": 167,
+      "start": 157,
+      "end": 157,
       "name": "show: the size",
       "fingerprint": "b0bff9b8bac3d3eb"
     },

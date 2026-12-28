@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 258,
-      "end": 275,
+      "start": 324,
+      "end": 341,
       "name": "test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised",
       "fingerprint": "efd285a88a6c4e21"
     }

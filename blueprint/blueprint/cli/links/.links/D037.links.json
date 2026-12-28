@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 497,
-      "end": 507,
+      "start": 499,
+      "end": 509,
       "name": "test_a_shallow_clone_is_refused_only_when_a_file_must_be_found_in_history",
       "fingerprint": "9ccccad9f57216ec"
     }
