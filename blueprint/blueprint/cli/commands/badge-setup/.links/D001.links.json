@@ -4,29 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "start": 81,
-      "end": 103,
+      "start": 92,
+      "end": 114,
       "name": "setup: setup writes one workflow, for commits to the default branch",
-      "fingerprint": "027b8bff07ee92c6"
+      "fingerprint": "b5f6d8df80df5dea"
     },
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
       "start": 7,
       "end": 9,
       "name": "the trigger: setup writes one workflow, for commits to the default branch",
-      "fingerprint": "44007a99dc64087e"
+      "fingerprint": "937e18a7fbd85bd3"
     },
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
-      "start": 33,
-      "end": 34,
+      "start": 36,
+      "end": 37,
       "name": "draw the badges: it draws the badges of badge show and writes them to the branch badges",
       "fingerprint": "34b4bca9a19dbecd"
     },
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
-      "start": 65,
-      "end": 72,
+      "start": 68,
+      "end": 75,
       "name": "write the badges: it draws the badges of badge show and writes them to the branch badges",
       "fingerprint": "a94e7e18fa20c626"
     }
@@ -37,21 +37,21 @@
       "start": 166,
       "end": 176,
       "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: setup writes one workflow, for commits to the default branch",
-      "fingerprint": "251bd00a51a2065f"
+      "fingerprint": "81a8f54587b1fb26"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
-      "start": 50,
-      "end": 55,
+      "start": 51,
+      "end": 56,
       "name": "test_the_badges_are_drawn_by_the_release_the_repository_pins: it draws the badges of badge show and writes them to the branch badges",
       "fingerprint": "f124d3535917264a"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
-      "start": 96,
-      "end": 100,
+      "start": 110,
+      "end": 114,
       "name": "test_the_badges_are_written_to_their_branch_and_the_rest_of_it_is_kept: it draws the badges of badge show and writes them to the branch badges",
-      "fingerprint": "6952d9f31279b620"
+      "fingerprint": "fa0f63acaf2ac538"
     }
   ],
   "references": {}

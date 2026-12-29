@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "start": 100,
-      "end": 102,
+      "start": 111,
+      "end": 113,
       "name": "the README's lines: readme holds the units line, and the spec coverage line once the code is named",
       "fingerprint": "8ea06d9451c085e6"
     }
@@ -16,7 +16,7 @@
       "start": 166,
       "end": 176,
       "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: readme holds the units line, and the spec coverage line once the code is named; test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: setup changes no README",
-      "fingerprint": "251bd00a51a2065f"
+      "fingerprint": "81a8f54587b1fb26"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",

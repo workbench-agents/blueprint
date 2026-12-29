@@ -1,8 +1,8 @@
 {
   "id": "D007",
   "title": "What it needs and does not find is refused, before it writes",
-  "statement": "With no pin, no origin on GitHub, or no default branch known to the clone, setup is refused as `not_allowed_now`, the hint says what to run first, and nothing is written.",
-  "why": "A guessed branch would give a workflow that never runs, with no word of it. Delegated (U4).",
+  "statement": "With no pin, no origin on github.com, or no default branch known to the clone and plainly named, setup is refused as `not_allowed_now`, the hint says what to do first, and nothing is written.",
+  "why": "A guessed branch, or a name YAML or GitHub reads as a pattern, would give a workflow that never runs, with no word of it. Delegated (U4).",
   "topic": "interface",
   "section": "failure"
 }
