@@ -71,8 +71,8 @@ def link_fix(short_name: str, number: str) -> str:
     # A unit with no code yet needs no file, and has no anchor to send (links:C001).
     return (
         f"`blueprint unit link {short_name} --unit {number}` writes it anew when the unit has code: send the "
-        f"unit's anchors and proofs, as far as `content` still shows them, or as the code and its tests "
-        f"are now. With no code yet, it needs no links file: tell the user to remove {relative(number)}."
+        f"unit's anchors and proofs without `fingerprint`, as far as `content` still shows them, or as the code "
+        f"and its tests are now. With no code yet, it needs no links file: tell the user to remove {relative(number)}."
     )
 
 

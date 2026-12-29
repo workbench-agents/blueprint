@@ -1,7 +1,7 @@
 {
   "id": "D004",
   "title": "A damaged outline is replaced without a comparison",
-  "statement": "While the old `outline.json` is damaged, `outline revise` checks the new one against the types alone, and a damaged unit holds no place. `record validate` then reports each unit whose place is gone.",
+  "statement": "While the old `outline.json` is damaged, `outline revise` checks the new one against the types alone, and a damaged unit holds no place. `record validate` then reports each sound unit whose place is gone, and the repair of a damaged one is refused until its place is right.",
   "why": "There is no old outline to compare with, and nothing is lost: the unit keeps its place in its file. Delegated (U4).",
   "of": "D003"
 }

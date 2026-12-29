@@ -56,7 +56,7 @@ def unit_file_issues(units: Units, short_name: str) -> list[Issue]:
             unit=number,
             kind=IssueKind.UNIT_FILE,
             problem=faulty.problems,
-            fix=revise_fix(short_name, number),
+            fix=revise_fix(short_name, number, faulty),
             damaged=faulty,
         )
         for number, faulty in units.faulty.items()

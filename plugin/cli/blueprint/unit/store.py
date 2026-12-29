@@ -16,11 +16,16 @@ class Faulty:
     content: object
 
 
-def revise_fix(short_name: str, number: str) -> str:
-    return (
-        f"Send all the fields of {number}, corrected from what `content` holds, to "
-        f"`blueprint unit revise {short_name} --unit {number}`."
-    )
+def revise_fix(short_name: str, number: str, held: Faulty) -> str:
+    send = f"to `blueprint unit revise {short_name} --unit {number}`"
+    named = held.content.get("id") if isinstance(held.content, dict) else None
+    if isinstance(named, str) and UNIT_NUMBER.fullmatch(named) and named != number:
+        # Repaired from what the file holds, one unit would become a copy of the other.
+        return (
+            f"Its file holds {named}, so do not send what `content` holds: take the text of {number} from git, and "
+            f"send all its fields but `id` {send}."
+        )
+    return f"Send all the fields of {number} but `id`, corrected from what `content` holds, {send}."
 
 
 @dataclass(frozen=True)
@@ -81,9 +86,7 @@ def read_unit(path: Path) -> UnitFile | Faulty:
     except ValidationError as error:
         return Faulty(field_errors(error), as_far_as_read(data))
     if unit.id != path.stem:
-        # Revised with what the file holds, one unit would become a copy of the other.
-        told = f"id: {unit.id} is not {path.stem}, the unit its file name says; take the text of {path.stem} from git"
-        return Faulty(told, unit.stored())
+        return Faulty(f"id: {unit.id} is not {path.stem}, the unit its file name says", unit.stored())
     return unit
 
 

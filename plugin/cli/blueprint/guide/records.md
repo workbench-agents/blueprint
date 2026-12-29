@@ -67,6 +67,6 @@ When a hint says a file has to be repaired by hand, tell the user and leave the 
 A file of a record is damaged when it no longer fits what Blueprint takes, as after a length limit was lowered or a merge went wrong. A command that needs it fails and names it. A healthy unit can still be read with `--unit`.
 
 1. Run `blueprint record validate <record>`. Each damaged file is an issue with `damaged: true`: `problem` says what is wrong, `content` holds what is in the file, as text when it is not JSON, and `fix` names the command that replaces it.
-2. Repair them in the order of the list: the outline, then the units, then the links files. Send each one whole, corrected, through the command its `fix` names. Other damaged files do not stop it.
+2. Repair them in the order of the list: the outline, then the units, then the links files. Send each one whole, corrected, through the command its `fix` names. Other damaged units do not stop it.
 3. Keep what the text says. When a text has to be shortened, cut words, not meaning; when the meaning cannot be told from `content`, look in git for the file as it was, and ask the user if that does not settle it.
-4. Validate again until the record is valid, then run the command that failed.
+4. Validate again until no issue is marked `damaged`, then run the command that failed. A links file of a unit with no code yet is the one a command cannot replace: ask the user to remove it.

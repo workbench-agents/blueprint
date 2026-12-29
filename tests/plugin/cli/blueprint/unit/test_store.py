@@ -48,7 +48,7 @@ def test_a_unit_file_holds_its_id_and_its_written_fields(repo, cli):
         (json.dumps({"id": "D001"} | UNIT | {"of": "D009", "topic": "data"}), "topic:"),
         (
             json.dumps({"id": "D002"} | UNIT),
-            "id: D002 is not D001, the unit its file name says; take the text of D001 from git",
+            "id: D002 is not D001, the unit its file name says",
         ),
         (json.dumps({"id": "C001"} | UNIT), "id: C001 is not D001"),
     ],
@@ -91,7 +91,7 @@ def test_a_damaged_unit_comes_with_what_its_file_holds_and_how_to_repair_it(repo
     # A file that holds null still says what it holds.
     assert [issue["content"] for issue in found] == [long, "<<<<<<< not json", None]
     for issue, number in zip(found, ("D001", "D002", "D003"), strict=True):
-        assert issue["fix"].startswith(f"Send all the fields of {number}, corrected from what `content` holds")
+        assert issue["fix"].startswith(f"Send all the fields of {number} but `id`, corrected from what `content` holds")
         assert f"`blueprint unit revise auth --unit {number}`" in issue["fix"]
     # Nothing is written: the wrapper is only in the reply.
     assert unit_file(repo, "D002").read_text() == "<<<<<<< not json"
@@ -120,3 +120,13 @@ def test_a_damaged_file_with_a_number_a_reply_cannot_hold_comes_back_as_its_text
     edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
     unit_file(repo, "D001").write_text(text)
     assert [issue["content"] for issue in damaged(cli)] == [text]
+
+
+@pytest.mark.parametrize("changes", [{}, {"title": "x" * 100}])
+def test_a_unit_whose_file_holds_another_unit_is_repaired_from_git_and_not_from_its_content(repo, cli, changes):
+    cli("tree", "init", stdin=AUTH)
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    add_unit(repo, "D001", id="D002", **changes)
+    [issue] = damaged(cli)
+    assert "take the text of D001 from git" in issue["fix"]
+    assert "do not send what `content` holds" in issue["fix"]
