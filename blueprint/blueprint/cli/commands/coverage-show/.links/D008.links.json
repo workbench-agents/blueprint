@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "8211961fb000d491",
   "anchors": [
     {
@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
-      "start": 151,
-      "end": 153,
+      "start": 152,
+      "end": 154,
       "name": "test_an_entry_that_matches_no_file_is_refused_and_named: an entry of code or tests with no file is not_found and named; leave_out may match nothing",
       "fingerprint": "20932b6dbd3802f1"
     }

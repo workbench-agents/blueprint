@@ -29,6 +29,13 @@ def add(repo: Path, file: str, content: str | bytes) -> None:
     git(repo, "add", file)
 
 
+def link(cli, **places: list[tuple[str, int, int]]) -> None:
+    # A second unit, auth:D002, linked to the lines given.
+    sent = {kind: [dict(zip(("file", "start", "end"), place)) for place in of] for kind, of in places.items()}
+    code, reply = cli("unit", "link", "auth", "--unit", "D002", stdin=sent)
+    assert code == 0, reply
+
+
 def show(cli) -> dict:
     code, reply = cli("coverage", "show")
     assert code == 0, reply
@@ -47,33 +54,49 @@ def refused(cli, error: str) -> dict:
 
 def test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file(linked, cli):
     reply = show(cli)
-    assert reply["code"] == {
-        "share": 40,
-        "covered": 2,
-        "lines": 5,
-        "files": [{"file": "src/login.py", "share": 40, "covered": 2, "lines": 5}],
+    assert {field: value for field, value in reply.items() if field not in {"status", "next"}} == {
+        "code": {
+            "share": 40,
+            "covered": 2,
+            "lines": 5,
+            "files": [{"file": "src/login.py", "share": 40, "covered": 2, "lines": 5}],
+        },
+        "tests": {
+            "share": 100,
+            "covered": 2,
+            "lines": 2,
+            "files": [{"file": "tests/test_login.py", "share": 100, "covered": 2, "lines": 2}],
+        },
+        "outside": [],
     }
-    assert reply["tests"] == {
-        "share": 100,
-        "covered": 2,
-        "lines": 2,
-        "files": [{"file": "tests/test_login.py", "share": 100, "covered": 2, "lines": 2}],
-    }
-    assert reply["outside"] == []
+
+
+def test_a_proof_covers_no_code_and_an_anchor_no_test(linked, cli):
+    add(linked, "src/selftest.py", "t = 1\n")
+    add(linked, "tests/helper.py", "h = 1\n")
+    link(cli, anchors=[("tests/helper.py", 1, 1)], proofs=[("src/selftest.py", 1, 1)])
+    reply = show(cli)
+    assert files(reply["code"])["src/selftest.py"] == (0, 1)
+    assert files(reply["tests"])["tests/helper.py"] == (0, 1)
 
 
 def test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first(linked, cli):
-    add(linked, "src/zbig.py", "x = 1\n" * 9)
-    add(linked, "src/small.py", "# a comment counts\n")
-    reply = show(cli)
-    assert (reply["code"]["covered"], reply["code"]["lines"]) == (2, 15)
-    assert reply["code"]["share"] == 13  # 13.3, rounded down
-    assert [row["file"] for row in reply["code"]["files"]] == ["src/zbig.py", "src/login.py", "src/small.py"]
+    add(linked, "src/none.py", "x = 1\n" * 10)
+    add(linked, "src/most.py", "".join(f"x{number} = 1\n" for number in range(20)))
+    add(linked, "src/small.py", "# a comment counts, a line of spaces does not\n \t\nx = 1\n")
+    link(cli, anchors=[("src/most.py", 1, 19)])
+    code = show(cli)["code"]
+    assert list(files(code).items()) == [
+        ("src/none.py", (0, 10)),
+        ("src/login.py", (2, 5)),
+        ("src/small.py", (0, 2)),
+        ("src/most.py", (19, 20)),
+    ]
+    assert (code["covered"], code["lines"], code["share"]) == (21, 37, 56)  # 56.8, rounded down
 
 
 def test_a_line_two_units_are_linked_to_counts_once(linked, cli):
-    link = {"anchors": [{"file": "src/login.py", "start": 4, "end": 8}]}
-    assert cli("unit", "link", "auth", "--unit", "D002", stdin=link)[0] == 0
+    link(cli, anchors=[("src/login.py", 4, 8)])
     assert files(show(cli)["code"]) == {"src/login.py": (3, 5)}
 
 
@@ -99,11 +122,13 @@ def test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out(lin
 
 
 def test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not(linked, cli):
+    add(linked, "tools/run.sh", "run\n")
+    link(cli, anchors=[("tools/run.sh", 1, 1)])
     name(linked, 'code = ["src"]\n')
     reply = show(cli)
     assert reply["tests"] is None
-    assert reply["outside"] == ["tests/test_login.py"]
-    name(linked, 'code = ["src"]\nleave_out = ["tests"]\n')
+    assert reply["outside"] == ["tests/test_login.py", "tools/run.sh"]
+    name(linked, 'code = ["src"]\nleave_out = ["tests", "tools"]\n')
     assert show(cli)["outside"] == []
 
 
@@ -131,6 +156,7 @@ def test_a_repository_that_does_not_name_its_code_is_told_how(linked, cli, text)
     assert str(path) in reply["message"]
     assert "[blueprint.coverage]" in reply["hint"]
     assert reply["hint"].index("`blueprint repo setup` first") < reply["hint"].index("[blueprint.coverage]")
+    assert 'code = ["src"]' in reply["hint"]
 
 
 @pytest.mark.parametrize(

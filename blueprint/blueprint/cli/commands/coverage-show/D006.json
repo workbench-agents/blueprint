@@ -1,7 +1,7 @@
 {
   "id": "D006",
   "title": "The files with the most uncovered lines come first",
-  "statement": "Each share has its files, one with no covered line too, sorted by how many of their lines are not covered. `outside` lists the linked files that are neither named nor left out.",
+  "statement": "Each share has its files that have a line that counts, one with no covered line too, sorted by how many of their lines are not covered, most first. `outside` lists the files that units not stale are linked to and that are neither named nor left out.",
   "why": "The largest gaps are what a reader looks for. A new folder that nobody named would be missed without a word; a unit linked to it shows it. Delegated (U4).",
   "topic": "interface",
   "section": "output"
