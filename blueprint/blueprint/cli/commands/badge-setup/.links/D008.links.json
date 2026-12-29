@@ -1,0 +1,65 @@
+{
+  "state": "implemented",
+  "wording": "2a45aaf410959446",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/badge/workflow.yml",
+      "start": 18,
+      "end": 18,
+      "name": "draw may fail: its failure fails no check",
+      "fingerprint": "e8d5e5ac88ef40ab"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/workflow.yml",
+      "start": 33,
+      "end": 33,
+      "name": "stop at a refusal: a count that is refused or gives no units badge leaves the pictures",
+      "fingerprint": "5b3cdfe191045ed4"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/workflow.yml",
+      "start": 42,
+      "end": 43,
+      "name": "write may fail: its failure fails no check",
+      "fingerprint": "61308c04ed87417c"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/workflow.yml",
+      "start": 55,
+      "end": 55,
+      "name": "stop with no units badge: a count that is refused or gives no units badge leaves the pictures",
+      "fingerprint": "5e51e92864d8d41c"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/workflow.yml",
+      "start": 60,
+      "end": 62,
+      "name": "only the tip writes: a run on a commit no longer the newest writes nothing",
+      "fingerprint": "5dbb5f140ea81df4"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "start": 58,
+      "end": 60,
+      "name": "test_a_count_that_is_refused_hands_over_no_badge: a count that is refused or gives no units badge leaves the pictures",
+      "fingerprint": "19d983e3adb40102"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "start": 108,
+      "end": 111,
+      "name": "test_with_no_units_badge_the_ones_there_stay: a count that is refused or gives no units badge leaves the pictures",
+      "fingerprint": "7ba37af00bfb4f81"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "start": 114,
+      "end": 115,
+      "name": "test_a_commit_that_is_no_longer_the_tip_writes_nothing: a run on a commit no longer the newest writes nothing",
+      "fingerprint": "bcf0a3e8a5dfbbf4"
+    }
+  ],
+  "references": {}
+}

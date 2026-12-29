@@ -1,0 +1,58 @@
+{
+  "state": "implemented",
+  "wording": "9705a0376b4244fe",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "start": 18,
+      "end": 18,
+      "name": "SETUP: it takes no argument",
+      "fingerprint": "3b13f7bfae901b5e"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "start": 58,
+      "end": 67,
+      "name": "on_github: it reads the pin, the coverage table, the address of origin and its default branch",
+      "fingerprint": "ef722d5cdde8a6c8"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "start": 70,
+      "end": 78,
+      "name": "default_branch: it reads the pin, the coverage table, the address of origin and its default branch",
+      "fingerprint": "c0cddcaf1cca6135"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "start": 81,
+      "end": 103,
+      "name": "setup: it reads the pin, the coverage table, the address of origin and its default branch",
+      "fingerprint": "027b8bff07ee92c6"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "start": 166,
+      "end": 176,
+      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: it reads the pin, the coverage table, the address of origin and its default branch",
+      "fingerprint": "251bd00a51a2065f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "start": 208,
+      "end": 210,
+      "name": "test_any_address_of_a_repository_on_github_is_read: it reads the pin, the coverage table, the address of origin and its default branch",
+      "fingerprint": "b296ab24dc8de348"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "start": 236,
+      "end": 238,
+      "name": "test_setup_refuses_an_extra_argument: it takes no argument",
+      "fingerprint": "4dc51e32c4dbd427"
+    }
+  ],
+  "references": {}
+}

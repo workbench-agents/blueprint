@@ -1,0 +1,8 @@
+{
+  "id": "D003",
+  "title": "The job that writes runs no code of the repository",
+  "statement": "One job draws the badges with no token that can write. Another, which may write, takes the pictures as text, checks nothing out and runs neither Blueprint nor code of the repository.",
+  "why": "What draws them fetches Blueprint and its dependencies, and none of that should hold a token that can push. The user agreed to keep the split (#332).",
+  "topic": "interface",
+  "section": "output"
+}

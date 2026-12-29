@@ -1,0 +1,7 @@
+{
+  "id": "D001",
+  "title": "badge setup gives a repository the workflow that keeps its badges",
+  "statement": "`blueprint badge setup` writes one GitHub workflow into the repository. On each commit to the default branch it draws the badges of badge show and writes them to the branch `badges`, which the README shows them from.",
+  "why": "A badge is only as good as its last count, and merges happen with no session open. On a branch of their own the pictures add no commit to the default one, and they show in a private repository to who may read it (the user's decisions, #332).",
+  "topic": "purpose"
+}

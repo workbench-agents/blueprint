@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "start": 31,
-      "end": 39,
+      "start": 40,
+      "end": 48,
       "name": "spec: the shares of coverage show and the picture, always blue; spec: null while the table is not there, and no tests when none are named",
-      "fingerprint": "6313f83c3fd7c695"
+      "fingerprint": "5ea23a1c4d7c2920"
     },
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 75,
-      "end": 88,
+      "start": 76,
+      "end": 89,
       "name": "test_the_spec_badge_is_there_once_the_repository_names_its_code: the shares of coverage show and the picture, always blue; test_the_spec_badge_is_there_once_the_repository_names_its_code: null while the table is not there, and no tests when none are named",
       "fingerprint": "1d2b64b639484840"
     }
