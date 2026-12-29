@@ -11,10 +11,10 @@
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "start": 81,
-      "end": 103,
+      "start": 92,
+      "end": 114,
       "name": "setup: a file with the mark is put as this release writes it; one that is so already is not written; setup: a file without the mark is kept, and own is true",
-      "fingerprint": "027b8bff07ee92c6"
+      "fingerprint": "b5f6d8df80df5dea"
     }
   ],
   "proofs": [
@@ -30,7 +30,7 @@
       "start": 195,
       "end": 201,
       "name": "test_a_workflow_without_the_mark_is_the_repositorys_own_and_kept: a file without the mark is kept, and own is true",
-      "fingerprint": "dfddc073bb89a1ba"
+      "fingerprint": "b78b0ea07703b9ce"
     }
   ],
   "references": {}

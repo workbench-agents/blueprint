@@ -168,7 +168,7 @@ def test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_l
     assert setup(cli) == {"file": str(path), "written": True, "own": False, "readme": [UNITS_LINE]}
     text = path.read_text()
     assert text.startswith("# Blueprint wrote this file")
-    assert "branches: [trunk]" in text
+    assert "branches: ['trunk']" in text
     assert "@branch@" not in text
     assert git(hosted, "status", "--short", "--untracked-files=all").splitlines() == [
         f"?? {WORKFLOW}",
@@ -195,10 +195,10 @@ def test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back(host
 def test_a_workflow_without_the_mark_is_the_repositorys_own_and_kept(hosted, cli):
     path = hosted / WORKFLOW
     path.parent.mkdir(parents=True)
-    path.write_text("name: mine\n")
+    path.write_bytes(b"name: \xe9\n")
     reply = setup(cli)
     assert (reply["written"], reply["own"], reply["readme"]) == (False, True, [UNITS_LINE])
-    assert path.read_text() == "name: mine\n"
+    assert path.read_bytes() == b"name: \xe9\n"
 
 
 @pytest.mark.parametrize(
@@ -213,8 +213,11 @@ def test_any_address_of_a_repository_on_github_is_read(hosted, cli, url):
 @pytest.mark.parametrize(
     ("change", "hint"),
     [
-        (["remote", "remove", "origin"], "push the repository there first"),
-        (["remote", "set-url", "origin", "https://gitlab.com/acme/billing"], "push the repository there first"),
+        (["remote", "remove", "origin"], "Push the repository to GitHub first"),
+        (["remote", "set-url", "origin", "https://gitlab.com/acme/billing"], "Push the repository to GitHub first"),
+        (["remote", "set-url", "origin", "https://notgithub.com/acme/billing"], "Push the repository to GitHub first"),
+        (["remote", "set-url", "origin", "git@work:acme/billing.git"], "give origin its github.com address"),
+        (["symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/a;$(id)"], "letters, digits"),
         (["symbolic-ref", "--delete", "refs/remotes/origin/HEAD"], "git remote set-head origin --auto"),
     ],
 )
@@ -231,6 +234,12 @@ def test_a_repository_that_pins_no_release_is_refused(hosted, cli):
     code, reply = cli("badge", "setup")
     assert (code, reply["error"]) == (1, "not_allowed_now")
     assert "blueprint repo setup" in reply["hint"]
+    assert not (hosted / WORKFLOW).exists()
+
+
+def test_a_password_in_the_address_of_origin_is_not_repeated(hosted, cli):
+    git(hosted, "remote", "set-url", "origin", "https://ann:s3cret@gitlab.com/acme/billing")
+    assert "s3cret" not in json.dumps(cli("badge", "setup")[1])
 
 
 def test_setup_refuses_an_extra_argument(hosted, cli):

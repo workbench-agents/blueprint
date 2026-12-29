@@ -20,7 +20,8 @@ WORKFLOW = Path(".github/workflows/blueprint-badges.yml")
 TEMPLATE = Path(__file__).with_name("workflow.yml")
 # The start of the template's first line. Without it, the file is the repository's own.
 MARK = "# Blueprint wrote this file"
-ON_GITHUB = re.compile(r"github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?/?$")
+PLAIN_BRANCH = re.compile(r"[\w./-]+", re.ASCII)
+ON_GITHUB = re.compile(r"(?:^|[/@])github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?/?$")
 
 
 def units(found: Report) -> dict[str, object]:
@@ -61,21 +62,31 @@ def on_github(root: Path) -> str:
     if found is None:
         raise RefusalError(
             ErrorCode.NOT_ALLOWED_NOW,
-            f"The remote origin is not a repository on GitHub: {url or 'there is none'}.",
-            "The badges are drawn by GitHub Actions and kept on a branch there: push the repository there first.",
+            "The address of the remote origin is not one on github.com, or there is no origin.",
+            "The badges are drawn by GitHub Actions and kept on a branch there. Push the repository to GitHub first; "
+            "when it is there and origin names it another way, such as by a host alias of ssh, give origin its "
+            "github.com address.",
         )
     return found[1]
 
 
 def default_branch(root: Path) -> str:
-    head = repo.git(root, "symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD", allowed=(0, 1))
+    answer = repo.git(root, "symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD", allowed=(0, 1))
+    head = answer.decode().strip().removeprefix("origin/")
     if not head:
         raise RefusalError(
             ErrorCode.NOT_ALLOWED_NOW,
             "This clone does not know the default branch of origin, whose commits the badges follow.",
             "Run `git remote set-head origin --auto`, then this command again.",
         )
-    return head.decode().strip().removeprefix("origin/")
+    if not PLAIN_BRANCH.fullmatch(head):
+        # The name goes into the workflow, where YAML and GitHub's patterns give other characters a meaning.
+        raise RefusalError(
+            ErrorCode.NOT_ALLOWED_NOW,
+            f"The default branch, {head!r}, has a character the workflow cannot take.",
+            "Tell the user: the badges need a default branch named with letters, digits and . _ / - alone.",
+        )
+    return head
 
 
 def setup(args: list[str]) -> dict[str, object]:
@@ -91,9 +102,9 @@ def setup(args: list[str]) -> dict[str, object]:
         address = f"https://github.com/{on_github(root)}/raw/badges"
         text = TEMPLATE.read_text(encoding="utf-8").replace("@branch@", default_branch(root))
         path = root / WORKFLOW
-        held = path.read_text(encoding="utf-8") if path.exists() else None
-        own = held is not None and not held.startswith(MARK)
-        written = not own and held != text
+        held = path.read_bytes() if path.exists() else None
+        own = held is not None and not held.startswith(MARK.encode())
+        written = not own and held != text.encode()
         if written:
             path.parent.mkdir(parents=True, exist_ok=True)
             repo.write_text(path, text)

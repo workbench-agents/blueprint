@@ -5,7 +5,7 @@ name: Blueprint badges
 
 on:
   push:
-    branches: [main]
+    branches: ['main']
 
 permissions:
   contents: read
@@ -23,6 +23,8 @@ jobs:
           persist-credentials: false
           fetch-depth: 0  # where code that moved to another file went is read from the history
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: false  # nothing here is worth a cache, and a repo may hold no file to key one by
       - id: badges
         run: |
           # The CLI in this checkout, the code under review, and not the release .workbench.toml pins.
@@ -55,8 +57,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           # Only the tip of the branch writes, so a late or rerun run of an older commit cannot replace a newer number.
-          tip=$(git ls-remote "$url" refs/heads/main | cut -f1)
-          if [ "$tip" != "$GITHUB_SHA" ]; then echo "$GITHUB_SHA is not the tip of main ($tip); badges left as they are."; exit 0; fi
+          tip=$(git ls-remote "$url" "$GITHUB_REF" | cut -f1)
+          if [ "$tip" != "$GITHUB_SHA" ]; then echo "$GITHUB_SHA is not the tip of $GITHUB_REF_NAME ($tip); badges left as they are."; exit 0; fi
           # The first run finds no branch and starts it; a fetch that fails otherwise ends in a refused push.
           if git fetch -q --depth=1 "$url" badges; then git reset -q --hard FETCH_HEAD; fi
           for name in units spec; do
