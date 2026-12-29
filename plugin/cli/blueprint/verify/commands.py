@@ -21,7 +21,10 @@ SHOW = Usage(
     positional_optional=True,
     lists=frozenset({"unit"}),
 )
-JUDGE = Usage("blueprint verify judge, with the judgement of each unit as JSON on standard input")
+JUDGE = Usage(
+    "blueprint verify judge [--from <file>], with the judgement of each unit as JSON in the file, or on standard input",
+    singles=frozenset({"from"}),
+)
 COLUMNS = ("Unit", "Verdict", "What is missing or wrong")
 
 
@@ -120,8 +123,8 @@ def check(found: Report, judged: list[Verification]) -> None:
 
 
 def judge(args: list[str]) -> dict[str, object] | Partial:
-    parse(args, JUDGE)
-    judged = read_model(Verifications, SCHEMA.text, "Nothing was recorded.").units
+    file = parse(args, JUDGE).singles.get("from")
+    judged = read_model(Verifications, SCHEMA.text, "Nothing was recorded.", file=file).units
     root = repo.repo_root()
     with repo.file_errors_refused(), ExitStack() as locks:
         folders = batch.folders_of(root, {one.record for one in judged}, "Nothing was recorded.")
@@ -193,7 +196,7 @@ COMMANDS = [
     Command(
         "verify",
         "judge",
-        "Give the link of each unit judged on standard input its verdict, and record the proven ones as verified.",
+        "Give the link of each judged unit its verdict, and record the proven ones as verified.",
         judge,
     ),
 ]

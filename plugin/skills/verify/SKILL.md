@@ -1,7 +1,7 @@
 ---
 name: verify
 description: Check that the links of a repository's Blueprint units are right - that the linked code carries each claim and that the linked tests would fail if it broke - and record the proven units as verified. It judges in a fresh context, apart from the session that made the links. Use it after units were linked, when the user asks to verify units or links, or to find decisions no test holds.
-allowed-tools: Bash(blueprint *) Read Grep Glob
+allowed-tools: Bash(blueprint *) Read Grep Glob Write
 context: fork
 background: false
 ---
@@ -10,7 +10,7 @@ background: false
 
 A unit is one decision of a record. Someone linked it to the lines that carry it out (anchors) and to the tests that prove it (proofs). You judge that link and nothing else: whether the anchors carry what the unit says, and whether the proofs would catch it breaking. Assume the link is wrong until the text of the code and the test shows it is right.
 
-You judge; the `blueprint` command does the rest: it gives the unit with the text of each place, holds the form, gives the verdict and records it. Change no file, link nothing, reword nothing, and run no test.
+You judge; the `blueprint` command does the rest: it gives the unit with the text of each place, holds the form, gives the verdict and records it. Change no file of the repository, link nothing, reword nothing, and run no test.
 
 What to verify: $ARGUMENTS
 
@@ -24,7 +24,8 @@ What to verify: $ARGUMENTS
 
 1. **Split** the title and the statement into claims: each thing that can be true or false by itself. "Only", "never", "every", "without" and a list that reads as complete are claims too. Do it from the unit, before you look at the places.
 2. **For each claim, find the anchor that carries it.** Read the lines. A heading, a name, a comment or a call to the code that does it is not the code that does it. When the lines call something, open that and see. A claim of something absent needs no anchor.
-3. **For each claim, look for a proof.** Make up the smallest change to the code that makes the claim false: a condition dropped, a value changed, a case left out. Then follow the test, line by line, with that change in place. Does an assertion fail? Write down the change; if you cannot name one, the test proves nothing of this claim. It proves nothing when:
+   For a claim about all cases ("every", "only", "always", "never", "means"), look for the case that breaks it: list what the claim covers with a search, such as every command that writes or every caller, and read each. One is enough to break the claim, though every anchor looks right.
+3. **For each claim, look for a proof.** Make up changes to the code that make the claim false: a condition dropped, a value changed, a case left out, an output added. Take the one the test is likeliest to miss, not the one it is likeliest to catch, and follow the test, line by line, with that change in place. Does an assertion fail? Only then is it a proof. If a plain way to break the claim leaves every test green, the claim is not proven, whatever else the tests catch. A test proves nothing when:
    - the test puts a stand-in where the changed code is, or never reaches it;
    - it asserts something that stays true, such as an exit status that the broken case also gives;
    - it checks one case of a claim about all of them, or that a thing happens when the claim is that nothing else does;
@@ -38,7 +39,7 @@ Read beyond the places as far as a claim needs it: what a test helper does, what
 
 ## 3. Send the judgement
 
-Run `blueprint verify judge` with the JSON on standard input, several units in one call. When it refuses, do what its hint says.
+Write the JSON to a temporary file outside the repository, all the units of the batch in it, and run `blueprint verify judge --from /full/path/judgement.json`. When it refuses, do what its hint says.
 
 ## 4. Report
 

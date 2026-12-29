@@ -24,9 +24,10 @@ from blueprint.unit import batch, linking, store
 
 SCHEMA = Usage("blueprint sync schema")
 JUDGE = Usage(
-    "blueprint sync judge [--approved <short_name>:<number>]..., with the judgement of each unit as JSON on standard "
-    "input",
+    "blueprint sync judge [--approved <short_name>:<number>]... [--from <file>], with the judgement of each unit as "
+    "JSON in the file, or on standard input",
     lists=frozenset({"approved"}),
+    singles=frozenset({"from"}),
 )
 COLUMNS = ("Unit", "Verdict", "Sure", "Impact", "Reason", "What happens")
 
@@ -147,8 +148,9 @@ def to_decide(judged: list[Judgement], actions: dict[str, Action]) -> list[str]:
 
 
 def judge(args: list[str]) -> dict[str, object] | Partial:
-    approved = parse(args, JUDGE).lists["approved"]
-    judged = read_model(Judgements, SCHEMA.text, "Nothing was linked.").units
+    parsed = parse(args, JUDGE)
+    approved = parsed.lists["approved"]
+    judged = read_model(Judgements, SCHEMA.text, "Nothing was linked.", file=parsed.singles.get("from")).units
     check_approved(judged, approved)
     root = repo.repo_root()
     with repo.file_errors_refused(), ExitStack() as locks:
@@ -176,8 +178,7 @@ COMMANDS = [
     Command(
         "sync",
         "judge",
-        "Give each unit judged on standard input its verdict, link the ones in step that may be, and return the table "
-        "of the report.",
+        "Give each judged unit its verdict, link the ones in step that may be, and return the table of the report.",
         judge,
     ),
 ]

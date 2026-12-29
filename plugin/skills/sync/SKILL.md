@@ -40,7 +40,7 @@ New wording says what was decided, never how the code does it, and changes as li
 
 ## 3. Send the judgement
 
-Write the JSON to a temporary file, one or more units in it, and run `blueprint sync judge < /full/path/judgement.json`. The reply gives each unit its verdict, its impact and what happens next. Units in step are linked, unless the reply says that the user is asked first.
+Write the JSON to a temporary file, one or more units in it, and run `blueprint sync judge --from /full/path/judgement.json`. The reply gives each unit its verdict, its impact and what happens next. Units in step are linked, unless the reply says that the user is asked first.
 
 Did what you read settle something that no unit records, such as a new rule in the change, or break a unit you were not asked about? Name it to the user with its lines. Do not write a unit: only the user knows why it was decided.
 

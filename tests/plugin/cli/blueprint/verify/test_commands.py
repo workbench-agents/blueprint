@@ -110,6 +110,13 @@ def test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat
     assert (unit["verdict"], unit["written"]) == ("verified", False)
 
 
+def test_the_judgement_can_be_in_a_file(linked, cli, tmp_path):
+    file = tmp_path / "judgement.json"
+    file.write_text(json.dumps({"units": [judged(cli)]}))
+    code, reply = cli("verify", "judge", "--from", str(file))
+    assert (code, reply["units"][0]["verdict"]) == (0, "verified")
+
+
 def test_a_unit_with_a_claim_no_test_proves_stays_implemented(linked, cli):
     # Its test is used by the other claim, so the link is right.
     reply = judge(cli, judged(cli, PROVEN, UNPROVEN | {"claim": "never logs"}))

@@ -58,6 +58,13 @@ def test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claim
     assert judge(cli, judged())["units"][0]["written"] is False
 
 
+def test_the_judgement_can_be_in_a_file(linked, cli, tmp_path):
+    file = tmp_path / "judgement.json"
+    file.write_text(json.dumps({"units": [judged()]}))
+    code, reply = cli("sync", "judge", "--from", str(file))
+    assert (code, reply["units"][0]["written"]) == (0, True)
+
+
 def test_each_claim_with_no_proof_or_no_anchor_is_named(linked, cli):
     absent = {"claim": "nothing is logged", "mark": "holds"}
     bare = {"claim": "login checks", "mark": "holds", "anchors": [ANCHOR]}
