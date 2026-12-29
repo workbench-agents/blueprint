@@ -1,0 +1,8 @@
+{
+  "id": "D003.01",
+  "title": "Only a linked unit that is not stale is shown or judged",
+  "statement": "The units that wait are those implemented and not stale. `verify show` and `verify judge` refuse one that is planned or stale, and say that sync comes first.",
+  "why": "A stale unit's link says nothing of the code as it is now, and sync links it again anyway. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

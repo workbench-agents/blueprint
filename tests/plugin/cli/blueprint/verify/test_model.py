@@ -14,8 +14,8 @@ def sent(*claims: dict, **fields: object) -> dict:
 @pytest.mark.parametrize(
     ("units", "problem"),
     [
-        ([sent(PROVEN | {"proofs": []})], "proofs are for a claim that is proven, one at least"),
-        ([sent(PROVEN | {"mark": "unproven", "note": "n"})], "proofs are for a claim that is proven"),
+        ([sent(PROVEN | {"proofs": []})], "a claim that is proven has a proof"),
+        ([sent(PROVEN | {"mark": "not_code", "anchors": [], "note": "n"})], "not_code has no proofs"),
         ([sent({"claim": "x", "mark": "unproven"})], "a claim that is unproven needs a note"),
         ([sent({"claim": "x", "mark": "unanchored", "anchors": ["A1"], "note": "n"})], "unanchored has no anchors"),
         ([sent({"claim": "x", "mark": "not_code", "anchors": ["A1"], "note": "n"})], "not_code has no anchors"),

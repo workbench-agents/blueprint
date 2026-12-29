@@ -1,7 +1,7 @@
 {
   "id": "D030.01",
-  "title": "Linking a unit, stale or not, marks it implemented",
-  "statement": "`unit link` marks a unit implemented, also when it returns a stale unit to its code. Only a verifier, a separate agent not yet built, can mark a unit verified, and the CLI records nothing for it until then.",
-  "why": "Linking says where the code is, not that its proofs test the claim; that takes a second judgement ([[blueprint:D026]]). The user's decision.",
+  "title": "Linking marks a unit implemented, and only a verifier marks it verified",
+  "statement": "`unit link` and `sync judge` mark a unit implemented, also when they return a stale unit to its code. One that was verified stays so when it is linked to the same code and tests for the same wording. Only `verify judge` marks a unit verified ([[verify-judge:D008]]).",
+  "why": "Linking says where the code is, not that its proofs test the claim; that takes a second judgement ([[blueprint:D026]]). The user's decision; that the same link keeps the state was delegated (U4).",
   "topic": "interface"
 }

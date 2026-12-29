@@ -1,0 +1,7 @@
+{
+  "id": "D007.01",
+  "title": "A proof is judged by the break it is likeliest to miss",
+  "statement": "For each claim, verify makes up changes to the code that make it false, takes the one the test is likeliest to miss, and follows the test with it. The claim is proven only when an assertion fails.",
+  "why": "The first draft took a break the test was sure to catch, and passed a crash \"with no traceback\" as proven. Running a traceback into the code showed that no test noticed (#528). Delegated (U4).",
+  "topic": "flow"
+}

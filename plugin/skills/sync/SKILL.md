@@ -44,11 +44,13 @@ Write the JSON to a temporary file, one or more units in it, and run `blueprint 
 
 Did what you read settle something that no unit records, such as a new rule in the change, or break a unit you were not asked about? Name it to the user with its lines. Do not write a unit: only the user knows why it was decided.
 
+**Then have the links verified.** When units were linked, start the skill `blueprint:verify` with their names. It judges the links in a context of its own, without what you know of them: don't tell it what you think. Judge each unit in its `to_fix` again, with what it found, and send that. Do this once: what is still wrong after it goes in the report.
+
 ## 4. Report
 
 1. **What the user has to decide**, one item each, in the order of the reply's `to_decide`: a conflict, with what the unit says, what the code does and where, and both ways out; a unit to revise, with its new wording, and any rule or doc that still says the old thing; a unit not built, with what is missing; a unit in step that waits for their word, and why; the decisions no unit holds.
 2. **The table** of the reply. In a pull request, put it in the description.
-3. **The claims with no proof**, from the reply, and any old link that was wrong. Say whether you ran the proofs. Run them only in an environment that is already set up. Never break code to test a proof, unless in a copy with a throwaway home folder.
+3. **The claims with no proof**, from the verifier's report, or from the reply when it did not run, and any old link that was wrong. Say whether you ran the proofs. Run them only in an environment that is already set up. Never break code to test a proof, unless in a copy with a throwaway home folder.
 
 ## 5. Once the user decided
 

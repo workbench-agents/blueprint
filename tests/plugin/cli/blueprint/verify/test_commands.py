@@ -127,6 +127,11 @@ def test_a_unit_with_a_claim_no_test_proves_stays_implemented(linked, cli):
     assert state(linked) == "implemented"
 
 
+def test_a_proof_that_catches_only_some_ways_the_claim_can_break_is_no_mistake_of_the_link(linked, cli):
+    [unit] = judge(cli, judged(cli, UNPROVEN | {"proofs": PROVEN["proofs"]}))["units"]
+    assert (unit["verdict"], unit["idle"], unit["state"]) == ("unproven", [], "implemented")
+
+
 @pytest.mark.parametrize(
     ("claim", "verdict", "idle"),
     [

@@ -1,0 +1,13 @@
+{
+  "name": "The verify skill",
+  "short_name": "verify",
+  "types": [
+    "skill"
+  ],
+  "schema_version": 1,
+  "next_number": {
+    "D": 9,
+    "C": 1,
+    "R": 3
+  }
+}

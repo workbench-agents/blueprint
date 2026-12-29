@@ -1,7 +1,7 @@
 {
   "id": "D004.01",
-  "title": "The lifecycle has four components: two skills and two agents",
-  "statement": "The components are the skills design and sync and the agents judge and reviewer. Each has a record of its own. The agents sit beside the skills, not under the skill that starts them.",
+  "title": "The lifecycle has five components: three skills and two agents",
+  "statement": "The components are the skills design, sync and verify and the agents judge and reviewer. Each has a record of its own. The agents sit beside the skills, not under the skill that starts them.",
   "why": "Each skill has its own structure and instructions. Each agent is a fresh context with a job of its own, so it is a component, not a part of the skill that starts it.",
   "topic": "components"
 }

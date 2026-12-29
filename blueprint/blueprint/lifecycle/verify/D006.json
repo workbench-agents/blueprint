@@ -1,0 +1,8 @@
+{
+  "id": "D006.01",
+  "title": "Sync starts it for the units it linked, and the user for any",
+  "statement": "Sync starts verify once it has linked units, and judges again each one that comes back wrong, once. The user can start it for any unit, record or the whole tree.",
+  "why": "A link is cheapest to put right while its session still knows the code. One round keeps two agents that disagree from going back and forth: what is still wrong then goes to the user. Delegated (U4).",
+  "topic": "interface",
+  "section": "trigger"
+}

@@ -1,7 +1,7 @@
 {
   "id": "D001.01",
   "title": "The lifecycle takes a design from the user's ask to a record kept true",
-  "statement": "The lifecycle is how a design is worked: two skills, design and sync, and two agents, the judge and the reviewer, that the skills start.",
+  "statement": "The lifecycle is how a design is worked: three skills, design, sync and verify, and two agents, the judge and the reviewer, that the skills start.",
   "why": "A design is judgement, with the user and without. The lifecycle gathers the parts that judge, apart from the CLI that keeps the books.",
   "topic": "purpose"
 }

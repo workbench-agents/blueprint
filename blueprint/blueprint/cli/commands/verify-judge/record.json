@@ -1,0 +1,13 @@
+{
+  "name": "verify show and judge",
+  "short_name": "verify-judge",
+  "types": [
+    "command"
+  ],
+  "schema_version": 1,
+  "next_number": {
+    "D": 11,
+    "C": 1,
+    "R": 1
+  }
+}

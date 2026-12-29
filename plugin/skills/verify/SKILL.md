@@ -25,13 +25,14 @@ What to verify: $ARGUMENTS
 1. **Split** the title and the statement into claims: each thing that can be true or false by itself. "Only", "never", "every", "without" and a list that reads as complete are claims too. Do it from the unit, before you look at the places.
 2. **For each claim, find the anchor that carries it.** Read the lines. A heading, a name, a comment or a call to the code that does it is not the code that does it. When the lines call something, open that and see. A claim of something absent needs no anchor.
    For a claim about all cases ("every", "only", "always", "never", "means"), look for the case that breaks it: list what the claim covers with a search, such as every command that writes or every caller, and read each. One is enough to break the claim, though every anchor looks right.
-3. **For each claim, look for a proof.** Make up changes to the code that make the claim false: a condition dropped, a value changed, a case left out, an output added. Take the one the test is likeliest to miss, not the one it is likeliest to catch, and follow the test, line by line, with that change in place. Does an assertion fail? Only then is it a proof. If a plain way to break the claim leaves every test green, the claim is not proven, whatever else the tests catch. A test proves nothing when:
+3. **For each claim, look for a proof.** Make up changes to the code that make the claim false: a condition dropped, a value changed, a case left out, an output added. Take the one the test is likeliest to miss, not the one it is likeliest to catch, and follow the test, line by line, with that change in place. Does an assertion fail? Only then is it a proof. If a plain way to break the claim leaves every test green, the claim is not proven: list the tests that catch some other way, and name in the note the way they miss. A test does not test the claim at all when:
    - the test puts a stand-in where the changed code is, or never reaches it;
    - it asserts something that stays true, such as an exit status that the broken case also gives;
-   - it checks one case of a claim about all of them, or that a thing happens when the claim is that nothing else does;
    - it looks for words in a file, unless the claim is about those words;
    - it is always skipped.
-4. **Use each place where it truly serves a claim, and only there.** A place that serves none is left out, and the command reports it. Don't find it a claim to be kind.
+
+   One case of a claim about all of them, or a test that a thing happens when the claim is that nothing else does, tests the claim and does not prove it.
+4. **Use each place where it truly serves a claim, and only there.** A place that serves none is left out, and the command reports it. Don't find it a claim to be kind: a test of a neighbouring behaviour serves none.
 
 An anchor may be the text of a skill, a prompt or a rule: what an agent does is carried by the line that tells it so. Such a claim seldom has a proof, and that is no fault of the link.
 
@@ -48,4 +49,5 @@ Your reply goes to a session that did not see your work. Give:
 1. the units in the reply's `to_fix`, in that order: what is wrong, with the file and lines, and what would put it right;
 2. the claims with no proof, one line each, those that would hurt most if they broke first;
 3. the reply's `table`, as it is;
-4. what you could not tell.
+4. the units now recorded as verified: the command changed their links files, which are to be committed with the rest;
+5. what you could not tell.

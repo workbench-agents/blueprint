@@ -1,7 +1,7 @@
 {
   "id": "R009.01",
-  "title": "Build, implement and verify as Blueprint's own steps",
-  "statement": "Blueprint would have four steps, design, build, implement and sync, with an implement skill that writes the code and a verifier that confirms the proofs.",
+  "title": "Build and implement as Blueprint's own steps",
+  "statement": "Blueprint would have the steps design, build, implement and sync, with an implement skill that writes the code and checks it.",
   "why": "It ties the spec to one way of writing code, when teams work spec-driven or as a factory. The spec is the same either way, and the brief and build step only copied units the branch already holds.",
   "of": "D003"
 }

@@ -1,7 +1,7 @@
 {
   "id": "D009.01",
   "title": "Blueprint has three components",
-  "statement": "The components are the lifecycle, which holds the two skills, design and sync, and the two agents, the judge and the reviewer; the CLI, which is code; and the plugin, which carries them to Claude Code. Each has a record of its own.",
+  "statement": "The components are the lifecycle, which holds the skills design, sync and verify, and the two agents, the judge and the reviewer; the CLI, which is code; and the plugin, which carries them to Claude Code. Each has a record of its own.",
   "why": "The skills and the agents are the method, and the CLI is the bookkeeping they call, so each is a branch of its own. The plugin is how Blueprint is distributed, a concern apart from the CLI, which is an interface.",
   "topic": "components"
 }

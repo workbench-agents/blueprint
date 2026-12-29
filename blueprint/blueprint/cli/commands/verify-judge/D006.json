@@ -1,0 +1,8 @@
+{
+  "id": "D006.01",
+  "title": "The verdict follows from the marks and from the places no claim uses",
+  "statement": "A unit is broken when a claim is, else a wrong link when a claim has no anchor though code could carry it or a place serves no claim, else unproven when a claim is, else verified. The agent sends no verdict, and names no unused place: the CLI finds them.",
+  "why": "An agent asked for useless places finds a use for them; what it left out tells more. The order puts what is wrong first. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

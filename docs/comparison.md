@@ -35,7 +35,7 @@ None of the four, as their docs describe them, has in its core a sync that start
 
 - **One way to record a decision:** a unit of one of three kinds (decision, constraint, rejected approach), each with a why, within length limits, under a closed list of topics.
 - **Decisions only:** a record never describes how the code works, and holds only the current state; git holds the history.
-- **A fixed method for the spec, none for the code:** two skills, design and sync; how the code is written is left to the user's own workflow.
+- **A fixed method for the spec, none for the code:** three skills, design, sync and verify; how the code is written is left to the user's own workflow.
 - **A strict CLI:** it refuses a unit that does not fit, rather than storing it with a warning.
 - **Claude Code only,** on macOS and Linux.
 

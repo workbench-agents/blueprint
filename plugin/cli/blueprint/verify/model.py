@@ -9,12 +9,12 @@ from blueprint.sync.model import Mark as SyncMark
 
 
 PROVEN_ABOUT = (
-    "A proof would fail if the claim stopped being true, and an anchor carries the claim, unless it is of something "
-    "absent."
+    "A proof would fail if the claim stopped being true, in any plain way, and an anchor carries the claim, unless it "
+    "is of something absent."
 )
 UNPROVEN_ABOUT = (
-    "The linked code does what the claim says, and none of the proofs would fail if it stopped. Also the mark when you "
-    "cannot tell."
+    "The linked code does what the claim says, and there is a plain way for it to stop that no proof would catch. Also "
+    "the mark when you cannot tell."
 )
 WRONG_LINK_ABOUT = (
     "A claim has no anchor though code could carry it, or a linked place serves no claim. Sync links the unit again."
@@ -57,7 +57,9 @@ class Claim(BaseModel):
         default_factory=list, description="Each anchor whose lines carry the claim, by its id in `verify show`."
     )
     proofs: list[Proof] = Field(
-        default_factory=list, description=f"Each proof that would fail. Only for a claim that is {Mark.PROVEN}."
+        default_factory=list,
+        description=f"Each proof that tests the claim. One at least when it is {Mark.PROVEN}; otherwise those that "
+        "would catch it breaking in some way, or would once the link or the code is put right.",
     )
     note: Annotated[str, Field(json_schema_extra={"maxLength": REASON_LIMIT}), within(REASON_LIMIT)] | None = Field(
         default=None, description=f"What is missing or wrong, for any claim that is not {Mark.PROVEN}."
@@ -65,15 +67,17 @@ class Claim(BaseModel):
 
     @model_validator(mode="after")
     def fits_its_mark(self) -> "Claim":
-        proven = self.mark is Mark.PROVEN
-        if proven != bool(self.proofs):
-            msg = f"proofs are for a claim that is {Mark.PROVEN}, one at least"
+        if self.mark is Mark.PROVEN and not self.proofs:
+            msg = f"a claim that is {self.mark} has a proof"
             raise ValueError(msg)
-        if not proven and self.note is None:
+        if self.mark is not Mark.PROVEN and self.note is None:
             msg = f"a claim that is {self.mark} needs a note"
             raise ValueError(msg)
         if self.anchors and self.mark in {Mark.UNANCHORED, Mark.NOT_CODE}:
             msg = f"a claim that is {self.mark} has no anchors"
+            raise ValueError(msg)
+        if self.proofs and self.mark is Mark.NOT_CODE:
+            msg = f"a claim that is {self.mark} has no proofs"
             raise ValueError(msg)
         return self
 
