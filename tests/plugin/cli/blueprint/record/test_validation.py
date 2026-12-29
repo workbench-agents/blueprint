@@ -57,20 +57,15 @@ def test_the_kinds_of_issue_are_the_fixed_list():
     ]
 
 
-def test_a_faulty_unit_covers_no_topic_and_no_section_when_shown_and_when_validated(repo, auth, cli, built):
+def test_a_damaged_unit_covers_no_topic_and_no_section(repo, auth, cli, built):
     cover_all(cli)
-    assert cli("record", "show", "auth")[1]["missing"] == []
     assert issues(cli) == []
 
     for path in (repo / "blueprint" / "auth").glob("D*.json"):
         # The file still names its topic and section, but no longer fits the model.
         path.write_text(json.dumps(json.loads(path.read_text()) | {"title": ""}))
-    _, shown = cli("record", "show", "auth")
-    uncovered = [" / ".join(place.values()) for place in shown["missing"]]
-    assert uncovered == ["purpose", "scope", "interface", "interface / failure", "data"]
-    assert all(topic["units"] == [] for topic in shown["outline"])
-    assert all(section["units"] == [] for topic in shown["outline"] for section in topic["sections"])
     found = [issue["problem"] for issue in issues(cli) if issue["kind"] == "coverage"]
+    uncovered = ["purpose", "scope", "interface", "interface / failure", "data"]
     assert [problem.split(",")[0] for problem in found] == [f"No unit covers {place}" for place in uncovered]
 
 
@@ -344,12 +339,15 @@ def test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_th
     outline_file(repo).write_text("{")
     code, reply = cli("record", "validate", "auth")
     assert (code, reply["status"], reply["valid"]) == (0, "ok", False)
-    assert "hint" not in reply
+    # In the order they are repaired in.
+    assert [(issue["file"], issue["content"]) for issue in reply["issues"]] == [
+        ("outline.json", "{"),
+        ("D001.json", "{"),
+    ]
     code, reply = cli("record", "validate")
     assert (code, reply["status"], reply["valid"]) == (0, "ok", False)
-    # The same record is partial when it is shown: there the faulty files are left out of the answer.
-    code, reply = cli("record", "show", "auth")
-    assert (code, reply["status"]) == (0, "partial")
+    # What the files hold comes only for a record asked for by name.
+    assert reply["invalid"] == {"auth": {"issues": 2, "kinds": {"outline": 1, "unit_file": 1}}}
 
 
 def links_issues(cli) -> list[tuple[str | None, str]]:

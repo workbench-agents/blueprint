@@ -15,16 +15,11 @@ class Faulty:
     problems: str
     content: object
 
-    def text(self, field: str) -> str | None:
-        # What a field still says, when the file reads as a JSON object and the field holds text.
-        value = self.content.get(field) if isinstance(self.content, dict) else None
-        return value if isinstance(value, str) else None
-
 
 def revise_fix(short_name: str, number: str) -> str:
     return (
-        f"`blueprint record show {short_name} --unit {number}` returns what its file holds. Send all its "
-        f"fields, corrected, to `blueprint unit revise {short_name} --unit {number}`."
+        f"Send all the fields of {number}, corrected from what `content` holds, to "
+        f"`blueprint unit revise {short_name} --unit {number}`."
     )
 
 
@@ -36,26 +31,6 @@ class Units:
     @property
     def numbers(self) -> list[str]:
         return [*self.sound, *self.faulty]
-
-    def titles(self) -> dict[str, str]:
-        # A faulty file still holds its title when it is too long or another field is at fault.
-        found = {number: unit.title for number, unit in self.sound.items()}
-        for number, unit in self.faulty.items():
-            title = unit.text("title")
-            if title is not None:
-                found[number] = title
-        return found
-
-    def places(self) -> dict[str, tuple[str, str | None]]:
-        # Where each unit says it sits, a faulty one too when its file still names a topic.
-        found: dict[str, tuple[str, str | None]] = {
-            number: (unit.topic.value, unit.section) for number, unit in self.sound.items() if unit.topic is not None
-        }
-        for number, unit in self.faulty.items():
-            topic = unit.text("topic")
-            if topic is not None:
-                found[number] = (topic, unit.text("section"))
-        return found
 
 
 def unit_file(folder: Path, number: str) -> Path:
@@ -89,7 +64,7 @@ def finite(number: str) -> float:
 
 
 def as_far_as_read(data: bytes) -> object:
-    # What a faulty file holds, so the agent can correct it: its JSON, or its text when a reply cannot hold it.
+    # What a damaged file holds, so the agent can correct it: its JSON, or its text when a reply cannot hold it.
     try:
         # NaN and Infinity are not JSON, and a number as large as 1e999 reads as infinity;
         # passed on, either would turn the reply into an internal error.

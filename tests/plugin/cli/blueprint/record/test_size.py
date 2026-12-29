@@ -1,6 +1,6 @@
 import pytest
 
-from tests.plugin.cli.blueprint.support import AUTH, UNIT, add_unit, edit_record, unit_file
+from tests.plugin.cli.blueprint.support import AUTH, UNIT, add_unit, edit_record
 
 
 @pytest.fixture
@@ -45,12 +45,8 @@ def test_a_record_over_the_signal_still_validates_and_still_takes_a_unit(sized, 
     assert (checked["valid"], checked["issues"]) == (True, [])
 
 
-def test_a_faulty_unit_is_not_counted_and_unit_leaves_the_size_out(sized, repo, cli):
+def test_show_of_named_units_leaves_the_size_out(sized, cli):
     sized(21)
-    unit_file(repo, "D021").write_text("{}")
-    _, reply = cli("record", "show", "auth")
-    assert reply["status"] == "partial"
-    assert reply["size"] == {"top_level_units": 20, "signal": 20, "over_signal": False}
     _, reply = cli("record", "show", "auth", "--unit", "D001")
     assert "size" not in reply
 

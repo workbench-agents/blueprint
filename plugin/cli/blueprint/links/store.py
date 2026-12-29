@@ -1,3 +1,4 @@
+from collections.abc import Collection
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -46,7 +47,7 @@ def read_links(path: Path) -> LinksFile | Faulty:
         return Faulty(field_errors(error), as_far_as_read(data))
 
 
-def of_units(folder: Path, numbers: list[str]) -> tuple[dict[str, LinksFile], dict[str, Faulty]]:
+def of_units(folder: Path, numbers: Collection[str]) -> tuple[dict[str, LinksFile], dict[str, Faulty]]:
     # The links of the units named that were linked, and the links files that cannot be read.
     sound: dict[str, LinksFile] = {}
     faulty: dict[str, Faulty] = {}
@@ -61,7 +62,7 @@ def of_units(folder: Path, numbers: list[str]) -> tuple[dict[str, LinksFile], di
 
 
 def planned(numbers: list[str], linked: dict[str, LinksFile], *, system: bool) -> list[str]:
-    # The units named that no code is linked to, one whose links file cannot be read among them. Those of a system are
+    # The units named that no code is linked to, one whose links file is damaged among them. Those of a system are
     # not counted, as most of them are carried out by the components beneath (links:D042).
     return [] if system else [number for number in numbers if is_linked(number) and number not in linked]
 
@@ -70,7 +71,7 @@ def link_fix(short_name: str, number: str) -> str:
     # A unit with no code yet needs no file, and has no anchor to send (links:C001).
     return (
         f"`blueprint unit link {short_name} --unit {number}` writes it anew when the unit has code: send the "
-        f"unit's anchors and proofs, as far as {relative(number)} still shows them, or as the code and its tests "
+        f"unit's anchors and proofs, as far as `content` still shows them, or as the code and its tests "
         f"are now. With no code yet, it needs no links file: tell the user to remove {relative(number)}."
     )
 

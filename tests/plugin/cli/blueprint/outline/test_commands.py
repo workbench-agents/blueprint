@@ -112,14 +112,15 @@ def test_a_declared_section_that_has_units_cannot_be_left_out(repo, auth, cli):
     assert code == 0, reply
 
 
-def test_while_the_old_outline_is_faulty_a_section_that_has_units_is_kept(repo, auth, cli):
+def test_a_damaged_outline_is_replaced_whatever_sits_in_it_and_validate_reports_what_lost_its_place(repo, auth, cli):
     cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
     placed(cli, "one", topic="interface", section="retries")
     outline_file(repo).write_text("{")
-    code, reply = cli("outline", "revise", "auth", stdin={})
-    assert (code, reply["error"]) == (1, "conflict")
-    code, reply = cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
-    assert code == 0, reply
+    assert cli("outline", "revise", "auth", stdin={})[0] == 0
+    [issue] = [issue for issue in cli("record", "validate", "auth")[1]["issues"] if issue["kind"] == "place"]
+    assert issue["unit"] == "D001"
+    assert cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})[0] == 0
+    assert cli("record", "validate", "auth")[1]["valid"]
 
 
 def test_a_unit_already_out_of_place_does_not_block_the_outline(repo, auth, cli):
@@ -127,14 +128,6 @@ def test_a_unit_already_out_of_place_does_not_block_the_outline(repo, auth, cli)
     add_unit(repo, "D001", topic="interface", section="nowhere")
     code, reply = cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})
     assert code == 0, reply
-
-
-def test_the_place_a_faulty_unit_file_names_still_counts(repo, auth, cli):
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    add_unit(repo, "D001", topic="data", why="")
-    code, reply = cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})
-    assert (code, reply["error"]) == (1, "conflict")
-    assert "data has units D001" in reply["message"]
 
 
 def test_a_folder_where_the_outline_file_should_be_is_named_in_the_refusal(repo, auth, cli):
@@ -178,23 +171,10 @@ def test_a_mark_the_outline_adds_is_held_to_a_unit_already_there(repo, auth, cli
     assert (code, reply["error"]) == (1, "conflict")
 
 
-def test_while_the_old_outline_is_faulty_a_unit_out_of_place_is_named_as_maybe_declared(repo, auth, cli):
-    outline_file(repo).write_text("{")
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    add_unit(repo, "D001", topic="interface", section="nowhere")
-    code, reply = cli("outline", "revise", "auth", stdin={})
-    assert (code, reply["error"]) == (1, "conflict")
-    assert "units D001 sit in interface / nowhere, which this outline does not declare" in reply["message"]
-    assert "outline.json it replaces cannot be read, so it may have declared it" in reply["message"]
-    nowhere = RETRIES | {"section": "nowhere"}
-    code, reply = cli("outline", "revise", "auth", stdin={"declared_sections": [nowhere]})
-    assert code == 0, reply
-
-
 @pytest.mark.parametrize(
     ("text", "outline"),
     [
-        # A faulty file whose topic is none of the topics, with a section.
+        # A damaged file whose topic is none of the topics, with a section.
         (json.dumps({"id": "D001", "topic": "testing", "section": "x"}), {"not_applicable": [NO_DATA]}),
         # A sound unit under a topic the record's types do not require, with a section.
         (
@@ -212,15 +192,6 @@ def test_a_unit_whose_place_is_not_in_the_outline_does_not_block_it(repo, auth, 
     assert code == 0, reply
 
 
-def test_the_section_a_faulty_unit_file_names_still_counts(repo, auth, cli):
-    cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    add_unit(repo, "D001", topic="interface", section="retries", why="")
-    code, reply = cli("outline", "revise", "auth", stdin={})
-    assert (code, reply["error"]) == (1, "conflict")
-    assert "interface / retries is left out, but units D001 sit in it" in reply["message"]
-
-
 def test_revise_writes_the_outline_under_the_record_folders_lock(repo, auth, cli, monkeypatch):
     folder = repo / "blueprint" / "auth"
     seen: list[bool] = []
@@ -234,19 +205,6 @@ def test_revise_writes_the_outline_under_the_record_folders_lock(repo, auth, cli
     code, reply = cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})
     assert code == 0, reply
     assert seen == [True]
-
-
-def test_while_the_old_outline_is_faulty_a_mark_on_a_place_with_units_may_be_new(repo, auth, cli):
-    # The faulty file's marks are not read, so a unit may have been placed under one of them.
-    outline_file(repo).write_text(json.dumps({"not_applicable": [NO_DATA], "extra": 1}))
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    add_unit(repo, "D001", topic="data")
-    code, reply = cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})
-    assert (code, reply["error"]) == (1, "conflict")
-    assert (
-        "data has units D001; the outline.json it replaces cannot be read, so the mark may be new" in reply["message"]
-    )
-    assert "newly marked" in reply["hint"]
 
 
 INTERFACE = {"topic": "interface", "reason": "No caller."}
@@ -272,42 +230,11 @@ def test_a_changed_mark_is_held_only_to_the_units_it_newly_covers(repo, auth, cl
     assert (code, reply.get("error")) == ((1, "conflict") if held else (0, None)), reply
 
 
-def test_a_faulty_unit_files_section_that_is_not_text_still_places_it_under_its_topic(repo, auth, cli):
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    unit_file(repo, "D001").write_text(json.dumps({"id": "D001", "topic": "data", "section": ["x"]}))
-    code, reply = cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})
-    assert (code, reply["error"]) == (1, "conflict")
-    assert "data has units D001" in reply["message"]
-
-
-def test_revise_with_a_faulty_unit_file_is_written_and_answers_partial_naming_it(repo, auth, cli):
+def test_revise_repairs_a_damaged_outline_while_units_are_damaged(repo, auth, cli):
     edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
     add_unit(repo, "D001", title="x" * 100)
     unit_file(repo, "D002").write_text("{")
+    outline_file(repo).write_text("{")
     code, reply = cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
-    # A partial reply is not a write that failed: the hint says it was written.
-    assert (code, reply["status"]) == (0, "partial")
+    assert (code, set(reply)) == (0, {"status", "outline", "folder", "next"})
     assert json.loads(outline_file(repo).read_text())["declared_sections"] == [RETRIES]
-    assert set(reply["faulty"]) == {"D001", "D002"}
-    assert all("content" not in unit for unit in reply["faulty"].values())
-    assert "faulty_outline" not in reply
-    assert reply["hint"].startswith("outline.json was revised. It was checked only against the files")
-
-
-def test_revise_that_repairs_a_faulty_outline_answers_ok(repo, auth, cli):
-    outline_file(repo).write_text("{")
-    code, reply = cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
-    assert (code, reply["status"]) == (0, "ok")
-    assert "faulty_outline" not in reply
-    assert "hint" not in reply
-
-
-def test_revise_that_repairs_a_faulty_outline_beside_a_faulty_unit_names_only_the_unit(repo, auth, cli):
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    add_unit(repo, "D001", title="x" * 100)
-    outline_file(repo).write_text("{")
-    code, reply = cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
-    assert (code, reply["status"]) == (0, "partial")
-    assert list(reply["faulty"]) == ["D001"]
-    assert "faulty_outline" not in reply
-    assert "outline.json is faulty" not in reply["hint"]

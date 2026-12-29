@@ -6,7 +6,14 @@ from pathlib import Path
 import pytest
 
 from tests.plugin.cli.blueprint.links.support import LINK, LOGIN, commit, edit, git, linked_repo
-from tests.plugin.cli.blueprint.support import AUTH, UNIT, links_file, unit_file, write_links
+from tests.plugin.cli.blueprint.support import (
+    AUTH,
+    UNIT,
+    links_file,
+    refused_as_damaged,
+    unit_file,
+    write_links,
+)
 
 
 @pytest.fixture
@@ -152,16 +159,11 @@ def test_a_reworded_cited_unit_makes_the_unit_stale(linked, cli):
     assert unit["cited"] == [{"unit": "auth:D002", "gone": False}]
 
 
-def test_a_faulty_links_file_makes_the_reply_partial_and_names_its_repair(linked, cli):
+def test_every_damaged_unit_and_links_file_of_the_tree_stops_the_check(linked, cli):
     write_links(linked, "D002", "{}")
-    reply = check(cli)
-    assert reply["status"] == "partial"
-    assert set(reply["faulty_links"]) == {"auth:D002"}
-    assert reply["faulty_links"]["auth:D002"]["file"] == "blueprint/auth/.links/D002.links.json"
-    assert "`blueprint unit link <short_name> --unit <number>` writes it anew" in reply["hint"]
-    # Counted as planned, as the record's state counts it.
-    assert reply["planned"] == ["auth:D002"]
-    assert reply["records"]["auth"]["unit_states"]["planned"] == 1
+    refused_as_damaged(cli("links", "check"), "blueprint/auth/.links/D002.links.json")
+    unit_file(linked, "D001").write_text("not json")
+    refused_as_damaged(cli("links", "check"), "blueprint/auth/D001.json", "blueprint/auth/.links/D002.links.json")
 
 
 def test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are_checked(linked, cli):
@@ -179,36 +181,11 @@ def test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are
     assert reply["records"] == {"auth": spread | {"stale": 2}, "billing": spread | {"stale": 1}}
 
 
-def test_a_faulty_links_file_of_a_systems_unit_is_named_and_not_counted_as_planned(linked, cli):
+def test_a_damaged_links_file_of_a_systems_unit_stops_the_check(linked, cli):
     record = linked / "blueprint" / "auth" / "record.json"
     record.write_text(json.dumps(json.loads(record.read_text()) | {"types": ["system", "code"]}))
     write_links(linked, "D002", "{}")
-    reply = check(cli)
-    assert (reply["status"], set(reply["faulty_links"]), reply["planned"]) == ("partial", {"auth:D002"}, [])
-
-
-def test_a_unit_file_that_cannot_be_read_makes_the_reply_partial_and_is_still_checked(linked, cli):
-    unit_file(linked, "D001").write_text("not json")
-    edit(linked, "src/login.py", "return check(user)", "return None")
-    reply = check(cli)
-    assert reply["status"] == "partial"
-    assert reply["faulty"]["auth:D001"]["file"] == "blueprint/auth/D001.json"
-    assert "A unit in `faulty`: `blueprint record show <short_name> --unit <number>`" in reply["hint"]
-    assert [unit["reasons"] for unit in reply["stale"]] == [["anchor_changed"]]
-
-
-def test_a_cited_unit_that_cannot_be_read_is_reported_as_faulty_and_not_as_revised(linked, cli):
-    cites = UNIT | {"statement": "As [[D002]] and [[D003]] say."}
-    assert cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Salt them"})[0] == 0
-    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=cites)[0] == 0
-    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
-    commit(linked, "cite D002 and D003")
-    unit_file(linked, "D002").write_text("not json")
-    reply = check(cli)
-    assert (reply["status"], reply["stale"]) == ("partial", [])
-    assert set(reply["faulty"]) == {"auth:D002"}
-    revised(linked, "D003")
-    assert stale(cli)["auth:D001"]["cited"] == [{"unit": "auth:D003", "gone": False}]
+    refused_as_damaged(cli("links", "check"), "blueprint/auth/.links/D002.links.json")
 
 
 def test_a_cited_unit_that_is_gone_counts_as_revised(linked, cli):
@@ -253,14 +230,9 @@ def test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_g
 
 
 @pytest.mark.parametrize("text", ["[" * 200000, json.dumps({"id": "D009", "title": "x", "statement": "x", "why": "x"})])
-def test_a_unit_file_that_holds_no_id_of_its_own_is_faulty_and_not_taken_for_reworded(linked, cli, text):
-    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"statement": "As [[D002]] says."})[0] == 0
-    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
-    unit_file(linked, "D002").write_text(text)
-    unit_file(linked, "D001").write_text(text.replace("D009", "D007"))
-    code, reply = cli("links", "check")
-    assert (code, reply["status"], reply["stale"]) == (0, "partial", [])
-    assert set(reply["faulty"]) == {"auth:D001", "auth:D002"}
+def test_a_unit_file_that_holds_no_id_of_its_own_is_damaged_and_not_taken_for_reworded(linked, cli, text):
+    unit_file(linked, "D001").write_text(text)
+    refused_as_damaged(cli("links", "check"), "blueprint/auth/D001.json")
 
 
 def test_a_symlink_in_place_of_an_anchored_file_loses_the_anchor(linked, cli):

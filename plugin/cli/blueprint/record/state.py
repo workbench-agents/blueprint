@@ -42,13 +42,17 @@ def is_system(folder: Path) -> bool:
     return isinstance(record, RecordFile) and SYSTEM in record.types
 
 
+def components(folder: Path, system: bool) -> list[Path]:
+    # The records a record's state is computed from.
+    return [found for found in tree.records_under(folder) if not is_system(found)] if system else [folder]
+
+
 def state_of(folder: Path, system: bool) -> State:
     # A system's own units constrain the components beneath it and mostly no code implements them (D018); its state
     # comes from theirs (D023), so one empty component keeps it from being built.
-    components = [found for found in tree.records_under(folder) if not is_system(found)] if system else [folder]
     counts = dict.fromkeys(UnitState, 0)
     states = []
-    for component in components:
+    for component in components(folder, system):
         own = dict.fromkeys(UnitState, 0)
         for state in unit_states(component):
             own[state] += 1

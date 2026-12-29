@@ -3,7 +3,7 @@ import json
 import pytest
 
 from blueprint.record.state import RecordState, UnitState, combined, computed, unit_states
-from tests.plugin.cli.blueprint.support import SYSTEM, UNIT
+from tests.plugin.cli.blueprint.support import SYSTEM, UNIT, refused_as_damaged
 
 UNDER = ("record", "create", "--under")
 
@@ -128,6 +128,7 @@ def test_a_unit_takes_its_state_from_its_links_file(tree, repo, cli):
         json.dumps({"state": "implemented", "wording": "0" * 16, "anchors": [anchor], "proofs": [], "references": {}})
     )
     assert states(cli, "auth") == ("partly_built", {"planned": 1, "implemented": 1, "verified": 0})
-    # A faulty links file is for validate to report; until then its unit counts as planned.
+    # A damaged links file leaves the state unknown, also that of the system above.
     path.write_text("{")
-    assert states(cli, "auth") == ("planned", planned(2))
+    for record in ("auth", "blueprint"):
+        refused_as_damaged(cli("record", "show", record), "blueprint/blueprint/auth/.links/D001.links.json")

@@ -14,18 +14,19 @@ from blueprint.unit.model import UNIT_NUMBER_SHAPE, Kind, UnitFile
 from tests.plugin.cli.blueprint.support import (
     AUTH,
     CLI,
+    LINKED_LINKS,
     NO_DATA,
     RETRIES,
     UNIT,
     add_unit,
     commit_all,
     edit_record,
-    LINKED_LINKS,
     links_file,
     lock_is_held,
     outline_file,
     parse_reply,
     record_file,
+    refused_as_damaged,
     unit_file,
     write_links,
 )
@@ -265,50 +266,36 @@ def test_an_extra_argument_is_refused(auth, cli, argv):
     assert "Unexpected argument" in reply["message"]
 
 
-def test_a_faulty_unit_file_does_not_block_a_write_and_is_named_in_its_reply(repo, auth, cli):
+def test_create_waits_until_the_damaged_units_and_outline_are_repaired(repo, auth, cli):
     cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
     unit_file(repo, "D001").write_text("{")
-    code, reply = cli("unit", "create", "auth", "--kind", "D", stdin=titled("other"))
-    # A partial reply is not a write that failed: the hint says it was written.
-    assert (code, reply["status"]) == (0, "partial")
-    assert reply["unit"]["id"] == "D002"
-    assert unit_file(repo, "D002").exists()
-    assert list(reply["faulty"]) == ["D001"]
-    assert "content" not in reply["faulty"]["D001"]
-    assert reply["hint"].startswith("D002 was created. ")
+    refused_as_damaged(cli("unit", "create", "auth", "--kind", "D", stdin=titled("other")), "blueprint/auth/D001.json")
+    # The outline is named first, as it is repaired first.
+    outline_file(repo).write_text("{")
+    refused_as_damaged(
+        cli("unit", "create", "auth", "--kind", "D", stdin=titled("other")),
+        "blueprint/auth/outline.json",
+        "blueprint/auth/D001.json",
+    )
+    assert not unit_file(repo, "D002").exists()
 
 
-def test_a_repeated_create_beside_a_faulty_unit_says_that_nothing_was_written(repo, auth, cli):
-    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
-    cli("unit", "create", "auth", "--kind", "D", stdin=titled("other"))
-    unit_file(repo, "D002").write_text("{")
-    code, reply = cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
-    assert (code, reply["status"], reply["unit"]["id"]) == (0, "partial", "D001")
-    assert reply["hint"].startswith("D001 was there already, and nothing was written. ")
-
-
-def test_revise_repairs_each_of_several_faulty_units_and_keeps_its_id(repo, auth, cli):
+def test_revise_repairs_each_of_several_damaged_units_and_keeps_its_id(repo, auth, cli):
     edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
     add_unit(repo, "D001", id="D001", title="x" * 100)
     add_unit(repo, "D002", why="")
     code, reply = cli("unit", "revise", "auth", "--unit", "D001", stdin=titled("short"))
-    assert (code, reply["status"]) == (0, "partial")
-    assert reply["unit"]["id"] == "D001"
-    assert list(reply["faulty"]) == ["D002"]
-    assert reply["hint"].startswith("D001 was revised. ")
-    # The repair of the last faulty file answers ok: nothing is faulty after it.
+    assert (code, reply["status"], reply["unit"]["id"]) == (0, "ok", "D001")
+    refused_as_damaged(cli("record", "show", "auth"), "blueprint/auth/D002.json")
     code, reply = cli("unit", "revise", "auth", "--unit", "D002", stdin=titled("also short"))
     assert (code, reply["status"]) == (0, "ok")
-    assert "faulty" not in reply
-    _, shown = cli("record", "show", "auth")
-    assert list(shown["units"]) == ["D001", "D002"]
-    assert "faulty" not in shown
+    assert list(cli("record", "show", "auth")[1]["units"]) == ["D001", "D002"]
 
 
 @pytest.mark.parametrize(
     "text", ["{", "[]", json.dumps(UNIT), json.dumps({"id": "D002"} | UNIT), json.dumps({"id": "D001.01"} | UNIT)]
 )
-def test_a_faulty_unit_is_revised_whatever_its_file_holds(repo, auth, cli, text):
+def test_a_damaged_unit_is_revised_whatever_its_file_holds(repo, auth, cli, text):
     edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
     unit_file(repo, "D001").write_text(text)
     code, reply = cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT)
@@ -316,12 +303,11 @@ def test_a_faulty_unit_is_revised_whatever_its_file_holds(repo, auth, cli, text)
     assert json.loads(unit_file(repo, "D001").read_text()) == {"id": "D001"} | UNIT
 
 
-def test_the_title_and_presence_of_a_faulty_unit_still_count(repo, auth, cli):
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    add_unit(repo, "D001", title="taken", why="")
-    code, reply = cli("unit", "create", "auth", "--kind", "D", stdin=titled("taken"))
-    assert (code, reply["error"]) == (1, "conflict")
-    code, reply = cli("unit", "create", "auth", "--kind", "C", stdin=titled("new", of="D001"))
+def test_a_unit_may_belong_to_a_damaged_one(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    add_unit(repo, "D001", why="")
+    add_unit(repo, "D002")
+    code, reply = cli("unit", "revise", "auth", "--unit", "D002", stdin=titled("new", of="D001"))
     assert code == 0, reply
 
 
@@ -471,19 +457,15 @@ def test_a_place_marked_not_applicable_takes_no_unit(repo, auth, cli, mark, plac
     assert "purpose" in allowed
 
 
-def test_while_the_outline_is_faulty_only_the_places_of_the_types_count(repo, auth, cli):
-    cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
+@pytest.mark.parametrize("place", [{}, {"topic": "purpose"}])
+def test_a_unit_is_revised_only_once_a_damaged_outline_is_repaired(repo, auth, cli, place):
+    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
+    add_unit(repo, "D001", title="x" * 100)
     outline_file(repo).write_text("{")
-    code, reply = cli(
-        "unit", "create", "auth", "--kind", "D", stdin=UNIT | {"topic": "interface", "section": "retries"}
-    )
-    assert (code, reply["error"]) == (1, "invalid_input")
-    assert "outline.json is faulty" in reply["hint"]
-    assert "outline revise auth" in reply["hint"]
-    code, reply = cli(
-        "unit", "create", "auth", "--kind", "D", stdin=UNIT | {"topic": "interface", "section": "failure"}
-    )
-    assert code == 0, reply
+    revise = ("unit", "revise", "auth", "--unit", "D001")
+    refused_as_damaged(cli(*revise, stdin=UNIT | place), "blueprint/auth/outline.json")
+    assert cli("outline", "revise", "auth", stdin={})[0] == 0
+    assert cli(*revise, stdin=UNIT | place)[0] == 0
 
 
 def test_revise_moves_a_unit_to_another_place_and_takes_its_place_away(repo, auth, cli):
@@ -529,49 +511,6 @@ def test_a_unit_is_written_under_the_record_folders_lock(repo, auth, cli, monkey
     code, reply = cli("unit", verb, "auth", *flags, stdin=titled("placed", topic="data"))
     assert code == 0, reply
     assert seen == [True]
-
-
-@pytest.mark.parametrize("place", [{}, {"topic": "purpose"}])
-def test_a_write_while_the_outline_is_faulty_is_partial_whether_the_unit_is_placed_or_not(repo, auth, cli, place):
-    outline_file(repo).write_text("{")
-    code, reply = cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | place)
-    assert (code, reply["status"]) == (0, "partial")
-    assert unit_file(repo, "D001").exists()
-    # What the outline's file holds comes with `record show`, not with every write.
-    assert reply["faulty_outline"] == {"problems": reply["faulty_outline"]["problems"]}
-    assert "faulty" not in reply
-    assert reply["hint"].startswith("D001 was created. ")
-    assert "`blueprint outline revise auth`" in reply["hint"]
-    # The reason given is the one true of a write, which returns nothing that is missing or misplaced.
-    assert "a unit placed in a section it declares is refused until then" in reply["hint"]
-    assert "missing or misplaced" not in reply["hint"]
-    code, reply = cli("unit", "revise", "auth", "--unit", "D001", stdin=titled("other") | place)
-    assert (code, reply["status"]) == (0, "partial")
-    assert reply["hint"].startswith("D001 was revised. ")
-
-
-def test_the_hint_of_a_partial_reply_is_in_the_order_of_repair(repo, auth, cli):
-    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
-    add_unit(repo, "D001", title="x" * 100)
-    unit_file(repo, "D002").write_text("{")
-    outline_file(repo).write_text("{")
-    _, reply = cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
-    hint = reply["hint"]
-    # A faulty outline refuses a unit placed in a section it declares, so it is repaired before the units.
-    order = [hint.index(part) for part in ("D003 was created.", "outline.json is faulty", "A unit in `faulty`:")]
-    assert order == sorted(order)
-    assert set(reply) == {"status", "unit", "folder", "faulty_outline", "faulty", "hint", "next"}
-
-
-def test_revise_that_repairs_the_only_faulty_unit_over_a_faulty_outline_names_only_the_outline(repo, auth, cli):
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    add_unit(repo, "D001", title="x" * 100)
-    outline_file(repo).write_text("{")
-    code, reply = cli("unit", "revise", "auth", "--unit", "D001", stdin=titled("short"))
-    assert (code, reply["status"]) == (0, "partial")
-    assert "faulty" not in reply
-    assert list(reply["faulty_outline"]) == ["problems"]
-    assert "A unit in `faulty`" not in reply["hint"]
 
 
 def test_a_new_unit_has_no_links_file_and_is_planned(repo, auth, cli):
@@ -629,11 +568,11 @@ def test_remove_refuses_a_unit_another_belongs_to_unless_both_go(three, cli):
     assert code == 0, reply
 
 
-def test_remove_refuses_a_unit_a_faulty_file_belongs_to(three, cli):
+def test_remove_waits_while_a_unit_left_behind_is_damaged(three, cli):
+    # It may belong to the unit to remove.
     (three / "C001.json").write_text(json.dumps({"id": "C001", "of": "D002"}))
-    code, reply = cli("unit", "remove", "auth", "--unit", "D002")
-    assert code == 1
-    assert "C001 belongs to D002" in reply["message"]
+    refused_as_damaged(cli("unit", "remove", "auth", "--unit", "D002"), "blueprint/auth/C001.json")
+    assert (three / "D002.json").exists()
 
 
 @pytest.mark.parametrize("where", ["D001.json", ".links/D001.links.json"])
@@ -1165,11 +1104,9 @@ def test_a_missing_unit_is_not_found(code, cli):
     assert "D001, D002, R001" in reply["hint"]
 
 
-def test_a_faulty_unit_is_repaired_before_it_is_linked(code, cli):
+def test_a_damaged_unit_is_repaired_before_it_is_linked(code, cli):
     unit_file(code, "D001").write_text(json.dumps({"id": "D001"} | UNIT | {"why": ""}))
-    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)
-    assert (code_, reply["error"]) == (1, "not_allowed_now")
-    assert "blueprint unit revise auth --unit D001" in reply["hint"]
+    refused_as_damaged(cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED), "blueprint/auth/D001.json")
 
 
 def cites(repo: Path, unit: str, *targets: str) -> None:
@@ -1178,22 +1115,14 @@ def cites(repo: Path, unit: str, *targets: str) -> None:
     path.write_text(json.dumps(json.loads(path.read_text()) | {"why": f"As {' and '.join(targets)} say."}))
 
 
-def test_a_cited_unit_that_cannot_be_read_is_repaired_first(code, cli):
+def test_a_damaged_cited_unit_is_repaired_first(code, cli):
     cites(code, "D002", "[[D001]]")
     unit_file(code, "D001").write_text("{")
     code_, reply = cli("unit", "link", "auth", "--unit", "D002", stdin=ANCHORED)
     assert (code_, reply["error"]) == (1, "not_allowed_now")
-    assert "auth:D001: its file is faulty" in reply["message"]
-    assert "`blueprint unit revise auth --unit D001`" in reply["hint"]
+    assert "auth:D001: its file is damaged" in reply["message"]
+    assert "`blueprint record validate auth`" in reply["hint"]
     assert "unit link" not in reply["hint"].removesuffix(" Then link it again.")
-
-
-def test_a_faulty_cited_unit_is_revised_first(code, cli):
-    cites(code, "D002", "[[D001]]")
-    add_unit(code, "D001", id="D001", why="")
-    code_, reply = cli("unit", "link", "auth", "--unit", "D002", stdin=ANCHORED)
-    assert (code_, reply["error"]) == (1, "not_allowed_now")
-    assert "blueprint unit revise auth --unit D001" in reply["hint"]
 
 
 @pytest.mark.parametrize(
@@ -1258,8 +1187,9 @@ def test_a_unit_removed_from_a_links_file_by_linking_again_after_its_citation_is
     assert cli("unit", "remove", "auth", "--unit", "R001")[0] == 0
 
 
-def test_link_writes_a_links_file_that_is_missing_or_faulty(code, cli):
+def test_link_writes_a_links_file_that_is_missing_or_damaged_while_another_unit_is_damaged(code, cli):
     write_links(code, "D002", '{"state": "verified"}')
+    unit_file(code, "R001").write_text("{")
     for unit in ("D001", "D002"):
         code_, reply = cli("unit", "link", "auth", "--unit", unit, stdin=ANCHORED)
         assert (code_, reply["written"]) == (0, True), reply
@@ -1267,10 +1197,11 @@ def test_link_writes_a_links_file_that_is_missing_or_faulty(code, cli):
     assert [issue for issue in validated["issues"] if issue["kind"] == "links"] == []
 
 
-def test_a_faulty_links_file_is_reported_with_unit_link_as_its_fix(code, cli):
-    write_links(code, "D001", "{")
+def test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_its_fix(code, cli):
+    write_links(code, "D001", '{"state": "verified"}')
     _, validated = cli("record", "validate", "auth")
     [issue] = [issue for issue in validated["issues"] if issue["kind"] == "links"]
+    assert (issue["damaged"], issue["content"]) == (True, {"state": "verified"})
     assert issue["fix"].startswith("`blueprint unit link auth --unit D001` writes it anew when the unit has code")
     assert "tell the user to remove .links/D001.links.json" in issue["fix"]
 

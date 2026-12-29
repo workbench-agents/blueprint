@@ -8,7 +8,7 @@ from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
 from blueprint.shared.markdown import table
-from blueprint.shared.reply import ErrorCode, Partial, RefusalError
+from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.stdin import read_model
 from blueprint.sync.model import (
     Action,
@@ -67,8 +67,7 @@ def action_of(judged: Judgement, found: Report, new: LinksFile | None, approved:
         sure = judged.confidence is not Confidence.LOW
     else:
         little = not found.impact_of(judged.unit) or only_moved(judged.unit, found, new)
-        # A file that cannot be read may hold a unit that depends on this one.
-        sure = judged.confidence is Confidence.HIGH and little and not found.cause
+        sure = judged.confidence is Confidence.HIGH and little
     return Action.LINKED if sure else Action.ASK
 
 
@@ -94,7 +93,7 @@ def prepared(root: Path, folders: dict[str, Path], judged: list[Judgement]) -> d
                 found[one.unit] = linking.prepared(root, folder, one.number, NewLinks(**places(one.claims)))
             else:
                 units = store.read_units(folder, store.unit_numbers(folder))
-                linking.linkable(folder, units, one.number)
+                linking.linkable(root, folder, units, one.number)
         except RefusalError as refusal:
             refused.append(RefusalError(refusal.code, f"{one.unit}: {refusal.message}", refusal.hint))
     if refused:
@@ -147,7 +146,7 @@ def to_decide(judged: list[Judgement], actions: dict[str, Action]) -> list[str]:
     return [one.unit for one in sorted(waiting, key=lambda one: order.index(verdict_of(one.claims)))]
 
 
-def judge(args: list[str]) -> dict[str, object] | Partial:
+def judge(args: list[str]) -> dict[str, object]:
     parsed = parse(args, JUDGE)
     approved = parsed.lists["approved"]
     judged = read_model(Judgements, SCHEMA.text, "Nothing was linked.", file=parsed.singles.get("from")).units
@@ -157,15 +156,15 @@ def judge(args: list[str]) -> dict[str, object] | Partial:
         folders = batch.folders_of(root, {one.record for one in judged}, "Nothing was linked.")
         for folder in folders.values():
             locks.enter_context(repo.locked(folder))
-        ready = prepared(root, folders, judged)
         found = report(root)
+        ready = prepared(root, folders, judged)
         actions = {one.unit: action_of(one, found, ready.get(one.unit), one.unit in approved) for one in judged}
         # Before the write, as what a unit's impact was is told, and a unit just linked was never linked until now.
         lines = report_table(judged, actions, found)
         linked = [one for one in judged if actions[one.unit] is Action.LINKED]
         written = batch.write([(folders[one.record], one.number, ready[one.unit]) for one in linked])
         units = [shown(one, actions[one.unit], found, written.get(one.unit, False)) for one in judged]
-    return found.answer({"units": units, "to_decide": to_decide(judged, actions), "table": lines})
+    return {"units": units, "to_decide": to_decide(judged, actions), "table": lines}
 
 
 COMMANDS = [

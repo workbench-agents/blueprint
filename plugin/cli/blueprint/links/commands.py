@@ -9,11 +9,10 @@ from blueprint.links.impact import HighImpact, impact, level
 from blueprint.links.model import LinksFile, Place
 from blueprint.links.stale import Elsewhere, Kind, PlaceState, Reason, checked
 from blueprint.record import state as states
-from blueprint.record.faults import units_hint
+from blueprint.record.faults import damaged_units, refuse_damaged
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
-from blueprint.shared.reply import Partial
 from blueprint.tree import store as tree
 from blueprint.unit import citations
 from blueprint.unit.store import read_units, unit_file, unit_numbers
@@ -30,7 +29,7 @@ def the_records(root: Path) -> dict[str, Path]:
     return {short_name: folders[0] for short_name, folders in found.items()}
 
 
-def check(args: list[str]) -> dict[str, object] | Partial:
+def check(args: list[str]) -> dict[str, object]:
     parse(args, CHECK)
     return report(repo.repo_root()).reply()
 
@@ -42,36 +41,24 @@ class Report:
     moved: list[dict[str, object]]
     planned: list[str]
     records: dict[str, object]
-    cause: dict[str, object]
-    hint: str
     # Why the impact of a unit is high, from what the stale check found of it and from what depends on it.
     impact_of: Callable[[str], list[HighImpact]]
 
-    # The links file of every unit that has one that names code; planned also holds those whose file cannot be read.
+    # The links file of every unit that has one that names code.
     linked: dict[str, LinksFile]
     # Those of the units that are not stale, with each place at the lines its code is at now.
     intact: dict[str, LinksFile]
 
     def never_linked(self, name: str) -> bool:
-        faulty = self.cause.get("faulty_links")
-        return name not in self.linked and not (isinstance(faulty, dict) and name in faulty)
+        return name not in self.linked
 
-    def unreadable(self, name: str) -> bool:
-        # Whether the unit's file, or its links file, is there and cannot be read.
-        return any(isinstance(found, dict) and name in found for found in self.cause.values())
-
-    def reply(self) -> dict[str, object] | Partial:
-        fields: dict[str, object] = {
+    def reply(self) -> dict[str, object]:
+        return {
             "stale": self.stale,
             "moved": self.moved,
             "planned": self.planned,
             "records": self.records,
         }
-        return self.answer(fields)
-
-    def answer(self, fields: dict[str, object]) -> dict[str, object] | Partial:
-        # The reply of a command computed from the whole tree: partial while a file of it cannot be read.
-        return Partial(fields | self.cause, self.hint) if self.cause else fields
 
 
 def report(root: Path) -> Report:
@@ -80,8 +67,7 @@ def report(root: Path) -> Report:
     linked: dict[str, tuple[LinksFile, str]] = {}
     cites: dict[str, set[str]] = {}
     planned: list[str] = []
-    faulty: dict[str, dict[str, object]] = {}
-    faulty_links: dict[str, object] = {}
+    damaged: dict[str, list[Path]] = {}
     with repo.file_errors_refused():
         found = the_records(root)
         for short_name, folder in found.items():
@@ -89,24 +75,16 @@ def report(root: Path) -> Report:
             units = read_units(folder, numbers)
             wordings |= {f"{short_name}:{number}": unit.wording for number, unit in units.sound.items()}
             owners |= {f"{short_name}:{unit.of}" for unit in units.sound.values() if unit.of is not None}
-            # Every unit file counts, as any of them may be one a linked unit cites.
-            for number, unit in units.faulty.items():
-                faulty[f"{short_name}:{number}"] = {
-                    "file": unit_file(folder, number).relative_to(root).as_posix(),
-                    "problems": unit.problems,
-                }
             system = states.is_system(folder)
             sound, broken = links.of_units(folder, numbers)
             planned += [f"{short_name}:{number}" for number in links.planned(numbers, sound, system=system)]
-            for number, problem in broken.items():
-                faulty_links[f"{short_name}:{number}"] = {
-                    "file": links.links_file(folder, number).relative_to(root).as_posix(),
-                    "problems": problem.problems,
-                }
+            # Every unit file counts, as any of them may be one a linked unit cites.
+            damaged[short_name] = damaged_units(folder, units) + [links.links_file(folder, of) for of in broken]
             for number, unit_links in sound.items():
                 path = links.links_file(folder, number).relative_to(root).as_posix()
                 linked[f"{short_name}:{number}"] = (unit_links, path)
                 cites[f"{short_name}:{number}"] = citations.in_file(unit_file(folder, number), short_name)
+        refuse_damaged(root, damaged)
         changes = cache(lambda base: history.changes(root, base))
         stale: list[dict[str, object]] = []
         dirty = cache(lambda: history.dirty(root))
@@ -119,9 +97,7 @@ def report(root: Path) -> Report:
             return impact(name, reasons.get(name, []), cited(), owners)
 
         for name, (kept, path) in linked.items():
-            shown = checked(
-                Elsewhere(root, *searched(root, path, changes)), name, kept, cites[name], wordings, set(faulty)
-            )
+            shown = checked(Elsewhere(root, *searched(root, path, changes)), name, kept, cites[name], wordings)
             if shown["reasons"]:
                 reasons[name] = reasons_of(shown)
                 shown |= {"impact": level(impact_of(name))}
@@ -134,17 +110,12 @@ def report(root: Path) -> Report:
         for shown in stale:
             stale_count[str(shown["unit"]).partition(":")[0]] += 1
         spread: dict[str, object] = {short_name: spread_of(folder, stale_count) for short_name, folder in found.items()}
-    cause: dict[str, object] = {
-        key: value for key, value in (("faulty", faulty), ("faulty_links", faulty_links)) if value
-    }
     kept_links = {name: kept for name, (kept, _) in linked.items()}
     return Report(
         stale,
         moved,
         sorted(planned),
         spread,
-        cause,
-        hint(bool(faulty), bool(faulty_links)),
         impact_of,
         kept_links,
         intact,
@@ -218,13 +189,6 @@ def searched(
         return {now: partial(history.lines_at, root, since, was) for was, now in changes(since).items() if now}
 
     return renamed, changed
-
-
-def hint(units_faulty: bool, links_faulty: bool) -> str:
-    found = [units_hint("<short_name>")] if units_faulty else []
-    if links_faulty:
-        found.append(f"A unit in `faulty_links` was not checked: {links.link_fix('<short_name>', '<number>')}")
-    return " ".join(found)
 
 
 def spread_of(folder: Path, stale_count: dict[str, int]) -> dict[str, object]:

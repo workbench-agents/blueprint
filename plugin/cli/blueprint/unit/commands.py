@@ -1,20 +1,20 @@
 from pathlib import Path
 
 from blueprint.links.model import NewLinks
-from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
+from blueprint.outline.places import applied
 from blueprint.record import store as records
-from blueprint.record.faults import answered
+from blueprint.record.faults import damaged_units, sound_outline
 from blueprint.record.model import RecordFile
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
-from blueprint.shared.reply import ErrorCode, Partial, RefusalError
+from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.stdin import read_model
 from blueprint.tree import store as tree
 from blueprint.unit import citations, linking, removal, store
 from blueprint.unit.model import Kind, NewUnit, UnitFile
-from blueprint.unit.store import Faulty, Units
+from blueprint.unit.store import Units
 
 SCHEMA = Usage("blueprint unit schema")
 CREATE = Usage(
@@ -93,31 +93,27 @@ def check_links(root: Path, folder: Path, present: list[str], new: NewUnit, numb
     )
 
 
-def check_place(folder: Path, record: RecordFile, outline: Outline | Faulty, new: NewUnit, number: str | None) -> None:
+def check_place(folder: Path, record: RecordFile, outline: Outline, new: NewUnit, number: str | None) -> None:
     if new.topic is None:
         return
-    places = outlines.places_of(outline, record.types)
+    places = applied(record.types, outline)
     problem = places.problem(new.topic, new.section)
     if problem is None:
         return
-    faulty = (
-        f" Its {outlines.OUTLINE_FILE} is faulty, so only the places its types give it count until it is repaired: "
-        f"{outlines.fix(folder.name)}"
-        if isinstance(outline, Faulty)
-        else ""
-    )
     raise RefusalError(
         ErrorCode.INVALID_INPUT,
         f"The unit was not {done(number)}. Its place: {problem.text}.",
         f"The places {folder.name} allows: {places.listed()}. Name one of them in topic and section, or leave "
-        f"both out. `blueprint outline revise {folder.name}` declares a section of the record's own.{faulty}",
+        f"both out. `blueprint outline revise {folder.name}` declares a section of the record's own.",
     )
 
 
-def check_title(folder: Path, titles: dict[str, str], new: NewUnit, kind: Kind, number: str | None) -> None:
+def check_title(folder: Path, units: Units, new: NewUnit, kind: Kind, number: str | None) -> None:
     # A repeated create would otherwise add the same unit again under a second number.
     same = [
-        other for other, title in titles.items() if other[0] == kind.value and title == new.title and other != number
+        other
+        for other, unit in units.sound.items()
+        if unit.kind is kind and unit.title == new.title and other != number
     ]
     if same:
         raise RefusalError(
@@ -129,13 +125,8 @@ def check_title(folder: Path, titles: dict[str, str], new: NewUnit, kind: Kind, 
         )
 
 
-def reply(
-    folder: Path, unit: UnitFile, units: Units, outline: Outline | Faulty, wrote: str
-) -> dict[str, object] | Partial:
-    # The unit just written is sound, whatever its file held before.
-    others = Units(units.sound, {other: faulty for other, faulty in units.faulty.items() if other != unit.id})
-    fields: dict[str, object] = {"unit": unit.stored(), "folder": str(folder)}
-    return answered(fields, folder.name, others, outline, wrote=wrote)
+def reply(folder: Path, unit: UnitFile) -> dict[str, object]:
+    return {"unit": unit.stored(), "folder": str(folder)}
 
 
 def repeated(units: Units, new: NewUnit, kind: Kind) -> UnitFile | None:
@@ -148,7 +139,7 @@ def repeated(units: Units, new: NewUnit, kind: Kind) -> UnitFile | None:
     return None
 
 
-def create(args: list[str]) -> dict[str, object] | Partial:
+def create(args: list[str]) -> dict[str, object]:
     parsed = parse(args, CREATE)
     short_name = parsed.positional
     records.check_short_name(short_name)
@@ -161,23 +152,22 @@ def create(args: list[str]) -> dict[str, object] | Partial:
         with repo.locked(folder):
             record = records.load(folder)
             units = store.read_units(folder, store.unit_numbers(folder))
-            # Read for every unit, placed or not, so the reply says the same of one record whatever the unit.
-            outline = outlines.read_outline(folder, record.types)
+            outline = sound_outline(root, folder, record.types, {short_name: damaged_units(folder, units)})
             same = repeated(units, new, kind)
             if same is not None:
-                return reply(folder, same, units, outline, f"{same.id} was there already, and nothing was written.")
+                return reply(folder, same)
             check_of(folder, units.numbers, new, None)
             check_links(root, folder, units.numbers, new, None)
             check_place(folder, record, outline, new, None)
-            check_title(folder, units.titles(), new, kind, None)
+            check_title(folder, units, new, kind, None)
             # Taken only once every check passed, so a refused unit uses up no number.
             number = f"{kind.value}{records.take_number(folder, record, kind):03}"
             unit = UnitFile(id=number, **new.model_dump())
             store.write_unit(folder, unit)
-    return reply(folder, unit, units, outline, f"{number} was created.")
+    return reply(folder, unit)
 
 
-def revise(args: list[str]) -> dict[str, object] | Partial:
+def revise(args: list[str]) -> dict[str, object]:
     parsed = parse(args, REVISE)
     short_name = parsed.positional
     records.check_short_name(short_name)
@@ -189,16 +179,16 @@ def revise(args: list[str]) -> dict[str, object] | Partial:
         with repo.locked(folder):
             record = records.load(folder)
             units = store.read_units(folder, store.unit_numbers(folder))
-            # Read for every unit, placed or not, so the reply says the same of one record whatever the unit.
-            outline = outlines.read_outline(folder, record.types)
             linking.check_present(folder, units, number)
+            # Other damaged units do not stop it: after a limit is lowered several are repaired, one by one.
+            outline = sound_outline(root, folder, record.types, {})
             check_of(folder, units.numbers, new, number)
             check_links(root, folder, units.numbers, new, number)
             check_place(folder, record, outline, new, number)
-            check_title(folder, units.titles(), new, Kind(number[0]), number)
+            check_title(folder, units, new, Kind(number[0]), number)
             unit = UnitFile(id=number, **new.model_dump())
             store.write_unit(folder, unit)
-    return reply(folder, unit, units, outline, f"{number} was revised.")
+    return reply(folder, unit)
 
 
 def link(args: list[str]) -> dict[str, object]:

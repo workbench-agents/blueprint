@@ -6,7 +6,13 @@ import pytest
 from blueprint.links.model import LinksFile
 from blueprint.unit import linking
 from tests.plugin.cli.blueprint.links.support import LINK, TEST, commit, edit, git, linked_repo
-from tests.plugin.cli.blueprint.support import UNIT, links_file, lock_is_held, unit_file
+from tests.plugin.cli.blueprint.support import (
+    UNIT,
+    links_file,
+    lock_is_held,
+    refused_as_damaged,
+    unit_file,
+)
 
 PROVEN = {
     "claim": "login checks",
@@ -291,17 +297,6 @@ def test_places_that_end_up_at_the_same_lines_are_one(linked, cli):
     assert [place["at"] for place in unit["anchors"].values()] == ["src/d.py:2-4"]
 
 
-@pytest.mark.parametrize("unread", ["D001", "D002"])
-def test_a_unit_is_not_judged_while_its_file_or_that_of_one_it_cites_cannot_be_read(linked, cli, unread):
-    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"statement": "As [[D002]]."})[0] == 0
-    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
-    sent = judged(cli)
-    unit_file(linked, unread).write_text("not json")
-    assert show(cli)["waiting"] == {}
-    reply = refused(cli, sent)
-    assert f"auth:D001 cannot be judged while a file of auth:{unread} cannot be read" in reply["message"]
-
-
 def test_a_rejected_approach_is_neither_shown_nor_judged(linked, cli):
     code, reply = cli("verify", "show", "auth", "--unit", "R001")
     assert (code, reply["error"]) == (1, "not_allowed_now")
@@ -358,18 +353,17 @@ def test_the_table_has_a_row_for_each_unit_with_what_is_missing(linked, cli):
     assert table[2:] == ["| auth:D001 | wrong link | no claim uses P1; login checks: a \\| b |"]
 
 
-@pytest.mark.parametrize("args", [(), ("auth",)])
-def test_a_faulty_file_makes_what_is_shown_partial(linked, cli, args):
+@pytest.mark.parametrize("args", [(), ("auth",), ("auth", "--unit", "D001")])
+def test_nothing_is_shown_while_any_file_of_the_tree_is_damaged(linked, cli, args):
     unit_file(linked, "R001").write_text("not json")
-    reply = show(cli, *args)
-    assert (reply["status"], set(reply["faulty"])) == ("partial", {"auth:R001"})
+    refused_as_damaged(cli("verify", "show", *args), "blueprint/auth/R001.json")
 
 
-def test_a_faulty_file_makes_the_reply_partial_and_the_unit_is_still_verified(linked, cli):
+def test_nothing_is_recorded_while_any_file_of_the_tree_is_damaged(linked, cli):
+    sent = judged(cli)
     unit_file(linked, "R001").write_text("not json")
-    reply = judge(cli, judged(cli))
-    assert (reply["status"], set(reply["faulty"])) == ("partial", {"auth:R001"})
-    assert state(linked) == "verified"
+    refused_as_damaged(cli("verify", "judge", stdin={"units": [sent]}), "blueprint/auth/R001.json")
+    assert state(linked) == "implemented"
 
 
 @pytest.mark.parametrize("words", [("verify", "schema", "x"), ("verify", "judge", "x"), ("verify", "show", "a", "b")])

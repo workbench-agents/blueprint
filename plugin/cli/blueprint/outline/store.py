@@ -3,7 +3,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from blueprint.outline.model import Outline
-from blueprint.outline.places import Places, applied, problems, required_places
+from blueprint.outline.places import problems
 from blueprint.shared import repo
 from blueprint.shared.reply import field_errors
 from blueprint.topics.model import TypeName
@@ -18,8 +18,8 @@ def outline_file(folder: Path) -> Path:
 
 def fix(short_name: str) -> str:
     return (
-        "`blueprint outline schema` returns its schema. Send the whole outline, corrected, "
-        f"to `blueprint outline revise {short_name}`."
+        "`blueprint outline schema` returns its schema. Send the whole outline, corrected from what `content` "
+        f"holds, to `blueprint outline revise {short_name}`."
     )
 
 
@@ -38,11 +38,6 @@ def read_outline(folder: Path, types: list[TypeName]) -> Outline | Faulty:
     if found:
         return Faulty("; ".join(found), as_far_as_read(data))
     return outline
-
-
-def places_of(outline: Outline | Faulty, types: list[TypeName]) -> Places:
-    # A faulty outline does not block the record: its places are then those its types give it.
-    return required_places(types) if isinstance(outline, Faulty) else applied(types, outline)
 
 
 def write_outline(folder: Path, outline: Outline) -> None:
