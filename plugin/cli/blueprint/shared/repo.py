@@ -36,6 +36,8 @@ def file_errors_refused() -> Generator[None]:
     try:
         yield
     except OSError as error:
+        if error.filename is None:  # no file to name to the user, so it is answered as a crash
+            raise
         raise RefusalError(
             ErrorCode.ENVIRONMENT,
             f"{error.strerror}: {error.filename}",
