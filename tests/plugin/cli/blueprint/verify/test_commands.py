@@ -3,8 +3,10 @@ from pathlib import Path
 
 import pytest
 
+from blueprint.links.model import LinksFile
+from blueprint.unit import linking
 from tests.plugin.cli.blueprint.links.support import LINK, TEST, commit, edit, git, linked_repo
-from tests.plugin.cli.blueprint.support import UNIT, links_file, unit_file
+from tests.plugin.cli.blueprint.support import UNIT, links_file, lock_is_held, unit_file
 
 PROVEN = {
     "claim": "login checks",
@@ -179,15 +181,41 @@ def test_a_verified_unit_goes_stale_and_is_implemented_once_linked_again(linked,
     assert state(linked) == "implemented"
 
 
-def test_linking_a_verified_unit_to_the_same_code_and_tests_keeps_it_verified(linked, cli):
+def test_sending_the_same_link_again_keeps_a_unit_verified_whatever_its_places_are_named(linked, cli):
     judge(cli, judged(cli))
-    link = {
-        "anchors": [{"file": "src/login.py", "start": 4, "end": 5, "name": "another name"}],
-        "proofs": [{"file": "tests/test_login.py", "start": 1, "end": 2}],
-    }
-    assert cli("unit", "link", "auth", "--unit", "D001", stdin=link)[0] == 0
+    renamed = LINK | {"anchors": [LINK["anchors"][0] | {"name": "another name"}]}
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=renamed)[0] == 0
     assert state(linked) == "verified"
-    assert cli("unit", "link", "auth", "--unit", "D001", stdin=link | {"proofs": []})[0] == 0
+
+
+@pytest.mark.parametrize(
+    "link",
+    [
+        LINK | {"anchors": [{"file": "src/login.py", "start": 8, "end": 9}]},
+        LINK | {"proofs": [{"file": "tests/test_login.py", "start": 2, "end": 2}]},
+        LINK | {"anchors": LINK["proofs"], "proofs": LINK["anchors"]},
+        # The same text in another file is other code: what it calls may differ.
+        LINK | {"anchors": [{"file": "src/other.py", "start": 1, "end": 2}]},
+    ],
+)
+def test_a_verified_unit_linked_to_anything_else_is_implemented_again(linked, cli, link):
+    (linked / "src" / "other.py").write_text("def login(user):\n    return check(user)\n")
+    git(linked, "add", "-A")
+    judge(cli, judged(cli))
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=link)[0] == 0
+    assert state(linked) == "implemented"
+
+
+@pytest.mark.parametrize("reworded", ["D001", "D002"])
+def test_a_verified_unit_linked_again_after_a_rewording_is_implemented_again(linked, cli, reworded):
+    # D001 cites D002, so a rewording of either is another claim.
+    fields = {"D001": UNIT | {"statement": "As [[D002]]."}, "D002": UNIT | {"title": "Two"}}
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=fields["D001"])[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    judge(cli, judged(cli))
+    changed = fields[reworded] | {"title": "Reworded"}
+    assert cli("unit", "revise", "auth", "--unit", reworded, stdin=changed)[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
     assert state(linked) == "implemented"
 
 
@@ -201,7 +229,7 @@ def test_a_judgement_of_what_stood_there_before_is_refused(linked, cli):
     assert "auth:D001 is not as `verify show` gave it" in reply["message"]
 
 
-@pytest.mark.parametrize("change", ["a proof", "a cited unit", "the unit"])
+@pytest.mark.parametrize("change", ["an anchor", "a proof", "a cited unit", "the unit"])
 def test_what_was_seen_changes_with_all_that_was_shown(linked, cli, change):
     cites = UNIT | {"title": "Two", "statement": "As [[D001]]."}
     assert cli("unit", "revise", "auth", "--unit", "D002", stdin=cites)[0] == 0
@@ -210,6 +238,8 @@ def test_what_was_seen_changes_with_all_that_was_shown(linked, cli, change):
     sent = judged(cli, unit="D002")
     if change == "a proof":
         edit(linked, "tests/test_login.py", "'ann'", "'bob'")
+    elif change == "an anchor":
+        edit(linked, "src/login.py", "return True", "return False")
     elif change == "a cited unit":
         assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"title": "Reworded"})[0] == 0
     else:
@@ -217,6 +247,89 @@ def test_what_was_seen_changes_with_all_that_was_shown(linked, cli, change):
     assert "auth:D002 is stale" in refused(cli, sent)["message"]
     assert cli("unit", "link", "auth", "--unit", "D002", stdin=link)[0] == 0
     assert "auth:D002 is not as `verify show` gave it" in refused(cli, sent)["message"]
+
+
+def test_a_judgement_still_holds_when_the_code_only_shifted_since_it_was_shown(linked, cli):
+    sent = judged(cli)
+    (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
+    assert judge(cli, sent)["units"][0]["state"] == "verified"
+
+
+def test_the_ids_follow_the_order_of_the_places_and_a_judgement_of_another_order_is_refused(linked, cli):
+    login, check = {"file": "src/login.py", "start": 4, "end": 5}, {"file": "src/login.py", "start": 8, "end": 9}
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": [check, login]})[0] == 0
+    [unit] = show(cli, "auth")["units"]
+    assert [place["at"] for place in unit["anchors"].values()] == ["src/login.py:4-5", "src/login.py:8-9"]
+    sent = judged(cli, UNPROVEN | {"anchors": ["A1", "A2"]})
+    one, two = "def login(user):\n    return check(user)\n", "def check(user):\n    return True\n"
+    (linked / "src" / "login.py").write_text(f"import os\n\n\n{two}\n\n{one}")
+    assert "is not as `verify show` gave it" in refused(cli, sent)["message"]
+
+
+def test_a_unit_that_stays_implemented_keeps_the_lines_it_was_linked_at(linked, cli):
+    # Else its baseline moves though nothing was confirmed.
+    before = links_file(linked, "D001").read_bytes()
+    (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
+    judge(cli, judged(cli, UNPROVEN | {"proofs": PROVEN["proofs"]}))
+    assert links_file(linked, "D001").read_bytes() == before
+
+
+def test_places_that_end_up_at_the_same_lines_are_one(linked, cli):
+    lines = "one\ntwo\nthree\n"
+    for name in ("a", "b"):
+        (linked / "src" / f"{name}.py").write_text(lines)
+    git(linked, "add", "-A")
+    places = [{"file": f"src/{name}.py", "start": 1, "end": 3} for name in ("a", "b")]
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK | {"anchors": places})[0] == 0
+    commit(linked, "link")
+    for name in ("a", "b"):
+        (linked / "src" / f"{name}.py").unlink()
+    # Much else beside them, so git takes the file for a new one and not for either of the two renamed.
+    (linked / "src" / "d.py").write_text("# new\n" + lines + "".join(f"other {n}\n" for n in range(40)))
+    git(linked, "add", "-A")
+    [unit] = show(cli, "auth")["units"]
+    assert [place["at"] for place in unit["anchors"].values()] == ["src/d.py:2-4"]
+
+
+@pytest.mark.parametrize("unread", ["D001", "D002"])
+def test_a_unit_is_not_judged_while_its_file_or_that_of_one_it_cites_cannot_be_read(linked, cli, unread):
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"statement": "As [[D002]]."})[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    sent = judged(cli)
+    unit_file(linked, unread).write_text("not json")
+    assert show(cli)["waiting"] == {}
+    reply = refused(cli, sent)
+    assert f"auth:D001 cannot be judged while a file of auth:{unread} cannot be read" in reply["message"]
+
+
+def test_a_rejected_approach_is_neither_shown_nor_judged(linked, cli):
+    code, reply = cli("verify", "show", "auth", "--unit", "R001")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "auth:R001 is not linked" in reply["message"]
+
+
+def test_a_judgement_with_wrong_ids_alone_is_invalid(linked, cli):
+    assert refused(cli, judged(cli, PROVEN | {"anchors": ["A7"]}))["error"] == "invalid_input"
+
+
+def test_the_units_to_fix_are_named_with_the_most_serious_first(linked, cli):
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
+    broken = {"claim": "x", "mark": "broken", "note": "It returns."}
+    reply = judge(cli, judged(cli, {"claim": "x", "mark": "unproven", "note": "n"}), judged(cli, broken, unit="D002"))
+    assert reply["to_fix"] == ["auth:D002", "auth:D001"]
+
+
+def test_judging_waits_for_the_lock_of_the_record(linked, cli, monkeypatch):
+    seen = []
+    real = linking.write
+
+    def write(folder: Path, number: str, new: LinksFile) -> bool:
+        seen.append(lock_is_held(folder))
+        return real(folder, number, new)
+
+    monkeypatch.setattr(linking, "write", write)
+    judge(cli, judged(cli))
+    assert seen == [True]
 
 
 def test_one_refused_unit_keeps_a_proven_one_from_being_recorded(linked, cli):

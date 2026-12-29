@@ -17,6 +17,7 @@ def sent(*claims: dict, **fields: object) -> dict:
         ([sent(PROVEN | {"proofs": []})], "a claim that is proven has a proof"),
         ([sent(PROVEN | {"mark": "not_code", "anchors": [], "note": "n"})], "not_code has no proofs"),
         ([sent({"claim": "x", "mark": "unproven"})], "a claim that is unproven needs a note"),
+        ([sent({"claim": "x", "mark": "unanchored"})], "a claim that is unanchored needs a note"),
         ([sent({"claim": "x", "mark": "broken"})], "a claim that is broken needs a note"),
         ([sent({"claim": "x", "mark": "not_code"})], "a claim that is not_code needs a note"),
         ([sent(PROVEN | {"proofs": [{"proof": "P1"}]})], "breaks"),

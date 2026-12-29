@@ -118,12 +118,11 @@ class LinksFile(BaseModel):
             raise ValueError(msg)
         return self
 
-    def confirms_as_much_as(self, other: "LinksFile") -> bool:
-        # Whether both tie the same wording, and that of the same cited units, to the same code and tests, wherever
-        # it stands and whatever it is named.
+    def same_link(self, other: "LinksFile") -> bool:
+        # Whether both tie the same wording, and that of the same cited units, to the same lines of the same files,
+        # whatever the places are named. The same text elsewhere is other code.
         def told(links: "LinksFile") -> tuple[object, ...]:
-            anchors, proofs = (sorted(place.fingerprint for place in of) for of in (links.anchors, links.proofs))
-            return links.wording, links.references, anchors, proofs
+            return links.wording, links.references, *(in_order(of, {"name"}) for of in (links.anchors, links.proofs))
 
         return told(self) == told(other)
 

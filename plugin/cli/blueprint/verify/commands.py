@@ -34,10 +34,10 @@ def schema(args: list[str]) -> dict[str, object]:
 
 
 def waiting(found: Report) -> dict[str, list[str]]:
-    # The units a verifier has not confirmed, by record; a stale one is for sync first.
+    # The units a verifier has not confirmed, by record.
     units: dict[str, list[str]] = {}
     for name, links in found.intact.items():
-        if links.state is UnitState.IMPLEMENTED:
+        if links.state is UnitState.IMPLEMENTED and why_not(found, name) is None:
             short_name, _, number = name.partition(":")
             units.setdefault(short_name, []).append(number)
     return units
@@ -45,11 +45,14 @@ def waiting(found: Report) -> dict[str, list[str]]:
 
 def why_not(found: Report, name: str) -> str | None:
     # Why a unit's link cannot be judged now, or None when it can.
-    if name in found.intact:
-        return None
-    if name in found.linked:
+    links = found.linked.get(name)
+    if unread := [one for one in (name, *(links.references if links else ())) if found.unreadable(one)]:
+        return f"{name} cannot be judged while a file of {', '.join(unread)} cannot be read"
+    if links is None:
+        return f"{name} is not linked: sync links a decision or a constraint first"
+    if name not in found.intact:
         return f"{name} is stale: sync links it again first"
-    return f"{name} is not linked: sync links it first"
+    return None
 
 
 def show(args: list[str]) -> dict[str, object] | Partial:
@@ -66,12 +69,16 @@ def show(args: list[str]) -> dict[str, object] | Partial:
         store.check_numbers(numbers)
         units = store.read_units(folder, store.unit_numbers(folder))
         for number in numbers:
-            linking.linkable(folder, units, number)
+            linking.check_present(folder, units, number)
         found = report(root)
         named = numbers or waiting(found).get(folder.name, [])
         wrong = [why for number in named if (why := why_not(found, f"{folder.name}:{number}"))]
         if wrong:
-            raise RefusalError(ErrorCode.NOT_ALLOWED_NOW, f"{'; '.join(wrong)}.", "Leave them out, or run sync first.")
+            raise RefusalError(
+                ErrorCode.NOT_ALLOWED_NOW,
+                f"{'; '.join(wrong)}.",
+                "Leave them out, or put right what is said of each first.",
+            )
         return found.answer({"units": [brief(root, found, folder, number) for number in dict.fromkeys(named)]})
 
 
@@ -118,7 +125,7 @@ def check(found: Report, judged: list[Verification]) -> None:
             ErrorCode.NOT_ALLOWED_NOW if unfit else ErrorCode.INVALID_INPUT,
             f"Nothing was recorded. {'; '.join([*unfit, *wrong])}.",
             "Read each unit named with `blueprint verify show <short_name> --unit <number>`, judge it as it is now, "
-            "and send the judgement again. One that is stale or not linked is for sync first: leave it out.",
+            "and send the judgement again. Leave out one that is stale, not linked or cannot be read.",
         )
 
 

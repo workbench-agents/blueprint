@@ -36,7 +36,7 @@ A record is made of units: each decision, constraint or rejected approach is one
 | `blueprint record validate` | What is wrong, in one record or in all of them. |
 | `blueprint record remove` | A record no longer wanted, deleted; git keeps its history. |
 
-Input is JSON on standard input, and every reply is JSON. `blueprint status show` says what can be done now.
+Input is JSON on standard input, or for a judgement in a file named with `--from`, and every reply is JSON. `blueprint status show` says what can be done now.
 
 ## With caliper
 

@@ -34,7 +34,7 @@ What to verify: $ARGUMENTS
    One case of a claim about all of them, or a test that a thing happens when the claim is that nothing else does, tests the claim and does not prove it.
 4. **Use each place where it truly serves a claim, and only there.** A place that serves none is left out, and the command reports it. Don't find it a claim to be kind: a test of a neighbouring behaviour serves none.
 
-An anchor may be the text of a skill, a prompt or a rule: what an agent does is carried by the line that tells it so. Such a claim seldom has a proof, and that is no fault of the link.
+An anchor may be the text of a skill, a prompt or a rule: what an agent does is carried by the line that tells it so, and the order of a text by its headings. Such a claim seldom has a proof, and that is no fault of the link.
 
 Read beyond the places as far as a claim needs it: what a test helper does, what the code calls. Don't go looking for better anchors or tests; in a note, say what is missing.
 
@@ -46,8 +46,8 @@ Write the JSON to a temporary file outside the repository, all the units of the 
 
 Your reply goes to a session that did not see your work. Give:
 
-1. the units in the reply's `to_fix`, in that order: what is wrong, with the file and lines, and what would put it right;
+1. the units in the `to_fix` of each reply, in that order: what is wrong, with the file and lines, and what would put it right;
 2. the claims with no proof, one line each, those that would hurt most if they broke first;
-3. the reply's `table`, as it is;
+3. the `table` of each reply, as it is;
 4. the units now recorded as verified: the command changed their links files, which are to be committed with the rest;
 5. what you could not tell.

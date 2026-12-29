@@ -6,7 +6,7 @@ from pathlib import Path
 from blueprint.links import history
 from blueprint.links import store as links
 from blueprint.links.impact import HighImpact, impact, level
-from blueprint.links.model import LinksFile, UnitState
+from blueprint.links.model import LinksFile, Place, UnitState
 from blueprint.links.stale import Elsewhere, Kind, PlaceState, Reason, checked
 from blueprint.record import state as states
 from blueprint.record.faults import repair_hints
@@ -55,6 +55,10 @@ class Report:
     def never_linked(self, name: str) -> bool:
         faulty = self.cause.get("faulty_links")
         return name not in self.linked and not (isinstance(faulty, dict) and name in faulty)
+
+    def unreadable(self, name: str) -> bool:
+        # Whether the unit's file, or its links file, is there and cannot be read.
+        return any(isinstance(found, dict) and name in found for found in self.cause.values())
 
     def reply(self) -> dict[str, object] | Partial:
         fields: dict[str, object] = {
@@ -168,21 +172,19 @@ def elsewhere_now(places: object) -> list[object]:
 
 
 def at_now(kept: LinksFile, places: object) -> LinksFile:
-    # The links with each place that shifted or moved at the lines it is at now.
+    # The links with each place that shifted or moved at the lines it is at now. Two that are now at the same lines are
+    # one place.
     gone = {
         (place["kind"], place["file"], place["start"], place["end"]): place["now"]
         for place in (places if isinstance(places, list) else [])
         if place["now"] is not None
     }
-    return kept.model_copy(
-        update={
-            field: [place.model_copy(update=gone.get((kind.value, *place.key), {})) for place in kept_places]
-            for field, kind, kept_places in (
-                ("anchors", Kind.ANCHOR, kept.anchors),
-                ("proofs", Kind.PROOF, kept.proofs),
-            )
-        }
-    )
+
+    def now(kind: Kind, of: list[Place]) -> list[Place]:
+        found = [place.model_copy(update=gone.get((kind.value, *place.key), {})) for place in of]
+        return list({place.key: place for place in found}.values())
+
+    return kept.model_copy(update={"anchors": now(Kind.ANCHOR, kept.anchors), "proofs": now(Kind.PROOF, kept.proofs)})
 
 
 def since(

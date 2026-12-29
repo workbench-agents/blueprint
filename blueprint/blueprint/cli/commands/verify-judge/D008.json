@@ -1,6 +1,6 @@
 {
   "id": "D008.01",
-  "title": "Only a unit whose every claim is proven is recorded as verified",
+  "title": "Only a unit whose every claim code could carry is proven is recorded as verified",
   "statement": "A verified unit is recorded so in its links file, at the lines its places are at now. Any other verdict leaves the unit implemented, or makes it implemented again.",
   "why": "Verified then means one thing. The claims with no proof are in the reply, and not kept: the next verifier finds them again from the code as it is then. Delegated (U4).",
   "topic": "interface",
