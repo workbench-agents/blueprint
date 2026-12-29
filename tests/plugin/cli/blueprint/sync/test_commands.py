@@ -229,7 +229,7 @@ def test_a_write_that_fails_names_the_units_linked_before_it(linked, cli, monkey
     code, reply = cli("sync", "judge", stdin={"units": [judged("auth:D001"), judged("auth:D002")]})
     assert (code, reply["error"]) == (1, "environment")
     assert "auth:D002 could not be written" in reply["message"]
-    assert "Linked before it: auth:D001" in reply["message"]
+    assert "Written before it: auth:D001" in reply["message"]
 
 
 def test_a_faulty_unit_is_repaired_before_it_is_judged(linked, cli):

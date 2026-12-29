@@ -118,6 +118,15 @@ class LinksFile(BaseModel):
             raise ValueError(msg)
         return self
 
+    def confirms_as_much_as(self, other: "LinksFile") -> bool:
+        # Whether both tie the same wording, and that of the same cited units, to the same code and tests, wherever
+        # it stands and whatever it is named.
+        def told(links: "LinksFile") -> tuple[object, ...]:
+            anchors, proofs = (sorted(place.fingerprint for place in of) for of in (links.anchors, links.proofs))
+            return links.wording, links.references, anchors, proofs
+
+        return told(self) == told(other)
+
     def stored(self) -> dict[str, object]:
         # Keys in a fixed order and places sorted, so a rewrite changes only what changed (links:D019).
         return {

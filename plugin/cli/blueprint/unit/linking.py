@@ -79,13 +79,18 @@ def prepared(root: Path, folder: Path, number: str, new: NewLinks) -> LinksFile:
             f"The unit was not linked. Of the units it cites: {'; '.join(problem for problem, _ in unread)}.",
             f"{' '.join(dict.fromkeys(fix for _, fix in unread))} Then link it again.",
         )
-    return LinksFile(
+    linked = LinksFile(
         state=UnitState.IMPLEMENTED,
         wording=unit.wording,
         anchors=code.taken(root, new.anchors),
         proofs=code.taken(root, new.proofs),
         references=references,
     )
+    path = links.links_file(folder, number)
+    kept = links.read_links(path) if path.is_file() else None
+    # What a verifier confirmed still holds when the same code is linked for the same wording (links:D030).
+    confirmed = isinstance(kept, LinksFile) and kept.state is UnitState.VERIFIED and kept.confirms_as_much_as(linked)
+    return linked.model_copy(update={"state": UnitState.VERIFIED}) if confirmed else linked
 
 
 def write(folder: Path, number: str, new: LinksFile) -> bool:
