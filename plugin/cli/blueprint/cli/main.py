@@ -1,11 +1,13 @@
 import sys
 
 from blueprint.cli import crash
-from blueprint.cli.index import COMMANDS, next_actions
+from blueprint.cli.index import COMMANDS, STATUS_SHOW, next_actions
 from blueprint.repo import pin
 from blueprint.shared import repo
+from blueprint.shared.args import UsageAskedError
 from blueprint.shared.command import Command
-from blueprint.shared.reply import ErrorCode, Failure, Ok, RefusalError, Reply, to_json
+from blueprint.shared.reply import ErrorCode, Failure, NextAction, Ok, RefusalError, Reply, to_json
+from blueprint.status.commands import version
 
 BUG_FORM = "https://github.com/workbench-agents/blueprint/issues/new?template=bug.yml"
 
@@ -15,13 +17,34 @@ def command_of(argv: list[str]) -> Command | None:
     return COMMANDS.get((argv[0], argv[1])) if len(argv) >= 2 else None
 
 
+def usage_of(command: Command) -> str:
+    # A command's usage is held by its parser, which every command calls before it does anything.
+    try:
+        command.run(["--help"])
+    except UsageAskedError as asked:
+        return str(asked)
+    msg = f"{command.spelling} did not parse its arguments"
+    raise TypeError(msg)
+
+
+def help_on(words: list[str]) -> Ok | None:
+    # The commands whose first words, the noun and the verb, are these; with no words, all of them.
+    listed = [command for command in COMMANDS.values() if [command.noun, command.verb][: len(words)] == words]
+    if not listed:
+        return None
+    fields: dict[str, object] = {"version": version(), "commands": [usage_of(command) for command in listed]}
+    return Ok(fields, [NextAction(STATUS_SHOW.spelling, STATUS_SHOW.about)])
+
+
 def dispatch(argv: list[str]) -> Ok:
+    if (not argv or argv[-1] == "--help") and (reply := help_on(argv[:-1][:2])):
+        return reply
     command = command_of(argv)
     if command is None:
         given = " ".join(argv[:2])
         raise RefusalError(
             ErrorCode.UNKNOWN_COMMAND,
-            f"There is no command named {given!r}." if argv else "No command was given.",
+            f"There is no command named {given!r}.",
             f"Run one of: {', '.join(command.spelling for command in COMMANDS.values())}.",
         )
     refuse_bad_settings()

@@ -23,11 +23,17 @@ class Parsed:
     switches: frozenset[str] = frozenset()
 
 
+class UsageAskedError(Exception):
+    """A command was given --help alone; its usage is the answer, and the command does nothing."""
+
+
 def refusal(usage: Usage, message: str) -> RefusalError:
     return RefusalError(ErrorCode.INVALID_INPUT, message, f"Run it as: {usage.text}")
 
 
 def parse(args: list[str], usage: Usage) -> Parsed:
+    if args == ["--help"]:
+        raise UsageAskedError(usage.text)
     positional: str | None = None
     lists: dict[str, list[str]] = {name: [] for name in usage.lists}
     singles: dict[str, str] = {}
