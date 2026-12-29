@@ -76,8 +76,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 316,
-      "end": 328,
+      "start": 70,
+      "end": 90,
+      "name": "When unlinked and when unproven",
+      "fingerprint": "2c28a1c76d2e9952"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 334,
+      "end": 346,
       "name": "and the claim is not kept as unproven; Its unit is a wrong link",
       "fingerprint": "5635ea59173dbd8d"
     },

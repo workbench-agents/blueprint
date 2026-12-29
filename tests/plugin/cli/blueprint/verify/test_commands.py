@@ -65,8 +65,26 @@ def test_schema_returns_the_form_and_what_each_word_means(cli):
     assert list(reply["marks"]) == ["proven", "unlinked", "unproven", "unanchored", "broken", "not_code"]
     assert list(reply["verdicts"]) == ["broken", "wrong_link", "unproven", "verified"]
     assert all([*reply["marks"].values(), *reply["verdicts"].values()])
-    assert "tests that are not linked would together catch every one" in reply["marks"]["unlinked"]
-    assert "no test would catch, linked or not" in reply["marks"]["unproven"]
+
+
+def test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be(cli):
+    _, reply = cli("verify", "schema")
+    meant = {
+        "proven": "A proof would fail if the claim stopped being true",
+        "unlinked": "tests that are not linked would together catch every one",
+        "unproven": "no test would catch, linked or not",
+        "unanchored": "none of the anchors does",
+        "broken": "does something else than the claim says",
+        "not_code": "No code could",
+    }
+    assert {word for word, about in reply["marks"].items() if meant[word] in about} == set(meant)
+    meant = {
+        "broken": "not what the linked code does",
+        "wrong_link": "its test is not linked",
+        "unproven": "a claim has no proof",
+        "verified": "Every claim that code could carry is proven",
+    }
+    assert {word for word, about in reply["verdicts"].items() if meant[word] in about} == set(meant)
     claim = reply["schema"]["$defs"]["Claim"]["properties"]
     assert (claim["claim"]["maxLength"], claim["note"]["anyOf"][0]["maxLength"]) == (160, 300)
     assert reply["schema"]["$defs"]["Proof"]["properties"]["breaks"]["maxLength"] == 160
@@ -348,13 +366,13 @@ def test_a_place_any_claim_uses_is_not_idle(linked, cli):
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=link)[0] == 0
     [unit] = judge(cli, judged(cli, PROVEN, PROVEN | {"claim": "check passes", "anchors": ["A2"]}))["units"]
     assert (unit["verdict"], unit["idle"]) == ("wrong_link", ["P2"])
-    both = PROVEN | {
+    both = UNPROVEN | {
         "claim": "check passes",
         "anchors": ["A2"],
         "proofs": [{"proof": p, "breaks": "x"} for p in ("P1", "P2")],
     }
     [unit] = judge(cli, judged(cli, PROVEN, both))["units"]
-    assert (unit["verdict"], unit["idle"]) == ("verified", [])
+    assert (unit["verdict"], unit["idle"]) == ("unproven", [])
 
 
 def test_a_claim_no_code_could_carry_does_not_hold_a_unit_back(linked, cli):
@@ -497,6 +515,8 @@ def test_places_that_end_up_at_the_same_lines_are_one(linked, cli, kind):
     git(linked, "add", "-A")
     [unit] = show(cli, "auth")["units"]
     assert [place["at"] for place in unit[kind].values()] == ["src/d.py:2-4"]
+    assert judge(cli, judged(cli))["units"][0]["written"] is True
+    assert [place["file"] for place in json.loads(links_file(linked, "D001").read_text())[kind]] == ["src/d.py"]
 
 
 def test_a_rejected_approach_is_neither_shown_nor_judged(linked, cli):

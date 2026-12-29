@@ -34,13 +34,6 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 13,
-      "end": 16,
-      "name": "Lines count from 1",
-      "fingerprint": "4a8e7c2d15e5a969"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "start": 42,
       "end": 44,
       "name": "test_a_path_runs_from_the_repository_root",

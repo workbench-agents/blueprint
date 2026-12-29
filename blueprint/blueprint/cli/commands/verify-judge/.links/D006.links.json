@@ -48,57 +48,57 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 132,
-      "end": 137,
+      "start": 150,
+      "end": 155,
       "name": "else unproven when a claim is, else verified",
       "fingerprint": "f3faf13ebe50de7e"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 147,
-      "end": 154,
+      "start": 165,
+      "end": 172,
       "name": "else unproven when a claim is, else verified",
       "fingerprint": "424c29a027167975"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 300,
-      "end": 313,
+      "start": 318,
+      "end": 331,
       "name": "the CLI finds them; Broken when a claim is; or a place serves no claim",
       "fingerprint": "62d153db2bdc756d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 316,
-      "end": 328,
+      "start": 334,
+      "end": 346,
       "name": "or its test is there and not linked",
       "fingerprint": "5635ea59173dbd8d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 336,
-      "end": 339,
+      "start": 354,
+      "end": 357,
       "name": "Broken when a claim is",
       "fingerprint": "3c82693360f5a5bd"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 342,
-      "end": 357,
+      "start": 360,
+      "end": 375,
       "name": "The CLI finds the places no claim uses",
-      "fingerprint": "5c85455eb91531e6"
+      "fingerprint": "f70464bbc49efe17"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 360,
-      "end": 362,
+      "start": 378,
+      "end": 380,
       "name": "else unproven when a claim is, else verified",
       "fingerprint": "82688722745d4c97"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 537,
-      "end": 540,
+      "start": 557,
+      "end": 560,
       "name": "else a wrong link when a claim's anchor is there and not linked",
       "fingerprint": "3d1ee96d591461e5"
     },

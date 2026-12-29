@@ -1252,7 +1252,14 @@ def test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_it
     [issue] = [issue for issue in validated["issues"] if issue["kind"] == "links"]
     assert (issue["damaged"], issue["content"]) == (True, {"state": "verified"})
     assert issue["fix"].startswith("`blueprint unit link auth --unit D001` writes it anew when the unit has code")
-    assert "With no code yet, it needs no links file: tell the user to remove .links/D001.links.json" in issue["fix"]
+    assert "tell the user to remove .links/D001.links.json" in issue["fix"]
+
+
+def test_the_fix_of_a_damaged_links_file_says_that_a_unit_with_no_code_yet_needs_none(code, cli):
+    write_links(code, "D001", "{}")
+    _, validated = cli("record", "validate", "auth")
+    [issue] = [issue for issue in validated["issues"] if issue["kind"] == "links"]
+    assert "With no code yet, it needs no links file: tell the user to remove" in issue["fix"]
 
 
 def test_link_holds_the_records_lock(code, cli, monkeypatch):

@@ -184,7 +184,8 @@ def test_the_planned_units_of_every_record_are_listed(linked, cli):
     for name in ("billing", "mail"):
         cli("record", "create", "--under", "auth", stdin=AUTH | {"name": name.title(), "short_name": name})
         assert cli("unit", "create", name, "--kind", "D", stdin=UNIT)[0] == 0
-    assert check(cli)["planned"] == ["billing:D001", "mail:D001"]
+    assert cli("unit", "create", "mail", "--kind", "D", stdin=UNIT | {"title": "Send them"})[0] == 0
+    assert check(cli)["planned"] == ["billing:D001", "mail:D001", "mail:D002"]
 
 
 def test_each_reason_a_unit_is_stale_is_given_when_several_hold(linked, cli):
