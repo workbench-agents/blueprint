@@ -1,0 +1,8 @@
+{
+  "id": "D006",
+  "title": "It reads the pin, and where the repository is on GitHub",
+  "statement": "It takes no argument. It reads the pin and the coverage table of .workbench.toml, and from git the address of the remote origin and its default branch.",
+  "why": "All of it is in the repository already, and a name typed by hand can be wrong. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}

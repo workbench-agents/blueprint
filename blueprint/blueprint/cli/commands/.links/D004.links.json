@@ -1,13 +1,13 @@
 {
   "state": "implemented",
-  "wording": "6da9cbba2fd66c36",
+  "wording": "1d5eca1b14f14123",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "start": 49,
-      "end": 57,
+      "start": 106,
+      "end": 121,
       "name": "badge COMMANDS: the commands built so far",
-      "fingerprint": "9d99c67d5bdcbdd9"
+      "fingerprint": "328143635d083c83"
     },
     {
       "file": "plugin/cli/blueprint/cli/index.py",

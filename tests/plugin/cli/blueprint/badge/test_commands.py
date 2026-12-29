@@ -5,10 +5,11 @@ from xml.etree import ElementTree as ET
 import pytest
 
 from blueprint.badge.drawing import Colour, Part, badge
-from tests.plugin.cli.blueprint.links.support import edit, linked_repo
+from tests.plugin.cli.blueprint.links.support import edit, git, linked_repo
 from tests.plugin.cli.blueprint.support import links_file, refused_as_damaged, write_links
 
 PIN = '[blueprint]\nversion = "0.1.0"\n\n'
+WORKFLOW = ".github/workflows/blueprint-badges.yml"
 SVG = "{http://www.w3.org/2000/svg}"
 GREY, BLUE, GREEN, RED = "#9f9f9f", "#007ec6", "#4c1", "#e05d44"
 
@@ -139,4 +140,108 @@ def test_a_damaged_links_file_stops_it(linked, cli):
 
 def test_an_extra_argument_is_refused(linked, cli):
     code, reply = cli("badge", "show", "auth")
+    assert (code, reply["error"]) == (1, "invalid_input")
+
+
+@pytest.fixture
+def hosted(linked, cli) -> Path:
+    # On GitHub as acme/billing, whose default branch is trunk, and pinned.
+    git(linked, "remote", "add", "origin", "git@github.com:acme/billing.git")
+    git(linked, "update-ref", "refs/remotes/origin/trunk", "HEAD")
+    git(linked, "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/trunk")
+    cli("repo", "setup")
+    return linked
+
+
+def setup(cli) -> dict:
+    code, reply = cli("badge", "setup")
+    assert code == 0, reply
+    return {field: value for field, value in reply.items() if field not in {"status", "next"}}
+
+
+UNITS_LINE = "[![Units](https://github.com/acme/billing/raw/badges/units.svg)](blueprint)"
+SPEC_LINE = "[![Spec coverage](https://github.com/acme/billing/raw/badges/spec.svg)](blueprint)"
+
+
+def test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines(hosted, cli):
+    path = hosted / WORKFLOW
+    assert setup(cli) == {"file": str(path), "written": True, "own": False, "readme": [UNITS_LINE]}
+    text = path.read_text()
+    assert text.startswith("# Blueprint wrote this file")
+    assert "branches: ['trunk']" in text
+    assert "@branch@" not in text
+    assert git(hosted, "status", "--short", "--untracked-files=all").splitlines() == [
+        f"?? {WORKFLOW}",
+        "?? .workbench.toml",
+    ]
+
+
+def test_the_spec_line_is_given_once_the_repository_names_its_code(hosted, cli):
+    with (hosted / ".workbench.toml").open("a") as settings:
+        settings.write('\n[blueprint.coverage]\ncode = ["src"]\n')
+    assert setup(cli)["readme"] == [UNITS_LINE, SPEC_LINE]
+
+
+def test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back(hosted, cli):
+    setup(cli)
+    path = hosted / WORKFLOW
+    text = path.read_text()
+    assert setup(cli)["written"] is False
+    path.write_text(text + "# more\n")
+    assert setup(cli)["written"] is True
+    assert path.read_text() == text
+
+
+def test_a_workflow_without_the_mark_is_the_repositorys_own_and_kept(hosted, cli):
+    path = hosted / WORKFLOW
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"name: \xe9\n")
+    reply = setup(cli)
+    assert (reply["written"], reply["own"], reply["readme"]) == (False, True, [UNITS_LINE])
+    assert path.read_bytes() == b"name: \xe9\n"
+
+
+@pytest.mark.parametrize(
+    "url",
+    ["https://github.com/acme/billing", "https://github.com/acme/billing.git", "ssh://git@github.com/acme/billing"],
+)
+def test_any_address_of_a_repository_on_github_is_read(hosted, cli, url):
+    git(hosted, "remote", "set-url", "origin", url)
+    assert setup(cli)["readme"] == [UNITS_LINE]
+
+
+@pytest.mark.parametrize(
+    ("change", "hint"),
+    [
+        (["remote", "remove", "origin"], "Push the repository to GitHub first"),
+        (["remote", "set-url", "origin", "https://gitlab.com/acme/billing"], "Push the repository to GitHub first"),
+        (["remote", "set-url", "origin", "https://notgithub.com/acme/billing"], "Push the repository to GitHub first"),
+        (["remote", "set-url", "origin", "git@work:acme/billing.git"], "give origin its github.com address"),
+        (["symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/a;$(id)"], "letters, digits"),
+        (["symbolic-ref", "--delete", "refs/remotes/origin/HEAD"], "git remote set-head origin --auto"),
+    ],
+)
+def test_a_repository_whose_place_on_github_is_not_known_is_refused(hosted, cli, change, hint):
+    git(hosted, *change)
+    code, reply = cli("badge", "setup")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert hint in reply["hint"]
+    assert not (hosted / WORKFLOW).exists()
+
+
+def test_a_repository_that_pins_no_release_is_refused(hosted, cli):
+    (hosted / ".workbench.toml").unlink()
+    code, reply = cli("badge", "setup")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "blueprint repo setup" in reply["hint"]
+    assert not (hosted / WORKFLOW).exists()
+
+
+def test_a_password_in_the_address_of_origin_is_not_repeated(hosted, cli):
+    git(hosted, "remote", "set-url", "origin", "https://ann:s3cret@gitlab.com/acme/billing")
+    assert "s3cret" not in json.dumps(cli("badge", "setup")[1])
+
+
+def test_setup_refuses_an_extra_argument(hosted, cli):
+    code, reply = cli("badge", "setup", "now")
     assert (code, reply["error"]) == (1, "invalid_input")
