@@ -1,0 +1,7 @@
+{
+  "id": "D001",
+  "title": "coverage show reports how much of the code the units cover",
+  "statement": "`blueprint coverage show` returns the share of the repository's lines that units are linked to, in all and by file, and judges nothing.",
+  "why": "The stale check sees only code a unit is linked to, so code that no unit describes goes unseen. Some code needs no unit, so 100 is no goal, and whether a line hides a decision takes judgement, which is not the CLI's (the user's decision, #314).",
+  "topic": "purpose"
+}

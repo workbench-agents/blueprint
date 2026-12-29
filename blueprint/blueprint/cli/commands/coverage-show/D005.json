@@ -1,0 +1,8 @@
+{
+  "id": "D005",
+  "title": "A stale unit covers nothing until it is synced",
+  "statement": "Only the places of units that are not stale cover lines, at the lines their code is at now ([[links:D006]], [[links:D040]]).",
+  "why": "Whether a stale unit still describes its code is what sync has yet to judge. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

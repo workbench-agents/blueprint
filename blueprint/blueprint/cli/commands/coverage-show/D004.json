@@ -1,0 +1,8 @@
+{
+  "id": "D004",
+  "title": "Code and tests are two shares, never one",
+  "statement": "The reply holds `code`, whose lines count as covered by anchors, and `tests`, by proofs, each with its share, rounded down, and its lines, covered and in all. A line linked twice counts once. With no tests named, `tests` is null.",
+  "why": "One number hides which side is low. The two gaps also differ: code with no anchor may hide a decision, a test with no proof is mostly one nobody linked. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

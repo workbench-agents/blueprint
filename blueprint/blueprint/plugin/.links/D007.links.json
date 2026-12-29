@@ -1,34 +1,62 @@
 {
   "state": "implemented",
-  "wording": "6f9bf274d1827544",
+  "wording": "7c2c555b870484fa",
   "anchors": [
     {
       "file": ".workbench.toml",
-      "start": 27,
-      "end": 29,
+      "start": 23,
+      "end": 25,
       "name": "Blueprint's own pin",
       "fingerprint": "3271eaf68d97dbab"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 35,
-      "end": 43,
+      "start": 31,
+      "end": 39,
       "name": "refuse_bad_settings",
       "fingerprint": "9645d6240b49fcbb"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
       "start": 10,
-      "end": 40,
-      "name": "PIN_FILE, Release, with_pin",
-      "fingerprint": "d82a701b96edc4f2"
+      "end": 14,
+      "name": "the file and its names",
+      "fingerprint": "f6b72f18920e16f0"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
-      "start": 57,
-      "end": 82,
+      "start": 17,
+      "end": 20,
+      "name": "Release",
+      "fingerprint": "ba11e8e42ef22274"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "start": 25,
+      "end": 29,
+      "name": "WRITTEN: the form of a pin",
+      "fingerprint": "c1cd8e097ac56640"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "start": 33,
+      "end": 43,
+      "name": "with_pin",
+      "fingerprint": "81507717a81a721d"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "start": 60,
+      "end": 69,
+      "name": "section",
+      "fingerprint": "e501fb45eef8a122"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "start": 72,
+      "end": 90,
       "name": "read",
-      "fingerprint": "3268232f38a48eb1"
+      "fingerprint": "7f3330ead3afb403"
     }
   ],
   "proofs": [
@@ -38,6 +66,13 @@
       "end": 19,
       "name": "test_setup_pins_the_repository_to_the_release_that_runs_it",
       "fingerprint": "33df907613de5e85"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "start": 22,
+      "end": 29,
+      "name": "test_setup_from_a_folder_inside_the_repository_pins_its_root",
+      "fingerprint": "ac1c20288f4980db"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
@@ -52,7 +87,16 @@
       "end": 131,
       "name": "test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named",
       "fingerprint": "88d8037acdb4a2b6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "start": 134,
+      "end": 141,
+      "name": "test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command",
+      "fingerprint": "f0334bfd354fd6a6"
     }
   ],
-  "references": {}
+  "references": {
+    "coverage-show:D002": "cc4de20d1c483ddc"
+  }
 }

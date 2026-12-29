@@ -1,0 +1,8 @@
+{
+  "id": "D002",
+  "title": "The repository names its code and its tests",
+  "statement": "The table [blueprint.coverage] of .workbench.toml lists files, folders or git patterns, such as `*_test.go`: `code` and, when wanted, `tests` and `leave_out`. The files git holds that `code` or `tests` match count, unless `leave_out` matches them. One that both match is a test.",
+  "why": "Blueprint works in any language and cannot tell code from the rest, and what counts decides the number (the user's decision, #314). A pattern also names tests that sit beside the code; that form was delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}
