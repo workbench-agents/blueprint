@@ -1,7 +1,7 @@
 {
   "id": "D024.01",
-  "title": "Every unit needs proof",
-  "statement": "Every unit needs a proof. A proof is a test of the record, not a unit test: behavioural (run it), structural (a static check), an absence (for a rejection), or a text or eval check (for a generated target).",
+  "title": "Every decision and constraint needs proof",
+  "statement": "Every decision and constraint needs a proof; one linked without any is counted as a gap. A rejected approach is not linked, so it needs none. A proof is a test of the record, not a unit test: behavioural (run it), structural (a static check), or a text or eval check (for a generated target).",
   "why": "The record carries the claim, and a proof is what holds the code to it.",
   "topic": "conventions",
   "section": "proofs"

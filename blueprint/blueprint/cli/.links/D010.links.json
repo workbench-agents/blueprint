@@ -1,0 +1,72 @@
+{
+  "state": "implemented",
+  "wording": "51b3ed9dd2325bfe",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 71,
+      "end": 73,
+      "name": "main: a refusal is failed: a refused write is always failed",
+      "fingerprint": "e41f64bf9cedebcb"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/faults.py",
+      "start": 29,
+      "end": 29,
+      "name": "answered: what was written: partial: it was written, or there was nothing to write",
+      "fingerprint": "8be0d77cec3f341a"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 136,
+      "end": 139,
+      "name": "reply: the unit written is sound: A write that repairs the last faulty file answers ok",
+      "fingerprint": "df9b2b8fd1779252"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 188,
+      "end": 198,
+      "name": "create: checks, then the write: a refused write is always failed",
+      "fingerprint": "213d73f32c79d3d6"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 283,
+      "end": 297,
+      "name": "test_revise_with_a_faulty_unit_file_is_written_and_answers_partial_naming_it: partial: it was written, or there was nothing to write",
+      "fingerprint": "611f68eb9f966d86"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "start": 300,
+      "end": 305,
+      "name": "test_revise_that_repairs_a_faulty_outline_answers_ok: A write that repairs the last faulty file answers ok",
+      "fingerprint": "0a1c8bd4ec8ac020"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "start": 6,
+      "end": 12,
+      "name": "test_every_failing_field_is_named_at_once_and_nothing_is_written: a refused write is always failed",
+      "fingerprint": "70caebf4b95385a2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 182,
+      "end": 188,
+      "name": "partial: the reply says which unit was written",
+      "fingerprint": "6dc41c7c8d24f766"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 311,
+      "end": 326,
+      "name": "test_revise_repairs_each_of_several_faulty_units_and_keeps_its_id: A write that repairs the last faulty file answers ok",
+      "fingerprint": "35371d66cfaebf4f"
+    }
+  ],
+  "references": {}
+}

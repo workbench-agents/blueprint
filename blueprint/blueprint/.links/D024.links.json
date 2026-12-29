@@ -1,0 +1,37 @@
+{
+  "state": "implemented",
+  "wording": "854432d6d186d508",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 113,
+      "end": 115,
+      "name": "a linked unit may lack a proof",
+      "fingerprint": "e158d6af27c1bb45"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 255,
+      "end": 255,
+      "name": "one linked without any is counted as a gap",
+      "fingerprint": "fa5e3683b88358c5"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1065,
+      "end": 1068,
+      "name": "one linked without any is counted as a gap",
+      "fingerprint": "ca34c2df3c04f4c7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1182,
+      "end": 1185,
+      "name": "a rejected approach is not linked",
+      "fingerprint": "9ef379ecc9c05872"
+    }
+  ],
+  "references": {}
+}
