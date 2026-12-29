@@ -1,7 +1,79 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "wording": "04c3339f3084365b",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 143,
+      "end": 145,
+      "name": "idle_of: the agent names no unused place: the CLI finds them",
+      "fingerprint": "cafefab911ddcaa6"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 85,
+      "end": 90,
+      "name": "Verification: the agent sends no verdict",
+      "fingerprint": "e7574f08e8a39b1a"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 100,
+      "end": 102,
+      "name": "Verification.used: the agent names no unused place: the CLI finds them",
+      "fingerprint": "bec9f61319389b60"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 124,
+      "end": 126,
+      "name": "verdict_of: broken when a claim is broken",
+      "fingerprint": "464157f4417c8c63"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 127,
+      "end": 128,
+      "name": "verdict_of: else wrong link when a claim is unanchored or a place serves no claim",
+      "fingerprint": "12b51c18c1deb97c"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 129,
+      "end": 129,
+      "name": "verdict_of: else unproven when a claim is, else verified",
+      "fingerprint": "7705aa6828a12274"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 105,
+      "end": 110,
+      "name": "test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing: else unproven when a claim is, else verified",
+      "fingerprint": "f3faf13ebe50de7e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 120,
+      "end": 127,
+      "name": "test_a_unit_with_a_claim_no_test_proves_stays_implemented: else unproven when a claim is, else verified",
+      "fingerprint": "64da43a1f7e1c22e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 135,
+      "end": 148,
+      "name": "test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: broken when a claim is broken; test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: else wrong link when a claim is unanchored or a place serves no claim; test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: the agent names no unused place: the CLI finds them",
+      "fingerprint": "62d153db2bdc756d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_model.py",
+      "start": 14,
+      "end": 31,
+      "name": "test_a_judgement_that_contradicts_itself_is_refused: the agent sends no verdict",
+      "fingerprint": "3b3592fd3553eaf4"
+    }
+  ],
   "references": {}
 }

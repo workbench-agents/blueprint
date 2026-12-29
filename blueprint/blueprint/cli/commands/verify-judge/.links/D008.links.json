@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "verified",
+  "wording": "fccb3a15cc9a09fa",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 148,
+      "end": 152,
+      "name": "state_in: only a unit whose every claim is proven is recorded as verified; state_in: recorded in its links file at the lines its places are at now; state_in: any other verdict leaves it implemented, or makes it implemented again",
+      "fingerprint": "08435a95cbb947ad"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 105,
+      "end": 110,
+      "name": "test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing: only a unit whose every claim is proven is recorded as verified",
+      "fingerprint": "f3faf13ebe50de7e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 120,
+      "end": 127,
+      "name": "test_a_unit_with_a_claim_no_test_proves_stays_implemented: only a unit whose every claim is proven is recorded as verified",
+      "fingerprint": "64da43a1f7e1c22e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 156,
+      "end": 160,
+      "name": "test_a_verified_unit_judged_otherwise_is_implemented_again: any other verdict leaves it implemented, or makes it implemented again",
+      "fingerprint": "ff576b719f88d860"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 163,
+      "end": 169,
+      "name": "test_a_unit_verified_where_its_code_shifted_is_not_stale: recorded in its links file at the lines its places are at now",
+      "fingerprint": "6c89be4712afd513"
+    }
+  ],
   "references": {}
 }

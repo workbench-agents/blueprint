@@ -1,7 +1,72 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "wording": "cda67830d67268cd",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 113,
+      "end": 115,
+      "name": "check: a judgement names places by those ids, never by lines",
+      "fingerprint": "b7361a40db7f73c1"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 43,
+      "end": 43,
+      "name": "Proof.proof: a judgement names places by those ids, never by lines",
+      "fingerprint": "77a5c005b9f73f95"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 44,
+      "end": 46,
+      "name": "Proof.breaks: each proof with the change that would make it fail",
+      "fingerprint": "67cd26033c7ea6c6"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 56,
+      "end": 58,
+      "name": "Claim.anchors: a judgement names places by those ids, never by lines",
+      "fingerprint": "37299b9b19a59871"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/seen.py",
+      "start": 11,
+      "end": 13,
+      "name": "by_id: verify show numbers the anchors A1, A2 and the proofs P1, P2",
+      "fingerprint": "899d13f598d7764f"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/seen.py",
+      "start": 22,
+      "end": 28,
+      "name": "Linked.anchors and proofs: verify show numbers the anchors A1, A2 and the proofs P1, P2",
+      "fingerprint": "74f1311cdddcdf88"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 67,
+      "end": 72,
+      "name": "test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: verify show numbers the anchors A1, A2 and the proofs P1, P2",
+      "fingerprint": "1cd55430339a0af6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 204,
+      "end": 211,
+      "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: a judgement names places by those ids, never by lines",
+      "fingerprint": "0ba93cd24471e405"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_model.py",
+      "start": 14,
+      "end": 31,
+      "name": "test_a_judgement_that_contradicts_itself_is_refused: each proof with the change that would make it fail",
+      "fingerprint": "3b3592fd3553eaf4"
+    }
+  ],
   "references": {}
 }

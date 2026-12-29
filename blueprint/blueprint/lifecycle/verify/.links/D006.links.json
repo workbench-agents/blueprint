@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "wording": "fbfb4b64c0569a2e",
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 47,
+      "end": 47,
+      "name": "sync skill: sync starts verify once it has linked units; sync skill: and judges again each one that comes back wrong, once",
+      "fingerprint": "2cc48a706a4b353c"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 15,
+      "end": 15,
+      "name": "skill: the user can start it for any unit, record or the whole tree",
+      "fingerprint": "9b2836cbee59191f"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 20,
+      "end": 21,
+      "name": "skill: the user can start it for any unit, record or the whole tree",
+      "fingerprint": "229a26615d367cf0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/skills/verify/test_skill.py",
+      "start": 33,
+      "end": 34,
+      "name": "test_the_skill_sync_starts_it_by_the_name_the_plugin_gives_it: sync starts verify once it has linked units",
+      "fingerprint": "412cc461f47200b9"
+    }
+  ],
   "references": {}
 }

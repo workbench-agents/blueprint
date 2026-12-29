@@ -1,7 +1,32 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "wording": "c1df5b50d020f7a9",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 31,
+      "end": 33,
+      "name": "schema: verify schema returns the schema of what verify judge takes; schema: and the closed lists of marks and verdicts, each word with what it means",
+      "fingerprint": "357e6b2c15ed11f3"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 24,
+      "end": 37,
+      "name": "Mark and Verdict: and the closed lists of marks and verdicts, each word with what it means",
+      "fingerprint": "1f89bcd65c83c32d"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 51,
+      "end": 56,
+      "name": "test_schema_returns_the_form_and_what_each_word_means: verify schema returns the schema of what verify judge takes; test_schema_returns_the_form_and_what_each_word_means: and the closed lists of marks and verdicts, each word with what it means",
+      "fingerprint": "66756de35d2ea5bd"
+    }
+  ],
+  "references": {
+    "sync-judge:D002": "204523d8e4e27710"
+  }
 }

@@ -21,14 +21,14 @@
       "start": 43,
       "end": 43,
       "name": "what follows from them comes from the reply of sync judge",
-      "fingerprint": "a7d86c92d92d416f"
+      "fingerprint": "4dc3c2c49e7e516a"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 50,
-      "end": 50,
+      "start": 51,
+      "end": 52,
       "name": "what follows from them comes from the reply of sync judge",
-      "fingerprint": "b4d281cf54449c25"
+      "fingerprint": "b4c9ec0a46378b9a"
     }
   ],
   "proofs": [
@@ -36,7 +36,7 @@
       "file": "tests/plugin/skills/sync/test_skill.py",
       "start": 25,
       "end": 30,
-      "name": "the words of a judgement and what each means come from sync schema",
+      "name": "test_the_skill_repeats_no_list_the_cli_holds: the words of a judgement and what each means come from sync schema",
       "fingerprint": "bceb25fce2658923"
     }
   ],

@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 134,
-      "end": 155,
+      "start": 105,
+      "end": 126,
       "name": "shown: the CLI gives the verdict and the impact",
       "fingerprint": "d56989c67350512d"
     },
@@ -22,20 +22,6 @@
       "end": 179,
       "name": "verdict_of: the CLI gives the verdict and the impact",
       "fingerprint": "9d500b30e7474029"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 3,
-      "end": 3,
-      "name": "sync judges the units it reports stale, moved or planned",
-      "fingerprint": "c60961eb691237a5"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 4,
-      "end": 4,
-      "name": "every change it makes to a unit or a links file goes through the CLI",
-      "fingerprint": "23d1c4f28d7a888c"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
@@ -53,17 +39,24 @@
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 43,
-      "end": 43,
-      "name": "every change it makes to a unit or a links file goes through the CLI",
-      "fingerprint": "a7d86c92d92d416f"
+      "start": 24,
+      "end": 24,
+      "name": "sync judges the units it reports stale, moved or planned",
+      "fingerprint": "649be40a94fb1f4d"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 55,
-      "end": 55,
+      "start": 43,
+      "end": 43,
       "name": "every change it makes to a unit or a links file goes through the CLI",
-      "fingerprint": "080d892107033e4c"
+      "fingerprint": "4dc3c2c49e7e516a"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 57,
+      "end": 58,
+      "name": "every change it makes to a unit or a links file goes through the CLI",
+      "fingerprint": "18c54cb3437d1e66"
     }
   ],
   "proofs": [
@@ -71,42 +64,42 @@
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 48,
       "end": 64,
-      "name": "finding what changed is the CLI's stale check, links check",
+      "name": "test_an_edited_anchor_makes_its_unit_stale: finding what changed is the CLI's stale check, links check",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 103,
       "end": 106,
-      "name": "finding what changed is the CLI's stale check, links check",
+      "name": "test_a_deleted_test_loses_the_proof: finding what changed is the CLI's stale check, links check",
       "fingerprint": "6552e26627797d47"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 116,
       "end": 123,
-      "name": "finding what changed is the CLI's stale check, links check",
+      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: finding what changed is the CLI's stale check, links check",
       "fingerprint": "4d8113df1eb8d209"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 143,
       "end": 152,
-      "name": "finding what changed is the CLI's stale check, links check",
+      "name": "test_a_reworded_cited_unit_makes_the_unit_stale: finding what changed is the CLI's stale check, links check",
       "fingerprint": "046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 115,
-      "end": 125,
-      "name": "the CLI gives the verdict and the impact",
+      "start": 123,
+      "end": 133,
+      "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: the CLI gives the verdict and the impact",
       "fingerprint": "3c20d94bbc514230"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "start": 20,
       "end": 35,
-      "name": "the CLI gives the verdict and the impact",
+      "name": "test_the_verdict_follows_from_the_marks_and_from_what_was_meant: the CLI gives the verdict and the impact",
       "fingerprint": "3e8979691b82a580"
     }
   ],

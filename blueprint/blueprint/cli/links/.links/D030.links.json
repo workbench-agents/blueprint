@@ -1,32 +1,61 @@
 {
   "state": "implemented",
-  "wording": "9d1ebd52a4467ff0",
+  "wording": "2d111ee11e82503b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 21,
-      "end": 24,
-      "name": "only a verifier can mark verified; the CLI records nothing for it yet",
-      "fingerprint": "c567666f07e1da73"
+      "start": 121,
+      "end": 128,
+      "name": "confirms_as_much_as: a verified unit stays so when linked to the same code and tests for the same wording",
+      "fingerprint": "18e35367d8ae3228"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
       "start": 82,
-      "end": 83,
-      "name": "unit link marks a unit implemented, stale or not",
-      "fingerprint": "75a69dd228ea1ba3"
+      "end": 88,
+      "name": "prepared: the links file: unit link and sync judge mark a unit implemented; prepared: the links file: also when they return a stale unit to its code",
+      "fingerprint": "e5f10902c88015e8"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/linking.py",
+      "start": 89,
+      "end": 93,
+      "name": "prepared: what a verifier confirmed still holds: a verified unit stays so when linked to the same code and tests for the same wording",
+      "fingerprint": "9d80bb3c5b1c8a59"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 148,
+      "end": 152,
+      "name": "state_in: only verify judge marks a unit verified",
+      "fingerprint": "08435a95cbb947ad"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 873,
-      "end": 918,
-      "name": "unit link marks a unit implemented, stale or not",
+      "start": 882,
+      "end": 927,
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: unit link and sync judge mark a unit implemented",
       "fingerprint": "99c06b6c4de66bfc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 172,
+      "end": 179,
+      "name": "test_a_verified_unit_goes_stale_and_is_implemented_once_linked_again: also when they return a stale unit to its code",
+      "fingerprint": "9f5861d752ed04d6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 182,
+      "end": 191,
+      "name": "test_linking_a_verified_unit_to_the_same_code_and_tests_keeps_it_verified: a verified unit stays so when linked to the same code and tests for the same wording",
+      "fingerprint": "a62a18ce14193a6c"
     }
   ],
   "references": {
-    "blueprint:D026": "9ae1964b1a89404d"
+    "blueprint:D026": "9ae1964b1a89404d",
+    "verify-judge:D008": "fccb3a15cc9a09fa"
   }
 }

@@ -1,7 +1,38 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
+  "state": "implemented",
+  "wording": "70756063345c226b",
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 47,
+      "end": 47,
+      "name": "sync skill: which judges it again with sync",
+      "fingerprint": "2cc48a706a4b353c"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 13,
+      "end": 13,
+      "name": "skill: verify changes no file, no link and no wording",
+      "fingerprint": "1fe2acc9eac51ba0"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 39,
+      "end": 39,
+      "name": "skill: verify looks for no better anchor or test",
+      "fingerprint": "2fe6ae776711747c"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 47,
+      "end": 49,
+      "name": "skill: a unit whose link or code is wrong is named to the session that asked",
+      "fingerprint": "7324bdd9ec3231fe"
+    }
+  ],
   "proofs": [],
-  "references": {}
+  "references": {
+    "sync:D006": "18230c6d0eaae7c7"
+  }
 }

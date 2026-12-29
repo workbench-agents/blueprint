@@ -3,23 +3,30 @@
   "wording": "c52ac6409d415307",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/shared/markdown.py",
+      "start": 6,
+      "end": 8,
+      "name": "table: a table with each unit sync judged",
+      "fingerprint": "1ef7a8623605f686"
+    },
+    {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 33,
-      "end": 33,
+      "start": 32,
+      "end": 32,
       "name": "COLUMNS: its verdict, confidence, impact and a line of reasons",
       "fingerprint": "20a0293197d83783"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 166,
-      "end": 174,
-      "name": "table: a table with each unit sync judged; table: its verdict, confidence, impact and a line of reasons",
-      "fingerprint": "a03a391ef05561da"
+      "start": 132,
+      "end": 140,
+      "name": "report_table: a table with each unit sync judged; report_table: its verdict, confidence, impact and a line of reasons",
+      "fingerprint": "e549e5174a436e9e"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 50,
-      "end": 50,
+      "start": 52,
+      "end": 52,
       "name": "kept in the pull request's description",
       "fingerprint": "b4d281cf54449c25"
     }
@@ -27,9 +34,9 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 272,
-      "end": 280,
-      "name": "a table with each unit sync judged; its verdict, confidence, impact and a line of reasons",
+      "start": 280,
+      "end": 288,
+      "name": "test_the_table_has_a_row_for_each_unit: a table with each unit sync judged; test_the_table_has_a_row_for_each_unit: its verdict, confidence, impact and a line of reasons",
       "fingerprint": "769dea6c6d053acc"
     }
   ],

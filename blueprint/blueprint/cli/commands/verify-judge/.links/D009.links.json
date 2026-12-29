@@ -1,7 +1,58 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "wording": "82a47853f5ccf438",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 83,
+      "end": 83,
+      "name": "brief: verify show gives each unit a token seen",
+      "fingerprint": "bd892f90087f0b79"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 101,
+      "end": 122,
+      "name": "check: every fault of every unit is told at once, and nothing is recorded",
+      "fingerprint": "515357269fefef31"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 109,
+      "end": 112,
+      "name": "check: verify judge refuses the unit when seen differs",
+      "fingerprint": "c55db5f9e05b393a"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 133,
+      "end": 137,
+      "name": "judge: every fault of every unit is told at once, and nothing is recorded",
+      "fingerprint": "0913e89092316aba"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/seen.py",
+      "start": 34,
+      "end": 43,
+      "name": "Linked.seen: made from its wording, the cited units' and its code and tests",
+      "fingerprint": "e6b7e8190e936924"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 194,
+      "end": 201,
+      "name": "test_a_judgement_of_what_stood_there_before_is_refused: verify show gives each unit a token seen; test_a_judgement_of_what_stood_there_before_is_refused: made from its wording, the cited units' and its code and tests; test_a_judgement_of_what_stood_there_before_is_refused: verify judge refuses the unit when seen differs",
+      "fingerprint": "b8196cd50dffa0bc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 204,
+      "end": 211,
+      "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: every fault of every unit is told at once, and nothing is recorded",
+      "fingerprint": "0ba93cd24471e405"
+    }
+  ],
   "references": {}
 }

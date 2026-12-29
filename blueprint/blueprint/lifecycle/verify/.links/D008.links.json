@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
+  "state": "implemented",
+  "wording": "ed9a85f70c639765",
+  "anchors": [
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 27,
+      "end": 27,
+      "name": "skill: for every, only or never, verify lists what it covers with a search and reads each; skill: one case that breaks it is enough, though every anchor looks right",
+      "fingerprint": "39eccdd698375553"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
+  "state": "implemented",
+  "wording": "90b69b64423a0036",
+  "anchors": [
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 13,
+      "end": 13,
+      "name": "skill: it makes no such change and runs no test",
+      "fingerprint": "1fe2acc9eac51ba0"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 28,
+      "end": 28,
+      "name": "skill: verify names the change that would break a claim and follows the test with it by reading",
+      "fingerprint": "dbf61d3d343c2cf2"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

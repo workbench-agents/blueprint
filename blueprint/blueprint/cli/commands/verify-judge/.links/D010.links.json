@@ -1,7 +1,58 @@
 {
-  "state": "planned",
-  "wording": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "wording": "8a2887fb3026d7ab",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 70,
+      "end": 72,
+      "name": "fits_its_mark: refuses a proven claim with no proof",
+      "fingerprint": "743ec8831f6fd86f"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 73,
+      "end": 75,
+      "name": "fits_its_mark: refuses any other claim with no note",
+      "fingerprint": "0b7a391a3e48f6e0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 76,
+      "end": 78,
+      "name": "fits_its_mark: refuses anchors for an unanchored claim",
+      "fingerprint": "75cb45cad3154da3"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 76,
+      "end": 81,
+      "name": "fits_its_mark: refuses places for a claim no code could carry",
+      "fingerprint": "dbd184d13f0cfc47"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 105,
+      "end": 111,
+      "name": "once: refuses a unit judged twice",
+      "fingerprint": "1f6e73f64d18e780"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 118,
+      "end": 120,
+      "name": "Verifications.units: refuses a unit judged twice",
+      "fingerprint": "fac63860bffa75cd"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_model.py",
+      "start": 14,
+      "end": 31,
+      "name": "test_a_judgement_that_contradicts_itself_is_refused: refuses a proven claim with no proof; test_a_judgement_that_contradicts_itself_is_refused: refuses any other claim with no note; test_a_judgement_that_contradicts_itself_is_refused: refuses anchors for an unanchored claim; test_a_judgement_that_contradicts_itself_is_refused: refuses places for a claim no code could carry; test_a_judgement_that_contradicts_itself_is_refused: refuses a unit judged twice",
+      "fingerprint": "3b3592fd3553eaf4"
+    }
+  ],
   "references": {}
 }
