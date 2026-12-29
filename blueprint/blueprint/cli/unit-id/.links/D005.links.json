@@ -1,0 +1,32 @@
+{
+  "state": "implemented",
+  "wording": "80b0b19e52b83728",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 70,
+      "end": 89,
+      "name": "the fields a unit is written with, none about its past",
+      "fingerprint": "b90b90b8a1e870a8"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "start": 109,
+      "end": 111,
+      "name": "and its id",
+      "fingerprint": "4cd962fbd034beb0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "start": 77,
+      "end": 88,
+      "name": "the written fields are these",
+      "fingerprint": "20fc979487279bed"
+    }
+  ],
+  "references": {
+    "blueprint:D015": "6c2f99b42259c2c1"
+  }
+}

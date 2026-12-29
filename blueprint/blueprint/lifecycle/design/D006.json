@@ -1,7 +1,7 @@
 {
   "id": "D006",
   "title": "Inside a design session a unit is simply replaced",
-  "statement": "While the design is still open there is no superseding and no renumbering: a unit is replaced. An idea that was dropped moves to a rejected approach when it is worth keeping.",
-  "why": "Superseding only concerns what has reached main.",
+  "statement": "While the design is still open, a unit that changes is overwritten under its number, or removed. An idea that was dropped moves to a rejected approach when it is worth keeping.",
+  "why": "What was tried and changed before the design reached main misleads no one, so it leaves no trace but the lesson.",
   "topic": "scope"
 }

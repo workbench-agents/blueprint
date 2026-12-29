@@ -2,6 +2,6 @@
   "id": "C004",
   "title": "Inside its record a link names no record",
   "statement": "A link to a unit of the same record is written `[[D003]]`; one that names its own record, as `[[auth:D003]]` inside auth, is refused with the short form in the hint. Links are read in the statement and the why only; a title holds none.",
-  "why": "One spelling for each citation keeps renumbering and searching simple ([[D009]]), and a title is said in lists, where a link is noise. Delegated (U4).",
+  "why": "One spelling for each citation keeps searching simple, and a title is said in lists, where a link is noise. Delegated (U4).",
   "of": "D011"
 }
