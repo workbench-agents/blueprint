@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "ef8c15edb5d8fd20",
+  "wording": "5e4595ef46356273",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
@@ -83,15 +83,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 306,
-      "end": 311,
+      "start": 315,
+      "end": 320,
       "name": "of",
       "fingerprint": "39414879b2add06a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 571,
-      "end": 575,
+      "start": 580,
+      "end": 584,
       "name": "unit remove",
       "fingerprint": "57ff5d2b76253a2a"
     },

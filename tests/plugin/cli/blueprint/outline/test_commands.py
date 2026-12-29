@@ -181,6 +181,8 @@ def test_a_mark_the_outline_adds_is_held_to_a_unit_already_there(repo, auth, cli
             json.dumps({"id": "D001", "title": "t", "statement": "s", "why": "w", "topic": "flow", "section": "x"}),
             {},
         ),
+        # A damaged file that names the very place to be marked.
+        (json.dumps({"id": "D001", "topic": "data"}), {"not_applicable": [NO_DATA]}),
         # A file that is not JSON: its place cannot be read.
         ("{", {"not_applicable": [NO_DATA]}),
     ],

@@ -334,8 +334,10 @@ def test_validating_writes_nothing_and_a_repeat_answers_the_same(repo, auth, cli
 
 
 def test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer(repo, auth, cli):
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
     unit_file(repo, "D001").write_text("{")
+    add_unit(repo, "D002")
+    write_links(repo, "D002", "{}")
     outline_file(repo).write_text("{")
     code, reply = cli("record", "validate", "auth")
     assert (code, reply["status"], reply["valid"]) == (0, "ok", False)
@@ -343,11 +345,12 @@ def test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_th
     assert [(issue["file"], issue["content"]) for issue in reply["issues"]] == [
         ("outline.json", "{"),
         ("D001.json", "{"),
+        (".links/D002.links.json", {}),
     ]
     code, reply = cli("record", "validate")
     assert (code, reply["status"], reply["valid"]) == (0, "ok", False)
     # What the files hold comes only for a record asked for by name.
-    assert reply["invalid"] == {"auth": {"issues": 2, "kinds": {"outline": 1, "unit_file": 1}}}
+    assert reply["invalid"] == {"auth": {"issues": 3, "kinds": {"outline": 1, "unit_file": 1, "links": 1}}}
 
 
 def links_issues(cli) -> list[tuple[str | None, str]]:

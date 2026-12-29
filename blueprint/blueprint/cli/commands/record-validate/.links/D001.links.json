@@ -21,9 +21,9 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "start": 336,
-      "end": 350,
+      "end": 353,
       "name": "test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer",
-      "fingerprint": "e946bdfa13d0c760"
+      "fingerprint": "ac4f01f8003efb53"
     }
   ],
   "references": {}

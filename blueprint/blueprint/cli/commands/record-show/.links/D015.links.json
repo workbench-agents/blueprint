@@ -6,14 +6,14 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "start": 133,
       "end": 140,
-      "name": "damaged_in_view: its record, and a system above it",
+      "name": "its record, and a system above it",
       "fingerprint": "72e5cf85faacf41a"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "start": 157,
       "end": 160,
-      "name": "show: with --unit only --links of its own unit",
+      "name": "with --unit only --links of its own unit",
       "fingerprint": "fef3d40b4e4c6097"
     },
     {
@@ -22,6 +22,20 @@
       "end": 20,
       "name": "damaged_links",
       "fingerprint": "61226ad6d96c2390"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "start": 32,
+      "end": 36,
+      "name": "unit_states: the state is computed from the links files",
+      "fingerprint": "3c154214f32536bd"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "start": 50,
+      "end": 61,
+      "name": "state_of: the state is computed from the links files",
+      "fingerprint": "f6ba718cec18e0d5"
     }
   ],
   "proofs": [
@@ -29,18 +43,18 @@
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "start": 337,
       "end": 348,
-      "name": "test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links",
+      "name": "its record, and --links of its own unit",
       "fingerprint": "cab2fcdf5f4c4027"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "start": 122,
       "end": 134,
-      "name": "that of a system above it",
+      "name": "a system above it",
       "fingerprint": "89f50901706997bf"
     }
   ],
   "references": {
-    "fault:D001": "d5364ca433378886"
+    "fault:D001": "d1460e6895dd3194"
   }
 }

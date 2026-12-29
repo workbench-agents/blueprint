@@ -4,16 +4,30 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
+      "start": 77,
+      "end": 84,
+      "name": "the new one is checked against the types",
+      "fingerprint": "c289c8586bffe1b6"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
       "start": 87,
       "end": 104,
-      "name": "revise: no comparison with a damaged outline, no place for a damaged unit",
+      "name": "no comparison with a damaged outline, no place for a damaged unit",
       "fingerprint": "90ab886b25db9956"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 111,
+      "end": 121,
+      "name": "record validate reports each sound unit whose place is gone",
+      "fingerprint": "bc43982510649966"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
       "start": 185,
       "end": 190,
-      "name": "unit revise: check_place: the repair of a damaged unit is refused until its place is right",
+      "name": "the repair of a damaged unit is refused until its place is right",
       "fingerprint": "5bb418e2f00b67ff"
     }
   ],
@@ -22,15 +36,22 @@
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "start": 115,
       "end": 123,
-      "name": "test_a_damaged_outline_is_replaced: no comparison, and validate reports what lost its place",
+      "name": "no comparison, and validate reports what lost its place",
       "fingerprint": "29e79b110ba49613"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "start": 174,
-      "end": 192,
+      "end": 194,
       "name": "a damaged unit holds no place",
-      "fingerprint": "cc8bd6f4523ce71a"
+      "fingerprint": "b911de3209381207"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 306,
+      "end": 312,
+      "name": "the repair of a damaged unit is refused until its place is right",
+      "fingerprint": "45fe2ed3f3fe47fd"
     }
   ],
   "references": {}

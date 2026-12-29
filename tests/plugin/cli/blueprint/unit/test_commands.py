@@ -303,6 +303,15 @@ def test_a_damaged_unit_is_revised_whatever_its_file_holds(repo, auth, cli, text
     assert json.loads(unit_file(repo, "D001").read_text()) == {"id": "D001"} | UNIT
 
 
+def test_the_repair_of_a_damaged_unit_is_refused_until_its_place_is_right(repo, auth, cli):
+    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
+    add_unit(repo, "D001", title="", topic="interface", section="gone")
+    revise = ("unit", "revise", "auth", "--unit", "D001")
+    code, reply = cli(*revise, stdin=UNIT | {"topic": "interface", "section": "gone"})
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert cli(*revise, stdin=UNIT | {"topic": "interface"})[0] == 0
+
+
 def test_a_unit_may_belong_to_a_damaged_one(repo, auth, cli):
     edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
     add_unit(repo, "D001", why="")

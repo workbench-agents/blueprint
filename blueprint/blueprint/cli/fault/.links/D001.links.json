@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "d5364ca433378886",
+  "wording": "d1460e6895dd3194",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/faults.py",
@@ -76,8 +76,29 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1211,
-      "end": 1217,
+      "start": 469,
+      "end": 477,
+      "name": "unit revise",
+      "fingerprint": "6bca341dbffea40a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 580,
+      "end": 584,
+      "name": "unit remove",
+      "fingerprint": "57ff5d2b76253a2a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1127,
+      "end": 1129,
+      "name": "unit link",
+      "fingerprint": "fc0f241b29657a73"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1220,
+      "end": 1226,
       "name": "a links file",
       "fingerprint": "3fc0254fa0cc5c51"
     },
@@ -103,5 +124,8 @@
       "fingerprint": "388f62b0cab064b2"
     }
   ],
-  "references": {}
+  "references": {
+    "record-validate:D004": "d57dc43f4f47341b",
+    "record-validate:D024": "63c33e31038ba4bb"
+  }
 }

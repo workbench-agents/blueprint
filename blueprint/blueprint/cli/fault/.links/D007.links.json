@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "5df27c5e678e03c4",
+  "wording": "f5b049a78e620996",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
@@ -49,9 +49,9 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "start": 336,
-      "end": 350,
+      "end": 353,
       "name": "the issues",
-      "fingerprint": "e946bdfa13d0c760"
+      "fingerprint": "ac4f01f8003efb53"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
@@ -62,8 +62,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 460,
-      "end": 468,
+      "start": 469,
+      "end": 477,
       "name": "unit revise waits, for a unit with no place too",
       "fingerprint": "6bca341dbffea40a"
     }

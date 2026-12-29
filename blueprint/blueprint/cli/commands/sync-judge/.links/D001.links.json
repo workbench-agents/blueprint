@@ -132,6 +132,13 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 92,
+      "end": 99,
+      "name": "gives each unit its verdict",
+      "fingerprint": "ec663133b4d0d86c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "start": 102,
       "end": 107,
       "name": "test_a_low_confidence_leaves_a_planned_unit_to_the_user: says what happens next",

@@ -90,6 +90,13 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 128,
+      "end": 135,
+      "name": "gives each its verdict",
+      "fingerprint": "64da43a1f7e1c22e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "start": 143,
       "end": 156,
       "name": "test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: verify judge takes the judgement of units and gives each its verdict",

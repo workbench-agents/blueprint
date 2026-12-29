@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "d8ca19323bf5f135",
+  "wording": "f8af9b1b7126315a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
@@ -97,7 +97,7 @@
     }
   ],
   "references": {
-    "fault:D008": "ef8c15edb5d8fd20",
+    "fault:D008": "5e4595ef46356273",
     "lifecycle:D009": "66c4ff4d42353e8e",
     "links:D040": "1586a34e8fb56902"
   }

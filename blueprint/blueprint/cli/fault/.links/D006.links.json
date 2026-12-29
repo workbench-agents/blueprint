@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "060fdf2ce26dcb9f",
+  "wording": "aced8e292743d29e",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
@@ -41,8 +41,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 233,
-      "end": 240,
+      "start": 235,
+      "end": 242,
       "name": "the outline, while units are damaged",
       "fingerprint": "bd1506d061118bbb"
     },
@@ -62,8 +62,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1201,
-      "end": 1208,
+      "start": 1210,
+      "end": 1217,
       "name": "a links file, while a unit is damaged",
       "fingerprint": "2e2771056d7b78c0"
     },
