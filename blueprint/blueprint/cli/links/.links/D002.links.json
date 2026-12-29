@@ -4,6 +4,13 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
+      "start": 27,
+      "end": 38,
+      "name": "NewPlace: a file, its lines and an optional name",
+      "fingerprint": "336e291d66cde738"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
       "start": 60,
       "end": 62,
       "name": "Place",
@@ -33,11 +40,18 @@
       "fingerprint": "60e678446556caf9"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 799,
+      "end": 844,
+      "name": "the wording of each unit it cites",
+      "fingerprint": "63b119c6cf1b2332"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 158,
-      "end": 164,
+      "start": 165,
+      "end": 171,
       "name": "a unit judged unproven is named apart, and its claims can be read",
-      "fingerprint": "1b4cf3a832918821"
+      "fingerprint": "caa75a152e58ea70"
     }
   ],
   "references": {

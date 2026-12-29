@@ -101,6 +101,13 @@
       "end": 88,
       "name": "a unit file holds only the design",
       "fingerprint": "20fc979487279bed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 165,
+      "end": 171,
+      "name": "it holds the unproven claims too",
+      "fingerprint": "caa75a152e58ea70"
     }
   ],
   "references": {}

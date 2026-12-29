@@ -68,11 +68,18 @@
       "fingerprint": "0973f59f81b9dfd5"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 525,
+      "end": 535,
+      "name": "a constraint is shown too",
+      "fingerprint": "7b074f5b9b3067a8"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 158,
-      "end": 164,
+      "start": 165,
+      "end": 171,
       "name": "a unit judged unproven is named apart, and its claims can be read",
-      "fingerprint": "1b4cf3a832918821"
+      "fingerprint": "caa75a152e58ea70"
     }
   ],
   "references": {

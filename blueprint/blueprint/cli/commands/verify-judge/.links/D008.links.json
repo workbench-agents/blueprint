@@ -41,52 +41,59 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 113,
-      "end": 118,
+      "start": 119,
+      "end": 124,
       "name": "test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing: only a unit whose every claim code could carry is proven is recorded as verified",
       "fingerprint": "f3faf13ebe50de7e"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 128,
-      "end": 135,
+      "start": 134,
+      "end": 141,
       "name": "test_a_unit_with_a_claim_no_test_proves_stays_implemented: only a unit whose every claim code could carry is proven is recorded as verified; test_a_unit_with_a_claim_no_test_proves_stays_implemented: any other verdict leaves it implemented, or makes it implemented again",
       "fingerprint": "424c29a027167975"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 158,
-      "end": 164,
+      "start": 165,
+      "end": 171,
       "name": "a unit judged unproven is named apart, and its claims can be read",
-      "fingerprint": "1b4cf3a832918821"
+      "fingerprint": "caa75a152e58ea70"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 226,
-      "end": 239,
+      "start": 249,
+      "end": 262,
       "name": "judged otherwise, the unproven claims are dropped",
       "fingerprint": "8452e8852e82738c"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 258,
-      "end": 260,
+      "start": 281,
+      "end": 283,
       "name": "test_a_claim_no_code_could_carry_does_not_hold_a_unit_back: only a unit whose every claim code could carry is proven is recorded as verified",
       "fingerprint": "82688722745d4c97"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 263,
-      "end": 267,
+      "start": 286,
+      "end": 290,
       "name": "test_a_verified_unit_judged_otherwise_is_implemented_again: any other verdict leaves it implemented, or makes it implemented again",
       "fingerprint": "ff576b719f88d860"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 270,
-      "end": 276,
+      "start": 293,
+      "end": 299,
       "name": "test_a_unit_verified_where_its_code_shifted_is_not_stale: recorded in its links file at the lines its places are at now",
       "fingerprint": "6c89be4712afd513"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 457,
+      "end": 460,
+      "name": "a unit with a claim that has no anchor is not verified",
+      "fingerprint": "3d1ee96d591461e5"
     }
   ],
   "references": {

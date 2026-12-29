@@ -18,6 +18,13 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 82,
+      "end": 82,
+      "name": "show: for a record, each unit that waits",
+      "fingerprint": "cef09a12ad9280ab"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
       "start": 90,
       "end": 90,
       "name": "show: each unit of the record: for a record, each unit with the text of its linked code and tests",
@@ -76,50 +83,57 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 67,
-      "end": 72,
+      "start": 68,
+      "end": 73,
       "name": "test_show_names_the_units_that_wait_and_no_planned_stale_or_verified_one: verify show returns the units that wait",
       "fingerprint": "02cf9955108abae7"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 75,
-      "end": 80,
+      "start": 81,
+      "end": 86,
       "name": "test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: for a record, each unit with the text of its linked code and tests",
       "fingerprint": "1cd55430339a0af6"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 113,
-      "end": 118,
+      "start": 119,
+      "end": 124,
       "name": "test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing: verify judge records the verdict",
       "fingerprint": "f3faf13ebe50de7e"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 128,
-      "end": 135,
+      "start": 134,
+      "end": 141,
       "name": "gives each its verdict",
       "fingerprint": "424c29a027167975"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 158,
-      "end": 164,
+      "start": 165,
+      "end": 171,
       "name": "a unit judged unproven is named apart, and its claims can be read",
-      "fingerprint": "1b4cf3a832918821"
+      "fingerprint": "caa75a152e58ea70"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 242,
-      "end": 255,
+      "start": 265,
+      "end": 278,
       "name": "test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: verify judge takes the judgement of units and gives each its verdict",
       "fingerprint": "62d153db2bdc756d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 450,
-      "end": 452,
+      "start": 432,
+      "end": 436,
+      "name": "each of several units gets its verdict",
+      "fingerprint": "08585a0efe80ed3f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 473,
+      "end": 475,
       "name": "test_the_table_has_a_row_for_each_unit_with_what_is_missing: verify judge returns the table of the report",
       "fingerprint": "1eda98a5f85c0bed"
     }
