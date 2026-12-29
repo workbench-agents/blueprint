@@ -1,0 +1,40 @@
+{
+  "state": "implemented",
+  "wording": "4279fe7d1a5d3144",
+  "anchors": [
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "start": 31,
+      "end": 32,
+      "name": "the repository is found from the file",
+      "fingerprint": "5923d9b1d4446ced"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "start": 43,
+      "end": 43,
+      "name": "the command runs there",
+      "fingerprint": "7c6ad9de7e51c7a9"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "start": 73,
+      "end": 79,
+      "name": "test_claude_is_shown_the_units_of_the_file_it_is_about_to_touch",
+      "fingerprint": "9d4a8f87c4a72acf"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "start": 131,
+      "end": 135,
+      "name": "a file in no repository shows none",
+      "fingerprint": "e42ceb6b9329ff86"
+    }
+  ],
+  "references": {
+    "plugin:D012": "26f7bd70c8bbaed9",
+    "plugin:D015": "cbe81cb8714c9fc8"
+  }
+}

@@ -58,7 +58,7 @@ units=$(printf '%s\n' "$reply" |
 { printf '%s\n' "$units" | cut -f 1 >>"$shown"; } 2>/dev/null
 
 # Claude Code shows Claude only the start of a text over 10,000 characters: past 8,000, a unit is its title alone.
-context="Blueprint: the code in $path carries out these units of the repository's design records, its decisions (D) and constraints (C). An edit that goes against one changes the design, which is the user's to decide. blueprint record show <record> --unit <number> gives a unit's reason; a unit's name is its record and its number."
+context="Blueprint: the code in $path carries out these units of the repository's design records, its decisions (D) and constraints (C). An edit that goes against one changes the design. Judge how much it matters: change a small decision yourself, revise its unit in the same pull request and name it in your report. Ask the user before you go against one that matters, such as a constraint, one that other work builds on or that is costly to change back, or one whose reason says that the user decided it. blueprint record show <record> --unit <number> gives a unit's reason; a unit's name is its record and its number."
 printf '{"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": "%s%s"}}\n' "$(json "$context")" \
   "$(printf '%s\n' "$units" | awk -F '\t' '{ size += length; printf "\\n- %s %s.%s", $1, $2, (size > 8000 ? "" : " " $3) }')"
 exit 0

@@ -1,0 +1,7 @@
+{
+  "id": "D014",
+  "title": "A repair keeps what the text of a damaged file says",
+  "statement": "The skill records has the agent keep what the text of a damaged file says: one that is too long loses words, not meaning. When the content does not tell the meaning, the agent looks in git for the file as it was, and then asks the user.",
+  "why": "The text holds a decision, and a repair is no occasion to change it. git holds what it said before the damage, so the user is asked only when that does not settle it. Delegated (U4).",
+  "of": "D001"
+}

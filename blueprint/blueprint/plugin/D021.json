@@ -1,0 +1,7 @@
+{
+  "id": "D021",
+  "title": "The blueprint command runs only for a file that a links file names",
+  "statement": "The hook of [[D015]] first searches the text of the links files for the file's path, and runs the blueprint command only when one names it, or when the path is not plain ASCII. It takes nothing else from them.",
+  "why": "Most files have no unit, and the command takes half a second. A links file writes a path that is not ASCII escaped, so the search would miss it. What a record says is still read through the CLI ([[record:D003]]). Delegated (U4).",
+  "of": "D015"
+}

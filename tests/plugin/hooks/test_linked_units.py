@@ -79,6 +79,12 @@ def test_claude_is_shown_the_units_of_the_file_it_is_about_to_touch(hook, repo, 
     assert (tmp_path / "ran").read_text() == f"{repo.resolve()} links show src/login.py\n"
 
 
+def test_claude_is_told_to_change_small_decisions_itself_and_ask_about_those_that_matter(hook, repo, tmp_path):
+    told = note(hook, tmp_path, repo / "src" / "login.py") or ""
+    assert "change a small decision yourself, revise its unit in the same pull request" in told
+    assert "Ask the user before you go against one that matters" in told
+
+
 def test_a_unit_is_shown_once_in_a_session_whatever_file_brings_it(hook, repo, tmp_path):
     assert note(hook, tmp_path, repo / "src" / "login.py")
     assert note(hook, tmp_path, repo / "src" / "login.py") is None

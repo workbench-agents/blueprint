@@ -39,6 +39,13 @@
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
+      "start": 45,
+      "end": 47,
+      "name": "components: a system's state comes from those of the components beneath it",
+      "fingerprint": "68101babdc9f6adf"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
       "start": 50,
       "end": 61,
       "name": "state_of: a system's state comes from those of the components beneath it; state_of: a system's counts are its components' summed",
