@@ -1,20 +1,20 @@
 {
   "state": "implemented",
-  "wording": "7e204a845a70106f",
+  "wording": "2a6595fe76082c3d",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "start": 28,
       "end": 28,
       "name": "What a plain break is, and what is none",
-      "fingerprint": "0090bccfa8b8dc13"
+      "fingerprint": "8539867167d1a2b8"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "start": 32,
       "end": 32,
       "name": "A detail another unit settles is no break",
-      "fingerprint": "e52b4fc19465d48c"
+      "fingerprint": "ce5e9ec743b18654"
     }
   ],
   "proofs": [],

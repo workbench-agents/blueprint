@@ -28,7 +28,7 @@
       "start": 20,
       "end": 20,
       "name": "Whether the proofs would fail",
-      "fingerprint": "ec6b5ffa1a0f847c"
+      "fingerprint": "d87fd81f4061a552"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
