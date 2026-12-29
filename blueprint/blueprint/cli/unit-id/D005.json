@@ -2,6 +2,6 @@
   "id": "D005",
   "title": "A unit stores nothing about its past",
   "statement": "A unit's file holds what the unit says now, and nothing about its past: no commit, no revision, no earlier text, and no unit it replaced.",
-  "why": "A revised unit keeps its number and its file, so the git log of the file is its history, and the commit that last holds the old form on main is not known at build time.",
+  "why": "A revised unit keeps its number and its file, so the git log of the file is its history, and a unit that was replaced is deleted, with git to hold it ([[blueprint:D015]]).",
   "topic": "data"
 }
