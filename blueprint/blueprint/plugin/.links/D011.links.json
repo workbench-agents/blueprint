@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 52,
-      "end": 65,
+      "start": 65,
+      "end": 78,
       "name": "registered at subagent start",
       "fingerprint": "aafc873aae9be726"
     },
@@ -21,7 +21,7 @@
       "start": 9,
       "end": 14,
       "name": "the hook tells Claude about records",
-      "fingerprint": "f96b0180e4f22b28"
+      "fingerprint": "c70fb8f2336c3e4d"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
@@ -34,22 +34,22 @@
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_hooks.py",
-      "start": 70,
-      "end": 72,
+      "start": 72,
+      "end": 74,
       "name": "test_the_records_note_runs_when_a_session_starts_and_after_a_compaction",
       "fingerprint": "bbb33fe3af963e37"
     },
     {
       "file": "tests/plugin/hooks/test_hooks.py",
-      "start": 95,
-      "end": 106,
+      "start": 97,
+      "end": 108,
       "name": "test_each_subagent_is_told_that_records_change_only_through_the_cli",
       "fingerprint": "0f34b3fe37180833"
     },
     {
       "file": "tests/plugin/hooks/test_records_note.py",
-      "start": 37,
-      "end": 41,
+      "start": 41,
+      "end": 45,
       "name": "test_claude_is_told_that_records_change_only_through_the_cli",
       "fingerprint": "e2d1073a6369acde"
     }

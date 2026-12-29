@@ -2,6 +2,8 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
+
 from tests.plugin.skills.support import commands_named
 
 PLUGIN = Path(__file__).parents[3] / "plugin"
@@ -43,6 +45,13 @@ def test_claude_is_told_that_records_change_only_through_the_cli(tmp_path):
     assert "blueprint:records" in output["additionalContext"]
     # The commands are the pinned release's, which the note is not.
     assert commands_named(output["additionalContext"].replace("blueprint command", "")) == set()
+
+
+@pytest.mark.parametrize("event", ["SessionStart", "SubagentStart"])
+def test_claude_is_told_to_link_what_it_builds(tmp_path, event):
+    output = json.loads(note(repo_with_records(tmp_path), event))["hookSpecificOutput"]
+    assert "link the unit to its code and tests in the same pull request" in output["additionalContext"]
+    assert "the skill blueprint:sync" in output["additionalContext"]
 
 
 def test_the_note_is_given_in_a_folder_below_the_root(tmp_path):
