@@ -1,7 +1,7 @@
 from blueprint.outline.model import Outline
 from blueprint.outline.store import read_outline
 from blueprint.topics.model import TypeName
-from blueprint.unit.store import Faulty
+from blueprint.shared.stored import Faulty
 from tests.plugin.cli.blueprint.support import NO_DATA, RETRIES, outline_file
 
 

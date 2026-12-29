@@ -1,13 +1,10 @@
 from collections.abc import Collection
 from pathlib import Path
 
-from pydantic import ValidationError
-
 from blueprint.links.model import LINKED_KINDS, LINKS_FILE, LINKS_FOLDER, LINKS_SUFFIX, LinksFile
 from blueprint.shared import repo
-from blueprint.shared.reply import field_errors
+from blueprint.shared.stored import Faulty, read
 from blueprint.unit.model import Kind
-from blueprint.unit.store import Faulty, as_far_as_read
 
 # Told when a links file still names a unit about to go: the unit's citation is revised away first, then the unit
 # is linked again, which takes its references from what it cites now (links:D012).
@@ -39,12 +36,7 @@ def links_numbers(folder: Path) -> list[str]:
 
 
 def read_links(path: Path) -> LinksFile | Faulty:
-    data = path.read_bytes()
-    try:
-        # Strict, from the text, as for a unit: a file is held to the model exactly.
-        return LinksFile.model_validate_json(data, strict=True)
-    except ValidationError as error:
-        return Faulty(field_errors(error), as_far_as_read(data))
+    return read(LinksFile, path)
 
 
 def of_units(folder: Path, numbers: Collection[str]) -> tuple[dict[str, LinksFile], dict[str, Faulty]]:

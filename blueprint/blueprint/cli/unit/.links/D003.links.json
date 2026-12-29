@@ -3,11 +3,18 @@
   "wording": "efea7b532138596a",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/shared/stored.py",
+      "start": 38,
+      "end": 44,
+      "name": "read",
+      "fingerprint": "1f9f4b6131549c5f"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 81,
-      "end": 90,
+      "start": 51,
+      "end": 55,
       "name": "read_unit",
-      "fingerprint": "1035ab31d9ff2a07"
+      "fingerprint": "f91544c27494a2d7"
     }
   ],
   "proofs": [

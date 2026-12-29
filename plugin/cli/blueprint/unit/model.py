@@ -2,10 +2,10 @@ import hashlib
 import re
 from typing import Annotated
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, ValidationInfo, field_validator
-from pydantic_core import PydanticCustomError
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 
 from blueprint.shared.described import DescribedEnum
+from blueprint.shared.text import TRIMMED, within
 from blueprint.topics.model import Topic
 
 
@@ -27,31 +27,10 @@ FINGERPRINT_LENGTH = 16
 TITLE_LIMIT = 80
 STATEMENT_LIMIT = 300
 WHY_LIMIT = 300
-# A text a little over its limit is still one decision. Only the limit itself is ever stated.
-TOLERANCE_PERCENT = 10
 
 
 def kind_order(number: str) -> tuple[int, int]:
     return list(Kind).index(Kind(number[0])), int(number[1:])
-
-
-def within(limit: int) -> AfterValidator:
-    def check(value: str) -> str:
-        if len(value) > limit + limit * TOLERANCE_PERCENT // 100:
-            # Pydantic's own max_length error, so the reply states the limit and the count the same way.
-            raise PydanticCustomError(
-                "string_too_long", "String should have at most {max_length} characters", {"max_length": limit}
-            )
-        if not value.strip() or not value.isprintable():
-            msg = "the text has to be visible text on one line"
-            raise ValueError(msg)
-        return value
-
-    return AfterValidator(check)
-
-
-# Spaces at the edges of a text are dropped before it is counted, checked or stored.
-TRIMMED = StringConstraints(strip_whitespace=True, min_length=1)
 
 
 # The schema states the limit; the check behind it allows the tolerance.

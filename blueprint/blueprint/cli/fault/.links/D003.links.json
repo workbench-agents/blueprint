@@ -1,13 +1,20 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "2c9e6d8b7f97ebe8",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/store.py",
-      "start": 26,
-      "end": 40,
+      "start": 23,
+      "end": 34,
       "name": "read_outline",
-      "fingerprint": "d4ce9a955e38e1a5"
+      "fingerprint": "fa5c1efb3c4fde2a"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/stored.py",
+      "start": 38,
+      "end": 44,
+      "name": "read",
+      "fingerprint": "1f9f4b6131549c5f"
     }
   ],
   "proofs": [
