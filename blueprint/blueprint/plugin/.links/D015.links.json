@@ -1,0 +1,100 @@
+{
+  "state": "implemented",
+  "wording": "cbe81cb8714c9fc8",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 212,
+      "end": 214,
+      "name": "every record, a system too: each unit linked to the file's code: name, title and statement",
+      "fingerprint": "6361dfba60d8b7cb"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 81,
+      "end": 89,
+      "name": "the hook registered: before Claude reads, edits or writes a file",
+      "fingerprint": "6fa37a629c322e78"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "start": 41,
+      "end": 41,
+      "name": "no links file names it: silent with no answer, or for a file no unit is linked to",
+      "fingerprint": "e6ce8e9d376f2510"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "start": 44,
+      "end": 44,
+      "name": "no answer: silent with no answer, or for a file no unit is linked to",
+      "fingerprint": "41e50e372ceef18e"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "start": 50,
+      "end": 53,
+      "name": "the units of the reply: each unit linked to the file's code: name, title and statement",
+      "fingerprint": "38f3c7af3237a7ae"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "start": 62,
+      "end": 63,
+      "name": "the note: past about 8,000 characters the title alone; it blocks nothing",
+      "fingerprint": "cbf91c15cd12f230"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 609,
+      "end": 625,
+      "name": "test_show_returns_units_of_every_record_a_systems_too_and_of_any_anchor_and_leaves_out_the_rest: each unit linked to the file's code: name, title and statement",
+      "fingerprint": "810714f41afd78bd"
+    },
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "start": 121,
+      "end": 137,
+      "name": "test_the_linked_units_are_registered_for_a_file_touched_and_a_context_emptied: before Claude reads, edits or writes a file",
+      "fingerprint": "c15eba1d7376dd62"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "start": 73,
+      "end": 79,
+      "name": "test_claude_is_shown_the_units_of_the_file_it_is_about_to_touch: each unit linked to the file's code: name, title and statement",
+      "fingerprint": "9d4a8f87c4a72acf"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "start": 125,
+      "end": 129,
+      "name": "test_a_file_no_links_file_names_does_not_run_the_command: silent with no answer, or for a file no unit is linked to",
+      "fingerprint": "e42ceb6b9329ff86"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "start": 132,
+      "end": 135,
+      "name": "test_without_units_in_the_answer_it_says_nothing: silent with no answer, or for a file no unit is linked to",
+      "fingerprint": "c7d0a5ba19019596"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "start": 158,
+      "end": 165,
+      "name": "test_many_units_stay_within_what_claude_code_passes_on_and_keep_their_titles: past about 8,000 characters the title alone; it blocks nothing",
+      "fingerprint": "62527811eda66e78"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "start": 168,
+      "end": 192,
+      "name": "test_it_reads_the_reply_of_the_real_command: each unit linked to the file's code: name, title and statement",
+      "fingerprint": "d00ccb42df00f1cf"
+    }
+  ],
+  "references": {}
+}

@@ -13,11 +13,13 @@ from blueprint.record.faults import damaged_units, refuse_damaged
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
+from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.tree import store as tree
 from blueprint.unit import citations
 from blueprint.unit.store import read_units, unit_file, unit_numbers
 
 CHECK = Usage("blueprint links check")
+SHOW = Usage("blueprint links show <file>", positional="file")
 
 
 def the_records(root: Path) -> dict[str, Path]:
@@ -201,6 +203,36 @@ def spread_of(folder: Path, stale_count: dict[str, int]) -> dict[str, object]:
     }
 
 
+def show(args: list[str]) -> dict[str, object]:
+    file = checked_path(parse(args, SHOW).positional)
+    root = repo.repo_root()
+    shown: list[dict[str, object]] = []
+    damaged: dict[str, list[Path]] = {}
+    with repo.file_errors_refused():
+        for short_name, folder in the_records(root).items():
+            sound, broken = links.of_units(folder, unit_numbers(folder))
+            carried_out = [number for number, kept in sound.items() if any(file == at.file for at in kept.anchors)]
+            units = read_units(folder, carried_out)
+            damaged[short_name] = damaged_units(folder, units) + [links.links_file(folder, of) for of in broken]
+            shown += [
+                {"unit": f"{short_name}:{number}", "title": unit.title, "statement": unit.statement}
+                for number, unit in units.sound.items()
+            ]
+        refuse_damaged(root, damaged)
+    return {"file": file, "units": shown}
+
+
+def checked_path(file: str) -> str:
+    # As a links file writes it (links:D015): the file named any other way would be taken for one with no units.
+    if any(part in {"", ".", ".."} for part in file.split("/")):
+        raise RefusalError(
+            ErrorCode.INVALID_INPUT,
+            f"{file!r} is not a path from the repository root.",
+            "Name the file by its path from the repository root, with /, as in src/login.py.",
+        )
+    return file
+
+
 COMMANDS = [
     Command(
         "links",
@@ -208,5 +240,12 @@ COMMANDS = [
         "Report every unit whose code, tests or cited units changed since it was linked, and why, with each "
         "record's spread of states.",
         check,
-    )
+    ),
+    Command(
+        "links",
+        "show",
+        "Return the units linked to code in one file, named by its path from the repository root, each with its title "
+        "and statement.",
+        show,
+    ),
 ]

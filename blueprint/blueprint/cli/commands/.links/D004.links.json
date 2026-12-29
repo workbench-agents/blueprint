@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "3b7f630308519cdd",
+  "wording": "34b7fdf4b2d0f466",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/index.py",
@@ -25,10 +25,10 @@
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 204,
-      "end": 212,
+      "start": 236,
+      "end": 251,
       "name": "links COMMANDS: the commands built so far",
-      "fingerprint": "4f959cff2e75f8ad"
+      "fingerprint": "d60ec8270aea1137"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",

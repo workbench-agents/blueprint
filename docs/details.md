@@ -14,6 +14,7 @@ Paste these into Claude Code:
 - Runs on macOS and Linux, and needs [uv](https://docs.astral.sh/uv/). Windows is not supported.
 - At the start of each session, the plugin says so when uv or git is missing or the system is not macOS or Linux, and says nothing when all is well.
 - A repository pins the Blueprint release it uses in the section `[blueprint]` of `.workbench.toml`, the file the workbench's tools share, which `blueprint repo setup` (or the skill `/blueprint:init`) writes. The `blueprint` command runs that release there, whatever release of the plugin is installed; what the skills say to do comes from that release too, while the hooks, the skill `/blueprint:init` and the line that tells Claude when to use a skill are the installed plugin's. When a newer release is out, the session start says so, and Claude knows how to move the repository to it in a PR of its own.
+- Before Claude reads or edits a file, the plugin shows it the units linked to that file's code, each once in a session. It blocks nothing.
 - `blueprint coverage show` counts the files a repository names in the table `[blueprint.coverage]` of `.workbench.toml`: `code`, and when wanted `tests` and `leave_out`, each a list of files, folders or git patterns such as `*_test.go`. Every line that is not blank counts. The repository has to pin a release that has the command: an older one refuses the table.
 - The plugin installs from the `release` branch, which holds the latest release; what each release changed is in its [notes](https://github.com/workbench-agents/blueprint/releases).
 
@@ -32,6 +33,7 @@ A record is made of units: each decision, constraint or rejected approach is one
 | `blueprint verify show` | The linked units that wait for a verifier and those with a claim no test proves, or each waiting unit of a record with the text of its code and tests. |
 | `blueprint verify judge` | Each judged link with its verdict, the proven units recorded as verified and the claims no test proves kept. `blueprint verify schema` returns the form. |
 | `blueprint links check` | Every unit whose code, tests or cited units changed since it was linked, why, and the commit to look from. |
+| `blueprint links show` | The units linked to the code in one file, each with its title and statement. |
 | `blueprint coverage show` | How much of the code the units cover, and of the tests, in all and by file. |
 | `blueprint unit remove` | Units no longer wanted, deleted in one call. |
 | `blueprint record show` | A record, as JSON or as text. |
