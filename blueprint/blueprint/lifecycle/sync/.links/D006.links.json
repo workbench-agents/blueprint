@@ -1,13 +1,13 @@
 {
   "state": "implemented",
-  "wording": "18230c6d0eaae7c7",
+  "wording": "995678e2c892c02d",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "start": 37,
       "end": 37,
       "name": "it asks the user first otherwise",
-      "fingerprint": "4dc3c2c49e7e516a"
+      "fingerprint": "821a3dfa970c0862"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -75,5 +75,7 @@
       "fingerprint": "34a23fccd010dff8"
     }
   ],
-  "references": {}
+  "references": {
+    "plugin:D019": "b0896425bfe992a9"
+  }
 }

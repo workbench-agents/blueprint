@@ -1,7 +1,7 @@
 {
   "id": "D006",
   "title": "A unit in step that has a link is linked again without the user only when sure",
-  "statement": "Sync links a unit in step that has a link, stale or not, again on its own when it is highly sure and the impact is low, or its code only moved; it asks the user first otherwise. One never linked is linked without asking, unless the agent could not tell.",
+  "statement": "Sync links a unit in step that has a link, stale or not, again on its own when it is highly sure and the impact is low, its code only moved, or the session changed a small decision on purpose ([[plugin:D019]]). It asks the user first otherwise. One never linked is linked without asking, unless the agent could not tell.",
   "why": "A model's stated confidence runs high, so anything short of high goes to the user, and so does a mistake that would cost much or spread. A unit never linked has no link a wrong one could replace; that part, and code that only moved, were delegated (U4).",
   "topic": "flow"
 }

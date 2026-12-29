@@ -1,7 +1,7 @@
 {
   "id": "D019",
   "title": "Claude changes a small decision itself, and asks about one that matters",
-  "statement": "The note of [[D015]] has Claude judge how much a decision matters before it goes against it. A small one it changes, with its unit, in the same pull request, and names in its report. It asks first about a constraint, or a decision that others build on, that is costly to change back or that the user made.",
+  "statement": "The note of [[D015]] has Claude change a small decision itself, with its unit, in the same pull request, and name it in its report. It asks the user first, or a subagent reports up, about one that matters: a constraint, or a decision that others build on, that is costly to change back or whose reason says the user made it.",
   "why": "Asking about each small one would hold up the work, so Claude's judgement is relied on to bring up the important ones (the user's decision, #592). What makes one matter, and that a small one is named in the report, were delegated (U4).",
   "of": "D015"
 }

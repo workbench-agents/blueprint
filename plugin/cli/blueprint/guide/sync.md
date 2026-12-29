@@ -34,7 +34,7 @@ New wording says what was decided, never how the code does it, and changes as li
 
 ## 3. Send the judgement
 
-Write the JSON to a temporary file, one or more units in it, and run `blueprint sync judge --from /full/path/judgement.json`. The reply gives each unit its verdict, its impact and what happens next. Units in step are linked, unless the reply says that the user is asked first.
+Write the JSON to a temporary file, one or more units in it, and run `blueprint sync judge --from /full/path/judgement.json`. The reply gives each unit its verdict, its impact and what happens next. Units in step are linked, unless the reply says that the user is asked first. For a small decision that this session changed on purpose, its unit revised with the code, the user has left the answer to you: send it again with `--approved` and its name, and list it in the report. That never holds for a constraint, a decision others build on, or one the user made.
 
 Did what you read break a unit you were not asked about, or settle something that no unit records, such as a new rule? Name it to the user with its lines, and write no unit for it: only the user knows why it was decided.
 

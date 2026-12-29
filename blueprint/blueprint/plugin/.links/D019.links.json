@@ -1,22 +1,22 @@
 {
   "state": "implemented",
-  "wording": "a1f9c1b951582def",
+  "wording": "b0896425bfe992a9",
   "anchors": [
     {
       "file": "plugin/hooks/linked-units.sh",
       "start": 61,
       "end": 61,
       "name": "the note says it",
-      "fingerprint": "58e6986e3004ff65"
+      "fingerprint": "5159a88921f3583f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
       "start": 82,
-      "end": 85,
+      "end": 89,
       "name": "test_claude_is_told_to_change_small_decisions_itself_and_ask_about_those_that_matter",
-      "fingerprint": "bff0c7ac90c29d0b"
+      "fingerprint": "01811682cfd9e0f6"
     }
   ],
   "references": {
