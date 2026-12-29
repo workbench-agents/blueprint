@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "Verify runs in a context of its own",
   "statement": "The skill runs in a forked context: it sees the units, their code and their tests, and nothing of the session that linked them. What it finds comes back to the session that started it.",
   "why": "The session that made a link knows what each place was meant to show, and reads that into it. The user's decision, #528.",

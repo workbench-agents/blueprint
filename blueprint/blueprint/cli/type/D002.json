@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "Topics are one shared, closed list, and a type picks from it",
   "statement": "The CLI holds one closed list of topics, each with one name and one description. A later type picks from the list and adds a topic only when it asks a new question; a type may also come to require more of the existing topics.",
   "why": "Lists written type by type gave one question several names, such as a skill's limits and a system's scope, and a record with two types then had two descriptions for one topic.",

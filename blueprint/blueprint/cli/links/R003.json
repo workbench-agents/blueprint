@@ -1,5 +1,5 @@
 {
-  "id": "R003.01",
+  "id": "R003",
   "title": "One links file per record",
   "statement": "All the links of a record would be in one file.",
   "why": "Parallel branches conflict in it whenever any anchored lines move. With a file per unit, two branches conflict only when they touch the same unit's code.",

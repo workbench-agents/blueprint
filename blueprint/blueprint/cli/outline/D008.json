@@ -1,5 +1,5 @@
 {
-  "id": "D008.01",
+  "id": "D008",
   "title": "A unit with no topic and no of is allowed",
   "statement": "A unit may have neither a topic nor `of`. It is shown apart from the outline.",
   "why": "Not every decision answers one of the questions a type asks.",

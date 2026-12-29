@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 328,
-      "end": 335,
+      "start": 217,
+      "end": 224,
       "name": "link: the reply",
       "fingerprint": "d1dd93314e9b92cb"
     }
@@ -13,15 +13,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 873,
-      "end": 918,
+      "start": 840,
+      "end": 885,
       "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings",
-      "fingerprint": "99c06b6c4de66bfc"
+      "fingerprint": "63b119c6cf1b2332"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1053,
-      "end": 1056,
+      "start": 1032,
+      "end": 1035,
       "name": "test_a_unit_linked_with_no_proof_is_implemented_and_reported_as_a_gap",
       "fingerprint": "ca34c2df3c04f4c7"
     }

@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "A unit in a place its record does not allow is misplaced, and covers nothing",
   "statement": "A unit whose file names a topic or section its record does not allow is still returned. It is listed as misplaced, with what repairs it, and it covers nothing. A file whose topic is none of the topics at all is faulty.",
   "why": "The topics are a closed list, and misplaced means a real place that this record does not allow.",

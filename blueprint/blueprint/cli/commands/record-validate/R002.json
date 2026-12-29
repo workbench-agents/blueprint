@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "Always one record",
   "statement": "`record validate` would always take the name of one record.",
   "why": "The check of a pull request would need a list of the records and a call for each.",

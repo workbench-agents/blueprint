@@ -1,5 +1,5 @@
 {
-  "id": "R003.01",
+  "id": "R003",
   "title": "Every record's issues in full in one call",
   "statement": "`record validate` with no name would return the issues of every record.",
   "why": "It loads every fault into the agent's context.",

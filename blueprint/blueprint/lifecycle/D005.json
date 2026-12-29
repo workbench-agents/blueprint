@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "Design writes the units, sync keeps them true; verify, the judge and the reviewer check",
   "statement": "Design settles what each unit means, with the user, and commits it to the record. Sync links the units to their code and judges the ones the stale check reports. Verify judges those links. The judge judges one unit, and the reviewer the set.",
   "why": "Each component then has one job, and its own record says how it does it.",

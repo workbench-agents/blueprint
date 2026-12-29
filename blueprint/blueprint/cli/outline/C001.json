@@ -1,5 +1,5 @@
 {
-  "id": "C001.01",
+  "id": "C001",
   "title": "A section's name follows the pattern of a short name",
   "statement": "A section's name follows the pattern of a record's short name. A section's description and a mark's reason are one line of at most 300 characters, as a unit's why is.",
   "why": "A unit names a section in a field, so the name has one spelling, and the limit is what keeps a description to one thing.",

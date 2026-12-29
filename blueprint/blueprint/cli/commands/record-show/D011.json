@@ -1,5 +1,5 @@
 {
-  "id": "D011.01",
+  "id": "D011",
   "title": "The gaps and the faults are lists of their own",
   "statement": "In the JSON form of a whole record, `missing` lists the empty required topics and sections, and is always there. `misplaced` maps a misplaced unit at the top of its tree to its `problem` and `fix`, and `faulty_outline` holds `problems` and `content`; these two only when they hold something.",
   "why": "A gap is then read from one list, not found by walking the outline.",

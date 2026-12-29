@@ -1,20 +1,20 @@
 {
   "state": "implemented",
-  "wording": "e20662217e9afe13",
+  "wording": "7058ce3d43726079",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 10,
-      "end": 13,
-      "name": "repair_hints",
-      "fingerprint": "4988aa89b1b4c7c6"
+      "start": 8,
+      "end": 9,
+      "name": "the units are named once",
+      "fingerprint": "412737c4bc853922"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 16,
-      "end": 58,
+      "start": 12,
+      "end": 53,
       "name": "answered",
-      "fingerprint": "11fea40f826e4741"
+      "fingerprint": "5bc30a9ca36d2836"
     }
   ],
   "proofs": [
@@ -30,7 +30,7 @@
       "start": 553,
       "end": 563,
       "name": "test_the_hint_of_a_partial_reply_is_in_the_order_of_repair",
-      "fingerprint": "4addea6df2521b2f"
+      "fingerprint": "349e278640161f82"
     }
   ],
   "references": {

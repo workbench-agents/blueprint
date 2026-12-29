@@ -1,5 +1,5 @@
 {
-  "id": "R003.01",
+  "id": "R003",
   "title": "A separate command that shows units as text",
   "statement": "A second command would return as text the units that `record show` returns as JSON.",
   "why": "Two commands would return the same units.",

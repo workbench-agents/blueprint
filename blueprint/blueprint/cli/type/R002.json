@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "Failure as a topic of its own",
   "statement": "How a thing behaves when something fails would be a topic beside interface, because it also covers what is left behind and how that is repaired.",
   "why": "The description of the section carries what is left behind and its repair.",

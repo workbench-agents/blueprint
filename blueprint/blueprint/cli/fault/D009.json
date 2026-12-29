@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "The hint of record show says to repair the outline first",
   "statement": "While the outline is faulty, the hint of `record show` says to repair it first, since what is missing or misplaced may change.",
   "why": "The coverage was computed from the types alone, so it is not yet the record's own.",

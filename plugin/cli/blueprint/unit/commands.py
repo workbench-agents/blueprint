@@ -13,7 +13,7 @@ from blueprint.shared.reply import ErrorCode, Partial, RefusalError
 from blueprint.shared.stdin import read_model
 from blueprint.tree import store as tree
 from blueprint.unit import citations, linking, removal, store
-from blueprint.unit.model import FIRST_REVISION, Kind, NewUnit, UnitFile, unit_id
+from blueprint.unit.model import Kind, NewUnit, UnitFile
 from blueprint.unit.store import Faulty, Units
 
 SCHEMA = Usage("blueprint unit schema")
@@ -133,7 +133,7 @@ def reply(
     folder: Path, unit: UnitFile, units: Units, outline: Outline | Faulty, wrote: str
 ) -> dict[str, object] | Partial:
     # The unit just written is sound, whatever its file held before.
-    others = Units(units.sound, {other: faulty for other, faulty in units.faulty.items() if other != unit.number})
+    others = Units(units.sound, {other: faulty for other, faulty in units.faulty.items() if other != unit.id})
     fields: dict[str, object] = {"unit": unit.stored(), "folder": str(folder)}
     return answered(fields, folder.name, others, outline, wrote=wrote)
 
@@ -165,14 +165,14 @@ def create(args: list[str]) -> dict[str, object] | Partial:
             outline = outlines.read_outline(folder, record.types)
             same = repeated(units, new, kind)
             if same is not None:
-                return reply(folder, same, units, outline, f"{same.number} was there already, and nothing was written.")
+                return reply(folder, same, units, outline, f"{same.id} was there already, and nothing was written.")
             check_of(folder, units.numbers, new, None)
             check_links(root, folder, units.numbers, new, None)
             check_place(folder, record, outline, new, None)
             check_title(folder, units.titles(), new, kind, None)
             # Taken only once every check passed, so a refused unit uses up no number.
             number = f"{kind.value}{records.take_number(folder, record, kind):03}"
-            unit = UnitFile(id=unit_id(number, FIRST_REVISION), **new.model_dump())
+            unit = UnitFile(id=number, **new.model_dump())
             store.write_unit(folder, unit)
     return reply(folder, unit, units, outline, f"{number} was created.")
 
@@ -192,21 +192,11 @@ def revise(args: list[str]) -> dict[str, object] | Partial:
             # Read for every unit, placed or not, so the reply says the same of one record whatever the unit.
             outline = outlines.read_outline(folder, record.types)
             linking.check_present(folder, units, number)
-            kept = units.id_of(number)
-            if kept is None:
-                path = store.unit_file(folder, number)
-                raise RefusalError(
-                    ErrorCode.INVALID_INPUT,
-                    f"The unit was not revised. {path} holds no id of {number} that can be read, so none can be kept.",
-                    f"Tell the user that {path} has to be repaired by hand: "
-                    f"its id is {number}, a dot and its revision, such as {number}.01.",
-                )
             check_of(folder, units.numbers, new, number)
             check_links(root, folder, units.numbers, new, number)
             check_place(folder, record, outline, new, number)
             check_title(folder, units.titles(), new, Kind(number[0]), number)
-            # The id stays as it is, revision included, until the revision rule of unit-id:D004 is built.
-            unit = UnitFile(id=kept, **new.model_dump())
+            unit = UnitFile(id=number, **new.model_dump())
             store.write_unit(folder, unit)
     return reply(folder, unit, units, outline, f"{number} was revised.")
 

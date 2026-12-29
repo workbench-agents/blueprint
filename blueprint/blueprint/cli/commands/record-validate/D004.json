@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "A fault that blocks other checks hides them and says so",
   "statement": "While `record.json` cannot be read, the counters, the outline, the places, the coverage and whether the record may hold records are not reported, and the fix of that issue names what was not checked. While `outline.json` is faulty, the places and the coverage are not.",
   "why": "Every issue reported is then a real one.",

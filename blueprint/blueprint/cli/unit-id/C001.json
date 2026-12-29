@@ -1,7 +1,7 @@
 {
-  "id": "C001.01",
+  "id": "C001",
   "title": "A number is never reused",
-  "statement": "A unit keeps its number through every revision, and the number is never handed out again after the unit is removed.",
+  "statement": "A unit keeps its number through every rewording, and the number is never handed out again after the unit is removed.",
   "why": "A reference to a removed unit must never come to mean another unit.",
   "of": "D001"
 }

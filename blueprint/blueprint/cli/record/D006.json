@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "The CLI takes a lock while it hands out a number or creates a record",
   "statement": "Two processes may write one record at once. The CLI takes a lock while it hands out a number or creates a record.",
   "why": "Two writers at once would otherwise be handed the same number.",

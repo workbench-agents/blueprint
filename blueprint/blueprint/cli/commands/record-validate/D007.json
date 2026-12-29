@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "record validate without a name checks every record and returns a summary",
   "statement": "`record validate` with no name answers with `valid` for the whole repository, `checked`, the number of records, and `invalid`: for each invalid record only, its number of issues and the count by kind, with no problem or fix text. `detail` names the call that returns one record's issues in full.",
   "why": "A reply holds only what was asked for and a lead to the rest, so the agent's context is not filled with faults it did not ask about, as with `kubectl get` then `describe`, and `ruff check --statistics`. The check of a pull request needs one answer for the repository.",

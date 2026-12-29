@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "The CLI calls the model API",
   "statement": "The CLI would send the unit and the rules to the model API itself and read the verdict from the answer.",
   "why": "It needs an API key, the network, a dependency and separate billing, and the CLI is no longer deterministic.",

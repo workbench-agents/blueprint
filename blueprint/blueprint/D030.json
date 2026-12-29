@@ -1,5 +1,5 @@
 {
-  "id": "D030.01",
+  "id": "D030",
   "title": "A tree of records has no depth limit, and a shallow tree is preferred",
   "statement": "No depth is set for a tree of records, and a shallow tree is preferred. Each level adds the units of a record above to what the units below it are held to, as do the records a record depends on.",
   "why": "A shallow tree means fewer dependencies, a sign of a better design. How much a unit relies on can be measured, and shows where a design, or its code, needs breaking up.",

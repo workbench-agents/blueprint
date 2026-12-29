@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "20313173137bfcd1",
   "anchors": [
     {
@@ -55,15 +55,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 882,
-      "end": 927,
+      "start": 840,
+      "end": 885,
       "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: the agent gives each place's file, lines and optional name; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: the CLI takes the fingerprints; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: the CLI sets the state and the wordings; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: the CLI writes the file",
-      "fingerprint": "99c06b6c4de66bfc"
+      "fingerprint": "63b119c6cf1b2332"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1132,
-      "end": 1149,
+      "start": 1090,
+      "end": 1107,
       "name": "test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses a file git does not track; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses lines the file does not have; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses lines that are all empty",
       "fingerprint": "43304c0a9ff6fc7f"
     }

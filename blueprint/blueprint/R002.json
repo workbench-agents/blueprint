@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "Anything that has a reason",
   "statement": "A record would hold anything about the implementation that comes with a reason.",
   "why": "Descriptions of the current code come back, and go stale at the first refactor.",

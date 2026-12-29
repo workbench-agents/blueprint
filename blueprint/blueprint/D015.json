@@ -1,5 +1,5 @@
 {
-  "id": "D015.01",
+  "id": "D015",
   "title": "The record holds the current state; git holds the history",
   "statement": "A unit that is replaced is deleted from the record. How a decision changed is read from git.",
   "why": "Superseded entries kept in the record bloat it.",

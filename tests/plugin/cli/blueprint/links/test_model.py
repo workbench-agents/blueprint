@@ -56,7 +56,7 @@ def linked(state: str, **fields: object) -> dict[str, object]:
         (linked("implemented", anchors=[]), "has at least one anchor"),
         (linked("verified", anchors=[]), "has at least one anchor"),
         (linked("verified", proofs=[]), "a verified unit has at least one proof"),
-        (linked("implemented", references={"auth:D003": "D003.02"}), "should match pattern"),
+        (linked("implemented", references={"auth:D003": "D003"}), "should match pattern"),
     ],
 )
 def test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites(fields, problem):

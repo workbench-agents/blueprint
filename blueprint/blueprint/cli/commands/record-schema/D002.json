@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "The reply of record schema has one structure either way",
   "statement": "`types` maps each type's name to an object that holds its `description`. A type named with `--type` also gets `topics` there, each with its description and its `sections`. A topic two named types share is described under each. Without `--type` the reply has `detail`, naming the call with `--type`.",
   "why": "A skill then reads both calls alike.",

@@ -8,7 +8,7 @@ from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.unit import citations
 from blueprint.unit.model import UnitFile
-from blueprint.unit.store import Units, read_units, unit_numbers
+from blueprint.unit.store import Units, read_units, revise_fix, unit_numbers
 
 # How a unit is linked, for `unit link` and `sync judge`. The caller holds the record's lock.
 
@@ -36,7 +36,7 @@ def linkable(folder: Path, units: Units, number: str) -> UnitFile:
         raise RefusalError(
             ErrorCode.NOT_ALLOWED_NOW,
             f"The unit was not linked. {number}.json is faulty: {units.faulty[number].problems}",
-            f"Repair the unit first. {units.fix(folder.name, number)}",
+            f"Repair the unit first. {revise_fix(folder.name, number)}",
         )
     return unit
 

@@ -1,5 +1,5 @@
 {
-  "id": "C001.01",
+  "id": "C001",
   "title": "Until the judge exists, every revision goes to the user",
   "statement": "Until the judge can rate a rewording, sync applies no revision on its own: every revise verdict is raised with the user, and only the verdict in step may be applied alone.",
   "why": "Without the judge, nothing but the user would read a rewording before it lands. The user chose to be that check until the judge exists, so that a slip such as a rewording that describes the code does not reach main.",

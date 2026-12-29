@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "Blueprint is a Claude Code plugin, and nothing else",
   "statement": "Blueprint is a plugin for Claude Code: skills that do the judgement work, and a bundled CLI that owns the bookkeeping. Working with agent tools other than Claude Code is not a goal.",
   "why": "The skills rely on the interactive session of Claude Code, with the user there to ask.",

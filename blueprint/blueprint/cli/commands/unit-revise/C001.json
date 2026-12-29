@@ -1,5 +1,5 @@
 {
-  "id": "C001.01",
+  "id": "C001",
   "title": "The kind of a unit cannot change",
   "statement": "`unit revise` cannot change a unit's kind. Such a unit is removed and created again.",
   "why": "The number belongs to the kind.",

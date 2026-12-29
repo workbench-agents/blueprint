@@ -1,5 +1,5 @@
 {
-  "id": "D012.01",
+  "id": "D012",
   "title": "A unit file that does not fit blocks the checks of its own fields",
   "statement": "A unit file that does not fit the model blocks the checks of its own fields, `of` among them. Its repair through `unit revise` checks them.",
   "why": "The fields of a file cannot be relied on until the file fits.",

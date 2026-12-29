@@ -1,5 +1,5 @@
 {
-  "id": "D013.01",
+  "id": "D013",
   "title": "A coverage issue has no file",
   "statement": "An issue of the kind `coverage` has no `file`; it names the topic or section in its text.",
   "why": "A place nobody covers has no file to name.",

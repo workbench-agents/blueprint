@@ -11,7 +11,7 @@ SYSTEM_PATH = "/usr/bin:/bin"
 STALE = {
     "unit": "auth:D001",
     "state": "implemented",
-    "cited": [{"unit": "auth:D009", "kept": "D009.01", "now": "D009.02"}],
+    "cited": [{"unit": "auth:D009", "kept": "D009", "now": "D009"}],
     "reasons": ["cited_unit_revised"],
 }
 

@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "A unit stores no commit hash",
   "statement": "A revised unit stores nothing about its past. A unit made by merging or splitting units stores `supersedes`, with the old ids only.",
   "why": "A revised unit keeps its number and its file, so the git log of the file is its history, and the commit that last holds the old form on main is not known at build time.",

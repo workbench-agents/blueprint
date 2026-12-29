@@ -1,5 +1,5 @@
 {
-  "id": "C002.01",
+  "id": "C002",
   "title": "A unit names only a place the record allows",
   "statement": "A unit can name only a topic the record's types require, and only a section the types require or the record declares; a place marked not applicable is not allowed either. On a write another place is refused as `invalid_input`, and the hint lists the places allowed.",
   "why": "A section that exists once a unit names it would let a misspelling silently make a second section, while the required one stays missing.",

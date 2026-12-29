@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 121,
-      "end": 127,
+      "start": 119,
+      "end": 125,
       "name": "same_link: a verified unit stays so only when the very same link is sent: same lines, same files, same wording",
       "fingerprint": "28b5e64a76a972f3"
     },
@@ -34,22 +34,22 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 52,
-      "end": 58,
+      "start": 53,
+      "end": 59,
       "name": "sync judge marks a unit implemented",
       "fingerprint": "8412752cbc89d918"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 882,
-      "end": 927,
+      "start": 840,
+      "end": 885,
       "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: unit link and sync judge mark a unit implemented",
-      "fingerprint": "99c06b6c4de66bfc"
+      "fingerprint": "63b119c6cf1b2332"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 934,
-      "end": 940,
+      "start": 892,
+      "end": 898,
       "name": "a repeat of an implemented unit leaves it implemented",
       "fingerprint": "67a9a3f643c5e6ea"
     },

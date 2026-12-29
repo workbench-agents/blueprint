@@ -14,7 +14,7 @@
       "start": 166,
       "end": 168,
       "name": "create: a repeat",
-      "fingerprint": "d9431d1db51a69f1"
+      "fingerprint": "3cbc8709ce1b0f67"
     }
   ],
   "proofs": [
@@ -30,7 +30,7 @@
       "start": 281,
       "end": 287,
       "name": "test_a_repeated_create_beside_a_faulty_unit_says_that_nothing_was_written",
-      "fingerprint": "38ce1318e18efdf6"
+      "fingerprint": "98bcbabe0da4c294"
     }
   ],
   "references": {}

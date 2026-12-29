@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "Around the CLI are its callers, its launcher and the repository",
   "statement": "The skills and the agents of the lifecycle call the CLI, as do the check of a pull request and a user at a terminal. The plugin's launcher runs it with uv. It reads and writes the records of the repository it is run in, and git holds their history.",
   "why": "Each of these is a boundary the CLI depends on and does not own.",

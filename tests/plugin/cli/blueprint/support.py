@@ -82,7 +82,7 @@ def write_links(repo: Path, unit: str, text: str, short_name: str = "auth") -> N
 
 
 def add_unit(repo: Path, unit: str, **fields: object) -> dict[str, object]:
-    written = {"id": f"{unit}.01", "title": f"unit {unit}", "statement": "A statement.", "why": "A reason."} | fields
+    written = {"id": f"{unit}", "title": f"unit {unit}", "statement": "A statement.", "why": "A reason."} | fields
     unit_file(repo, unit).write_text(json.dumps(written))
     return written
 

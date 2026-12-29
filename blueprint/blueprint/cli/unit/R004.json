@@ -1,5 +1,5 @@
 {
-  "id": "R004.01",
+  "id": "R004",
   "title": "A key the caller sends with the write",
   "statement": "The caller would send a key of its own with each write, and a repeated key would mark a repeated write.",
   "why": "It is a field the agent must invent and a place to store keys, for a case the title covers.",

@@ -1,15 +1,13 @@
 import json
 import math
-import re
 from dataclasses import dataclass
-from enum import StrEnum
 from pathlib import Path
 
 from pydantic import ValidationError
 
 from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError, field_errors
-from blueprint.unit.model import ID_PATTERN, UNIT_NUMBER, UNIT_NUMBER_SHAPE, UnitFile, kind_order
+from blueprint.unit.model import UNIT_NUMBER, UNIT_NUMBER_SHAPE, UnitFile, kind_order
 
 
 @dataclass(frozen=True)
@@ -23,20 +21,11 @@ class Faulty:
         return value if isinstance(value, str) else None
 
 
-class Repair(StrEnum):
-    REVISE = "revise"
-    BY_HAND = "by_hand"
-
-
 def revise_fix(short_name: str, number: str) -> str:
     return (
         f"`blueprint record show {short_name} --unit {number}` returns what its file holds. Send all its "
         f"fields, corrected, to `blueprint unit revise {short_name} --unit {number}`."
     )
-
-
-def by_hand_fix(number: str) -> str:
-    return f"Tell the user that {number}.json has to be repaired by hand: its id cannot be read or names another unit."
 
 
 @dataclass(frozen=True)
@@ -67,19 +56,6 @@ class Units:
             if topic is not None:
                 found[number] = (topic, unit.text("section"))
         return found
-
-    def id_of(self, number: str) -> str | None:
-        if number in self.sound:
-            return self.sound[number].id
-        found = self.faulty[number].text("id") or ""
-        return found if re.fullmatch(ID_PATTERN, found) and found.startswith(f"{number}.") else None
-
-    def repair(self, number: str) -> Repair:
-        # unit revise keeps a unit's id, so a file whose id cannot be read, or is another unit's, is out of its reach.
-        return Repair.BY_HAND if self.id_of(number) is None else Repair.REVISE
-
-    def fix(self, short_name: str, number: str) -> str:
-        return by_hand_fix(number) if self.repair(number) is Repair.BY_HAND else revise_fix(short_name, number)
 
 
 def unit_file(folder: Path, number: str) -> Path:
@@ -129,8 +105,10 @@ def read_unit(path: Path) -> UnitFile | Faulty:
         unit = UnitFile.model_validate_json(data, strict=True)
     except ValidationError as error:
         return Faulty(field_errors(error), as_far_as_read(data))
-    if unit.number != path.stem:
-        return Faulty(f"id: {unit.id} is not a revision of {path.stem}, the unit its file name says", unit.stored())
+    if unit.id != path.stem:
+        # Revised with what the file holds, one unit would become a copy of the other.
+        told = f"id: {unit.id} is not {path.stem}, the unit its file name says; take the text of {path.stem} from git"
+        return Faulty(told, unit.stored())
     return unit
 
 
@@ -143,4 +121,4 @@ def read_units(folder: Path, numbers: list[str]) -> Units:
 
 
 def write_unit(folder: Path, unit: UnitFile) -> None:
-    repo.write_json(unit_file(folder, unit.number), unit.stored())
+    repo.write_json(unit_file(folder, unit.id), unit.stored())

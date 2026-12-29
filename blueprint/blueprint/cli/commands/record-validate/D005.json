@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "The kinds of issue are a closed list",
   "statement": "An issue's kind is one of `record_file`, `outline`, `unit_file`, `file_name`, `counter`, `reference`, `place`, `coverage`, `structure` and `links`.",
   "why": "A summary counts the issues by kind, and a new kind of fault is a new name in the list.",

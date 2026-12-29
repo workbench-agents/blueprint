@@ -51,7 +51,7 @@
       "start": 194,
       "end": 212,
       "name": "test_a_unit_whose_place_is_not_in_the_outline_does_not_block_it",
-      "fingerprint": "4b8a265c729f2d89"
+      "fingerprint": "0001df938361c087"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",

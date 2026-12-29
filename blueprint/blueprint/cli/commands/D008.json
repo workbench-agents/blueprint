@@ -1,5 +1,5 @@
 {
-  "id": "D008.01",
+  "id": "D008",
   "title": "Everything between the agent and the CLI is JSON",
   "statement": "Content goes in as JSON, on standard input or, for `sync judge` and `verify judge`, in a file named with --from, and the reply is always one JSON envelope. Flags only select and address; content never goes in a flag.",
   "why": "The agent acts on fields and should not parse sentences. A judgement is long, and Claude Code refuses to run a shell command that holds such JSON, which stopped a trial (#528); --from was delegated (U4).",

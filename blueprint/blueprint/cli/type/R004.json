@@ -1,5 +1,5 @@
 {
-  "id": "R004.01",
+  "id": "R004",
   "title": "A note on the topic that only guides",
   "statement": "A type would add a note to a topic saying what to address, and the note would not be checked.",
   "why": "What a type requires is a must, so its absence has to be reported.",

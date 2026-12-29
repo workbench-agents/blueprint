@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "A file that cannot be parsed is an issue of that file",
   "statement": "A file that cannot be parsed is an issue of that file, and the rest of the record is still checked as far as it can be.",
   "why": "The agent repairs a record file by file, and should see every fault it can be shown at once.",

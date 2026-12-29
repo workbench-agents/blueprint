@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "A comment in the code that names the unit",
   "statement": "The link would be a comment in the code, naming the unit it implements.",
   "why": "A comment cannot express an absence proof or a generated target.",

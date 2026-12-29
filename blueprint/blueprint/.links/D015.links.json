@@ -27,17 +27,17 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 609,
-      "end": 625,
+      "start": 600,
+      "end": 616,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: a replaced unit is deleted from the record",
       "fingerprint": "f54511bfccbb588e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 675,
-      "end": 687,
+      "start": 666,
+      "end": 678,
       "name": "test_remove_refuses_units_git_does_not_hold: how a decision changed is read from git",
-      "fingerprint": "114c73f29f18df02"
+      "fingerprint": "a80318c4d658f02b"
     }
   ],
   "references": {}

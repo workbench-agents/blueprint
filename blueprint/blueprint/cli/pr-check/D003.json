@@ -1,7 +1,0 @@
-{
-  "id": "D003.01",
-  "title": "The check requires each changed unit to be one revision higher",
-  "statement": "The check compares each changed unit with current main and requires its revision to be exactly one higher.",
-  "why": "Two branches that revise the same unit then cannot both merge, even when git merges them cleanly.",
-  "of": "D001"
-}

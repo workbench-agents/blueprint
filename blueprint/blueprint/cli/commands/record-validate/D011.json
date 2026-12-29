@@ -1,5 +1,5 @@
 {
-  "id": "D011.01",
+  "id": "D011",
   "title": "The issues are one flat list",
   "statement": "The issues are one list, and are not grouped.",
   "why": "A flat list holds a unit with two faults, and takes a new kind of fault as a name, not as a field. `terraform validate -json` and the output format of JSON Schema have `valid` and a flat list too.",

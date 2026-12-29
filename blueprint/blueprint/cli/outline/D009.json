@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "The fix of a misplaced unit stays with the unit",
   "statement": "A misplaced unit carries its own `fix`, in `ok` and partial replies alike. While the outline is faulty, the fix says that the unit's place may be right and that the outline is repaired first.",
   "why": "Each fix differs. A fix that only works on a sound outline would have an agent move units that are placed right.",

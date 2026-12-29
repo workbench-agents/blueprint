@@ -1,5 +1,5 @@
 {
-  "id": "D010.01",
+  "id": "D010",
   "title": "A type the CLI does not know is refused",
   "statement": "`record create` refuses a type the CLI does not know and lists the types. A record file that names one is refused when it is loaded.",
   "why": "The types are a closed list held in the CLI, so an unknown one has no topics to require.",

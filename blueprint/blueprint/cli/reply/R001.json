@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "An exit number of its own for partial",
   "statement": "A partial reply would have its own exit number, as rsync and `terraform plan -detailed-exitcode` have.",
   "why": "They have no body to say it in. Here every caller reads the JSON.",

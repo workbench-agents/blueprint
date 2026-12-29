@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "Strict local enforcement with a repair command",
   "statement": "A file changed outside the CLI would be refused in the session until a command repairs it.",
   "why": "The pull request still sees none of it.",

@@ -1,5 +1,5 @@
 {
-  "id": "D013.01",
+  "id": "D013",
   "title": "A unit is checked claim by claim, a stale one as a planned one",
   "statement": "Sync splits the title and the statement into claims, each true or false by itself, and finds the code and the test for each. It never moves an old link to new lines without that check.",
   "why": "A link can look whole while half its claims have no code or proof, and an old link can be wrong from the start: one made by hand in the trials pointed at another unit's code, which each later run found (#321). Delegated (U4).",

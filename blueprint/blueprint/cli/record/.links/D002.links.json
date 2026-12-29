@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 85,
-      "end": 86,
+      "start": 61,
+      "end": 62,
       "name": "unit_file",
       "fingerprint": "09ab70c042fa2551"
     }
@@ -30,7 +30,7 @@
       "start": 16,
       "end": 22,
       "name": "test_a_unit_file_holds_its_id_and_its_written_fields",
-      "fingerprint": "b0d24cdb277cfbf2"
+      "fingerprint": "0172a6666f3b1764"
     }
   ],
   "references": {}

@@ -1,5 +1,5 @@
 {
-  "id": "D012.01",
+  "id": "D012",
   "title": "The judge runs on every unit write, before the unit is shown to the user",
   "statement": "The design skill starts the judge on every unit write, before the unit is shown to the user.",
   "why": "The wording of a unit that passed then never changes after the user has seen it. The cost, a judge run per write, including units later replaced, is accepted: slowing down is acceptable at the moment a unit is pinned down.",

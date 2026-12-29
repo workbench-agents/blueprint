@@ -1,7 +1,7 @@
 {
-  "id": "R012.01",
+  "id": "R012",
   "title": "The revision of the unit in place of its wording",
   "statement": "A links file would keep the number of the revision its code was checked against, and those of the units it cites.",
-  "why": "It was built, and noticed no rewording, as the revision rises once per change that reaches main ([[unit-id:D004]]) and that was not built. Built, it would still miss a second rewording on one branch.",
+  "why": "It was built, and noticed no rewording, as nothing ever raised the revision. Had it risen once per change that reaches main, it would still miss a second rewording on one branch. Ids have no revision since #550 ([[unit-id:D001]]).",
   "of": "D041"
 }

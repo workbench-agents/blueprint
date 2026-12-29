@@ -20,10 +20,10 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 849,
-      "end": 894,
+      "start": 840,
+      "end": 885,
       "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: where a unit is built is kept in its links file",
-      "fingerprint": "99c06b6c4de66bfc"
+      "fingerprint": "63b119c6cf1b2332"
     }
   ],
   "references": {}

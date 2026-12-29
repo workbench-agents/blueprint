@@ -72,7 +72,7 @@ def test_show_returns_all_units_or_only_the_ones_asked_for(repo, cli):
     _, whole = cli("record", "show", "auth")
     assert list(whole["units"]) == ["D002", "D010", "C002"]
     assert whole["units"]["D002"] == {
-        "id": "D002.01",
+        "id": "D002",
         "title": "unit D002",
         "statement": "A statement.",
         "why": "A reason.",
@@ -111,7 +111,7 @@ def test_json_is_the_format_when_none_is_named_and_may_be_named(repo, cli, flags
     assert code == 0, reply
     assert set(reply) == {"status", "record", "folder", "size", "units", "outline", "missing", "next"}
     assert reply["status"] == "ok"
-    assert reply["units"] == {"D001": {"id": "D001.01"} | UNIT}
+    assert reply["units"] == {"D001": {"id": "D001"} | UNIT}
 
 
 def test_the_text_format_replaces_the_units_with_text(repo, cli):
@@ -262,7 +262,7 @@ def test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it(two_
 
 def test_citations_of_a_faulty_unit_are_read_from_its_file_and_the_reply_is_partial(two_records, repo, cli):
     path = repo / "blueprint" / "blueprint" / "billing" / "D001.json"
-    path.write_text(json.dumps({"id": "D001.01", "statement": "As [[auth:D001]] says."}))
+    path.write_text(json.dumps({"id": "D001", "statement": "As [[auth:D001]] says."}))
     code, reply = cli("record", "show", "billing", "--unit", "D001", "--citations")
     assert (code, reply["status"]) == (0, "partial"), reply
     assert reply["citations"]["D001"]["cites"] == ["auth:D001"]
@@ -294,7 +294,7 @@ PLANNED_SHOWN = {"state": "planned", "anchors": [], "proofs": []}
 def linked(repo, cli) -> Path:
     # auth, a component: D001 linked to code and a test, D002 planned, and R001, which no code implements.
     cli("tree", "init", stdin=AUTH)
-    add_unit(repo, "D001", id="D001.02", statement="As [[D002]] says.")
+    add_unit(repo, "D001", id="D001", statement="As [[D002]] says.")
     add_unit(repo, "D002")
     add_unit(repo, "R001")
     write_links(repo, "D001", json.dumps(LINKED))

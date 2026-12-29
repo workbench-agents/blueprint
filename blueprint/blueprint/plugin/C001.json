@@ -1,5 +1,5 @@
 {
-  "id": "C001.01",
+  "id": "C001",
   "title": "Skills and hooks are the installed plugin's, not the pinned release's",
   "statement": "Only the CLI follows the pin. Claude Code loads the skills and hooks of the installed plugin, so a repository pinned behind may be driven by newer skills than its CLI.",
   "why": "Claude Code installs one copy of a plugin for every repository. Accepted for now, as caliper does (the user's choice); #387 is to bring the whole of a release in line with the pin.",

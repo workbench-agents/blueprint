@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "The type system",
   "statement": "A system is a record whose parts are other records. The type requires purpose, scope with the section context, components with the section responsibilities, and conventions.",
   "why": "Context is required of a system only, since what surrounds a component is given by the responsibilities of its system.",

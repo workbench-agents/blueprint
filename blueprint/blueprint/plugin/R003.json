@@ -1,5 +1,5 @@
 {
-  "id": "R003.01",
+  "id": "R003",
   "title": "A pin file named .blueprint",
   "statement": "The pin would be a file named .blueprint, as #385 first put it.",
   "why": "Named .blueprint.toml, editors read it as TOML and it matched caliper's .caliper.toml (the user's choice); both are now sections of .workbench.toml.",

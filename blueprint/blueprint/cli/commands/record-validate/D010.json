@@ -1,5 +1,5 @@
 {
-  "id": "D010.01",
+  "id": "D010",
   "title": "record validate takes no lock",
   "statement": "`record validate` takes no lock, and a repeated call is harmless.",
   "why": "It only reads.",

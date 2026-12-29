@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "A unit goes stale when its code, a proof, the unit or a cited unit changes",
   "statement": "A unit is stale when an anchor or a proof changed or was lost, its wording differs from the one its links file keeps, or the wording of a unit it cites does. The stale check computes it and never stores it.",
   "why": "A stored stale would be wrong as soon as the code changed, since a commit that changes the code does not touch the links file.",

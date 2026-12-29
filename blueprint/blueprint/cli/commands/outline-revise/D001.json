@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "The outline is written whole, by outline revise",
   "statement": "`outline schema` returns the schema of the outline. `outline revise <short_name>` takes the whole outline as JSON on standard input and replaces the file, so a repeated call changes nothing. The schema reply says so in `detail`: both lists are sent.",
   "why": "Commands that add or remove one mark or one section are more spellings, and a repeated call of one is not harmless.",

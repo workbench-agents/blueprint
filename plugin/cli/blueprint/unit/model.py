@@ -21,9 +21,6 @@ UNIT_NUMBER = re.compile(NUMBER_PATTERN)
 UNIT_NUMBER_SHAPE = (
     f"{', '.join(list(Kind)[:-1])} or {list(Kind)[-1]} and a number padded to three digits, such as {Kind.DECISION}003"
 )
-# The number, then the revision: two digits at least, from 01.
-ID_PATTERN = rf"^{NUMBER_PATTERN}\.(?:0[1-9]|[1-9][0-9]+)$"
-FIRST_REVISION = 1
 # A SHA-256 cut to its first 16 hex characters, of a text or of lines of code (links:D017).
 FINGERPRINT_LENGTH = 16
 
@@ -32,10 +29,6 @@ STATEMENT_LIMIT = 300
 WHY_LIMIT = 300
 # A text a little over its limit is still one decision. Only the limit itself is ever stated.
 TOLERANCE_PERCENT = 10
-
-
-def unit_id(number: str, revision: int) -> str:
-    return f"{number}.{revision:02}"
 
 
 def kind_order(number: str) -> tuple[int, int]:
@@ -114,11 +107,8 @@ class NewUnit(BaseModel):
 
 
 class UnitFile(NewUnit):
-    id: str = Field(pattern=ID_PATTERN)
-
-    @property
-    def number(self) -> str:
-        return self.id.partition(".")[0]
+    # The unit's kind and number, as in the name of its file (unit-id:D001).
+    id: str = Field(pattern=f"^{NUMBER_PATTERN}$")
 
     @property
     def kind(self) -> Kind:

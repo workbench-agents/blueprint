@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "The CLI is stateless",
   "statement": "The CLI as a program remembers nothing between calls. Where things stand is worked out from the files.",
   "why": "A stored stage can go out of sync with the files.",

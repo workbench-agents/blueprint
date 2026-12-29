@@ -1,5 +1,5 @@
 {
-  "id": "R005.01",
+  "id": "R005",
   "title": "The grouped fields of record show",
   "statement": "`record validate` would return its faults in the fields `record show` has: faulty, misplaced, missing.",
   "why": "A unit appears in several groups, and each new kind of fault adds a field.",

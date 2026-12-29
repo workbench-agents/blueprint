@@ -1,7 +1,0 @@
-{
-  "id": "R004.01",
-  "title": "The id of the previous revision",
-  "statement": "A revised unit would store the id of the revision before it.",
-  "why": "The form before `.02` is always `.01`.",
-  "of": "D005"
-}

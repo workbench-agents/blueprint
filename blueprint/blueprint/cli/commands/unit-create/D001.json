@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "The kind of a new unit is a flag holding its letter",
   "statement": "`unit create auth --kind D` adds a unit. The record is the one positional argument. A missing or unknown kind is refused, and the refusal lists the three letters with what each means; the schema reply lists them too.",
   "why": "The kind chooses the counter the number comes from, so it addresses the unit and is not content. The letter is what every id shows, and it has one spelling.",

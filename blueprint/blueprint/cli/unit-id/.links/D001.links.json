@@ -1,13 +1,13 @@
 {
   "state": "implemented",
-  "wording": "c63dd2861977e090",
+  "wording": "b5c1f75202a7be95",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "start": 12,
-      "end": 38,
-      "name": "Kind, the number and id patterns, unit_id",
-      "fingerprint": "1e6fa81439b35b1d"
+      "end": 22,
+      "name": "Kind and the pattern of a number",
+      "fingerprint": "2bd711e77c9ebb40"
     }
   ],
   "proofs": [
@@ -26,5 +26,7 @@
       "fingerprint": "ed3d45db73a37401"
     }
   ],
-  "references": {}
+  "references": {
+    "links:D041": "1310f3823ed13e04"
+  }
 }

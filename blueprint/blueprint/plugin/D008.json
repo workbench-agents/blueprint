@@ -1,5 +1,5 @@
 {
-  "id": "D008.01",
+  "id": "D008",
   "title": "The launcher runs the release the repository pins",
   "statement": "bin/blueprint reads [blueprint] in .workbench.toml at the git root. A pin other than its own release runs as a package: uvx installs the CLI from the tag's commit, looked up once. No pin, its own release, its own checkout, or BLUEPRINT_RELEASE=bundled: its own CLI.",
   "why": "As caliper's launcher runs its pin, with uv doing the fetching and caching (the user's choice). Delegated (U4): its own checkout and CI run the code under work, not the pin; git's repository variables, which a git hook sets, are cleared.",

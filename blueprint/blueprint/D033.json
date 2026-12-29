@@ -1,5 +1,5 @@
 {
-  "id": "D033.01",
+  "id": "D033",
   "title": "A constraint is a consequence of one decision, which its of names",
   "statement": "A constraint is what must hold, or what is accepted, because of one decision: a rule the decision implies or a cost it takes on. Its of names that decision. A fact imposed from outside is not a unit of its own: it is part of the why of each decision it shapes.",
   "why": "The kind is then set by a rule, not by feel, and a record reads in order: what was chosen, what holds because of it, what was turned down. A fact imposed from outside often shapes several decisions, and of names only one.",

@@ -1,5 +1,5 @@
 {
-  "id": "D018.01",
+  "id": "D018",
   "title": "A component is held to the units of every record above it",
   "statement": "A component is held to the units of every record above it: its ancestors in the tree, and the records it depends on with their ancestors. The design skill reads them when it designs the component.",
   "why": "Most of a system's units are implemented by no code directly: they constrain the components beneath them, at any depth, and a record that is depended on brings its constraints with it.",

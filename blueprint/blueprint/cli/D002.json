@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "The CLI's components are its command line and the nouns its commands act on",
   "statement": "The components are the command line, `commands`, and the nouns: the reply, the record, the unit, the unit's id, the types, the outline, faulty files, the check of a pull request and the links. Each has a record.",
   "why": "Records are cut by noun, so the design of a command stays apart from the design of what it acts on.",

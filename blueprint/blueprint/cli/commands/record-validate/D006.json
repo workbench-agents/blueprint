@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "A structure issue and a faulty of are reported by record validate only",
   "statement": "A `structure` issue and a faulty `of` stay unmentioned in `record show`. `record validate` reports them.",
   "why": "They are findings about the record as it stands on disk, which is the question `record validate` answers.",

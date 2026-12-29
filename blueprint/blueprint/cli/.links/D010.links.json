@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 29,
-      "end": 29,
+      "start": 25,
+      "end": 25,
       "name": "answered: what was written: partial: written or there already",
       "fingerprint": "8be0d77cec3f341a"
     },
@@ -25,31 +25,31 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 135,
+      "start": 132,
       "end": 138,
       "name": "reply: the unit written is sound: A write that repairs the last faulty file answers ok",
-      "fingerprint": "df9b2b8fd1779252"
+      "fingerprint": "5e67b5bcb4a71439"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
       "start": 169,
-      "end": 176,
+      "end": 174,
       "name": "create: checks, then the write: a refused write is always failed",
-      "fingerprint": "d4d64ae1fd9a6416"
+      "fingerprint": "29cccb3502db716f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "start": 283,
-      "end": 297,
+      "end": 294,
       "name": "partial: it was written",
-      "fingerprint": "b756939f7887c4d6"
+      "fingerprint": "1e8c5f5d1c219225"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 300,
-      "end": 305,
+      "start": 297,
+      "end": 302,
       "name": "a write that repairs the last faulty file answers ok",
       "fingerprint": "0a1c8bd4ec8ac020"
     },
@@ -69,17 +69,17 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 290,
-      "end": 296,
+      "start": 281,
+      "end": 287,
       "name": "partial: it was there already",
-      "fingerprint": "38ce1318e18efdf6"
+      "fingerprint": "98bcbabe0da4c294"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 299,
-      "end": 314,
+      "start": 290,
+      "end": 305,
       "name": "a write that repairs the last faulty file answers ok",
-      "fingerprint": "35371d66cfaebf4f"
+      "fingerprint": "532a16d241551fac"
     }
   ],
   "references": {}

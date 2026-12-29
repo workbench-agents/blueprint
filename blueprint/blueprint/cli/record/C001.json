@@ -1,5 +1,5 @@
 {
-  "id": "C001.01",
+  "id": "C001",
   "title": "A short name is at most 40 lowercase letters, digits and hyphens",
   "statement": "A record's short name is at most 40 lowercase letters, digits and hyphens, and starts with a letter.",
   "why": "It names the record's folder, and it prefixes a reference to one of the record's units from outside the record.",

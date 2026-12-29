@@ -1,5 +1,5 @@
 {
-  "id": "D016.01",
+  "id": "D016",
   "title": "The stale check names why a unit is stale",
   "statement": "The stale check gives the reasons a unit is stale from a closed list: an anchor changed, an anchor was lost, a proof changed, a proof was lost, the unit was revised, a cited unit was revised.",
   "why": "Sync and the rule for impact act on the reason. The list was delegated (U4).",

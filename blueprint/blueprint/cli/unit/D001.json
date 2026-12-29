@@ -1,7 +1,7 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "A unit file holds its whole id and its written fields",
-  "statement": "A unit's file holds its `id`, such as `D003.01`, its `title`, `statement` and `why`, and, when the unit has them, `of`, `topic` and `section`. The schema version in `record.json` covers the folder.",
+  "statement": "A unit's file holds its `id`, such as `D003`, its `title`, `statement` and `why`, and, when the unit has them, `of`, `topic` and `section`. The schema version in `record.json` covers the folder.",
   "why": "The id repeats the number in the file name on purpose: the file says what it is on its own, and a copied or renamed file does not silently become another unit.",
   "topic": "data"
 }

@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "verify schema returns the form of a judgement and what each word means",
   "statement": "`verify schema` returns the schema of what `verify judge` takes, and the closed lists of marks and verdicts, each word with what it means.",
   "why": "Each list has one home, as for sync ([[sync-judge:D002]]). The user's decision, #528.",

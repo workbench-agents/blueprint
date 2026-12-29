@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "The plain-text form of a unit",
   "statement": "The heading is the record's short name and name, then its computed state when the whole record is shown. A unit is its id and title on one line, then its statement, then its reason after `Why:`, the last two indented. A unit with an `of` sits under the unit it belongs to, one level deeper.",
   "why": "The CLI lays the text out, so every session shows a record alike.",

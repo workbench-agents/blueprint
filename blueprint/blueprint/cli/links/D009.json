@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "A links file sits in a hidden .links folder of its record",
   "statement": "A unit's links file is in the folder .links of its record, named after the unit, as in .links/D003.links.json.",
   "why": "It moves with its record and stays out of a listing of the units, and its name tells it from the unit in a search.",

@@ -1,5 +1,5 @@
 {
-  "id": "D008.01",
+  "id": "D008",
   "title": "A claim about all cases is tested by looking for the one that breaks it",
   "statement": "For a claim such as \"every\", \"only\" or \"never\", verify lists what it covers with a search, and reads each. One case that breaks it is enough, though every anchor looks right.",
   "why": "Anchors show the cases that hold. A change that let a second command past the version check stood on a line that was linked, and only a reading of the whole condition against \"only\" showed it (#528). Delegated (U4).",

@@ -1,7 +1,7 @@
 {
-  "id": "C001.01",
+  "id": "C001",
   "title": "The check must run against up-to-date main",
   "statement": "A repository that uses Blueprint requires branches to be up to date with main, or reruns the check after a merge.",
-  "why": "The comparison of revisions is with current main, so a check run against an older main proves nothing. This cost is accepted.",
-  "of": "D003"
+  "why": "A branch can remove a unit that another branch comes to cite: each passes alone, and main fails once both merge. This cost is accepted.",
+  "of": "D001"
 }

@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "Only a linked unit that is not stale and can be read is shown or judged",
   "statement": "The units that wait are those implemented and not stale. `verify show` and `verify judge` refuse one that is not linked or is stale, and say that sync comes first, and one whose file, or a cited unit's, cannot be read.",
   "why": "A stale unit's link says nothing of the code as it is now, and sync links it again anyway. A unit that cannot be read cannot be judged. Delegated (U4).",

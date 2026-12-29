@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 83,
-      "end": 87,
+      "start": 76,
+      "end": 80,
       "name": "NewUnit.of",
       "fingerprint": "1c1ff41f9e40f5a7"
     }
@@ -23,12 +23,12 @@
       "start": 30,
       "end": 77,
       "name": "test_units_are_a_tree_ordered_by_kind_then_number",
-      "fingerprint": "7f42c84062a0bd54"
+      "fingerprint": "0006b40047fcc08f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 159,
-      "end": 169,
+      "start": 129,
+      "end": 139,
       "name": "test_of_names_a_unit_that_is_in_the_record",
       "fingerprint": "96d42b539abbdd65"
     }

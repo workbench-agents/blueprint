@@ -1,5 +1,5 @@
 {
-  "id": "R005.01",
+  "id": "R005",
   "title": "One record per program, its nouns as sections",
   "statement": "A program would have one record, with each of its nouns as a declared section of a topic.",
   "why": "The CLI's record grew that way to several times the signal: one review covered everything, and a design of one noun had to read all the others.",

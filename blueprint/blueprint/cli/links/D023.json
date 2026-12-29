@@ -1,5 +1,5 @@
 {
-  "id": "D023.01",
+  "id": "D023",
   "title": "references maps each cited unit to the wording checked",
   "statement": "references maps each unit the unit cites, as auth:D003, to the fingerprint of the wording it was checked against.",
   "why": "The key names the unit with its record, so a stale reference is found by comparing fingerprints. This was delegated (U4).",

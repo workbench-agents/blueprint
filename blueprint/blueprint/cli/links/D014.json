@@ -1,5 +1,5 @@
 {
-  "id": "D014.01",
+  "id": "D014",
   "title": "A unit is implemented once it has an anchor",
   "statement": "A unit with at least one anchor is implemented; one with no proof is reported as a gap, not refused.",
   "why": "Linking can then go unit by unit while the missing proofs are counted. This was delegated (U4).",

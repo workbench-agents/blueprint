@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "The reviewer is given the record diff and the full record",
   "statement": "The reviewer is given the diff of the record and the whole record as it stands after the change.",
   "why": "A conflict with a unit the change did not touch cannot be seen from the diff alone.",

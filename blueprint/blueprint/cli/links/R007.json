@@ -1,5 +1,5 @@
 {
-  "id": "R007.01",
+  "id": "R007",
   "title": "A time of the last check instead of a fingerprint",
   "statement": "The links file would keep the time the unit was last checked, so that every check writes something new.",
   "why": "Git already holds when a file was written, and a time says that the file was written, not that the code was checked.",

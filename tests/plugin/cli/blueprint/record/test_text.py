@@ -43,35 +43,35 @@ def test_units_are_a_tree_ordered_by_kind_then_number(auth, cli):
         "\n"
         "No topic\n"
         "\n"
-        "D001.01 Passwords\n"
+        "D001 Passwords\n"
         "  Passwords: the statement.\n"
         "  Why: Passwords: the reason.\n"
         "\n"
-        "  C002.01 Slow hashing\n"
+        "  C002 Slow hashing\n"
         "    Slow hashing: the statement.\n"
         "    Why: Slow hashing: the reason.\n"
         "\n"
-        "    D003.01 Argon2\n"
+        "    D003 Argon2\n"
         "      Argon2: the statement.\n"
         "      Why: Argon2: the reason.\n"
         "\n"
-        "    D004.01 Ten rounds\n"
+        "    D004 Ten rounds\n"
         "      Ten rounds: the statement.\n"
         "      Why: Ten rounds: the reason.\n"
         "\n"
-        "  R002.01 Plain text\n"
+        "  R002 Plain text\n"
         "    Plain text: the statement.\n"
         "    Why: Plain text: the reason.\n"
         "\n"
-        "D002.01 Sessions\n"
+        "D002 Sessions\n"
         "  Sessions: the statement.\n"
         "  Why: Sessions: the reason.\n"
         "\n"
-        "C001.01 Hash cost\n"
+        "C001 Hash cost\n"
         "  Hash cost: the statement.\n"
         "  Why: Hash cost: the reason.\n"
         "\n"
-        "R001.01 Magic links\n"
+        "R001 Magic links\n"
         "  Magic links: the statement.\n"
         "  Why: Magic links: the reason."
     )
@@ -83,12 +83,12 @@ def test_units_named_with_unit_are_flat_in_the_order_asked_and_carry_their_of(au
     assert text(cli, "--unit", "C001", "--unit", "D001") == (
         "auth: Sign-in\n"
         "\n"
-        "C001.01 Slow hashing\n"
+        "C001 Slow hashing\n"
         "  Slow hashing: the statement.\n"
         "  Why: Slow hashing: the reason.\n"
         "  Of: D001\n"
         "\n"
-        "D001.01 Passwords\n"
+        "D001 Passwords\n"
         "  Passwords: the statement.\n"
         "  Why: Passwords: the reason."
     )
@@ -99,8 +99,8 @@ def test_a_unit_whose_of_is_not_there_is_shown_at_the_top_with_its_of(auth, repo
     add_unit(repo, "D001")
     add_unit(repo, "D002", of="D009")
     shown = text(cli)
-    assert "\nD002.01 unit D002\n  A statement.\n  Why: A reason.\n  Of: D009" in shown
-    assert "\nD001.01 unit D001\n" in shown
+    assert "\nD002 unit D002\n  A statement.\n  Why: A reason.\n  Of: D009" in shown
+    assert "\nD001 unit D001\n" in shown
 
 
 def test_units_whose_of_form_a_loop_are_all_shown_at_the_top_with_their_of(auth, repo, cli):
@@ -111,9 +111,9 @@ def test_units_whose_of_form_a_loop_are_all_shown_at_the_top_with_their_of(auth,
     add_unit(repo, "C001", of="D002")
     shown = text(cli)
     for unit, of in (("D001", "D002"), ("D002", "D001"), ("D003", "D003")):
-        assert f"\n{unit}.01 unit {unit}\n  A statement.\n  Why: A reason.\n  Of: {of}" in shown
-    assert "\n  C001.01 unit C001\n    A statement.\n    Why: A reason." in shown
-    assert shown.index("D002.01") < shown.index("C001.01") < shown.index("D003.01")
+        assert f"\n{unit} unit {unit}\n  A statement.\n  Why: A reason.\n  Of: {of}" in shown
+    assert "\n  C001 unit C001\n    A statement.\n    Why: A reason." in shown
+    assert shown.index("D002") < shown.index("C001") < shown.index("D003")
 
 
 def test_the_text_names_the_faulty_units_after_the_sound_ones(repo, cli):
@@ -124,7 +124,7 @@ def test_the_text_names_the_faulty_units_after_the_sound_ones(repo, cli):
     code, reply = cli("record", "show", "auth", "--format", "text")
     assert code == 0, reply
     assert reply["text"].endswith("\n\nNot shown, their files do not fit the unit model: D002")
-    assert "D001.01 unit D001" in reply["text"]
+    assert "D001 unit D001" in reply["text"]
     assert list(reply["faulty"]) == ["D002"]
 
 
@@ -137,7 +137,7 @@ def test_a_chain_of_units_deeper_than_calls_may_nest_is_shown(repo, cli):
         add_unit(repo, f"D{number:03}", of=f"D{number - 1:03}")
     code, reply = cli("record", "show", "auth", "--format", "text")
     assert code == 0, reply
-    assert reply["text"].splitlines()[-3] == f"{'  ' * (deep - 1)}D{deep}.01 unit D{deep}"
+    assert reply["text"].splitlines()[-3] == f"{'  ' * (deep - 1)}D{deep} unit D{deep}"
 
 
 def placed(cli, kind: str, title: str, **fields: str) -> None:
@@ -165,29 +165,29 @@ def test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_
         "\n"
         "Topic: purpose\n"
         "\n"
-        "D002.01 Private lists\n"
+        "D002 Private lists\n"
         "  Private lists: the statement.\n"
         "  Why: Private lists: the reason.\n"
         "\n"
         "Topic: interface\n"
         "\n"
-        "D003.01 Passwords\n"
+        "D003 Passwords\n"
         "  Passwords: the statement.\n"
         "  Why: Passwords: the reason.\n"
         "\n"
         "Section: interface / retries\n"
         "\n"
-        "D001.01 Retry once\n"
+        "D001 Retry once\n"
         "  Retry once: the statement.\n"
         "  Why: Retry once: the reason.\n"
         "\n"
-        "  C001.01 Not after a refusal\n"
+        "  C001 Not after a refusal\n"
         "    Not after a refusal: the statement.\n"
         "    Why: Not after a refusal: the reason.\n"
         "\n"
         "No topic\n"
         "\n"
-        "R001.01 Magic links\n"
+        "R001 Magic links\n"
         "  Magic links: the statement.\n"
         "  Why: Magic links: the reason."
     )
@@ -217,10 +217,10 @@ def test_misplaced_units_follow_those_with_no_topic_and_a_faulty_outline_is_name
     lines = text(cli).splitlines()
     assert (
         lines.index("No topic")
-        < lines.index("D002.01 unit D002")
+        < lines.index("D002 unit D002")
         < lines.index("Misplaced: their place is not in the outline")
     )
-    assert lines.index("Misplaced: their place is not in the outline") < lines.index("D001.01 unit D001")
+    assert lines.index("Misplaced: their place is not in the outline") < lines.index("D001 unit D001")
     # Before the gaps it explains: right under the heading.
     assert lines[2] == "Not applied: outline.json is faulty, so the outline is the one the types give."
     missing = next(n for n, line in enumerate(lines) if line.startswith("Missing:"))
@@ -230,7 +230,7 @@ def test_misplaced_units_follow_those_with_no_topic_and_a_faulty_outline_is_name
 def test_units_named_with_unit_show_no_outline(auth, cli):
     placed(cli, "D", "Passwords", topic="purpose")
     assert text(cli, "--unit", "D001") == (
-        "auth: Sign-in\n\nD001.01 Passwords\n  Passwords: the statement.\n  Why: Passwords: the reason."
+        "auth: Sign-in\n\nD001 Passwords\n  Passwords: the statement.\n  Why: Passwords: the reason."
     )
 
 
@@ -240,5 +240,5 @@ def test_a_misplaced_units_children_are_shown_with_it(auth, repo, cli):
     add_unit(repo, "C001", of="D001")
     lines = text(cli).splitlines()
     start = lines.index("Misplaced: their place is not in the outline")
-    assert lines[start + 2 :][:1] == ["D001.01 unit D001"]
-    assert "  C001.01 unit C001" in lines[start:]
+    assert lines[start + 2 :][:1] == ["D001 unit D001"]
+    assert "  C001 unit C001" in lines[start:]

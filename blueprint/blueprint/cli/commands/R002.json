@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "An MCP server",
   "statement": "The commands would be offered to the agent as the tools of an MCP server.",
   "why": "Its definitions load into every session, it is a running server, and the plugin would no longer be skills with a bundled CLI.",

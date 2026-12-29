@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "A bare --text switch",
   "statement": "Plain text would be asked for with a switch that takes no value.",
   "why": "A second format would need a second switch.",

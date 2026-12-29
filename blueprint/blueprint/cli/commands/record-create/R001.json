@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "Any record may hold records",
   "statement": "`record create --under` would take a record of any type.",
   "why": "A record with parts would not say by its type that it is a system, and the topics a system requires, such as its components, would not be asked of it.",

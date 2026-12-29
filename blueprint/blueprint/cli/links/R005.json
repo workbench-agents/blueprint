@@ -1,5 +1,5 @@
 {
-  "id": "R005.01",
+  "id": "R005",
   "title": "A commit hash on an implemented unit",
   "statement": "A links file would store the commit the unit's code was implemented on.",
   "why": "Pull requests are squash-merged, so the commit on the branch is gone once the pull request lands. When the code under a unit last changed is read from git, as the commit that last wrote its links file.",

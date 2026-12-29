@@ -1,5 +1,5 @@
 {
-  "id": "R005.01",
+  "id": "R005",
   "title": "A hook records the answer of the question dialog",
   "statement": "A hook would record what the user answered in the question dialog, as the proof of the approval.",
   "why": "It is not verified to be possible. To revisit if agents skip the approval in practice.",

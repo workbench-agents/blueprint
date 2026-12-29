@@ -1,5 +1,5 @@
 {
-  "id": "D020.01",
+  "id": "D020",
   "title": "A structure issue is reported on the record whose folder holds the fault",
   "statement": "A `structure` issue is reported on the record whose folder holds the fault; a duplicate name on each record that holds it; a fault outside every record's folder on the top record, the record or records nearest to `blueprint/`. Only what a folder holds directly is checked.",
   "why": "The record that holds the fault is where the agent looks, and the top record is what `blueprint/` is for. What a misplaced folder holds is sorted out when it is moved, so reporting it too would only repeat the fault.",

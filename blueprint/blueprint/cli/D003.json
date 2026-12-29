@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "The command line says how the CLI is called; each noun says what holds for it",
   "statement": "`commands` holds what every command shares, and a record for each command with a decision of its own. `reply` holds what every reply of the CLI follows. Each other noun holds how its thing is stored, checked and shown.",
   "why": "A caller reads a command's record for what it can ask, and a noun's for what it gets back.",

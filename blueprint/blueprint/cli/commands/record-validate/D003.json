@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "A failure is kept for a command that could not do its job",
   "statement": "`record validate` answers `failed` when it could not do its job: for example when there is no such record or no repository, or when it crashed.",
   "why": "What is wrong with a record is the answer of the command, not a reason it could not answer.",

@@ -1,5 +1,5 @@
 {
-  "id": "D012.01",
+  "id": "D012",
   "title": "Pure means decisions stay and descriptions do not",
   "statement": "A unit may hold an implementation decision: a choice among alternatives that binds whoever builds it. It may not hold an implementation description: function names, file paths, how the current code is arranged, measured numbers. Where it is built is kept in its links file.",
   "why": "A rebuild is bound by what was decided, not by how it was done last time, and a unit that describes the code would bias the next implementation.",

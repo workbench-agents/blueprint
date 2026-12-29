@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "The write checks that the unit named in of is there",
   "statement": "Creating or revising a unit is refused when the record has no unit that its `of` names, or when a unit names itself.",
   "why": "A mistyped `of` is then refused by the call that made it, and not found later, away from its cause.",

@@ -27,10 +27,10 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 63,
-      "end": 81,
+      "start": 65,
+      "end": 83,
       "name": "test_show_returns_all_units_or_only_the_ones_asked_for: A list repeats the flag",
-      "fingerprint": "7cd3b7298e894648"
+      "fingerprint": "5176038e18c73ae4"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_args.py",

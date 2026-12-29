@@ -1,5 +1,5 @@
 {
-  "id": "D015.01",
+  "id": "D015",
   "title": "A faulty of is a reference issue",
   "statement": "`of` is at fault when it names no unit of the record, when it names the unit itself, or when it leads back to the unit through other units. All three are of the kind `reference`.",
   "why": "A file can be changed by hand, and the write does not check for a loop.",

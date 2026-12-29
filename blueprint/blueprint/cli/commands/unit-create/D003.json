@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "A create that repeats a unit returns it",
   "statement": "A create whose fields all equal those of a unit of the same kind takes no number, writes nothing and returns that unit. A create that matches only the title is still refused.",
   "why": "A repeat after a lost reply is harmless.",

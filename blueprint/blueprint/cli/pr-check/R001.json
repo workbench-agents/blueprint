@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "A committed receipt of verdicts",
   "statement": "The session would commit a receipt of the judge's and the reviewer's verdicts, and the check would require it.",
   "why": "An agent that writes a unit by hand can write its receipt too.",

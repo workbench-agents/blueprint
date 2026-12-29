@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "The agent asks the CLI for the schema, then writes through it",
   "statement": "The CLI returns the schema of what is to be written: each field's type and description. The schema covers only the fields the agent writes. The agent passes the field values back.",
   "why": "The limits and the meanings of the fields have one home, the model in the CLI, and are not restated in the skill.",

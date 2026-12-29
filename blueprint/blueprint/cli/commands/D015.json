@@ -1,5 +1,5 @@
 {
-  "id": "D015.01",
+  "id": "D015",
   "title": "At most one positional argument; everything else is a long flag",
   "statement": "A command takes at most one positional argument, the thing acted on. Everything else is a long flag: `--name value`, or a bare `--name` for a switch; a list repeats the flag.",
   "why": "One form for every argument leaves an agent one way to write a call, and a call it gets wrong is refused rather than read some other way.",

@@ -1,5 +1,5 @@
 {
-  "id": "R008.01",
+  "id": "R008",
   "title": "A workflow graph in the CLI, a beat and a done check per node",
   "statement": "The CLI would hold each skill's workflow as a graph of beats, hand out one beat's instructions at a time, and check each beat's done condition before naming the next.",
   "why": "With design and sync the only skills, a session is short enough for a written checklist, and the graph, its log and its session folder were machinery for steps that are gone.",

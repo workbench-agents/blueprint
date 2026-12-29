@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "A record's own sections and its not-applicable marks are in outline.json",
   "statement": "A record adjusts the outline its types give it in two ways: it declares sections of its own, and it marks a required topic or section not applicable, with a reason. Both are held in `outline.json` in the record's folder. No file means no adjustments.",
   "why": "A mark's reason is design content the user reviews, and marks and sections change together during a design. `record.json` is a snapshot of who the record is.",

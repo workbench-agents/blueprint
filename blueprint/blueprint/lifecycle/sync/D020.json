@@ -1,5 +1,5 @@
 {
-  "id": "D020.01",
+  "id": "D020",
   "title": "The skill names no list the CLI holds",
   "statement": "The skill says how to judge. The words of a judgement, what each means and what follows from them it takes from `sync schema` and the reply of `sync judge`.",
   "why": "A list in two places drifts, and one in the CLI is tested and extended there. The user's decision, #533.",

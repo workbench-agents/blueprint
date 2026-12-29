@@ -4,22 +4,22 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 10,
-      "end": 13,
-      "name": "repair_hints: one sentence per kind of repair: A partial reply has one hint for all its faulty files",
-      "fingerprint": "4988aa89b1b4c7c6"
+      "start": 8,
+      "end": 9,
+      "name": "one sentence for all the faulty units: A partial reply has one hint for all its faulty files",
+      "fingerprint": "412737c4bc853922"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 44,
-      "end": 56,
+      "start": 40,
+      "end": 45,
       "name": "answered: problems per file: What is wrong with each file stays with its item, in problems",
-      "fingerprint": "5d13226b2d43eb59"
+      "fingerprint": "c8470b8d5fcd746e"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 58,
-      "end": 58,
+      "start": 53,
+      "end": 53,
       "name": "answered: one hint: A partial reply has one hint for all its faulty files",
       "fingerprint": "2db90a64e71d3645"
     }
@@ -28,16 +28,16 @@
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "start": 283,
-      "end": 297,
+      "end": 294,
       "name": "test_revise_with_a_faulty_unit_file_is_written_and_answers_partial_naming_it: What is wrong with each file stays with its item, in problems",
-      "fingerprint": "b756939f7887c4d6"
+      "fingerprint": "1e8c5f5d1c219225"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 582,
-      "end": 593,
+      "start": 553,
+      "end": 563,
       "name": "test_the_hint_of_a_partial_reply_is_in_the_order_of_repair: A partial reply has one hint for all its faulty files",
-      "fingerprint": "eccbbf8310592178"
+      "fingerprint": "349e278640161f82"
     }
   ],
   "references": {}

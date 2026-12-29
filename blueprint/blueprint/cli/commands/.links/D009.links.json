@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 67,
-      "end": 76,
+      "start": 69,
+      "end": 78,
       "name": "record schema: The CLI returns the schema of what is written, each field with its type and description",
       "fingerprint": "a314c7ba80d5caf9"
     },
@@ -39,17 +39,17 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 45,
-      "end": 51,
+      "start": 44,
+      "end": 50,
       "name": "unit schema: The CLI returns the schema of what is written, each field with its type and description",
       "fingerprint": "bf183441da12d265"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 116,
-      "end": 117,
+      "start": 109,
+      "end": 111,
       "name": "UnitFile: the id is not written by the agent: The schema covers only the fields the agent writes",
-      "fingerprint": "a25e2c41415c9921"
+      "fingerprint": "4cd962fbd034beb0"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
@@ -76,8 +76,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 37,
-      "end": 49,
+      "start": 38,
+      "end": 50,
       "name": "test_schema_returns_the_form_and_what_each_word_means: The CLI returns the schema of what is written, each field with its type and description",
       "fingerprint": "704e07004a44a183"
     },
@@ -97,8 +97,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 51,
-      "end": 56,
+      "start": 53,
+      "end": 58,
       "name": "test_schema_returns_the_form_and_what_each_word_means: The CLI returns the schema of what is written, each field with its type and description",
       "fingerprint": "66756de35d2ea5bd"
     }

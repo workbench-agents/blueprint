@@ -1,5 +1,5 @@
 {
-  "id": "D017.01",
+  "id": "D017",
   "title": "When every record is checked, a record is a tree folder with a record.json",
   "statement": "When every record is checked, a record is any folder the walk finds with a `record.json`, at any depth. One whose name is not a short name is listed as invalid. A folder without `record.json` is a `structure` issue, and the walk looks inside it. A name two records hold sums their issues.",
   "why": "The folders under `blueprint/` are all the CLI has to go by, and every folder in the tree is a record. The summary is by short name, which is meant to be unique.",

@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "record show --type",
   "statement": "The detail of a type would be asked for with a flag on `record show`.",
   "why": "`record show` acts on a record. With the flag and no record it would show a type: one command with two meanings.",

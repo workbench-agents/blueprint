@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "The judge reports its verdict to the CLI itself",
   "statement": "When it has judged the unit, the judge passes its verdict to the CLI with a command. It does not hand the verdict to the agent that started it to pass on.",
   "why": "The main agent never relays the verdict, so it cannot change it or leave it out.",

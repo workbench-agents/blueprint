@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "The top record is created with tree init",
   "statement": "`blueprint tree init` creates the top record in `blueprint/<short_name>/`, from the same JSON on standard input as `record create`, and replies as it does. It is refused as `conflict` once the tree has a record. The top record need not be a system until a record is created under it.",
   "why": "The top record has nothing to sit under, so every other record can be made to name its place. `tree` is a noun of its own, since more commands on the tree may follow.",

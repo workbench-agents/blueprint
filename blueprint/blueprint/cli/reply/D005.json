@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "The error codes are a fixed list",
   "statement": "The error codes are `invalid_input`, `unknown_command`, `not_allowed_now`, `not_found`, `conflict`, `environment` and `internal`.",
   "why": "A closed list lets a skill say what to do for each code.",

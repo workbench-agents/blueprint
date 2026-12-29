@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "The launcher answers failed when the program gives no reply",
   "statement": "When the program stops without a reply, or the release the repository pins cannot be read, found or run, the launcher answers `failed` with `environment` in its place. Otherwise it passes the exit status of the CLI through.",
   "why": "The caller then reads one envelope, whoever answers.",

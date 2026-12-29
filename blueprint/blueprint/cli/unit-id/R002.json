@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "Numbers assigned at merge",
   "statement": "A unit would get its number when its branch merges.",
   "why": "The record on the branch then differs from what lands, and it needs a bot that writes to main.",

@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "A topic has sections: a type requires some, and a record declares its own",
   "statement": "Under a topic a type may require sections, each with a description. A record may declare further sections under a topic, each with a name and a description. A section two types require is one section, by name.",
   "why": "One shared description of a topic cannot say what an agent, a skill and a command-line tool each owe under it.",

@@ -1,5 +1,5 @@
 {
-  "id": "R006.01",
+  "id": "R006",
   "title": "A command recorded as type code",
   "statement": "A command's record would be of type code, which also requires scope and data.",
   "why": "One command rarely has a scope or data of its own, so the design skill would ask every command about them and most would mark them not applicable.",

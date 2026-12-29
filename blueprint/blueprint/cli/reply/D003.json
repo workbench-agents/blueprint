@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "The exit status is 0 for ok and partial, and 1 for failed",
   "statement": "The exit status is 0 for `ok` and `partial` and 1 for `failed`: the number says whether there is a reply to use, and `status` which kind.",
   "why": "A non-zero exit for `partial` would show each repair of several faulty units as a failed call, stop a chain of commands after the first, and invite a retry of a write that happened.",

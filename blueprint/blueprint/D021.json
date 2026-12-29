@@ -1,5 +1,5 @@
 {
-  "id": "D021.01",
+  "id": "D021",
   "title": "A hand-off goes through files",
   "statement": "Design leaves the committed record change, sync leaves the revised units and links files, and whatever writes the code leaves the code and the links files. Each skill works out what it needs from those files.",
   "why": "Each skill can then run in a fresh session, and the code workflow needs nothing from Blueprint but the files.",

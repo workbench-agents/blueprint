@@ -9,14 +9,14 @@ from blueprint.links.impact import HighImpact, impact, level
 from blueprint.links.model import LinksFile, Place
 from blueprint.links.stale import Elsewhere, Kind, PlaceState, Reason, checked
 from blueprint.record import state as states
-from blueprint.record.faults import repair_hints
+from blueprint.record.faults import units_hint
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
 from blueprint.shared.reply import Partial
 from blueprint.tree import store as tree
 from blueprint.unit import citations
-from blueprint.unit.store import Repair, read_units, unit_file, unit_numbers
+from blueprint.unit.store import read_units, unit_file, unit_numbers
 
 CHECK = Usage("blueprint links check")
 
@@ -81,7 +81,6 @@ def report(root: Path) -> Report:
     cites: dict[str, set[str]] = {}
     planned: list[str] = []
     faulty: dict[str, dict[str, object]] = {}
-    repairs: set[Repair] = set()
     faulty_links: dict[str, object] = {}
     with repo.file_errors_refused():
         found = the_records(root)
@@ -92,12 +91,9 @@ def report(root: Path) -> Report:
             owners |= {f"{short_name}:{unit.of}" for unit in units.sound.values() if unit.of is not None}
             # Every unit file counts, as any of them may be one a linked unit cites.
             for number, unit in units.faulty.items():
-                repair = units.repair(number)
-                repairs.add(repair)
                 faulty[f"{short_name}:{number}"] = {
                     "file": unit_file(folder, number).relative_to(root).as_posix(),
                     "problems": unit.problems,
-                    "repair": repair.value,
                 }
             system = states.is_system(folder)
             sound, broken = links.of_units(folder, numbers)
@@ -148,7 +144,7 @@ def report(root: Path) -> Report:
         sorted(planned),
         spread,
         cause,
-        hint(repairs, bool(faulty_links)),
+        hint(bool(faulty), bool(faulty_links)),
         impact_of,
         kept_links,
         intact,
@@ -224,8 +220,8 @@ def searched(
     return renamed, changed
 
 
-def hint(repairs: set[Repair], links_faulty: bool) -> str:
-    found = repair_hints(repairs, "<short_name>")
+def hint(units_faulty: bool, links_faulty: bool) -> str:
+    found = [units_hint("<short_name>")] if units_faulty else []
     if links_faulty:
         found.append(f"A unit in `faulty_links` was not checked: {links.link_fix('<short_name>', '<number>')}")
     return " ".join(found)

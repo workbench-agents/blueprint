@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "Records are a tree of folders in blueprint/ at the repository root",
   "statement": "Records live in `blueprint/` at the root of the repository of the code they describe, one folder per record, named by the record's short name. A record's folder may hold the folders of other records, and a record is found by its short name wherever it sits.",
   "why": "Records are reviewed in pull requests, so the folder is visible, and the name is unlikely to exist already in a host repository. The name is the record's identity and the path only where it is, so moving a record breaks no reference.",

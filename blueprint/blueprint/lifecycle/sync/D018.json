@@ -1,5 +1,5 @@
 {
-  "id": "D018.01",
+  "id": "D018",
   "title": "Sync changes no code and runs none that it broke",
   "statement": "Sync changes no code and no test: a conflict is raised, not fixed. It never breaks code to test a proof, unless in a copy with a throwaway home folder.",
   "why": "Which side is wrong is the user's to say. A probe that broke a script to test its proof deleted the user's config folder on 2026-12-28. Delegated (U4).",

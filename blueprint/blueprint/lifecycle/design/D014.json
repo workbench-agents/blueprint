@@ -1,5 +1,5 @@
 {
-  "id": "D014.01",
+  "id": "D014",
   "title": "The reviewer reads the set, then the user approves it and it is committed",
   "statement": "At the close the skill starts the reviewer on the record change; a finding goes back to discussing. Then the agent shows every unit the session wrote, in plain text, the user approves the set, and the skill commits it.",
   "why": "The CLI cannot prove the approval. What protects the record is the user reading the units at close and the record diff in the pull request, so the worst case is a commit to revise.",

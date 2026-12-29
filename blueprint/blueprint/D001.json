@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "One record model for everything that is designed",
   "statement": "Blueprint keeps design decisions in records. One record model serves every kind of thing that is designed, in place of one kind of record for a feature and another for a prompt.",
   "why": "The unit stays the same whatever is designed; what differs is the type of the record, which says what it must cover.",

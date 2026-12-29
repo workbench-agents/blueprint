@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "record schema lists the types briefly; --type adds the detail",
   "statement": "`record schema` returns the schema of a record and every type with its one-line description. `--type`, repeatable, adds for the types named their topics and required sections, all described. The agent calls it bare at the start of a design, and with `--type` once the types are settled with the user.",
   "why": "The reply would otherwise grow with every type added, and a type has to be named by hand only before `record create`, which is the moment the call serves.",

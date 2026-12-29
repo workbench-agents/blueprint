@@ -1,5 +1,5 @@
 {
-  "id": "R004.01",
+  "id": "R004",
   "title": "A separate lockfile for the ranges",
   "statement": "The readable labels would be in one file and the exact ranges in a lockfile.",
   "why": "An anchor is then split across two files that must be kept in step.",

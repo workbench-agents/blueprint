@@ -1,5 +1,5 @@
 {
-  "id": "C001.01",
+  "id": "C001",
   "title": "For a generated target the record must be complete",
   "statement": "The record of a generated target is complete: its inputs and outputs are intent, not implementation detail.",
   "why": "The target is compiled from the record, so what the record leaves out is not in the target.",

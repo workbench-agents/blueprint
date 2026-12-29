@@ -1,5 +1,5 @@
 {
-  "id": "D014.01",
+  "id": "D014",
   "title": "A command is a noun and a verb, matched exactly",
   "statement": "A command is `blueprint <noun> <verb>`, matched exactly: no abbreviation, no default subcommand, and no two verbs that mean nearly the same.",
   "why": "An agent guesses spellings. With one spelling a wrong guess fails loudly, and never acts on the wrong thing.",

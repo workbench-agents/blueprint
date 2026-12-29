@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "record create is told its place with --under",
   "statement": "`record create` requires `--under <short_name>`, the record the new one goes beneath, named by short name, never by path, and writes the record in that record's folder. Without it the call is `invalid_input`, its hint naming `tree init` when there is no tree; an unknown name is `not_found`.",
   "why": "Required, a place is never forgotten. By name, the caller needs no path, and the JSON on standard input stays what the record is.",

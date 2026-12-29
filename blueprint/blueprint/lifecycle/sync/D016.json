@@ -1,5 +1,5 @@
 {
-  "id": "D016.01",
+  "id": "D016",
   "title": "Each place's name says which claim it carries",
   "statement": "The name of an anchor or a proof says, in a few words, the claim it carries.",
   "why": "A links file holds a flat list of places, so nothing else keeps which lines carry which claim, and the next session to judge the unit starts from it. Delegated (U4).",

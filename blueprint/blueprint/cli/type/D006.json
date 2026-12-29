@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "The type skill",
   "statement": "A skill is instructions an agent follows in a session, with the user there to ask. The type requires purpose, scope, interface with the sections trigger and failure, and flow.",
   "why": "For a skill the record has to say when it runs, how it fails, and where its steps stop for the user.",

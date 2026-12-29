@@ -152,7 +152,8 @@ def test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind(repo, auth, cl
         ({"statement": 5}, "statement", REVISE),
         ({"extra": 1}, "extra", REVISE),
         ({"topic": "weather"}, "topic", REVISE),
-        ({"id": "D002.01"}, "D002.01 is not a revision of D001", "repaired by hand"),
+        ({"id": "D002"}, "D002 is not D001", REVISE),
+        ({"id": "D001.01"}, "id", REVISE),
     ],
 )
 def test_a_unit_file_that_does_not_fit_the_model_is_an_issue_with_its_repair(repo, auth, cli, fields, named, fix):
@@ -171,7 +172,7 @@ def test_a_unit_file_that_is_not_json_is_an_issue(repo, auth, cli):
     unit_file(repo, "D001").write_text("{")
     [issue] = issues(cli)
     assert (issue["unit"], issue["kind"]) == ("D001", "unit_file")
-    assert "repaired by hand" in issue["fix"]
+    assert REVISE in issue["fix"]
 
 
 @pytest.mark.parametrize("name", ["d001.json", "D001.JSON", "c012.Json"])
@@ -330,7 +331,7 @@ def test_without_a_name_every_record_is_checked_and_only_the_broken_are_summaris
 
     folder = repo / "blueprint" / "blueprint" / "auth"
     for unit, fields in (("D001", {"title": ""}), ("D002", {"of": "D007"})):
-        written = {"id": f"{unit}.01", "title": f"unit {unit}", "statement": "A statement.", "why": "A reason."}
+        written = {"id": f"{unit}", "title": f"unit {unit}", "statement": "A statement.", "why": "A reason."}
         (folder / f"{unit}.json").write_text(json.dumps(written | fields))
     reply = validated(cli)
     assert reply["valid"] is False

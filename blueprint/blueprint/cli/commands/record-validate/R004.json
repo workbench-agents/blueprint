@@ -1,5 +1,5 @@
 {
-  "id": "R004.01",
+  "id": "R004",
   "title": "The record named with a flag",
   "statement": "The record to validate would be named with a flag, and no flag would mean every record.",
   "why": "It is a second spelling for what the other commands take as the positional argument.",

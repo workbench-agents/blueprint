@@ -1,5 +1,5 @@
 {
-  "id": "C001.01",
+  "id": "C001",
   "title": "A title has at most 80 characters, a statement 300 and a why 300",
   "statement": "A unit's title is at most 80 characters, its statement at most 300 and its why at most 300. The limits count characters, not words.",
   "why": "The limit keeps a unit to one decision, and a count of characters is a rule with one meaning. On the bootstrap's 338 units the median statement was 132 characters, and one went past 300.",

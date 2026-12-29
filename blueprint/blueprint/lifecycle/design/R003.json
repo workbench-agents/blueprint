@@ -1,5 +1,5 @@
 {
-  "id": "R003.01",
+  "id": "R003",
   "title": "A hook notes user turns, and confirming is refused without one",
   "statement": "A hook would note each turn of the user, and the CLI would refuse to confirm a unit when no such turn was noted.",
   "why": "The hook also fires on turns no human typed (a subagent reporting back, a scheduled task, another session), so it proved nothing, and it ran on every prompt.",
