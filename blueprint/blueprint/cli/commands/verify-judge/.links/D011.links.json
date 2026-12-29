@@ -1,0 +1,81 @@
+{
+  "state": "implemented",
+  "wording": "5b99cce61e806b89",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/linking.py",
+      "start": 85,
+      "end": 90,
+      "name": "prepared: linked anew, a unit waits again",
+      "fingerprint": "4be210d656439670"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 37,
+      "end": 41,
+      "name": "waiting: without those judged unproven",
+      "fingerprint": "e2e86e1ddb500301"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 44,
+      "end": 46,
+      "name": "unproven: those judged unproven",
+      "fingerprint": "161d49bf72edc925"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 70,
+      "end": 74,
+      "name": "show: both, apart",
+      "fingerprint": "fde6edd128cb86b3"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 93,
+      "end": 105,
+      "name": "brief: a unit named, without what was found before",
+      "fingerprint": "59d6f27557a033a9"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 167,
+      "end": 168,
+      "name": "state_in: judged broken or a wrong link, it waits again",
+      "fingerprint": "8e314a66e1df66d0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 158,
+      "end": 164,
+      "name": "a unit judged unproven is named apart, and its claims can be read",
+      "fingerprint": "1b4cf3a832918821"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 175,
+      "end": 178,
+      "name": "a unit named is shown without what was found",
+      "fingerprint": "2b1eaaac4feb14a7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 188,
+      "end": 207,
+      "name": "an unproven unit waits again once it is linked after a change",
+      "fingerprint": "7a8caec7f96d20a4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 226,
+      "end": 239,
+      "name": "judged otherwise, the unproven claims are dropped",
+      "fingerprint": "8452e8852e82738c"
+    }
+  ],
+  "references": {
+    "record-show:D014": "3131c98482566abc"
+  }
+}

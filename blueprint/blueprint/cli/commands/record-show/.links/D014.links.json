@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "92c66c1e93acbd91",
+  "wording": "3131c98482566abc",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
@@ -11,10 +11,10 @@
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 142,
-      "end": 149,
+      "start": 154,
+      "end": 165,
       "name": "LinksFile.shown",
-      "fingerprint": "39cff75ec42e7d11"
+      "fingerprint": "13233c1f4b837e7e"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
@@ -66,10 +66,18 @@
       "end": 363,
       "name": "test_a_system_shows_the_links_of_the_units_that_have_them",
       "fingerprint": "0973f59f81b9dfd5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 158,
+      "end": 164,
+      "name": "a unit judged unproven is named apart, and its claims can be read",
+      "fingerprint": "1b4cf3a832918821"
     }
   ],
   "references": {
     "links:D020": "d415cb177a2e815b",
-    "links:D042": "4a52de04ee58c07a"
+    "links:D042": "4a52de04ee58c07a",
+    "links:D045": "716f83ccfe1afdfa"
   }
 }

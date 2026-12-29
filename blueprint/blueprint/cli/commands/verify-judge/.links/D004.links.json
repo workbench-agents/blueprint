@@ -4,31 +4,31 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 31,
-      "end": 33,
+      "start": 32,
+      "end": 34,
       "name": "schema: verify schema returns the schema of what verify judge takes",
       "fingerprint": "357e6b2c15ed11f3"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 33,
-      "end": 33,
+      "start": 34,
+      "end": 34,
       "name": "schema: the tables: each word with what it means",
       "fingerprint": "6ea0926846b89c1a"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "start": 24,
-      "end": 37,
+      "end": 40,
       "name": "Mark and Verdict: and the closed lists of marks and verdicts; Mark and Verdict: each word with what it means",
-      "fingerprint": "bf7408dd8787f4e6"
+      "fingerprint": "c20eb989274398e4"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 53,
-      "end": 58,
+      "start": 59,
+      "end": 64,
       "name": "test_schema_returns_the_form_and_what_each_word_means: verify schema returns the schema of what verify judge takes; test_schema_returns_the_form_and_what_each_word_means: and the closed lists of marks and verdicts",
       "fingerprint": "66756de35d2ea5bd"
     }

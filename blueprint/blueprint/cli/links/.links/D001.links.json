@@ -11,17 +11,17 @@
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 93,
-      "end": 149,
+      "start": 101,
+      "end": 165,
       "name": "the links file, owned and written by the CLI, holds all of the implementation",
-      "fingerprint": "a85faa79f298c87f"
+      "fingerprint": "4fa19d8eddf7873b"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 142,
-      "end": 149,
+      "start": 154,
+      "end": 161,
       "name": "the CLI joins the two for a combined view",
-      "fingerprint": "39cff75ec42e7d11"
+      "fingerprint": "102bbf4891471b35"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
@@ -53,8 +53,8 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 92,
-      "end": 99,
+      "start": 93,
+      "end": 100,
       "name": "the links file, owned and written by the CLI, holds all of the implementation",
       "fingerprint": "3226872550f7033b"
     },
@@ -83,15 +83,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 516,
-      "end": 526,
+      "start": 525,
+      "end": 535,
       "name": "a unit has one only once it is linked",
       "fingerprint": "7b074f5b9b3067a8"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 790,
-      "end": 835,
+      "start": 799,
+      "end": 844,
       "name": "the links file, owned and written by the CLI, holds all of the implementation",
       "fingerprint": "63b119c6cf1b2332"
     },

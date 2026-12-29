@@ -1,32 +1,39 @@
 {
-  "state": "verified",
-  "wording": "5fdfb1c0d8c9d268",
+  "state": "implemented",
+  "wording": "84a19fba7989f72a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 155,
-      "end": 159,
+      "start": 163,
+      "end": 172,
       "name": "state_in: only a unit whose every claim code could carry is proven is recorded as verified",
-      "fingerprint": "08435a95cbb947ad"
+      "fingerprint": "b781f392778b59dc"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 156,
-      "end": 156,
+      "start": 165,
+      "end": 165,
       "name": "state_in: the state: any other verdict leaves it implemented, or makes it implemented again",
-      "fingerprint": "8d340372e90980f9"
+      "fingerprint": "33c5c74d195eca2f"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 157,
-      "end": 159,
+      "start": 167,
+      "end": 168,
+      "name": "state_in: one judged unproven keeps its unproven claims, another verdict none",
+      "fingerprint": "8e314a66e1df66d0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 169,
+      "end": 172,
       "name": "state_in: the links as they are now: recorded in its links file at the lines its places are at now",
-      "fingerprint": "d24e8adc7aa1ea77"
+      "fingerprint": "d70d20e7375b1354"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 129,
-      "end": 129,
+      "start": 132,
+      "end": 132,
       "name": "verdict_of: unproven or verified: only a unit whose every claim code could carry is proven is recorded as verified",
       "fingerprint": "7705aa6828a12274"
     }
@@ -34,39 +41,55 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 107,
-      "end": 112,
+      "start": 113,
+      "end": 118,
       "name": "test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing: only a unit whose every claim code could carry is proven is recorded as verified",
       "fingerprint": "f3faf13ebe50de7e"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 122,
-      "end": 129,
+      "start": 128,
+      "end": 135,
       "name": "test_a_unit_with_a_claim_no_test_proves_stays_implemented: only a unit whose every claim code could carry is proven is recorded as verified; test_a_unit_with_a_claim_no_test_proves_stays_implemented: any other verdict leaves it implemented, or makes it implemented again",
-      "fingerprint": "64da43a1f7e1c22e"
+      "fingerprint": "424c29a027167975"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 153,
-      "end": 155,
+      "start": 158,
+      "end": 164,
+      "name": "a unit judged unproven is named apart, and its claims can be read",
+      "fingerprint": "1b4cf3a832918821"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 226,
+      "end": 239,
+      "name": "judged otherwise, the unproven claims are dropped",
+      "fingerprint": "8452e8852e82738c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 258,
+      "end": 260,
       "name": "test_a_claim_no_code_could_carry_does_not_hold_a_unit_back: only a unit whose every claim code could carry is proven is recorded as verified",
       "fingerprint": "82688722745d4c97"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 158,
-      "end": 162,
+      "start": 263,
+      "end": 267,
       "name": "test_a_verified_unit_judged_otherwise_is_implemented_again: any other verdict leaves it implemented, or makes it implemented again",
       "fingerprint": "ff576b719f88d860"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 165,
-      "end": 171,
+      "start": 270,
+      "end": 276,
       "name": "test_a_unit_verified_where_its_code_shifted_is_not_stale: recorded in its links file at the lines its places are at now",
       "fingerprint": "6c89be4712afd513"
     }
   ],
-  "references": {}
+  "references": {
+    "links:D045": "716f83ccfe1afdfa"
+  }
 }

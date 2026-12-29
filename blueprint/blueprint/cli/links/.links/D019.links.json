@@ -11,17 +11,17 @@
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 121,
-      "end": 129,
+      "start": 144,
+      "end": 152,
       "name": "LinksFile.stored",
-      "fingerprint": "0591a48592ca636d"
+      "fingerprint": "2f1266feea22b4e5"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 37,
-      "end": 50,
+      "start": 19,
+      "end": 32,
       "name": "test_places_and_references_are_written_sorted_and_keys_in_a_fixed_order",
       "fingerprint": "84554f584bf4cac7"
     }
