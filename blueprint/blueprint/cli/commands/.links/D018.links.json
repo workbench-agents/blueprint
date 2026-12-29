@@ -1,0 +1,100 @@
+{
+  "state": "implemented",
+  "wording": "69272f058411fd54",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 20,
+      "end": 27,
+      "name": "usage_of: blueprint alone lists every command with its usage, and the release",
+      "fingerprint": "d8ca2c9cece86ef8"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 30,
+      "end": 36,
+      "name": "help_on: blueprint alone lists every command with its usage, and the release",
+      "fingerprint": "5192e3fce5660469"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 33,
+      "end": 34,
+      "name": "help_on finds no command: an unknown command or flag is still refused",
+      "fingerprint": "50ef0373cc4ec8b6"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 36,
+      "end": 36,
+      "name": "help_on: both answer ok",
+      "fingerprint": "256c4618da909cfe"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "start": 40,
+      "end": 41,
+      "name": "dispatch takes the first two words: --help last lists those that start with the noun and the verb before it",
+      "fingerprint": "959e3d6eaa7443a8"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "start": 26,
+      "end": 27,
+      "name": "UsageAskedError: in any folder, and runs nothing",
+      "fingerprint": "c718c318b20c5355"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "start": 35,
+      "end": 36,
+      "name": "parse stops the command at --help: in any folder, and runs nothing",
+      "fingerprint": "93b970113d254546"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "start": 10,
+      "end": 31,
+      "name": "test_unknown_command_says_what_can_be_run: an unknown command or flag is still refused",
+      "fingerprint": "3bf1e5f922025a2d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "start": 39,
+      "end": 45,
+      "name": "test_help_and_no_command_list_every_command: blueprint alone lists every command with its usage, and the release; test_help_and_no_command_list_every_command: --help last lists those that start with the noun and the verb before it; test_help_and_no_command_list_every_command: both answer ok",
+      "fingerprint": "1786e29ccde5cbb6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "start": 48,
+      "end": 51,
+      "name": "test_help_after_a_noun_lists_its_commands: --help last lists those that start with the noun and the verb before it; test_help_after_a_noun_lists_its_commands: both answer ok",
+      "fingerprint": "7b5bffa6cb4a8fee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "start": 54,
+      "end": 61,
+      "name": "test_help_after_a_command_gives_its_usage_and_does_nothing: in any folder, and runs nothing",
+      "fingerprint": "b71c4342e8ab2b26"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "start": 64,
+      "end": 67,
+      "name": "test_help_after_arguments_gives_the_usage_too: --help last lists those that start with the noun and the verb before it",
+      "fingerprint": "c0147495e262ee70"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "start": 70,
+      "end": 75,
+      "name": "test_every_command_refuses_an_unknown_flag: an unknown command or flag is still refused",
+      "fingerprint": "aab9896b49956bed"
+    }
+  ],
+  "references": {}
+}

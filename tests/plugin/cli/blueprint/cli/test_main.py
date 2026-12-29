@@ -3,13 +3,13 @@ import pytest
 from blueprint.cli.index import COMMANDS
 from blueprint.cli.main import main
 from blueprint.shared.command import Command
+from blueprint.status.commands import version
 from tests.plugin.cli.blueprint.support import FAILURE_KEYS, register, run
 
 
 @pytest.mark.parametrize(
     "argv",
     [
-        [],
         ["nope"],
         ["status"],
         ["show", "status"],
@@ -29,10 +29,47 @@ def test_unknown_command_says_what_can_be_run(capsys, argv):
     assert reply["next"]
 
 
-@pytest.mark.parametrize(("argv", "message"), [([], "No command was given."), ([""], "There is no command named ''.")])
-def test_an_empty_command_is_named_as_given(capsys, argv, message):
-    _, reply = run(capsys, *argv)
-    assert reply["message"] == message
+def test_an_empty_command_is_named_as_given(capsys):
+    _, reply = run(capsys, "")
+    assert reply["message"] == "There is no command named ''."
+
+
+@pytest.mark.parametrize("argv", [[], ["--help"]])
+def test_help_and_no_command_list_every_command(capsys, argv):
+    code, reply = run(capsys, *argv)
+    assert code == 0
+    assert reply["status"] == "ok"
+    assert reply["version"] == version()
+    assert [usage.replace(",", "").split()[1:3] for usage in reply["commands"]] == [list(words) for words in COMMANDS]
+
+
+def test_help_after_a_noun_lists_its_commands(capsys):
+    code, reply = run(capsys, "coverage", "--help")
+    assert code == 0
+    assert reply["commands"] == ["blueprint coverage show", "blueprint coverage gaps [--since <commit>]"]
+
+
+@pytest.mark.parametrize("words", list(COMMANDS))
+def test_help_after_a_command_gives_its_usage_and_does_nothing(capsys, monkeypatch, tmp_path, words):
+    monkeypatch.chdir(tmp_path)  # outside any repository
+    code, reply = run(capsys, *words, "--help")
+    assert code == 0
+    [usage] = reply["commands"]
+    assert usage.startswith(f"blueprint {' '.join(words)}")
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("words", [["nope"], ["record", "nope"]])
+def test_help_after_an_unknown_command_is_refused(capsys, words):
+    code, reply = run(capsys, *words, "--help")
+    assert code == 1
+    assert reply["error"] == "unknown_command"
+
+
+def test_help_after_arguments_gives_the_usage_too(capsys):
+    code, reply = run(capsys, "record", "remove", "auth", "--help")
+    assert code == 0
+    assert reply["commands"] == ["blueprint record remove <short_name>"]
 
 
 @pytest.mark.parametrize("words", list(COMMANDS))
@@ -70,14 +107,14 @@ def test_fields_that_cannot_be_written_as_json_are_an_internal_error(capsys, mon
 EVERY_COMMAND = [{"command": c.spelling, "about": c.about} for c in COMMANDS.values()]
 
 
-@pytest.mark.parametrize("argv", [["status", "show"], ["status", "nope"], []])
+@pytest.mark.parametrize("argv", [["status", "show"], ["status", "nope"]])
 def test_status_show_and_an_unknown_command_name_every_command_as_next(capsys, argv):
     _, reply = run(capsys, *argv)
     assert reply["next"] == EVERY_COMMAND
 
 
 @pytest.mark.parametrize(
-    ("argv", "status"), [(["unit", "schema"], "ok"), (["unit", "schema", "--no-such-flag"], "failed")]
+    ("argv", "status"), [(["unit", "schema"], "ok"), (["unit", "schema", "--no-such-flag"], "failed"), ([], "ok")]
 )
 def test_any_other_reply_names_only_status_show_as_next(capsys, argv, status):
     _, reply = run(capsys, *argv)
