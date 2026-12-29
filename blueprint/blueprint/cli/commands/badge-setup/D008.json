@@ -1,0 +1,8 @@
+{
+  "id": "D008",
+  "title": "A run that cannot count leaves the badges and blocks nothing",
+  "statement": "When the count is refused or gives no units badge, the workflow leaves the pictures as they were, and its failure fails no check. A run on a commit that is no longer the newest writes nothing.",
+  "why": "An old number is better than none, and a badge is no reason to stop a merge. Two runs can finish out of order. Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

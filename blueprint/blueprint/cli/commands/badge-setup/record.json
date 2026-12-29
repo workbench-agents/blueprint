@@ -1,0 +1,13 @@
+{
+  "name": "badge setup",
+  "short_name": "badge-setup",
+  "types": [
+    "command"
+  ],
+  "schema_version": 1,
+  "next_number": {
+    "D": 9,
+    "C": 1,
+    "R": 2
+  }
+}

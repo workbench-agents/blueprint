@@ -1,0 +1,8 @@
+{
+  "id": "D004",
+  "title": "It rewrites its own file and keeps one without its mark",
+  "statement": "The workflow's first line says Blueprint wrote it. With that line, setup puts the file as this release writes it, and writes nothing when it is so already. A file without the line is the repository's own: it is kept, and `own` is true.",
+  "why": "Run again after a move to another release, it brings the file up to date, and a repository that wants it another way keeps its copy, as with caliper's files. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

@@ -25,7 +25,7 @@ version = "0.8.0"
 [blueprint]
 version = "0.17.0"
 
-# What `blueprint coverage show` counts, and the README's badge of it shows (units.yml).
+# What `blueprint coverage show` counts, and the README's badge of it shows (blueprint-badges.yml).
 [blueprint.coverage]
 code = ["plugin"]
 tests = ["tests"]

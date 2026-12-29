@@ -1,0 +1,8 @@
+{
+  "id": "D002",
+  "title": "The workflow runs the release the repository pins when it runs",
+  "statement": "The workflow holds no Blueprint version: it reads the pin in .workbench.toml on each run and draws with that release.",
+  "why": "A move to another release changes one line, the pin, and the next merge shows that release's badges.",
+  "topic": "interface",
+  "section": "output"
+}

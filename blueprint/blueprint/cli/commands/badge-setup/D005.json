@@ -1,0 +1,8 @@
+{
+  "id": "D005",
+  "title": "The README's lines are returned, not written",
+  "statement": "`readme` holds the line of the units badge and, once [blueprint.coverage] names the code, that of the spec coverage badge. setup changes no README.",
+  "why": "Where a badge goes in a README is a matter of taste, which a skill settles with the user. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

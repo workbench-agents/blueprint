@@ -1,0 +1,7 @@
+{
+  "id": "R001",
+  "title": "One workflow in Blueprint's repository, called by the others",
+  "statement": "Each repository would hold a few lines that call a reusable workflow kept in Blueprint's repository.",
+  "why": "A repository that requires actions pinned by commit would hold a second version of Blueprint, to change with the first at each move.",
+  "of": "D002"
+}
