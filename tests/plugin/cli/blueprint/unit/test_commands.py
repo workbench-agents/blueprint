@@ -310,6 +310,7 @@ def test_a_faulty_unit_file_does_not_block_a_write_and_is_named_in_its_reply(rep
 
 def test_a_repeated_create_beside_a_faulty_unit_says_that_nothing_was_written(repo, auth, cli):
     cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
+    cli("unit", "create", "auth", "--kind", "D", stdin=titled("other"))
     unit_file(repo, "D002").write_text("{")
     code, reply = cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
     assert (code, reply["status"], reply["unit"]["id"]) == (0, "partial", "D001.01")
