@@ -1,0 +1,30 @@
+{
+  "state": "implemented",
+  "wording": "fd9fedf6eca298cf",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "start": 51,
+      "end": 58,
+      "name": "measured",
+      "fingerprint": "5aa6ae98f2e6b96b"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "start": 81,
+      "end": 85,
+      "name": "show: the reply",
+      "fingerprint": "c4ad14ca358e0a13"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 55,
+      "end": 71,
+      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file",
+      "fingerprint": "b367d4cd5622b7a0"
+    }
+  ],
+  "references": {}
+}

@@ -1,0 +1,7 @@
+{
+  "id": "R002",
+  "title": "Only statements count",
+  "statement": "Comments and imports would be left out of the count.",
+  "why": "It takes a parser for each language.",
+  "of": "D003"
+}
