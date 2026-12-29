@@ -206,6 +206,13 @@ def test_a_cited_unit_that_is_gone_counts_as_revised(linked, cli):
     assert stale(cli)["auth:D001"]["cited"] == [{"unit": "auth:D002", "gone": True}]
 
 
+def test_a_cited_unit_that_is_gone_gives_no_reason_of_its_own(linked, cli):
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"statement": "As [[D002]] says."})[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    unit_file(linked, "D002").unlink()
+    assert stale(cli)["auth:D001"]["reasons"] == ["cited_unit_revised"]
+
+
 def test_a_record_whose_file_cannot_be_read_still_has_its_spread(linked, cli):
     (linked / "blueprint" / "auth" / "record.json").write_text("not json")
     assert check(cli)["records"]["auth"]["unit_states"] == {"planned": 1, "implemented": 1, "verified": 0}
@@ -344,6 +351,15 @@ def test_lines_moved_to_another_file_as_they_were_leave_their_unit_intact_and_ar
     assert unit["unit"] == "auth:D001"
     [anchor] = unit["places"]
     assert (anchor["state"], anchor["now"]) == ("moved", {"file": "src/enter.py", "start": 4, "end": 6})
+
+
+def test_lines_that_shifted_in_their_file_are_found_there_though_another_file_has_a_new_copy(long, cli):
+    (long / "src" / "login.py").write_text(f"import os\n\n\n{LONG}\n\n{CHECK}")
+    (long / "src" / "enter.py").write_text(LONG)
+    edit(long, "tests/test_login.py", "'ann'", "'bob'")
+    commit(long, "shift and copy")
+    anchor = stale(cli)["auth:D001"]["places"][0]
+    assert (anchor["state"], anchor["now"]) == ("shifted", {"file": "src/login.py", "start": 4, "end": 6})
 
 
 def test_a_renamed_file_is_named_among_the_moved_ones(linked, cli):

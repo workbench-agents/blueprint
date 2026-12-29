@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "ebcb7c1b5340b7a1",
   "anchors": [
     {
@@ -57,15 +57,5 @@
   "references": {
     "links:D041": "1310f3823ed13e04",
     "links:D045": "716f83ccfe1afdfa"
-  },
-  "unproven": [
-    {
-      "claim": "It holds the wording of each unit it cites, as it was then",
-      "note": "The linked tests cite only in the statement. If in_file (citations.py:42) read the statement alone, a unit cited only in the why would be left out and they stay green. unit/test_commands.py test_a_unit_removed_from_a_links_file_by_linking_again... cites in the why and would catch it."
-    },
-    {
-      "claim": "It holds nothing else",
-      "note": "With extra=\"forbid\" gone from LinksFile (model.py:102), or a new key written only when set, as unproven is, every linked test stays green: P2 compares one plain implemented file, and P1 sends no unknown key."
-    }
-  ]
+  }
 }

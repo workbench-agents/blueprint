@@ -61,5 +61,11 @@
       "fingerprint": "b235cdd5c5145cbc"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The list is closed: no other reason is given",
+      "note": "A seventh reason for a cited unit that is gone leaves every test green: links/test_commands.py test_a_cited_unit_that_is_gone_counts_as_revised reads cited, not reasons, and no test compares the list itself."
+    }
+  ]
 }

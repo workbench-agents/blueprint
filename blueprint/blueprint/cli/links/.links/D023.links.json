@@ -6,38 +6,39 @@
       "file": "plugin/cli/blueprint/links/model.py",
       "start": 109,
       "end": 110,
-      "name": "LinksFile.references",
+      "name": "references maps each unit the unit cites to the wording it was checked against; as auth:D003, to a fingerprint",
       "fingerprint": "89bb65115d501e11"
     },
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
       "start": 120,
       "end": 147,
-      "name": "wordings: each unit cited, with its wording",
+      "name": "references maps each unit the unit cites to the wording it was checked against",
       "fingerprint": "a7ac21159494c537"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 149,
+      "end": 157,
+      "name": "references maps each unit the unit cites to the wording it was checked against",
+      "fingerprint": "17c63230cd601f12"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "start": 51,
       "end": 65,
-      "name": "test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites",
+      "name": "as auth:D003, to a fingerprint",
       "fingerprint": "60e678446556caf9"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
       "start": 799,
       "end": 844,
-      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings",
+      "name": "references maps each unit the unit cites to the wording it was checked against; as auth:D003, to a fingerprint",
       "fingerprint": "63b119c6cf1b2332"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "references has an entry for each unit the unit cites, and no other",
-      "note": "The linked tests cite only in the statement. If in_file (citations.py:42) read the statement alone, a unit cited only in the why would be left out and they stay green. unit/test_commands.py test_a_unit_removed_from_a_links_file_by_linking_again... cites in the why and would catch it."
-    }
-  ]
+  "references": {}
 }
