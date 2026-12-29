@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 108,
-      "end": 115,
+      "start": 106,
+      "end": 120,
       "name": "what each state needs",
-      "fingerprint": "67190d1fece9a32f"
+      "fingerprint": "462d19d87ed5ad5c"
     }
   ],
   "proofs": [

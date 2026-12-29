@@ -12,14 +12,14 @@
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "start": 93,
-      "end": 144,
+      "end": 149,
       "name": "the links file, owned and written by the CLI, holds all of the implementation",
-      "fingerprint": "c5232a63ea8c275f"
+      "fingerprint": "a85faa79f298c87f"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 137,
-      "end": 144,
+      "start": 142,
+      "end": 149,
       "name": "the CLI joins the two for a combined view",
       "fingerprint": "39cff75ec42e7d11"
     },
@@ -83,15 +83,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 586,
-      "end": 596,
+      "start": 577,
+      "end": 587,
       "name": "a unit has one only once it is linked",
       "fingerprint": "7b074f5b9b3067a8"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 849,
-      "end": 894,
+      "start": 840,
+      "end": 885,
       "name": "the links file, owned and written by the CLI, holds all of the implementation",
       "fingerprint": "99c06b6c4de66bfc"
     },

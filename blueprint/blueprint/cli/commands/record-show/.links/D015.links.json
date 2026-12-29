@@ -7,7 +7,7 @@
       "start": 69,
       "end": 75,
       "name": "link_fix",
-      "fingerprint": "33dbaa803085accd"
+      "fingerprint": "ab1e3f1db408f2c7"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
@@ -30,7 +30,7 @@
       "start": 345,
       "end": 358,
       "name": "test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired",
-      "fingerprint": "175a896c693ec798"
+      "fingerprint": "8959247dc0acbf8a"
     }
   ],
   "references": {

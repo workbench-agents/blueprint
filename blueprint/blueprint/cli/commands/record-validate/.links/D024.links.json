@@ -22,7 +22,7 @@
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "start": 420,
       "end": 435,
-      "name": "test_a_unit_of_a_system_has_a_links_file_only_once_it_is_linked",
+      "name": "test_the_links_file_of_a_systems_unit_is_checked_as_any_other",
       "fingerprint": "3501b571090961bb"
     },
     {
@@ -30,7 +30,7 @@
       "start": 438,
       "end": 455,
       "name": "test_a_links_file_that_does_not_fit_its_model_is_an_issue",
-      "fingerprint": "cb38cfe353ad2e87"
+      "fingerprint": "bbbcdc4aeed3395b"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
@@ -41,13 +41,13 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 469,
-      "end": 478,
+      "start": 478,
+      "end": 487,
       "name": "test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired",
       "fingerprint": "76e595957732bbcf"
     }
   ],
   "references": {
-    "links:D013": "f867af0af893d249"
+    "links:D013": "6c80c63b4b0ae999"
   }
 }

@@ -20,16 +20,16 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 83,
-      "end": 89,
+      "start": 82,
+      "end": 88,
       "name": "test_a_repeated_create_returns_the_unit_and_writes_nothing",
       "fingerprint": "1f0d467ce1fa2d59"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 282,
-      "end": 288,
-      "name": "test_a_repeated_create_writes_the_links_file_its_unit_lacks",
+      "start": 281,
+      "end": 287,
+      "name": "test_a_repeated_create_beside_a_faulty_unit_says_that_nothing_was_written",
       "fingerprint": "38ce1318e18efdf6"
     }
   ],

@@ -1272,7 +1272,7 @@ def test_a_faulty_links_file_is_reported_with_unit_link_as_its_fix(code, cli):
     _, validated = cli("record", "validate", "auth")
     [issue] = [issue for issue in validated["issues"] if issue["kind"] == "links"]
     assert issue["fix"].startswith("`blueprint unit link auth --unit D001` writes it anew when the unit has code")
-    assert "tell the user to remove .links/D001.links.json with `git rm`" in issue["fix"]
+    assert "tell the user to remove .links/D001.links.json" in issue["fix"]
 
 
 def test_link_holds_the_records_lock(code, cli, monkeypatch):

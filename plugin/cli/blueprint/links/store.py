@@ -71,7 +71,7 @@ def link_fix(short_name: str, number: str) -> str:
     return (
         f"`blueprint unit link {short_name} --unit {number}` writes it anew when the unit has code: send the "
         f"unit's anchors and proofs, as far as {relative(number)} still shows them, or as the code and its tests "
-        f"are now. With no code yet, it needs no links file: tell the user to remove {relative(number)} with `git rm`."
+        f"are now. With no code yet, it needs no links file: tell the user to remove {relative(number)}."
     )
 
 

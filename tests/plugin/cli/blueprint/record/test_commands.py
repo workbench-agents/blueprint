@@ -343,7 +343,7 @@ def test_a_unit_with_no_links_file_is_shown_as_planned(linked, cli):
 
 
 def test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired(linked, cli):
-    write_links(linked, "D002", json.dumps(LINKED | {"state": "planned"}))
+    write_links(linked, "D002", json.dumps(LINKED | {"state": "planned", "wording": None, "anchors": [], "proofs": []}))
     code, reply = cli("record", "show", "auth", "--links")
     assert (code, reply["status"]) == (0, "partial"), reply
     assert reply["links"] == {"D001": SHOWN}
@@ -351,7 +351,7 @@ def test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_r
     assert reply["faulty_links"]["D002"]["file"] == ".links/D002.links.json"
     assert "a planned unit has no links file" in reply["faulty_links"]["D002"]["problems"]
     assert "`blueprint unit link auth --unit <number>` writes it anew when the unit has code" in reply["hint"]
-    assert "tell the user to remove .links/<number>.links.json with `git rm`" in reply["hint"]
+    assert "tell the user to remove .links/<number>.links.json" in reply["hint"]
 
     # Only --links reads the links files, and only those of the units asked for.
     assert cli("record", "show", "auth")[1]["status"] == "ok"

@@ -7,7 +7,7 @@
       "start": 69,
       "end": 75,
       "name": "with no code yet no command writes it, and the fix says so",
-      "fingerprint": "33dbaa803085accd"
+      "fingerprint": "ab1e3f1db408f2c7"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
@@ -34,17 +34,17 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1270,
-      "end": 1276,
+      "start": 1261,
+      "end": 1267,
       "name": "unit link writes a faulty or missing file anew",
       "fingerprint": "6e91f2d3bf7c87d1"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1279,
-      "end": 1284,
+      "start": 1270,
+      "end": 1275,
       "name": "a faulty links file is reported; with no code yet the user removes it",
-      "fingerprint": "d5309183881e985b"
+      "fingerprint": "349b7eb1c1009cf2"
     }
   ],
   "references": {

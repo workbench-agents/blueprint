@@ -12,9 +12,9 @@
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "start": 93,
-      "end": 144,
+      "end": 149,
       "name": "LinksFile",
-      "fingerprint": "c5232a63ea8c275f"
+      "fingerprint": "a85faa79f298c87f"
     }
   ],
   "proofs": [

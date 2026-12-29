@@ -1,5 +1,5 @@
 # Blueprint's own records (#380): `blueprint record validate` checks every record in blueprint/, on every PR and on
-# each commit to main, and the run fails when any record has an issue, such as a unit missing its links file. The CLI
+# each commit to main, and the run fails when any record has an issue, such as a links file whose unit is gone. The CLI
 # answers `ok` with `valid: false` for a record with issues (.claude/rules/code.md C2), so the step reads the reply
 # rather than the exit status, and then prints the issues of each invalid record, each with its fix.
 # Runs on every PR, not only ones touching blueprint/: a change to the CLI can make a record that was valid invalid.

@@ -101,13 +101,18 @@ class LinksFile(BaseModel):
     # The wording of each unit the unit cites, as it was then (links:D012).
     references: dict[Annotated[str, Field(pattern=REFERENCE_PATTERN)], Fingerprint]
 
-    @model_validator(mode="after")
-    def fits_its_state(self) -> "LinksFile":
-        # A unit gets its file when it is linked (links:D013), so none says planned; it has at least one
-        # anchor (links:D014), and a verified one also a proof the verifier confirmed.
-        if self.state is UnitState.PLANNED:
+    @field_validator("state")
+    @classmethod
+    def of_a_linked_unit(cls, value: UnitState) -> UnitState:
+        # A unit gets its file when it is linked (links:D013).
+        if value is UnitState.PLANNED:
             msg = "a planned unit has no links file"
             raise ValueError(msg)
+        return value
+
+    @model_validator(mode="after")
+    def fits_its_state(self) -> "LinksFile":
+        # A linked unit has at least one anchor (links:D014), and a verified one also a proof the verifier confirmed.
         if not self.anchors:
             msg = f"a unit that is {self.state} has at least one anchor"
             raise ValueError(msg)

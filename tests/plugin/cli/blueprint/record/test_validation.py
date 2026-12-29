@@ -441,7 +441,7 @@ def test_the_links_file_of_a_systems_unit_is_checked_as_any_other(repo, cli):
         ("{", "Invalid JSON"),
         (json.dumps({"state": "stale"}), "state"),
         (
-            json.dumps({"state": "planned", "wording": "0" * 16, "anchors": [], "proofs": [], "references": {}}),
+            json.dumps({"state": "planned", "wording": None, "anchors": [], "proofs": [], "references": {}}),
             "a planned unit",
         ),
     ],
@@ -464,6 +464,15 @@ def test_a_file_in_the_links_folder_that_is_not_a_links_file_is_an_issue_and_a_d
     (folder / ".D002.links.json.123.tmp").write_text("")
     [issue] = [issue for issue in issues(cli) if issue["kind"] == "links"]
     assert (issue["file"], "unit" in issue) == (".links/notes.txt", False)
+
+
+def test_the_links_files_are_checked_while_the_record_file_is_faulty(repo, auth, cli):
+    record_file(repo).write_text("{")
+    write_links(repo, "D001", "{}")
+    assert [(issue["file"], issue["kind"]) for issue in issues(cli)] == [
+        ("record.json", "record_file"),
+        (".links/D001.links.json", "links"),
+    ]
 
 
 @pytest.mark.parametrize("unit", ["D001", "R001"])
