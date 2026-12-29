@@ -91,9 +91,9 @@ def git(root: Path, *args: str, failed: str = "", allowed: Collection[int] = (0,
 
 
 def uncommitted(root: Path, paths: list[Path]) -> list[str]:
-    # What git does not hold in the files and folders: changed, staged, untracked or ignored files, by path from
-    # the root. A file only deleted is not one of them, as git holds what it was, nor is an ignored one whose name starts
-    # with a dot, such as the .DS_Store the system leaves.
+    # What git does not hold in the files and folders, by path from the root: changed, staged, untracked and ignored
+    # files. Two do not count: a file only deleted, as git holds what it was, and an ignored one whose name starts with
+    # a dot, such as the .DS_Store the system leaves.
     named = [str(path) for path in paths]
     failed = f"git could not tell what is committed in {', '.join(named)}"
     answer = git(root, "status", "--porcelain", "-z", "--untracked-files=all", "--ignored", "--", *named, failed=failed)
