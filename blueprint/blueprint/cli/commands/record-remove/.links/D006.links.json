@@ -5,18 +5,18 @@
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
       "start": 113,
-      "end": 127,
+      "end": 128,
       "name": "discard",
-      "fingerprint": "1d9bd438df6056cc"
+      "fingerprint": "783b39573c60fe0a"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 666,
-      "end": 678,
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "start": 54,
+      "end": 66,
       "name": "git holds every file before one is deleted",
-      "fingerprint": "a80318c4d658f02b"
+      "fingerprint": "2f5ae7e8ee02bff0"
     }
   ],
   "references": {
