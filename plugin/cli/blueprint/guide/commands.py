@@ -8,6 +8,7 @@ from blueprint.shared.reply import ErrorCode, RefusalError
 
 class Guide(StrEnum):
     # Each is a file beside this one, and the text behind the plugin's skill of that name.
+    BADGES = "badges"
     RECORDS = "records"
     SYNC = "sync"
     VERIFY = "verify"

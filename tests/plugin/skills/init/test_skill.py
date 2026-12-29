@@ -22,6 +22,14 @@ def test_every_command_the_skill_names_exists():
     assert named <= set(COMMANDS)
 
 
+def test_the_skill_asks_about_the_badges_and_adds_none_on_a_no():
+    text = SKILL.read_text(encoding="utf-8")
+    _, _, step = text.partition("\n## 5. The badges\n")
+    assert "ask whether the user wants" in step
+    assert "`/blueprint:badges`" in step
+    assert "On a no, add nothing" in step
+
+
 def examples() -> list[tuple[list[str], dict]]:
     """Each command the skill shows with JSON on standard input, with that JSON."""
     text = SKILL.read_text(encoding="utf-8")

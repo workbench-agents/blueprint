@@ -57,6 +57,7 @@ The user was shown this note when the session started. The blueprint command run
 1. File an issue for the move if the repository's rules want one, and work on a branch of its own.
 2. In .workbench.toml, set version = \"$latest\" in the [blueprint] table.
 3. Run blueprint record validate, and fix what it finds through the blueprint command, never by editing the records' files.
-4. Read the release notes ($SOURCE_URL/releases/tag/blueprint--v$latest) and tell the user what the new release changes.
-5. Commit it as a change that says the repository runs on Blueprint $latest, push, and open its PR."
+4. If the repository has .github/workflows/blueprint-badges.yml, run blueprint badge setup, which brings it up to date. If it has not and is on GitHub, ask the user once whether its README should show Blueprint's badges; on a yes, do what the skill blueprint:badges says in a PR of its own, after this one.
+5. Read the release notes ($SOURCE_URL/releases/tag/blueprint--v$latest) and tell the user what the new release changes.
+6. Commit it as a change that says the repository runs on Blueprint $latest, push, and open its PR."
 tell "$message" "$context"

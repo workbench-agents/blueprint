@@ -1,8 +1,12 @@
+import re
+import textwrap
+import tomllib
 from pathlib import Path
 
 import pytest
 
 from blueprint.cli.index import COMMANDS
+from blueprint.coverage.settings import Settings
 from blueprint.guide import commands
 from blueprint.guide.commands import Guide
 from blueprint.links.impact import HighImpact
@@ -53,6 +57,12 @@ def test_the_guides_to_sync_and_verify_name_the_commands_they_run_on(text):
     assert {("verify", "schema"), ("verify", "show"), ("verify", "judge")} <= commands_named(text("verify"))
     # The skill sync starts verify by the name the plugin gives it.
     assert "`blueprint:verify`" in text("sync")
+
+
+def test_the_guide_to_badges_names_the_commands_it_runs_on_and_a_table_coverage_takes(text):
+    assert {("badge", "show"), ("badge", "setup"), ("coverage", "show")} <= commands_named(text("badges"))
+    (table,) = re.findall(r"```toml\n(.*?)```", text("badges"), re.DOTALL)
+    assert Settings.model_validate(tomllib.loads(textwrap.dedent(table))["blueprint"]["coverage"]).tests == ["tests"]
 
 
 @pytest.mark.parametrize(

@@ -1,28 +1,28 @@
 {
   "state": "implemented",
-  "wording": "12666aeba424ae30",
+  "wording": "44197a91539bdc6d",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/commands.py",
       "start": 9,
-      "end": 13,
-      "name": "init is not among them",
-      "fingerprint": "35f795392224b4ca"
+      "end": 14,
+      "name": "init is not among them: one name: badges, records, sync or verify, and init is none",
+      "fingerprint": "a771add09a4e7d1e"
     },
     {
       "file": "plugin/cli/blueprint/guide/commands.py",
-      "start": 16,
-      "end": 16,
-      "name": "one name, of those there are",
+      "start": 17,
+      "end": 17,
+      "name": "one name, of those there are: one name: badges, records, sync or verify, and init is none",
       "fingerprint": "2d14a1641b1d32ae"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
-      "start": 27,
-      "end": 31,
-      "name": "test_a_name_that_is_no_guide_is_refused",
+      "start": 37,
+      "end": 41,
+      "name": "test_a_name_that_is_no_guide_is_refused: one name: badges, records, sync or verify, and init is none",
       "fingerprint": "6079c6fee094299d"
     }
   ],
