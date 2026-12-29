@@ -31,14 +31,16 @@ jobs:
           fetch-depth: 0  # where code that moved to another file went is read from the history
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
       - id: units
+        continue-on-error: true  # so the other number is still counted
         run: |
           share=$(plugin/bin/blueprint record show blueprint | jq -r '.record.unit_states
             | (.implemented + .verified) as $done | ([.[]] | add) as $all
             | if $all == 0 then 0 else ($done * 100 / $all | floor) end')
           echo "implemented=$share" >> "$GITHUB_OUTPUT"
       - id: spec
+        continue-on-error: true
         run: |
-          covered=$(plugin/bin/blueprint coverage show | jq -er '"\(.code.share)% code, \(.tests.share)% tests"')
+          covered=$(plugin/bin/blueprint coverage show | jq -r '"\(.code.share)% code, \(.tests.share)% tests"')
           echo "covered=$covered" >> "$GITHUB_OUTPUT"
 
   # Writes the badges; it checks nothing out and runs no code of the repo.
