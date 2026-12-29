@@ -6,14 +6,14 @@
       "file": "plugin/cli/blueprint/record/faults.py",
       "start": 8,
       "end": 9,
-      "name": "Units.repair",
+      "name": "the units are named once",
       "fingerprint": "412737c4bc853922"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
       "start": 24,
       "end": 28,
-      "name": "Repair, revise_fix, by_hand_fix",
+      "name": "the one repair: show it, then revise it",
       "fingerprint": "413e4e0ef0c8d6dd"
     }
   ],
@@ -34,8 +34,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
-      "start": 70,
-      "end": 87,
+      "start": 73,
+      "end": 90,
       "name": "test_a_faulty_unit_comes_with_what_its_file_holds_and_how_to_repair_it",
       "fingerprint": "517a75b05a4d0424"
     }
