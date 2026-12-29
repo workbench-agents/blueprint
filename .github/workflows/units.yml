@@ -1,6 +1,7 @@
-# Blueprint's own badge (#302, #340): on each commit to main, the share of the decisions and constraints beneath the
-# top record that are implemented or verified, as the CLI computes it (blueprint:D023), rounded down so 100% means
-# every one. It is written to units.json on the branch badges, where the README's badge reads it through shields.io.
+# Blueprint's own badges, written on each commit to main to the branch badges, where the README's read them through
+# shields.io. units.json (#302, #340) holds the share of the decisions and constraints beneath the top record that are
+# implemented or verified, as the CLI computes it (blueprint:D023), rounded down so 100% means every one. spec.json
+# (#574) holds how much of the code, and of the tests, the units cover, as `coverage show` counts it (coverage-show).
 # The coverage badge, which every repo with the tests has, is tests.yml's.
 name: Units
 
@@ -19,28 +20,36 @@ jobs:
   # Runs the CLI, and so its dependencies, with no token that can write.
   share:
     runs-on: ubuntu-latest
-    continue-on-error: true  # the badge job then finds no share and leaves units.json as it is
+    continue-on-error: true  # the badge job then finds no share and leaves that badge as it is
     outputs:
       implemented: ${{ steps.units.outputs.implemented }}
+      covered: ${{ steps.spec.outputs.covered }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0  # where code that moved to another file went is read from the history
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
       - id: units
+        continue-on-error: true  # so the other number is still counted
         run: |
           share=$(plugin/bin/blueprint record show blueprint | jq -r '.record.unit_states
             | (.implemented + .verified) as $done | ([.[]] | add) as $all
             | if $all == 0 then 0 else ($done * 100 / $all | floor) end')
           echo "implemented=$share" >> "$GITHUB_OUTPUT"
+      - id: spec
+        continue-on-error: true
+        run: |
+          covered=$(plugin/bin/blueprint coverage show | jq -r '"\(.code.share)% code, \(.tests.share)% tests"')
+          echo "covered=$covered" >> "$GITHUB_OUTPUT"
 
-  # Writes the badge; it checks nothing out and runs no code of the repo.
+  # Writes the badges; it checks nothing out and runs no code of the repo.
   badge:
     needs: share
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    # A badge that fails to update never makes a check fail; units.json is then left as it is.
+    # A badge that fails to update never makes a check fail; its file is then left as it is.
     continue-on-error: true
     # One writer of the branch badges at a time, with tests.yml's badges job: the group is the repo's, not the
     # workflow's. queue: max keeps every waiting job, where the default would cancel all but the newest.
@@ -48,12 +57,12 @@ jobs:
       group: badges
       queue: max
     steps:
-      - name: Write units.json to the branch badges
+      - name: Write units.json and spec.json to the branch badges
         env:
           GH_TOKEN: ${{ github.token }}
           SHARE: ${{ needs.share.outputs.implemented }}
+          COVERED: ${{ needs.share.outputs.covered }}
         run: |
-          case "$SHARE" in ''|*[!0-9]*) echo "No share of units from the CLI: '$SHARE'"; exit 1;; esac
           git init -q -b badges badges && cd badges
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -63,11 +72,17 @@ jobs:
           if [ "$tip" != "$GITHUB_SHA" ]; then echo "$GITHUB_SHA is not the tip of main ($tip); badge left as is."; exit 0; fi
           # The first run finds no branch and starts it; a fetch that fails otherwise ends in a refused push.
           if git fetch -q --depth=1 "$url" badges; then git reset -q --hard FETCH_HEAD; fi
+          badge() { printf '{"schemaVersion": 1, "label": "%s", "message": "%s", "color": "%s"}\n' "$2" "$3" "$4" > "$1"; }
+          missing=0
           # Green once every unit is implemented; blue while the build is under way.
           colour=blue; if [ "$SHARE" = 100 ]; then colour=brightgreen; fi
-          printf '{"schemaVersion": 1, "label": "units implemented", "message": "%s%%", "color": "%s"}\n' \
-            "$SHARE" "$colour" > units.json
-          git add units.json
-          if git diff --cached --quiet; then echo "Badge unchanged: units implemented $SHARE%."; exit 0; fi
-          git commit -q -m "ci: units implemented $SHARE% at $GITHUB_SHA"
+          if [[ "$SHARE" =~ ^[0-9]+$ ]]; then badge units.json "units implemented" "$SHARE%" "$colour"
+          else echo "No share of units from the CLI: '$SHARE'"; missing=1; fi
+          # Always blue: some code needs no unit, so no number is the goal.
+          if [[ "$COVERED" =~ ^[0-9]+%\ code,\ [0-9]+%\ tests$ ]]; then badge spec.json "spec coverage" "$COVERED" blue
+          else echo "No coverage from the CLI: '$COVERED'"; missing=1; fi
+          git add -A
+          if git diff --cached --quiet; then echo "Badges unchanged."; exit "$missing"; fi
+          git commit -q -m "ci: the badges at $GITHUB_SHA"
           git push -q "$url" HEAD:badges
+          exit "$missing"
