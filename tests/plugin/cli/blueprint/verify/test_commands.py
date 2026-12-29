@@ -358,6 +358,13 @@ def test_the_table_has_a_row_for_each_unit_with_what_is_missing(linked, cli):
     assert table[2:] == ["| auth:D001 | wrong link | no claim uses P1; login checks: a \\| b |"]
 
 
+@pytest.mark.parametrize("args", [(), ("auth",)])
+def test_a_faulty_file_makes_what_is_shown_partial(linked, cli, args):
+    unit_file(linked, "R001").write_text("not json")
+    reply = show(cli, *args)
+    assert (reply["status"], set(reply["faulty"])) == ("partial", {"auth:R001"})
+
+
 def test_a_faulty_file_makes_the_reply_partial_and_the_unit_is_still_verified(linked, cli):
     unit_file(linked, "R001").write_text("not json")
     reply = judge(cli, judged(cli))
