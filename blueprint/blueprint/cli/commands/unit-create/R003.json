@@ -1,5 +1,5 @@
 {
-  "id": "R003.01",
+  "id": "R003",
   "title": "A command per kind",
   "statement": "Each kind of unit would have its own command.",
   "why": "It makes three verbs for one action.",

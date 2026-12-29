@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "A pinned release fetched by cloning its tag",
   "statement": "The launcher would shallow-clone the pinned release's tag into the user's cache and run that release's own launcher, with no build backend.",
   "why": "Our own fetch, cache and race handling, where the PR's review found two bugs; uv already does all of it, as for caliper (the user's choice). Old releases that are not a package need not run: Blueprint keeps no backward compatibility.",

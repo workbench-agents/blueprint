@@ -193,8 +193,7 @@ def test_a_unit_file_that_cannot_be_read_makes_the_reply_partial_and_is_still_ch
     reply = check(cli)
     assert reply["status"] == "partial"
     assert reply["faulty"]["auth:D001"]["file"] == "blueprint/auth/D001.json"
-    assert reply["faulty"]["auth:D001"]["repair"] == "by_hand"
-    assert "A unit in `faulty` with repair `by_hand`" in reply["hint"]
+    assert "A unit in `faulty`: `blueprint record show <short_name> --unit <number>`" in reply["hint"]
     assert [unit["reasons"] for unit in reply["stale"]] == [["anchor_changed"]]
 
 
@@ -253,29 +252,15 @@ def test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_g
     assert stale(cli)["billing:D001"]["cited"] == [{"unit": "pay:D001", "gone": True}]
 
 
-@pytest.mark.parametrize(
-    ("text", "repair"),
-    [("[" * 200000, "by_hand"), (json.dumps({"id": "D009.05", "title": "x", "statement": "x", "why": "x"}), "by_hand")],
-)
-def test_a_unit_file_that_holds_no_id_of_its_own_is_faulty_and_never_revised(linked, cli, text, repair):
+@pytest.mark.parametrize("text", ["[" * 200000, json.dumps({"id": "D009", "title": "x", "statement": "x", "why": "x"})])
+def test_a_unit_file_that_holds_no_id_of_its_own_is_faulty_and_not_taken_for_reworded(linked, cli, text):
     assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"statement": "As [[D002]] says."})[0] == 0
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
     unit_file(linked, "D002").write_text(text)
     unit_file(linked, "D001").write_text(text.replace("D009", "D007"))
     code, reply = cli("links", "check")
     assert (code, reply["status"], reply["stale"]) == (0, "partial", [])
-    assert {name: found["repair"] for name, found in reply["faulty"].items()} == {
-        "auth:D001": repair,
-        "auth:D002": repair,
-    }
-
-
-def test_a_unit_whose_fields_are_wrong_is_faulty_with_revise_as_its_repair(linked, cli):
-    path = unit_file(linked, "D002")
-    path.write_text(json.dumps(json.loads(path.read_text()) | {"title": ""}))
-    reply = check(cli)
-    assert reply["faulty"]["auth:D002"]["repair"] == "revise"
-    assert "A unit in `faulty` with repair `revise`" in reply["hint"]
+    assert set(reply["faulty"]) == {"auth:D001", "auth:D002"}
 
 
 def test_a_symlink_in_place_of_an_anchored_file_loses_the_anchor(linked, cli):

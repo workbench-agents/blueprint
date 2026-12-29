@@ -241,7 +241,7 @@ def test_a_write_that_fails_names_the_units_linked_before_it(linked, cli, monkey
 
 
 def test_a_faulty_unit_is_repaired_before_it_is_judged(linked, cli):
-    unit_file(linked, "D002").write_text(json.dumps({"id": "D002.01"} | UNIT | {"why": ""}))
+    unit_file(linked, "D002").write_text(json.dumps({"id": "D002"} | UNIT | {"why": ""}))
     code, reply = cli("sync", "judge", stdin={"units": [judged()]})
     assert (code, reply["error"]) == (1, "not_allowed_now")
     assert "blueprint unit revise auth --unit D002" in reply["hint"]

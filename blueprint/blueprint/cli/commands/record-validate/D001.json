@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "Validating a broken record succeeds",
   "statement": "`record validate <short_name>` answers `ok` with `valid` and `issues`. Each issue names its `file` when it has one, its `unit` when it belongs to one, a `kind` from a closed set, the `problem` and the `fix`, in the words `record show` uses where it has them.",
   "why": "Finding faults is the job of the command, so a fault found is a result. A failure carries only text, and the agent repairs a record unit by unit.",

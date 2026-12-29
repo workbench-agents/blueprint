@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "Blueprint writes the spec and keeps it true, with three skills",
   "statement": "Design writes the units into the record with the user, sync keeps them true as the code changes, and verify checks that the links between them hold. Writing and testing the code is not Blueprint's: any workflow may do it, and it links the units it implements.",
   "why": "One team works spec-driven, another as a factory; the spec is the same whatever writes the code, so Blueprint holds the spec and stays out of the rest (the user's decision, #397).",

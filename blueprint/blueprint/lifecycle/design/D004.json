@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "A critical decision is put to the user before any option",
   "statement": "A decision is critical when other things will be built on it, or when it decides whether the product works. The agent explains it and asks what the user thinks; two or three options come after the answer, or when the user asks for them.",
   "why": "Options and a recommendation up front leave the user choosing among the agent's ideas and not learning the subject.",

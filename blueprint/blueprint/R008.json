@@ -1,5 +1,5 @@
 {
-  "id": "R008.01",
+  "id": "R008",
   "title": "A status stored for the whole record",
   "statement": "A record would store planned or built, set by a command, and once built the whole record would be held to its code.",
   "why": "A record is often partly built: most of the CLI's records were planned on paper while their code ran, and a flag for the whole record had no true value for them.",

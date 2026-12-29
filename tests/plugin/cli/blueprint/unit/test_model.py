@@ -59,7 +59,7 @@ def test_every_failing_field_is_named_at_once(repo, cli):
         (UNIT | {"why": "a\u0000b"}, "why"),
         (UNIT | {"title": 5}, "title"),
         (UNIT | {"of": "D003.01"}, "of"),
-        (UNIT | {"id": "D001.01"}, "id"),
+        (UNIT | {"id": "D001"}, "id"),
         (UNIT | {"topic": "testing"}, "topic"),
         (UNIT | {"topic": "Purpose"}, "topic"),
         ({key: value for key, value in UNIT.items() if key != "why"}, "why"),

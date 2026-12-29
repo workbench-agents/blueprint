@@ -1,5 +1,5 @@
 {
-  "id": "R006.01",
+  "id": "R006",
   "title": "A fixed limit on the depth of the tree",
   "statement": "A tree of records would have a fixed number of levels at most.",
   "why": "A larger project may want more levels. Depth is better watched as a measure of what a unit relies on than refused at a fixed limit.",

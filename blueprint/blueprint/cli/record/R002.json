@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "A folder named records/",
   "statement": "The records would live in a folder named `records/`.",
   "why": "It is a generic name that a host repository may already use for data.",

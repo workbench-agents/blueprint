@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "A design session settles what each unit means, with the user",
   "statement": "A design session defines the intent of what is designed: it settles what each unit means, with the user, and ends when every unit is confirmed.",
   "why": "The meaning of a unit has to be settled where the user is, as the unit is written, and nothing else writes a unit's meaning but sync.",

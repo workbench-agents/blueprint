@@ -1,5 +1,5 @@
 {
-  "id": "R005.01",
+  "id": "R005",
   "title": "The stale check blocks each commit",
   "statement": "The stale check would run before each commit and refuse one that leaves a unit stale.",
   "why": "A commit halfway through a change may honestly leave a unit stale, and blocking it would force the records to be settled before the change is done.",

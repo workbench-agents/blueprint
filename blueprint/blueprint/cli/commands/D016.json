@@ -1,5 +1,5 @@
 {
-  "id": "D016.01",
+  "id": "D016",
   "title": "A command validates everything before it writes; a repeat never acts twice",
   "statement": "A command validates everything before it writes. Run a second time, it is harmless or refused with a code that says why, such as `conflict` or `not_found`; it never does the work again.",
   "why": "An agent re-runs a command after a timeout or a lost reply, and a repeat that acts twice corrupts the record.",

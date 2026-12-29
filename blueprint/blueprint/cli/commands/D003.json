@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "Around the commands are their callers, the launcher and the reply",
   "statement": "Skills, agents, the check of a pull request and a user at a terminal call the commands through the launcher on the path, and act on each reply's status, fields and next. What every reply of the CLI follows, a command's included, is in `reply`.",
   "why": "The reply is shared with the launcher and with a crash, which are not commands.",

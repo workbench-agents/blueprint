@@ -1,5 +1,5 @@
 {
-  "id": "D016.01",
+  "id": "D016",
   "title": "record show gives a record's size and says when it is over the signal",
   "statement": "For a whole record, `size` gives `top_level_units` (the sound units without `of`), `signal` (20) and `over_signal`, with a `hint` naming the rule, [[blueprint:D029]], when there are more than 20. That alone leaves the reply `ok`; `--unit` leaves `size` out.",
   "why": "Counted by hand, a record too broad is found only when someone counts. The hint is inside `size`, as the envelope's own says how a faulty file is repaired ([[cli:D011]]), and nothing is refused or invalid, as the rule is a signal.",

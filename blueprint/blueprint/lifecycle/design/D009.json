@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "A design session follows a short checklist",
   "statement": "Choose the record and its types. Explore. Discuss, one question at a time. Check coverage: uncovered topics and open questions go back to discussing. Close: nothing open, every topic covered or not applicable.",
   "why": "The skill's text is the checklist, with no workflow engine behind it: the session is short, and coverage is what sends it back (the user's decision, #397).",

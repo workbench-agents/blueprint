@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "The JSON form of record show carries the outline",
   "statement": "`outline` lists the topics in order, each with `topic`, `description`, `units` and `sections`; a section has `section`, `description`, `required` and `units`, and a mark's reason sits on what it marks. `units` holds only the units placed directly there, by kind and number.",
   "why": "The agent reads the same outline the user is shown, as fields.",

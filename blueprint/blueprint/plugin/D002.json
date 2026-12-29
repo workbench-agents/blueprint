@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "Until Blueprint is usable, each session start says it is not",
   "statement": "While Blueprint is under active development, the plugin warns at the start of every Claude Code session, a resumed or cleared one included, that this is Blueprint release X and not usable yet. The version is read from the plugin's manifest each time. The user is shown the warning; Claude is told it.",
   "why": "The README's install lines let anyone install it, so whoever does should know what they have. The manifest is the version's one home, so a release needs no edit to the warning. Told, Claude can answer a question about it.",

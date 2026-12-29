@@ -1,5 +1,5 @@
 {
-  "id": "R007.01",
+  "id": "R007",
   "title": "A refusal at 20 top-level units",
   "statement": "The CLI would refuse a unit that takes a record past 20 top-level units.",
   "why": "A record can be broad until a later design cuts it; a refusal would block the work instead of prompting the cut.",

@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "A unit in a record is changed with unit revise",
   "statement": "`unit revise auth --unit D003` takes all the written fields of the unit and overwrites its file. The unit keeps its number, the checks of a new unit are run, and sending the same content twice changes nothing.",
   "why": "Without it the only way to correct a unit is to delete its file and use up a number.",

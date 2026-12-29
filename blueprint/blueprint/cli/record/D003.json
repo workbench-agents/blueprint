@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "A record is read through the CLI",
   "statement": "The record's files are for the machine. A person or an agent reads a record through the CLI, which loads the whole record, or the units asked for, and passes them on.",
   "why": "The CLI checks every file it reads, so what it passes on fits the model.",

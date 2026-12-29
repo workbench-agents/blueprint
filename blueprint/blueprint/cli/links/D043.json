@@ -1,5 +1,5 @@
 {
-  "id": "D043.01",
+  "id": "D043",
   "title": "links check gives the impact of each stale unit",
   "statement": "For each stale unit, `links check` returns its impact, high or low, and why it is high, from the closed list of [[sync:D007]].",
   "why": "Each reason is a fact in the files, so the CLI counts it once, for the check and for sync. The user's decision, #533.",

@@ -1,5 +1,5 @@
 {
-  "id": "C002.01",
+  "id": "C002",
   "title": "of names a unit in the same record",
   "statement": "`of` takes the kind and the number alone, as in `D003`, and names a unit of the same record.",
   "why": "No case is known of a unit that belongs to a unit of another record, since the folder tree already ties records together. Allowing one later breaks nothing that is valid now.",

@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "A small model judges each unit against the rules code cannot check",
   "statement": "Each unit written in a design session, or reworded by sync, is judged by a model against the rules that a program cannot check. The judge answers for one unit at a time.",
   "why": "The rules are yes/no questions about one unit, which a small model can answer. The CLI stays a deterministic program with no API key.",

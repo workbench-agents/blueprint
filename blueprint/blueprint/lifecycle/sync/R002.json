@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "A numeric confidence with a threshold",
   "statement": "Each verdict would carry a confidence from 0 to 1, and one below a set threshold would be raised.",
   "why": "A model's stated confidence clusters high and follows its accuracy only loosely, so the threshold would rarely fire.",

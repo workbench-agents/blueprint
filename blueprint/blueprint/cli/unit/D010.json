@@ -1,5 +1,5 @@
 {
-  "id": "D010.01",
+  "id": "D010",
   "title": "Two units of one kind in a record never share a title",
   "statement": "Creating a unit, or revising one, with a title that another unit of that kind in the record already has is refused as a conflict, and the refusal names that unit. A create that repeats that unit in every field is no conflict: it returns the unit.",
   "why": "The CLI picks the number, so a caller that repeats a write after a lost reply has no way to say it is the same unit, and the record would hold it twice under two numbers.",

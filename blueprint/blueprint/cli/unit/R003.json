@@ -1,5 +1,5 @@
 {
-  "id": "R003.01",
+  "id": "R003",
   "title": "Refusing only when title, statement and why all match",
   "statement": "A new unit would be refused only when all its written fields equal those of an existing unit.",
   "why": "Two units may then share a title, which is confusing in any case.",

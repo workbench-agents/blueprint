@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 125,
-      "end": 134,
+      "start": 101,
+      "end": 110,
       "name": "read_unit",
-      "fingerprint": "5630e4d97d1d6486"
+      "fingerprint": "1035ab31d9ff2a07"
     }
   ],
   "proofs": [
@@ -16,7 +16,7 @@
       "start": 25,
       "end": 50,
       "name": "test_a_unit_file_that_does_not_fit_the_model_is_named_as_faulty_when_read",
-      "fingerprint": "01288f1bd3542d5a"
+      "fingerprint": "ef51bd2a702b88b3"
     }
   ],
   "references": {}

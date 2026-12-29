@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "A decision with a known best approach is delegated to the model",
   "statement": "A decision that is cheap to change and has a known best approach is made by the model, shown to the user in a list before the close, and kept with the other decisions, marked as delegated.",
   "why": "When every small choice is asked, the decisions that shape the system get no more attention than the ones with a standard answer.",

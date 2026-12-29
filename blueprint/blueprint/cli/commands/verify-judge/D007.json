@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "A test that proves part of a claim is no wrong link",
   "statement": "A claim that is unproven can name the proofs that catch it breaking in some way, with a note on the way they miss. Such a proof serves the claim.",
   "why": "In the second draft such a test counted as serving nothing, so its link was called wrong, and the way to put it right was to drop the only test there was (#528). Delegated (U4).",

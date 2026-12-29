@@ -1,5 +1,5 @@
 {
-  "id": "D013.01",
+  "id": "D013",
   "title": "The test for pure: would it still be true after a rebuild",
   "statement": "The test for a sentence in a unit is whether it would still be true if the implementation were thrown away and rebuilt. It is the one question the judge asks for purity, and the same test as for a number.",
   "why": "A decision survives a rebuild, and a description of the code does not.",

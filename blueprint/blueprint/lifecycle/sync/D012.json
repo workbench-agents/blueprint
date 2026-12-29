@@ -1,5 +1,5 @@
 {
-  "id": "D012.01",
+  "id": "D012",
   "title": "A revised system unit makes only the units that cite it stale",
   "statement": "When a unit of a system record is revised, only the units that cite it go stale. The units beneath that depend on it without citing it are not looked at.",
   "why": "Which units beneath a system unit depend on it has no good answer yet, and the user left it out of the first sync rather than flag every unit below.",

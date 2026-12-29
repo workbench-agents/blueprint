@@ -7,7 +7,7 @@
       "start": 49,
       "end": 59,
       "name": "unit_file_issues",
-      "fingerprint": "43c1174d323ac9e5"
+      "fingerprint": "fcdde7a3e8a02887"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
@@ -27,10 +27,10 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 168,
-      "end": 174,
+      "start": 169,
+      "end": 175,
       "name": "test_a_unit_file_that_is_not_json_is_an_issue",
-      "fingerprint": "666422942f932e14"
+      "fingerprint": "6d8d35256c19e006"
     }
   ],
   "references": {}

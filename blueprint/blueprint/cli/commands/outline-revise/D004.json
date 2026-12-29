@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "While the old outline cannot be read, everything counts as a change",
   "statement": "While the old `outline.json` cannot be read, `outline revise` counts every mark and every section a unit names as a change, and its refusal says so.",
   "why": "There is no old outline to compare with.",

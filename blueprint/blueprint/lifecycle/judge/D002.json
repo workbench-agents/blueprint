@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "The judge checks six rules",
   "statement": "The unit is standalone. It is pure. Any number in it is required, not measured. It states one thing. Its why gives a reason and does not restate the statement. Its kind is right.",
   "why": "These are the rules for a unit that code cannot check; the CLI checks the rest, such as the length limits and the references.",

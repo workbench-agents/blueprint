@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "One reviewer reads a record change at the close of a design",
   "statement": "At the close of a design session, before the user approves the set, one reviewer reads the record change and reports what it finds.",
   "why": "Judging one unit is the work of the judge. Finding a conflict between units is what is left, and it is the reviewer's.",

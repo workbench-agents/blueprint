@@ -1,20 +1,20 @@
 {
   "state": "implemented",
-  "wording": "d1b76fe5efa1560a",
+  "wording": "3caf500a741e7d20",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 116,
-      "end": 134,
+      "start": 109,
+      "end": 124,
       "name": "UnitFile",
-      "fingerprint": "d6d32d13004dc941"
+      "fingerprint": "e767efb7af155012"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 145,
-      "end": 146,
+      "start": 121,
+      "end": 122,
       "name": "write_unit",
-      "fingerprint": "9e1228cccbdd7dfd"
+      "fingerprint": "7159014184d8b851"
     }
   ],
   "proofs": [
@@ -23,7 +23,7 @@
       "start": 16,
       "end": 22,
       "name": "test_a_unit_file_holds_its_id_and_its_written_fields",
-      "fingerprint": "b0d24cdb277cfbf2"
+      "fingerprint": "0172a6666f3b1764"
     }
   ],
   "references": {}

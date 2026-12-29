@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "The full path of the program in every call",
   "statement": "A skill would call the program by its full path inside the plugin's folder.",
   "why": "The call is long, and the plugin-folder variable is reported not to be available in shell commands.",

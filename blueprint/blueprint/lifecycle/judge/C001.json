@@ -1,5 +1,5 @@
 {
-  "id": "C001.01",
+  "id": "C001",
   "title": "The judge runs only inside a Claude Code session",
   "statement": "The judge cannot run where there is no Claude Code session, so it does not run in the check of a pull request.",
   "why": "It is a subagent, and only a session can start one. This cost is accepted: the user reading the record diff in the pull request is what backs it up.",

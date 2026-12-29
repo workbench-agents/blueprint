@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "The record as a Markdown file",
   "statement": "A record would be a Markdown document that the agent writes and the CLI parses.",
   "why": "Parsing fields out of Markdown needs regex validators, and validation and migrations become hard.",

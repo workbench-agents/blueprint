@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "The CLI starts a headless Claude Code run",
   "statement": "The CLI would start Claude Code without a session for each unit it wants judged.",
   "why": "It starts a new process for every call, and it needs credentials in CI.",

@@ -1,5 +1,5 @@
 {
-  "id": "D008.01",
+  "id": "D008",
   "title": "One design session may write units in several records",
   "statement": "One design session may write units in several records. Each unit goes to the record it belongs to.",
   "why": "Component decisions made in a system session then land in their own records, not in the system's.",

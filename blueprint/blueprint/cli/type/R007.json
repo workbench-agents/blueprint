@@ -1,5 +1,5 @@
 {
-  "id": "R007.01",
+  "id": "R007",
   "title": "Data required of a command",
   "statement": "The type command would also require data, for the format of what a command stores, and a command that stores nothing would mark it not applicable.",
   "why": "Two commands can write one file, so its format would be said twice; it belongs to the record of what is stored, and output names the files a command changes.",

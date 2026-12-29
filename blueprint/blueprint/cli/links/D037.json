@@ -1,5 +1,5 @@
 {
-  "id": "D037.01",
+  "id": "D037",
   "title": "links check refuses a shallow clone when it needs history",
   "statement": "`links check` refuses to run in a shallow clone when it must ask git what changed since a baseline, as it must for lines not found in their file, and says to fetch the whole history.",
   "why": "A baseline may be among the commits a shallow clone lacks, and the check would then answer otherwise than on a full clone; a check whose lines are all in their files needs no history. This was delegated (U4).",

@@ -1,5 +1,5 @@
 {
-  "id": "R004.01",
+  "id": "R004",
   "title": "Any number that comes with a justification",
   "statement": "A unit could hold any number, as long as it says why the number is there.",
   "why": "Measurements leak in and bias the next implementation.",

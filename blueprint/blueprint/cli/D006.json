@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "The CLI calls no model",
   "statement": "The CLI calls no model. It stays a deterministic program with no API key.",
   "why": "A call to a model needs an API key, the network, a dependency and separate billing.",

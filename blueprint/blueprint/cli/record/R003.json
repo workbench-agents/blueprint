@@ -1,5 +1,5 @@
 {
-  "id": "R003.01",
+  "id": "R003",
   "title": "A hidden folder, .blueprint/",
   "statement": "The records would live in a hidden folder named `.blueprint/`.",
   "why": "A hidden folder reads as tool state, not as content a pull request reviews.",

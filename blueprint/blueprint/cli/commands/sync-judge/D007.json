@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "Each place is named after its claims",
   "statement": "The CLI names each anchor and proof after the claim it was sent under, after both when two claims share it.",
   "why": "It makes [[sync:D016]] hold for every link sync writes. Delegated (U4).",

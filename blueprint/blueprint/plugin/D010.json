@@ -1,5 +1,5 @@
 {
-  "id": "D010.01",
+  "id": "D010",
   "title": "The CLI is also a package, which a pinned run installs",
   "statement": "plugin/cli builds with uv_build into a package with a blueprint entry point. Run as a package it has no manifest beside it, so the launcher names the release in BLUEPRINT_VERSION. A release with no entry point is refused, never run.",
   "why": "uvx can then install any packaged release from its tag. Without an entry point uvx would run the launcher on the PATH, which calls uvx again. Delegated (U4), apart from uv_build, the user's choice (C1).",

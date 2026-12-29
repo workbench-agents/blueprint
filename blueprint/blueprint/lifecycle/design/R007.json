@@ -1,5 +1,5 @@
 {
-  "id": "R007.01",
+  "id": "R007",
   "title": "A brief kept apart from the record, built into it after approval",
   "statement": "The session would write its units to a brief of its own, and a build step would copy them into the record after the user's approval.",
   "why": "Every unit is held twice and needs a step to move it, with temporary ids, for what the branch's diff already gives. A staging folder suits long-lived proposals, as OpenSpec keeps; a session ends in one approval.",

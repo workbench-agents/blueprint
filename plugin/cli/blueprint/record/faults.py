@@ -1,16 +1,12 @@
-from collections.abc import Collection
-
 from blueprint.links import store as links
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
 from blueprint.shared.reply import Partial
-from blueprint.unit.store import Faulty, Repair, Units, by_hand_fix, revise_fix
+from blueprint.unit.store import Faulty, Units, revise_fix
 
 
-def repair_hints(repairs: Collection[Repair], short_name: str) -> list[str]:
-    # One sentence for each kind of repair that the units named in `faulty` need.
-    hints = {Repair.REVISE: revise_fix(short_name, "<number>"), Repair.BY_HAND: by_hand_fix("<number>")}
-    return [f"A unit in `faulty` with repair `{repair}`: {fix}" for repair, fix in hints.items() if repair in repairs]
+def units_hint(short_name: str) -> str:
+    return f"A unit in `faulty`: {revise_fix(short_name, '<number>')}"
 
 
 def answered(
@@ -43,11 +39,10 @@ def answered(
         )
     if units.faulty:
         cause["faulty"] = {
-            number: {"problems": unit.problems, "repair": units.repair(number)}
-            | ({"content": unit.content} if number in content_of else {})
+            number: {"problems": unit.problems} | ({"content": unit.content} if number in content_of else {})
             for number, unit in units.faulty.items()
         }
-        hint += repair_hints({units.repair(number) for number in units.faulty}, short_name)
+        hint.append(units_hint(short_name))
     if faulty_links:
         # Only `record show --links` reads the links files, so only it names a faulty one.
         cause["faulty_links"] = {

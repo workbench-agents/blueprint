@@ -1,7 +1,7 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "The check of a pull request validates the result",
-  "statement": "A check on every pull request reruns, on the record as it stands, everything code can verify: schema, length limits, required topics, references, numbers and revisions. A unit written by hand that passes is accepted.",
+  "statement": "A check on every pull request reruns, on the record as it stands, everything code can verify: schema, length limits, required topics, references and numbers. A unit written by hand that passes is accepted.",
   "why": "A unit can be written by hand on a branch, so only a check of the result covers every way a change reaches main.",
   "topic": "interface"
 }

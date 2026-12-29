@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "A unit with of sits where its parent does",
   "statement": "A unit that has `of` names neither a topic nor a section, and giving it one is refused. Its place is that of the unit at the top of its tree.",
   "why": "`of` already forms a tree, and a child placed elsewhere than its parent gives two trees that disagree.",

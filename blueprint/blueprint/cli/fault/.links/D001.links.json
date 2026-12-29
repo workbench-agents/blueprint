@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 44,
-      "end": 49,
+      "start": 40,
+      "end": 45,
       "name": "answered: faulty units",
-      "fingerprint": "8a8304d5bfaad5d7"
+      "fingerprint": "c8470b8d5fcd746e"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 137,
-      "end": 142,
+      "start": 113,
+      "end": 118,
       "name": "read_units",
       "fingerprint": "d029ad2a12453581"
     }
@@ -20,24 +20,24 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 131,
-      "end": 154,
+      "start": 133,
+      "end": 156,
       "name": "test_only_the_files_of_the_units_asked_for_make_the_reply_partial",
       "fingerprint": "9e7a7ecf90ca1789"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 298,
-      "end": 308,
+      "start": 268,
+      "end": 278,
       "name": "test_a_faulty_unit_file_does_not_block_a_write_and_is_named_in_its_reply",
-      "fingerprint": "c000ee65caa4c5ae"
+      "fingerprint": "32e876b77324475d"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
       "start": 53,
       "end": 67,
       "name": "test_the_sound_units_are_returned_and_every_faulty_one_is_named_beside_them",
-      "fingerprint": "4936bb5933d5c077"
+      "fingerprint": "bca65632a4a73c26"
     }
   ],
   "references": {}

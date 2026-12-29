@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "A finding is not a fault: it sits in an ok reply",
   "statement": "A rule the record breaks while every file was used, such as a misplaced unit or an empty required place, sits in an `ok` reply. So does all that `record validate` reports.",
   "why": "Every file was used, so the reply can be relied on, and the list of faults is the answer of `record validate`.",

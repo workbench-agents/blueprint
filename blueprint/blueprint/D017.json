@@ -1,5 +1,5 @@
 {
-  "id": "D017.01",
+  "id": "D017",
   "title": "A decision lives at the highest level it applies to",
   "statement": "A decision is in the system record when it binds more than one component, and otherwise in the component's. A component's record sits in the system's folder.",
   "why": "One fact has one home, and a component is designed from the units of its parent.",

@@ -1,5 +1,5 @@
 {
-  "id": "R009.01",
+  "id": "R009",
   "title": "A job on main records the commit each unit was synced to",
   "statement": "After each merge, a job on main would write down the commit every changed unit was brought up to date at.",
   "why": "Git already holds it, as the commit that last wrote the links file, and a job that commits to main needs a way past its protection.",

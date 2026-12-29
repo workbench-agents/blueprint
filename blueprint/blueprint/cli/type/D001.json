@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "A record has one or more types, and a type is a list of required topics",
   "statement": "The CLI holds the types. A type is a name, a description and the topics it requires. A record has one or more types, and its required topics are those of all its types together, by name. The unit stays universal.",
   "why": "What a record must cover depends on what it describes, and a record of two types answers each question once.",

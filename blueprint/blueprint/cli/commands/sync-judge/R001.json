@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "The skill holds the lists and the rules",
   "statement": "The skill would name the verdicts, the marks and what high impact is, and the agent would apply them and write the table.",
   "why": "It was built so in #527. The lists could drift from the code, nothing tested the rules, and an agent could apply them otherwise.",

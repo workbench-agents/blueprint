@@ -1,5 +1,5 @@
 {
-  "id": "D014.01",
+  "id": "D014",
   "title": "A planned record gets no coverage issue",
   "statement": "`record validate` reports no coverage issue for a planned record. `record show` still lists what is missing in it.",
   "why": "A planned record has no code yet and may be incomplete.",

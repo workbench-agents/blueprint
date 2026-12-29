@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "Designing a component starts from the records above it",
   "statement": "Designing a component starts from every record above it: the units of its ancestors in the tree, and of the records it depends on with their ancestors, are read-only context for the session.",
   "why": "A decision lives at the highest level it applies to, so those units already bind the component.",

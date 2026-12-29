@@ -1,5 +1,5 @@
 {
-  "id": "R004.01",
+  "id": "R004",
   "title": "A coverage command of its own",
   "statement": "A separate command would return a record's coverage.",
   "why": "It is a second call for what every reader of a record wants.",

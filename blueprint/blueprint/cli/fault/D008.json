@@ -1,5 +1,5 @@
 {
-  "id": "D008.01",
+  "id": "D008",
   "title": "A faulty unit still counts for the title rule and for of",
   "statement": "The title rule uses whatever title a faulty file has, and `of` may name a faulty unit.",
   "why": "The unit is there, though its file does not fit.",

@@ -1,5 +1,5 @@
 {
-  "id": "D018.01",
+  "id": "D018",
   "title": "A fault in a reference between records is reported on the record that holds it",
   "statement": "A fault in a reference from one record to another is reported on the record whose file holds the reference.",
   "why": "That file is the one to repair.",

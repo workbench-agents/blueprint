@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "The reviewer fixes nothing",
   "statement": "The reviewer only reports. It does not change a unit, and it does not resolve a conflict it finds.",
   "why": "Design owns the meaning of a unit, with the user, and sync may revise one on its own ([[sync:D008]]).",

@@ -1,5 +1,5 @@
 {
-  "id": "D010.01",
+  "id": "D010",
   "title": "The lifecycle judges, the CLI keeps the books, and the plugin carries them",
   "statement": "The lifecycle settles, with the user, what each unit means, and keeps it in step with the code, where sync may revise it on its own. The CLI checks, stores and places for every part of the lifecycle. The plugin carries the lifecycle and the CLI to Claude Code.",
   "why": "Bookkeeping is mechanical, and judgement is what a model is for. Judgement runs inside a session, so nothing on a pull request proves that the judge and the reviewer ran; the user reading the record diff is the backstop.",

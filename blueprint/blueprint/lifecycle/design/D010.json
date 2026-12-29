@@ -1,5 +1,5 @@
 {
-  "id": "D010.01",
+  "id": "D010",
   "title": "Design writes each unit straight into the record; the branch is the draft",
   "statement": "Each unit is written into its record through the CLI as it settles, on the branch of the change. The uncommitted diff is the draft: discarding it undoes the session, and committing it at the close is the hand-off.",
   "why": "Git already holds a draft and its undo, so a separate brief and a build step to copy it into the record add a copy of every unit and a step (the user's decision, #397).",

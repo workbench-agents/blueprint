@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "A unit's file is named exactly by its number",
   "statement": "A unit's file is named by its number and nothing else, as in `D007.json`. The title is not put in the name.",
   "why": "Two branches that add the same number then always conflict in git, a new title does not rename the file, and a unit is found by its number without a search.",

@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "The warning through the CLI",
   "statement": "The session-start hook would call the plugin's CLI for the version and the warning.",
   "why": "The CLI runs with uv, which fetches its dependency on first run: a delay and a failure point at every session start, for one line of text. A script that needs only the shell and POSIX tools runs on macOS and Linux as they come.",

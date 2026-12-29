@@ -1,7 +1,7 @@
 {
-  "id": "R005.01",
-  "title": "The parent inside the id, as in D003.02.01",
+  "id": "R005",
+  "title": "The parent inside the id, as in D003.01",
   "statement": "A unit that belongs to another would carry that unit's id at the front of its own.",
-  "why": "A rejected approach under a decision cannot carry the decision's letter, `D003.02` would read both as a revision and as a subunit, and each parent would need its own counter.",
+  "why": "A rejected approach under a decision cannot carry the decision's letter, and each parent would need its own counter.",
   "of": "D006"
 }

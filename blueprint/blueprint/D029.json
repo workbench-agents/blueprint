@@ -1,5 +1,5 @@
 {
-  "id": "D029.01",
+  "id": "D029",
   "title": "About 20 top-level units is a signal that a record's noun is too broad",
   "statement": "A record with more than about 20 top-level units, those without of, is a signal that its noun is too broad and should be cut. It is a signal, not a refusal: a record may stay over it while the pull request that leaves it there says why.",
   "why": "A unit under another, such as a rejected approach, adds detail but not breadth, so only the top level is counted.",

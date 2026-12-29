@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "The record owns what the system should do, and why",
   "statement": "Code owns what the system does. The record owns what it should do and why: intent, constraints, decisions, implementation decisions included, and rejected approaches. It never describes how the code works.",
   "why": "One fact has one home, across systems.",

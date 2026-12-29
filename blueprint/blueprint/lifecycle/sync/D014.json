@@ -1,5 +1,5 @@
 {
-  "id": "D014.01",
+  "id": "D014",
   "title": "A difference was meant only when something besides the code says so",
   "statement": "Code that differs from its unit was meant when the commit message, a rule, a doc, another unit or a changed test says so. Silence and a comment in the code do not. This tells revise from conflict.",
   "why": "Code that is wrong looks as deliberate as code that is right. In the trials a retry was planted in a refactor whose message named no such change, and that silence showed it as a mistake (#321). Delegated (U4).",

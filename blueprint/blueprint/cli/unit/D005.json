@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "The CLI tolerates up to 10% over a limit",
   "statement": "The CLI accepts a field that is up to 10% over its limit. The tolerance is internal: the agent is only ever told the stated limit.",
   "why": "A unit is then not refused for 312 characters against 300.",

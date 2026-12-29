@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "The type command",
   "statement": "A command is one command of a command-line tool, as its caller sees it. The type requires purpose, and interface with the sections input, output and failure. Output is what it returns and the files it writes or changes, without their format.",
   "why": "What goes in, what comes out and how it fails are what each command holds, as POSIX documents every utility. What all commands share is a convention of their parent, and a stored format is held once, by the record of what is stored.",

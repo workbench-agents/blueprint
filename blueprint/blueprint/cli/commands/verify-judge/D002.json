@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "verify show leaves out what the places were linked for",
   "statement": "For a unit, `verify show` gives its title and statement, those of the units it cites, and each anchor and proof with its lines now and their text. It leaves out the name of each place and the unit's why.",
   "why": "The name says which claim the place was linked for ([[sync:D016]]), which is what is to be judged, and a why claims nothing ([[links:D041]]). Delegated (U4).",

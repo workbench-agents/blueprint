@@ -60,17 +60,17 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 77,
-      "end": 96,
+      "start": 70,
+      "end": 89,
       "name": "a unit file holds only the design",
       "fingerprint": "b90b90b8a1e870a8"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 116,
-      "end": 117,
+      "start": 109,
+      "end": 111,
       "name": "a unit file holds only the design",
-      "fingerprint": "a25e2c41415c9921"
+      "fingerprint": "4cd962fbd034beb0"
     }
   ],
   "proofs": [
@@ -93,7 +93,7 @@
       "start": 840,
       "end": 885,
       "name": "the links file, owned and written by the CLI, holds all of the implementation",
-      "fingerprint": "99c06b6c4de66bfc"
+      "fingerprint": "63b119c6cf1b2332"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",

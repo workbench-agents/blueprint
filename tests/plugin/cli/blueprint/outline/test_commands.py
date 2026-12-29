@@ -195,10 +195,10 @@ def test_while_the_old_outline_is_faulty_a_unit_out_of_place_is_named_as_maybe_d
     ("text", "outline"),
     [
         # A faulty file whose topic is none of the topics, with a section.
-        (json.dumps({"id": "D001.01", "topic": "testing", "section": "x"}), {"not_applicable": [NO_DATA]}),
+        (json.dumps({"id": "D001", "topic": "testing", "section": "x"}), {"not_applicable": [NO_DATA]}),
         # A sound unit under a topic the record's types do not require, with a section.
         (
-            json.dumps({"id": "D001.01", "title": "t", "statement": "s", "why": "w", "topic": "flow", "section": "x"}),
+            json.dumps({"id": "D001", "title": "t", "statement": "s", "why": "w", "topic": "flow", "section": "x"}),
             {},
         ),
         # A file that is not JSON: its place cannot be read.
@@ -274,7 +274,7 @@ def test_a_changed_mark_is_held_only_to_the_units_it_newly_covers(repo, auth, cl
 
 def test_a_faulty_unit_files_section_that_is_not_text_still_places_it_under_its_topic(repo, auth, cli):
     edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    unit_file(repo, "D001").write_text(json.dumps({"id": "D001.01", "topic": "data", "section": ["x"]}))
+    unit_file(repo, "D001").write_text(json.dumps({"id": "D001", "topic": "data", "section": ["x"]}))
     code, reply = cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})
     assert (code, reply["error"]) == (1, "conflict")
     assert "data has units D001" in reply["message"]
@@ -288,10 +288,7 @@ def test_revise_with_a_faulty_unit_file_is_written_and_answers_partial_naming_it
     # A partial reply is not a write that failed: the hint says it was written.
     assert (code, reply["status"]) == (0, "partial")
     assert json.loads(outline_file(repo).read_text())["declared_sections"] == [RETRIES]
-    assert {number: unit["repair"] for number, unit in reply["faulty"].items()} == {
-        "D001": "revise",
-        "D002": "by_hand",
-    }
+    assert set(reply["faulty"]) == {"D001", "D002"}
     assert all("content" not in unit for unit in reply["faulty"].values())
     assert "faulty_outline" not in reply
     assert reply["hint"].startswith("outline.json was revised. It was checked only against the files")

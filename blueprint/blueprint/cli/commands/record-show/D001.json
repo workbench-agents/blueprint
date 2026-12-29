@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "Units leave the CLI as JSON; another format is asked for with --format",
   "statement": "`record show` returns units as JSON. With `--format text` it returns the same units as plain text, in one field of the reply, in place of the JSON. `json` is the default and may be named. The formats are a closed list, and an unknown one is refused with the list.",
   "why": "Plain text is for the user, who approves units and reads them in the pull request. The CLI lays it out, so the words shown are the words stored. A format is a translation of the JSON, so a later one adds no command.",

@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "A short name two records hold refuses the command",
   "statement": "A command that names a short name two records hold is refused as `conflict`, naming every folder that holds it, and acts on none of them. `record create` refuses a short name that any record in the tree holds.",
   "why": "A short name is unique in the repository, since a reference leads to one record by it; picking one of two would act on a record the caller may not mean, without saying so.",

@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "A judgement of what is no longer there is refused",
   "statement": "`verify show` gives each unit a token, `seen`, made from its wording, that of the units it cites, and its code and tests; `verify judge` refuses the unit when it differs. Every fault of every unit is told at once, and then nothing is recorded.",
   "why": "The code can change while the verifier reads. Code that only shifted keeps its token. Delegated (U4).",

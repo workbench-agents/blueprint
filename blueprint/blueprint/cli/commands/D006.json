@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "Each command does one job, and its record, once it has one, says how",
   "statement": "A command reads or writes the tree, a record, a unit with its links, an outline or the repository's pin, or reports what can be done or what can be sent. A command's record holds what it takes, what it returns and how it fails; what all of them share is here.",
   "why": "A caller then finds a command's behaviour in one place.",

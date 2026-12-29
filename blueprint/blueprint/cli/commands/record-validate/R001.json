@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "A failure with every fault in its message",
   "statement": "A record with a fault would make `record validate` answer `failed`, with the faults listed in the message.",
   "why": "A failure carries only text, and the agent would have to parse it to repair the record.",

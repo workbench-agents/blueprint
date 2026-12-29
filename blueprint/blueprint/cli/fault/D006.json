@@ -1,7 +1,7 @@
 {
-  "id": "D006.01",
-  "title": "A faulty unit is repaired with unit revise, or by hand",
-  "statement": "`unit revise` overwrites a faulty unit with corrected fields and keeps its id. When the id cannot be read from the file, or names another unit than the file name does, the revise is refused and the file is repaired by hand. Each faulty unit says which in the field `repair`: `revise` or `by_hand`.",
-  "why": "Whether the agent repairs the unit through the CLI or tells the user is then a field, not a sentence to parse.",
+  "id": "D006",
+  "title": "A faulty unit is repaired with unit revise",
+  "statement": "`unit revise` overwrites a faulty unit with corrected fields, whatever its file holds: the unit's id is the name of its file. A reply that names faulty units says so once, in its hint.",
+  "why": "The agent can then repair every unit through the CLI. Until #550 an id held a revision only the file knew, so a file that lost it was the user's to repair.",
   "of": "D001"
 }

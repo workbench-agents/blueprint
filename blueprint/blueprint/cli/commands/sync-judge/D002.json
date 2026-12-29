@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "sync schema returns the form of a judgement and what each word means",
   "statement": "`sync schema` returns the schema of what `sync judge` takes, and the closed lists of marks, confidence, verdicts, actions and reasons of high impact, each word with what it means.",
   "why": "The skill asks for the form as it does for a unit's ([[commands:D009]]), so each list has one home. The user's decision, #533.",

@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "Verify reads, and runs no test",
   "statement": "Verify names the change that would break a claim, and follows the test with it by reading. It makes no such change and runs no test.",
   "why": "A test suite has to be set up to run, each project in its own way, and running it on code broken on purpose can do harm: such a run deleted the user's config folder on 2026-12-28. Delegated (U4).",

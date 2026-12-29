@@ -1,5 +1,5 @@
 {
-  "id": "D010.01",
+  "id": "D010",
   "title": "In Markdown the text goes inside a code fence",
   "statement": "In a pull request description the text goes inside a code fence, until a Markdown format is added.",
   "why": "Markdown shows lines indented by four spaces as a code block.",

@@ -1,5 +1,5 @@
 {
-  "id": "D020.01",
+  "id": "D020",
   "title": "One record, many targets",
   "statement": "A record lists its targets. Each target is generated, which means compiled from the record and never edited by hand, or implemented, which means written and then proven against the record.",
   "why": "A prompt can be compiled from its record and code cannot, and one record model has to serve both.",

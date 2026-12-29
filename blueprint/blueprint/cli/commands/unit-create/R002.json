@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "The kind as a field in the JSON",
   "statement": "The kind would be sent with the unit's fields on standard input.",
   "why": "`unit revise` reads the kind from the id, so its input would differ from that of `unit create` or repeat the kind.",

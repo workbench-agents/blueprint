@@ -1,5 +1,5 @@
 {
-  "id": "D019.01",
+  "id": "D019",
   "title": "Records live in the repository of the code they describe",
   "statement": "There is no separate repository for records, and no submodule.",
   "why": "A decision and the code that implements it travel together in one pull request. A repository that is made public has public records, and there is no need to hide them.",

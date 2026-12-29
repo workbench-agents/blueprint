@@ -1,5 +1,5 @@
 {
-  "id": "D008.01",
+  "id": "D008",
   "title": "A difference between code and record is drift, and takes judgement",
   "statement": "Where the code and the record differ, that is drift. It takes judgement to say whether it is a bug or an intended change.",
   "why": "Neither side is right by rule: the code may be wrong, or the design may have moved without its record.",

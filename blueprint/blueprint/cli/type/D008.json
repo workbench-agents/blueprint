@@ -1,5 +1,5 @@
 {
-  "id": "D008.01",
+  "id": "D008",
   "title": "The type code",
   "statement": "Code is a program, a library or a command-line tool, as its caller sees it. The type requires purpose, scope, interface with the section failure, and data.",
   "why": "Flow is not required of code, since a record never describes how the code works.",

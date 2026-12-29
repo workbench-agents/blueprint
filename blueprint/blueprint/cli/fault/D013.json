@@ -1,5 +1,5 @@
 {
-  "id": "D013.01",
+  "id": "D013",
   "title": "Only record.json has an unknown field named as one to remove",
   "statement": "An unknown field in the input of a command, a unit file, `outline.json` or a links file is reported in the words of the model, not as a field to remove.",
   "why": "In what an agent sends, an unknown field is often a misspelt one, and removing it would drop what was meant. This was delegated (U4).",

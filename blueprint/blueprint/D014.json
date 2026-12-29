@@ -1,5 +1,5 @@
 {
-  "id": "D014.01",
+  "id": "D014",
   "title": "A required number stays in a unit; a measured number does not",
   "statement": "A number that states what the system must do belongs in the unit, such as a reply that must arrive within 200 ms. A number that reports what was observed goes in the pull request description, which never reaches the record.",
   "why": "A required number is still true after a rebuild, and a measured one is not.",

@@ -1,5 +1,5 @@
 {
-  "id": "D008.01",
+  "id": "D008",
   "title": "A record is found by walking the tree on every command",
   "statement": "A command that takes a record finds its folder by walking `blueprint/` for folders that hold a `record.json`, skipping symlinked folders and folders whose name starts with a dot. One module walks the tree; nothing stores where a record is.",
   "why": "A stored index goes stale on a `git mv` and conflicts when two branches add records, and a walk is cheap: 1,111 records holding 44,000 files took 142 ms. Skipped links cannot lead back up the tree, and a short name never starts with a dot.",

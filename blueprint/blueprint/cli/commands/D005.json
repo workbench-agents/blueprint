@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "A command gets a record of its own once it holds a decision of its own",
   "statement": "A command gets a record once a decision of its own is made about it. Until then the list of commands in this record names it.",
   "why": "A record with nothing decided in it is only a box to fill, and says nothing the list does not.",

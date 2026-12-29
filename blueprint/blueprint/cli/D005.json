@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "Anything verified goes through the CLI",
   "statement": "A check that is decided to be needed is a command of the CLI.",
   "why": "A failure returns a hint that tells the model what to fix, which keeps the session context small.",

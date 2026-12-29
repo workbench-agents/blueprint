@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "The CLI hands the judge the rules and the unit",
   "statement": "The CLI hands the judge the list of rules and the unit it is to judge.",
   "why": "The rules have one home, the CLI, and are not restated in the judge's instructions.",

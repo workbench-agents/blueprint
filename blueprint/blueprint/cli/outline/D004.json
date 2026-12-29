@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "A unit sits in one place in the outline",
   "statement": "A unit names at most one topic and one section of it, and a section without a topic is refused. A decision that bears on two topics is placed where it is decided, and the other topic gets its own unit.",
   "why": "The user reviews the record as one tree, and a unit in several places appears several times or needs references. One broad unit placed under several topics would make all of them count as covered.",

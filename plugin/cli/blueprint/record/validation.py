@@ -14,7 +14,7 @@ from blueprint.record.state import RecordState, state_of
 from blueprint.record.tree import in_loop
 from blueprint.unit import citations
 from blueprint.unit.model import NUMBER_PATTERN
-from blueprint.unit.store import Units, read_units, unit_numbers
+from blueprint.unit.store import Units, read_units, revise_fix, unit_numbers
 
 UNIT_FILE_IN_ANY_CASE = re.compile(rf"({NUMBER_PATTERN})\.json", re.IGNORECASE)
 RECORD_FILES = frozenset({store.RECORD_FILE, outlines.OUTLINE_FILE})
@@ -53,7 +53,7 @@ def unit_file_issues(units: Units, short_name: str) -> list[Issue]:
             unit=number,
             kind=IssueKind.UNIT_FILE,
             problem=faulty.problems,
-            fix=units.fix(short_name, number),
+            fix=revise_fix(short_name, number),
         )
         for number, faulty in units.faulty.items()
     ]

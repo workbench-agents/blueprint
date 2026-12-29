@@ -1,5 +1,5 @@
 {
-  "id": "D017.01",
+  "id": "D017",
   "title": "A value that names a file or folder is matched before use",
   "statement": "A value that becomes a file or folder name is matched before use against a pattern that admits no path separator, no leading dot and no control character, and is refused as `invalid_input` otherwise.",
   "why": "A name from the caller must never reach outside the folder it is meant for.",

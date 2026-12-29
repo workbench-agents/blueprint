@@ -14,7 +14,7 @@
       "start": 26,
       "end": 41,
       "name": "unit link takes a decision or constraint of a system record",
-      "fingerprint": "009cfcabd800d8aa"
+      "fingerprint": "1d9eaac936241914"
     }
   ],
   "proofs": [
@@ -34,8 +34,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1164,
-      "end": 1168,
+      "start": 1155,
+      "end": 1159,
       "name": "unit link takes a unit of a system record",
       "fingerprint": "3380624e5ff48771"
     }

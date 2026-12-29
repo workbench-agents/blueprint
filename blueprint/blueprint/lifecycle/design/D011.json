@@ -1,5 +1,5 @@
 {
-  "id": "D011.01",
+  "id": "D011",
   "title": "Units get their final form during design",
   "statement": "When something settles, the agent says it is settling a unit, writes it into the record and shows it, and the user confirms the meaning then.",
   "why": "Design owns the meaning of a unit, and the user is there to confirm it. The short interruption is accepted as long as it is communicated clearly.",

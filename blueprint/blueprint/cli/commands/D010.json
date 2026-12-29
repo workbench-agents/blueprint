@@ -1,5 +1,5 @@
 {
-  "id": "D010.01",
+  "id": "D010",
   "title": "The envelope's names are reserved",
   "statement": "No command has a field named `status`, `ok`, `error`, `message`, `hint` or `next` in its reply. A record's computed state sits inside `record`.",
   "why": "They are the envelope's names: `status`, `error`, `message`, `hint` and `next` are its fields, and `ok` is the name `status` replaced. A command field with one of them would clash with the envelope.",

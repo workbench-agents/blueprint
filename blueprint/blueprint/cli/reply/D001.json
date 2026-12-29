@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "A reply says ok, partial or failed",
   "statement": "The first name of every reply is `status`, a closed list: `ok`, `partial` or `failed`.",
   "why": "The caller is an agent, which needs an answer that lets it go on or hand the problem up.",

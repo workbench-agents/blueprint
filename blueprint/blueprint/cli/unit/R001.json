@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "A hash of the record, stored in record.json",
   "statement": "`record.json` would hold a hash of the record, and the check of a pull request would compare it.",
   "why": "Any two branches touching the record would conflict on that line, and the command that renews the hash is what a hand edit would run.",

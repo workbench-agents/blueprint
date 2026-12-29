@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "A relation between units is a field, never part of the id",
   "statement": "A unit names the unit it belongs to in the field `of`. Several units may name the same unit, and a unit that has an `of` may itself be named, so units form a tree of any depth. `of` means belongs to, not depends on.",
   "why": "A unit that moves, or whose parent is merged, split or removed, keeps its id and every reference to it.",

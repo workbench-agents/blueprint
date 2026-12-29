@@ -1,5 +1,5 @@
 {
-  "id": "R008.01",
+  "id": "R008",
   "title": "A margin of lines around each anchor",
   "statement": "The stale check would add five lines on each side of every anchor, so that a change just outside it is looked at too.",
   "why": "It is too wide in dense code and too narrow for a guard further up. The agent chooses the lines instead, and a margin is to be measured before it is added.",

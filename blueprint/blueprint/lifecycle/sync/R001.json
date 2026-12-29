@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "A second agent checks the first",
   "statement": "A second agent, blind to the first one's reasoning or also to its verdict, or a quorum of three, would judge each stale unit.",
   "why": "Not chosen to start with: it costs more for every unit, and whether it catches enough to pay for itself is to be measured first.",

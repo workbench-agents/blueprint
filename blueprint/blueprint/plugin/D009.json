@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "Each session start says when a newer release is out",
   "statement": "In a repository pinned behind the newest blueprint--v* tag, the user sees one line, and Claude gets the steps to move it in a PR of its own, never unasked. git ls-remote asks at most once a day, from a cache, within 5 s; silent offline, when current, or with no writable cache.",
   "why": "A pinned repository would not hear of a release. git spends no GitHub API budget; the daily cache and the time limit keep a session from waiting on the network. Copied from caliper's note (caliper#44), delegated (U4).",

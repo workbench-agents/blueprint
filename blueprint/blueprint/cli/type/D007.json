@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "The type agent",
   "statement": "An agent is a Claude Code subagent: a fresh context, and no user to ask. The type requires purpose, scope, interface with the sections trigger, handoff and failure, and flow. Handoff is what the agent leaves when it ends, and where.",
   "why": "An agent that ends without a defined hand-off leaves its caller nothing to continue from.",

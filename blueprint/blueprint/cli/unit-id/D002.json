@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "The next free number of each kind is kept in record.json",
   "statement": "`record.json` stores the next free number for each kind of unit, and the CLI hands out a unit's number from it.",
   "why": "The number of a removed unit is then never handed out again.",

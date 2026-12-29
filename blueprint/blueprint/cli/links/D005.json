@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "Proofs are anchored too",
   "statement": "A proof is anchored in the same way as the code: by its file and its range.",
   "why": "Weakening a test then makes its unit stale, exactly as changing the code does.",

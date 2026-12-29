@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "Partial for record validate when a broken file hides other checks",
   "statement": "`record validate` would answer `partial` when a file it cannot read keeps it from running other checks.",
   "why": "It would say again what `valid` says.",

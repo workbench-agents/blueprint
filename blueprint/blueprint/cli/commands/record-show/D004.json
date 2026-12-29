@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "A record is shown by its outline, gaps first",
   "statement": "A record is shown by its outline, with the gaps before the units: what is missing and what is marked not applicable come first. Inside each place decisions come first, then constraints, then rejected approaches, each by number.",
   "why": "Neither the user nor the agent then walks the tree to find a gap. The outline is the order a reader needs: why, the edge, the parts, then the details.",

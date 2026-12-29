@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "Keep the exceptions' messages in the report",
   "statement": "The report would hold the full traceback, and the agent would take the project's text out before it files the bug.",
   "why": "pydantic's messages quote the input, so each report would depend on an agent finding all of it. The type and the line that failed say what broke, and the user can agree to add more.",

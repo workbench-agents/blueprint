@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "The verifier is an agent in the plugin's agents folder",
   "statement": "The verifier would be a subagent the plugin ships, which the sync skill starts.",
   "why": "It is as fresh as a skill that forks, but the user cannot start it by its name, and its instructions would sit apart from those of the other skills.",
