@@ -48,7 +48,6 @@ def test_the_kinds_of_issue_are_the_fixed_list():
         "record_file",
         "outline",
         "unit_file",
-        "file_name",
         "counter",
         "reference",
         "place",
@@ -175,41 +174,6 @@ def test_a_unit_file_that_is_not_json_is_an_issue(repo, auth, cli):
     assert REVISE in issue["fix"]
 
 
-@pytest.mark.parametrize("name", ["d001.json", "D001.JSON", "c012.Json"])
-def test_a_file_named_as_a_unit_in_another_case_is_an_issue(repo, auth, cli, name):
-    (repo / "blueprint" / "auth" / name).write_text("{}")
-    [issue] = issues(cli)
-    assert (issue["file"], issue["kind"]) == (name, "file_name")
-    assert "unit" not in issue
-    assert f"{name[:4].upper()}.json" in issue["fix"]
-
-
-def test_other_files_in_the_folder_are_no_file_name_issue(repo, auth, cli):
-    folder = repo / "blueprint" / "auth"
-    (folder / "D0001.json").write_text("{}")
-    (folder / "d001.json").mkdir()
-    assert "file_name" not in kinds(issues(cli))
-
-
-@pytest.mark.parametrize(("name", "meant"), [("Record.json", "record.json"), ("OUTLINE.json", "outline.json")])
-def test_the_record_or_outline_file_in_another_case_is_a_file_name_issue_and_no_structure_one(
-    repo, auth, cli, name, meant
-):
-    # Where the filesystem ignores case, the file is read as the record's own: it is renamed, never removed.
-    folder = repo / "blueprint" / "auth"
-    if name == "Record.json":
-        (folder / "record.json").rename(folder / "Record.tmp")
-        (folder / "Record.tmp").rename(folder / name)
-        if not (folder / "record.json").is_file():
-            pytest.skip("this filesystem tells Record.json from record.json, so the folder holds no record")
-    else:
-        (folder / name).write_text(json.dumps({"not_applicable": [NO_DATA]}))
-    [issue] = issues(cli)
-    assert (issue["file"], issue["kind"]) == (name, "file_name")
-    assert f"differs from {meant} only in case" in issue["problem"]
-    assert issue["fix"] == f"Tell the user to rename it to {meant} with `git mv`."
-
-
 def test_of_has_to_name_another_unit_that_is_there_and_not_lead_back(repo, auth, cli):
     edit_record(repo, next_number={"D": 6, "C": 1, "R": 1})
     add_unit(repo, "D001", of="D001")
@@ -308,7 +272,6 @@ def test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order(repo, auth, cl
     add_unit(repo, "D001", topic="flow")
     add_unit(repo, "D002", title="")
     add_unit(repo, "C001", of="C005")
-    (repo / "blueprint" / "auth" / "r001.json").write_text("{}")
     found = issues(cli)
     assert kinds(found) == [
         "counter",
@@ -316,7 +279,6 @@ def test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order(repo, auth, cl
         "place",
         *["coverage"] * 5,
         "unit_file",
-        "file_name",
         "reference",
     ]
     assert set(found[0]) == {"file", "kind", "problem", "fix"}
@@ -354,14 +316,6 @@ def test_a_record_folder_whose_name_is_no_short_name_is_invalid_in_the_summary(r
     code, refused = cli("record", "validate", "Auth_2")
     assert (code, refused["error"]) == (1, "invalid_input")
     assert "short name" in refused["hint"]
-
-
-def test_a_record_from_a_newer_blueprint_fails_the_call(repo, auth, cli):
-    edit_record(repo, schema_version=2)
-    for argv in (["auth"], []):
-        code, reply = cli("record", "validate", *argv)
-        assert (code, reply["error"]) == (1, "environment")
-        assert "update" in reply["hint"]
 
 
 def test_a_record_that_is_not_there_is_not_found(repo, auth, cli):

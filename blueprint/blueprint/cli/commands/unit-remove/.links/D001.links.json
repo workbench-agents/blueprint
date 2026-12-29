@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 24,
-      "end": 71,
+      "start": 23,
+      "end": 70,
       "name": "files_of, remove",
-      "fingerprint": "f371aa44159f43e5"
+      "fingerprint": "115850e2cb97975b"
     }
   ],
   "proofs": [
