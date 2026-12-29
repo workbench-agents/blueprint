@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/coverage/commands.py",
       "start": 30,
       "end": 36,
-      "name": "counted: every line that is not blank counts, a comment too; counted: a binary file and a symbolic link have no such line",
+      "name": "counted",
       "fingerprint": "346ef5a92806e0fe"
     }
   ],
@@ -15,21 +15,21 @@
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "start": 48,
       "end": 62,
-      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: every line that is not blank counts, a comment too",
+      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file",
       "fingerprint": "a57b020d518bd3e8"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "start": 65,
       "end": 71,
-      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first: every line that is not blank counts, a comment too",
-      "fingerprint": "bcf54828d0798c1d"
+      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first",
+      "fingerprint": "703725efdf96de1a"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "start": 80,
       "end": 88,
-      "name": "test_only_text_that_git_holds_counts: a binary file and a symbolic link have no such line",
+      "name": "test_only_text_that_git_holds_counts",
       "fingerprint": "751c179dd59c9237"
     }
   ],

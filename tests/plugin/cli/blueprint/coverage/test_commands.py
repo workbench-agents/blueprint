@@ -63,12 +63,12 @@ def test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file(linke
 
 
 def test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first(linked, cli):
-    add(linked, "src/big.py", "x = 1\n" * 9)
+    add(linked, "src/zbig.py", "x = 1\n" * 9)
     add(linked, "src/small.py", "# a comment counts\n")
     reply = show(cli)
     assert (reply["code"]["covered"], reply["code"]["lines"]) == (2, 15)
     assert reply["code"]["share"] == 13  # 13.3, rounded down
-    assert [row["file"] for row in reply["code"]["files"]] == ["src/big.py", "src/login.py", "src/small.py"]
+    assert [row["file"] for row in reply["code"]["files"]] == ["src/zbig.py", "src/login.py", "src/small.py"]
 
 
 def test_a_line_two_units_are_linked_to_counts_once(linked, cli):
@@ -91,7 +91,8 @@ def test_only_text_that_git_holds_counts(linked, cli):
 def test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out(linked, cli):
     add(linked, "src/deep/login_test.go", "a\nb\n")
     add(linked, "src/uv.lock", "a\nb\n")
-    name(linked, 'code = ["src"]\ntests = ["*_test.go"]\nleave_out = ["*.lock"]\n')
+    add(linked, "src/made_test.go", "a\nb\n")
+    name(linked, 'code = ["src"]\ntests = ["*_test.go"]\nleave_out = ["*.lock", "src/made_test.go"]\n')
     reply = show(cli)
     assert files(reply["code"]) == {"src/login.py": (2, 5)}
     assert files(reply["tests"]) == {"src/deep/login_test.go": (0, 2)}
@@ -129,7 +130,7 @@ def test_a_repository_that_does_not_name_its_code_is_told_how(linked, cli, text)
     reply = refused(cli, "not_allowed_now")
     assert str(path) in reply["message"]
     assert "[blueprint.coverage]" in reply["hint"]
-    assert "`blueprint repo setup`" in reply["hint"]
+    assert reply["hint"].index("`blueprint repo setup` first") < reply["hint"].index("[blueprint.coverage]")
 
 
 @pytest.mark.parametrize(

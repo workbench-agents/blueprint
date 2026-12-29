@@ -6,28 +6,28 @@
       "file": "plugin/cli/blueprint/coverage/commands.py",
       "start": 39,
       "end": 43,
-      "name": "lines_in: a line linked twice counts once",
+      "name": "lines_in",
       "fingerprint": "a8fdbc2ae3171813"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
       "start": 46,
       "end": 48,
-      "name": "share: the share is rounded down",
+      "name": "share",
       "fingerprint": "ddfbb33686ed1dc9"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
       "start": 78,
       "end": 80,
-      "name": "show: the places in step: code is covered by anchors, tests by proofs, each with its lines",
+      "name": "show: the places in step",
       "fingerprint": "bb053078edfaa633"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
       "start": 81,
       "end": 85,
-      "name": "show: the reply: code is covered by anchors, tests by proofs, each with its lines; show: the reply: with no tests named, tests is null",
+      "name": "show: the reply",
       "fingerprint": "c4ad14ca358e0a13"
     }
   ],
@@ -36,28 +36,28 @@
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "start": 48,
       "end": 62,
-      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: code is covered by anchors, tests by proofs, each with its lines",
+      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file",
       "fingerprint": "a57b020d518bd3e8"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "start": 65,
       "end": 71,
-      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first: the share is rounded down",
-      "fingerprint": "bcf54828d0798c1d"
+      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first",
+      "fingerprint": "703725efdf96de1a"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "start": 74,
       "end": 77,
-      "name": "test_a_line_two_units_are_linked_to_counts_once: a line linked twice counts once",
+      "name": "test_a_line_two_units_are_linked_to_counts_once",
       "fingerprint": "c85a31b214915bd4"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
-      "start": 100,
-      "end": 106,
-      "name": "test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not: with no tests named, tests is null",
+      "start": 101,
+      "end": 107,
+      "name": "test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not",
       "fingerprint": "7341adc66e8661fb"
     }
   ],

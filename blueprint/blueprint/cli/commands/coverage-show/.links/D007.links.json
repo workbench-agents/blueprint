@@ -5,45 +5,45 @@
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",
       "start": 24,
-      "end": 33,
-      "name": "read: no table: no table: not_allowed_now, with what to add",
-      "fingerprint": "e0d865e8ce639b71"
+      "end": 34,
+      "name": "read: no table",
+      "fingerprint": "c65fffaf4d9d7b20"
     },
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",
-      "start": 34,
-      "end": 42,
-      "name": "read: a table it cannot use: an unusable table: environment, with the field",
+      "start": 35,
+      "end": 43,
+      "name": "read: a table it cannot use",
       "fingerprint": "ed93306e0c512f61"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
       "start": 17,
       "end": 20,
-      "name": "Release: no other command reads what the table holds",
+      "name": "Release",
       "fingerprint": "ba11e8e42ef22274"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
-      "start": 123,
-      "end": 132,
-      "name": "test_a_repository_that_does_not_name_its_code_is_told_how: no table: not_allowed_now, with what to add",
-      "fingerprint": "b108c1090d55aaef"
+      "start": 124,
+      "end": 133,
+      "name": "test_a_repository_that_does_not_name_its_code_is_told_how",
+      "fingerprint": "3ab87d593d73c94a"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
-      "start": 135,
-      "end": 148,
-      "name": "test_a_table_that_cannot_be_used_is_refused_with_its_field: an unusable table: environment, with the field",
+      "start": 136,
+      "end": 149,
+      "name": "test_a_table_that_cannot_be_used_is_refused_with_its_field",
       "fingerprint": "4a297509c4d22f9f"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "start": 134,
       "end": 141,
-      "name": "test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command: no other command reads what the table holds",
+      "name": "test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command",
       "fingerprint": "f0334bfd354fd6a6"
     }
   ],

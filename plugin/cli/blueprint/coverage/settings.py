@@ -26,10 +26,11 @@ def read(path: Path) -> Settings:
         raise RefusalError(
             ErrorCode.NOT_ALLOWED_NOW,
             f"{path} does not say which files are the repository's code, so there is nothing to count.",
-            f"Find the folders of the code and of its tests, and once the user agrees with them, add to {path} the "
-            f"table [{TABLE}], below [{pin.SECTION}], which `blueprint repo setup` writes when it is missing. It names "
-            'them, as in code = ["src"] and tests = ["tests"]. An entry is a file, a folder or a git pattern such as '
-            "*_test.go; leave_out, in the same form, takes files out, such as a lock file.",
+            f"With no section [{pin.SECTION}] in that file, run `blueprint repo setup` first: the table without a pin "
+            "would stop every command. Then find the folders of the code and of its tests, and once the user agrees "
+            f'with them, add the table [{TABLE}] that names them, as in code = ["src"] and tests = ["tests"]. An entry '
+            "is a file, a folder or a git pattern such as *_test.go; leave_out, in the same form, takes files out, "
+            "such as a lock file.",
         )
     try:
         return Settings.model_validate(found)
