@@ -1,20 +1,13 @@
 {
   "state": "implemented",
-  "wording": "af3334ff17f96789",
+  "wording": "4a52de04ee58c07a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 49,
-      "end": 52,
-      "name": "the stale check checks a system's linked unit; such a unit has a links file only once linked, and none is not counted planned",
-      "fingerprint": "d9acaaf6b9999c70"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 152,
-      "end": 154,
-      "name": "such a unit has a links file only once linked, and none is not counted planned",
-      "fingerprint": "9a1d8133c94219a1"
+      "start": 63,
+      "end": 66,
+      "name": "a system's unit with no links file is not counted as planned",
+      "fingerprint": "1dcb99e81fa8bbd8"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
@@ -27,24 +20,24 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 160,
-      "end": 173,
-      "name": "the stale check checks a system's linked unit",
-      "fingerprint": "9c30d4def6afbd7d"
+      "start": 167,
+      "end": 179,
+      "name": "the stale check checks a system's linked unit; one with no link is not planned",
+      "fingerprint": "60af4be3985ae43f"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 176,
-      "end": 181,
-      "name": "such a unit has a links file only once linked, and none is not counted planned",
-      "fingerprint": "115544bf8ad839b5"
+      "start": 182,
+      "end": 187,
+      "name": "a system's unit is not counted as planned",
+      "fingerprint": "4aadde91a93f9dd3"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1176,
-      "end": 1181,
-      "name": "unit link takes a decision or constraint of a system record; such a unit has a links file only once linked, and none is not counted planned",
-      "fingerprint": "17df48d22f531bbf"
+      "start": 1164,
+      "end": 1168,
+      "name": "unit link takes a unit of a system record",
+      "fingerprint": "3380624e5ff48771"
     }
   ],
   "references": {}

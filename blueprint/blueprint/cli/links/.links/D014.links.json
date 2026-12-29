@@ -11,15 +11,15 @@
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 113,
-      "end": 115,
+      "start": 111,
+      "end": 113,
       "name": "fits_its_state",
-      "fingerprint": "e158d6af27c1bb45"
+      "fingerprint": "8861554b4da332ce"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 333,
-      "end": 334,
+      "start": 232,
+      "end": 233,
       "name": "link: the gap",
       "fingerprint": "ea74facf25b08dd5"
     }
@@ -27,15 +27,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 84,
-      "end": 86,
+      "start": 67,
+      "end": 69,
       "name": "test_an_implemented_unit_may_lack_a_proof_and_a_verified_one_has_one",
       "fingerprint": "561a9b63e42ccd6d"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1053,
-      "end": 1056,
+      "start": 1041,
+      "end": 1044,
       "name": "test_a_unit_linked_with_no_proof_is_implemented_and_reported_as_a_gap",
       "fingerprint": "ca34c2df3c04f4c7"
     }

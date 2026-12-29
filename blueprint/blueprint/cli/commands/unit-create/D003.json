@@ -1,8 +1,8 @@
 {
   "id": "D003.01",
-  "title": "A create that repeats a unit returns it and writes its missing links file",
-  "statement": "A create whose fields all equal those of a unit of the same kind takes no number and returns that unit. It writes only the planned links file the unit lacks, if any. A create that matches only the title is still refused.",
-  "why": "A repeat after a lost reply is harmless, and units written before links files existed get theirs from the command that writes them.",
+  "title": "A create that repeats a unit returns it",
+  "statement": "A create whose fields all equal those of a unit of the same kind takes no number, writes nothing and returns that unit. A create that matches only the title is still refused.",
+  "why": "A repeat after a lost reply is harmless.",
   "topic": "interface",
   "section": "output"
 }

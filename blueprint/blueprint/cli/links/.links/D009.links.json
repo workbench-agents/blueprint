@@ -20,10 +20,10 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 598,
-      "end": 604,
-      "name": "test_a_created_decision_or_constraint_of_a_component_gets_a_planned_links_file_and_a_rejection_none",
-      "fingerprint": "435d56e43818aba8"
+      "start": 1261,
+      "end": 1267,
+      "name": "test_link_writes_a_links_file_that_is_missing_or_faulty",
+      "fingerprint": "6e91f2d3bf7c87d1"
     }
   ],
   "references": {}

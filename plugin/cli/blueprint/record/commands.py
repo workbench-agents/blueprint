@@ -3,6 +3,7 @@ from enum import StrEnum
 from pathlib import Path
 
 from blueprint.links import store as links
+from blueprint.links.model import UnitState
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
 from blueprint.record import removal, store
@@ -38,6 +39,7 @@ class Format(StrEnum):
     TEXT = "text"
 
 
+NOT_LINKED = {"state": UnitState.PLANNED.value, "anchors": [], "proofs": []}
 SHOW = Usage(
     f"blueprint record show <short_name> [--unit <number>]... [--format {'|'.join(Format)}] [--citations] [--links]",
     positional="short_name",
@@ -171,8 +173,13 @@ def show(args: list[str]) -> dict[str, object] | Partial:
         # Of a system's units, only those that were linked are shown (links:D042); a faulty file makes the reply
         # partial.
         with repo.file_errors_refused():
-            found, faulty_links = links.of_units(folder, links.kept_for(folder, asked, SYSTEM in loaded.types))
-        shown["links"] = {number: unit_links.shown() for number, unit_links in found.items()}
+            found, faulty_links = links.of_units(folder, asked)
+        unlinked = links.planned(asked, found, system=SYSTEM in loaded.types)
+        shown["links"] = {
+            number: found[number].shown() if number in found else NOT_LINKED
+            for number in asked
+            if number in found or (number in unlinked and number not in faulty_links)
+        }
     # What a unit's file holds can be large, so it is returned only for a unit asked for by name; the outline is small.
     return answered(
         shown,

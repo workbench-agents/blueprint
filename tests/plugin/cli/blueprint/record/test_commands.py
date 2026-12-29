@@ -12,11 +12,13 @@ from tests.plugin.cli.blueprint.support import (
     add_unit,
     commit_all,
     edit_record,
+    LINKED_LINKS,
     links_file,
     lock_is_held,
     outline_file,
     record_file,
     unit_file,
+    write_links,
 )
 
 
@@ -295,7 +297,7 @@ def linked(repo, cli) -> Path:
     add_unit(repo, "D001", id="D001.02", statement="As [[D002]] says.")
     add_unit(repo, "D002")
     add_unit(repo, "R001")
-    links_file(repo, "D001").write_text(json.dumps(LINKED))
+    write_links(repo, "D001", json.dumps(LINKED))
     edit_record(repo, next_number={"D": 3, "C": 1, "R": 2})
     return repo
 
@@ -334,22 +336,22 @@ def test_the_places_show_with_links_returns_are_taken_by_unit_link_as_they_are(l
 
 
 def test_a_unit_with_no_links_file_is_shown_as_planned(linked, cli):
-    links_file(linked, "D002").unlink()
+    assert not links_file(linked, "D002").exists()
     code, reply = cli("record", "show", "auth", "--links")
     assert (code, reply["status"]) == (0, "ok"), reply
     assert reply["links"]["D002"] == PLANNED_SHOWN
 
 
 def test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired(linked, cli):
-    links_file(linked, "D002").write_text(json.dumps(LINKED | {"state": "planned"}))
+    write_links(linked, "D002", json.dumps(LINKED | {"state": "planned", "wording": None, "anchors": [], "proofs": []}))
     code, reply = cli("record", "show", "auth", "--links")
     assert (code, reply["status"]) == (0, "partial"), reply
     assert reply["links"] == {"D001": SHOWN}
     assert set(reply["faulty_links"]) == {"D002"}
     assert reply["faulty_links"]["D002"]["file"] == ".links/D002.links.json"
-    assert "a planned unit has no wording" in reply["faulty_links"]["D002"]["problems"]
+    assert "a planned unit has no links file" in reply["faulty_links"]["D002"]["problems"]
     assert "`blueprint unit link auth --unit <number>` writes it anew when the unit has code" in reply["hint"]
-    assert "tell the user that .links/<number>.links.json needs a repair by hand" in reply["hint"]
+    assert "tell the user to remove .links/<number>.links.json" in reply["hint"]
 
     # Only --links reads the links files, and only those of the units asked for.
     assert cli("record", "show", "auth")[1]["status"] == "ok"
@@ -391,10 +393,11 @@ def test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing(two_record
 @pytest.mark.parametrize("where", ["D001.json", ".links/D001.links.json"])
 def test_remove_refuses_a_record_another_record_refers_to(two_records, cli, where):
     path = two_records / "billing" / where
-    data = json.loads(path.read_text())
     if where.startswith(".links"):
-        data["references"] = {"auth:D001": "D001.01"}
+        path.parent.mkdir()
+        data = LINKED_LINKS | {"references": {"auth:D001": "0" * 16}}
     else:
+        data = json.loads(path.read_text())
         data["statement"] = "Billing signs in as [[auth:D001]] says; [[authors:D002]] is another record."
     path.write_text(json.dumps(data))
 

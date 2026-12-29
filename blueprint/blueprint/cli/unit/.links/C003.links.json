@@ -34,29 +34,29 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 654,
-      "end": 664,
+      "start": 628,
+      "end": 638,
       "name": "test_remove_refuses_a_unit_another_belongs_to_unless_both_go",
       "fingerprint": "303ffc7a19dfe939"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 674,
-      "end": 689,
+      "start": 648,
+      "end": 664,
       "name": "test_remove_refuses_a_unit_named_elsewhere",
-      "fingerprint": "12d54bafb398f85b"
+      "fingerprint": "42febee87ca5caee"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 692,
-      "end": 697,
+      "start": 667,
+      "end": 672,
       "name": "test_a_reference_from_a_unit_removed_with_it_does_not_count",
       "fingerprint": "01d25f8470a7f20a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 729,
-      "end": 737,
+      "start": 704,
+      "end": 712,
       "name": "test_remove_refuses_a_unit_another_record_names",
       "fingerprint": "6c47170610987a81"
     }

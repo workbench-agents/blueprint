@@ -11,17 +11,17 @@
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 88,
-      "end": 90,
+      "start": 78,
+      "end": 80,
       "name": "write_links: where a unit is built is kept in its links file",
-      "fingerprint": "a0af898bc607d6af"
+      "fingerprint": "ae0a1a018ea51f11"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 873,
-      "end": 918,
+      "start": 849,
+      "end": 894,
       "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: where a unit is built is kept in its links file",
       "fingerprint": "99c06b6c4de66bfc"
     }

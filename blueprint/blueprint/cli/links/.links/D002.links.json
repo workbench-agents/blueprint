@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "8cd80ff7bcd9adb3",
+  "wording": "fd5ab9c77b9831ca",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
@@ -12,25 +12,18 @@
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "start": 93,
-      "end": 102,
+      "end": 149,
       "name": "LinksFile",
-      "fingerprint": "5eeaf27d77b9a816"
+      "fingerprint": "a85faa79f298c87f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 13,
-      "end": 14,
-      "name": "test_a_planned_links_file_has_every_field_with_its_lists_empty_and_no_wording",
-      "fingerprint": "fec83646b7c22292"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 69,
-      "end": 81,
+      "start": 51,
+      "end": 64,
       "name": "test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites",
-      "fingerprint": "5b6214fb1d890f82"
+      "fingerprint": "8e6c994dce15b8cf"
     }
   ],
   "references": {

@@ -7,7 +7,7 @@ from blueprint.record.model import SHORT_NAME_PATTERN
 from blueprint.shared.described import DescribedEnum
 from blueprint.unit.model import FINGERPRINT_LENGTH, NUMBER_PATTERN, Kind
 
-# The units a links file is kept for (links:D013): a rejected approach is implemented by nothing.
+# The units that can have a links file (links:D013): a rejected approach is implemented by nothing.
 LINKED_KINDS = frozenset({Kind.DECISION, Kind.CONSTRAINT})
 LINKS_FOLDER = ".links"
 LINKS_SUFFIX = ".links.json"
@@ -95,23 +95,26 @@ class LinksFile(BaseModel):
 
     state: UnitState
     # The wording of the unit its code last matched, by its fingerprint (links:D041).
-    wording: Fingerprint | None
+    wording: Fingerprint
     anchors: list[Place]
     proofs: list[Place]
     # The wording of each unit the unit cites, as it was then (links:D012).
     references: dict[Annotated[str, Field(pattern=REFERENCE_PATTERN)], Fingerprint]
 
+    @field_validator("state")
+    @classmethod
+    def of_a_linked_unit(cls, value: UnitState) -> UnitState:
+        # A unit gets its file when it is linked (links:D013).
+        if value is UnitState.PLANNED:
+            msg = "a planned unit has no links file"
+            raise ValueError(msg)
+        return value
+
     @model_validator(mode="after")
     def fits_its_state(self) -> "LinksFile":
-        # A planned unit's file has every field, its lists empty and no wording (links:D018); an implemented one
-        # has a wording and at least one anchor (links:D014); a verified one also a proof the verifier confirmed.
-        if self.state is UnitState.PLANNED:
-            if self.wording is not None or self.anchors or self.proofs or self.references:
-                msg = "a planned unit has no wording, anchors, proofs or references"
-                raise ValueError(msg)
-            return self
-        if self.wording is None or not self.anchors:
-            msg = f"an {self.state} unit has a wording and at least one anchor"
+        # A linked unit has at least one anchor (links:D014), and a verified one also a proof the verifier confirmed.
+        if not self.anchors:
+            msg = f"a unit that is {self.state} has at least one anchor"
             raise ValueError(msg)
         if self.state is UnitState.VERIFIED and not self.proofs:
             msg = "a verified unit has at least one proof"
@@ -144,6 +147,3 @@ class LinksFile(BaseModel):
             "anchors": in_order(self.anchors, without={"fingerprint"}),
             "proofs": in_order(self.proofs, without={"fingerprint"}),
         }
-
-
-PLANNED = LinksFile(state=UnitState.PLANNED, wording=None, anchors=[], proofs=[], references={})

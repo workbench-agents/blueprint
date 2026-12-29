@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 343,
-      "end": 356,
+      "start": 345,
+      "end": 358,
       "name": "test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired",
-      "fingerprint": "0b4f5336cff950c7"
+      "fingerprint": "8959247dc0acbf8a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 574,
-      "end": 584,
+      "start": 553,
+      "end": 563,
       "name": "test_the_hint_of_a_partial_reply_is_in_the_order_of_repair",
       "fingerprint": "4addea6df2521b2f"
     }

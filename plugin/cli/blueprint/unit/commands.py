@@ -1,12 +1,11 @@
 from pathlib import Path
 
-from blueprint.links import store as links
-from blueprint.links.model import LINKED_KINDS, NewLinks
+from blueprint.links.model import NewLinks
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
 from blueprint.record import store as records
 from blueprint.record.faults import answered
-from blueprint.record.model import SYSTEM, RecordFile
+from blueprint.record.model import RecordFile
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
@@ -140,26 +139,13 @@ def reply(
 
 
 def repeated(units: Units, new: NewUnit, kind: Kind) -> UnitFile | None:
-    # A create that repeats a unit in every field is the same write again, after a lost reply or to write a
-    # links file the unit lacks; one that matches only its title is refused by the title check.
+    # A create that repeats a unit in every field is the same write again, after a lost reply; one that
+    # matches only its title is refused by the title check.
     wanted = new.model_dump(exclude_none=True)
     for unit in units.sound.values():
         if unit.kind is kind and unit.model_dump(exclude={"id"}, exclude_none=True) == wanted:
             return unit
     return None
-
-
-def has_links(record: RecordFile, kind: Kind) -> bool:
-    # A system's unit gets one only when it is linked (links:D042).
-    return kind in LINKED_KINDS and SYSTEM not in record.types
-
-
-def write_links(folder: Path, record: RecordFile, number: str) -> bool:
-    # Returns whether it wrote one.
-    if not has_links(record, Kind(number[0])) or links.links_file(folder, number).exists():
-        return False
-    links.write_planned(folder, number)
-    return True
 
 
 def create(args: list[str]) -> dict[str, object] | Partial:
@@ -179,23 +165,15 @@ def create(args: list[str]) -> dict[str, object] | Partial:
             outline = outlines.read_outline(folder, record.types)
             same = repeated(units, new, kind)
             if same is not None:
-                wrote = (
-                    "its missing links file was written"
-                    if write_links(folder, record, same.number)
-                    else ("nothing was written")
-                )
-                return reply(folder, same, units, outline, f"{same.number} was there already, and {wrote}.")
+                return reply(folder, same, units, outline, f"{same.number} was there already, and nothing was written.")
             check_of(folder, units.numbers, new, None)
             check_links(root, folder, units.numbers, new, None)
             check_place(folder, record, outline, new, None)
             check_title(folder, units.titles(), new, kind, None)
-            if has_links(record, kind):
-                links.make_folder(folder)
             # Taken only once every check passed, so a refused unit uses up no number.
             number = f"{kind.value}{records.take_number(folder, record, kind):03}"
             unit = UnitFile(id=unit_id(number, FIRST_REVISION), **new.model_dump())
             store.write_unit(folder, unit)
-            write_links(folder, record, number)
     return reply(folder, unit, units, outline, f"{number} was created.")
 
 

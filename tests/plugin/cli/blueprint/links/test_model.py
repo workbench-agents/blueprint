@@ -1,31 +1,13 @@
 import pytest
 from pydantic import ValidationError
 
-from blueprint.links.model import PLANNED, LinksFile, Place, UnitState
+from blueprint.links.model import LinksFile, Place, UnitState
 
 FINGERPRINT = "0123456789abcdef"
 
 
 def place(file: str, start: int, end: int, name: str | None = None) -> Place:
     return Place(file=file, start=start, end=end, name=name, fingerprint=FINGERPRINT)
-
-
-def test_a_planned_links_file_has_every_field_with_its_lists_empty_and_no_wording():
-    assert PLANNED.stored() == {"state": "planned", "wording": None, "anchors": [], "proofs": [], "references": {}}
-
-
-@pytest.mark.parametrize(
-    "fields",
-    [
-        {"wording": FINGERPRINT},
-        {"anchors": [place("a.py", 1, 2)]},
-        {"proofs": [place("a.py", 1, 2)]},
-        {"references": {"auth:D003": FINGERPRINT}},
-    ],
-)
-def test_a_planned_unit_has_nothing_linked(fields):
-    with pytest.raises(ValidationError, match="a planned unit has no wording"):
-        LinksFile.model_validate(PLANNED.model_dump() | fields)
 
 
 def test_a_place_ends_at_or_after_its_start():
@@ -69,9 +51,10 @@ def linked(state: str, **fields: object) -> dict[str, object]:
 @pytest.mark.parametrize(
     ("fields", "problem"),
     [
-        (linked("implemented", wording=None), "has a wording and at least one anchor"),
-        (linked("implemented", anchors=[]), "has a wording and at least one anchor"),
-        (linked("verified", anchors=[]), "has a wording and at least one anchor"),
+        (linked("planned"), "a planned unit has no links file"),
+        (linked("implemented", wording=None), "should be a valid string"),
+        (linked("implemented", anchors=[]), "has at least one anchor"),
+        (linked("verified", anchors=[]), "has at least one anchor"),
         (linked("verified", proofs=[]), "a verified unit has at least one proof"),
         (linked("implemented", references={"auth:D003": "D003.02"}), "should match pattern"),
     ],

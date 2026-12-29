@@ -1,7 +1,7 @@
 {
   "id": "D001.01",
-  "title": "Each decision and constraint of a component has its own links file",
-  "statement": "A unit's file holds only the design. Each decision and constraint of a component record has a links file of its own, owned by the CLI, which holds everything about its implementation. The CLI joins the two when a combined view is asked for.",
+  "title": "Each linked decision or constraint has its own links file",
+  "statement": "A unit's file holds only the design. Each decision and constraint that is linked has a links file of its own, owned by the CLI, which holds everything about its implementation. The CLI joins the two when a combined view is asked for.",
   "why": "A unit file then changes only when the design changes, so renaming a function demands no new revision; a diff shows whether a pull request changed the design or moved the code; and an implementer given the units sees what must be true, not how it was done before.",
   "topic": "data"
 }

@@ -1,25 +1,25 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "1d4f13abc6e6954a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 55,
-      "end": 69,
+      "start": 49,
+      "end": 60,
       "name": "of_units: unit_states counts decisions and constraints planned, implemented and verified",
-      "fingerprint": "c146bd63b5a6ae2b"
+      "fingerprint": "4511006cc4d19b56"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 150,
-      "end": 151,
+      "start": 152,
+      "end": 153,
       "name": "show: with --unit: --unit leaves both out",
       "fingerprint": "b93d3080b7434a85"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 153,
-      "end": 156,
+      "start": 155,
+      "end": 158,
       "name": "show: the state: for a whole record, record carries state and unit_states",
       "fingerprint": "c855242f2b0a96b2"
     },
@@ -33,28 +33,28 @@
     {
       "file": "plugin/cli/blueprint/record/state.py",
       "start": 32,
-      "end": 35,
+      "end": 36,
       "name": "unit_states: unit_states counts decisions and constraints planned, implemented and verified",
-      "fingerprint": "63f9cd7168ba6311"
+      "fingerprint": "3c154214f32536bd"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 44,
-      "end": 56,
+      "start": 45,
+      "end": 57,
       "name": "state_of: a system's state comes from those of the components beneath it; state_of: a system's counts are its components' summed",
       "fingerprint": "8fac67760dfd06b9"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 59,
-      "end": 65,
+      "start": 60,
+      "end": 66,
       "name": "computed: state is planned, partly_built or built",
       "fingerprint": "03add1c5c1bee511"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 68,
-      "end": 73,
+      "start": 69,
+      "end": 74,
       "name": "combined: a system's state comes from those of the components beneath it",
       "fingerprint": "091a4f6ccfa0c824"
     }
@@ -62,8 +62,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 23,
-      "end": 39,
+      "start": 25,
+      "end": 41,
       "name": "test_a_created_record_is_returned_by_show: for a whole record, record carries state and unit_states",
       "fingerprint": "b72aa4cb8f49e452"
     },

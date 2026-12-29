@@ -11,24 +11,24 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 260,
-      "end": 271,
+      "start": 241,
+      "end": 256,
       "name": "record_issues: a faulty record file",
-      "fingerprint": "6fb37fa225d1d9a0"
+      "fingerprint": "a838ded9dba5fd5c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 104,
-      "end": 126,
+      "start": 105,
+      "end": 127,
       "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked",
-      "fingerprint": "9e75e5357b16f3a7"
+      "fingerprint": "273cfb19c96733e8"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 294,
-      "end": 302,
+      "start": 295,
+      "end": 303,
       "name": "test_a_faulty_outline_is_an_issue_and_hides_places_and_coverage",
       "fingerprint": "f331f1d3abe88101"
     }

@@ -31,7 +31,8 @@ def judge(cli, *units: dict, approved: tuple[str, ...] = ()) -> dict:
 
 
 def state(repo: Path, unit: str) -> str:
-    return json.loads(links_file(repo, unit).read_text())["state"]
+    path = links_file(repo, unit)
+    return json.loads(path.read_text())["state"] if path.exists() else "planned"
 
 
 def test_schema_returns_the_form_and_what_each_word_means(cli):

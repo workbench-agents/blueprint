@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 120,
-      "end": 132,
+      "start": 117,
+      "end": 129,
       "name": "check_title",
       "fingerprint": "d7d4a5b18a29a1bb"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 144,
-      "end": 151,
+      "start": 141,
+      "end": 148,
       "name": "repeated",
-      "fingerprint": "aaa402ed78c3a7ad"
+      "fingerprint": "5c487e18ec0a817b"
     }
   ],
   "proofs": [
@@ -27,22 +27,22 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 127,
-      "end": 135,
+      "start": 106,
+      "end": 114,
       "name": "test_the_same_title_with_another_text_is_a_conflict_that_names_the_unit",
       "fingerprint": "45f941da6daaa55a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 138,
-      "end": 142,
+      "start": 117,
+      "end": 121,
       "name": "test_another_unit_with_the_same_title_is_a_conflict_even_if_the_rest_differs",
       "fingerprint": "117ad520b2145bc0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 145,
-      "end": 148,
+      "start": 124,
+      "end": 127,
       "name": "test_units_of_different_kinds_may_share_a_title",
       "fingerprint": "a8e6d4384feb017f"
     }

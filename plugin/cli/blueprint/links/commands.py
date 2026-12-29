@@ -6,7 +6,7 @@ from pathlib import Path
 from blueprint.links import history
 from blueprint.links import store as links
 from blueprint.links.impact import HighImpact, impact, level
-from blueprint.links.model import LinksFile, Place, UnitState
+from blueprint.links.model import LinksFile, Place
 from blueprint.links.stale import Elsewhere, Kind, PlaceState, Reason, checked
 from blueprint.record import state as states
 from blueprint.record.faults import repair_hints
@@ -100,23 +100,17 @@ def report(root: Path) -> Report:
                     "repair": repair.value,
                 }
             system = states.is_system(folder)
-            sound, broken = links.of_units(folder, links.kept_for(folder, numbers, system))
+            sound, broken = links.of_units(folder, numbers)
+            planned += [f"{short_name}:{number}" for number in links.planned(numbers, sound, system=system)]
             for number, problem in broken.items():
                 faulty_links[f"{short_name}:{number}"] = {
                     "file": links.links_file(folder, number).relative_to(root).as_posix(),
                     "problems": problem.problems,
                 }
-                # Counted as planned, as the record's state counts it, and not checked.
-                if not system:
-                    planned.append(f"{short_name}:{number}")
             for number, unit_links in sound.items():
-                if unit_links.state is UnitState.PLANNED:
-                    if not system:
-                        planned.append(f"{short_name}:{number}")
-                else:
-                    path = links.links_file(folder, number).relative_to(root).as_posix()
-                    linked[f"{short_name}:{number}"] = (unit_links, path)
-                    cites[f"{short_name}:{number}"] = citations.in_file(unit_file(folder, number), short_name)
+                path = links.links_file(folder, number).relative_to(root).as_posix()
+                linked[f"{short_name}:{number}"] = (unit_links, path)
+                cites[f"{short_name}:{number}"] = citations.in_file(unit_file(folder, number), short_name)
         changes = cache(lambda base: history.changes(root, base))
         stale: list[dict[str, object]] = []
         dirty = cache(lambda: history.dirty(root))
