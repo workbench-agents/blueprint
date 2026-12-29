@@ -1,31 +1,25 @@
-import json
 import re
 from pathlib import Path
 
 from blueprint.links import store as links
-from blueprint.links.model import LINKS_FOLDER
-from blueprint.record.model import SHORT_NAME_PATTERN
+from blueprint.links.model import LINKS_FOLDER, REFERENCE_PATTERN, LinksFile
 from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.tree import store as tree
 from blueprint.tree.store import RECORDS_FOLDER
 from blueprint.unit.citations import in_file
-from blueprint.unit.model import NUMBER_PATTERN
 from blueprint.unit.store import unit_file, unit_numbers
 
-
-REFERENCE = re.compile(rf"(?<![a-z0-9-]){SHORT_NAME_PATTERN.strip('^$')}:{NUMBER_PATTERN}(?![0-9])")
+REFERENCE = re.compile(rf"(?<![a-z0-9-]){REFERENCE_PATTERN.strip('^$')}(?![0-9])")
 
 
 def referenced(path: Path) -> set[str]:
     # The units a links file refers to: the keys of its references. Its other texts, such as the name of a place, may
-    # mention a unit without relying on it. A file too damaged to have references is read as text.
-    text = path.read_text(encoding="utf-8", errors="replace")
-    try:
-        held = json.loads(text)["references"].keys()
-    except (ValueError, RecursionError, TypeError, KeyError, AttributeError):
-        return set(REFERENCE.findall(text))
-    return set(held)
+    # mention a unit without relying on it. A damaged file is read as text, so nothing it refers to is missed.
+    held = links.read_links(path)
+    if isinstance(held, LinksFile):
+        return set(held.references)
+    return set(REFERENCE.findall(path.read_text(encoding="utf-8", errors="replace")))
 
 
 def references_to(

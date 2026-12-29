@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "start": 17,
-      "end": 64,
+      "start": 13,
+      "end": 58,
       "name": "references_to, referred_to",
-      "fingerprint": "5d950780225882a1"
+      "fingerprint": "fc3c32174c8a7b08"
     },
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "start": 90,
-      "end": 93,
+      "start": 84,
+      "end": 87,
       "name": "remove: references",
       "fingerprint": "03d6257eff3297b2"
     }

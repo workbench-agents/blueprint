@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "start": 17,
-      "end": 51,
+      "start": 13,
+      "end": 45,
       "name": "references_to",
-      "fingerprint": "104fff15aada37b6"
+      "fingerprint": "8c9597a1b005d460"
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
@@ -55,15 +55,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 625,
-      "end": 630,
+      "start": 633,
+      "end": 638,
       "name": "test_a_reference_from_a_unit_removed_with_it_does_not_count",
       "fingerprint": "01d25f8470a7f20a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 662,
-      "end": 670,
+      "start": 670,
+      "end": 678,
       "name": "test_remove_refuses_a_unit_another_record_names",
       "fingerprint": "6c47170610987a81"
     }
