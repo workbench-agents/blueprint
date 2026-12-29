@@ -68,12 +68,12 @@ def test_under_has_to_be_a_short_name(repo, cli):
     assert not any((repo / "blueprint").rglob("cli"))
 
 
-@pytest.mark.parametrize(("text", "error"), [("{", "invalid_input"), ('{"schema_version": 2}', "environment")])
-def test_a_record_under_one_whose_file_cannot_be_used_is_not_created(repo, cli, text, error):
+@pytest.mark.parametrize("text", ["{", '{"schema_version": 2}'])
+def test_a_record_under_one_whose_file_cannot_be_used_is_not_created(repo, cli, text):
     cli("tree", "init", stdin=SYSTEM)
     record_file(repo, "blueprint").write_text(text)
     code, reply = cli(*UNDER, stdin=CLI_RECORD)
-    assert (code, reply["error"]) == (1, error)
+    assert (code, reply["error"]) == (1, "invalid_input")
     assert not (repo / "blueprint" / "blueprint" / "cli").exists()
 
 
@@ -180,15 +180,6 @@ def test_a_record_file_is_utf8_without_a_byte_order_mark(repo, cli, encoded):
     code, reply = cli("record", "show", "auth")
     assert (code, reply["error"]) == (1, "invalid_input")
     assert "is not valid JSON" in reply["message"]
-
-
-def test_a_record_from_a_newer_blueprint_asks_for_an_update(repo, cli):
-    cli("tree", "init", stdin=AUTH)
-    edit_record(repo, schema_version=2, something_new=True)
-    code, reply = cli("record", "show", "auth")
-    assert code == 1
-    assert reply["error"] == "environment"
-    assert "update" in reply["hint"]
 
 
 def test_a_counter_at_or_below_an_existing_unit_is_a_conflict(repo, cli):

@@ -38,7 +38,7 @@ def unit_states(folder: Path) -> list[UnitState]:
 
 def is_system(folder: Path) -> bool:
     # A record whose file cannot be read is counted as a component: validate reports the file.
-    record = store.read_record(folder, newer_refused=False)
+    record = store.read_record(folder)
     return isinstance(record, RecordFile) and SYSTEM in record.types
 
 

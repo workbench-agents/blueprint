@@ -1,22 +1,22 @@
 {
   "state": "implemented",
-  "wording": "af13dc11124c708a",
+  "wording": "7c2d00ca77f26863",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "start": 24,
-      "end": 34,
+      "end": 33,
       "name": "IssueKind",
-      "fingerprint": "b52b80ed3aca4f50"
+      "fingerprint": "6c4e9a19b40d865a"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "start": 46,
-      "end": 58,
+      "end": 57,
       "name": "test_the_kinds_of_issue_are_the_fixed_list",
-      "fingerprint": "318d42dc99175300"
+      "fingerprint": "7ba83e8e32c0ab81"
     }
   ],
   "references": {}

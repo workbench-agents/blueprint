@@ -18,8 +18,7 @@ class Release(BaseModel):
 
 
 # The section in the one form the launcher's shell (plugin/lib/pin.sh) reads: the header on a line of its own, then the
-# version line. Neither knows TOML, so a header inside a string misleads both; what is read here is only trusted when
-# tomllib reads the same.
+# version line. What is read here is only trusted when tomllib reads the same.
 WRITTEN = re.compile(
     r"^[ \t]*\[blueprint\](?:[ \t][^\n]*)?\r?\n"
     r"(?:(?![ \t]*\[|version = \"[0-9]+\.[0-9]+\.[0-9]+\")[^\n]*\n)*"
@@ -66,15 +65,9 @@ def read(path: Path) -> str | None:
             f"{path} is not valid TOML: {error}.",
             "Tell the user: that file, which the workbench's tools share, has to be corrected by hand.",
         ) from None
-    written = WRITTEN.search(text)
     if SECTION not in data:
-        if written is None:
-            return None
-        raise RefusalError(
-            ErrorCode.ENVIRONMENT,
-            f"{path} pins no Blueprint release, but the launcher takes a line inside a string for [{SECTION}].",
-            f"Tell the user: that string has to change, so that no line of it is [{SECTION}].",
-        )
+        return None
+    written = WRITTEN.search(text)
     try:
         version = Release.model_validate(data[SECTION]).version
     except ValidationError:

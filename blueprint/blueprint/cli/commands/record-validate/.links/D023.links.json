@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "start": 90,
-      "end": 94,
+      "start": 61,
+      "end": 65,
       "name": "folder_issues: a folder with no record file",
-      "fingerprint": "4f0ed7e128a4c032"
+      "fingerprint": "9ac77a355df9eddf"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "start": 145,
-      "end": 146,
+      "start": 114,
+      "end": 115,
       "name": "structure_issues: no record",
       "fingerprint": "a3133cb8680ebfc8"
     }

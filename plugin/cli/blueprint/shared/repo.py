@@ -1,6 +1,7 @@
 import fcntl
 import json
 import os
+import shlex
 import shutil
 import subprocess
 from collections.abc import Collection, Generator
@@ -109,20 +110,19 @@ def uncommitted(root: Path, paths: list[Path]) -> list[str]:
     return found
 
 
-def discard(records: Path, paths: list[Path]) -> None:
-    # All or nothing: each path is moved into one hidden folder of the records folder first, and moved back if any move
-    # fails; only then is that folder deleted. The tree walk skips a dot-folder, so a leftover is not read as a record.
-    holding = records / f".removing-{os.getpid()}"
-    holding.mkdir()
-    moved: list[tuple[Path, Path]] = []
+def discard(paths: list[Path]) -> None:
+    # The caller made sure that git holds the files, so when a delete fails, git brings back the ones already gone.
     try:
-        for index, path in enumerate(paths):
-            target = holding / f"{index}-{path.name}"
-            path.rename(target)
-            moved.append((path, target))
-    except OSError:
-        for path, target in reversed(moved):
-            target.rename(path)
-        holding.rmdir()
-        raise
-    shutil.rmtree(holding, ignore_errors=True)
+        for path in paths:
+            if path.is_dir():
+                shutil.rmtree(path)
+            else:
+                path.unlink()
+    except OSError as error:
+        named = " ".join(shlex.quote(str(path)) for path in paths)
+        raise RefusalError(
+            ErrorCode.ENVIRONMENT,
+            f"The removal stopped halfway: {error.strerror}: {error.filename}. Some of the files may be gone.",
+            f"Bring them back with `git restore {named}`, tell the user what "
+            "could not be deleted, and remove again once that is fixed.",
+        ) from None

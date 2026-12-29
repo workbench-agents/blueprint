@@ -1,4 +1,3 @@
-import json
 import shutil
 from pathlib import Path
 
@@ -18,10 +17,14 @@ def test_a_file_that_is_no_part_of_the_record_is_a_structure_issue(repo, auth, c
     for name in ("notes.json", "D1.json", "D0001.json", "README.md"):
         (folder / name).write_text("{}")
     (folder / "d001.json").write_text("{}")
+    (folder / "loop").symlink_to(repo / "blueprint", target_is_directory=True)
     found = issues(cli)
-    assert kinds(found) == ["file_name", *["structure"] * 4]
-    assert list(structure(found)) == ["D0001.json", "D1.json", "README.md", "notes.json"]
+    assert kinds(found) == ["structure"] * 6
+    assert list(structure(found)) == ["D0001.json", "D1.json", "README.md", "d001.json", "loop", "notes.json"]
     assert "outline.json, its unit files, its .links folder and the folders of its records" in found[1]["problem"]
+    assert found[1]["fix"].startswith(
+        "When it is one of these under a wrong name, such as another case, tell the user to"
+    )
     assert "move it out of blueprint/ or remove it" in found[1]["fix"]
 
 
@@ -70,26 +73,6 @@ def test_a_folder_record_create_has_not_written_into_yet_is_reported_until_the_w
     assert list(structure(seen["issues"])) == ["auth"]
     assert "holds no record.json" in seen["issues"][0]["problem"]
     assert validated(cli, "blueprint")["issues"] == []
-
-
-def test_a_linked_folder_is_a_structure_issue(repo, auth, cli):
-    (repo / "blueprint" / "auth" / "loop").symlink_to(repo / "blueprint", target_is_directory=True)
-    found = issues(cli)
-    assert list(structure(found)) == ["loop"]
-    assert "does not follow links" in found[0]["problem"]
-
-
-def test_a_dot_folder_that_holds_a_record_file_is_a_structure_issue(repo, auth, cli):
-    hidden = repo / "blueprint" / "auth" / ".billing"
-    hidden.mkdir()
-    shutil.copy(record_file(repo), hidden / "record.json")
-    shutil.copytree(hidden, repo / "blueprint" / ".billing")
-    found = issues(cli)
-    assert kinds(found) == ["structure", "structure"]
-    assert found[0]["file"] == ".billing"
-    assert "starts with a dot" in found[0]["problem"]
-    assert "file" not in found[1]
-    assert str(repo / "blueprint" / ".billing") in found[1]["problem"]
 
 
 def test_a_record_that_holds_records_and_is_no_system_is_a_structure_issue(repo, auth, cli):
@@ -151,14 +134,3 @@ def test_structure_issues_come_last_in_a_records_list(repo, auth, cli):
     add_unit(repo, "D001", title="")
     (repo / "blueprint" / "auth" / "notes.md").write_text("")
     assert kinds(issues(cli)) == ["counter", "unit_file", "structure"]
-
-
-def test_a_record_from_a_newer_blueprint_refuses_only_its_own_validation(repo, cli):
-    cli("tree", "init", stdin=SYSTEM)
-    cli("record", "create", "--under", "blueprint", stdin=SYSTEM | {"short_name": "billing"})
-    cli("record", "create", "--under", "billing", stdin=AUTH)
-    billing = repo / "blueprint" / "blueprint" / "billing" / "record.json"
-    billing.write_text(json.dumps(json.loads(billing.read_text()) | {"schema_version": 99}))
-    assert validated(cli, "auth")["valid"] is True
-    code, refused = cli("record", "validate", "billing")
-    assert (code, refused["error"]) == (1, "environment")

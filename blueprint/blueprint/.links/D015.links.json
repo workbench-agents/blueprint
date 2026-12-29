@@ -11,17 +11,17 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 64,
-      "end": 70,
+      "start": 63,
+      "end": 69,
       "name": "refuses what git does not hold: how a decision changed is read from git",
       "fingerprint": "4fbf045cf77698d6"
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 71,
-      "end": 71,
+      "start": 70,
+      "end": 70,
       "name": "deletes the files: a replaced unit is deleted from the record",
-      "fingerprint": "34e07d8b8491822b"
+      "fingerprint": "213e00812fc45e3c"
     }
   ],
   "proofs": [
