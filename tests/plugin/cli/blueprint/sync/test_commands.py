@@ -185,7 +185,7 @@ def test_a_file_that_cannot_be_read_leaves_a_stale_unit_to_the_user_and_makes_th
     unit_file(linked, "R001").write_text("not json")
     reply = judge(cli, judged("auth:D001"), judged("auth:D002"))
     assert (reply["status"], set(reply["faulty"])) == ("partial", {"auth:R001"})
-    assert [unit["action"] for unit in reply["units"]] == ["ask", "linked"]
+    assert [(unit["action"], unit["written"]) for unit in reply["units"]] == [("ask", False), ("linked", True)]
 
 
 def test_a_unit_whose_links_file_cannot_be_read_is_not_taken_for_one_never_linked(linked, cli):

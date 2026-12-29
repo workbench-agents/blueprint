@@ -1,0 +1,15 @@
+{
+  "state": "implemented",
+  "wording": "bb145211f5cc5d8d",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/index.py",
+      "start": 12,
+      "end": 15,
+      "name": "every command, by its noun: what each acts on",
+      "fingerprint": "1282edf21a460f56"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

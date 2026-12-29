@@ -1,7 +1,7 @@
 {
   "id": "D010.01",
-  "title": "On a write, partial means written",
-  "statement": "A write that did not happen is always `failed`, so `partial` on a write means written. A write that repairs the last faulty file answers `ok`.",
-  "why": "An agent that reads `partial` after a write must not send the write a second time.",
+  "title": "A partial reply to a write is not a write that failed",
+  "statement": "A write that was refused is always `failed`. `partial` on a write says that each thing sent was written, was there already or waits for the user's word, and the reply says which. A write that repairs the last faulty file answers `ok`.",
+  "why": "An agent that reads `partial` after a write must not take it for a failure and send the write a second time.",
   "topic": "conventions"
 }
