@@ -1,0 +1,8 @@
+{
+  "id": "D005.01",
+  "title": "A place is named by an id, never by its lines",
+  "statement": "`verify show` numbers the anchors A1, A2 and the proofs P1, P2, and a judgement names them so, each proof with the change that would make it fail.",
+  "why": "Copying line numbers was a main cost and a source of slips in the trials of sync (#321), and the verifier judges only places that are there. The change named is what shows that the test was followed. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}

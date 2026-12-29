@@ -3,11 +3,67 @@
   "wording": "bb145211f5cc5d8d",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/cli/index.py",
-      "start": 12,
-      "end": 15,
-      "name": "every command, by its noun: what each acts on",
-      "fingerprint": "1282edf21a460f56"
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 248,
+      "end": 256,
+      "name": "links COMMANDS: A command reads or writes the tree, a record, a unit with its links, an outline or the pin, or reports what can be done or sent",
+      "fingerprint": "4f959cff2e75f8ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "start": 126,
+      "end": 134,
+      "name": "outline COMMANDS: A command reads or writes the tree, a record, a unit with its links, an outline or the pin, or reports what can be done or sent",
+      "fingerprint": "ee6dc01dea488fd7"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 234,
+      "end": 266,
+      "name": "record COMMANDS: A command reads or writes the tree, a record, a unit with its links, an outline or the pin, or reports what can be done or sent",
+      "fingerprint": "eb3ad804657fc520"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
+      "start": 31,
+      "end": 38,
+      "name": "repo COMMANDS: A command reads or writes the tree, a record, a unit with its links, an outline or the pin, or reports what can be done or sent",
+      "fingerprint": "5151ade6c87b908e"
+    },
+    {
+      "file": "plugin/cli/blueprint/status/commands.py",
+      "start": 36,
+      "end": 36,
+      "name": "status COMMANDS: A command reads or writes the tree, a record, a unit with its links, an outline or the pin, or reports what can be done or sent",
+      "fingerprint": "ed7e0dd60d8a6d42"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 171,
+      "end": 184,
+      "name": "sync COMMANDS: A command reads or writes the tree, a record, a unit with its links, an outline or the pin, or reports what can be done or sent",
+      "fingerprint": "21ec2db57061ff41"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/commands.py",
+      "start": 15,
+      "end": 22,
+      "name": "tree COMMANDS: A command reads or writes the tree, a record, a unit with its links, an outline or the pin, or reports what can be done or sent",
+      "fingerprint": "5b127ca669f50ce4"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 275,
+      "end": 296,
+      "name": "unit COMMANDS: A command reads or writes the tree, a record, a unit with its links, an outline or the pin, or reports what can be done or sent",
+      "fingerprint": "b3885caa62d9d27d"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 182,
+      "end": 202,
+      "name": "verify COMMANDS: A command reads or writes the tree, a record, a unit with its links, an outline or the pin, or reports what can be done or sent",
+      "fingerprint": "80fb99667d5505e8"
     }
   ],
   "proofs": [],

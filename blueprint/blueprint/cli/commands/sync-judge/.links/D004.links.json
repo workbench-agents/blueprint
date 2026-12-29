@@ -4,36 +4,43 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 136,
-      "end": 145,
-      "name": "shown: each unit's verdict, action, confidence, impact and whether its links were written",
-      "fingerprint": "12aa4e6946704587"
+      "start": 107,
+      "end": 113,
+      "name": "shown: each unit's verdict, action, impact and whether its links were written",
+      "fingerprint": "b20d1f52a1c331d7"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 143,
-      "end": 144,
-      "name": "not_proven and not_anchored: the claims with no proof and those with no anchor",
+      "start": 111,
+      "end": 111,
+      "name": "shown: each unit's confidence",
+      "fingerprint": "24c324f08771f1be"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 114,
+      "end": 115,
+      "name": "shown: not_proven and not_anchored: the claims with no proof and those with no anchor",
       "fingerprint": "403bfb055dd38f4f"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 146,
-      "end": 154,
-      "name": "unmet and proposal: the claims that differ or are not built, and the proposal",
+      "start": 117,
+      "end": 125,
+      "name": "shown: unmet and proposal: the claims that differ or are not built, and the proposal",
       "fingerprint": "16aabd7af5239228"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 166,
-      "end": 174,
-      "name": "table: table is the report's",
-      "fingerprint": "a03a391ef05561da"
+      "start": 132,
+      "end": 140,
+      "name": "report_table: table is the report's",
+      "fingerprint": "e549e5174a436e9e"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 177,
-      "end": 181,
+      "start": 143,
+      "end": 147,
       "name": "to_decide: to_decide names the units that wait, the most serious first",
       "fingerprint": "ba65db2bf9d52ffb"
     }
@@ -43,42 +50,42 @@
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "start": 52,
       "end": 58,
-      "name": "each unit's verdict, action, confidence, impact and whether its links were written",
+      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: each unit's verdict, action, impact and whether its links were written",
       "fingerprint": "8412752cbc89d918"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 61,
-      "end": 66,
-      "name": "the claims with no proof and those with no anchor",
-      "fingerprint": "9160de1cea514137"
+      "start": 68,
+      "end": 74,
+      "name": "test_each_claim_with_no_proof_or_no_anchor_is_named: the claims with no proof and those with no anchor",
+      "fingerprint": "bfdb956925ff108e"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 83,
-      "end": 90,
-      "name": "the claims that differ or are not built, and the proposal",
+      "start": 91,
+      "end": 98,
+      "name": "test_a_unit_to_revise_keeps_its_proposal_and_what_showed_it_was_meant: the claims that differ or are not built, and the proposal",
       "fingerprint": "ec663133b4d0d86c"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 115,
-      "end": 125,
-      "name": "each unit's verdict, action, confidence, impact and whether its links were written",
+      "start": 123,
+      "end": 133,
+      "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: each unit's verdict, action, impact and whether its links were written",
       "fingerprint": "3c20d94bbc514230"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 196,
-      "end": 208,
-      "name": "to_decide names the units that wait, the most serious first",
+      "start": 204,
+      "end": 216,
+      "name": "test_the_units_that_wait_are_named_with_the_most_serious_first: to_decide names the units that wait, the most serious first",
       "fingerprint": "63a0d4eaf5aff6b8"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 272,
-      "end": 280,
-      "name": "table is the report's",
+      "start": 280,
+      "end": 288,
+      "name": "test_the_table_has_a_row_for_each_unit: table is the report's",
       "fingerprint": "769dea6c6d053acc"
     }
   ],

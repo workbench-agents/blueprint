@@ -1,91 +1,91 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "18230c6d0eaae7c7",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 52,
-      "end": 60,
-      "name": "or when its code only moved",
+      "start": 47,
+      "end": 55,
+      "name": "only_moved: or when its code only moved",
       "fingerprint": "f9923e6107f69dbf"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 63,
-      "end": 77,
-      "name": "action_of: a linked unit in step, stale or not, is linked again alone when highly sure and of low impact; action_of: or when its code only moved; action_of: it asks the user first otherwise; action_of: one never linked is linked without asking, unless the agent could not tell",
-      "fingerprint": "fef5a3ba76771f27"
+      "start": 66,
+      "end": 67,
+      "name": "action_of: one never linked is linked without asking, unless the agent could not tell",
+      "fingerprint": "512bfc120356b804"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 68,
+      "end": 72,
+      "name": "action_of: a linked unit in step, stale or not, is linked again alone when highly sure and of low impact; action_of: or when its code only moved; action_of: it asks the user first otherwise",
+      "fingerprint": "63eb7e823998fef0"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
       "start": 43,
       "end": 43,
       "name": "it asks the user first otherwise",
-      "fingerprint": "a7d86c92d92d416f"
+      "fingerprint": "4dc3c2c49e7e516a"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 94,
-      "end": 99,
-      "name": "one never linked is linked without asking, unless the agent could not tell",
+      "start": 101,
+      "end": 106,
+      "name": "test_a_low_confidence_leaves_a_planned_unit_to_the_user: one never linked is linked without asking, unless the agent could not tell",
       "fingerprint": "623d76d8f8e04606"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 107,
-      "end": 113,
-      "name": "a linked unit in step, stale or not, is linked again alone when highly sure and of low impact",
+      "start": 114,
+      "end": 120,
+      "name": "test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: a linked unit in step, stale or not, is linked again alone when highly sure and of low impact",
       "fingerprint": "0ff30a86ea41e26c"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 116,
-      "end": 126,
-      "name": "it asks the user first otherwise",
+      "start": 123,
+      "end": 133,
+      "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: it asks the user first otherwise",
       "fingerprint": "3c20d94bbc514230"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 137,
-      "end": 141,
-      "name": "a linked unit in step, stale or not, is linked again alone when highly sure and of low impact",
-      "fingerprint": "5863d6195160f586"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "start": 144,
       "end": 148,
-      "name": "it asks the user first otherwise",
+      "name": "test_a_linked_unit_that_is_not_stale_is_linked_anew_only_when_the_agent_is_sure: a linked unit in step, stale or not, is linked again alone when highly sure and of low impact",
+      "fingerprint": "5863d6195160f586"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 151,
+      "end": 155,
+      "name": "test_a_linked_constraint_waits_for_the_user_and_one_never_linked_does_not: it asks the user first otherwise; test_a_linked_constraint_waits_for_the_user_and_one_never_linked_does_not: one never linked is linked without asking, unless the agent could not tell",
       "fingerprint": "7f92f2c1ce1c3aa5"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 163,
-      "end": 174,
-      "name": "or when its code only moved",
+      "start": 170,
+      "end": 181,
+      "name": "test_a_unit_is_linked_where_its_code_moved_whatever_depends_on_it: or when its code only moved",
       "fingerprint": "34a23fccd010dff8"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 177,
-      "end": 179,
-      "name": "it asks the user first otherwise",
+      "start": 184,
+      "end": 186,
+      "name": "test_a_moved_unit_waits_too_while_a_file_cannot_be_read: it asks the user first otherwise",
       "fingerprint": "23634cf07b78286a"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 182,
-      "end": 187,
-      "name": "it asks the user first otherwise",
-      "fingerprint": "53cf3ba81a35c693"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 191,
-      "end": 194,
-      "name": "it asks the user first otherwise",
+      "start": 198,
+      "end": 201,
+      "name": "test_a_unit_whose_links_file_cannot_be_read_is_not_taken_for_one_never_linked: it asks the user first otherwise",
       "fingerprint": "dbbeb0e7e68587c3"
     }
   ],

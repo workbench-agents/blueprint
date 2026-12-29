@@ -1,20 +1,20 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "8a5c4cb0aa5f246a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/model.py",
       "start": 19,
       "end": 60,
-      "name": "NewRecord, RecordFile",
+      "name": "NewRecord, RecordFile: record.json holds name, short name, schema version and types",
       "fingerprint": "da2454ca0c428e68"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
       "start": 44,
-      "end": 56,
-      "name": "state_of",
-      "fingerprint": "8fac67760dfd06b9"
+      "end": 65,
+      "name": "state_of, computed: its state is computed from its units",
+      "fingerprint": "5875ca4af4e193a2"
     }
   ],
   "proofs": [
@@ -22,15 +22,15 @@
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "start": 23,
       "end": 39,
-      "name": "test_a_created_record_is_returned_by_show",
+      "name": "test_a_created_record_is_returned_by_show: record.json holds name, short name, schema version and types; test_a_created_record_is_returned_by_show: its state is never stored",
       "fingerprint": "b72aa4cb8f49e452"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "start": 68,
       "end": 82,
-      "name": "test_the_state_follows_the_counts",
-      "fingerprint": "1f06f81eeb7d6830"
+      "name": "test_the_state_follows_the_counts: its state is computed from its units",
+      "fingerprint": "70056c2d4a79c54e"
     }
   ],
   "references": {}

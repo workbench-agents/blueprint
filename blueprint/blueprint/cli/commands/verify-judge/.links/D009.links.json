@@ -1,0 +1,72 @@
+{
+  "state": "verified",
+  "wording": "82a47853f5ccf438",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 90,
+      "end": 90,
+      "name": "brief: seen: verify show gives each unit a token seen",
+      "fingerprint": "bd892f90087f0b79"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 108,
+      "end": 129,
+      "name": "check: every fault of every unit is told at once",
+      "fingerprint": "e477814593c0adb3"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 116,
+      "end": 119,
+      "name": "check: seen: verify judge refuses the unit when seen differs",
+      "fingerprint": "c55db5f9e05b393a"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 140,
+      "end": 144,
+      "name": "judge: check before writing: and then nothing is recorded",
+      "fingerprint": "0913e89092316aba"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/seen.py",
+      "start": 34,
+      "end": 43,
+      "name": "Linked.seen: made from its wording, the cited units' and its code and tests",
+      "fingerprint": "e6b7e8190e936924"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 222,
+      "end": 229,
+      "name": "test_a_judgement_of_what_stood_there_before_is_refused: verify show gives each unit a token seen; test_a_judgement_of_what_stood_there_before_is_refused: verify judge refuses the unit when seen differs",
+      "fingerprint": "b8196cd50dffa0bc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 232,
+      "end": 249,
+      "name": "test_what_was_seen_changes_with_all_that_was_shown: made from its wording, the cited units' and its code and tests",
+      "fingerprint": "529b0b795c7818e3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 335,
+      "end": 337,
+      "name": "test_one_refused_unit_keeps_a_proven_one_from_being_recorded: and then nothing is recorded",
+      "fingerprint": "84038b31532d13f7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 346,
+      "end": 353,
+      "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: every fault of every unit is told at once",
+      "fingerprint": "0ba93cd24471e405"
+    }
+  ],
+  "references": {}
+}

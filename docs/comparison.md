@@ -7,7 +7,7 @@ Blueprint beside four well-known tools for spec-driven development, as their own
 | | Today | Planned |
 | --- | --- | --- |
 | **The record's format** | The CLI stores units and records, and refuses a unit that does not fit. It reports the topics a record has not covered. No model is involved. | No change |
-| **Code against the record** | The CLI keeps the links from each unit to its code and tests, and reports a unit stale when its code, a test, the unit itself or a unit it cites changes. The plugin names the stale units to Claude after each commit and push. Whether a unit still holds is judged with the skill sync. | A check that blocks a pull request with a stale unit, for a user's repository ([#64](https://github.com/workbench-agents/blueprint/issues/64)); this repo has one already. Sync judges each unit the check reports. Writing and verifying the code is left to the user's own workflow. |
+| **Code against the record** | The CLI keeps the links from each unit to its code and tests, and reports a unit stale when its code, a test, the unit itself or a unit it cites changes. The plugin names the stale units to Claude after each commit and push. Whether a unit still holds is judged with the skill sync, and whether its links are right with the skill verify. | A check that blocks a pull request with a stale unit, for a user's repository ([#64](https://github.com/workbench-agents/blueprint/issues/64)); this repo has one already. Sync judges each unit the check reports. Writing and testing the code is left to the user's own workflow. |
 | **Sync after a change** | The skill sync links the units not linked yet, judges each unit the CLI's check reports stale, links again what still holds, and raises the rest with the user. | A judge for the new wording of a unit, and revisions made without the user ([#58](https://github.com/workbench-agents/blueprint/issues/58)). |
 
 ### The four tools
@@ -35,7 +35,7 @@ None of the four, as their docs describe them, has in its core a sync that start
 
 - **One way to record a decision:** a unit of one of three kinds (decision, constraint, rejected approach), each with a why, within length limits, under a closed list of topics.
 - **Decisions only:** a record never describes how the code works, and holds only the current state; git holds the history.
-- **A fixed method for the spec, none for the code:** two skills, design and sync; how the code is written is left to the user's own workflow.
+- **A fixed method for the spec, none for the code:** three skills, design, sync and verify; how the code is written is left to the user's own workflow.
 - **A strict CLI:** it refuses a unit that does not fit, rather than storing it with a warning.
 - **Claude Code only,** on macOS and Linux.
 

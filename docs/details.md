@@ -28,13 +28,15 @@ A record is made of units: each decision, constraint or rejected approach is one
 | `blueprint unit revise` | A unit overwritten, its id kept. |
 | `blueprint unit link` | A unit tied to the lines of code and tests that carry it out, checked and fingerprinted. |
 | `blueprint sync judge` | Each judged unit with its verdict, linked when it is in step, and the table for the pull request. `blueprint sync schema` returns the form. |
+| `blueprint verify show` | The linked units no verifier has confirmed, or each unit of a record with the text of its code and tests. |
+| `blueprint verify judge` | Each judged link with its verdict, the proven units recorded as verified. `blueprint verify schema` returns the form. |
 | `blueprint links check` | Every unit whose code, tests or cited units changed since it was linked, why, and the commit to look from. |
 | `blueprint unit remove` | Units no longer wanted, deleted in one call. |
 | `blueprint record show` | A record, as JSON or as text. |
 | `blueprint record validate` | What is wrong, in one record or in all of them. |
 | `blueprint record remove` | A record no longer wanted, deleted; git keeps its history. |
 
-Input is JSON on standard input, and every reply is JSON. `blueprint status show` says what can be done now.
+Input is JSON on standard input, or for a judgement in a file named with `--from`, and every reply is JSON. `blueprint status show` says what can be done now.
 
 ## With caliper
 

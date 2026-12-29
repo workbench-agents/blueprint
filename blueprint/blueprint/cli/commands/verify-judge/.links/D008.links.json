@@ -1,0 +1,72 @@
+{
+  "state": "verified",
+  "wording": "5fdfb1c0d8c9d268",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 155,
+      "end": 159,
+      "name": "state_in: only a unit whose every claim code could carry is proven is recorded as verified",
+      "fingerprint": "08435a95cbb947ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 156,
+      "end": 156,
+      "name": "state_in: the state: any other verdict leaves it implemented, or makes it implemented again",
+      "fingerprint": "8d340372e90980f9"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 157,
+      "end": 159,
+      "name": "state_in: the links as they are now: recorded in its links file at the lines its places are at now",
+      "fingerprint": "d24e8adc7aa1ea77"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 129,
+      "end": 129,
+      "name": "verdict_of: unproven or verified: only a unit whose every claim code could carry is proven is recorded as verified",
+      "fingerprint": "7705aa6828a12274"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 107,
+      "end": 112,
+      "name": "test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing: only a unit whose every claim code could carry is proven is recorded as verified",
+      "fingerprint": "f3faf13ebe50de7e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 122,
+      "end": 129,
+      "name": "test_a_unit_with_a_claim_no_test_proves_stays_implemented: only a unit whose every claim code could carry is proven is recorded as verified; test_a_unit_with_a_claim_no_test_proves_stays_implemented: any other verdict leaves it implemented, or makes it implemented again",
+      "fingerprint": "64da43a1f7e1c22e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 153,
+      "end": 155,
+      "name": "test_a_claim_no_code_could_carry_does_not_hold_a_unit_back: only a unit whose every claim code could carry is proven is recorded as verified",
+      "fingerprint": "82688722745d4c97"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 158,
+      "end": 162,
+      "name": "test_a_verified_unit_judged_otherwise_is_implemented_again: any other verdict leaves it implemented, or makes it implemented again",
+      "fingerprint": "ff576b719f88d860"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 165,
+      "end": 171,
+      "name": "test_a_unit_verified_where_its_code_shifted_is_not_stale: recorded in its links file at the lines its places are at now",
+      "fingerprint": "6c89be4712afd513"
+    }
+  ],
+  "references": {}
+}

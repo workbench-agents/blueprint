@@ -28,7 +28,7 @@ Do this for a stale unit as for a planned one. Never just move the old ranges: t
 3. For each claim, find the test that would fail if it stopped being true, and name to yourself the break it would catch. A test that only looks for a word in a file, or replaces the very code with a stand-in, proves nothing. A claim with no such test has no proof: send none.
 4. When a claim differs, look for what says that it was meant. Silence says nothing. When two sources disagree, say so to the user.
 
-**When the code is text**, such as a skill, a prompt or a rule that ships: what an agent does holds only when some text tells it so. The anchor is the whole line or lines that say the claim, or the headings for a claim about the order of a text; one line may carry several units. Tests rarely prove such text, so do not hunt for proofs.
+**When the code is text**, such as a skill, a prompt or a rule that ships: what an agent does holds only when some text tells it so. The anchor is the whole line or lines that say the claim, or, for a claim about the order of a text and no other, its headings; one line may carry several units. Tests rarely prove such text, so do not hunt for proofs.
 
 **The places you send:**
 
@@ -40,15 +40,17 @@ New wording says what was decided, never how the code does it, and changes as li
 
 ## 3. Send the judgement
 
-Write the JSON to a temporary file, one or more units in it, and run `blueprint sync judge < /full/path/judgement.json`. The reply gives each unit its verdict, its impact and what happens next. Units in step are linked, unless the reply says that the user is asked first.
+Write the JSON to a temporary file, one or more units in it, and run `blueprint sync judge --from /full/path/judgement.json`. The reply gives each unit its verdict, its impact and what happens next. Units in step are linked, unless the reply says that the user is asked first.
 
 Did what you read settle something that no unit records, such as a new rule in the change, or break a unit you were not asked about? Name it to the user with its lines. Do not write a unit: only the user knows why it was decided.
+
+**Then have the links verified.** When units were linked, start the skill `blueprint:verify` with their names. It judges the links in a context of its own, without what you know of them: don't tell it what you think. Judge each unit in its `to_fix` again, with what it found, and send that. Do this once: what is still wrong after it goes in the report.
 
 ## 4. Report
 
 1. **What the user has to decide**, one item each, in the order of the reply's `to_decide`: a conflict, with what the unit says, what the code does and where, and both ways out; a unit to revise, with its new wording, and any rule or doc that still says the old thing; a unit not built, with what is missing; a unit in step that waits for their word, and why; the decisions no unit holds.
 2. **The table** of the reply. In a pull request, put it in the description.
-3. **The claims with no proof**, from the reply, and any old link that was wrong. Say whether you ran the proofs. Run them only in an environment that is already set up. Never break code to test a proof, unless in a copy with a throwaway home folder.
+3. **The claims with no proof**, from the verifier's report, or from the reply when it did not run, and any old link that was wrong. Say whether you ran the proofs. Run them only in an environment that is already set up. Never break code to test a proof, unless in a copy with a throwaway home folder.
 
 ## 5. Once the user decided
 

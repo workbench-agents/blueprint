@@ -34,3 +34,16 @@ def test_nothing_on_standard_input_is_refused_without_waiting(repo, capsys, monk
     reply = parse_reply(capsys.readouterr().out)
     assert reply["error"] == "invalid_input"
     assert "Nothing was sent" in reply["message"]
+
+
+@pytest.mark.parametrize(
+    ("content", "problem"),
+    [(None, "cannot be read"), (b" ", "is empty"), (b"{", "is not valid JSON"), (b"\xff\xfe", "is not UTF-8 text")],
+)
+def test_a_file_that_cannot_be_used_is_refused_and_named(repo, cli, tmp_path, content, problem):
+    file = tmp_path / "judgement.json"
+    if content is not None:
+        file.write_bytes(content)
+    code, reply = cli("verify", "judge", "--from", str(file))
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert f"{file} {problem}" in reply["message"]

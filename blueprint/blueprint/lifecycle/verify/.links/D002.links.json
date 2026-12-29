@@ -1,0 +1,45 @@
+{
+  "state": "implemented",
+  "wording": "7edda024bf567a5b",
+  "anchors": [
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 47,
+      "end": 47,
+      "name": "sync skill: judge each unit in to_fix again: that session judges it again with sync",
+      "fingerprint": "2cc48a706a4b353c"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 13,
+      "end": 13,
+      "name": "skill: change no file, link nothing, reword nothing: verify edits no code, no link and no wording; skill: the command records it: what it judged it records with verify judge alone",
+      "fingerprint": "1fe2acc9eac51ba0"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 39,
+      "end": 39,
+      "name": "skill: don't go looking for better anchors or tests: verify looks for no better anchor or test",
+      "fingerprint": "2fe6ae776711747c"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 43,
+      "end": 43,
+      "name": "skill: run verify judge: what it judged it records with verify judge alone",
+      "fingerprint": "b071a461d6793721"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 47,
+      "end": 49,
+      "name": "skill: report the units in to_fix to the session: a unit whose link or code is wrong is named to the session that asked",
+      "fingerprint": "471263f84a3f4c70"
+    }
+  ],
+  "proofs": [],
+  "references": {
+    "sync:D006": "18230c6d0eaae7c7"
+  }
+}

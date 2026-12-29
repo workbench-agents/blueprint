@@ -1,0 +1,46 @@
+{
+  "state": "implemented",
+  "wording": "ae1f5c262db722f0",
+  "anchors": [
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 19,
+      "end": 19,
+      "name": "skill: verify schema: the words of a judgement and what each means come from verify schema",
+      "fingerprint": "a7eb1d59f138de68"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 23,
+      "end": 39,
+      "name": "skill, section 2: the skill says how to judge",
+      "fingerprint": "c9a463ed6c866d32"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 43,
+      "end": 43,
+      "name": "skill: do what its hint says: what follows from them comes from the reply of verify judge",
+      "fingerprint": "b071a461d6793721"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 49,
+      "end": 51,
+      "name": "skill: to_fix and table of each reply: what follows from them comes from the reply of verify judge",
+      "fingerprint": "35f55977ecc5852e"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/skills/verify/test_skill.py",
+      "start": 25,
+      "end": 30,
+      "name": "test_the_skill_repeats_no_list_the_cli_holds: the words of a judgement and what each means come from verify schema",
+      "fingerprint": "0179242b4b144087"
+    }
+  ],
+  "references": {
+    "sync:D020": "5994dd9718046564"
+  }
+}

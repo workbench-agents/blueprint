@@ -1,63 +1,77 @@
 {
-  "state": "implemented",
-  "wording": "1ebad3d5c1161df4",
+  "state": "verified",
+  "wording": "83eb14661f104b64",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 91,
-      "end": 131,
-      "name": "together, folders_of, prepared: every fault of every unit is told at once",
-      "fingerprint": "86a74795791b1979"
+      "start": 86,
+      "end": 102,
+      "name": "prepared: when a unit cannot be linked as sent, every fault of every unit is told at once",
+      "fingerprint": "8af4b1d20e12c244"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 184,
-      "end": 196,
-      "name": "write: a failed write names the units linked before it",
-      "fingerprint": "adbb688ef7caf01f"
+      "start": 153,
+      "end": 153,
+      "name": "judge reads the judgement: the judgement of one or more units goes in one JSON object",
+      "fingerprint": "9af1720bc0d4401a"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 201,
-      "end": 201,
-      "name": "read on standard input: the judgement of one or more units goes in one JSON object on standard input",
-      "fingerprint": "2ef097b80d6d0b31"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 208,
-      "end": 213,
-      "name": "prepared before write: nothing is written when a unit cannot be linked as sent",
-      "fingerprint": "da7da6af99f1f40a"
+      "start": 160,
+      "end": 166,
+      "name": "judge: prepared before the write: and nothing is written",
+      "fingerprint": "747ecae74c7bea15"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "start": 163,
       "end": 169,
-      "name": "Judgements: the judgement of one or more units goes in one JSON object on standard input",
+      "name": "Judgements: the judgement of one or more units goes in one JSON object",
       "fingerprint": "613d4ce977f56cfd"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/batch.py",
+      "start": 13,
+      "end": 20,
+      "name": "together: when a unit cannot be linked as sent, every fault of every unit is told at once",
+      "fingerprint": "071016680a7efa9f"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/batch.py",
+      "start": 23,
+      "end": 34,
+      "name": "folders_of: when a unit cannot be linked as sent, every fault of every unit is told at once",
+      "fingerprint": "b012065f3455050c"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/batch.py",
+      "start": 37,
+      "end": 50,
+      "name": "write: when a write itself fails, the refusal names the units linked before it",
+      "fingerprint": "43bdd37c1ba29727"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 211,
-      "end": 215,
-      "name": "every fault of every unit is told at once",
+      "start": 219,
+      "end": 223,
+      "name": "test_every_record_that_is_not_there_is_named_at_once: when a unit cannot be linked as sent, every fault of every unit is told at once",
       "fingerprint": "2389bf0725ee9aca"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 218,
-      "end": 231,
-      "name": "a failed write names the units linked before it",
-      "fingerprint": "b248ea4952dbd865"
+      "start": 226,
+      "end": 239,
+      "name": "test_a_write_that_fails_names_the_units_linked_before_it: when a write itself fails, the refusal names the units linked before it",
+      "fingerprint": "dc5f3f6520b3a18b"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 241,
-      "end": 249,
-      "name": "the judgement of one or more units goes in one JSON object on standard input; every fault of every unit is told at once; nothing is written when a unit cannot be linked as sent",
+      "start": 249,
+      "end": 257,
+      "name": "test_every_faulty_judgement_is_told_at_once_and_nothing_is_written: the judgement of one or more units goes in one JSON object; test_every_faulty_judgement_is_told_at_once_and_nothing_is_written: when a unit cannot be linked as sent, every fault of every unit is told at once; test_every_faulty_judgement_is_told_at_once_and_nothing_is_written: and nothing is written",
       "fingerprint": "303fba056c6318de"
     }
   ],

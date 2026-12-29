@@ -5,5 +5,5 @@ from blueprint.record.state import RecordState
 
 @pytest.fixture
 def built(monkeypatch) -> None:
-    # No command marks a unit verified yet, so a record is built only by setting what its state comes to.
+    # A record is built once a verifier confirmed every unit; here only what its state comes to is set.
     monkeypatch.setattr("blueprint.record.state.computed", lambda counts: RecordState.BUILT)

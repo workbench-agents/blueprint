@@ -12,5 +12,9 @@ class DescribedEnum(StrEnum):
         return member
 
     @classmethod
+    def table(cls) -> dict[str, str]:
+        return {member.value: member.about for member in cls}
+
+    @classmethod
     def described(cls) -> str:
         return " ".join(f"{member.value}: {member.about}" for member in cls)

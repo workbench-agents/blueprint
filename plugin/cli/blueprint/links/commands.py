@@ -6,8 +6,8 @@ from pathlib import Path
 from blueprint.links import history
 from blueprint.links import store as links
 from blueprint.links.impact import HighImpact, impact, level
-from blueprint.links.model import LinksFile, UnitState
-from blueprint.links.stale import Elsewhere, PlaceState, Reason, checked
+from blueprint.links.model import LinksFile, Place, UnitState
+from blueprint.links.stale import Elsewhere, Kind, PlaceState, Reason, checked
 from blueprint.record import state as states
 from blueprint.record.faults import repair_hints
 from blueprint.shared import repo
@@ -49,10 +49,16 @@ class Report:
 
     # The links file of every unit that has one that names code; planned also holds those whose file cannot be read.
     linked: dict[str, LinksFile]
+    # Those of the units that are not stale, with each place at the lines its code is at now.
+    intact: dict[str, LinksFile]
 
     def never_linked(self, name: str) -> bool:
         faulty = self.cause.get("faulty_links")
         return name not in self.linked and not (isinstance(faulty, dict) and name in faulty)
+
+    def unreadable(self, name: str) -> bool:
+        # Whether the unit's file, or its links file, is there and cannot be read.
+        return any(isinstance(found, dict) and name in found for found in self.cause.values())
 
     def reply(self) -> dict[str, object] | Partial:
         fields: dict[str, object] = {
@@ -61,6 +67,10 @@ class Report:
             "planned": self.planned,
             "records": self.records,
         }
+        return self.answer(fields)
+
+    def answer(self, fields: dict[str, object]) -> dict[str, object] | Partial:
+        # The reply of a command computed from the whole tree: partial while a file of it cannot be read.
         return Partial(fields | self.cause, self.hint) if self.cause else fields
 
 
@@ -111,6 +121,7 @@ def report(root: Path) -> Report:
         stale: list[dict[str, object]] = []
         dirty = cache(lambda: history.dirty(root))
         moved: list[dict[str, object]] = []
+        intact: dict[str, LinksFile] = {}
         cited = cache(lambda: citations.citing(root))
         reasons: dict[str, list[Reason]] = {}
 
@@ -125,7 +136,9 @@ def report(root: Path) -> Report:
                 reasons[name] = reasons_of(shown)
                 shown |= {"impact": level(impact_of(name))}
                 stale.append(shown | since(root, found, shown, kept, history.last_written(root, path), dirty()))
-            elif gone := elsewhere_now(shown["places"]):
+                continue
+            intact[name] = at_now(kept, shown["places"])
+            if gone := elsewhere_now(shown["places"]):
                 moved.append({"unit": name, "places": gone})
         stale_count = dict.fromkeys(found, 0)
         for shown in stale:
@@ -144,6 +157,7 @@ def report(root: Path) -> Report:
         hint(repairs, bool(faulty_links)),
         impact_of,
         kept_links,
+        intact,
     )
 
 
@@ -155,6 +169,22 @@ def reasons_of(shown: dict[str, object]) -> list[Reason]:
 def elsewhere_now(places: object) -> list[object]:
     # The places of a unit that is not stale whose lines are in another file than its links file says (links:D040).
     return [place for place in places if place["state"] == PlaceState.MOVED] if isinstance(places, list) else []
+
+
+def at_now(kept: LinksFile, places: object) -> LinksFile:
+    # The links with each place that shifted or moved at the lines it is at now. Two that are now at the same lines are
+    # one place.
+    gone = {
+        (place["kind"], place["file"], place["start"], place["end"]): place["now"]
+        for place in (places if isinstance(places, list) else [])
+        if place["now"] is not None
+    }
+
+    def now(kind: Kind, of: list[Place]) -> list[Place]:
+        found = [place.model_copy(update=gone.get((kind.value, *place.key), {})) for place in of]
+        return list({place.key: place for place in found}.values())
+
+    return kept.model_copy(update={"anchors": now(Kind.ANCHOR, kept.anchors), "proofs": now(Kind.PROOF, kept.proofs)})
 
 
 def since(

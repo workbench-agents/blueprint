@@ -11,22 +11,22 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 65,
-      "end": 68,
+      "start": 62,
+      "end": 63,
       "name": "action_of: a raised unit is not linked, so it stays stale",
-      "fingerprint": "9499eafbd3106b76"
+      "fingerprint": "d97116522b626392"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 213,
-      "end": 213,
-      "name": "only linked units are written: a raised unit is not linked, so it stays stale",
-      "fingerprint": "5efd01eb65769e79"
+      "start": 165,
+      "end": 166,
+      "name": "judge: only linked units are written: a raised unit is not linked, so it stays stale",
+      "fingerprint": "aacfd9b4b04542b7"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 55,
-      "end": 57,
+      "start": 57,
+      "end": 59,
       "name": "until the unit is revised or the code fixed, and it is returned to implemented",
       "fingerprint": "11de3dee3bbb67a6"
     }
@@ -34,9 +34,9 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 69,
-      "end": 80,
-      "name": "a raised unit is not linked, so it stays stale",
+      "start": 77,
+      "end": 88,
+      "name": "test_a_unit_not_in_step_is_not_linked: a raised unit is not linked, so it stays stale",
       "fingerprint": "839f65dd1e45d9e0"
     }
   ],

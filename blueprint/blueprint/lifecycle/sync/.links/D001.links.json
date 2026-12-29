@@ -11,17 +11,24 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 63,
-      "end": 77,
+      "start": 62,
+      "end": 72,
       "name": "action_of: links it again, has its wording revised, or raises it with the user",
-      "fingerprint": "fef5a3ba76771f27"
+      "fingerprint": "648f4d44faa38195"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 199,
-      "end": 216,
-      "name": "judge: links each planned unit to the code and tests that carry it out",
-      "fingerprint": "220961c818c470cb"
+      "start": 66,
+      "end": 67,
+      "name": "action_of: links each planned unit to the code and tests that carry it out",
+      "fingerprint": "512bfc120356b804"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "start": 165,
+      "end": 166,
+      "name": "judge: only linked units are written: links each planned unit to the code and tests that carry it out",
+      "fingerprint": "aacfd9b4b04542b7"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
@@ -39,22 +46,22 @@
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 43,
-      "end": 43,
+      "start": 19,
+      "end": 19,
       "name": "links each planned unit to the code and tests that carry it out",
-      "fingerprint": "a7d86c92d92d416f"
+      "fingerprint": "4a9a5ab295946f42"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 49,
-      "end": 49,
+      "start": 51,
+      "end": 51,
       "name": "links it again, has its wording revised, or raises it with the user",
       "fingerprint": "6aa52e94d1664357"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 55,
-      "end": 55,
+      "start": 57,
+      "end": 57,
       "name": "links it again, has its wording revised, or raises it with the user",
       "fingerprint": "080d892107033e4c"
     }
@@ -64,21 +71,28 @@
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "start": 52,
       "end": 58,
-      "name": "links each planned unit to the code and tests that carry it out",
+      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: links each planned unit to the code and tests that carry it out",
       "fingerprint": "8412752cbc89d918"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 69,
-      "end": 80,
-      "name": "links it again, has its wording revised, or raises it with the user",
+      "start": 77,
+      "end": 88,
+      "name": "test_a_unit_not_in_step_is_not_linked: links it again, has its wording revised, or raises it with the user",
       "fingerprint": "839f65dd1e45d9e0"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 106,
-      "end": 112,
-      "name": "links it again, has its wording revised, or raises it with the user",
+      "start": 91,
+      "end": 98,
+      "name": "test_a_unit_to_revise_keeps_its_proposal_and_what_showed_it_was_meant: links it again, has its wording revised, or raises it with the user",
+      "fingerprint": "ec663133b4d0d86c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 114,
+      "end": 120,
+      "name": "test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: links it again, has its wording revised, or raises it with the user",
       "fingerprint": "0ff30a86ea41e26c"
     }
   ],

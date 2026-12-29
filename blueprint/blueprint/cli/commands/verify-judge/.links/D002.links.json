@@ -1,0 +1,75 @@
+{
+  "state": "verified",
+  "wording": "e6ca25059afd2e7c",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 84,
+      "end": 84,
+      "name": "brief: verify show gives the unit's title and statement",
+      "fingerprint": "b129494129dd44f0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 85,
+      "end": 85,
+      "name": "brief: and those of the units it cites",
+      "fingerprint": "57410a68bc484bfe"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 86,
+      "end": 87,
+      "name": "brief: each anchor and proof with its lines now and their text",
+      "fingerprint": "3a43fcf8c3cad5c6"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 91,
+      "end": 92,
+      "name": "split: and those of the units it cites",
+      "fingerprint": "6fc57d6770771091"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 95,
+      "end": 98,
+      "name": "wording: verify show gives the unit's title and statement; wording: leaves out the unit's why",
+      "fingerprint": "78fc4d1543abc46d"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/seen.py",
+      "start": 46,
+      "end": 56,
+      "name": "shown: each anchor and proof with its lines now and their text; shown: leaves out the name of each place",
+      "fingerprint": "80d4cd770737a5a0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 67,
+      "end": 72,
+      "name": "test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: verify show gives the unit's title and statement; test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: each anchor and proof with its lines now and their text; test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: leaves out the name of each place; test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: leaves out the unit's why",
+      "fingerprint": "1cd55430339a0af6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 75,
+      "end": 81,
+      "name": "test_show_gives_the_wording_of_the_units_it_cites: and those of the units it cites",
+      "fingerprint": "1452bf3d5ab6cf6d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 84,
+      "end": 89,
+      "name": "test_show_finds_code_that_shifted_and_code_that_moved_to_another_file: each anchor and proof with its lines now and their text",
+      "fingerprint": "c50630aa21aee7a9"
+    }
+  ],
+  "references": {
+    "links:D041": "1310f3823ed13e04",
+    "sync:D016": "1b59ea1c35b7d19e"
+  }
+}

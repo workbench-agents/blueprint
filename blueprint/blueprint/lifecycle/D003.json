@@ -1,7 +1,7 @@
 {
   "id": "D003.01",
   "title": "Around the lifecycle are the user, the CLI, the code workflow and git",
-  "statement": "The user starts design and approves its units; the user, or the stale check refusing a ready pull request, starts sync. Every skill and agent calls the CLI. The workflow that writes the code links the units it implements, and sync those it left. A record change and its code land in pull requests.",
+  "statement": "The user starts design and approves its units; the user, or the stale check refusing a ready pull request, starts sync, which starts verify. Every skill and agent calls the CLI. The workflow that writes the code links the units it implements, and sync those it left. A record change and its code land in pull requests.",
   "why": "Each of these is a hand-off the lifecycle depends on and does not own.",
   "topic": "scope",
   "section": "context"

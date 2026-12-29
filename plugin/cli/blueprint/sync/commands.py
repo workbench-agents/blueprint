@@ -4,11 +4,10 @@ from pathlib import Path
 from blueprint.links.commands import Report, report
 from blueprint.links.impact import HighImpact, level
 from blueprint.links.model import LinksFile, NewLinks
-from blueprint.record import store as records
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
-from blueprint.shared.described import DescribedEnum
+from blueprint.shared.markdown import table
 from blueprint.shared.reply import ErrorCode, Partial, RefusalError
 from blueprint.shared.stdin import read_model
 from blueprint.sync.model import (
@@ -21,31 +20,27 @@ from blueprint.sync.model import (
     places,
     verdict_of,
 )
-from blueprint.tree import store as tree
-from blueprint.unit import linking, store
+from blueprint.unit import batch, linking, store
 
 SCHEMA = Usage("blueprint sync schema")
 JUDGE = Usage(
-    "blueprint sync judge [--approved <short_name>:<number>]..., with the judgement of each unit as JSON on standard "
-    "input",
+    "blueprint sync judge [--approved <short_name>:<number>]... [--from <file>], with the judgement of each unit as "
+    "JSON in the file, or on standard input",
     lists=frozenset({"approved"}),
+    singles=frozenset({"from"}),
 )
 COLUMNS = ("Unit", "Verdict", "Sure", "Impact", "Reason", "What happens")
-
-
-def about(members: type[DescribedEnum]) -> dict[str, str]:
-    return {member.value: member.about for member in members}
 
 
 def schema(args: list[str]) -> dict[str, object]:
     parse(args, SCHEMA)
     return {
         "schema": Judgements.model_json_schema(),
-        "marks": about(Mark),
-        "confidence": about(Confidence),
-        "verdicts": about(Verdict),
-        "actions": about(Action),
-        "high_impact": about(HighImpact),
+        "marks": Mark.table(),
+        "confidence": Confidence.table(),
+        "verdicts": Verdict.table(),
+        "actions": Action.table(),
+        "high_impact": HighImpact.table(),
     }
 
 
@@ -88,30 +83,6 @@ def check_approved(judged: list[Judgement], approved: list[str]) -> None:
         )
 
 
-def together(refused: list[RefusalError]) -> RefusalError:
-    # Every fault of every unit is told at once, and then nothing is written.
-    codes = {refusal.code for refusal in refused}
-    return RefusalError(
-        codes.pop() if len(codes) == 1 else ErrorCode.INVALID_INPUT,
-        f"Nothing was linked. {' '.join(refusal.message for refusal in refused)}",
-        " ".join(dict.fromkeys(refusal.hint for refusal in refused)),
-    )
-
-
-def folders_of(root: Path, judged: list[Judgement]) -> dict[str, Path]:
-    found: dict[str, Path] = {}
-    refused = []
-    for short_name in sorted({one.record for one in judged}):
-        try:
-            found[short_name] = tree.find(root, short_name)
-            records.load(found[short_name])  # refused when the record cannot be used
-        except RefusalError as refusal:
-            refused.append(refusal)
-    if refused:
-        raise together(refused)
-    return found
-
-
 def prepared(root: Path, folders: dict[str, Path], judged: list[Judgement]) -> dict[str, LinksFile]:
     # What each unit in step would be linked to, whether it is now or after the user agreed.
     found: dict[str, LinksFile] = {}
@@ -127,7 +98,7 @@ def prepared(root: Path, folders: dict[str, Path], judged: list[Judgement]) -> d
         except RefusalError as refusal:
             refused.append(RefusalError(refusal.code, f"{one.unit}: {refusal.message}", refusal.hint))
     if refused:
-        raise together(refused)
+        raise batch.together("Nothing was linked.", refused)
     return found
 
 
@@ -158,20 +129,15 @@ def shown(judged: Judgement, action: Action, found: Report, written: bool) -> di
 HAPPENS = {Action.LINKED: "linked", Action.ASK: "waits for the user", Action.RAISE: "the user decides"}
 
 
-def cell(text: str) -> str:
-    # A | would end the cell, and a \\ before it would undo its escape.
-    return text.replace("\\", "\\\\").replace("|", "\\|")
-
-
-def table(judged: list[Judgement], actions: dict[str, Action], found: Report) -> str:
+def report_table(judged: list[Judgement], actions: dict[str, Action], found: Report) -> str:
     # The table of the report (sync:D010), in Markdown.
-    lines = [COLUMNS, tuple("---" for _ in COLUMNS)]
+    rows = []
     for one in judged:
         because = [why.value.replace("_", " ") for why in found.impact_of(one.unit)]
         impact = "never linked" if found.never_linked(one.unit) else ", ".join(["high" if because else "low", *because])
         verdict = verdict_of(one.claims).value.replace("_", " ")
-        lines.append((one.unit, verdict, one.confidence.value, impact, cell(one.reason), HAPPENS[actions[one.unit]]))
-    return "\n".join(f"| {' | '.join(line)} |" for line in lines)
+        rows.append((one.unit, verdict, one.confidence.value, impact, one.reason, HAPPENS[actions[one.unit]]))
+    return table(COLUMNS, rows)
 
 
 def to_decide(judged: list[Judgement], actions: dict[str, Action]) -> list[str]:
@@ -181,39 +147,25 @@ def to_decide(judged: list[Judgement], actions: dict[str, Action]) -> list[str]:
     return [one.unit for one in sorted(waiting, key=lambda one: order.index(verdict_of(one.claims)))]
 
 
-def write(folders: dict[str, Path], judged: list[Judgement], ready: dict[str, LinksFile]) -> dict[str, bool]:
-    # Whether each unit's links file was written. A write that fails names the ones before it: a repeat is safe.
-    written: dict[str, bool] = {}
-    for one in judged:
-        try:
-            written[one.unit] = linking.write(folders[one.record], one.number, ready[one.unit])
-        except OSError as error:
-            raise RefusalError(
-                ErrorCode.ENVIRONMENT,
-                f"{one.unit} could not be written: {error}. Linked before it: {', '.join(written) or 'none'}.",
-                "Make the file writable, then send the same judgement again: a unit linked already is left as it is.",
-            ) from error
-    return written
-
-
 def judge(args: list[str]) -> dict[str, object] | Partial:
-    approved = parse(args, JUDGE).lists["approved"]
-    judged = read_model(Judgements, SCHEMA.text, "Nothing was linked.").units
+    parsed = parse(args, JUDGE)
+    approved = parsed.lists["approved"]
+    judged = read_model(Judgements, SCHEMA.text, "Nothing was linked.", file=parsed.singles.get("from")).units
     check_approved(judged, approved)
     root = repo.repo_root()
     with repo.file_errors_refused(), ExitStack() as locks:
-        folders = folders_of(root, judged)
+        folders = batch.folders_of(root, {one.record for one in judged}, "Nothing was linked.")
         for folder in folders.values():
             locks.enter_context(repo.locked(folder))
         ready = prepared(root, folders, judged)
         found = report(root)
         actions = {one.unit: action_of(one, found, ready.get(one.unit), one.unit in approved) for one in judged}
         # Before the write, as what a unit's impact was is told, and a unit just linked was never linked until now.
-        lines = table(judged, actions, found)
-        written = write(folders, [one for one in judged if actions[one.unit] is Action.LINKED], ready)
+        lines = report_table(judged, actions, found)
+        linked = [one for one in judged if actions[one.unit] is Action.LINKED]
+        written = batch.write([(folders[one.record], one.number, ready[one.unit]) for one in linked])
         units = [shown(one, actions[one.unit], found, written.get(one.unit, False)) for one in judged]
-    fields: dict[str, object] = {"units": units, "to_decide": to_decide(judged, actions), "table": lines}
-    return Partial(fields | found.cause, found.hint) if found.cause else fields
+    return found.answer({"units": units, "to_decide": to_decide(judged, actions), "table": lines})
 
 
 COMMANDS = [
@@ -226,8 +178,7 @@ COMMANDS = [
     Command(
         "sync",
         "judge",
-        "Give each unit judged on standard input its verdict, link the ones in step that may be, and return the table "
-        "of the report.",
+        "Give each judged unit its verdict, link the ones in step that may be, and return the table of the report.",
         judge,
     ),
 ]

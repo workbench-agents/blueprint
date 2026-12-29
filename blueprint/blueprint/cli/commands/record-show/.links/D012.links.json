@@ -1,49 +1,112 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "1d4f13abc6e6954a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
       "start": 55,
       "end": 69,
-      "name": "of_units",
+      "name": "of_units: unit_states counts decisions and constraints planned, implemented and verified",
       "fingerprint": "c146bd63b5a6ae2b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 150,
+      "end": 151,
+      "name": "show: with --unit: --unit leaves both out",
+      "fingerprint": "b93d3080b7434a85"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "start": 153,
       "end": 156,
-      "name": "show: the state",
+      "name": "show: the state: for a whole record, record carries state and unit_states",
       "fingerprint": "c855242f2b0a96b2"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
       "start": 13,
+      "end": 16,
+      "name": "RecordState: state is planned, partly_built or built",
+      "fingerprint": "6e68b04372c0d135"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "start": 32,
+      "end": 35,
+      "name": "unit_states: unit_states counts decisions and constraints planned, implemented and verified",
+      "fingerprint": "63f9cd7168ba6311"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "start": 44,
+      "end": 56,
+      "name": "state_of: a system's state comes from those of the components beneath it; state_of: a system's counts are its components' summed",
+      "fingerprint": "8fac67760dfd06b9"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "start": 59,
+      "end": 65,
+      "name": "computed: state is planned, partly_built or built",
+      "fingerprint": "03add1c5c1bee511"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "start": 68,
       "end": 73,
-      "name": "RecordState, state_of",
-      "fingerprint": "2894382d39c22316"
+      "name": "combined: a system's state comes from those of the components beneath it",
+      "fingerprint": "091a4f6ccfa0c824"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 23,
+      "end": 39,
+      "name": "test_a_created_record_is_returned_by_show: for a whole record, record carries state and unit_states",
+      "fingerprint": "b72aa4cb8f49e452"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "start": 41,
+      "end": 43,
+      "name": "test_a_component_counts_its_decisions_and_constraints_and_no_rejected_approach: unit_states counts decisions and constraints planned, implemented and verified",
+      "fingerprint": "bb91ed21ecdabc86"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "start": 46,
       "end": 52,
-      "name": "test_a_system_counts_the_components_beneath_it_at_any_depth_and_none_of_its_systems_units",
+      "name": "test_a_system_counts_the_components_beneath_it_at_any_depth_and_none_of_its_systems_units: a system's counts are its components' summed",
       "fingerprint": "b189d4b6e81bcddb"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "start": 68,
       "end": 82,
-      "name": "test_the_state_follows_the_counts",
-      "fingerprint": "1f06f81eeb7d6830"
+      "name": "test_the_state_follows_the_counts: state is planned, partly_built or built",
+      "fingerprint": "70056c2d4a79c54e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "start": 85,
+      "end": 96,
+      "name": "test_a_system_is_built_only_when_every_record_beneath_it_is: a system's state comes from those of the components beneath it",
+      "fingerprint": "dd6c557c250d823c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "start": 99,
+      "end": 107,
+      "name": "test_a_verified_component_beside_an_empty_one_leaves_its_system_partly_built: a system's state comes from those of the components beneath it",
+      "fingerprint": "95f49c93acdc66e4"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "start": 110,
       "end": 115,
-      "name": "test_show_with_unit_leaves_the_state_out",
+      "name": "test_show_with_unit_leaves_the_state_out: --unit leaves both out",
       "fingerprint": "eadcd98c74f123ee"
     }
   ],

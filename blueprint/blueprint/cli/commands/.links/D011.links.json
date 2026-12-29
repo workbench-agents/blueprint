@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "5aa5e2c6b53fdcaa",
   "anchors": [
     {
@@ -18,10 +18,10 @@
     },
     {
       "file": "plugin/cli/blueprint/shared/stdin.py",
-      "start": 35,
-      "end": 45,
+      "start": 50,
+      "end": 63,
       "name": "read_model: An error lists every failing field at once",
-      "fingerprint": "5ab6761c9e098711"
+      "fingerprint": "48646ac88b97d439"
     }
   ],
   "proofs": [
