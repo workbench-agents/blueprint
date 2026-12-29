@@ -25,17 +25,17 @@
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 45,
-      "end": 46,
+      "start": 55,
+      "end": 56,
       "name": "what follows from them comes from the reply of sync judge",
-      "fingerprint": "b4c9ec0a46378b9a"
+      "fingerprint": "e5ebcfa125b2cbf3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
-      "start": 52,
-      "end": 63,
+      "start": 58,
+      "end": 69,
       "name": "the words of a judgement and what each means come from sync schema",
       "fingerprint": "91fea67e91f7781b"
     }

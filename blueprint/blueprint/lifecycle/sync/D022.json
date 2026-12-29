@@ -1,0 +1,7 @@
+{
+  "id": "D022",
+  "title": "Each answer about uncovered code has one consequence",
+  "statement": "Code that carries a claim its unit's link misses is linked to that unit through `sync judge`. A decision no unit holds is proposed to the user as a unit, and written only once they agree. A stretch that decided nothing is only counted in the report, never kept nor linked.",
+  "why": "Why a thing was decided is the user's to say. A list of the stretches that decided nothing would go stale with every edit, and a link made to raise the number says something false. Delegated (U4), but for the user's agreement, #467.",
+  "topic": "flow"
+}

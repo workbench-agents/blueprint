@@ -35,6 +35,7 @@ A record is made of units: each decision, constraint or rejected approach is one
 | `blueprint links check` | Every unit whose code, tests or cited units changed since it was linked, why, and the commit to look from. |
 | `blueprint links show` | The units linked to the code in one file, each with its title and statement. |
 | `blueprint coverage show` | How much of the code the units cover, and of the tests, in all and by file. |
+| `blueprint coverage gaps` | The stretches of code no unit covers, or with `--since` those a branch changed. |
 | `blueprint unit remove` | Units no longer wanted, deleted in one call. |
 | `blueprint record show` | A record, as JSON or as text. |
 | `blueprint record validate` | What is wrong, in one record or in all of them. |

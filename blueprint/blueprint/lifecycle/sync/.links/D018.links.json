@@ -11,15 +11,15 @@
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 45,
-      "end": 45,
+      "start": 55,
+      "end": 55,
       "name": "a conflict is raised, not fixed",
-      "fingerprint": "6aa52e94d1664357"
+      "fingerprint": "8470f8a10833a4cf"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 47,
-      "end": 47,
+      "start": 57,
+      "end": 57,
       "name": "never breaks code to test a proof, unless in a copy with a throwaway home",
       "fingerprint": "6ba3597ce7aedd45"
     },

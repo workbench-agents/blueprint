@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 51,
-      "end": 58,
+      "start": 54,
+      "end": 61,
       "name": "measured",
       "fingerprint": "5aa6ae98f2e6b96b"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 81,
-      "end": 85,
+      "start": 103,
+      "end": 107,
       "name": "show: the reply",
-      "fingerprint": "c4ad14ca358e0a13"
+      "fingerprint": "ff98cf2286a74d32"
     }
   ],
   "proofs": [

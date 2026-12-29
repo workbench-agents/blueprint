@@ -1,7 +1,7 @@
 {
   "id": "D019",
-  "title": "A decision no unit holds is named to the user, never written",
-  "statement": "When what sync reads settles something that no unit records, it names that to the user with its lines, and writes no unit for it. It does not search for such decisions.",
-  "why": "Why a decision was made is the user's to say. The search for them in the code a pull request changes is #467. Delegated (U4).",
+  "title": "A decision no unit holds is named to the user, never written unasked",
+  "statement": "When what sync reads settles something that no unit records, it names that to the user with its lines, and writes no unit for it until they agree. It searches for such decisions only in the code [[D021]] names.",
+  "why": "Why a decision was made is the user's to say. Delegated (U4).",
   "topic": "scope"
 }

@@ -189,3 +189,104 @@ def test_a_damaged_links_file_stops_it(linked, cli):
 def test_an_extra_argument_is_refused(linked, cli):
     code, reply = cli("coverage", "show", "auth")
     assert (code, reply["error"]) == (1, "invalid_input")
+
+
+def gaps(cli, *args: str) -> dict[str, list[tuple[int, int]]]:
+    code, reply = cli("coverage", "gaps", *args)
+    assert code == 0, reply
+    assert reply["lines"] == sum(row["lines"] for row in reply["files"])
+    return {row["file"]: [(of["start"], of["end"]) for of in row["stretches"]] for row in reply["files"]}
+
+
+def test_gaps_gives_each_run_of_lines_no_unit_covers_over_the_blank_ones(linked, cli):
+    # login, lines 4 and 5, is linked; check, at 8 and 9, is not, and neither is the import.
+    assert gaps(cli) == {"src/login.py": [(1, 1), (8, 9)]}
+    add(linked, "src/none.py", "x = 1\n\n\ny = 2\n")
+    assert gaps(cli)["src/none.py"] == [(1, 4)]
+    link(cli, anchors=[("src/login.py", 1, 9), ("src/none.py", 1, 4)])
+    assert gaps(cli) == {}
+
+
+def test_gaps_counts_the_lines_that_are_not_blank(linked, cli):
+    add(linked, "src/none.py", "x = 1\n\n\ny = 2\n")
+    assert {row["file"]: row["lines"] for row in cli("coverage", "gaps")[1]["files"]} == {
+        "src/login.py": 3,
+        "src/none.py": 2,
+    }
+
+
+def test_a_test_is_no_gap(linked, cli):
+    add(linked, "tests/helper.py", "h = 1\n")
+    assert "tests/helper.py" not in gaps(cli)
+
+
+def test_gaps_since_a_commit_keeps_the_lines_changed_since_committed_or_not(linked, cli):
+    start = commit(linked, "start")
+    assert gaps(cli, "--since", start) == {}
+    edit(linked, "src/login.py", "import os\n", "import os\nimport re\n")
+    add(linked, "src/new.py", "x = 1\n")
+    commit(linked, "more")
+    edit(linked, "src/login.py", "    return True", "    return False")
+    assert gaps(cli, "--since", start) == {"src/login.py": [(2, 2), (10, 10)], "src/new.py": [(1, 1)]}
+    # Its code only shifted, so the unit still covers it, and what the edit left as it was is not returned.
+    assert gaps(cli)["src/login.py"] == [(1, 2), (9, 10)]
+
+
+def test_gaps_since_a_commit_leaves_out_what_is_no_code(linked, cli):
+    start = commit(linked, "start")
+    add(linked, "tests/helper.py", "h = 1\n")
+    add(linked, "README.md", "Text.\n")
+    assert gaps(cli, "--since", start) == {}
+
+
+def test_lines_removed_or_moved_with_a_renamed_file_are_no_change(linked, cli):
+    start = commit(linked, "start")
+    git(linked, "mv", "src/login.py", "src/signin.py")
+    edit(linked, "src/signin.py", "import os\n", "")
+    assert gaps(cli, "--since", start) == {}
+
+
+def test_gaps_since_a_branch_leaves_out_what_the_branch_got_after_this_one_left_it(linked, cli):
+    commit(linked, "start")
+    main = git(linked, "rev-parse", "--abbrev-ref", "HEAD")
+    git(linked, "checkout", "-q", "-b", "feat")
+    add(linked, "src/mine.py", "m = 1\n")
+    commit(linked, "mine")
+    git(linked, "checkout", "-q", main)
+    edit(linked, "src/login.py", "    return True", "    return False")
+    commit(linked, "theirs")
+    git(linked, "checkout", "-q", "feat")
+    assert gaps(cli, "--since", main) == {"src/mine.py": [(1, 1)]}
+
+
+def test_what_git_is_set_to_print_changes_no_gap(linked, cli):
+    start = commit(linked, "start")
+    edit(linked, "src/login.py", "    return True", "    return False")
+    git(linked, "config", "color.ui", "always")
+    git(linked, "config", "diff.external", "false")
+    git(linked, "config", "diff.context", "9")
+    git(linked, "config", "diff.interHunkContext", "9")
+    edit(linked, "src/login.py", "import os\n", "import re\n")
+    assert gaps(cli, "--since", start) == {"src/login.py": [(1, 1), (9, 9)]}
+
+
+@pytest.mark.parametrize("since", ["nowhere", "HEAD:src/login.py"])
+def test_gaps_since_what_is_no_commit_is_refused(linked, cli, since):
+    commit(linked, "start")
+    code, reply = cli("coverage", "gaps", "--since", since)
+    assert (code, reply["error"]) == (1, "not_found")
+
+
+def test_gaps_with_no_code_named_is_refused_as_show_is(linked, cli):
+    (linked / ".workbench.toml").write_text(PIN)
+    code, reply = cli("coverage", "gaps")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+
+
+def test_gaps_takes_no_other_argument(linked, cli):
+    assert cli("coverage", "gaps", "src")[1]["error"] == "invalid_input"
+
+
+def test_gaps_stops_at_a_damaged_file(linked, cli):
+    write_links(linked, "D002", "{")
+    refused_as_damaged(cli("coverage", "gaps"), "blueprint/auth/.links/D002.links.json")
