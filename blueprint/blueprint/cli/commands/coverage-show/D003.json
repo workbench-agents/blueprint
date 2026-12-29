@@ -1,0 +1,8 @@
+{
+  "id": "D003",
+  "title": "Every line that is not blank counts",
+  "statement": "In a file that counts, every line that is not blank counts, a comment or an import too. A binary file and a symbolic link have no such line.",
+  "why": "Telling a comment from code takes a parser for each language, and Blueprint has none ([[links:D003]]). On its own code it moved the number by four points (the user's decision, #314).",
+  "topic": "interface",
+  "section": "input"
+}

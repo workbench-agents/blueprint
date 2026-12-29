@@ -1,0 +1,72 @@
+{
+  "state": "implemented",
+  "wording": "d40a0996abb435a2",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "start": 39,
+      "end": 43,
+      "name": "lines_in",
+      "fingerprint": "a8fdbc2ae3171813"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "start": 46,
+      "end": 48,
+      "name": "share",
+      "fingerprint": "ddfbb33686ed1dc9"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "start": 78,
+      "end": 80,
+      "name": "show: the places in step",
+      "fingerprint": "bb053078edfaa633"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "start": 81,
+      "end": 85,
+      "name": "show: the reply",
+      "fingerprint": "c4ad14ca358e0a13"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 55,
+      "end": 71,
+      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file",
+      "fingerprint": "b367d4cd5622b7a0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 74,
+      "end": 80,
+      "name": "test_a_proof_covers_no_code_and_an_anchor_no_test",
+      "fingerprint": "55db648f9e88d5ab"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 83,
+      "end": 95,
+      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first",
+      "fingerprint": "77dc13b515c6f88f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 98,
+      "end": 100,
+      "name": "test_a_line_two_units_are_linked_to_counts_once",
+      "fingerprint": "3920b7c86e166dc8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 124,
+      "end": 132,
+      "name": "test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not",
+      "fingerprint": "119626961c77f19f"
+    }
+  ],
+  "references": {}
+}

@@ -9,12 +9,15 @@ from blueprint.shared.reply import ErrorCode, RefusalError
 # One file for the workbench's tools, a section each: Blueprint reads and writes [blueprint] and ignores the rest.
 PIN_FILE = ".workbench.toml"
 SECTION = "blueprint"
+# The table beneath it that says what coverage counts; `coverage show` alone reads what it holds.
+COVERAGE = "coverage"
 VERSION = r"^[0-9]+\.[0-9]+\.[0-9]+$"
 
 
 class Release(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: str = Field(pattern=VERSION)
+    coverage: object = None
 
 
 # The section in the one form the launcher's shell (plugin/lib/pin.sh) reads: the header on a line of its own, then the
@@ -54,22 +57,26 @@ def text_of(path: Path) -> str:
         ) from None
 
 
-def read(path: Path) -> str | None:
-    """The pinned version, or None when the file has no [blueprint] section."""
+def section(path: Path) -> dict[str, object] | None:
+    """What [blueprint] holds, or None when the file has no such section."""
     try:
-        text = text_of(path)
-        data = tomllib.loads(text)
+        return tomllib.loads(text_of(path)).get(SECTION)
     except tomllib.TOMLDecodeError as error:
         raise RefusalError(
             ErrorCode.ENVIRONMENT,
             f"{path} is not valid TOML: {error}.",
             "Tell the user: that file, which the workbench's tools share, has to be corrected by hand.",
         ) from None
-    if SECTION not in data:
+
+
+def read(path: Path) -> str | None:
+    """The pinned version, or None when the file has no [blueprint] section."""
+    found = section(path)
+    if found is None:
         return None
-    written = WRITTEN.search(text)
+    written = WRITTEN.search(text_of(path))
     try:
-        version = Release.model_validate(data[SECTION]).version
+        version = Release.model_validate(found).version
     except ValidationError:
         version = None
     if version is None or written is None or written[1] != version:
@@ -77,6 +84,7 @@ def read(path: Path) -> str | None:
             ErrorCode.ENVIRONMENT,
             f"[{SECTION}] in {path} cannot be read as a Blueprint pin.",
             f"Tell the user: the header [{SECTION}] must be on a line of its own, with one key below it, on a line "
-            'that starts version = "x.y.z", just so, and nothing else.',
+            'that starts version = "x.y.z", just so, and nothing else but the table '
+            f"[{SECTION}.{COVERAGE}].",
         )
     return version

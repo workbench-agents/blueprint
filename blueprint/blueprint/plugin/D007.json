@@ -1,7 +1,7 @@
 {
   "id": "D007",
   "title": "A repository pins the Blueprint release it uses in .workbench.toml",
-  "statement": ".workbench.toml at a repository's root has a section per workbench tool. Blueprint reads and writes [blueprint] alone, which holds one key, version: the release the repository uses. It ignores the other sections. A file it cannot read stops every command, as does a pin in another form than repo setup writes.",
+  "statement": ".workbench.toml at a repository's root has a section per workbench tool. In [blueprint], Blueprint keeps version, the release the repository uses, and the table coverage ([[coverage-show:D002]]). It ignores the others. A file it cannot read stops every command, as does a pin not as repo setup writes it.",
   "why": "One release checks and writes a repository's records, whatever plugin is installed for others. One settings file for all the workbench's tools, with no migration path, is the user's decision (workbench-agents/caliper#88); Blueprint pins itself because it documents itself with Blueprint (the user's choice, #385).",
   "topic": "interface"
 }

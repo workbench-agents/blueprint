@@ -1,0 +1,46 @@
+{
+  "state": "implemented",
+  "wording": "77dec1bb51af0fe4",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "start": 30,
+      "end": 36,
+      "name": "counted",
+      "fingerprint": "346ef5a92806e0fe"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 33,
+      "end": 35,
+      "name": "content_of",
+      "fingerprint": "71de556643d596b3"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 55,
+      "end": 71,
+      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file",
+      "fingerprint": "b367d4cd5622b7a0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 83,
+      "end": 95,
+      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first",
+      "fingerprint": "77dc13b515c6f88f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 103,
+      "end": 111,
+      "name": "test_only_text_that_git_holds_counts",
+      "fingerprint": "751c179dd59c9237"
+    }
+  ],
+  "references": {
+    "links:D003": "e9f655d3071acc93"
+  }
+}
