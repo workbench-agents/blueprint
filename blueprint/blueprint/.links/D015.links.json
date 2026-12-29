@@ -3,6 +3,13 @@
   "wording": "6c2f99b42259c2c1",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "start": 49,
+      "end": 49,
+      "name": "records skill: a replaced unit is deleted from the record",
+      "fingerprint": "d60518118e987823"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/removal.py",
       "start": 64,
       "end": 70,
@@ -15,13 +22,6 @@
       "end": 71,
       "name": "deletes the files: a replaced unit is deleted from the record",
       "fingerprint": "34e07d8b8491822b"
-    },
-    {
-      "file": "plugin/skills/records/SKILL.md",
-      "start": 55,
-      "end": 55,
-      "name": "records skill: a replaced unit is deleted from the record",
-      "fingerprint": "d60518118e987823"
     }
   ],
   "proofs": [

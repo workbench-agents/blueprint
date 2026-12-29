@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "5983b507de4044e1",
+  "wording": "074a59650ce3c69b",
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
@@ -21,7 +21,7 @@
       "start": 1,
       "end": 14,
       "name": "records-note.sh",
-      "fingerprint": "721a3929dd387529"
+      "fingerprint": "246106b1cb5d92c7"
     },
     {
       "file": "plugin/lib/common.sh",

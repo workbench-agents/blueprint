@@ -3,12 +3,12 @@
 # start of each subagent, which sees nothing a session start said: its one argument names the event, SessionStart or
 # SubagentStart, as the reply must.
 # In a repository that holds Blueprint records it tells Claude that they change only through the blueprint command;
-# anywhere else it says nothing. Like every hook, it needs only the shell and POSIX tools: no uv, no Python.
+# anywhere else it says nothing. It names no command, as those are the pinned release's (the skill shows them). Like every hook, it needs only the shell and POSIX tools: no uv, no Python.
 . "$(dirname -- "$0")/../lib/common.sh"
 
 root=$(repo_root) && holds_records "$root" || exit 0
 
-context="This repository keeps its design in Blueprint records, in the blueprint/ folder at its root. Records change only through the blueprint command (blueprint unit create, unit revise, unit remove, outline revise, record create, record remove), never by editing their files, and blueprint record validate checks them after a change. The skill blueprint:records says how."
+context="This repository keeps its design in Blueprint records, in the blueprint/ folder at its root. Records change only through the blueprint command, never by editing their files. The skill blueprint:records says how."
 
 case ${1:-SessionStart} in SubagentStart) event=SubagentStart ;; *) event=SessionStart ;; esac
 printf '{"hookSpecificOutput": {"hookEventName": "%s", "additionalContext": "%s"}}\n' "$event" "$context"

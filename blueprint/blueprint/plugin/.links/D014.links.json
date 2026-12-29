@@ -1,0 +1,58 @@
+{
+  "state": "implemented",
+  "wording": "f290c21b13609179",
+  "anchors": [
+    {
+      "file": "plugin/skills/records/SKILL.md",
+      "start": 7,
+      "end": 9,
+      "name": "records: run the command and do what its text says; an older release is told",
+      "fingerprint": "ec3be2cde1453647"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "start": 7,
+      "end": 9,
+      "name": "sync: the same",
+      "fingerprint": "8c344d60c98bd761"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "start": 11,
+      "end": 13,
+      "name": "verify: the same",
+      "fingerprint": "cfbb511da7cce400"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "start": 349,
+      "end": 357,
+      "name": "test_the_text_of_a_skill_is_the_pinned_releases",
+      "fingerprint": "e6360f9d9f583958"
+    },
+    {
+      "file": "tests/plugin/skills/records/test_skill.py",
+      "start": 16,
+      "end": 17,
+      "name": "test_its_text_is_the_pinned_releases",
+      "fingerprint": "246a39b2e8d1665b"
+    },
+    {
+      "file": "tests/plugin/skills/sync/test_skill.py",
+      "start": 16,
+      "end": 17,
+      "name": "test_its_text_is_the_pinned_releases",
+      "fingerprint": "246a39b2e8d1665b"
+    },
+    {
+      "file": "tests/plugin/skills/verify/test_skill.py",
+      "start": 17,
+      "end": 20,
+      "name": "test_its_text_is_the_pinned_releases",
+      "fingerprint": "e87d10fe5dd932d4"
+    }
+  ],
+  "references": {}
+}

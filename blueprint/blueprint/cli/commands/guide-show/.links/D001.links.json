@@ -1,0 +1,32 @@
+{
+  "state": "implemented",
+  "wording": "0d3181dd3dbc74a1",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/commands.py",
+      "start": 9,
+      "end": 13,
+      "name": "the guides there are",
+      "fingerprint": "35f795392224b4ca"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/commands.py",
+      "start": 19,
+      "end": 25,
+      "name": "show",
+      "fingerprint": "54c88a96ba8203f4"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "start": 21,
+      "end": 24,
+      "name": "test_a_guide_is_shown_and_every_command_it_names_exists",
+      "fingerprint": "77c098dcdc15e115"
+    }
+  ],
+  "references": {
+    "plugin:D014": "f290c21b13609179"
+  }
+}

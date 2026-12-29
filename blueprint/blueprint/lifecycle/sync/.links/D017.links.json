@@ -3,9 +3,9 @@
   "wording": "bfe33022dd16f1d8",
   "anchors": [
     {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 31,
-      "end": 31,
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 25,
+      "end": 25,
       "name": "text that ships is code: whole lines, no hunt for proofs",
       "fingerprint": "2f462d9fb7c46b08"
     }

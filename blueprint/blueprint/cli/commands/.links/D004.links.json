@@ -1,18 +1,18 @@
 {
   "state": "implemented",
-  "wording": "c47bf8ec90161bc5",
+  "wording": "b4ed0c74d9f70980",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/index.py",
-      "start": 13,
-      "end": 16,
-      "name": "COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
-      "fingerprint": "e819c5bd3557af75"
+      "start": 14,
+      "end": 17,
+      "name": "the commands built are exactly the 22 listed",
+      "fingerprint": "55c45a01402a9272"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 248,
-      "end": 256,
+      "start": 240,
+      "end": 248,
       "name": "links COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
       "fingerprint": "4f959cff2e75f8ad"
     },
@@ -25,8 +25,8 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 234,
-      "end": 266,
+      "start": 241,
+      "end": 273,
       "name": "record COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
       "fingerprint": "eb3ad804657fc520"
     },
@@ -60,15 +60,15 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 275,
-      "end": 296,
+      "start": 243,
+      "end": 264,
       "name": "unit COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
       "fingerprint": "b3885caa62d9d27d"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 182,
-      "end": 202,
+      "start": 189,
+      "end": 209,
       "name": "verify COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
       "fingerprint": "80fb99667d5505e8"
     }

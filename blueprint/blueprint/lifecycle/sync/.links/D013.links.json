@@ -3,32 +3,32 @@
   "wording": "0c3d204c989cc59d",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 18,
+      "end": 18,
+      "name": "never moves an old link to new lines without that check",
+      "fingerprint": "649be40a94fb1f4d"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 20,
+      "end": 20,
+      "name": "splits the title and the statement into claims, each true or false by itself",
+      "fingerprint": "2fffe1744a068336"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 21,
+      "end": 22,
+      "name": "finds the code and the test for each",
+      "fingerprint": "44db70acc1bb458c"
+    },
+    {
       "file": "plugin/cli/blueprint/sync/model.py",
       "start": 122,
       "end": 124,
       "name": "claims: splits the title and the statement into claims, each true or false by itself",
       "fingerprint": "11845f25c7278a24"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 24,
-      "end": 24,
-      "name": "never moves an old link to new lines without that check",
-      "fingerprint": "649be40a94fb1f4d"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 26,
-      "end": 26,
-      "name": "splits the title and the statement into claims, each true or false by itself",
-      "fingerprint": "2fffe1744a068336"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 27,
-      "end": 28,
-      "name": "finds the code and the test for each",
-      "fingerprint": "44db70acc1bb458c"
     }
   ],
   "proofs": [],

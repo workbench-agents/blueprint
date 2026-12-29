@@ -1,74 +1,75 @@
 {
   "state": "implemented",
-  "wording": "98abca6330144cd8",
+  "wording": "6fb0e4ba42a0e5bc",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "start": 5,
+      "end": 5,
+      "name": "records change only through the blueprint command",
+      "fingerprint": "97eb8d0917e4f39f"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "start": 17,
+      "end": 42,
+      "name": "how to add and revise a unit",
+      "fingerprint": "e765490e992aabd3"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "start": 44,
+      "end": 50,
+      "name": "the other changes",
+      "fingerprint": "ef339030fbb4a3a0"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "start": 52,
+      "end": 54,
+      "name": "record validate after a change",
+      "fingerprint": "a6697ee51c7c2d30"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "start": 56,
+      "end": 64,
+      "name": "how to read a reply",
+      "fingerprint": "b4771635bdfa2e36"
+    },
     {
       "file": "plugin/skills/records/SKILL.md",
       "start": 2,
       "end": 3,
       "name": "the plugin carries the skill records",
       "fingerprint": "fe732248727f8346"
-    },
-    {
-      "file": "plugin/skills/records/SKILL.md",
-      "start": 11,
-      "end": 11,
-      "name": "records change only through the blueprint command",
-      "fingerprint": "97eb8d0917e4f39f"
-    },
-    {
-      "file": "plugin/skills/records/SKILL.md",
-      "start": 23,
-      "end": 48,
-      "name": "how to add and revise a unit",
-      "fingerprint": "e765490e992aabd3"
-    },
-    {
-      "file": "plugin/skills/records/SKILL.md",
-      "start": 50,
-      "end": 56,
-      "name": "the other changes",
-      "fingerprint": "ef339030fbb4a3a0"
-    },
-    {
-      "file": "plugin/skills/records/SKILL.md",
-      "start": 58,
-      "end": 60,
-      "name": "record validate after a change",
-      "fingerprint": "a6697ee51c7c2d30"
-    },
-    {
-      "file": "plugin/skills/records/SKILL.md",
-      "start": 62,
-      "end": 70,
-      "name": "how to read a reply",
-      "fingerprint": "b4771635bdfa2e36"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "start": 21,
+      "end": 24,
+      "name": "every command it names exists",
+      "fingerprint": "77c098dcdc15e115"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "start": 38,
+      "end": 40,
+      "name": "every command that changes a record is in it",
+      "fingerprint": "1d6d454b018cb38c"
+    },
+    {
       "file": "tests/plugin/skills/records/test_skill.py",
-      "start": 9,
-      "end": 14,
+      "start": 8,
+      "end": 13,
       "name": "the skill is named records and says when to use it",
       "fingerprint": "e9d9bea398542a24"
-    },
-    {
-      "file": "tests/plugin/skills/records/test_skill.py",
-      "start": 17,
-      "end": 20,
-      "name": "every command it names exists",
-      "fingerprint": "8e12eb84c395bd15"
-    },
-    {
-      "file": "tests/plugin/skills/records/test_skill.py",
-      "start": 23,
-      "end": 26,
-      "name": "every command that changes a record is in it",
-      "fingerprint": "0ab3564892bf259a"
     }
   ],
   "references": {
-    "commands:D009": "5e39d3543acbe441"
+    "commands:D009": "5e39d3543acbe441",
+    "plugin:D014": "f290c21b13609179"
   }
 }

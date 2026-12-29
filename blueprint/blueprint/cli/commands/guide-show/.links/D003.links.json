@@ -1,0 +1,25 @@
+{
+  "state": "implemented",
+  "wording": "4281a6965b215424",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/commands.py",
+      "start": 19,
+      "end": 25,
+      "name": "the whole text in one field",
+      "fingerprint": "54c88a96ba8203f4"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "start": 21,
+      "end": 24,
+      "name": "test_a_guide_is_shown_and_every_command_it_names_exists",
+      "fingerprint": "77c098dcdc15e115"
+    }
+  ],
+  "references": {
+    "cli:D011": "2bd875e460aea54d"
+  }
+}

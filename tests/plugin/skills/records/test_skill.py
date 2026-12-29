@@ -1,7 +1,6 @@
 from pathlib import Path
 
-from blueprint.cli.index import COMMANDS
-from tests.plugin.skills.support import commands_named, frontmatter
+from tests.plugin.skills.support import frontmatter, shown_by_the_pin
 
 SKILL = Path(__file__).parents[4] / "plugin" / "skills" / "records" / "SKILL.md"
 
@@ -14,13 +13,5 @@ def test_the_skill_is_named_after_its_folder_and_says_when_to_use_it():
     assert len(fields["description"]) <= 1536
 
 
-def test_every_command_the_skill_names_exists():
-    named = commands_named(SKILL)
-    assert named
-    assert named <= set(COMMANDS)
-
-
-def test_every_command_that_changes_a_record_is_in_the_skill():
-    named = commands_named(SKILL)
-    writes = {("tree", "init"), ("record", "create"), ("unit", "create"), ("unit", "revise"), ("outline", "revise")}
-    assert writes <= named
+def test_its_text_is_the_pinned_releases():
+    assert shown_by_the_pin(SKILL)

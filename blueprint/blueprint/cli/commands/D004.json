@@ -1,7 +1,7 @@
 {
   "id": "D004",
   "title": "The commands built so far",
-  "statement": "The commands built so far are status show, repo setup, tree init, record schema, create, show, validate and remove, unit schema, create, revise, link and remove, outline schema and revise, links check, sync schema and judge, and verify schema, show and judge. One not yet built stays with its noun's record.",
+  "statement": "The commands built so far are status show, guide show, repo setup, tree init, record schema, create, show, validate and remove, unit schema, create, revise, link and remove, outline schema and revise, links check, sync schema and judge, and verify schema, show and judge. One not yet built stays with its noun's record.",
   "why": "Each is a noun and a verb matched exactly, so a caller has one list to read.",
   "topic": "components"
 }

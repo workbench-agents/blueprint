@@ -1,0 +1,30 @@
+{
+  "state": "implemented",
+  "wording": "12666aeba424ae30",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/commands.py",
+      "start": 9,
+      "end": 13,
+      "name": "init is not among them",
+      "fingerprint": "35f795392224b4ca"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/commands.py",
+      "start": 16,
+      "end": 16,
+      "name": "one name, of those there are",
+      "fingerprint": "2d14a1641b1d32ae"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "start": 27,
+      "end": 31,
+      "name": "test_a_name_that_is_no_guide_is_refused",
+      "fingerprint": "6079c6fee094299d"
+    }
+  ],
+  "references": {}
+}

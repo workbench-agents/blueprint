@@ -1,0 +1,53 @@
+# Sync the records with the code
+
+A unit is one decision of a record. Its link says where its code is (anchors) and which tests prove it (proofs), and states that the code does what the unit says today, all of it.
+
+You judge; the `blueprint` command does the rest. It holds the form of a judgement, the words it takes and what each means; it gives the verdict, says what waits for the user, writes the links and makes the table of the report. Sync changes no code, no test and no unit's wording: those go to the user.
+
+## 1. Get the form, the units and what changed
+
+1. `blueprint sync schema` returns the form of a judgement and what each word in it means. Judge with those words.
+2. `blueprint links check` lists the `stale` units, with their reasons and their baseline; the `moved` ones, whose code went to another file; and the `planned` ones, never linked. Take the ones the user named; else the stale and the moved ones. Past about eight, work in batches, a record at a time.
+3. For each unit, read its text and its link: `blueprint record show <record> --unit D003 --unit D004 --links`. Read any contract, `CLAUDE.md` or doc that says the same thing: it is the quickest way to tell what was meant.
+
+- **A planned unit:** go to the code. When you doubt what was meant, read the commits that wrote the unit, from `git log -- <the unit's file>`.
+- **A stale or a moved unit:** when a unit it cites was reworded, read that one as it is now. For its code, read the whole change since its baseline, not only the lines under its anchors, as what breaks a unit is often beside them. Start with the files its link names, then `git log --stat <baseline>..` for the rest. In a large change, save `git diff -M -C --color=always --color-moved=zebra --color-moved-ws=ignore-all-space <baseline>` to a file: it colours lines that only moved apart from lines that are new. Read every new line that bears on the unit. When one change made many units stale, read it once for all of them. For a moved one, see also what its old place holds now.
+
+## 2. Judge each unit, claim by claim
+
+Do this for a stale unit as for a planned one. Never just move the old ranges: the old link may have missed a claim, or pointed at another unit's code.
+
+1. Split the title and the statement into claims: each thing that can be true or false by itself. "Only", "never", "every", "without" and a list that reads as complete are claims too. The why is not a claim.
+2. For each claim, find the code that carries it out, and read it. Follow what happens, not a keyword, from the command the user runs to the end. For a "never" or an "only", look for the code that would break it, in callers and in what is called.
+3. For each claim, find the test that would fail if it stopped being true, and name to yourself the break it would catch. A test that only looks for a word in a file, or replaces the very code with a stand-in, proves nothing. A claim with no such test has no proof: send none.
+4. When a claim differs, look for what says that it was meant. Silence says nothing. When two sources disagree, say so to the user.
+
+**When the code is text**, such as a skill, a prompt or a rule that ships: what an agent does holds only when some text tells it so. The anchor is the whole line or lines that say the claim, or, for a claim about the order of a text and no other, its headings; one line may carry several units. Tests rarely prove such text, so do not hunt for proofs.
+
+**The places you send:**
+
+- An anchor is the smallest run of whole statements that would have to change for the claim to change. A proof is a whole test function, with its decorators.
+- Send the source, not a copy made from it: the template, not the file it is written to. When the source is in another repository, send the copy here.
+- Lines that stand twice in a file are refused: widen the range until it is the only one.
+
+New wording says what was decided, never how the code does it, and changes as little as makes it true.
+
+## 3. Send the judgement
+
+Write the JSON to a temporary file, one or more units in it, and run `blueprint sync judge --from /full/path/judgement.json`. The reply gives each unit its verdict, its impact and what happens next. Units in step are linked, unless the reply says that the user is asked first.
+
+Did what you read settle something that no unit records, such as a new rule in the change, or break a unit you were not asked about? Name it to the user with its lines. Do not write a unit: only the user knows why it was decided.
+
+**Then have the links verified.** When units were linked, start the skill `blueprint:verify` with their names. It judges the links in a context of its own, without what you know of them: don't tell it what you think. Judge each unit in its `to_fix` again, with what it found, and send that. Do this once: what is still wrong after it goes in the report.
+
+## 4. Report
+
+1. **What the user has to decide**, one item each, in the order of the reply's `to_decide`: a conflict, with what the unit says, what the code does and where, and both ways out; a unit to revise, with its new wording, and any rule or doc that still says the old thing; a unit not built, with what is missing; a unit in step that waits for their word, and why; the decisions no unit holds.
+2. **The table** of the reply. In a pull request, put it in the description.
+3. **The claims with no proof**, from the verifier's report, or from the reply when it did not run, and any old link that was wrong. Say whether you ran the proofs. Run them only in an environment that is already set up. Never break code to test a proof, unless in a copy with a throwaway home folder.
+
+## 5. Once the user decided
+
+- They agree to new wording: `blueprint unit revise <record> --unit D003`, with every field but `id`, on standard input. Then judge the unit again and send it, with `--approved`, as they have agreed.
+- They agree to link a unit that waited: send the same judgement with `--approved <record>:D003`.
+- The code was wrong: once it is fixed, judge the unit again.

@@ -17,7 +17,7 @@ def test_the_skill_is_named_after_its_folder_and_says_when_to_use_it():
 
 
 def test_every_command_the_skill_names_exists():
-    named = commands_named(SKILL)
+    named = commands_named(SKILL.read_text(encoding="utf-8"))
     assert {("tree", "init"), ("record", "create"), ("record", "validate"), ("record", "schema")} <= named
     assert named <= set(COMMANDS)
 

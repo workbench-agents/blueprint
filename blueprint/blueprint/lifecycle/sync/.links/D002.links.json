@@ -3,6 +3,41 @@
   "wording": "886518128d338e5a",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 5,
+      "end": 5,
+      "name": "every change it makes to a unit or a links file goes through the CLI",
+      "fingerprint": "3a0ddb4dcc2fa391"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 10,
+      "end": 10,
+      "name": "finding what changed is the CLI's stale check, links check; sync judges the units it reports stale, moved or planned",
+      "fingerprint": "dab655c6d382f347"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 18,
+      "end": 18,
+      "name": "sync judges the units it reports stale, moved or planned",
+      "fingerprint": "649be40a94fb1f4d"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 37,
+      "end": 37,
+      "name": "every change it makes to a unit or a links file goes through the CLI",
+      "fingerprint": "4dc3c2c49e7e516a"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 51,
+      "end": 52,
+      "name": "every change it makes to a unit or a links file goes through the CLI",
+      "fingerprint": "18c54cb3437d1e66"
+    },
+    {
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 129,
       "end": 165,
@@ -22,41 +57,6 @@
       "end": 179,
       "name": "verdict_of: the CLI gives the verdict and the impact",
       "fingerprint": "9d500b30e7474029"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 11,
-      "end": 11,
-      "name": "every change it makes to a unit or a links file goes through the CLI",
-      "fingerprint": "3a0ddb4dcc2fa391"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 16,
-      "end": 16,
-      "name": "finding what changed is the CLI's stale check, links check; sync judges the units it reports stale, moved or planned",
-      "fingerprint": "dab655c6d382f347"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 24,
-      "end": 24,
-      "name": "sync judges the units it reports stale, moved or planned",
-      "fingerprint": "649be40a94fb1f4d"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 43,
-      "end": 43,
-      "name": "every change it makes to a unit or a links file goes through the CLI",
-      "fingerprint": "4dc3c2c49e7e516a"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 57,
-      "end": 58,
-      "name": "every change it makes to a unit or a links file goes through the CLI",
-      "fingerprint": "18c54cb3437d1e66"
     }
   ],
   "proofs": [
@@ -90,8 +90,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 123,
-      "end": 133,
+      "start": 124,
+      "end": 134,
       "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: the CLI gives the verdict and the impact",
       "fingerprint": "3c20d94bbc514230"
     },
