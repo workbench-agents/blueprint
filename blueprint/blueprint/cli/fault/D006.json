@@ -1,7 +1,7 @@
 {
   "id": "D006",
-  "title": "A faulty unit is repaired with unit revise",
-  "statement": "`unit revise` overwrites a faulty unit with corrected fields, whatever its file holds: the unit's id is the name of its file. A reply that names faulty units says so once, in its hint.",
-  "why": "The agent can then repair every unit through the CLI. Until #550 an id held a revision only the file knew, so a file that lost it was the user's to repair.",
+  "title": "A damaged file is replaced through the CLI while others are damaged",
+  "statement": "`unit revise`, `outline revise` and `unit link` replace a damaged unit, outline or links file whatever it holds. Other damaged units do not stop them, but for one the linked unit cites. A unit's id is the name of its file. When a file holds another unit, its fix says to take the text from git.",
+  "why": "A lowered limit damages several units at once, and each repair goes through the checks the CLI exists to run. No unit is left for the user to repair by hand.",
   "of": "D001"
 }

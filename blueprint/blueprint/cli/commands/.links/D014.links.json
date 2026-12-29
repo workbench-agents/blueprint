@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 14,
-      "end": 27,
+      "start": 13,
+      "end": 25,
       "name": "command_of, dispatch: A command is a noun and a verb, matched exactly, with no abbreviation and no default subcommand",
-      "fingerprint": "b5be22d5ffccdd4f"
+      "fingerprint": "5a3fc647411bd095"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "start": 10,
-      "end": 30,
+      "start": 9,
+      "end": 29,
       "name": "test_unknown_command_says_what_can_be_run: A command is a noun and a verb, matched exactly, with no abbreviation and no default subcommand",
       "fingerprint": "657f0a708ee51e68"
     }

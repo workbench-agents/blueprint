@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "start": 14,
-      "end": 19,
+      "start": 13,
+      "end": 18,
       "name": "unit_lines",
       "fingerprint": "0aa57afbfd376108"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "start": 78,
-      "end": 80,
+      "start": 68,
+      "end": 69,
       "name": "flat_text",
-      "fingerprint": "1017c7ea93db2c1d"
+      "fingerprint": "3550c03c54029940"
     }
   ],
   "proofs": [

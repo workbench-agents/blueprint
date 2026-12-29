@@ -4,61 +4,61 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 11,
-      "end": 17,
+      "start": 12,
+      "end": 18,
       "name": "RELINK",
       "fingerprint": "1a43bc3e54b0b8af"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 69,
-      "end": 75,
+      "start": 70,
+      "end": 76,
       "name": "link_fix",
-      "fingerprint": "ab1e3f1db408f2c7"
+      "fingerprint": "5e4068d8cac66d67"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 196,
-      "end": 203,
-      "name": "faulty_links",
-      "fingerprint": "f706279078fa9bfd"
+      "start": 167,
+      "end": 175,
+      "name": "damaged_links",
+      "fingerprint": "d8713f79ee695c2e"
     },
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
       "start": 120,
-      "end": 146,
+      "end": 147,
       "name": "wordings: each fix",
-      "fingerprint": "49d631b8b0e90c01"
+      "fingerprint": "a7ac21159494c537"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1199,
-      "end": 1214,
+      "start": 1139,
+      "end": 1154,
       "name": "test_a_citation_of_no_unit_is_fixed_by_revising_the_unit_and_then_it_links",
       "fingerprint": "4b5682953b3a6a77"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1217,
-      "end": 1226,
+      "start": 1157,
+      "end": 1166,
       "name": "test_a_citation_of_a_short_name_two_records_share_is_left_to_the_user",
       "fingerprint": "24081327d218c71e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1246,
-      "end": 1258,
+      "start": 1186,
+      "end": 1198,
       "name": "test_a_unit_removed_from_a_links_file_by_linking_again_after_its_citation_is_revised",
       "fingerprint": "9d204dfdd74a64d5"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1270,
-      "end": 1275,
-      "name": "test_a_faulty_links_file_is_reported_with_unit_link_as_its_fix",
-      "fingerprint": "349b7eb1c1009cf2"
+      "start": 1211,
+      "end": 1217,
+      "name": "test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_its_fix",
+      "fingerprint": "3fc0254fa0cc5c51"
     }
   ],
   "references": {}

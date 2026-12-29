@@ -132,10 +132,9 @@ def checked(
     kept: LinksFile,
     cites: set[str],
     wordings: dict[str, str],
-    faulty: set[str],
 ) -> dict[str, object]:
     # The unit as the reply shows it when it is stale (links:D004, D033); with no reason, it is not. wordings holds that
-    # of every unit whose file can be read; faulty names those whose file is there and cannot be.
+    # of every unit.
     places = [
         {"kind": kind.value}
         | place.model_dump(exclude={"fingerprint"}, exclude_none=True)
@@ -151,13 +150,13 @@ def checked(
     }
     shown: dict[str, object] = {"unit": name, "state": kept.state.value}
     # Citing another unit than when it was linked counts as a new wording: that unit's own would not be watched.
-    if name in wordings and (wordings[name] != kept.wording or cites != kept.references.keys()):
+    if wordings[name] != kept.wording or cites != kept.references.keys():
         reasons.add(Reason.UNIT_REVISED)
-    # A cited unit that is gone counts as revised; one whose file cannot be read is faulty, not revised.
+    # A cited unit that is gone counts as revised.
     cited = [
         {"unit": cited_name, "gone": cited_name not in wordings}
         for cited_name, was in sorted(kept.references.items())
-        if cited_name not in faulty and wordings.get(cited_name) != was
+        if wordings.get(cited_name) != was
     ]
     if cited:
         reasons.add(Reason.CITED_UNIT_REVISED)

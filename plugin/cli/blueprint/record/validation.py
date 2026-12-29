@@ -1,5 +1,5 @@
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 
@@ -7,6 +7,7 @@ from blueprint.links import store as links
 from blueprint.links.model import LINKS_FILE, LINKS_FOLDER, LinksFile
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline, place_name
+from blueprint.outline.places import applied
 from blueprint.record import store
 from blueprint.record.coverage import Coverage, cover, misplaced_fix
 from blueprint.record.model import SHORT_NAME, SHORT_NAME_SHAPE, SYSTEM, RecordFile
@@ -14,7 +15,7 @@ from blueprint.record.state import RecordState, state_of
 from blueprint.record.tree import in_loop
 from blueprint.unit import citations
 from blueprint.unit.model import NUMBER_PATTERN
-from blueprint.unit.store import Units, read_units, revise_fix, unit_numbers
+from blueprint.unit.store import Faulty, Units, read_units, revise_fix, unit_numbers
 
 UNIT_FILE = re.compile(rf"{NUMBER_PATTERN}\.json")
 RECORD_FILES = frozenset({store.RECORD_FILE, outlines.OUTLINE_FILE})
@@ -40,9 +41,12 @@ class Issue:
     kind: IssueKind
     problem: str
     fix: str
+    # Set when the file is damaged, so it cannot be used as written: only here is what it holds returned.
+    damaged: Faulty | None = None
 
     def stored(self) -> dict[str, object]:
-        return {name: value for name, value in asdict(self).items() if value is not None}
+        fields = {name: value for name, value in vars(self).items() if value is not None and name != "damaged"}
+        return fields if self.damaged is None else fields | {"damaged": True, "content": self.damaged.content}
 
 
 def unit_file_issues(units: Units, short_name: str) -> list[Issue]:
@@ -52,7 +56,8 @@ def unit_file_issues(units: Units, short_name: str) -> list[Issue]:
             unit=number,
             kind=IssueKind.UNIT_FILE,
             problem=faulty.problems,
-            fix=revise_fix(short_name, number),
+            fix=revise_fix(short_name, number, faulty),
+            damaged=faulty,
         )
         for number, faulty in units.faulty.items()
     ]
@@ -110,7 +115,7 @@ def place_issues(coverage: Coverage, short_name: str) -> list[Issue]:
             unit=number,
             kind=IssueKind.PLACE,
             problem=item.problem.text,
-            fix=misplaced_fix(short_name, number, item.problem, outline_faulty=False),
+            fix=misplaced_fix(short_name, number, item.problem),
         )
         for number, item in coverage.misplaced.items()
     ]
@@ -139,9 +144,10 @@ def outline_issues(record: RecordFile, units: Units, folder: Path) -> list[Issue
                 kind=IssueKind.OUTLINE,
                 problem=outline.problems,
                 fix=f"{outlines.fix(short_name)} The units' places and the coverage were not checked; {AGAIN}.",
+                damaged=outline,
             )
         ]
-    coverage = cover(outlines.places_of(outline, record.types), units.sound)
+    coverage = cover(applied(record.types, outline), units.sound)
     found = place_issues(coverage, short_name)
     # A planned record may be incomplete (record-validate:D014).
     planned = state_of(folder, SYSTEM in record.types).state is RecordState.PLANNED
@@ -158,13 +164,14 @@ def unwanted_links(number: str, why: str) -> Issue:
     )
 
 
-def faulty_links(number: str, short_name: str, problems: str) -> Issue:
+def damaged_links(number: str, short_name: str, found: Faulty) -> Issue:
     return Issue(
         file=links.relative(number),
         unit=number,
         kind=IssueKind.LINKS,
-        problem=problems,
+        problem=found.problems,
         fix=links.link_fix(short_name, number),
+        damaged=found,
     )
 
 
@@ -179,7 +186,7 @@ def stray_in_links(name: str) -> Issue:
 
 
 def links_issues(folder: Path, units: Units) -> list[Issue]:
-    # A links file belongs to a decision or a constraint of the record (links:D013). A unit whose own file is faulty is
+    # A links file belongs to a decision or a constraint of the record (links:D013). A unit whose own file is damaged is
     # repaired first, and its unit_file issue says how.
     kept = [number for number in links.links_numbers(folder) if number not in units.faulty]
     present = units.numbers
@@ -192,7 +199,7 @@ def links_issues(folder: Path, units: Units) -> list[Issue]:
         else:
             read = links.read_links(links.links_file(folder, number))
             if not isinstance(read, LinksFile):
-                found.append(faulty_links(number, folder.name, read.problems))
+                found.append(damaged_links(number, folder.name, read))
     hidden = folder / LINKS_FOLDER
     if hidden.is_dir():
         found += [

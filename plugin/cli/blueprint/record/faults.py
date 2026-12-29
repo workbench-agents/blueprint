@@ -1,53 +1,48 @@
+from collections.abc import Collection
+from pathlib import Path
+
 from blueprint.links import store as links
-from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
-from blueprint.shared.reply import Partial
-from blueprint.unit.store import Faulty, Units, revise_fix
+from blueprint.outline.store import outline_file, read_outline
+from blueprint.shared.reply import ErrorCode, RefusalError
+from blueprint.topics.model import TypeName
+from blueprint.unit.store import Faulty, Units, unit_file
+
+# Only `record validate` returns what a damaged file holds. A command that needs one is refused and points there.
 
 
-def units_hint(short_name: str) -> str:
-    return f"A unit in `faulty`: {revise_fix(short_name, '<number>')}"
+def damaged_units(folder: Path, units: Units) -> list[Path]:
+    return [unit_file(folder, number) for number in units.faulty]
 
 
-def answered(
-    fields: dict[str, object],
-    short_name: str,
-    units: Units,
-    outline: Outline | Faulty,
-    wrote: str | None = None,
-    content_of: frozenset[str] = frozenset(),
-    outline_content: bool = False,
-    faulty_links: dict[str, Faulty] | None = None,
-) -> dict[str, object] | Partial:
-    # A reply computed from a file that is still faulty is partial (cli:D008); otherwise the fields go as they are.
-    cause: dict[str, object] = {}
-    # The order is the order of repair: a faulty outline refuses a unit placed in a section it declares.
-    hint = [] if wrote is None else [f"{wrote} It was checked only against the files that could be read."]
+def damaged_links(folder: Path, numbers: Collection[str]) -> list[Path]:
+    _, faulty = links.of_units(folder, numbers)
+    return [links.links_file(folder, number) for number in faulty]
+
+
+def refuse_damaged(root: Path, damaged: dict[str, list[Path]]) -> None:
+    # damaged holds, for each record by its short name, the files that cannot be used.
+    if any(damaged.values()):
+        raise refusal(root, damaged)
+
+
+def sound_outline(root: Path, folder: Path, types: list[TypeName], damaged: dict[str, list[Path]]) -> Outline:
+    # The record's outline, or the refusal that names it and the other damaged files the caller found.
+    outline = read_outline(folder, types)
     if isinstance(outline, Faulty):
-        cause["faulty_outline"] = {"problems": outline.problems} | (
-            {"content": outline.content} if outline_content else {}
-        )
-        # Each reply gives the reason that is true of it: only `record show` returns what is missing or misplaced.
-        why = (
-            "what is missing or misplaced may change"
-            if wrote is None
-            else "a unit placed in a section it declares is refused until then"
-        )
-        hint.append(
-            f"{outlines.OUTLINE_FILE} is faulty, so the outline is the one the record's types give. Repair it "
-            f"first, since {why}: {outlines.fix(short_name)}"
-        )
-    if units.faulty:
-        cause["faulty"] = {
-            number: {"problems": unit.problems} | ({"content": unit.content} if number in content_of else {})
-            for number, unit in units.faulty.items()
-        }
-        hint.append(units_hint(short_name))
-    if faulty_links:
-        # Only `record show --links` reads the links files, so only it names a faulty one.
-        cause["faulty_links"] = {
-            number: {"file": links.relative(number), "problems": found.problems}
-            for number, found in faulty_links.items()
-        }
-        hint.append(f"A unit in `faulty_links` has no links shown: {links.link_fix(short_name, '<number>')}")
-    return Partial(fields | cause, " ".join(hint)) if cause else fields
+        # Named first, as it is repaired first: a unit's place is checked against it.
+        raise refusal(root, damaged | {folder.name: [outline_file(folder), *damaged.get(folder.name, [])]})
+    refuse_damaged(root, damaged)
+    return outline
+
+
+def refusal(root: Path, damaged: dict[str, list[Path]]) -> RefusalError:
+    named = {short_name: paths for short_name, paths in damaged.items() if paths}
+    files = [path.relative_to(root).as_posix() for paths in named.values() for path in paths]
+    commands = [f"`blueprint record validate {short_name}`" for short_name in named]
+    return RefusalError(
+        ErrorCode.NOT_ALLOWED_NOW,
+        f"Nothing was done. Damaged files, which cannot be used as written: {', '.join(files)}.",
+        f"Repair them first: {', '.join(commands)} returns what each one holds and how it is repaired. Then run "
+        "this command again.",
+    )

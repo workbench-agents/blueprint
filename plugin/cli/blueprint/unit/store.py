@@ -15,17 +15,17 @@ class Faulty:
     problems: str
     content: object
 
-    def text(self, field: str) -> str | None:
-        # What a field still says, when the file reads as a JSON object and the field holds text.
-        value = self.content.get(field) if isinstance(self.content, dict) else None
-        return value if isinstance(value, str) else None
 
-
-def revise_fix(short_name: str, number: str) -> str:
-    return (
-        f"`blueprint record show {short_name} --unit {number}` returns what its file holds. Send all its "
-        f"fields, corrected, to `blueprint unit revise {short_name} --unit {number}`."
-    )
+def revise_fix(short_name: str, number: str, held: Faulty) -> str:
+    send = f"to `blueprint unit revise {short_name} --unit {number}`"
+    named = held.content.get("id") if isinstance(held.content, dict) else None
+    if isinstance(named, str) and UNIT_NUMBER.fullmatch(named) and named != number:
+        # Repaired from what the file holds, one unit would become a copy of the other.
+        return (
+            f"Its file holds {named}, so do not send what `content` holds: take the text of {number} from git, and "
+            f"send all its fields but `id` {send}."
+        )
+    return f"Send all the fields of {number} but `id`, corrected from what `content` holds, {send}."
 
 
 @dataclass(frozen=True)
@@ -36,26 +36,6 @@ class Units:
     @property
     def numbers(self) -> list[str]:
         return [*self.sound, *self.faulty]
-
-    def titles(self) -> dict[str, str]:
-        # A faulty file still holds its title when it is too long or another field is at fault.
-        found = {number: unit.title for number, unit in self.sound.items()}
-        for number, unit in self.faulty.items():
-            title = unit.text("title")
-            if title is not None:
-                found[number] = title
-        return found
-
-    def places(self) -> dict[str, tuple[str, str | None]]:
-        # Where each unit says it sits, a faulty one too when its file still names a topic.
-        found: dict[str, tuple[str, str | None]] = {
-            number: (unit.topic.value, unit.section) for number, unit in self.sound.items() if unit.topic is not None
-        }
-        for number, unit in self.faulty.items():
-            topic = unit.text("topic")
-            if topic is not None:
-                found[number] = (topic, unit.text("section"))
-        return found
 
 
 def unit_file(folder: Path, number: str) -> Path:
@@ -89,7 +69,7 @@ def finite(number: str) -> float:
 
 
 def as_far_as_read(data: bytes) -> object:
-    # What a faulty file holds, so the agent can correct it: its JSON, or its text when a reply cannot hold it.
+    # What a damaged file holds, so the agent can correct it: its JSON, or its text when a reply cannot hold it.
     try:
         # NaN and Infinity are not JSON, and a number as large as 1e999 reads as infinity;
         # passed on, either would turn the reply into an internal error.
@@ -106,9 +86,7 @@ def read_unit(path: Path) -> UnitFile | Faulty:
     except ValidationError as error:
         return Faulty(field_errors(error), as_far_as_read(data))
     if unit.id != path.stem:
-        # Revised with what the file holds, one unit would become a copy of the other.
-        told = f"id: {unit.id} is not {path.stem}, the unit its file name says; take the text of {path.stem} from git"
-        return Faulty(told, unit.stored())
+        return Faulty(f"id: {unit.id} is not {path.stem}, the unit its file name says", unit.stored())
     return unit
 
 

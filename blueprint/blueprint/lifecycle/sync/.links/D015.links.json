@@ -19,14 +19,14 @@
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "start": 66,
-      "end": 72,
+      "end": 71,
       "name": "action_of: a claim with no proof does not hold back the link",
-      "fingerprint": "59cc13764fedc15d"
+      "fingerprint": "17095121bf069adc"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 114,
-      "end": 114,
+      "start": 113,
+      "end": 113,
       "name": "shown: not_proven: a claim with no proof is reported",
       "fingerprint": "8f04b4601e0e0970"
     }
@@ -36,7 +36,7 @@
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "start": 69,
       "end": 75,
-      "name": "test_each_claim_with_no_proof_or_no_anchor_is_named: a claim with no proof is reported; test_each_claim_with_no_proof_or_no_anchor_is_named: a claim with no proof does not hold back the link",
+      "name": "test_each_claim_with_no_proof_or_no_anchor_is_named: a claim with no proof is reported; test_each_claim_with_no_proof_or_no_anchor_is_named: a claim with no pro",
       "fingerprint": "bfdb956925ff108e"
     }
   ],

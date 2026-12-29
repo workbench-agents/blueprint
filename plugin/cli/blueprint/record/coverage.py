@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 
 from blueprint.outline.places import PlaceProblem, Places
-from blueprint.outline.store import OUTLINE_FILE
 from blueprint.record.tree import trees
 from blueprint.topics.model import Topic
 from blueprint.unit.model import UnitFile, kind_order
@@ -75,27 +74,21 @@ class Coverage:
             ],
         }
 
-    def misplaced_fields(self, short_name: str, outline_faulty: bool) -> dict[str, object]:
+    def misplaced_fields(self, short_name: str) -> dict[str, object]:
         if not self.misplaced:
             return {}
         return {
             "misplaced": {
                 number: {
                     "problem": unit.problem.text,
-                    "fix": misplaced_fix(short_name, number, unit.problem, outline_faulty),
+                    "fix": misplaced_fix(short_name, number, unit.problem),
                 }
                 for number, unit in self.misplaced.items()
             }
         }
 
 
-def misplaced_fix(short_name: str, number: str, problem: PlaceProblem, outline_faulty: bool) -> str:
-    if outline_faulty:
-        # Only the types' places count while the outline is faulty: the unit may sit in a section it declares.
-        return (
-            f"Its place may be right: {OUTLINE_FILE} is faulty, so only the places the record's types give count. "
-            f"Repair the outline first (the hint says how); move {number} only if it is still listed here."
-        )
+def misplaced_fix(short_name: str, number: str, problem: PlaceProblem) -> str:
     fix = (
         f"It covers nothing. Send all its fields, with a topic and a section the record allows or neither, "
         f"to `blueprint unit revise {short_name} --unit {number}`"

@@ -4,11 +4,12 @@ from blueprint.links import code
 from blueprint.links import store as links
 from blueprint.links.model import LINKED_KINDS, LinksFile, NewLinks, UnitState
 from blueprint.links.stale import shifted_since
+from blueprint.record.faults import refuse_damaged
 from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.unit import citations
 from blueprint.unit.model import UnitFile
-from blueprint.unit.store import Units, read_units, revise_fix, unit_numbers
+from blueprint.unit.store import Units, read_units, unit_file, unit_numbers
 
 # How a unit is linked, for `unit link` and `sync judge`. The caller holds the record's lock.
 
@@ -23,7 +24,7 @@ def check_present(folder: Path, units: Units, number: str) -> None:
         )
 
 
-def linkable(folder: Path, units: Units, number: str) -> UnitFile:
+def linkable(root: Path, folder: Path, units: Units, number: str) -> UnitFile:
     check_present(folder, units, number)
     if number[0] not in LINKED_KINDS:
         raise RefusalError(
@@ -31,14 +32,9 @@ def linkable(folder: Path, units: Units, number: str) -> UnitFile:
             f"The unit was not linked. {number} of {folder.name} is a rejected approach, which no code carries out.",
             "Link a decision or a constraint instead.",
         )
-    unit = units.sound.get(number)
-    if unit is None:
-        raise RefusalError(
-            ErrorCode.NOT_ALLOWED_NOW,
-            f"The unit was not linked. {number}.json is faulty: {units.faulty[number].problems}",
-            f"Repair the unit first. {revise_fix(folder.name, number)}",
-        )
-    return unit
+    if number in units.faulty:
+        refuse_damaged(root, {folder.name: [unit_file(folder, number)]})
+    return units.sound[number]
 
 
 SHIFTED = (
@@ -70,7 +66,7 @@ def check_places(root: Path, folder: Path, number: str, new: NewLinks) -> None:
 
 def prepared(root: Path, folder: Path, number: str, new: NewLinks) -> LinksFile:
     # What the unit's links file will hold, or the refusal that says why it cannot. Nothing is written.
-    unit = linkable(folder, read_units(folder, unit_numbers(folder)), number)
+    unit = linkable(root, folder, read_units(folder, unit_numbers(folder)), number)
     check_places(root, folder, number, new)
     references, unread = citations.wordings(root, folder, number)
     if unread:

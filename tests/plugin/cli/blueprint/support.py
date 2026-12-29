@@ -33,6 +33,17 @@ def register(monkeypatch: pytest.MonkeyPatch, command: Command) -> None:
     monkeypatch.setitem(COMMANDS, (command.noun, command.verb), command)
 
 
+def refused_as_damaged(answer: tuple[int, dict], *files: str) -> None:
+    """The command stopped at the damaged files named, and says which command returns what they hold."""
+    code, reply = answer
+    assert (code, reply["status"], reply["error"]) == (1, "failed", "not_allowed_now"), reply
+    assert set(reply) == FAILURE_KEYS
+    assert f"cannot be used as written: {', '.join(files)}." in reply["message"]
+    for file in files:
+        short_name = Path(file.replace("/.links/", "/")).parent.name
+        assert f"`blueprint record validate {short_name}`" in reply["hint"]
+
+
 AUTH = {"name": "Sign-in", "short_name": "auth", "types": ["code"]}
 
 

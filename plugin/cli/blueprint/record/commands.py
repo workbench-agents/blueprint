@@ -4,27 +4,27 @@ from pathlib import Path
 
 from blueprint.links import store as links
 from blueprint.links.model import UnitState
-from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline
+from blueprint.outline.places import applied
 from blueprint.record import removal, store
 from blueprint.record.coverage import cover
-from blueprint.record.faults import answered
-from blueprint.record.model import SYSTEM, NewRecord
+from blueprint.record.faults import damaged_links, damaged_units, refuse_damaged, sound_outline
+from blueprint.record.model import SYSTEM, NewRecord, RecordFile
 from blueprint.record.size import size_fields
-from blueprint.record.state import state_of
+from blueprint.record.state import components, state_of
 from blueprint.record.structure import structure_issues
 from blueprint.record.text import flat_text, outline_text
 from blueprint.record.validation import issues_of
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
-from blueprint.shared.reply import ErrorCode, Partial, RefusalError
+from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.stdin import read_model
 from blueprint.topics.model import TYPES, TypeName
 from blueprint.tree import store as tree
 from blueprint.tree.store import TREE_INIT
 from blueprint.unit import citations
-from blueprint.unit.store import Faulty, check_numbers, read_units, unit_numbers
+from blueprint.unit.store import Units, check_numbers, read_units, unit_numbers
 
 SCHEMA_COMMAND = "blueprint record schema"
 SCHEMA = Usage(f"{SCHEMA_COMMAND} [--type <name>]...", lists=frozenset({"type"}))
@@ -130,7 +130,17 @@ def chosen_format(given: str) -> Format:
     return Format(given)
 
 
-def show(args: list[str]) -> dict[str, object] | Partial:
+def damaged_in_view(folder: Path, loaded: RecordFile, units: Units) -> dict[str, list[Path]]:
+    # The damaged files a view of the whole record would be made from, but for its outline.
+    damaged = {folder.name: damaged_units(folder, units) + damaged_links(folder, units.numbers)}
+    # The state of a system is computed from the links files of the components beneath it.
+    for component in components(folder, SYSTEM in loaded.types):
+        if component != folder:
+            damaged[component.name] = damaged_links(component, unit_numbers(component))
+    return damaged
+
+
+def show(args: list[str]) -> dict[str, object]:
     parsed = parse(args, SHOW)
     short_name = parsed.positional
     store.check_short_name(short_name)
@@ -142,25 +152,29 @@ def show(args: list[str]) -> dict[str, object] | Partial:
         loaded = store.load(folder)
         present = unit_numbers(folder)
         asked = wanted_units(parsed.lists["unit"], present, folder)
-        # With --unit the reply is about the units asked for: no other file is read, and none makes it partial.
+        # With --unit the reply is about the units asked for: no other file is read, and a damaged one does not stop it.
         units = read_units(folder, asked)
-        outline = Outline() if flat else outlines.read_outline(folder, loaded.types)
+        if flat:
+            unread = damaged_links(folder, asked) if "links" in parsed.switches else []
+            refuse_damaged(root, {short_name: damaged_units(folder, units) + unread})
+            outline = Outline()
+        else:
+            outline = sound_outline(root, folder, loaded.types, damaged_in_view(folder, loaded, units))
     record: dict[str, object] = loaded.model_dump(mode="json")
     shown: dict[str, object] = {"record": record, "folder": str(folder)}
     stored = {"units": {number: unit.stored() for number, unit in units.sound.items()}}
-    faulty = list(units.faulty)
     if flat:
-        shown |= {"text": flat_text(loaded, units.sound, faulty)} if shape is Format.TEXT else stored
+        shown |= {"text": flat_text(loaded, units.sound)} if shape is Format.TEXT else stored
     else:
         # The state of a system is read from every record beneath it, so a call about some units skips it.
         with repo.file_errors_refused():
             state = state_of(folder, SYSTEM in loaded.types)
         record |= state.fields()
         shown |= size_fields(units.sound)
-        coverage = cover(outlines.places_of(outline, loaded.types), units.sound)
-        shown |= coverage.misplaced_fields(short_name, isinstance(outline, Faulty))
+        coverage = cover(applied(loaded.types, outline), units.sound)
+        shown |= coverage.misplaced_fields(short_name)
         shown |= (
-            {"text": outline_text(loaded, state.state, coverage, faulty, outline_faulty=isinstance(outline, Faulty))}
+            {"text": outline_text(loaded, state.state, coverage)}
             if shape is Format.TEXT
             else stored | coverage.outline_fields()
         )
@@ -168,28 +182,17 @@ def show(args: list[str]) -> dict[str, object] | Partial:
         # Both directions at once, for every unit shown; what cites a unit is read from the whole tree.
         with repo.file_errors_refused():
             shown["citations"] = citations.of_units(root, folder, asked)
-    faulty_links = None
     if "links" in parsed.switches:
-        # Of a system's units, only those that were linked are shown (links:D042); a faulty file makes the reply
-        # partial.
+        # Of a system's units, only those that were linked are shown (links:D042).
         with repo.file_errors_refused():
-            found, faulty_links = links.of_units(folder, asked)
+            found, _ = links.of_units(folder, asked)
         unlinked = links.planned(asked, found, system=SYSTEM in loaded.types)
         shown["links"] = {
             number: found[number].shown() if number in found else NOT_LINKED
             for number in asked
-            if number in found or (number in unlinked and number not in faulty_links)
+            if number in found or number in unlinked
         }
-    # What a unit's file holds can be large, so it is returned only for a unit asked for by name; the outline is small.
-    return answered(
-        shown,
-        short_name,
-        units,
-        outline,
-        content_of=frozenset(faulty) if flat else frozenset(),
-        outline_content=True,
-        faulty_links=faulty_links,
-    )
+    return shown
 
 
 def validate_all(root: Path) -> dict[str, object]:

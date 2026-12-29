@@ -4,19 +4,19 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 101,
-      "end": 112,
+      "start": 81,
+      "end": 90,
       "name": "read_unit",
-      "fingerprint": "7ceebd75f1993259"
+      "fingerprint": "1035ab31d9ff2a07"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
-      "start": 25,
-      "end": 53,
-      "name": "test_a_unit_file_that_does_not_fit_the_model_is_named_as_faulty_when_read",
-      "fingerprint": "f352896431302b3b"
+      "start": 36,
+      "end": 63,
+      "name": "test_a_unit_file_that_does_not_fit_the_model_is_returned_as_damaged_by_validate_alone",
+      "fingerprint": "45c0a71feedc848f"
     }
   ],
   "references": {}

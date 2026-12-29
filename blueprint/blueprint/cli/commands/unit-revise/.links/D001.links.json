@@ -4,59 +4,52 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 185,
-      "end": 185,
+      "start": 175,
+      "end": 175,
       "name": "unit revise takes all written fields and overwrites the file",
       "fingerprint": "cdf1da538dd6e496"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 194,
-      "end": 198,
+      "start": 185,
+      "end": 188,
       "name": "the checks of a new unit are run",
-      "fingerprint": "46b24cd74e7ed389"
+      "fingerprint": "b9caf38fb7390ed7"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 195,
-      "end": 198,
-      "name": "the checks of a new unit are run",
-      "fingerprint": "2294de29bb6829ab"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 198,
-      "end": 200,
+      "start": 188,
+      "end": 190,
       "name": "unit revise takes all written fields and overwrites the file; sending the same content twice changes nothing",
-      "fingerprint": "ae42e6cec2712930"
+      "fingerprint": "055778e79473f5a6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 142,
-      "end": 152,
+      "start": 143,
+      "end": 153,
       "name": "unit revise takes all written fields and overwrites the file; the unit keeps its number",
       "fingerprint": "683ef5745f0d89f6"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 155,
-      "end": 163,
+      "start": 156,
+      "end": 164,
       "name": "sending the same content twice changes nothing",
       "fingerprint": "0cae3f380742e419"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 186,
-      "end": 193,
+      "start": 187,
+      "end": 194,
       "name": "the checks of a new unit are run",
       "fingerprint": "9d2209f7a5746d23"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 204,
-      "end": 208,
+      "start": 205,
+      "end": 209,
       "name": "the checks of a new unit are run",
       "fingerprint": "44cb1525c617c452"
     }

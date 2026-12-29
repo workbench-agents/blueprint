@@ -1,29 +1,50 @@
 {
   "state": "implemented",
-  "wording": "3b05ba26a7d92441",
+  "wording": "453b247f9591d610",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 183,
-      "end": 192,
-      "name": "show: content only for a unit asked for",
-      "fingerprint": "60218a0ccb822693"
+      "start": 198,
+      "end": 214,
+      "name": "validate_all: with no name only the count",
+      "fingerprint": "9213c64a3c7a4529"
     },
     {
-      "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 40,
-      "end": 45,
-      "name": "answered: faulty units",
-      "fingerprint": "c8470b8d5fcd746e"
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 37,
+      "end": 49,
+      "name": "the content in an issue",
+      "fingerprint": "c546c76aabc98d94"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "start": 71,
+      "end": 78,
+      "name": "its JSON, or its text",
+      "fingerprint": "8c5561c11e0ba74e"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 336,
+      "end": 353,
+      "name": "with no name nothing of what they hold",
+      "fingerprint": "ac4f01f8003efb53"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
-      "start": 70,
-      "end": 87,
-      "name": "test_a_faulty_unit_comes_with_what_its_file_holds_and_how_to_repair_it",
-      "fingerprint": "517a75b05a4d0424"
+      "start": 84,
+      "end": 97,
+      "name": "its JSON, or its text",
+      "fingerprint": "c20fc30fe0d9506b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "start": 109,
+      "end": 122,
+      "name": "a number a reply cannot hold",
+      "fingerprint": "fc72c4cd91d3341a"
     }
   ],
   "references": {}

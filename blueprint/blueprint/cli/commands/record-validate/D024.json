@@ -1,7 +1,7 @@
 {
   "id": "D024",
   "title": "A links file with no unit to belong to, or that does not fit its model, is a links issue",
-  "statement": "A links file for a rejected approach or with no unit, one that does not fit its model, and any file in .links but a dot-file are links issues. None is checked while the unit's own file is faulty.",
+  "statement": "A links file for a rejected approach or with no unit, one that does not fit its model, and any file in .links but a dot-file are links issues. None is checked while the unit's own file is damaged.",
   "why": "Every links file has its unit ([[links:D013]]). A dot-file is a write's temporary file.",
   "topic": "interface",
   "section": "output"

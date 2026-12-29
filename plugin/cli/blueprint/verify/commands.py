@@ -7,7 +7,7 @@ from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
 from blueprint.shared.markdown import table
-from blueprint.shared.reply import ErrorCode, Partial, RefusalError
+from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.stdin import read_model
 from blueprint.tree import store as tree
 from blueprint.unit import batch, linking, store
@@ -45,17 +45,14 @@ def waiting(found: Report) -> dict[str, list[str]]:
 
 def why_not(found: Report, name: str) -> str | None:
     # Why a unit's link cannot be judged now, or None when it can.
-    links = found.linked.get(name)
-    if unread := [one for one in (name, *(links.references if links else ())) if found.unreadable(one)]:
-        return f"{name} cannot be judged while a file of {', '.join(unread)} cannot be read"
-    if links is None:
+    if found.never_linked(name):
         return f"{name} is not linked: sync links a decision or a constraint first"
     if name not in found.intact:
         return f"{name} is stale: sync links it again first"
     return None
 
 
-def show(args: list[str]) -> dict[str, object] | Partial:
+def show(args: list[str]) -> dict[str, object]:
     parsed = parse(args, SHOW)
     root = repo.repo_root()
     numbers = parsed.lists["unit"]
@@ -63,7 +60,7 @@ def show(args: list[str]) -> dict[str, object] | Partial:
         if numbers:
             raise RefusalError(ErrorCode.INVALID_INPUT, "--unit needs the record it is of.", f"Run it as: {SHOW.text}")
         found = report(root)
-        return found.answer({"waiting": waiting(found)})
+        return {"waiting": waiting(found)}
     with repo.file_errors_refused():
         folder = tree.find(root, parsed.positional)
         store.check_numbers(numbers)
@@ -79,7 +76,7 @@ def show(args: list[str]) -> dict[str, object] | Partial:
                 f"{'; '.join(wrong)}.",
                 "Leave them out, or put right what is said of each first.",
             )
-        return found.answer({"units": [brief(root, found, folder, number) for number in dict.fromkeys(named)]})
+        return {"units": [brief(root, found, folder, number) for number in dict.fromkeys(named)]}
 
 
 def brief(root: Path, found: Report, folder: Path, number: str) -> dict[str, object]:
@@ -101,8 +98,8 @@ def split(links: LinksFile) -> list[tuple[str, str, str]]:
 
 def wording(folder: Path, number: str) -> dict[str, str]:
     # The why is left out: it claims nothing (links:D041).
-    unit = store.read_units(folder, [number]).sound.get(number)
-    return {} if unit is None else {"title": unit.title, "statement": unit.statement}
+    unit = store.read_units(folder, [number]).sound[number]
+    return {"title": unit.title, "statement": unit.statement}
 
 
 def check(found: Report, judged: list[Verification]) -> None:
@@ -125,11 +122,11 @@ def check(found: Report, judged: list[Verification]) -> None:
             ErrorCode.NOT_ALLOWED_NOW if unfit else ErrorCode.INVALID_INPUT,
             f"Nothing was recorded. {'; '.join([*unfit, *wrong])}.",
             "Read each unit named with `blueprint verify show <short_name> --unit <number>`, judge it as it is now, "
-            "and send the judgement again. Leave out one that is stale, not linked or cannot be read.",
+            "and send the judgement again. Leave out one that is stale or not linked.",
         )
 
 
-def judge(args: list[str]) -> dict[str, object] | Partial:
+def judge(args: list[str]) -> dict[str, object]:
     file = parse(args, JUDGE).singles.get("from")
     judged = read_model(Verifications, SCHEMA.text, "Nothing was recorded.", file=file).units
     root = repo.repo_root()
@@ -144,7 +141,7 @@ def judge(args: list[str]) -> dict[str, object] | Partial:
         written = batch.write([(folders[one.record], one.number, state_in(found, one, verdicts)) for one in judged])
         units = [answered(one, verdicts[one.unit], idle[one.unit], written[one.unit]) for one in judged]
     rows = [row(one, verdicts[one.unit], idle[one.unit]) for one in judged]
-    return found.answer({"units": units, "to_fix": to_fix(verdicts), "table": table(COLUMNS, rows)})
+    return {"units": units, "to_fix": to_fix(verdicts), "table": table(COLUMNS, rows)}
 
 
 def idle_of(judged: Verification, found: Report) -> list[str]:

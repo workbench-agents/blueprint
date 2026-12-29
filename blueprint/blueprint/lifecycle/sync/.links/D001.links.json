@@ -39,10 +39,10 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 62,
-      "end": 72,
+      "start": 58,
+      "end": 71,
       "name": "action_of: links it again, has its wording revised, or raises it with the user",
-      "fingerprint": "648f4d44faa38195"
+      "fingerprint": "a84240810dc900a6"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -53,8 +53,8 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 165,
-      "end": 166,
+      "start": 164,
+      "end": 165,
       "name": "judge: only linked units are written: links each planned unit to the code and tests that carry it out",
       "fingerprint": "aacfd9b4b04542b7"
     },

@@ -1,0 +1,7 @@
+{
+  "id": "R003",
+  "title": "Partial replies: each command works around a damaged file",
+  "statement": "Every command would answer as far as it could, with the status `partial`, the damaged files named in a field and a hint on their repair.",
+  "why": "It was so until #556. Each new command had to carry it, eight in the end, for a case no real record was found to have. The reason for it, several units over a lowered limit, is met by the repairs of [[D006]].",
+  "of": "D001"
+}

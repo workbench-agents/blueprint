@@ -1,7 +1,7 @@
 {
   "id": "D005",
-  "title": "What a faulty file holds is returned only when the unit is asked for",
-  "statement": "The content of a faulty file is returned only when its unit is asked for by name, with `--unit`.",
-  "why": "A file can be large, and the agent needs it only to repair that unit.",
+  "title": "What a damaged file holds is returned only for a record asked for by name",
+  "statement": "`record validate` with no name counts the damaged files among the issues of each record and returns nothing of what they hold. The content is its JSON, or its text when it is not JSON or holds a number a reply cannot.",
+  "why": "A file can be large, and the agent repairs one record at a time.",
   "of": "D001"
 }

@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 114,
-      "end": 132,
+      "start": 151,
+      "end": 169,
       "name": "its baseline and files not committed",
       "fingerprint": "66325eb287b444da"
     },
@@ -19,51 +19,51 @@
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 129,
-      "end": 165,
+      "end": 164,
       "name": "each stale unit named with its state and reasons; each cited unit reworded or gone",
-      "fingerprint": "feeca1eb83513389"
+      "fingerprint": "a75efa2935ff78d3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 48,
-      "end": 64,
+      "start": 55,
+      "end": 71,
       "name": "each stale unit named with its state and reasons",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 136,
-      "end": 145,
+      "start": 150,
+      "end": 159,
       "name": "each cited unit reworded or gone",
       "fingerprint": "046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 209,
-      "end": 214,
+      "start": 191,
+      "end": 196,
       "name": "each cited unit reworded or gone",
       "fingerprint": "88290f1e0e3ad16b"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 230,
-      "end": 234,
+      "start": 212,
+      "end": 216,
       "name": "each stale unit named with its state and reasons",
       "fingerprint": "8372d104b5596a50"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 469,
-      "end": 476,
+      "start": 432,
+      "end": 439,
       "name": "each place not intact with its state and where it is now",
       "fingerprint": "832b2c9011943beb"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 606,
-      "end": 613,
+      "start": 569,
+      "end": 576,
       "name": "its baseline and files not committed",
       "fingerprint": "92a61fb3a71df05c"
     }

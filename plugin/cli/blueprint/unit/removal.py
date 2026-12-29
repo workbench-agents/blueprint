@@ -2,6 +2,7 @@ from pathlib import Path
 
 from blueprint.links import store as links
 from blueprint.links.model import LINKS_FOLDER
+from blueprint.record.faults import damaged_units, refuse_damaged
 from blueprint.record.removal import references_to
 from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError
@@ -11,13 +12,8 @@ from blueprint.unit.store import Units
 
 
 def owners(units: Units, numbers: frozenset[str]) -> dict[str, str]:
-    # The units left behind that name one being removed in of, a faulty one too when its file still names it.
-    found = {number: unit.of for number, unit in units.sound.items() if unit.of in numbers}
-    for number, unit in units.faulty.items():
-        named = unit.text("of")
-        if named in numbers:
-            found[number] = named
-    return {number: of for number, of in found.items() if number not in numbers}
+    # The units left behind that name one being removed in of.
+    return {number: unit.of for number, unit in units.sound.items() if unit.of in numbers and number not in numbers}
 
 
 def files_of(folder: Path, numbers: list[str]) -> list[Path]:
@@ -42,6 +38,9 @@ def remove(root: Path, folder: Path, numbers: list[str]) -> None:
             f"Its units: {', '.join(units.numbers) or 'none yet'}.",
         )
     removed = frozenset(numbers)
+    # A damaged unit left behind may belong to one of them; one that goes is not needed.
+    left = Units(units.sound, {number: unit for number, unit in units.faulty.items() if number not in removed})
+    refuse_damaged(root, {short_name: damaged_units(folder, left)})
     belonging = owners(units, removed)
     files = files_of(folder, numbers)
     others = [found for named in tree.records(root).values() for found in named]

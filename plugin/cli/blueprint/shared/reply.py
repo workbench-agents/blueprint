@@ -1,5 +1,5 @@
 import json
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from enum import StrEnum
 
 from pydantic import ValidationError
@@ -7,7 +7,6 @@ from pydantic import ValidationError
 
 class Status(StrEnum):
     OK = "ok"
-    PARTIAL = "partial"
     FAILED = "failed"
 
 
@@ -37,8 +36,6 @@ class RefusalError(Exception):
 
 # "ok" was the envelope's first name; it stays reserved so that no command brings it back as a field.
 ENVELOPE_KEYS = frozenset({"status", "ok", "error", "message", "hint", "next"})
-# The fields that say why a reply is partial: a partial reply has one of them, and an ok reply has none.
-CAUSE_KEYS = frozenset({"faulty", "faulty_outline", "faulty_links"})
 
 
 def check_fields(fields: dict[str, object]) -> None:
@@ -55,24 +52,6 @@ class Ok:
 
     def __post_init__(self) -> None:
         check_fields(self.fields)
-        cause = sorted(CAUSE_KEYS & self.fields.keys())
-        if cause:
-            msg = f"a reply that names a faulty file is partial, not ok: {cause}"
-            raise ValueError(msg)
-
-
-@dataclass(frozen=True)
-class Partial:
-    # What a command returns, in place of its fields, when a file it used is still faulty.
-    fields: dict[str, object]
-    hint: str
-    next: list[NextAction] = field(default_factory=list)
-
-    def __post_init__(self) -> None:
-        check_fields(self.fields)
-        if not any(self.fields.get(key) for key in CAUSE_KEYS) or not self.hint:
-            msg = "a partial reply names a faulty file and has a hint"
-            raise ValueError(msg)
 
 
 @dataclass(frozen=True)
@@ -83,7 +62,7 @@ class Failure:
     next: list[NextAction]
 
 
-type Reply = Ok | Partial | Failure
+type Reply = Ok | Failure
 
 
 def to_json(reply: Reply) -> str:
@@ -91,8 +70,6 @@ def to_json(reply: Reply) -> str:
     match reply:
         case Ok():
             body = {"status": Status.OK, **reply.fields, "next": next_actions}
-        case Partial():
-            body = {"status": Status.PARTIAL, **reply.fields, "hint": reply.hint, "next": next_actions}
         case Failure():
             body = {
                 "status": Status.FAILED,

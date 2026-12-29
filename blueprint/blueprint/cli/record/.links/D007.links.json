@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "8a5c4cb0aa5f246a",
   "anchors": [
     {
@@ -11,18 +11,18 @@
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 44,
-      "end": 65,
+      "start": 50,
+      "end": 70,
       "name": "state_of, computed: its state is computed from its units",
-      "fingerprint": "5875ca4af4e193a2"
+      "fingerprint": "0e69a4057c9d7125"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 23,
-      "end": 39,
-      "name": "test_a_created_record_is_returned_by_show: record.json holds name, short name, schema version and types; test_a_created_record_is_returned_by_show: its state is never stored",
+      "start": 26,
+      "end": 42,
+      "name": "test_a_created_record_is_returned_by_show: record.json holds name, short name, schema version and types; test_a_created_record_is_returned_by_show: its state is",
       "fingerprint": "b72aa4cb8f49e452"
     },
     {

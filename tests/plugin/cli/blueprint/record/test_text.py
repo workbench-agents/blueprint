@@ -1,6 +1,6 @@
 from blueprint.record.state import RecordState
 
-from tests.plugin.cli.blueprint.support import AUTH, NO_DATA, RETRIES, add_unit, edit_record, outline_file
+from tests.plugin.cli.blueprint.support import AUTH, NO_DATA, RETRIES, add_unit, edit_record
 
 
 def text(cli, *flags: str) -> str:
@@ -116,18 +116,6 @@ def test_units_whose_of_form_a_loop_are_all_shown_at_the_top_with_their_of(auth,
     assert shown.index("D002") < shown.index("C001") < shown.index("D003")
 
 
-def test_the_text_names_the_faulty_units_after_the_sound_ones(repo, cli):
-    cli("tree", "init", stdin=AUTH)
-    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
-    add_unit(repo, "D001")
-    add_unit(repo, "D002", title="x" * 100)
-    code, reply = cli("record", "show", "auth", "--format", "text")
-    assert code == 0, reply
-    assert reply["text"].endswith("\n\nNot shown, their files do not fit the unit model: D002")
-    assert "D001 unit D001" in reply["text"]
-    assert list(reply["faulty"]) == ["D002"]
-
-
 def test_a_chain_of_units_deeper_than_calls_may_nest_is_shown(repo, cli):
     cli("tree", "init", stdin=AUTH)
     deep = 1200
@@ -209,22 +197,14 @@ def test_topics_follow_the_reading_order_whatever_order_the_units_were_made_in(r
     ]
 
 
-def test_misplaced_units_follow_those_with_no_topic_and_a_faulty_outline_is_named_first(auth, repo, cli):
+def test_misplaced_units_follow_those_with_no_topic(auth, repo, cli):
     edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
     add_unit(repo, "D001", topic="flow")
     add_unit(repo, "D002")
-    outline_file(repo).write_text("{")
     lines = text(cli).splitlines()
-    assert (
-        lines.index("No topic")
-        < lines.index("D002 unit D002")
-        < lines.index("Misplaced: their place is not in the outline")
-    )
-    assert lines.index("Misplaced: their place is not in the outline") < lines.index("D001 unit D001")
-    # Before the gaps it explains: right under the heading.
-    assert lines[2] == "Not applied: outline.json is faulty, so the outline is the one the types give."
-    missing = next(n for n, line in enumerate(lines) if line.startswith("Missing:"))
-    assert missing > 2
+    order = ["No topic", "D002 unit D002", "Misplaced: their place is not in the outline", "D001 unit D001"]
+    assert [line for line in lines if line in order] == order
+    assert lines[2].startswith("Missing:")
 
 
 def test_units_named_with_unit_show_no_outline(auth, cli):

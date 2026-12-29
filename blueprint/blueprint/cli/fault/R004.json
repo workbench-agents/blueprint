@@ -1,0 +1,7 @@
+{
+  "id": "R004",
+  "title": "Saving the marked wrapper in the repository",
+  "statement": "A damaged unit would be rewritten on disk as JSON that marks it as damaged and holds what the file held, for an agent to repair later.",
+  "why": "It is a second file format to write, read and take apart, and git already keeps the file as it was.",
+  "of": "D001"
+}

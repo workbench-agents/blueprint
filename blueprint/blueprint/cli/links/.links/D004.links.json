@@ -5,37 +5,37 @@
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 129,
-      "end": 165,
+      "end": 164,
       "name": "checked",
-      "fingerprint": "feeca1eb83513389"
+      "fingerprint": "a75efa2935ff78d3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 48,
-      "end": 64,
+      "start": 55,
+      "end": 71,
       "name": "test_an_edited_anchor_makes_its_unit_stale",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 103,
-      "end": 106,
+      "start": 110,
+      "end": 113,
       "name": "test_a_deleted_test_loses_the_proof",
       "fingerprint": "6552e26627797d47"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 109,
-      "end": 116,
+      "start": 123,
+      "end": 130,
       "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time",
       "fingerprint": "4d8113df1eb8d209"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 136,
-      "end": 145,
+      "start": 150,
+      "end": 159,
       "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
       "fingerprint": "046729cf60aa6e49"
     }

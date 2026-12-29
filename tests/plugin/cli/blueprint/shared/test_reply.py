@@ -3,7 +3,7 @@ import math
 import pytest
 
 from blueprint.shared.command import Command
-from blueprint.shared.reply import ErrorCode, Partial, RefusalError, Status
+from blueprint.shared.reply import ErrorCode, RefusalError, Status
 from tests.plugin.cli.blueprint.support import FAILURE_KEYS, register, run
 
 
@@ -15,55 +15,16 @@ def refusing(code: ErrorCode) -> Command:
 
 
 def test_the_statuses_are_the_fixed_list():
-    assert [s.value for s in Status] == ["ok", "partial", "failed"]
+    assert [s.value for s in Status] == ["ok", "failed"]
 
 
 def test_status_is_the_first_name_of_every_reply(capsys, monkeypatch):
     register(monkeypatch, Command("test", "fine", "answers", lambda args: {"value": 1}))
-    register(
-        monkeypatch,
-        Command("test", "part", "answers in part", lambda args: Partial({"faulty": {"D001": {}}}, "Repair.")),
-    )
     register(monkeypatch, refusing(ErrorCode.CONFLICT))
-    for verb, status, code in (("fine", "ok", 0), ("part", "partial", 0), ("refuse", "failed", 1)):
+    for verb, status, code in (("fine", "ok", 0), ("refuse", "failed", 1)):
         exit_code, reply = run(capsys, "test", verb)
         assert (exit_code, next(iter(reply)), reply["status"]) == (code, "status", status)
         assert "ok" not in reply
-
-
-def test_a_partial_reply_is_the_fields_with_a_hint_and_exits_zero(capsys, monkeypatch):
-    fields: dict[str, object] = {"value": 1, "faulty": {"D001": {"problems": "why: too long"}}}
-    register(monkeypatch, Command("test", "part", "answers in part", lambda args: Partial(fields, "Repair D001.")))
-
-    code, reply = run(capsys, "test", "part")
-
-    assert code == 0
-    assert set(reply) == {"status", "value", "faulty", "hint", "next"}
-    assert reply["hint"] == "Repair D001."
-    assert reply["next"]
-
-
-@pytest.mark.parametrize(
-    "answer",
-    [
-        # An ok reply never names a faulty file: the caller would have to notice the field.
-        lambda args: {"faulty": {"D001": {}}},
-        lambda args: {"faulty_outline": {}},
-        lambda args: {"faulty_links": {"D001": {}}},
-        # A partial reply says what is faulty and what to do about it.
-        lambda args: Partial({"value": 1}, "Repair."),
-        lambda args: Partial({"faulty": {}, "faulty_outline": {}, "faulty_links": {}}, "Repair."),
-        lambda args: Partial({"faulty": {"D001": {}}}, ""),
-        lambda args: Partial({"faulty": {"D001": {}}, "hint": "x"}, "Repair."),
-    ],
-)
-def test_a_reply_whose_status_and_fields_disagree_is_an_internal_error(capsys, monkeypatch, tmp_path, answer):
-    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path))
-    register(monkeypatch, Command("test", "clash", "clashes", answer))
-
-    code, reply = run(capsys, "test", "clash")
-
-    assert (code, reply["status"], reply["error"]) == (1, "failed", "internal")
 
 
 def test_the_error_codes_are_the_fixed_list():

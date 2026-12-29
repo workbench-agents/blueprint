@@ -1,12 +1,11 @@
 import sys
-from dataclasses import replace
 
 from blueprint.cli import crash
 from blueprint.cli.index import COMMANDS, next_actions
 from blueprint.repo import pin
 from blueprint.shared import repo
 from blueprint.shared.command import Command
-from blueprint.shared.reply import ErrorCode, Failure, Ok, Partial, RefusalError, Reply, to_json
+from blueprint.shared.reply import ErrorCode, Failure, Ok, RefusalError, Reply, to_json
 
 BUG_FORM = "https://github.com/workbench-agents/blueprint/issues/new?template=bug.yml"
 
@@ -16,7 +15,7 @@ def command_of(argv: list[str]) -> Command | None:
     return COMMANDS.get((argv[0], argv[1])) if len(argv) >= 2 else None
 
 
-def dispatch(argv: list[str]) -> Ok | Partial:
+def dispatch(argv: list[str]) -> Ok:
     command = command_of(argv)
     if command is None:
         given = " ".join(argv[:2])
@@ -26,10 +25,7 @@ def dispatch(argv: list[str]) -> Ok | Partial:
             f"Run one of: {', '.join(command.spelling for command in COMMANDS.values())}.",
         )
     refuse_bad_settings()
-    answer = command.run(argv[2:])
-    if isinstance(answer, Partial):
-        return replace(answer, next=next_actions(command))
-    return Ok(answer, next_actions(command))
+    return Ok(command.run(argv[2:]), next_actions(command))
 
 
 def refuse_bad_settings() -> None:
@@ -75,7 +71,6 @@ def main(argv: list[str]) -> int:
         reply = internal_error(exc, argv)
         text = to_json(reply)
     sys.stdout.write(text + "\n")
-    # A partial reply is one the caller can use, so it does not stop a chain of commands.
     return 1 if isinstance(reply, Failure) else 0
 
 

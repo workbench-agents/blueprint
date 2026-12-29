@@ -7,16 +7,17 @@ from blueprint.unit.model import UNIT_NUMBER_SHAPE
 from tests.plugin.cli.blueprint.support import (
     AUTH,
     COUNTERS,
+    LINKED_LINKS,
     SYSTEM,
     UNIT,
     add_unit,
     commit_all,
     edit_record,
-    LINKED_LINKS,
     links_file,
     lock_is_held,
     outline_file,
     record_file,
+    refused_as_damaged,
     unit_file,
     write_links,
 )
@@ -131,29 +132,20 @@ def test_an_unknown_format_is_refused_with_the_list(repo, cli, shape):
 
 
 @pytest.mark.parametrize("shape", ["json", "text"])
-def test_only_the_files_of_the_units_asked_for_make_the_reply_partial(repo, cli, shape):
+def test_only_a_damaged_file_of_the_units_asked_for_stops_show(repo, cli, shape):
     cli("tree", "init", stdin=AUTH)
     edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
     add_unit(repo, "D001")
     unit_file(repo, "D002").write_text("{}")
     outline_file(repo).write_text("{")
-    # Nothing in the reply was computed from D002 or the outline: the unit asked for came back whole.
+    # Nothing in the reply is computed from D002 or the outline: the unit asked for comes back whole.
     code, reply = cli("record", "show", "auth", "--unit", "D001", "--format", shape)
     assert (code, reply["status"]) == (0, "ok")
-    assert set(reply) == {
-        "status",
-        "record",
-        "folder",
-        "units" if shape == "json" else "text",
-        "next",
-    }
-    code, reply = cli("record", "show", "auth", "--unit", "D002", "--format", shape)
-    assert (code, reply["status"]) == (0, "partial")
-    assert list(reply["faulty"]) == ["D002"]
-    assert "faulty_outline" not in reply
-    code, reply = cli("record", "show", "auth")
-    assert (code, reply["status"]) == (0, "partial")
-    assert list(reply["faulty"]) == ["D002"]
+    assert set(reply) == {"status", "record", "folder", "units" if shape == "json" else "text", "next"}
+    refused_as_damaged(cli("record", "show", "auth", "--unit", "D002", "--format", shape), "blueprint/auth/D002.json")
+    refused_as_damaged(
+        cli("record", "show", "auth", "--format", shape), "blueprint/auth/outline.json", "blueprint/auth/D002.json"
+    )
 
 
 def test_the_edges_of_a_record_name_are_trimmed(repo, cli):
@@ -260,12 +252,12 @@ def test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it(two_
     assert "citations" not in cli("record", "show", "billing")[1]
 
 
-def test_citations_of_a_faulty_unit_are_read_from_its_file_and_the_reply_is_partial(two_records, repo, cli):
+def test_what_a_damaged_unit_of_another_record_cites_still_counts(two_records, repo, cli):
     path = repo / "blueprint" / "blueprint" / "billing" / "D001.json"
     path.write_text(json.dumps({"id": "D001", "statement": "As [[auth:D001]] says."}))
-    code, reply = cli("record", "show", "billing", "--unit", "D001", "--citations")
-    assert (code, reply["status"]) == (0, "partial"), reply
-    assert reply["citations"]["D001"]["cites"] == ["auth:D001"]
+    refused_as_damaged(
+        cli("record", "show", "billing", "--unit", "D001", "--citations"), "blueprint/blueprint/billing/D001.json"
+    )
     assert cli("record", "show", "auth", "--citations")[1]["citations"]["D001"]["cited_by"] == ["billing:D001"]
 
 
@@ -342,20 +334,18 @@ def test_a_unit_with_no_links_file_is_shown_as_planned(linked, cli):
     assert reply["links"]["D002"] == PLANNED_SHOWN
 
 
-def test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired(linked, cli):
+def test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links(linked, cli):
     write_links(linked, "D002", json.dumps(LINKED | {"state": "planned", "wording": None, "anchors": [], "proofs": []}))
-    code, reply = cli("record", "show", "auth", "--links")
-    assert (code, reply["status"]) == (0, "partial"), reply
-    assert reply["links"] == {"D001": SHOWN}
-    assert set(reply["faulty_links"]) == {"D002"}
-    assert reply["faulty_links"]["D002"]["file"] == ".links/D002.links.json"
-    assert "a planned unit has no links file" in reply["faulty_links"]["D002"]["problems"]
-    assert "`blueprint unit link auth --unit <number>` writes it anew when the unit has code" in reply["hint"]
-    assert "tell the user to remove .links/<number>.links.json" in reply["hint"]
+    file = "blueprint/auth/.links/D002.links.json"
+    # The record's state is computed from the links files, so it is stopped without --links too.
+    for args in ((), ("--links",), ("--unit", "D002", "--links")):
+        refused_as_damaged(cli("record", "show", "auth", *args), file)
+    [problem] = [issue["problem"] for issue in cli("record", "validate", "auth")[1]["issues"] if "damaged" in issue]
+    assert "a planned unit has no links file" in problem
 
-    # Only --links reads the links files, and only those of the units asked for.
-    assert cli("record", "show", "auth")[1]["status"] == "ok"
-    assert cli("record", "show", "auth", "--unit", "D001", "--links")[1]["status"] == "ok"
+    # With --unit only --links reads the links files, and only those of the units asked for.
+    assert cli("record", "show", "auth", "--unit", "D002")[0] == 0
+    assert cli("record", "show", "auth", "--unit", "D001", "--links")[0] == 0
 
 
 def test_a_system_shows_the_links_of_the_units_that_have_them(two_records, repo, cli):
@@ -370,8 +360,7 @@ def test_a_system_shows_the_links_of_the_units_that_have_them(two_records, repo,
     (folder / "D001.links.json").write_text(json.dumps(LINKED))
     assert cli("record", "show", "blueprint", "--links")[1]["links"] == {"D001": SHOWN}
     (folder / "D002.links.json").write_text("{}")
-    code, reply = cli("record", "show", "blueprint", "--links")
-    assert (code, reply["status"], set(reply["faulty_links"])) == (0, "partial", {"D002"})
+    refused_as_damaged(cli("record", "show", "blueprint", "--links"), "blueprint/blueprint/.links/D002.links.json")
 
 
 def test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing(two_records, repo, cli):

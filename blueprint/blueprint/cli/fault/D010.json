@@ -1,7 +1,0 @@
-{
-  "id": "D010",
-  "title": "Every write to a record reads its outline",
-  "statement": "`unit create` and `unit revise` read `outline.json` for every unit, placed or not, and name a faulty one in `faulty_outline`, without what it holds. `outline revise` names the faulty units.",
-  "why": "The status of a reply then depends on the record, not on the unit sent.",
-  "of": "D003"
-}

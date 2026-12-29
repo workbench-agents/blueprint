@@ -1,7 +1,7 @@
 {
   "id": "R002",
-  "title": "Repairing a unit only when no other file is faulty",
-  "statement": "`unit revise` would repair a faulty unit only while every other file of the record is sound.",
+  "title": "Repairing a unit only when no other file is damaged",
+  "statement": "`unit revise` would repair a damaged unit only while every other file of the record is sound.",
   "why": "A lowered limit breaks several units at once, and each repair would be blocked by the others.",
-  "of": "D001"
+  "of": "D006"
 }

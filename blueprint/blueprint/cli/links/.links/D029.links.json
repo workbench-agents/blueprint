@@ -1,39 +1,39 @@
 {
   "state": "implemented",
-  "wording": "36edb11d74d4ed35",
+  "wording": "5769ad77ec28083d",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/faults.py",
+      "start": 39,
+      "end": 48,
+      "name": "each refusal names the fix for its cause",
+      "fingerprint": "a47e64331a53d5b4"
+    },
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
       "start": 120,
-      "end": 146,
-      "name": "refuses a unit that cites one missing, faulty, or of a shared short name",
-      "fingerprint": "49d631b8b0e90c01"
+      "end": 147,
+      "name": "refuses a unit that cites one missing, damaged, or of a shared short name",
+      "fingerprint": "a7ac21159494c537"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 26,
-      "end": 41,
-      "name": "refuses a unit whose own file is faulty",
-      "fingerprint": "1d9eaac936241914"
+      "start": 35,
+      "end": 37,
+      "name": "refuses a unit whose own file is damaged",
+      "fingerprint": "ce444e500e96038b"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 34,
-      "end": 39,
-      "name": "each refusal names the fix for its cause",
-      "fingerprint": "2199b2be298234f4"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 75,
-      "end": 81,
+      "start": 71,
+      "end": 77,
       "name": "refuses a unit that cites one missing, faulty, or of a shared short name",
       "fingerprint": "11251edce3ecb9e4"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 76,
-      "end": 81,
+      "start": 72,
+      "end": 77,
       "name": "each refusal names the fix for its cause",
       "fingerprint": "93787d151a87cf2d"
     }
@@ -41,36 +41,29 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1168,
-      "end": 1172,
-      "name": "refuses a unit whose own file is faulty; each refusal names the fix for its cause",
-      "fingerprint": "dcc4ab1b6945ed8c"
+      "start": 1118,
+      "end": 1120,
+      "name": "refuses a unit whose own file is damaged; each refusal names the fix for its cause",
+      "fingerprint": "fc0f241b29657a73"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1181,
-      "end": 1188,
-      "name": "refuses a unit that cites one missing, faulty, or of a shared short name",
-      "fingerprint": "2e31e6520e958c79"
+      "start": 1129,
+      "end": 1136,
+      "name": "refuses a unit that cites one missing, damaged, or of a shared short name",
+      "fingerprint": "1f205fc84c0afdf0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1191,
-      "end": 1196,
-      "name": "refuses a unit that cites one missing, faulty, or of a shared short name; each refusal names the fix for its cause",
-      "fingerprint": "f46e22942034f3e2"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1199,
-      "end": 1214,
+      "start": 1139,
+      "end": 1154,
       "name": "refuses a unit that cites one missing, faulty, or of a shared short name",
       "fingerprint": "4b5682953b3a6a77"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1217,
-      "end": 1226,
+      "start": 1157,
+      "end": 1166,
       "name": "refuses a unit that cites one missing, faulty, or of a shared short name",
       "fingerprint": "24081327d218c71e"
     }

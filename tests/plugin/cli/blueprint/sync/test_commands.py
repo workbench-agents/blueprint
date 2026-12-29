@@ -6,7 +6,7 @@ import pytest
 from blueprint.links.model import LinksFile
 from blueprint.unit import linking
 from tests.plugin.cli.blueprint.links.support import commit, edit, git, linked_repo
-from tests.plugin.cli.blueprint.support import UNIT, links_file, unit_file
+from tests.plugin.cli.blueprint.support import UNIT, links_file, refused_as_damaged, unit_file
 
 ANCHOR = {"file": "src/login.py", "start": 4, "end": 5}
 PROOF = {"file": "tests/test_login.py", "start": 1, "end": 2}
@@ -182,24 +182,16 @@ def test_a_unit_is_linked_where_its_code_moved_whatever_depends_on_it(moved, cli
     assert judge(cli, judged("auth:D001", claim, confidence=confidence))["units"][0]["action"] == action
 
 
-def test_a_moved_unit_waits_too_while_a_file_cannot_be_read(moved, cli):
-    unit_file(moved, "R001").write_text("not json")
-    assert judge(cli, judged("auth:D001", THERE))["units"][0]["action"] == "ask"
-
-
-def test_a_file_that_cannot_be_read_leaves_a_stale_unit_to_the_user_and_makes_the_reply_partial(linked, cli):
-    # It may hold a unit that belongs to this one, so the impact cannot be told.
-    make_stale(linked)
-    unit_file(linked, "R001").write_text("not json")
-    reply = judge(cli, judged("auth:D001"), judged("auth:D002"))
-    assert (reply["status"], set(reply["faulty"])) == ("partial", {"auth:R001"})
-    assert [(unit["action"], unit["written"]) for unit in reply["units"]] == [("ask", False), ("linked", True)]
-
-
-def test_a_unit_whose_links_file_cannot_be_read_is_not_taken_for_one_never_linked(linked, cli):
-    links_file(linked, "D001").write_text("{}")
-    [unit] = judge(cli, judged("auth:D001", confidence="medium"))["units"]
-    assert (unit["action"], unit["written"]) == ("ask", False)
+def test_nothing_is_judged_while_any_file_of_the_tree_is_damaged(linked, cli):
+    # It may hold a unit that belongs to one of these, so the impact cannot be told.
+    for path, text in ((unit_file(linked, "R001"), "not json"), (links_file(linked, "D001"), "{}")):
+        was = path.read_text()
+        path.write_text(text)
+        refused_as_damaged(
+            cli("sync", "judge", stdin={"units": [judged("auth:D002")]}), path.relative_to(linked).as_posix()
+        )
+        path.write_text(was)
+    assert state(linked, "D002") == "planned"
 
 
 def test_the_units_that_wait_are_named_with_the_most_serious_first(linked, cli):
@@ -238,13 +230,6 @@ def test_a_write_that_fails_names_the_units_linked_before_it(linked, cli, monkey
     assert (code, reply["error"]) == (1, "environment")
     assert "auth:D002 could not be written" in reply["message"]
     assert "Written before it: auth:D001" in reply["message"]
-
-
-def test_a_faulty_unit_is_repaired_before_it_is_judged(linked, cli):
-    unit_file(linked, "D002").write_text(json.dumps({"id": "D002"} | UNIT | {"why": ""}))
-    code, reply = cli("sync", "judge", stdin={"units": [judged()]})
-    assert (code, reply["error"]) == (1, "not_allowed_now")
-    assert "blueprint unit revise auth --unit D002" in reply["hint"]
 
 
 def test_every_faulty_judgement_is_told_at_once_and_nothing_is_written(linked, cli):

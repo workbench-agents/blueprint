@@ -1,7 +1,7 @@
 {
   "id": "D002",
-  "title": "A faulty record.json is a failure",
-  "statement": "When `record.json` cannot be used, a command that reads or writes that record answers `failed`, not `partial`. `record validate` reports the fault as part of its answer.",
+  "title": "A damaged record.json is repaired by hand",
+  "statement": "When `record.json` cannot be used, a command that reads or writes that record answers `failed`. `record validate` reports the fault as part of its answer, and the user repairs it by hand.",
   "why": "Nothing of a record can be read without the file that says what the record is.",
   "topic": "interface",
   "section": "failure"

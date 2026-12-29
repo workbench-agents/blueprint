@@ -1,43 +1,36 @@
 {
   "state": "implemented",
-  "wording": "293f02c3376ad7de",
+  "wording": "68b2960e6d33055d",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "start": 39,
-      "end": 70,
-      "name": "faulty_lines, gaps, outline_blocks",
-      "fingerprint": "aa3a25fb0c6cf346"
+      "start": 38,
+      "end": 60,
+      "name": "gaps, outline_blocks",
+      "fingerprint": "77599cacde686345"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "start": 83,
-      "end": 87,
+      "start": 72,
+      "end": 74,
       "name": "outline_text",
-      "fingerprint": "2bf66a2825bb809a"
+      "fingerprint": "dfb5226efe7cf120"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 119,
-      "end": 128,
-      "name": "test_the_text_names_the_faulty_units_after_the_sound_ones",
-      "fingerprint": "e0312583ea266a4d"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 149,
-      "end": 193,
+      "start": 137,
+      "end": 181,
       "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last",
       "fingerprint": "f2be2cbcd3b3c37a"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 212,
-      "end": 227,
-      "name": "test_misplaced_units_follow_those_with_no_topic_and_a_faulty_outline_is_named_first",
-      "fingerprint": "9fed6d55812694e0"
+      "start": 200,
+      "end": 207,
+      "name": "test_misplaced_units_follow_those_with_no_topic",
+      "fingerprint": "2912425624a2cc7e"
     }
   ],
   "references": {}

@@ -6,7 +6,7 @@ from pathlib import Path
 from blueprint.record.model import SHORT_NAME_PATTERN
 from blueprint.tree import store as tree
 from blueprint.unit.model import NUMBER_PATTERN
-from blueprint.unit.store import read_units, revise_fix, unit_file, unit_numbers
+from blueprint.unit.store import read_units, unit_file, unit_numbers
 
 # A unit cites another with a wikilink in its prose: [[D003]] in its own record, [[auth:D003]] from another.
 LINK = re.compile(r"\[\[([^\[\]]*)\]\]")
@@ -89,7 +89,7 @@ def problems(fields: dict[str, str], number: str | None, lookup: Lookup) -> list
 
 
 def citing(root: Path) -> dict[str, set[str]]:
-    # For each unit cited anywhere in the tree, the units that cite it; a faulty file counts too.
+    # For each unit cited anywhere in the tree, the units that cite it; a damaged file counts too.
     found: dict[str, set[str]] = {}
     for named in tree.records(root).values():
         for folder in named:
@@ -140,7 +140,8 @@ def wordings(root: Path, folder: Path, number: str) -> tuple[dict[str, str], lis
             units = read_units(folders[0], [cited_number])
             unit = units.sound.get(cited_number)
             if unit is None:
-                wrong.append((f"{target}: its file is faulty", revise_fix(short_name, cited_number)))
+                fix = f"Repair {target} first: `blueprint record validate {short_name}` returns what its file holds."
+                wrong.append((f"{target}: its file is damaged", fix))
             else:
                 found[target] = unit.wording
     return found, wrong

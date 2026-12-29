@@ -1,7 +1,6 @@
 from itertools import starmap
 
 from blueprint.outline.model import place_name
-from blueprint.outline.store import OUTLINE_FILE
 from blueprint.record.coverage import Coverage
 from blueprint.record.model import RecordFile
 from blueprint.record.state import RecordState
@@ -36,17 +35,8 @@ def tree(units: dict[str, UnitFile]) -> list[list[str]]:
     return blocks
 
 
-def faulty_lines(faulty: list[str]) -> list[list[str]]:
-    return [[f"Not shown, their files do not fit the unit model: {', '.join(faulty)}"]] if faulty else []
-
-
-def gaps(coverage: Coverage, outline_faulty: bool) -> list[list[str]]:
-    # A faulty outline is why places may read as missing or units as misplaced, so it is said first.
-    blocks = (
-        [[f"Not applied: {OUTLINE_FILE} is faulty, so the outline is the one the types give."]]
-        if outline_faulty
-        else []
-    )
+def gaps(coverage: Coverage) -> list[list[str]]:
+    blocks = []
     missing = coverage.missing()
     if missing:
         blocks.append([f"Missing: {', '.join(starmap(place_name, missing))}"])
@@ -75,13 +65,10 @@ def joined(record: RecordFile, state: RecordState | None, blocks: list[list[str]
     return "\n\n".join(["\n".join(block) for block in [[heading], *blocks]])
 
 
-def flat_text(record: RecordFile, units: dict[str, UnitFile], faulty: list[str]) -> str:
-    blocks = [unit_lines(unit, 0, show_of=True) for unit in units.values()]
-    return joined(record, None, blocks + faulty_lines(faulty))
+def flat_text(record: RecordFile, units: dict[str, UnitFile]) -> str:
+    return joined(record, None, [unit_lines(unit, 0, show_of=True) for unit in units.values()])
 
 
-def outline_text(
-    record: RecordFile, state: RecordState, coverage: Coverage, faulty: list[str], outline_faulty: bool
-) -> str:
+def outline_text(record: RecordFile, state: RecordState, coverage: Coverage) -> str:
     # The gaps come first, so neither the user nor the agent walks the tree to find one.
-    return joined(record, state, gaps(coverage, outline_faulty) + outline_blocks(coverage) + faulty_lines(faulty))
+    return joined(record, state, gaps(coverage) + outline_blocks(coverage))

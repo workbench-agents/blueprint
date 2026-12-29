@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/index.py",
-      "start": 19,
-      "end": 23,
+      "start": 23,
+      "end": 27,
       "name": "next_actions",
       "fingerprint": "cf7ad8970b2ff62a"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 19,
-      "end": 32,
+      "start": 18,
+      "end": 28,
       "name": "dispatch",
-      "fingerprint": "349db4f290b789a5"
+      "fingerprint": "17f284c18a177f04"
     },
     {
       "file": "plugin/cli/blueprint/status/commands.py",
@@ -27,17 +27,17 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "start": 74,
-      "end": 77,
+      "start": 73,
+      "end": 76,
       "name": "test_status_show_and_an_unknown_command_name_every_command_as_next",
       "fingerprint": "c1cf67b7cf3c65ca"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "start": 84,
-      "end": 96,
+      "start": 79,
+      "end": 85,
       "name": "test_any_other_reply_names_only_status_show_as_next",
-      "fingerprint": "ab0b8dc5f9f98691"
+      "fingerprint": "f189551a4b1e19f2"
     }
   ],
   "references": {}

@@ -1,6 +1,6 @@
 {
   "id": "D025",
-  "title": "A faulty links file is written anew by unit link",
+  "title": "A damaged links file is written anew by unit link",
   "statement": "A links file that does not fit its model is reported, and `unit link` writes it anew from the anchors and proofs it is given. A unit with no code yet needs no file: the fix says so, and has the user remove it.",
   "why": "Only that command can say what the file should hold, and it needs an anchor. A fix no command can carry out would loop ([[C001]]). The user's decision, #432; the removal was delegated (U4).",
   "topic": "data"

@@ -11,24 +11,24 @@
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 14,
-      "end": 16,
+      "start": 13,
+      "end": 15,
       "name": "command_of: Every call is blueprint <noun> <verb>",
       "fingerprint": "7cb78e1b36682056"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 64,
-      "end": 79,
+      "start": 60,
+      "end": 74,
       "name": "main: Each call gets one JSON reply",
-      "fingerprint": "023d1e0c9e29b419"
+      "fingerprint": "2f8213940efc8836"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
-      "start": 89,
-      "end": 105,
+      "start": 68,
+      "end": 82,
       "name": "to_json: Each call gets one JSON reply",
-      "fingerprint": "c1b67f975677a649"
+      "fingerprint": "130377d729fa7f42"
     },
     {
       "file": "plugin/cli/blueprint/shared/stdin.py",
@@ -55,17 +55,17 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "start": 10,
-      "end": 30,
+      "start": 9,
+      "end": 29,
       "name": "test_unknown_command_says_what_can_be_run: Every call is blueprint <noun> <verb>",
       "fingerprint": "657f0a708ee51e68"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "start": 21,
-      "end": 31,
+      "end": 27,
       "name": "test_status_is_the_first_name_of_every_reply: Each call gets one JSON reply",
-      "fingerprint": "7825409d933e67ca"
+      "fingerprint": "63223045788da4c2"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_stdin.py",

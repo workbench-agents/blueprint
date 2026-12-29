@@ -1,36 +1,22 @@
 {
   "state": "implemented",
-  "wording": "affda4584cc57faa",
+  "wording": "f466470f862be233",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
-      "start": 69,
-      "end": 89,
+      "start": 68,
+      "end": 88,
       "name": "outline_fields, misplaced_fields",
-      "fingerprint": "37f820006b6c5709"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 30,
-      "end": 33,
-      "name": "answered: faulty_outline",
-      "fingerprint": "f8af5f7a57041190"
+      "fingerprint": "2af382be5794960b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 109,
-      "end": 139,
+      "start": 117,
+      "end": 147,
       "name": "test_a_unit_whose_place_the_record_does_not_allow_is_returned_as_misplaced_and_covers_nothing",
       "fingerprint": "8ef784edb92dc52b"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 142,
-      "end": 168,
-      "name": "test_a_faulty_outline_is_reported_and_the_outline_is_the_one_the_types_give",
-      "fingerprint": "85b9ed4c91e15b6b"
     }
   ],
   "references": {}
