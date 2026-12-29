@@ -1,0 +1,25 @@
+{
+  "state": "implemented",
+  "wording": "5c01689b3d7e1424",
+  "anchors": [
+    {
+      "file": "plugin/hooks/records-note.sh",
+      "start": 11,
+      "end": 11,
+      "name": "the note says it",
+      "fingerprint": "d666d5ed90651490"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "plugin/hooks/records-note.sh",
+      "start": 11,
+      "end": 11,
+      "name": "test_claude_is_told_to_link_what_it_builds",
+      "fingerprint": "d666d5ed90651490"
+    }
+  ],
+  "references": {
+    "plugin:D004": "074a59650ce3c69b"
+  }
+}
