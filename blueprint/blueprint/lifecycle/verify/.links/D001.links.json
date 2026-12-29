@@ -6,44 +6,44 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "start": 3,
       "end": 3,
-      "name": "skill: verify judges the link of a unit, and nothing else",
+      "name": "Judges the link of a unit, and nothing else",
       "fingerprint": "3f7989111fef514c"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "start": 5,
       "end": 5,
-      "name": "skill: a unit whose every claim is proven is then verified",
+      "name": "Every claim proven: verified",
       "fingerprint": "1fe2acc9eac51ba0"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "start": 18,
       "end": 18,
-      "name": "skill: whether the anchors carry each claim",
+      "name": "Whether the anchors carry each claim",
       "fingerprint": "718144381edcdb37"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "start": 20,
       "end": 20,
-      "name": "skill: whether the proofs would fail if a claim stopped being true",
-      "fingerprint": "dbf61d3d343c2cf2"
+      "name": "Whether the proofs would fail",
+      "fingerprint": "ec6b5ffa1a0f847c"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "start": 163,
       "end": 172,
-      "name": "state_in: a unit whose every claim is proven is then verified",
+      "name": "Every claim proven: verified",
       "fingerprint": "b781f392778b59dc"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 113,
-      "end": 118,
-      "name": "test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing: a unit whose every claim is proven is then verified",
+      "start": 120,
+      "end": 125,
+      "name": "Every claim proven: verified",
       "fingerprint": "f3faf13ebe50de7e"
     }
   ],

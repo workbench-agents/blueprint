@@ -14,14 +14,22 @@ What to verify is what the skill `/blueprint:verify` was given.
 
 ## 2. Judge each unit
 
-1. **Split** the title and the statement into claims: each thing that can be true or false by itself. "Only", "never", "every", "without" and a list that reads as complete are claims too. Do it from the unit, before you look at the places.
+1. **Split** the title and the statement into claims: each thing that can be true or false by itself. "Only", "never", "every", "without" and a list that reads as complete are claims too. Each item of a list is a claim, and so is each case a sentence joins: "an anchor or a proof changed or was lost" is four. Do it from the unit, before you look at the places.
 2. **For each claim, find the anchor that carries it.** Read the lines. A heading, a name, a comment or a call to the code that does it is not the code that does it. When the lines call something, open that and see. A claim of something absent needs no anchor.
    For a claim about all cases ("every", "only", "always", "never", "means"), look for the case that breaks it: list what the claim covers with a search, such as every command that writes or every caller, and read each. One is enough to break the claim, though every anchor looks right.
-3. **For each claim, look for a proof.** Make up changes to the code that make the claim false: a condition dropped, a value changed, a case left out, an output added. Take the one the test is likeliest to miss, not the one it is likeliest to catch, and follow the test, line by line, with that change in place. Does an assertion fail? Only then is it a proof. If a plain way to break the claim leaves every test green, the claim is not proven: list the tests that catch some other way, and name in the note the way they miss. A test does not test the claim at all when:
+3. **For each claim, look for a proof.** Go through the code that carries it part by part: each condition, each value, each case, each thing it reads or gives. For each part, make up the change that makes the claim false: a condition dropped, a value changed, a case left out, an output added. The changed code still runs: one that no longer loads fails every test and tells nothing. Follow the tests, line by line, with that change in place. Does an assertion fail? Only then is it a proof. If a plain way to break the claim leaves every test green, the claim is not proven: list the tests that catch some other way, and name in the note each way they miss. A test does not test the claim at all when:
    - the test puts a stand-in where the changed code is, or never reaches it;
    - it asserts something that stays true, such as an exit status that the broken case also gives;
    - it looks for words in a file, unless the claim is about those words;
    - it is always skipped.
+
+   Before you call a claim proven, compare what the tests set up with what the claim covers, and try the case they leave out: two where they have one, several at once where they have each alone, the field or the file they never fill, the thing gone where they only change it. This is where a gap hides.
+
+   A plain break changes one part as it stands: it leaves the part out, turns it round, or puts its neighbour in its place, such as the other field or the first for the last. For a claim that something does not happen or does not matter, it adds that one thing, always. A new rule thought up so that the tests' own case stays right is no plain break: there is always one more of those, and no test holds them all.
+
+   Don't stop at the first gap: name all of them, as one left out comes back the next time the unit is judged. A gap lies in the code and the tests, so see whether it breaks a claim of another unit you were given too.
+
+   A break counts against a claim only when it makes false what the unit itself says. A detail that another unit settles, and this one only sums up or cites, is judged there.
 
    One case of a claim about all of them, or a test that a thing happens when the claim is that nothing else does, tests the claim and does not prove it.
 
