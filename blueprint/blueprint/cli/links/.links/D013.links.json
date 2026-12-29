@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "6c80c63b4b0ae999",
+  "wording": "1118762ee993f4c3",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
@@ -17,35 +17,72 @@
       "fingerprint": "24a447c6cb5af250"
     },
     {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "start": 79,
+      "end": 81,
+      "name": "linking writes the file",
+      "fingerprint": "ae0a1a018ea51f11"
+    },
+    {
       "file": "plugin/cli/blueprint/record/validation.py",
       "start": 188,
       "end": 210,
       "name": "links_issues",
       "fingerprint": "9cda7512fb7c2b6c"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/linking.py",
+      "start": 93,
+      "end": 100,
+      "name": "linking writes the file",
+      "fingerprint": "3226872550f7033b"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/removal.py",
+      "start": 19,
+      "end": 26,
+      "name": "a unit is removed with its links file",
+      "fingerprint": "a9fb57d18669dd58"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 357,
-      "end": 367,
+      "start": 360,
+      "end": 370,
       "name": "test_a_links_file_without_its_unit_is_an_issue",
       "fingerprint": "f185f1e0fdfb6ecd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 516,
-      "end": 526,
+      "start": 525,
+      "end": 535,
       "name": "test_a_new_unit_has_no_links_file_and_is_planned",
       "fingerprint": "7b074f5b9b3067a8"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1099,
-      "end": 1102,
+      "start": 548,
+      "end": 564,
+      "name": "a unit is removed with its links file",
+      "fingerprint": "f54511bfccbb588e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 799,
+      "end": 844,
+      "name": "linking writes the file",
+      "fingerprint": "63b119c6cf1b2332"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1108,
+      "end": 1111,
       "name": "test_a_rejected_approach_is_not_linked",
       "fingerprint": "9ef379ecc9c05872"
     }
   ],
-  "references": {}
+  "references": {
+    "links:D042": "4a52de04ee58c07a"
+  }
 }

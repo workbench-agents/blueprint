@@ -3,16 +3,30 @@
   "wording": "5cdd82ae5a7cf7c3",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 174,
+      "end": 193,
+      "name": "git is asked for the new name since the baseline",
+      "fingerprint": "91318297fcbb3667"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/history.py",
+      "start": 31,
+      "end": 45,
+      "name": "the new name, as git gives it",
+      "fingerprint": "6a3333134b2d0a29"
+    },
+    {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 70,
-      "end": 84,
+      "start": 69,
+      "end": 83,
       "name": "place_state",
       "fingerprint": "9cba01858ff76e53"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 97,
-      "end": 99,
+      "start": 96,
+      "end": 98,
       "name": "found_in",
       "fingerprint": "f115916a3744aef3"
     }
@@ -20,36 +34,43 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 109,
-      "end": 114,
+      "start": 56,
+      "end": 72,
+      "name": "a place as it was is intact",
+      "fingerprint": "4031fe754a182c0e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 86,
+      "end": 91,
       "name": "test_an_anchor_moved_within_its_file_is_found_there",
       "fingerprint": "c64b4aabb9a357de"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 117,
-      "end": 123,
+      "start": 94,
+      "end": 103,
       "name": "test_lines_found_twice_are_taken_where_they_were_nearest",
-      "fingerprint": "741f549c901c40c6"
+      "fingerprint": "ad840436a0961397"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 126,
-      "end": 137,
+      "start": 106,
+      "end": 117,
       "name": "test_a_unit_shifted_in_the_commit_that_wrote_its_links_file_is_found_after_a_squash_merge",
       "fingerprint": "af79817388a70579"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 299,
-      "end": 310,
+      "start": 260,
+      "end": 271,
       "name": "test_code_edited_only_above_or_below_an_anchor_leaves_its_unit_intact",
       "fingerprint": "c0d899cfa204b32c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 342,
-      "end": 350,
+      "start": 303,
+      "end": 311,
       "name": "test_a_renamed_and_shifted_anchor_is_followed",
       "fingerprint": "b87b1d561234fe2c"
     }

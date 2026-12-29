@@ -13,29 +13,50 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 55,
-      "end": 71,
+      "start": 56,
+      "end": 72,
       "name": "test_an_edited_anchor_makes_its_unit_stale",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 110,
-      "end": 113,
+      "start": 75,
+      "end": 78,
+      "name": "never stored",
+      "fingerprint": "d390771eb9d3521d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 86,
+      "end": 91,
+      "name": "a place that only moved makes no unit stale",
+      "fingerprint": "c64b4aabb9a357de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 120,
+      "end": 123,
       "name": "test_a_deleted_test_loses_the_proof",
       "fingerprint": "6552e26627797d47"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 123,
-      "end": 130,
+      "start": 133,
+      "end": 140,
       "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time",
       "fingerprint": "4d8113df1eb8d209"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 150,
-      "end": 159,
+      "start": 143,
+      "end": 146,
+      "name": "a new why makes no unit stale",
+      "fingerprint": "a0ab18a900abe992"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 160,
+      "end": 169,
       "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
       "fingerprint": "046729cf60aa6e49"
     }
