@@ -30,12 +30,12 @@
       "start": 283,
       "end": 297,
       "name": "test_revise_with_a_faulty_unit_file_is_written_and_answers_partial_naming_it: What is wrong with each file stays with its item, in problems",
-      "fingerprint": "611f68eb9f966d86"
+      "fingerprint": "b756939f7887c4d6"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 574,
-      "end": 585,
+      "start": 582,
+      "end": 593,
       "name": "test_the_hint_of_a_partial_reply_is_in_the_order_of_repair: A partial reply has one hint for all its faulty files",
       "fingerprint": "eccbbf8310592178"
     }

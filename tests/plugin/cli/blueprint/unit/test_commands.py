@@ -299,13 +299,21 @@ def test_a_faulty_unit_file_does_not_block_a_write_and_is_named_in_its_reply(rep
     cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
     unit_file(repo, "D001").write_text("{")
     code, reply = cli("unit", "create", "auth", "--kind", "D", stdin=titled("other"))
-    # Partial on a write means written: a write that did not happen is always failed.
+    # A partial reply is not a write that failed: the hint says it was written.
     assert (code, reply["status"]) == (0, "partial")
     assert reply["unit"]["id"] == "D002.01"
     assert unit_file(repo, "D002").exists()
     assert list(reply["faulty"]) == ["D001"]
     assert "content" not in reply["faulty"]["D001"]
     assert reply["hint"].startswith("D002 was created. ")
+
+
+def test_a_repeated_create_beside_a_faulty_unit_says_that_nothing_was_written(repo, auth, cli):
+    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
+    unit_file(repo, "D002").write_text("{")
+    code, reply = cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
+    assert (code, reply["status"], reply["unit"]["id"]) == (0, "partial", "D001.01")
+    assert reply["hint"].startswith("D001 was there already, and nothing was written. ")
 
 
 def test_revise_repairs_each_of_several_faulty_units_and_keeps_its_id(repo, auth, cli):
