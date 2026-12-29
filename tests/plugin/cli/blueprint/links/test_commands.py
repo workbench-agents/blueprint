@@ -169,6 +169,16 @@ def test_a_reworded_cited_unit_makes_the_unit_stale(linked, cli):
     assert unit["cited"] == [{"unit": "auth:D002", "gone": False}]
 
 
+def test_a_unit_reworded_together_with_the_unit_it_cites_is_given_both_reasons(linked, cli):
+    cites = UNIT | {"statement": "As [[D002]] says."}
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=cites)[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    commit(linked, "cite D002")
+    revised(linked, "D001")
+    revised(linked, "D002")
+    assert stale(cli)["auth:D001"]["reasons"] == ["unit_revised", "cited_unit_revised"]
+
+
 def test_every_damaged_unit_and_links_file_of_the_tree_stops_the_check(linked, cli):
     write_links(linked, "D002", "{}")
     refused_as_damaged(cli("links", "check"), "blueprint/auth/.links/D002.links.json")
