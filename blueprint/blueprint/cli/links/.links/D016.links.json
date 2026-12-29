@@ -8,36 +8,57 @@
       "end": 30,
       "name": "Reason",
       "fingerprint": "172fe1973b48d379"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 146,
+      "end": 164,
+      "name": "checked: the reasons are found and given",
+      "fingerprint": "f56e44a5f9a32538"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 67,
-      "end": 69,
+      "start": 56,
+      "end": 72,
+      "name": "an anchor changed",
+      "fingerprint": "4031fe754a182c0e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 81,
+      "end": 83,
       "name": "test_whitespace_and_a_final_newline_count_as_a_change",
       "fingerprint": "964b13c5e39158fb"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 103,
-      "end": 106,
+      "start": 120,
+      "end": 123,
       "name": "test_a_deleted_test_loses_the_proof",
       "fingerprint": "6552e26627797d47"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 109,
-      "end": 116,
+      "start": 133,
+      "end": 140,
       "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time",
       "fingerprint": "4d8113df1eb8d209"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 136,
-      "end": 145,
+      "start": 160,
+      "end": 169,
       "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
       "fingerprint": "046729cf60aa6e49"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 415,
+      "end": 421,
+      "name": "an anchor was lost",
+      "fingerprint": "b235cdd5c5145cbc"
     }
   ],
   "references": {}

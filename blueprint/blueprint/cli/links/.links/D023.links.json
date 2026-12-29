@@ -33,5 +33,11 @@
       "fingerprint": "63b119c6cf1b2332"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "references has an entry for each unit the unit cites, and no other",
+      "note": "The linked tests cite only in the statement. If in_file (citations.py:42) read the statement alone, a unit cited only in the why would be left out and they stay green. unit/test_commands.py test_a_unit_removed_from_a_links_file_by_linking_again... cites in the why and would catch it."
+    }
+  ]
 }

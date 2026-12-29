@@ -138,5 +138,23 @@
       "fingerprint": "1eda98a5f85c0bed"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "verify show returns the units that wait",
+      "note": "Every linked test has one such unit. by_record (commands.py:49-54) keeping only the last of a record, units[short_name] = [number], would leave them green; no test of verify show has two."
+    },
+    {
+      "claim": "verify show returns those judged unproven",
+      "note": "Every linked test has one such unit. by_record (commands.py:49-54) keeping only the last of a record, units[short_name] = [number], would leave them green; no test of verify show has two."
+    },
+    {
+      "claim": "For a record it returns each unit that waits",
+      "note": "No linked test, and no other, has two units waiting in a record: showing only the first of named (commands.py:90) leaves them all green."
+    },
+    {
+      "claim": "It records the verdict",
+      "note": "Skipping the write for a verdict that takes verified back, broken or a wrong link, leaves the linked tests green: P6 judges a unit already implemented and reads no file. test_a_verified_unit_judged_otherwise_is_implemented_again (verify/test_commands.py:286) would catch it."
+    }
+  ]
 }

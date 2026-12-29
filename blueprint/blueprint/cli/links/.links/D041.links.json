@@ -10,6 +10,13 @@
       "fingerprint": "3939160540f607bd"
     },
     {
+      "file": "plugin/cli/blueprint/unit/linking.py",
+      "start": 78,
+      "end": 83,
+      "name": "prepared: the wording is kept",
+      "fingerprint": "a5948b23e37159ce"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/model.py",
       "start": 117,
       "end": 121,
@@ -20,17 +27,31 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 123,
-      "end": 130,
+      "start": 133,
+      "end": 140,
       "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time",
       "fingerprint": "4d8113df1eb8d209"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 133,
-      "end": 136,
+      "start": 143,
+      "end": 146,
       "name": "test_a_new_why_or_another_place_in_the_outline_leaves_the_unit_intact",
       "fingerprint": "a0ab18a900abe992"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 149,
+      "end": 157,
+      "name": "a unit that cites others counts as reworded",
+      "fingerprint": "17c63230cd601f12"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 799,
+      "end": 844,
+      "name": "the fingerprint of the wording is kept",
+      "fingerprint": "63b119c6cf1b2332"
     }
   ],
   "references": {

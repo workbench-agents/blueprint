@@ -72,6 +72,12 @@ def test_an_edited_anchor_makes_its_unit_stale(linked, cli):
     assert check(cli)["records"]["auth"]["stale"] == 1
 
 
+def test_the_check_writes_nothing_of_what_it_found(linked, cli):
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    assert "auth:D001" in stale(cli)
+    assert git(linked, "status", "--porcelain").split() == ["M", "src/login.py"]
+
+
 def test_whitespace_and_a_final_newline_count_as_a_change(linked, cli):
     edit(linked, "tests/test_login.py", "'ann')\n", "'ann')")
     assert stale(cli)["auth:D001"]["reasons"] == ["proof_changed"]
@@ -86,9 +92,12 @@ def test_an_anchor_moved_within_its_file_is_found_there(linked, cli):
 
 
 def test_lines_found_twice_are_taken_where_they_were_nearest(linked, cli):
-    # A copy at the top, three lines off, and the original two lines below where the links file says: the original
-    # is nearer, though the copy comes first.
-    edit(linked, "src/login.py", "import os\n\n\n", "def login(user):\n    return check(user)\n\n\n\n")
+    # A copy at the top, three lines off, the original two lines below where the links file says, and another copy at
+    # the end: the original is nearest, and neither first nor last.
+    copy = "def login(user):\n    return check(user)\n"
+    edit(linked, "src/login.py", "import os\n\n\n", f"{copy}\n\n\n")
+    with (linked / "src" / "login.py").open("a") as file:
+        file.write(f"\n\n{copy}")
     edit(linked, "tests/test_login.py", "'ann'", "'bob'")
     anchor = stale(cli)["auth:D001"]["places"][0]
     assert anchor["now"] == {"file": "src/login.py", "start": 6, "end": 7}
