@@ -40,7 +40,7 @@ Read beyond the places as far as a claim needs it: what a test helper does, what
 
 ## 3. Send the judgement
 
-Write the JSON to a temporary file outside the repository, all the units of the batch in it, and run `blueprint verify judge --from /full/path/judgement.json`. When it refuses, do what its hint says.
+Write the JSON to a temporary file outside the repository, all the units of the batch in it, and run `blueprint verify judge --from /full/path/verify-<record>.json`: the session that started you may keep a file of its own there. When it refuses, do what its hint says.
 
 ## 4. Report
 

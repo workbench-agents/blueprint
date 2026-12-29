@@ -49,7 +49,21 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "start": 204,
-      "end": 211,
+      "end": 219,
+      "name": "seen is made from the wording, the cited units, and the code and tests",
+      "fingerprint": "6f91c22d9aa0f9a3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 222,
+      "end": 224,
+      "name": "then nothing is recorded",
+      "fingerprint": "84038b31532d13f7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 233,
+      "end": 240,
       "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: every fault of every unit is told at once, and nothing is recorded",
       "fingerprint": "0ba93cd24471e405"
     }

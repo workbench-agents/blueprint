@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 37,
-      "end": 37,
+      "start": 33,
+      "end": 33,
       "name": "text that ships is code: whole lines, no hunt for proofs",
-      "fingerprint": "c17ab46eba34844e"
+      "fingerprint": "d47b06b6712e67b2"
     }
   ],
   "proofs": [],

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.plugin.cli.blueprint.links.support import TEST, commit, edit, git, linked_repo
+from tests.plugin.cli.blueprint.links.support import LINK, TEST, commit, edit, git, linked_repo
 from tests.plugin.cli.blueprint.support import UNIT, links_file, unit_file
 
 PROVEN = {
@@ -199,6 +199,35 @@ def test_a_judgement_of_what_stood_there_before_is_refused(linked, cli):
     reply = refused(cli, sent)
     assert reply["error"] == "not_allowed_now"
     assert "auth:D001 is not as `verify show` gave it" in reply["message"]
+
+
+@pytest.mark.parametrize("change", ["a proof", "a cited unit", "the unit"])
+def test_what_was_seen_changes_with_all_that_was_shown(linked, cli, change):
+    cites = UNIT | {"title": "Two", "statement": "As [[D001]]."}
+    assert cli("unit", "revise", "auth", "--unit", "D002", stdin=cites)[0] == 0
+    link = {"anchors": [{"file": "src/login.py", "start": 8, "end": 9}], "proofs": [LINK["proofs"][0]]}
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=link)[0] == 0
+    sent = judged(cli, unit="D002")
+    if change == "a proof":
+        edit(linked, "tests/test_login.py", "'ann'", "'bob'")
+    elif change == "a cited unit":
+        assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"title": "Reworded"})[0] == 0
+    else:
+        assert cli("unit", "revise", "auth", "--unit", "D002", stdin=cites | {"title": "Three"})[0] == 0
+    assert "auth:D002 is stale" in refused(cli, sent)["message"]
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=link)[0] == 0
+    assert "auth:D002 is not as `verify show` gave it" in refused(cli, sent)["message"]
+
+
+def test_one_refused_unit_keeps_a_proven_one_from_being_recorded(linked, cli):
+    refused(cli, judged(cli), {"unit": "auth:D002", "seen": "x", "claims": [PROVEN]})
+    assert state(linked) == "implemented"
+
+
+def test_a_claim_with_no_anchor_makes_the_link_wrong_though_every_place_is_used(linked, cli):
+    unanchored = {"claim": "logs out", "mark": "unanchored", "note": "Nothing does."}
+    [unit] = judge(cli, judged(cli, PROVEN, unanchored))["units"]
+    assert (unit["verdict"], unit["idle"]) == ("wrong_link", [])
 
 
 def test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded(linked, cli):

@@ -68,11 +68,18 @@
       "fingerprint": "62d153db2bdc756d"
     },
     {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 227,
+      "end": 230,
+      "name": "a wrong link when a claim has no anchor",
+      "fingerprint": "3d1ee96d591461e5"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
       "start": 14,
-      "end": 31,
+      "end": 34,
       "name": "test_a_judgement_that_contradicts_itself_is_refused: the agent sends no verdict",
-      "fingerprint": "3b3592fd3553eaf4"
+      "fingerprint": "a6856d7baba3cf69"
     }
   ],
   "references": {}

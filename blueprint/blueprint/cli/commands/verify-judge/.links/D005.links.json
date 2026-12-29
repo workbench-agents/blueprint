@@ -55,17 +55,17 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 204,
-      "end": 211,
+      "start": 233,
+      "end": 240,
       "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: a judgement names places by those ids, never by lines",
       "fingerprint": "0ba93cd24471e405"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
       "start": 14,
-      "end": 31,
+      "end": 34,
       "name": "test_a_judgement_that_contradicts_itself_is_refused: each proof with the change that would make it fail",
-      "fingerprint": "3b3592fd3553eaf4"
+      "fingerprint": "a6856d7baba3cf69"
     }
   ],
   "references": {}

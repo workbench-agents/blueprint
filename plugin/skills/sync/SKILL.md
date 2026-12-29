@@ -28,7 +28,7 @@ Do this for a stale unit as for a planned one. Never just move the old ranges: t
 3. For each claim, find the test that would fail if it stopped being true, and name to yourself the break it would catch. A test that only looks for a word in a file, or replaces the very code with a stand-in, proves nothing. A claim with no such test has no proof: send none.
 4. When a claim differs, look for what says that it was meant. Silence says nothing. When two sources disagree, say so to the user.
 
-**When the code is text**, such as a skill, a prompt or a rule that ships: what an agent does holds only when some text tells it so. The anchor is the whole line or lines that say the claim, or the headings for a claim about the order of a text; one line may carry several units. Tests rarely prove such text, so do not hunt for proofs.
+**When the code is text**, such as a skill, a prompt or a rule that ships: what an agent does holds only when some text tells it so. The anchor is the whole line or lines that say the claim, or, for a claim about the order of a text and no other, its headings; one line may carry several units. Tests rarely prove such text, so do not hunt for proofs.
 
 **The places you send:**
 
