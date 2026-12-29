@@ -1,7 +1,7 @@
 {
   "id": "D024",
   "title": "A links file fits its state",
-  "statement": "A links file says implemented or verified, never planned, and has the wording and at least one anchor. A verified one also has at least one proof.",
+  "statement": "A links file says implemented or verified, never planned, and has the wording and at least one anchor. A verified one also has at least one proof, and no unproven claim.",
   "why": "The state is then never claimed beyond what the file shows: a verifier confirms that the proofs test the claim ([[blueprint:D026]]), so a unit with none cannot be verified.",
   "topic": "data"
 }

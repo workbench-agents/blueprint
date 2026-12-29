@@ -90,6 +90,14 @@ class NewLinks(BaseModel):
     )
 
 
+class Unproven(BaseModel):
+    # A claim of the unit that a verifier found no proof for, and what is missing (links:D045).
+    model_config = ConfigDict(extra="forbid")
+
+    claim: Annotated[str, Field(min_length=1)]
+    note: Annotated[str, Field(min_length=1)]
+
+
 class LinksFile(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -100,6 +108,7 @@ class LinksFile(BaseModel):
     proofs: list[Place]
     # The wording of each unit the unit cites, as it was then (links:D012).
     references: dict[Annotated[str, Field(pattern=REFERENCE_PATTERN)], Fingerprint]
+    unproven: list[Unproven] = Field(default_factory=list)
 
     @field_validator("state")
     @classmethod
@@ -119,6 +128,9 @@ class LinksFile(BaseModel):
         if self.state is UnitState.VERIFIED and not self.proofs:
             msg = "a verified unit has at least one proof"
             raise ValueError(msg)
+        if self.state is UnitState.VERIFIED and self.unproven:
+            msg = "a verified unit has no unproven claim"
+            raise ValueError(msg)
         return self
 
     def same_link(self, other: "LinksFile") -> bool:
@@ -137,7 +149,7 @@ class LinksFile(BaseModel):
             "anchors": in_order(self.anchors),
             "proofs": in_order(self.proofs),
             "references": dict(sorted(self.references.items())),
-        }
+        } | self.found_unproven()
 
     def shown(self) -> dict[str, object]:
         # What `record show --links` returns: where the unit is carried out, with no fingerprint, wording or reference,
@@ -146,4 +158,8 @@ class LinksFile(BaseModel):
             "state": self.state.value,
             "anchors": in_order(self.anchors, without={"fingerprint"}),
             "proofs": in_order(self.proofs, without={"fingerprint"}),
-        }
+        } | self.found_unproven()
+
+    def found_unproven(self) -> dict[str, object]:
+        # Left out when there is none, as for most units.
+        return {"unproven": [claim.model_dump() for claim in self.unproven]} if self.unproven else {}

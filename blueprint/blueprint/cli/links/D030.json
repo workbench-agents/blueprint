@@ -1,7 +1,7 @@
 {
   "id": "D030",
   "title": "Linking marks a unit implemented, and only a verifier marks it verified",
-  "statement": "`unit link` and `sync judge` mark a unit implemented, also when they return a stale unit to its code. A verified unit stays so only when the very same link is sent again: the same lines of the same files, for the same wording. Only `verify judge` marks a unit verified ([[verify-judge:D008]]).",
-  "why": "Linking says where the code is, not that its proofs test the claim; that takes a second judgement ([[blueprint:D026]]). The user's decision; that a repeat keeps the state was delegated (U4).",
+  "statement": "`unit link` and `sync judge` mark a unit implemented, a stale one too. It stays verified, or keeps its unproven claims ([[D045]]), only when the very same link is sent again: the same lines of the same files, for the same wording. Only `verify judge` marks a unit verified ([[verify-judge:D008]]).",
+  "why": "Linking says where the code is, not that its proofs test the claim; that takes a second judgement ([[blueprint:D026]]). The user's decision; that a repeat keeps what was found was delegated (U4).",
   "topic": "interface"
 }

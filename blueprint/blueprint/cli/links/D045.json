@@ -1,0 +1,7 @@
+{
+  "id": "D045",
+  "title": "A links file keeps the claims a verifier found unproven",
+  "statement": "When a verifier finds the link of a unit right and some of its claims without a proof, the links file keeps each of those claims with what is missing, as `unproven`, left out when there is none. The unit stays implemented.",
+  "why": "The finding is about that link, so it goes with it ([[D030]]). A state of its own would count a claim that a test could prove as settled, which only a unit declared unproven is ([[blueprint:D025]]). Delegated (U4), #552.",
+  "topic": "data"
+}

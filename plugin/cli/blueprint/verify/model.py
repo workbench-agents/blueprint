@@ -33,7 +33,10 @@ class Verdict(DescribedEnum):
     # In the order they win: a unit gets the first that fits (verify-judge:D006).
     BROKEN = "broken", "A claim is not what the linked code does. Sync judges the unit again."
     WRONG_LINK = "wrong_link", WRONG_LINK_ABOUT
-    UNPROVEN = "unproven", "The link is right, and a claim has no proof. The unit stays implemented."
+    UNPROVEN = (
+        "unproven",
+        "The link is right, and a claim has no proof. The unit stays implemented, and the claim is kept with it.",
+    )
     VERIFIED = "verified", "Every claim that code could carry is proven. The unit is recorded as verified."
 
 

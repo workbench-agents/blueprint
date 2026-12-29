@@ -129,7 +129,7 @@ def test_a_unit_with_a_claim_no_test_proves_stays_implemented(linked, cli):
     # Its test is used by the other claim, so the link is right.
     reply = judge(cli, judged(cli, PROVEN, UNPROVEN | {"claim": "never logs"}))
     [unit] = reply["units"]
-    assert (unit["verdict"], unit["state"], unit["written"], unit["idle"]) == ("unproven", "implemented", False, [])
+    assert (unit["verdict"], unit["state"], unit["written"], unit["idle"]) == ("unproven", "implemented", True, [])
     assert unit["open"] == [{"claim": "never logs", "mark": "unproven", "note": "No test logs in."}]
     assert reply["to_fix"] == []
     assert state(linked) == "implemented"
@@ -138,6 +138,87 @@ def test_a_unit_with_a_claim_no_test_proves_stays_implemented(linked, cli):
 def test_a_proof_that_catches_only_some_ways_the_claim_can_break_is_no_mistake_of_the_link(linked, cli):
     [unit] = judge(cli, judged(cli, UNPROVEN | {"proofs": PROVEN["proofs"]}))["units"]
     assert (unit["verdict"], unit["idle"], unit["state"]) == ("unproven", [], "implemented")
+
+
+def found_unproven(cli) -> None:
+    # The link of D001 is right, and of its two claims only the first is proven.
+    people = {"claim": "who may ask", "mark": "not_code", "note": "People."}
+    judge(cli, judged(cli, PROVEN, UNPROVEN | {"claim": "never logs"}, people))
+
+
+NEVER_LOGS = [{"claim": "never logs", "note": "No test logs in."}]
+
+
+def kept(cli) -> list | None:
+    code, reply = cli("record", "show", "auth", "--links")
+    assert code == 0, reply
+    return reply["links"]["D001"].get("unproven")
+
+
+def test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read(linked, cli):
+    assert (show(cli)["unproven"], kept(cli)) == ({}, None)
+    found_unproven(cli)
+    listed = show(cli)
+    assert (listed["waiting"], listed["unproven"]) == ({}, {"auth": ["D001"]})
+    assert show(cli, "auth")["units"] == []
+    assert kept(cli) == NEVER_LOGS
+
+
+def test_the_same_finding_again_writes_nothing(linked, cli):
+    found_unproven(cli)
+    commit(linked, "verify")
+    found_unproven(cli)
+    assert not git(linked, "status", "--porcelain")
+
+
+def test_a_unit_judged_unproven_can_still_be_named_and_is_shown_without_what_was_found(linked, cli):
+    [before] = show(cli, "auth", "--unit", "D001")["units"]
+    found_unproven(cli)
+    assert show(cli, "auth", "--unit", "D001")["units"] == [before]
+
+
+def test_an_unproven_unit_whose_code_only_shifted_does_not_wait(linked, cli):
+    found_unproven(cli)
+    commit(linked, "verify")
+    (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
+    assert show(cli)["waiting"] == {}
+
+
+@pytest.mark.parametrize("change", ["code", "test", "wording", "a cited unit"])
+def test_an_unproven_unit_waits_again_once_it_is_linked_after_a_change(linked, cli, change):
+    fields = UNIT | {"statement": "As [[D002]]."}
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=fields)[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    found_unproven(cli)
+    commit(linked, "verify")
+    if change == "code":
+        edit(linked, "src/login.py", "return check(user)", "return check(user) or None")
+    elif change == "test":
+        edit(linked, "tests/test_login.py", "'ann'", "'bob'")
+    else:
+        number, new = ("D001", fields) if change == "wording" else ("D002", UNIT)
+        assert cli("unit", "revise", "auth", "--unit", number, stdin=new | {"title": "Reworded"})[0] == 0
+    # Stale: it is sync's to link again before a verifier judges it.
+    stale = show(cli)
+    assert (stale["waiting"], stale["unproven"]) == ({}, {})
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    again = show(cli)
+    assert (again["waiting"], again["unproven"], kept(cli)) == ({"auth": ["D001"]}, {}, None)
+
+
+def test_sending_the_same_link_again_keeps_what_was_found_unproven(linked, cli):
+    found_unproven(cli)
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    assert (show(cli)["waiting"], kept(cli)) == ({}, NEVER_LOGS)
+
+
+@pytest.mark.parametrize(("claim", "waits"), [(PROVEN, {}), (UNPROVEN, {"auth": ["D001"]})])
+def test_what_was_found_unproven_is_dropped_once_the_unit_is_proven_or_its_link_is_wrong(linked, cli, claim, waits):
+    # UNPROVEN alone leaves the test unused, so the link is wrong.
+    found_unproven(cli)
+    [unit] = judge(cli, judged(cli, claim))["units"]
+    listed = show(cli)
+    assert (unit["written"], listed["waiting"], listed["unproven"], kept(cli)) == (True, waits, {}, None)
 
 
 @pytest.mark.parametrize(
@@ -272,11 +353,11 @@ def test_the_ids_follow_the_order_of_the_places_and_a_judgement_of_another_order
     assert "is not as `verify show` gave it" in refused(cli, sent)["message"]
 
 
-def test_a_unit_that_stays_implemented_keeps_the_lines_it_was_linked_at(linked, cli):
+def test_a_unit_whose_link_is_wrong_keeps_the_lines_it_was_linked_at(linked, cli):
     # Else its baseline moves though nothing was confirmed.
     before = links_file(linked, "D001").read_bytes()
     (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
-    judge(cli, judged(cli, UNPROVEN | {"proofs": PROVEN["proofs"]}))
+    judge(cli, judged(cli, UNPROVEN))
     assert links_file(linked, "D001").read_bytes() == before
 
 
