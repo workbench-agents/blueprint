@@ -13,12 +13,14 @@ PROVEN_ABOUT = (
     "is of something absent."
 )
 UNLINKED_ABOUT = (
-    "The linked code does what the claim says, no proof would catch every plain way for it to stop, and a test that is "
-    "not linked would. The note names that test, with its file."
+    "The linked code does what the claim says, and there is a plain way for it to stop that no proof would catch, but "
+    "the proofs and tests that are not linked would together catch every one. The note names those tests, with their "
+    "file."
 )
 UNPROVEN_ABOUT = (
     "The linked code does what the claim says, and there is a plain way for it to stop that no test would catch, "
-    "linked or not. Also the mark when you cannot tell."
+    "linked or not; when a test that is not linked closes part of the gap, the note names it. Also the mark when you "
+    "cannot tell."
 )
 WRONG_LINK_ABOUT = (
     "A claim has no anchor though code could carry it, or its test is not linked, or a linked place serves no claim. "

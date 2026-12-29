@@ -11,36 +11,36 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 94,
-      "end": 99,
+      "start": 96,
+      "end": 101,
       "name": "The agent sends no verdict",
       "fingerprint": "e7574f08e8a39b1a"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 109,
-      "end": 111,
+      "start": 112,
+      "end": 114,
       "name": "and names no unused place: the CLI finds them",
-      "fingerprint": "bec9f61319389b60"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 134,
-      "end": 135,
-      "name": "Broken when a claim is",
-      "fingerprint": "b64f32533fce0c53"
+      "fingerprint": "b8161a2c68c8fb90"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "start": 136,
       "end": 137,
+      "name": "Broken when a claim is",
+      "fingerprint": "b64f32533fce0c53"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 138,
+      "end": 139,
       "name": "else a wrong link when a claim's anchor is there and not linked; or its test is there and not linked; or a place serves no claim",
       "fingerprint": "5f3a6e9300e7567a"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 138,
-      "end": 138,
+      "start": 140,
+      "end": 140,
       "name": "else unproven when a claim is, else verified",
       "fingerprint": "7705aa6828a12274"
     }
@@ -76,15 +76,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 297,
-      "end": 299,
+      "start": 302,
+      "end": 304,
       "name": "else unproven when a claim is, else verified",
       "fingerprint": "82688722745d4c97"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 473,
-      "end": 476,
+      "start": 478,
+      "end": 481,
       "name": "else a wrong link when a claim's anchor is there and not linked",
       "fingerprint": "3d1ee96d591461e5"
     },

@@ -14,7 +14,7 @@
       "start": 15,
       "end": 33,
       "name": "The skill says how to judge",
-      "fingerprint": "2a8bc2e9783d0ed2"
+      "fingerprint": "f9fec6decded023b"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -28,7 +28,7 @@
       "start": 43,
       "end": 45,
       "name": "What follows from them it takes from the reply of verify judge",
-      "fingerprint": "822df2fa16707776"
+      "fingerprint": "271738e0017aba6e"
     }
   ],
   "proofs": [

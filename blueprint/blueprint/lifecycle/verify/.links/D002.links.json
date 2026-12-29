@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "e0f730465bfab088",
+  "wording": "abfb11011558a055",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
@@ -20,14 +20,14 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "start": 28,
       "end": 28,
-      "name": "It looks for a test only when a claim has no proof",
-      "fingerprint": "d52316bdf56ffb0f"
+      "name": "It looks for a test only when the proofs do not hold a claim",
+      "fingerprint": "42d80dad90af4b29"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "start": 33,
       "end": 33,
-      "name": "It looks for no better anchor; It looks for a test only when a claim has no proof",
+      "name": "It looks for no better anchor; It looks for a test only when the proofs do not hold a claim",
       "fingerprint": "babea4d155f36564"
     },
     {

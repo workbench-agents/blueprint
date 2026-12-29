@@ -1,29 +1,43 @@
 {
-  "state": "verified",
-  "wording": "97cf6b4e4b73a234",
+  "state": "implemented",
+  "wording": "b12217079c4cee91",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 59,
-      "end": 66,
-      "name": "Claim.proofs and note: an unproven claim can name proofs that catch some breaks, with a note",
+      "start": 70,
+      "end": 77,
+      "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss",
       "fingerprint": "d578a7f19144e29f"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 100,
-      "end": 102,
-      "name": "Verification.used: such a proof serves the claim",
-      "fingerprint": "bec9f61319389b60"
+      "start": 80,
+      "end": 94,
+      "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss",
+      "fingerprint": "354f208df99a59e1"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 112,
+      "end": 114,
+      "name": "Such a proof serves the claim",
+      "fingerprint": "b8161a2c68c8fb90"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 130,
-      "end": 132,
-      "name": "test_a_proof_that_catches_only_some_ways_the_claim_can_break_is_no_mistake_of_the_link: an unproven claim can name proofs that catch some breaks, with a note; test_a_proof_that_catches_only_some_ways_the_claim_can_break_is_no_mistake_of_the_link: such a proof serves the claim",
+      "start": 145,
+      "end": 147,
+      "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss; Such a proof serves the claim",
       "fingerprint": "f30df1d4a5547c8d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 297,
+      "end": 299,
+      "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss; Such a proof serves the claim",
+      "fingerprint": "3b18a0f73f334708"
     }
   ],
   "references": {}

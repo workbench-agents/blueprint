@@ -294,6 +294,11 @@ def test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing
     assert (listed["waiting"], listed["unproven"], kept(cli)) == ({"auth": ["D001"]}, {}, None)
 
 
+def test_a_proof_that_catches_part_of_a_claim_whose_other_test_is_not_linked_serves_it(linked, cli):
+    [unit] = judge(cli, judged(cli, UNLINKED | {"proofs": PROVEN["proofs"]}))["units"]
+    assert (unit["verdict"], unit["idle"]) == ("wrong_link", [])
+
+
 def test_a_claim_no_code_could_carry_does_not_hold_a_unit_back(linked, cli):
     [unit] = judge(cli, judged(cli, PROVEN, {"claim": "who may ask", "mark": "not_code", "note": "People."}))["units"]
     assert (unit["verdict"], unit["open"]) == ("verified", [])
