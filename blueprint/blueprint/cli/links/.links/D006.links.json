@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5cdd82ae5a7cf7c3",
   "anchors": [
     {
@@ -94,6 +94,13 @@
       "end": 577,
       "name": "When the file is gone from its path, git is asked for its new name since the baseline",
       "fingerprint": "46cf197348d7094e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 416,
+      "end": 430,
+      "name": "Then D040 says where else",
+      "fingerprint": "f47bb1d14b30c25d"
     }
   ],
   "references": {

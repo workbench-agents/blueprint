@@ -59,6 +59,13 @@
       "end": 472,
       "name": "or in its file under a new name",
       "fingerprint": "06ad1c6f45d6ae63"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 416,
+      "end": 430,
+      "name": "moved when its lines stand in another file",
+      "fingerprint": "f47bb1d14b30c25d"
     }
   ],
   "references": {}
