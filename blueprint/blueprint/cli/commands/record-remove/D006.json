@@ -1,8 +1,8 @@
 {
   "id": "D006",
-  "title": "A removal is all or nothing",
-  "statement": "The files to remove are first moved into one hidden folder in `blueprint/`, and moved back if any move fails. Only when all have moved is that folder deleted. `unit remove` uses the same step.",
-  "why": "A delete that fails halfway would leave part of a record, which no command can then find or finish. The user's decision, #78.",
+  "title": "A removal that fails halfway is put back with git",
+  "statement": "`record remove` and `unit remove` check everything first, then delete the files one after the other. When a delete fails, the command fails and `git restore` brings back what is gone.",
+  "why": "A removal is refused unless git holds every file ([[C002]]), so nothing can be lost. Moving the files aside and back guarded against a failure never seen; the user dropped it in #551, reversing #78.",
   "topic": "interface",
   "section": "failure"
 }

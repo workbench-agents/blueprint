@@ -1,8 +1,0 @@
-{
-  "id": "D008",
-  "title": "A record written by a newer Blueprint fails the call",
-  "statement": "A record written by a newer Blueprint makes `record validate` answer `failed` with `environment`, also when every record is checked.",
-  "why": "This version cannot vouch for a format it does not know.",
-  "topic": "interface",
-  "section": "failure"
-}

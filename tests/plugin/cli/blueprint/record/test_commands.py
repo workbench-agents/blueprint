@@ -483,7 +483,7 @@ def test_remove_outside_a_working_git_repository_is_refused(repo, cli):
 
 def test_remove_waits_for_the_records_lock(two_records, cli, monkeypatch):
     held = []
-    monkeypatch.setattr("blueprint.shared.repo.discard", lambda root, paths: held.append(lock_is_held(paths[0])))
+    monkeypatch.setattr("blueprint.shared.repo.discard", lambda paths: held.append(lock_is_held(paths[0])))
     assert cli("record", "remove", "auth")[0] == 0
     assert held == [True]
 

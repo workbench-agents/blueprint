@@ -1,0 +1,7 @@
+{
+  "id": "R007",
+  "title": "Kinds of fault for files the CLI never writes",
+  "statement": "`record validate` would name a file whose name differs only in case, a linked folder and a dot-folder that holds a record each as a fault of its own, and refuse a record of a newer format.",
+  "why": "It was so until #551. Only the CLI writes records, there has been one format, and none of these was ever found in four repositories. A file or a link that is no part of a record is still a `structure` issue.",
+  "of": "D019"
+}

@@ -1,7 +1,0 @@
-{
-  "id": "D016",
-  "title": "A file named as a record's own file in another case is a file_name issue",
-  "statement": "A file whose name differs from a unit's file name, `record.json` or `outline.json` in case alone is reported as `file_name`, with a rename as its fix, and not also as `structure`. Any other file that is no part of the record, such as `D0001.json`, is a `structure` issue.",
-  "why": "A name that differs only in case is one file on some file systems and two on others. Where case is ignored, `Record.json` is read as the record itself, so it is renamed, never removed.",
-  "of": "D005"
-}

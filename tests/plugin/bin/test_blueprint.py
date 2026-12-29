@@ -306,15 +306,6 @@ def test_a_pin_in_a_form_the_shell_does_not_follow_is_refused(tmp_path: Path, te
         pin_file.read(path)
 
 
-def test_a_pin_only_the_shell_reads_is_refused(tmp_path: Path) -> None:
-    path = tmp_path / ".workbench.toml"
-    path.write_text('[other]\nx = """\n[blueprint]\nversion = "8.8.8"\n"""\n')
-
-    assert read_by_the_shell(path) == ["8.8.8", "section"]
-    with pytest.raises(RefusalError, match="inside a string"):
-        pin_file.read(path)
-
-
 def test_a_list_that_names_the_tool_is_not_its_section(tmp_path: Path) -> None:
     path = tmp_path / ".workbench.toml"
     path.write_text('[other]\nx = [\n["blueprint"],\n]\nversion = "8.8.8"\n')

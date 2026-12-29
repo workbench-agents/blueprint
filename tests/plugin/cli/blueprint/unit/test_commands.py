@@ -680,7 +680,7 @@ def test_remove_refuses_units_git_does_not_hold(three, repo, cli, change):
 
 def test_remove_holds_the_records_lock(three, cli, monkeypatch):
     held = []
-    monkeypatch.setattr("blueprint.shared.repo.discard", lambda root, paths: held.append(lock_is_held(three)))
+    monkeypatch.setattr("blueprint.shared.repo.discard", lambda paths: held.append(lock_is_held(three)))
     assert cli("unit", "remove", "auth", "--unit", "R001")[0] == 0
     assert held == [True]
 

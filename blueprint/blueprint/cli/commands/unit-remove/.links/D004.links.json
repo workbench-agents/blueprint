@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "df4f24771be817ec",
+  "wording": "9cce2b0c81827fc3",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
@@ -11,10 +11,10 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 34,
-      "end": 71,
+      "start": 33,
+      "end": 70,
       "name": "remove",
-      "fingerprint": "92645709e76a7fa0"
+      "fingerprint": "b764f49c27768591"
     }
   ],
   "proofs": [
@@ -30,7 +30,7 @@
       "start": 681,
       "end": 685,
       "name": "test_remove_holds_the_records_lock",
-      "fingerprint": "485e569593c200ea"
+      "fingerprint": "672359094a3eb63c"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
@@ -49,6 +49,6 @@
   ],
   "references": {
     "record-remove:C002": "57acf233d505a050",
-    "record-remove:D006": "d103db0ce2d6af94"
+    "record-remove:D006": "486eaebb412fbbcb"
   }
 }

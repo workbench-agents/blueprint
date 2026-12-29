@@ -1,23 +1,25 @@
 {
   "state": "implemented",
-  "wording": "d103db0ce2d6af94",
+  "wording": "486eaebb412fbbcb",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
       "start": 112,
-      "end": 128,
+      "end": 118,
       "name": "discard",
-      "fingerprint": "70c2a17d0a67f403"
+      "fingerprint": "b136de203ee3cbfa"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
-      "start": 53,
-      "end": 61,
-      "name": "test_discard_puts_everything_back_when_one_move_fails",
-      "fingerprint": "ff23de49a69c1f25"
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 666,
+      "end": 678,
+      "name": "git holds every file before one is deleted",
+      "fingerprint": "a80318c4d658f02b"
     }
   ],
-  "references": {}
+  "references": {
+    "record-remove:C002": "57acf233d505a050"
+  }
 }

@@ -85,5 +85,5 @@ def remove(root: Path, short_name: str) -> Path:
                 f"The record in {folder} has files git does not hold yet: {', '.join(changed)}.",
                 "Commit them first, so that git keeps what the removal deletes, then remove the record.",
             )
-        repo.discard(root / RECORDS_FOLDER, [folder])
+        repo.discard([folder])
     return folder

@@ -6,7 +6,6 @@ from blueprint.record.removal import references_to
 from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.tree import store as tree
-from blueprint.tree.store import RECORDS_FOLDER
 from blueprint.unit import store
 from blueprint.unit.store import Units
 
@@ -68,4 +67,4 @@ def remove(root: Path, folder: Path, numbers: list[str]) -> None:
             f"Files of the units to remove are not as git holds them: {', '.join(changed)}. Nothing was removed.",
             "Commit them first, so that git keeps what the removal deletes, then remove the units.",
         )
-    repo.discard(root / RECORDS_FOLDER, files)
+    repo.discard(files)

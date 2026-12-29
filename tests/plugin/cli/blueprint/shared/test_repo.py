@@ -2,7 +2,7 @@ import subprocess
 
 import pytest
 
-from blueprint.shared.repo import discard, uncommitted
+from blueprint.shared.repo import uncommitted
 from tests.plugin.cli.blueprint.support import AUTH, commit_all, record_file
 
 
@@ -48,17 +48,6 @@ def test_a_current_folder_that_was_deleted_is_an_environment_error(tmp_path, mon
     code, reply = cli("record", "show", "auth")
     assert code == 1
     assert reply["error"] == "environment"
-
-
-def test_discard_puts_everything_back_when_one_move_fails(repo):
-    (repo / "blueprint").mkdir()
-    first, second = repo / "blueprint" / "a", repo / "blueprint" / "b"
-    first.mkdir()
-    (first / "D001.json").write_text("{}")
-    with pytest.raises(OSError):
-        discard(repo / "blueprint", [first, second])
-    assert (first / "D001.json").is_file()
-    assert [path.name for path in (repo / "blueprint").iterdir()] == ["a"]
 
 
 def test_a_staged_rename_counts_once_by_its_new_path(repo):

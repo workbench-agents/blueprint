@@ -6,7 +6,7 @@ from blueprint.links.model import LINKS_FOLDER
 from blueprint.outline.store import OUTLINE_FILE
 from blueprint.record import store
 from blueprint.record.model import SYSTEM, RecordFile
-from blueprint.record.validation import RECORD_FILES, UNIT_FILE_IN_ANY_CASE, Issue, IssueKind
+from blueprint.record.validation import RECORD_FILES, UNIT_FILE, Issue, IssueKind
 from blueprint.tree import store as tree
 from blueprint.tree.store import RECORD_FILE, RECORDS_FOLDER
 
@@ -26,31 +26,6 @@ def is_record(path: Path) -> bool:
     return (path / RECORD_FILE).is_file()
 
 
-def hidden(entry: os.DirEntry[str]) -> bool:
-    # A dot-folder that holds a record file: the walk skips it, so its record is never found.
-    return entry.name.startswith(".") and entry.is_dir(follow_symlinks=False) and is_record(Path(entry.path))
-
-
-def hidden_record(entry: os.DirEntry[str]) -> Issue:
-    return Issue(
-        file=entry.name,
-        kind=IssueKind.STRUCTURE,
-        problem=f"The folder {entry.name} holds a {RECORD_FILE}, but its name starts with a dot, so the walk of "
-        "the tree skips it and the record in it is never found.",
-        fix=f"Tell the user to rename the folder to the short_name in its {RECORD_FILE}.",
-    )
-
-
-def linked_folder(entry: os.DirEntry[str]) -> Issue:
-    return Issue(
-        file=entry.name,
-        kind=IssueKind.STRUCTURE,
-        problem=f"{entry.name} is a link to a folder: the walk of the tree does not follow links, so no record "
-        "in it is ever found.",
-        fix=f"{MOVE_OUT}; a record in it is moved here as a folder of its own.",
-    )
-
-
 def no_record_folder(entry: os.DirEntry[str]) -> Issue:
     return Issue(
         file=entry.name,
@@ -66,15 +41,12 @@ def stray_file(entry: os.DirEntry[str]) -> Issue:
         file=entry.name,
         kind=IssueKind.STRUCTURE,
         problem=f"{entry.name} is no part of the record: {HOLDS}.",
-        fix=f"{MOVE_OUT}.",
+        fix=f"{MOVE_OUT}, or to rename it when it is one of these under a wrong name.",
     )
 
 
 def belongs(entry: os.DirEntry[str]) -> bool:
-    # A name in the wrong case is already a file_name issue.
-    return entry.is_file() and (
-        entry.name.lower() in RECORD_FILES or UNIT_FILE_IN_ANY_CASE.fullmatch(entry.name) is not None
-    )
+    return entry.is_file() and (entry.name in RECORD_FILES or UNIT_FILE.fullmatch(entry.name) is not None)
 
 
 def folder_issues(folder: Path) -> tuple[list[Issue], list[str]]:
@@ -85,15 +57,12 @@ def folder_issues(folder: Path) -> tuple[list[Issue], list[str]]:
     for entry in entries(folder):
         path = Path(entry.path)
         if entry.name.startswith("."):
-            if hidden(entry):
-                found.append(hidden_record(entry))
-        elif entry.is_dir(follow_symlinks=False):
+            continue
+        if entry.is_dir(follow_symlinks=False):
             if is_record(path):
                 records.append(entry.name)
             else:
                 found.append(no_record_folder(entry))
-        elif entry.is_dir():
-            found.append(linked_folder(entry))
         elif not belongs(entry):
             found.append(stray_file(entry))
     return found, records
@@ -148,16 +117,15 @@ def structure_issues(root: Path) -> dict[Path, list[Issue]]:
         found, records = folder_issues(folder)
         issues[folder] += found
         if records:
-            # A record file that cannot be read is an issue of its own, which names no type; one from a newer
-            # Blueprint is refused when that record is validated, not when another one is.
-            record = store.read_record(folder, newer_refused=False)
+            # A record file that cannot be read is an issue of its own, which names no type.
+            record = store.read_record(folder)
             if isinstance(record, RecordFile) and SYSTEM not in record.types:
                 issues[folder].append(not_a_system(folder.name, records))
     for top in tops(folders):
         issues[top] += [
             beside_top(entry, top)
             for entry in entries(root / RECORDS_FOLDER)
-            if Path(entry.path) != top and (not entry.name.startswith(".") or hidden(entry))
+            if Path(entry.path) != top and not entry.name.startswith(".")
         ]
     for short_name, found in named.items():
         if len(found) > 1:
