@@ -1,0 +1,93 @@
+{
+  "state": "implemented",
+  "wording": "a74cfae0c153bb5a",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 41,
+      "end": 41,
+      "name": "which sync links again",
+      "fingerprint": "2cc48a706a4b353c"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "start": 28,
+      "end": 28,
+      "name": "The note of an unlinked claim names the test",
+      "fingerprint": "d52316bdf56ffb0f"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 167,
+      "end": 168,
+      "name": "and the claim is not kept as unproven",
+      "fingerprint": "8e314a66e1df66d0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 15,
+      "end": 18,
+      "name": "A claim no proof holds is unlinked when a test that is not linked would catch it breaking; The note of an unlinked claim names the test",
+      "fingerprint": "3e6946f0d643e818"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 19,
+      "end": 22,
+      "name": "and unproven when none would",
+      "fingerprint": "eaa5464bedb984ba"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 31,
+      "end": 31,
+      "name": "A claim no proof holds is unlinked when a test that is not linked would catch it breaking",
+      "fingerprint": "c490cf104794dbf6"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 32,
+      "end": 32,
+      "name": "and unproven when none would",
+      "fingerprint": "e787bb7cf8de7e5c"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 82,
+      "end": 84,
+      "name": "The note of an unlinked claim names the test",
+      "fingerprint": "0b7a391a3e48f6e0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 136,
+      "end": 137,
+      "name": "Its unit is a wrong link",
+      "fingerprint": "5f3a6e9300e7567a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 60,
+      "end": 66,
+      "name": "A claim no proof holds is unlinked when a test that is not linked would catch it breaking",
+      "fingerprint": "9f5301b0e3a8302c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 282,
+      "end": 294,
+      "name": "Its unit is a wrong link; and the claim is not kept as unproven",
+      "fingerprint": "5635ea59173dbd8d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_model.py",
+      "start": 38,
+      "end": 42,
+      "name": "The note of an unlinked claim names the test",
+      "fingerprint": "652842b6be5bc323"
+    }
+  ],
+  "references": {}
+}

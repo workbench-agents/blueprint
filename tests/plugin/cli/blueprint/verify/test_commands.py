@@ -21,6 +21,7 @@ PROVEN = {
     "proofs": [{"proof": "P1", "breaks": "return None in login"}],
 }
 UNPROVEN = {"claim": "login checks", "mark": "unproven", "anchors": ["A1"], "note": "No test logs in."}
+UNLINKED = {"claim": "never logs", "mark": "unlinked", "anchors": ["A1"], "note": "test_quiet in test_login.py does."}
 
 
 @pytest.fixture
@@ -60,7 +61,7 @@ def test_schema_returns_the_form_and_what_each_word_means(cli):
     code, reply = cli("verify", "schema")
     assert code == 0
     assert "seen" in reply["schema"]["$defs"]["Verification"]["properties"]
-    assert list(reply["marks"]) == ["proven", "unproven", "unanchored", "broken", "not_code"]
+    assert list(reply["marks"]) == ["proven", "unlinked", "unproven", "unanchored", "broken", "not_code"]
     assert list(reply["verdicts"]) == ["broken", "wrong_link", "unproven", "verified"]
     assert all([*reply["marks"].values(), *reply["verdicts"].values()])
 
@@ -276,6 +277,21 @@ def test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed(linked, cli, claim, v
     [unit] = reply["units"]
     assert (unit["verdict"], unit["idle"], unit["state"]) == (verdict, idle, "implemented")
     assert reply["to_fix"] == ["auth:D001"]
+
+
+def test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven(linked, cli):
+    found_unproven(cli)
+    reply = judge(cli, judged(cli, PROVEN, UNLINKED, UNPROVEN | {"claim": "never waits"}))
+    [unit] = reply["units"]
+    assert (unit["verdict"], unit["idle"], unit["state"]) == ("wrong_link", [], "implemented")
+    assert [(claim["claim"], claim["mark"]) for claim in unit["open"]] == [
+        ("never logs", "unlinked"),
+        ("never waits", "unproven"),
+    ]
+    assert reply["to_fix"] == ["auth:D001"]
+    assert "never logs: test_quiet in test_login.py does." in reply["table"]
+    listed = show(cli)
+    assert (listed["waiting"], listed["unproven"], kept(cli)) == ({"auth": ["D001"]}, {}, None)
 
 
 def test_a_claim_no_code_could_carry_does_not_hold_a_unit_back(linked, cli):

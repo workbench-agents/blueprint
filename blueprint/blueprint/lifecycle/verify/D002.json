@@ -1,7 +1,7 @@
 {
   "id": "D002",
   "title": "What is wrong goes back to sync, with nothing changed",
-  "statement": "Verify edits no code, no link and no wording, and looks for no better anchor or test; what it judged it records with `verify judge` alone. A unit whose link or code is wrong it names to the session that asked, which judges it again with sync.",
-  "why": "A judge that repairs what it finds ends up judging its own work. Sync already knows how to link and what to ask the user ([[sync:D006]]). Delegated (U4).",
+  "statement": "Verify edits no code, no link and no wording, and records what it judged with `verify judge` alone. It looks for no better anchor, and for a test only when a claim has no proof. A unit whose link or code is wrong it names to the session that asked, which judges it again with sync.",
+  "why": "A judge that repairs what it finds ends up judging its own work. Sync knows how to link and what to ask the user ([[sync:D006]]). It looks for a test since five of the first six gaps it found had one that was only not linked (#585). Delegated (U4), #608.",
   "topic": "scope"
 }

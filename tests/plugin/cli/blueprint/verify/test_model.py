@@ -33,3 +33,10 @@ def sent(*claims: dict, **fields: object) -> dict:
 def test_a_judgement_that_contradicts_itself_is_refused(units, problem):
     with pytest.raises(ValidationError, match=problem):
         Verifications.model_validate({"units": units})
+
+
+def test_a_claim_whose_test_is_not_linked_needs_a_note_that_names_it():
+    unlinked = {"claim": "x", "mark": "unlinked", "anchors": ["A1"]}
+    with pytest.raises(ValidationError, match="a claim that is unlinked needs a note"):
+        Verifications.model_validate({"units": [sent(unlinked)]})
+    assert Verifications.model_validate({"units": [sent(unlinked | {"note": "test_x in test_y.py does."})]})

@@ -24,11 +24,13 @@ What to verify is what the skill `/blueprint:verify` was given.
    - it is always skipped.
 
    One case of a claim about all of them, or a test that a thing happens when the claim is that nothing else does, tests the claim and does not prove it.
+
+   Before you call a claim unproven, look once for a test that is not linked: search the tests for what they would call the code by, such as its command, its function or its message, and follow the likeliest with the break the proofs miss. A test that catches it is there and only not linked, which is another mark than a claim no test proves. Name it in the note, with its file.
 4. **Use each place where it truly serves a claim, and only there.** A place that serves none is left out, and the command reports it. Don't find it a claim to be kind: a test of a neighbouring behaviour serves none.
 
 An anchor may be the text of a skill, a prompt or a rule: what an agent does is carried by the line that tells it so, and the order of a text by its headings. Such a claim seldom has a proof, and that is no fault of the link.
 
-Read beyond the places as far as a claim needs it: what a test helper does, what the code calls. Don't go looking for better anchors or tests; in a note, say what is missing.
+Read beyond the places as far as a claim needs it: what a test helper does, what the code calls. Don't go looking for better anchors, or for a second test of a claim that has its proof; in a note, say what is missing.
 
 ## 3. Send the judgement
 

@@ -6,37 +6,37 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "start": 11,
       "end": 11,
-      "name": "skill: verify schema: the words of a judgement and what each means come from verify schema",
+      "name": "The words of a judgement and what each means it takes from verify schema",
       "fingerprint": "a7eb1d59f138de68"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "start": 15,
-      "end": 31,
-      "name": "skill, section 2: the skill says how to judge",
-      "fingerprint": "c9a463ed6c866d32"
+      "end": 33,
+      "name": "The skill says how to judge",
+      "fingerprint": "2a8bc2e9783d0ed2"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 35,
-      "end": 35,
-      "name": "skill: do what its hint says: what follows from them comes from the reply of verify judge",
+      "start": 37,
+      "end": 37,
+      "name": "What follows from them it takes from the reply of verify judge",
       "fingerprint": "b071a461d6793721"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 41,
-      "end": 43,
-      "name": "skill: to_fix and table of each reply: what follows from them comes from the reply of verify judge",
+      "start": 43,
+      "end": 45,
+      "name": "What follows from them it takes from the reply of verify judge",
       "fingerprint": "822df2fa16707776"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
-      "start": 58,
-      "end": 69,
-      "name": "the words of a judgement and what each means come from verify schema",
+      "start": 68,
+      "end": 79,
+      "name": "The words of a judgement and what each means it takes from verify schema",
       "fingerprint": "91fea67e91f7781b"
     }
   ],
