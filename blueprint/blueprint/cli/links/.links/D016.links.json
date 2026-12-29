@@ -6,14 +6,14 @@
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 23,
       "end": 30,
-      "name": "Reason",
+      "name": "An anchor changed; an anchor was lost; a proof changed; a proof was lost; the unit was revised; a cited unit was revised; The list is closed",
       "fingerprint": "172fe1973b48d379"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 146,
       "end": 164,
-      "name": "checked: the reasons are found and given",
+      "name": "An anchor changed; an anchor was lost; a proof changed; a proof was lost; the unit was revised; a cited unit was revised",
       "fingerprint": "f56e44a5f9a32538"
     }
   ],
@@ -22,41 +22,48 @@
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 56,
       "end": 72,
-      "name": "an anchor changed",
+      "name": "An anchor changed",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 81,
       "end": 83,
-      "name": "test_whitespace_and_a_final_newline_count_as_a_change",
+      "name": "a proof changed",
       "fingerprint": "964b13c5e39158fb"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 120,
       "end": 123,
-      "name": "test_a_deleted_test_loses_the_proof",
+      "name": "a proof was lost",
       "fingerprint": "6552e26627797d47"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 133,
       "end": 140,
-      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time",
+      "name": "the unit was revised",
       "fingerprint": "4d8113df1eb8d209"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 160,
       "end": 169,
-      "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
+      "name": "a cited unit was revised",
       "fingerprint": "046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 415,
-      "end": 421,
+      "start": 209,
+      "end": 213,
+      "name": "The list is closed",
+      "fingerprint": "f750af232318fb5c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 431,
+      "end": 437,
       "name": "an anchor was lost",
       "fingerprint": "b235cdd5c5145cbc"
     }
@@ -64,8 +71,8 @@
   "references": {},
   "unproven": [
     {
-      "claim": "The list is closed: no other reason is given",
-      "note": "A seventh reason for a cited unit that is gone leaves every test green: links/test_commands.py test_a_cited_unit_that_is_gone_counts_as_revised reads cited, not reasons, and no test compares the list itself."
+      "claim": "Every reason that applies is given, when there are several",
+      "note": "Every test has one reason. With `elif cited` in place of `if cited` (stale.py:161), a unit reworded with its cited unit loses a reason and no test fails. test_a_stale_unit_has_its_impact_with_why_it_is_high (links/test_commands.py) catches a proof's reason lost behind an anchor's."
     }
   ]
 }

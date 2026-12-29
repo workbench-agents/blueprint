@@ -1,33 +1,33 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "5cdd82ae5a7cf7c3",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "start": 174,
       "end": 193,
-      "name": "git is asked for the new name since the baseline",
+      "name": "When the file is gone from its path, git is asked for its new name since the baseline",
       "fingerprint": "91318297fcbb3667"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
-      "start": 31,
-      "end": 45,
-      "name": "the new name, as git gives it",
+      "start": 33,
+      "end": 47,
+      "name": "When the file is gone from its path, git is asked for its new name since the baseline",
       "fingerprint": "6a3333134b2d0a29"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 69,
       "end": 83,
-      "name": "place_state",
+      "name": "A place whose lines are where its links file says, as they were, is intact; Any other is looked for by its fingerprint in its file; When the file is gone from its path, git is asked for its new name since the baseline; Then D040 says where else",
       "fingerprint": "9cba01858ff76e53"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 96,
       "end": 98,
-      "name": "found_in",
+      "name": "Any other is looked for by its fingerprint in its file; taken nearest to where it was",
       "fingerprint": "f115916a3744aef3"
     }
   ],
@@ -36,43 +36,64 @@
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 56,
       "end": 72,
-      "name": "a place as it was is intact",
+      "name": "A place whose lines are where its links file says, as they were, is intact",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 86,
       "end": 91,
-      "name": "test_an_anchor_moved_within_its_file_is_found_there",
+      "name": "Any other is looked for by its fingerprint in its file",
       "fingerprint": "c64b4aabb9a357de"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 94,
       "end": 103,
-      "name": "test_lines_found_twice_are_taken_where_they_were_nearest",
+      "name": "taken nearest to where it was",
       "fingerprint": "ad840436a0961397"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 106,
       "end": 117,
-      "name": "test_a_unit_shifted_in_the_commit_that_wrote_its_links_file_is_found_after_a_squash_merge",
+      "name": "Any other is looked for by its fingerprint in its file",
       "fingerprint": "af79817388a70579"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 260,
-      "end": 271,
-      "name": "test_code_edited_only_above_or_below_an_anchor_leaves_its_unit_intact",
+      "start": 267,
+      "end": 278,
+      "name": "A place whose lines are where its links file says, as they were, is intact; Any other is looked for by its fingerprint in its file",
       "fingerprint": "c0d899cfa204b32c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 303,
-      "end": 311,
-      "name": "test_a_renamed_and_shifted_anchor_is_followed",
+      "start": 310,
+      "end": 318,
+      "name": "When the file is gone from its path, git is asked for its new name since the baseline",
       "fingerprint": "b87b1d561234fe2c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 345,
+      "end": 353,
+      "name": "Then D040 says where else",
+      "fingerprint": "d03e1bfcc9fb879d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 356,
+      "end": 362,
+      "name": "Then D040 says where else",
+      "fingerprint": "242ce634d3e5e58e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 574,
+      "end": 577,
+      "name": "When the file is gone from its path, git is asked for its new name since the baseline",
+      "fingerprint": "46cf197348d7094e"
     }
   ],
   "references": {
