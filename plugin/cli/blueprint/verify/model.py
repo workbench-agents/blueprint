@@ -12,17 +12,25 @@ PROVEN_ABOUT = (
     "A proof would fail if the claim stopped being true, in any plain way, and an anchor carries the claim, unless it "
     "is of something absent."
 )
+UNLINKED_ABOUT = (
+    "The linked code does what the claim says, and there is a plain way for it to stop that no proof would catch, but "
+    "the proofs and tests that are not linked would together catch every one. The note names those tests, with their "
+    "file."
+)
 UNPROVEN_ABOUT = (
-    "The linked code does what the claim says, and there is a plain way for it to stop that no proof would catch. Also "
-    "the mark when you cannot tell."
+    "The linked code does what the claim says, and there is a plain way for it to stop that no test would catch, "
+    "linked or not; when a test that is not linked closes part of the gap, the note names it. Also the mark when you "
+    "cannot tell."
 )
 WRONG_LINK_ABOUT = (
-    "A claim has no anchor though code could carry it, or a linked place serves no claim. Sync links the unit again."
+    "A claim has no anchor though code could carry it, or its test is not linked, or a linked place serves no claim. "
+    "Sync links the unit again."
 )
 
 
 class Mark(DescribedEnum):
     PROVEN = "proven", PROVEN_ABOUT
+    UNLINKED = "unlinked", UNLINKED_ABOUT
     UNPROVEN = "unproven", UNPROVEN_ABOUT
     UNANCHORED = "unanchored", "Code could carry the claim, and none of the anchors does."
     BROKEN = "broken", "The linked code does something else than the claim says."
@@ -127,6 +135,6 @@ def verdict_of(claims: list[Claim], idle: list[str]) -> Verdict:
     marks = {claim.mark for claim in claims}
     if Mark.BROKEN in marks:
         return Verdict.BROKEN
-    if Mark.UNANCHORED in marks or idle:
+    if marks & {Mark.UNANCHORED, Mark.UNLINKED} or idle:
         return Verdict.WRONG_LINK
     return Verdict.UNPROVEN if Mark.UNPROVEN in marks else Verdict.VERIFIED

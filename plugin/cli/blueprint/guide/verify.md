@@ -24,11 +24,13 @@ What to verify is what the skill `/blueprint:verify` was given.
    - it is always skipped.
 
    One case of a claim about all of them, or a test that a thing happens when the claim is that nothing else does, tests the claim and does not prove it.
+
+   Before you call a claim unproven, look once for a test that is not linked: search the tests for what they would call the code by, such as its command, its function or its message, and follow the likeliest with each break the proofs miss. When such tests catch all of them, the claim is tested and only not linked, which is another mark than a claim no test proves. When a break is left that no test catches, the claim is unproven all the same. Name the tests you found in the note, with their file.
 4. **Use each place where it truly serves a claim, and only there.** A place that serves none is left out, and the command reports it. Don't find it a claim to be kind: a test of a neighbouring behaviour serves none.
 
 An anchor may be the text of a skill, a prompt or a rule: what an agent does is carried by the line that tells it so, and the order of a text by its headings. Such a claim seldom has a proof, and that is no fault of the link.
 
-Read beyond the places as far as a claim needs it: what a test helper does, what the code calls. Don't go looking for better anchors or tests; in a note, say what is missing.
+Read beyond the places as far as a claim needs it: what a test helper does, what the code calls. Don't go looking for better anchors, or for a second test of a claim that has its proof; in a note, say what is missing.
 
 ## 3. Send the judgement
 
@@ -39,7 +41,7 @@ Write the JSON to a temporary file outside the repository, all the units of the 
 Your reply goes to a session that did not see your work. Give:
 
 1. the units in the `to_fix` of each reply, in that order: what is wrong, with the file and lines, and what would put it right;
-2. the claims with no proof, one line each, those that would hurt most if they broke first, and how many units `verify show` named as judged before;
+2. the claims no test proves, one line each, those that would hurt most if they broke first, also those of a unit in `to_fix`; and how many units `verify show` named as judged before. A claim whose test is only not linked is none of these: it goes under 1;
 3. the `table` of each reply, as it is;
 4. the units it recorded, those with `written` true: the command changed their links files, which are to be committed with the rest;
 5. what you could not tell.

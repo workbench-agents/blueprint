@@ -1,0 +1,104 @@
+{
+  "state": "implemented",
+  "wording": "7f8687053f46baf6",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 41,
+      "end": 41,
+      "name": "which sync links again",
+      "fingerprint": "2cc48a706a4b353c"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "start": 28,
+      "end": 28,
+      "name": "The note names the tests",
+      "fingerprint": "42d80dad90af4b29"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 167,
+      "end": 168,
+      "name": "and the claim is not kept as unproven",
+      "fingerprint": "8e314a66e1df66d0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 15,
+      "end": 19,
+      "name": "A claim its proofs do not hold is unlinked when tests that are not linked would close the gap; The note names the tests",
+      "fingerprint": "ca17ae10cd8054f2"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 20,
+      "end": 24,
+      "name": "and unproven when a way to break it is left",
+      "fingerprint": "a49970272ae08aa2"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 33,
+      "end": 33,
+      "name": "A claim its proofs do not hold is unlinked when tests that are not linked would close the gap",
+      "fingerprint": "c490cf104794dbf6"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 34,
+      "end": 34,
+      "name": "and unproven when a way to break it is left",
+      "fingerprint": "e787bb7cf8de7e5c"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 84,
+      "end": 86,
+      "name": "The note names the tests",
+      "fingerprint": "0b7a391a3e48f6e0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "start": 138,
+      "end": 139,
+      "name": "Its unit is a wrong link",
+      "fingerprint": "5f3a6e9300e7567a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 60,
+      "end": 66,
+      "name": "A claim its proofs do not hold is unlinked when tests that are not linked would close the gap",
+      "fingerprint": "9f5301b0e3a8302c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 282,
+      "end": 294,
+      "name": "Its unit is a wrong link; and the claim is not kept as unproven",
+      "fingerprint": "5635ea59173dbd8d"
+    }
+  ],
+  "references": {},
+  "unproven": [
+    {
+      "claim": "It is unlinked when tests that are not linked would close the gap",
+      "note": "The meaning is text, and no test reads it: UNLINKED_ABOUT could say something else, or the line in verify.md go, with every test green."
+    },
+    {
+      "claim": "It is unproven when a way to break it is left",
+      "note": "The meaning is text, and no test reads it: UNPROVEN_ABOUT swapped with UNLINKED_ABOUT, or the line in verify.md gone, passes every test."
+    },
+    {
+      "claim": "The note names the tests",
+      "note": "No test reads the text that asks for the tests' names. That an unlinked claim needs a note at all is held by a test that is not linked: test_a_claim_whose_test_is_not_linked_needs_a_note in tests/plugin/cli/blueprint/verify/test_model.py."
+    },
+    {
+      "claim": "Sync links that unit again",
+      "note": "P2 holds that the unit is in to_fix and still waits. The sentence in sync.md that has sync judge each unit of to_fix again can go with every test green."
+    }
+  ]
+}
