@@ -9,7 +9,7 @@ What to verify is what the skill `/blueprint:verify` was given.
 ## 1. Get the units
 
 1. `blueprint verify schema` returns the form of a judgement and what each word in it means. Judge with those words.
-2. `blueprint verify show` names the units that wait, by record, and apart from them those judged before that have a claim with no proof, which wait again once their wording, code or tests change. Take the ones you were asked for, also one that does not wait; with none named, all that wait, a record at a time.
+2. `blueprint verify show` names the units that wait, by record, and apart from them those judged before that have a claim with no proof, which wait again once sync links them anew, after a change or to a new test. Take the ones you were asked for, also one that does not wait; with none named, all that wait, a record at a time.
 3. `blueprint verify show <record> --unit D003 --unit D004` gives each unit, the wording of the units it cites, and its anchors and proofs with their text, each under an id. Take about eight at a time.
 
 ## 2. Judge each unit

@@ -164,11 +164,12 @@ def test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_rea
     assert kept(cli) == NEVER_LOGS
 
 
-def test_the_same_finding_again_writes_nothing(linked, cli):
+def test_the_same_finding_again_writes_nothing_though_the_code_shifted(linked, cli):
     found_unproven(cli)
-    commit(linked, "verify")
+    before = links_file(linked, "D001").read_bytes()
+    (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
     found_unproven(cli)
-    assert not git(linked, "status", "--porcelain")
+    assert links_file(linked, "D001").read_bytes() == before
 
 
 def test_a_unit_judged_unproven_can_still_be_named_and_is_shown_without_what_was_found(linked, cli):
@@ -212,9 +213,26 @@ def test_sending_the_same_link_again_keeps_what_was_found_unproven(linked, cli):
     assert (show(cli)["waiting"], kept(cli)) == ({}, NEVER_LOGS)
 
 
-@pytest.mark.parametrize(("claim", "waits"), [(PROVEN, {}), (UNPROVEN, {"auth": ["D001"]})])
-def test_what_was_found_unproven_is_dropped_once_the_unit_is_proven_or_its_link_is_wrong(linked, cli, claim, waits):
-    # UNPROVEN alone leaves the test unused, so the link is wrong.
+@pytest.mark.parametrize(("proofs", "left"), [(LINK["proofs"], NEVER_LOGS), ([], None)])
+def test_sync_keeps_what_was_found_unproven_only_for_the_same_link(linked, cli, proofs, left):
+    found_unproven(cli)
+    claim = {"claim": "login checks", "mark": "holds", "anchors": LINK["anchors"], "proofs": proofs}
+    sent = {"unit": "auth:D001", "confidence": "high", "reason": "Read.", "claims": [claim]}
+    code, reply = cli("sync", "judge", "--approved", "auth:D001", stdin={"units": [sent]})
+    assert (code, reply["units"][0]["action"]) == (0, "linked")
+    assert kept(cli) == left
+
+
+@pytest.mark.parametrize(
+    ("claim", "waits"),
+    [
+        (PROVEN, {}),
+        # The test is left unused, so the link is wrong.
+        (UNPROVEN, {"auth": ["D001"]}),
+        ({"claim": "x", "mark": "broken", "anchors": ["A1"], "note": "It returns."}, {"auth": ["D001"]}),
+    ],
+)
+def test_what_was_found_unproven_is_dropped_once_the_unit_is_judged_otherwise(linked, cli, claim, waits):
     found_unproven(cli)
     [unit] = judge(cli, judged(cli, claim))["units"]
     listed = show(cli)
