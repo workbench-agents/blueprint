@@ -25,15 +25,15 @@
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 45,
-      "end": 45,
+      "start": 55,
+      "end": 55,
       "name": "links it again, has its wording revised, or raises it with the user",
-      "fingerprint": "6aa52e94d1664357"
+      "fingerprint": "8470f8a10833a4cf"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 51,
-      "end": 51,
+      "start": 63,
+      "end": 63,
       "name": "links it again, has its wording revised, or raises it with the user",
       "fingerprint": "080d892107033e4c"
     },

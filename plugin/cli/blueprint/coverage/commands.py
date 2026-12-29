@@ -1,9 +1,11 @@
 from collections import defaultdict
 from collections.abc import Iterable
+from dataclasses import dataclass
 from pathlib import Path
 
 from blueprint.coverage import settings
-from blueprint.links.commands import Report, report
+from blueprint.links import history
+from blueprint.links.commands import report
 from blueprint.links.model import Place
 from blueprint.links.stale import content_of
 from blueprint.repo.pin import PIN_FILE
@@ -13,6 +15,7 @@ from blueprint.shared.command import Command
 from blueprint.shared.reply import ErrorCode, RefusalError
 
 SHOW = Usage("blueprint coverage show")
+GAPS = Usage("blueprint coverage gaps [--since <commit>]", singles=frozenset({"since"}))
 
 
 def files_of(root: Path, entries: list[str]) -> dict[str, set[str]]:
@@ -58,36 +61,85 @@ def measured(root: Path, files: set[str], linked: dict[str, set[int]]) -> dict[s
     return total | {"files": [{"file": file} | share(covered, lines) for covered, lines, file in rows]}
 
 
+@dataclass(frozen=True)
+class Counted:
+    # The files that count, and the lines of each that units cover.
+    code: set[str]
+    tests: set[str] | None
+    left_out: set[str]
+    anchors: dict[str, set[int]]
+    proofs: dict[str, set[int]]
+
+
+def read(root: Path) -> Counted:
+    wanted = settings.read(root / PIN_FILE)
+    code, tests, left_out = (files_of(root, of) for of in (wanted.code, wanted.tests, wanted.leave_out))
+    # A folder renamed or misspelled would drop out of the count without a word.
+    if empty := [entry for entry, files in [*code.items(), *tests.items()] if not files]:
+        raise RefusalError(
+            ErrorCode.NOT_FOUND,
+            f"[{settings.TABLE}] in {root / PIN_FILE} names what no file git holds matches: {', '.join(empty)}.",
+            "Correct those entries, or add the files to git.",
+        )
+    left = set().union(*left_out.values())
+    in_tests = set().union(*tests.values()) - left
+    in_code = set().union(*code.values()) - left - in_tests
+    # A stale unit covers nothing until it is synced: whether it still describes its code is not known.
+    in_step = report(root).intact.values()
+    return Counted(
+        in_code,
+        in_tests if wanted.tests else None,
+        left,
+        lines_in(place for links in in_step for place in links.anchors),
+        lines_in(place for links in in_step for place in links.proofs),
+    )
+
+
 def show(args: list[str]) -> dict[str, object]:
     parse(args, SHOW)
     root = repo.repo_root()
     with repo.file_errors_refused():
-        wanted = settings.read(root / PIN_FILE)
-    return count(root, wanted, report(root))
-
-
-def count(root: Path, wanted: settings.Settings, found: Report) -> dict[str, object]:
-    with repo.file_errors_refused():
-        code, tests, left_out = (files_of(root, of) for of in (wanted.code, wanted.tests, wanted.leave_out))
-        # A folder renamed or misspelled would drop out of the count without a word.
-        if empty := [entry for entry, files in [*code.items(), *tests.items()] if not files]:
-            raise RefusalError(
-                ErrorCode.NOT_FOUND,
-                f"[{settings.TABLE}] in {root / PIN_FILE} names what no file git holds matches: {', '.join(empty)}.",
-                "Correct those entries, or add the files to git.",
-            )
-        left = set().union(*left_out.values())
-        in_tests = set().union(*tests.values()) - left
-        in_code = set().union(*code.values()) - left - in_tests
-        # A stale unit covers nothing until it is synced: whether it still describes its code is not known.
-        in_step = found.intact.values()
-        anchors = lines_in(place for links in in_step for place in links.anchors)
-        proofs = lines_in(place for links in in_step for place in links.proofs)
+        found = read(root)
+        linked = found.anchors.keys() | found.proofs.keys()
         return {
-            "code": measured(root, in_code, anchors),
-            "tests": measured(root, in_tests, proofs) if wanted.tests else None,
-            "outside": sorted((anchors.keys() | proofs.keys()) - in_code - in_tests - left),
+            "code": measured(root, found.code, found.anchors),
+            "tests": None if found.tests is None else measured(root, found.tests, found.proofs),
+            "outside": sorted(linked - found.code - (found.tests or set()) - found.left_out),
         }
+
+
+def stretches(lines: set[int], among: set[int]) -> list[dict[str, int]]:
+    # The runs of the lines, where only lines that do not count, the blank ones, may stand between two of a run.
+    runs: list[dict[str, int]] = []
+    follows = False
+    for line in sorted(among):
+        if line not in lines:
+            follows = False
+        elif follows:
+            runs[-1]["end"] = line
+        else:
+            runs.append({"start": line, "end": line})
+            follows = True
+    return runs
+
+
+def gaps(args: list[str]) -> dict[str, object]:
+    since = parse(args, GAPS).singles.get("since")
+    root = repo.repo_root()
+    with repo.file_errors_refused():
+        found = read(root)
+        changed = None if since is None else history.changed_lines(root, history.left(root, since), found.code)
+        total = 0
+        rows: list[dict[str, object]] = []
+        for file in sorted(found.code if changed is None else changed):
+            counts = counted(root, file)
+            missing = counts - found.anchors.get(file, set())
+            if changed is not None:
+                missing &= changed[file]
+            if missing:
+                total += len(missing)
+                rows.append({"file": file, "lines": len(missing), "stretches": stretches(missing, counts)})
+        return {"lines": total, "files": rows}
 
 
 COMMANDS = [
@@ -96,5 +148,12 @@ COMMANDS = [
         "show",
         "Report how much of the code the units cover, and of the tests, in all and by file.",
         show,
-    )
+    ),
+    Command(
+        "coverage",
+        "gaps",
+        "Return the stretches of code no unit covers, by file; --since keeps the lines changed since the branch left "
+        "that commit.",
+        gaps,
+    ),
 ]

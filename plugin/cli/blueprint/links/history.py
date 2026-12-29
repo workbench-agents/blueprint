@@ -1,3 +1,5 @@
+import re
+from collections.abc import Collection
 from pathlib import Path
 
 from blueprint.links.code import lines_of
@@ -42,6 +44,39 @@ def changes(root: Path, base: str) -> dict[str, str | None]:
         else:
             found[fields[index + 1]] = None if status[0] == "D" else fields[index + 1]
             index += 2
+    return found
+
+
+def left(root: Path, commit: str) -> str:
+    # The commit at which the branch left the one named, as a pull request is compared.
+    check_full_history(root)
+    base = git(root, "merge-base", commit, "HEAD", allowed=(0, 1, 128))
+    if not base:
+        raise RefusalError(
+            ErrorCode.NOT_FOUND,
+            f"git finds no commit {commit!r} that this branch shares its history with.",
+            "Name the branch or the commit the work started from, such as origin/main; fetch it first when it is "
+            "missing here.",
+        )
+    return base.decode().strip()
+
+
+# Each change by itself, with no line around it, whatever the user's settings say.
+PLAIN = ["-U0", "--inter-hunk-context=0", "--no-color", "--no-ext-diff", "--no-textconv"]
+HUNK = re.compile(rb"^@@ -\S+ \+(\d+)(?:,(\d+))? @@", re.MULTILINE)
+
+
+def changed_lines(root: Path, base: str, among: Collection[str]) -> dict[str, set[int]]:
+    # The lines of the files named that are new or changed since base in the working tree.
+    found: dict[str, set[int]] = {}
+    for was, now in changes(root, base).items():
+        if now is not None and now in among:
+            hunks = git(root, "--literal-pathspecs", "diff", *RENAMES, *PLAIN, base, "--", *{was, now})
+            found[now] = {
+                line
+                for start, count in HUNK.findall(hunks)
+                for line in range(int(start), int(start) + int(count or b"1"))
+            }
     return found
 
 

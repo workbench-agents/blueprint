@@ -1,7 +1,7 @@
 {
   "id": "D007",
   "title": "With no code named, coverage show stops and says how to name it",
-  "statement": "With no [blueprint.coverage] table, `coverage show` is refused as `not_allowed_now`, and the hint says what to add. A table of another form is refused as `environment`, with the field at fault. Of the other commands, only `badge show` reads what the table holds.",
+  "statement": "With no [blueprint.coverage] table, `coverage show` is refused as `not_allowed_now`, and the hint says what to add. A table of another form is refused as `environment`, with the field at fault. No other command reads what the table holds.",
   "why": "A guess at what the code is would give a number that looks real and is not (the user's decision, #314). The other commands work without the count.",
   "topic": "interface",
   "section": "failure"

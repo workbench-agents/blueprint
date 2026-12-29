@@ -4,31 +4,31 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 39,
-      "end": 43,
+      "start": 42,
+      "end": 46,
       "name": "lines_in",
       "fingerprint": "a8fdbc2ae3171813"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 46,
-      "end": 48,
+      "start": 49,
+      "end": 51,
       "name": "share",
       "fingerprint": "ddfbb33686ed1dc9"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 78,
-      "end": 80,
+      "start": 88,
+      "end": 94,
       "name": "show: the places in step",
-      "fingerprint": "bb053078edfaa633"
+      "fingerprint": "e623ae01d294dce8"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 81,
-      "end": 85,
+      "start": 103,
+      "end": 107,
       "name": "show: the reply",
-      "fingerprint": "c4ad14ca358e0a13"
+      "fingerprint": "ff98cf2286a74d32"
     }
   ],
   "proofs": [

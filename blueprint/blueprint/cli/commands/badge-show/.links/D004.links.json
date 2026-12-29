@@ -5,9 +5,9 @@
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
       "start": 31,
-      "end": 40,
+      "end": 39,
       "name": "spec: the shares of coverage show and the picture, always blue; spec: null while the table is not there, and no tests when none are named",
-      "fingerprint": "22f08221a80ca848"
+      "fingerprint": "6313f83c3fd7c695"
     },
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",

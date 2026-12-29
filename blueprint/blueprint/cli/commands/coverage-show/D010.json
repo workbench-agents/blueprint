@@ -1,0 +1,8 @@
+{
+  "id": "D010",
+  "title": "--since keeps the lines changed since the branch left a commit",
+  "statement": "With `--since <commit>`, `coverage gaps` returns only lines added or edited since the commit at which the branch and the one named parted, the working tree included. Lines of a renamed file that stayed the same are not among them. A name git finds no shared commit for is refused as `not_found`.",
+  "why": "It is what a pull request shows as changed, also when the branch it merges into has moved on. What git is set to print does not change it. Delegated (U4), #467.",
+  "topic": "interface",
+  "section": "input"
+}

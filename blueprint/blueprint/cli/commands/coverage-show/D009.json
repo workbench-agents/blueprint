@@ -1,0 +1,8 @@
+{
+  "id": "D009",
+  "title": "coverage gaps lists the stretches of code no unit covers",
+  "statement": "`blueprint coverage gaps` returns, for each file of the code, the runs of lines that count and that no unit covers, both as `coverage show` counts them. Blank lines do not end a run. Tests are left out.",
+  "why": "Sync reads them to find the decisions no unit holds ([[sync:D021]]), and finding them is the same every time, so code does it. A command of its own keeps the reply of `coverage show` short. Delegated (U4), #467.",
+  "topic": "interface",
+  "section": "output"
+}
