@@ -55,15 +55,22 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 209,
-      "end": 213,
+      "start": 172,
+      "end": 179,
+      "name": "every reason that applies is given",
+      "fingerprint": "fc8aec3ac03b4f4f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 219,
+      "end": 223,
       "name": "The list is closed",
       "fingerprint": "f750af232318fb5c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 431,
-      "end": 437,
+      "start": 441,
+      "end": 447,
       "name": "an anchor was lost",
       "fingerprint": "b235cdd5c5145cbc"
     }
