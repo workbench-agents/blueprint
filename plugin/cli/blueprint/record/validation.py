@@ -4,7 +4,7 @@ from enum import StrEnum
 from pathlib import Path
 
 from blueprint.links import store as links
-from blueprint.links.model import LINKS_FILE, LINKS_FOLDER, LinksFile, UnitState
+from blueprint.links.model import LINKS_FILE, LINKS_FOLDER, LinksFile
 from blueprint.outline import store as outlines
 from blueprint.outline.model import Outline, place_name
 from blueprint.record import store
@@ -183,18 +183,6 @@ def outline_issues(record: RecordFile, units: Units, folder: Path) -> list[Issue
     return found + ([] if planned else coverage_issues(coverage, short_name))
 
 
-def missing_links(number: str, short_name: str) -> Issue:
-    return Issue(
-        file=links.relative(number),
-        unit=number,
-        kind=IssueKind.LINKS,
-        problem=f"{number} has no links file, which every decision and constraint of a component record has.",
-        fix=f"`blueprint record show {short_name} --unit {number}` returns the unit. Send its fields, all but id, "
-        f"to `blueprint unit create {short_name} --kind {number[0]}`: a create that repeats a unit writes the links "
-        "file it lacks.",
-    )
-
-
 def unwanted_links(number: str, why: str) -> Issue:
     return Issue(
         file=links.relative(number),
@@ -225,18 +213,12 @@ def stray_in_links(name: str) -> Issue:
     )
 
 
-def links_issues(folder: Path, record: RecordFile, units: Units) -> list[Issue]:
-    # Every decision and constraint of a component record has its links file, and every links file its unit
-    # (links:D013); a system's unit has one only when it was linked. A unit whose own file is faulty is repaired first,
-    # and its unit_file issue says how.
-    system = SYSTEM in record.types
+def links_issues(folder: Path, units: Units) -> list[Issue]:
+    # A links file belongs to a decision or a constraint of the record (links:D013). A unit whose own file is faulty is
+    # repaired first, and its unit_file issue says how.
     kept = [number for number in links.links_numbers(folder) if number not in units.faulty]
     present = units.numbers
-    found = [
-        missing_links(number, folder.name)
-        for number in units.sound
-        if not system and links.is_linked(number) and number not in kept
-    ]
+    found: list[Issue] = []
     for number in kept:
         if number not in present:
             found.append(unwanted_links(number, f"the record has no unit {number}"))
@@ -246,8 +228,6 @@ def links_issues(folder: Path, record: RecordFile, units: Units) -> list[Issue]:
             read = links.read_links(links.links_file(folder, number))
             if not isinstance(read, LinksFile):
                 found.append(faulty_links(number, folder.name, read.problems))
-            elif system and read.state is UnitState.PLANNED:
-                found.append(unwanted_links(number, "a system's unit has one only once it is linked"))
     hidden = folder / LINKS_FOLDER
     if hidden.is_dir():
         found += [
@@ -260,14 +240,13 @@ def links_issues(folder: Path, record: RecordFile, units: Units) -> list[Issue]:
 
 def record_issues(folder: Path, record: RecordFile | store.Fault, present: list[str], units: Units) -> list[Issue]:
     if not isinstance(record, RecordFile):
-        # Whether the record is a system decides which units have links files, so they wait for it too.
         return [
             Issue(
                 file=store.RECORD_FILE,
                 kind=IssueKind.RECORD_FILE,
                 problem=record.problem,
-                fix=f"{record.fix} The counters, {outlines.OUTLINE_FILE}, the units' places, the coverage, the "
-                f"links files and whether the record may hold records were not checked; {AGAIN}.",
+                fix=f"{record.fix} The counters, {outlines.OUTLINE_FILE}, the units' places, the coverage "
+                f"and whether the record may hold records were not checked; {AGAIN}.",
             )
         ]
     counters = [
@@ -299,5 +278,5 @@ def issues_of(root: Path, folder: Path) -> list[Issue]:
         *file_name_issues(folder),
         *of_issues(units, short_name),
         *citation_issues(root, units, short_name),
-        *(links_issues(folder, record, units) if isinstance(record, RecordFile) else []),
+        *links_issues(folder, units),
     ]

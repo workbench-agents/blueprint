@@ -15,19 +15,19 @@ from tests.plugin.cli.blueprint.support import (
     AUTH,
     CLI,
     NO_DATA,
-    PLANNED_LINKS,
     RETRIES,
-    SYSTEM,
     UNIT,
     add_unit,
     commit_all,
     edit_record,
+    LINKED_LINKS,
     links_file,
     lock_is_held,
     outline_file,
     parse_reply,
     record_file,
     unit_file,
+    write_links,
 )
 
 
@@ -74,8 +74,7 @@ def test_a_refused_create_writes_nothing_and_uses_up_no_number(repo, auth, cli, 
     code, _ = cli("unit", "create", "auth", "--kind", "D", stdin=unit)
     assert code == 1
     assert counters(repo) == before
-    assert sorted(path.name for path in auth.iterdir()) == [".links", "D001.json", "record.json"]
-    assert [path.name for path in (auth / ".links").iterdir()] == ["D001.links.json"]
+    assert sorted(path.name for path in auth.iterdir()) == ["D001.json", "record.json"]
     _, reply = cli("unit", "create", "auth", "--kind", "D", stdin=titled("two"))
     assert reply["unit"]["id"] == "D002.01"
 
@@ -87,35 +86,6 @@ def test_a_repeated_create_returns_the_unit_and_writes_nothing(repo, auth, cli):
     assert code == 0, second
     assert second == first
     assert {path: path.read_bytes() for path in auth.rglob("*") if path.is_file()} == before
-
-
-def test_a_repeated_create_writes_the_links_file_its_unit_lacks(repo, auth, cli):
-    edit_record(repo, next_number={"D": 2, "C": 2, "R": 2})
-    for unit in ("D001", "C001", "R001"):
-        add_unit(repo, unit)
-    for unit in ("D001", "C001"):
-        links_file(repo, unit).unlink()
-    for unit in ("D001", "C001", "R001"):
-        fields = {"title": f"unit {unit}", "statement": "A statement.", "why": "A reason."}
-        code, reply = cli("unit", "create", "auth", "--kind", unit[0], stdin=fields)
-        assert code == 0, reply
-        assert reply["unit"]["id"] == f"{unit}.01"
-    assert json.loads(links_file(repo, "D001").read_text()) == PLANNED_LINKS
-    assert sorted(path.name for path in links_file(repo, "D001").parent.iterdir()) == [
-        "C001.links.json",
-        "D001.links.json",
-    ]
-    assert counters(repo) == {"D": 2, "C": 2, "R": 2}
-    _, validated = cli("record", "validate", "auth")
-    assert [issue for issue in validated["issues"] if issue["kind"] == "links"] == []
-
-
-def test_a_repeat_of_a_system_unit_writes_no_links_file(repo, cli):
-    cli("tree", "init", stdin=SYSTEM)
-    cli("unit", "create", "blueprint", "--kind", "D", stdin=UNIT)
-    code, reply = cli("unit", "create", "blueprint", "--kind", "D", stdin=UNIT)
-    assert (code, reply["unit"]["id"]) == (0, "D001.01")
-    assert list(repo.rglob(".links")) == []
 
 
 def test_a_unit_of_another_kind_with_the_same_fields_is_no_repeat(repo, auth, cli):
@@ -604,32 +574,17 @@ def test_revise_that_repairs_the_only_faulty_unit_over_a_faulty_outline_names_on
     assert "A unit in `faulty`" not in reply["hint"]
 
 
-def test_a_created_decision_or_constraint_of_a_component_gets_a_planned_links_file_and_a_rejection_none(auth, cli):
+def test_a_new_unit_has_no_links_file_and_is_planned(repo, auth, cli):
     for kind in "DCR":
         cli("unit", "create", "auth", "--kind", kind, stdin=titled(kind))
-    assert sorted(path.name for path in (auth / ".links").iterdir()) == ["C001.links.json", "D001.links.json"]
-    assert json.loads((auth / ".links" / "D001.links.json").read_text()) == PLANNED_LINKS
+    assert list(repo.rglob(".links")) == []
     _, reply = cli("record", "validate", "auth")
     assert [issue for issue in reply["issues"] if issue["kind"] == "links"] == []
-
-
-def test_the_units_of_a_system_get_no_links_file(repo, cli):
-    cli("tree", "init", stdin=SYSTEM)
-    for kind in "DC":
-        cli("unit", "create", "blueprint", "--kind", kind, stdin=titled(kind))
-    assert (repo / "blueprint" / "blueprint" / "D001.json").is_file()
-    assert list(repo.rglob(".links")) == []
-
-
-def test_a_links_folder_that_cannot_be_made_fails_the_create_before_anything_is_written(repo, auth, cli):
-    (auth / ".links").write_text("")
-    before = {path: path.read_bytes() for path in auth.rglob("*") if path.is_file()}
-    code, reply = cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
-    assert (code, reply["error"]) == (1, "environment")
-    assert ".links" in reply["message"]
-    assert {path: path.read_bytes() for path in auth.rglob("*") if path.is_file()} == before
-    code, reply = cli("unit", "create", "auth", "--kind", "R", stdin=UNIT)
-    assert (code, reply["unit"]["id"]) == (0, "R001.01")
+    _, shown = cli("record", "show", "auth", "--links")
+    assert {number: links["state"] for number, links in shown["links"].items()} == {
+        "C001": "planned",
+        "D001": "planned",
+    }
 
 
 @pytest.fixture
@@ -643,13 +598,14 @@ def three(repo, auth, cli) -> Path:
 
 
 def test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers(three, repo, cli):
+    write_links(repo, "D002", json.dumps(LINKED_LINKS))
+    commit_all(repo)
     code, reply = cli("unit", "remove", "auth", "--unit", "D002", "--unit", "R001", "--unit", "D002")
     assert code == 0, reply
     assert reply["removed"] == ["D002", "R001"]
     assert reply["folder"] == str(three)
     assert sorted(path.name for path in three.glob("*.json")) == ["D001.json", "record.json"]
     assert not links_file(repo, "D002").exists()
-    assert links_file(repo, "D001").is_file()
     assert [path.name for path in (repo / "blueprint").iterdir()] == ["auth"]
     assert counters(repo) == {"D": 3, "C": 1, "R": 2}
 
@@ -683,10 +639,11 @@ def test_remove_refuses_a_unit_a_faulty_file_belongs_to(three, cli):
 @pytest.mark.parametrize("where", ["D001.json", ".links/D001.links.json"])
 def test_remove_refuses_a_unit_named_elsewhere(three, repo, cli, where):
     path = three / where
-    data = json.loads(path.read_text())
     if where.startswith(".links"):
-        data |= {"state": "implemented", "wording": "0" * 16, "references": {"auth:R001": "0" * 16}}
+        path.parent.mkdir()
+        data = LINKED_LINKS | {"references": {"auth:R001": "0" * 16}}
     else:
+        data = json.loads(path.read_text())
         data["statement"] = "As [[R001]] says, and [[D002]] is gone with it."
     path.write_text(json.dumps(data))
     commit_all(repo)
@@ -747,7 +704,7 @@ def test_remove_refuses_a_unit_another_record_names(three, repo, cli):
 
 
 def test_remove_refuses_a_links_file_git_does_not_hold(three, repo, cli):
-    links_file(repo, "D002").write_text(json.dumps(PLANNED_LINKS | {"wording": None}) + " ")
+    write_links(repo, "D002", "{}")
     code, reply = cli("unit", "remove", "auth", "--unit", "D002")
     assert code == 1
     assert reply["error"] == "not_allowed_now"
@@ -871,7 +828,8 @@ def code(three, repo) -> Path:
 
 
 def linked(repo: Path, unit: str, short_name: str = "auth") -> dict:
-    return json.loads(links_file(repo, unit, short_name).read_text())
+    path = links_file(repo, unit, short_name)
+    return json.loads(path.read_text()) if path.exists() else {}
 
 
 def wording(repo: Path, unit: str, short_name: str = "auth") -> str:
@@ -1196,7 +1154,6 @@ def test_a_rejected_approach_is_not_linked(code, cli):
 
 def test_a_unit_of_a_system_is_linked_and_gets_its_links_file_then(code, repo, cli):
     edit_record(repo, types=["system"])
-    links_file(repo, "D001").unlink()
     code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)
     assert code_ == 0, reply
     assert linked(repo, "D001")["state"] == "implemented"
@@ -1302,8 +1259,7 @@ def test_a_unit_removed_from_a_links_file_by_linking_again_after_its_citation_is
 
 
 def test_link_writes_a_links_file_that_is_missing_or_faulty(code, cli):
-    links_file(code, "D001").unlink()
-    links_file(code, "D002").write_text('{"state": "verified"}')
+    write_links(code, "D002", '{"state": "verified"}')
     for unit in ("D001", "D002"):
         code_, reply = cli("unit", "link", "auth", "--unit", unit, stdin=ANCHORED)
         assert (code_, reply["written"]) == (0, True), reply
@@ -1312,11 +1268,11 @@ def test_link_writes_a_links_file_that_is_missing_or_faulty(code, cli):
 
 
 def test_a_faulty_links_file_is_reported_with_unit_link_as_its_fix(code, cli):
-    links_file(code, "D001").write_text("{")
+    write_links(code, "D001", "{")
     _, validated = cli("record", "validate", "auth")
     [issue] = [issue for issue in validated["issues"] if issue["kind"] == "links"]
     assert issue["fix"].startswith("`blueprint unit link auth --unit D001` writes it anew when the unit has code")
-    assert "tell the user that .links/D001.links.json needs a repair by hand" in issue["fix"]
+    assert "tell the user to remove .links/D001.links.json with `git rm`" in issue["fix"]
 
 
 def test_link_holds_the_records_lock(code, cli, monkeypatch):

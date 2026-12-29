@@ -13,15 +13,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 69,
-      "end": 81,
+      "start": 51,
+      "end": 64,
       "name": "test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites",
-      "fingerprint": "5b6214fb1d890f82"
+      "fingerprint": "8e6c994dce15b8cf"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 873,
-      "end": 918,
+      "start": 849,
+      "end": 894,
       "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings",
       "fingerprint": "99c06b6c4de66bfc"
     }

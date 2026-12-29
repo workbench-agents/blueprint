@@ -1,0 +1,7 @@
+{
+  "id": "R013.01",
+  "title": "A links file for every unit, empty until it is linked",
+  "statement": "`unit create` would write a planned links file for each decision and constraint of a component, and `record validate` would report one that is missing.",
+  "why": "It was so until #549. A reader has to take a missing file for a planned unit anyway, so the empty ones added a write, a check and a repair and told nothing.",
+  "of": "D013"
+}

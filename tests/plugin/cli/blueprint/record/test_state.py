@@ -122,6 +122,7 @@ def test_the_text_heading_spells_the_state_out():
 def test_a_unit_takes_its_state_from_its_links_file(tree, repo, cli):
     units(cli, "auth", "D", "C")
     path = repo / "blueprint" / "blueprint" / "auth" / ".links" / "D001.links.json"
+    path.parent.mkdir()
     anchor = {"file": "a.py", "start": 1, "end": 2, "fingerprint": "0123456789abcdef"}
     path.write_text(
         json.dumps({"state": "implemented", "wording": "0" * 16, "anchors": [anchor], "proofs": [], "references": {}})

@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 66,
-      "end": 74,
+      "start": 69,
+      "end": 75,
       "name": "link_fix",
-      "fingerprint": "52dcc10dafdf01e1"
+      "fingerprint": "33dbaa803085accd"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
@@ -27,14 +27,14 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 343,
-      "end": 356,
+      "start": 345,
+      "end": 358,
       "name": "test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired",
-      "fingerprint": "0b4f5336cff950c7"
+      "fingerprint": "175a896c693ec798"
     }
   ],
   "references": {
     "cli:D008": "5b01968d8896bed8",
-    "links:D025": "58eb89f845918e62"
+    "links:D025": "a3c7a663f809bbaf"
   }
 }

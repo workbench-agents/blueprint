@@ -9,7 +9,6 @@ from tests.plugin.cli.blueprint.record.support import issues, kinds, validated
 from tests.plugin.cli.blueprint.support import (
     AUTH,
     NO_DATA,
-    PLANNED_LINKS,
     SYSTEM,
     add_unit,
     edit_record,
@@ -17,6 +16,7 @@ from tests.plugin.cli.blueprint.support import (
     outline_file,
     record_file,
     unit_file,
+    write_links,
 )
 
 REVISE = "unit revise auth --unit D001"
@@ -120,7 +120,7 @@ def test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked(repo, 
     assert (first["file"], first["kind"]) == ("record.json", "record_file")
     assert named in first["problem"] + first["fix"]
     assert (
-        "The counters, outline.json, the units' places, the coverage, the links files and whether the record "
+        "The counters, outline.json, the units' places, the coverage and whether the record "
         "may hold records were not checked" in first["fix"]
     )
     # The counter is unknown, so D001 is no counter issue; its own fault is still found.
@@ -335,9 +335,8 @@ def test_without_a_name_every_record_is_checked_and_only_the_broken_are_summaris
     reply = validated(cli)
     assert reply["valid"] is False
     assert reply["checked"] == 2
-    # D001 is faulty, so only D002 is missing its links file.
-    kinds = {"counter": 1, "unit_file": 1, "reference": 1, "links": 1}
-    assert reply["invalid"] == {"auth": {"issues": 4, "kinds": kinds}}
+    kinds = {"counter": 1, "unit_file": 1, "reference": 1}
+    assert reply["invalid"] == {"auth": {"issues": 3, "kinds": kinds}}
     assert "record validate <short_name>" in reply["detail"]
     assert "issues" not in reply
 
@@ -402,17 +401,6 @@ def links_issues(cli) -> list[tuple[str | None, str]]:
     return [(issue.get("unit"), issue["problem"]) for issue in issues(cli) if issue["kind"] == "links"]
 
 
-def test_a_decision_or_constraint_without_its_links_file_is_an_issue(repo, auth, cli):
-    for unit in ("D001", "C001", "R001"):
-        add_unit(repo, unit)
-    edit_record(repo, next_number={"D": 2, "C": 2, "R": 2})
-    links_file(repo, "C001").unlink()
-    [issue] = [issue for issue in issues(cli) if issue["kind"] == "links"]
-    assert (issue["file"], issue["unit"]) == (".links/C001.links.json", "C001")
-    assert "has no links file" in issue["problem"]
-    assert "unit create auth --kind C" in issue["fix"]
-
-
 @pytest.mark.parametrize(
     ("unit", "why"),
     [("D002", "the record has no unit D002"), ("R001", "R001 is a rejected approach")],
@@ -420,8 +408,7 @@ def test_a_decision_or_constraint_without_its_links_file_is_an_issue(repo, auth,
 def test_a_links_file_without_its_unit_is_an_issue(repo, auth, cli, unit, why):
     add_unit(repo, "R001")
     edit_record(repo, next_number={"D": 3, "C": 1, "R": 2})
-    links_file(repo, unit).parent.mkdir(exist_ok=True)
-    links_file(repo, unit).write_text(json.dumps({"state": "planned"}))
+    write_links(repo, unit, json.dumps({"state": "planned"}))
     [(found, problem)] = links_issues(cli)
     assert found == unit
     assert why in problem
@@ -430,7 +417,7 @@ def test_a_links_file_without_its_unit_is_an_issue(repo, auth, cli, unit, why):
 ANCHOR = {"file": "a.py", "start": 1, "end": 1, "fingerprint": "0" * 16}
 
 
-def test_a_unit_of_a_system_has_a_links_file_only_once_it_is_linked(repo, cli):
+def test_the_links_file_of_a_systems_unit_is_checked_as_any_other(repo, cli):
     cli("tree", "init", stdin=SYSTEM)
     cli("unit", "create", "blueprint", "--kind", "D", stdin={"title": "t", "statement": "s.", "why": "w."})
     folder = repo / "blueprint" / "blueprint"
@@ -440,9 +427,6 @@ def test_a_unit_of_a_system_has_a_links_file_only_once_it_is_linked(repo, cli):
 
     assert links_problems() == []
     (folder / ".links").mkdir()
-    (folder / ".links" / "D001.links.json").write_text(json.dumps(PLANNED_LINKS))
-    [problem] = links_problems()
-    assert "a system's unit has one only once it is linked" in problem
     linked = {"state": "implemented", "wording": "0" * 16, "anchors": [ANCHOR], "proofs": [], "references": {}}
     (folder / ".links" / "D001.links.json").write_text(json.dumps(linked))
     assert links_problems() == []
@@ -465,7 +449,7 @@ def test_a_unit_of_a_system_has_a_links_file_only_once_it_is_linked(repo, cli):
 def test_a_links_file_that_does_not_fit_its_model_is_an_issue(repo, auth, cli, text, problem):
     add_unit(repo, "D001")
     edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    links_file(repo, "D001").write_text(text)
+    write_links(repo, "D001", text)
     [(found, problems)] = links_issues(cli)
     assert found == "D001"
     assert problem in problems
@@ -475,6 +459,7 @@ def test_a_file_in_the_links_folder_that_is_not_a_links_file_is_an_issue_and_a_d
     add_unit(repo, "D001")
     edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
     folder = links_file(repo, "D001").parent
+    folder.mkdir()
     (folder / "notes.txt").write_text("")
     (folder / ".D002.links.json.123.tmp").write_text("")
     [issue] = [issue for issue in issues(cli) if issue["kind"] == "links"]
@@ -485,23 +470,12 @@ def test_a_file_in_the_links_folder_that_is_not_a_links_file_is_an_issue_and_a_d
 def test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired(repo, auth, cli, unit):
     add_unit(repo, unit)
     edit_record(repo, next_number={"D": 2, "C": 1, "R": 2})
-    links_file(repo, unit).parent.mkdir(exist_ok=True)
-    links_file(repo, unit).write_text("{")
+    write_links(repo, unit, "{")
     sound = unit_file(repo, unit).read_text()
     unit_file(repo, unit).write_text("{")
     assert [(issue["unit"], issue["kind"]) for issue in issues(cli)] == [(unit, "unit_file")]
     unit_file(repo, unit).write_text(sound)
     assert [found for found, _ in links_issues(cli)] == [unit]
-
-
-def test_a_faulty_record_file_leaves_the_links_files_unchecked(repo, cli):
-    cli("tree", "init", stdin=SYSTEM)
-    cli("unit", "create", "blueprint", "--kind", "D", stdin={"title": "t", "statement": "s.", "why": "w."})
-    path = repo / "blueprint" / "blueprint" / "record.json"
-    path.write_text(json.dumps(json.loads(path.read_text()) | {"extra": 1}))
-    found = validated(cli, "blueprint")["issues"]
-    assert [issue["kind"] for issue in found] == ["record_file"]
-    assert "the links files" in found[0]["fix"]
 
 
 def test_a_link_that_names_no_unit_is_a_reference_issue(repo, auth, cli):

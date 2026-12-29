@@ -13,10 +13,10 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 636,
-      "end": 651,
+      "start": 609,
+      "end": 625,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers",
-      "fingerprint": "cd5baff9ab37d8e9"
+      "fingerprint": "f54511bfccbb588e"
     }
   ],
   "references": {

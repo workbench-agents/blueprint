@@ -18,24 +18,24 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 63,
-      "end": 77,
+      "start": 58,
+      "end": 72,
       "name": "partial: it waits for the user",
       "fingerprint": "fef5a3ba76771f27"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 136,
-      "end": 139,
+      "start": 135,
+      "end": 138,
       "name": "reply: the unit written is sound: A write that repairs the last faulty file answers ok",
       "fingerprint": "df9b2b8fd1779252"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 188,
-      "end": 198,
+      "start": 169,
+      "end": 176,
       "name": "create: checks, then the write: a refused write is always failed",
-      "fingerprint": "213d73f32c79d3d6"
+      "fingerprint": "d4d64ae1fd9a6416"
     }
   ],
   "proofs": [
@@ -62,22 +62,22 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 182,
-      "end": 188,
+      "start": 190,
+      "end": 196,
       "name": "partial: it waits for the user",
       "fingerprint": "bdf28897c8d91f6b"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 311,
-      "end": 317,
+      "start": 290,
+      "end": 296,
       "name": "partial: it was there already",
       "fingerprint": "38ce1318e18efdf6"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 320,
-      "end": 335,
+      "start": 299,
+      "end": 314,
       "name": "a write that repairs the last faulty file answers ok",
       "fingerprint": "35371d66cfaebf4f"
     }

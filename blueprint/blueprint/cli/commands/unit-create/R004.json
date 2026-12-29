@@ -1,7 +1,0 @@
-{
-  "id": "R004.01",
-  "title": "A command of its own to write a missing links file",
-  "statement": "A separate command would write the planned links file of a unit that has none.",
-  "why": "It is needed only until every unit has its links file, and would then go unused (the user's decision, #315).",
-  "of": "D003"
-}

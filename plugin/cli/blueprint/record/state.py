@@ -30,9 +30,10 @@ class State:
 
 
 def unit_states(folder: Path) -> list[UnitState]:
-    # A unit is planned until its links file says otherwise; a missing or faulty one is for validate to report.
-    sound, faulty = links.of_units(folder, unit_numbers(folder))
-    return [*(found.state for found in sound.values()), *(UnitState.PLANNED for _ in faulty)]
+    numbers = unit_numbers(folder)
+    linked, _ = links.of_units(folder, numbers)
+    unlinked = links.planned(numbers, linked, system=False)
+    return [*(found.state for found in linked.values()), *(UnitState.PLANNED for _ in unlinked)]
 
 
 def is_system(folder: Path) -> bool:

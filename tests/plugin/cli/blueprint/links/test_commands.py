@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from tests.plugin.cli.blueprint.links.support import LINK, LOGIN, commit, edit, git, linked_repo
-from tests.plugin.cli.blueprint.support import AUTH, UNIT, links_file, unit_file
+from tests.plugin.cli.blueprint.support import AUTH, UNIT, links_file, unit_file, write_links
 
 
 @pytest.fixture
@@ -153,7 +153,7 @@ def test_a_reworded_cited_unit_makes_the_unit_stale(linked, cli):
 
 
 def test_a_faulty_links_file_makes_the_reply_partial_and_names_its_repair(linked, cli):
-    links_file(linked, "D002").write_text("{}")
+    write_links(linked, "D002", "{}")
     reply = check(cli)
     assert reply["status"] == "partial"
     assert set(reply["faulty_links"]) == {"auth:D002"}
@@ -168,7 +168,6 @@ def test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are
     # D001 of auth is linked, and D002 is not: a system's unit without a link is not a planned one.
     record = linked / "blueprint" / "auth" / "record.json"
     record.write_text(json.dumps(json.loads(record.read_text()) | {"types": ["system", "code"]}))
-    links_file(linked, "D002").unlink()
     cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
     cli("unit", "create", "billing", "--kind", "D", stdin=UNIT)
     assert cli("unit", "link", "billing", "--unit", "D001", stdin=LINK)[0] == 0
@@ -183,7 +182,7 @@ def test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are
 def test_a_faulty_links_file_of_a_systems_unit_is_named_and_not_counted_as_planned(linked, cli):
     record = linked / "blueprint" / "auth" / "record.json"
     record.write_text(json.dumps(json.loads(record.read_text()) | {"types": ["system", "code"]}))
-    links_file(linked, "D002").write_text("{}")
+    write_links(linked, "D002", "{}")
     reply = check(cli)
     assert (reply["status"], set(reply["faulty_links"]), reply["planned"]) == ("partial", {"auth:D002"}, [])
 
@@ -626,13 +625,13 @@ def test_a_stale_unit_names_its_files_with_a_change_not_committed_yet(linked, cl
     assert stale(cli)["auth:D001"]["uncommitted"] == ["src/login.py", "tests/test_login.py"]
 
 
-def test_a_unit_whose_links_file_is_not_committed_names_the_commit_that_last_wrote_it(linked, cli):
-    planned = git(linked, "rev-list", "-1", "HEAD", "--", "blueprint/auth/.links/D002.links.json")
-    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
+def test_a_unit_linked_again_but_not_committed_names_the_commit_that_last_wrote_its_file(linked, cli):
+    link = git(linked, "rev-list", "-1", "HEAD", "--", "blueprint/auth/.links/D001.links.json")
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK | {"proofs": []})[0] == 0
     edit(linked, "src/login.py", "return check(user)", "return None")
-    unit = stale(cli)["auth:D002"]
-    assert unit["baseline"] == planned
-    assert "blueprint/auth/.links/D002.links.json" not in unit["uncommitted"]
+    unit = stale(cli)["auth:D001"]
+    assert unit["baseline"] == link
+    assert "blueprint/auth/.links/D001.links.json" not in unit["uncommitted"]
 
 
 def test_a_cited_unit_revised_but_not_committed_is_named_by_its_file(linked, cli):

@@ -1,20 +1,20 @@
 {
   "state": "implemented",
-  "wording": "94f86c94e893f36a",
+  "wording": "3a756ee5acbea6fd",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 144,
-      "end": 151,
+      "start": 141,
+      "end": 148,
       "name": "repeated",
-      "fingerprint": "aaa402ed78c3a7ad"
+      "fingerprint": "5c487e18ec0a817b"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 182,
-      "end": 189,
+      "start": 166,
+      "end": 168,
       "name": "create: a repeat",
-      "fingerprint": "908cebd0aad75d47"
+      "fingerprint": "d9431d1db51a69f1"
     }
   ],
   "proofs": [
@@ -27,17 +27,10 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 92,
-      "end": 110,
+      "start": 282,
+      "end": 288,
       "name": "test_a_repeated_create_writes_the_links_file_its_unit_lacks",
-      "fingerprint": "d10f64336c221c64"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 113,
-      "end": 118,
-      "name": "test_a_repeat_of_a_system_unit_writes_no_links_file",
-      "fingerprint": "a0e0a892832575f4"
+      "fingerprint": "38ce1318e18efdf6"
     }
   ],
   "references": {}

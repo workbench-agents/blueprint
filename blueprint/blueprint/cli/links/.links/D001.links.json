@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "827627452051bde9",
+  "wording": "ce84e04798039862",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
@@ -12,14 +12,14 @@
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "start": 93,
-      "end": 102,
+      "end": 144,
       "name": "the links file, owned and written by the CLI, holds all of the implementation",
-      "fingerprint": "5eeaf27d77b9a816"
+      "fingerprint": "c5232a63ea8c275f"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 131,
-      "end": 138,
+      "start": 137,
+      "end": 144,
       "name": "the CLI joins the two for a combined view",
       "fingerprint": "39cff75ec42e7d11"
     },
@@ -31,30 +31,30 @@
       "fingerprint": "840c8ffdd6d98b62"
     },
     {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "start": 78,
+      "end": 80,
+      "name": "each linked unit has a links file of its own",
+      "fingerprint": "ae0a1a018ea51f11"
+    },
+    {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 169,
-      "end": 175,
+      "start": 172,
+      "end": 182,
       "name": "the CLI joins the two for a combined view",
-      "fingerprint": "24d3bbaac98c7286"
+      "fingerprint": "e29861391bcfc7f1"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 228,
-      "end": 239,
-      "name": "each decision and constraint of a component has its own links file",
-      "fingerprint": "a96c8b4cc306b269"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 152,
-      "end": 162,
-      "name": "each decision and constraint of a component has its own links file",
-      "fingerprint": "a2fbb03b18c77f6f"
+      "start": 216,
+      "end": 238,
+      "name": "a links file belongs to a decision or a constraint",
+      "fingerprint": "49f12e3e69af59ac"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 89,
-      "end": 96,
+      "start": 96,
+      "end": 103,
       "name": "the links file, owned and written by the CLI, holds all of the implementation",
       "fingerprint": "3226872550f7033b"
     },
@@ -76,29 +76,22 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 303,
-      "end": 309,
+      "start": 305,
+      "end": 311,
       "name": "the CLI joins the two for a combined view",
       "fingerprint": "e87e22d120e2be26"
     },
     {
-      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 405,
-      "end": 413,
-      "name": "each decision and constraint of a component has its own links file",
-      "fingerprint": "51efa17b61ef2e34"
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 586,
+      "end": 596,
+      "name": "a unit has one only once it is linked",
+      "fingerprint": "7b074f5b9b3067a8"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 598,
-      "end": 604,
-      "name": "each decision and constraint of a component has its own links file",
-      "fingerprint": "435d56e43818aba8"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 873,
-      "end": 918,
+      "start": 849,
+      "end": 894,
       "name": "the links file, owned and written by the CLI, holds all of the implementation",
       "fingerprint": "99c06b6c4de66bfc"
     },

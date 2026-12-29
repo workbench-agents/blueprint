@@ -1,7 +1,7 @@
 {
   "id": "D002.01",
   "title": "What a links file holds",
-  "statement": "A links file holds the unit's state (planned, implemented or verified); the wording of the unit its code last matched ([[D041]]); anchors and proofs, each a file, a start and an end line, an optional name and a fingerprint; and the wording of each unit it cites, as it was then.",
+  "statement": "A links file holds the unit's state (implemented or verified); the wording of the unit its code last matched ([[D041]]); anchors and proofs, each a file, a start and an end line, an optional name and a fingerprint; and the wording of each unit it cites, as it was then.",
   "why": "Each fact about the implementation of a unit then has one home. Stale is not among them: the stale check computes it, since a commit that changes the code does not touch the links file.",
   "topic": "data"
 }
