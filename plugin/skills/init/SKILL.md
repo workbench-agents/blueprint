@@ -52,12 +52,16 @@ EOF
 
 `blueprint record schema --type code` says which topics a record of that type must cover; covering them is the work of design, not of setup. A record with no units yet is fine.
 
-## 5. Check and commit
+## 5. The badges
+
+When the repository is on GitHub, ask whether the user wants its README to show how far the records are built: how many units are planned, implemented, verified and stale, and how much of the code they cover. On a yes, do what `/blueprint:badges` says up to its commit, which is the one of step 6. On a no, add nothing; the skill can be run later.
+
+## 6. Check and commit
 
 - `blueprint record validate` checks every record: it should answer `"valid": true`, with `checked` the number of records made. A record with no units yet is valid; covering the topics its types require is the work of design. If a record is invalid, its `invalid` entry says what is wrong; fix it through the command.
 - Nothing goes into `CLAUDE.md`: once records exist, the plugin tells each session and each subagent that they change only through the `blueprint` command. A repository that uses Blueprint is assumed to have its plugin.
-- Commit `.workbench.toml` and `blueprint/`, as the repository usually works; in a repository that uses caliper, through an issue and its branch (`/caliper:caliper`).
+- Commit `.workbench.toml`, `blueprint/` and, with badges, the workflow and the README, as the repository usually works; in a repository that uses caliper, through an issue and its branch (`/caliper:caliper`).
 
-## 6. Next
+## 7. Next
 
 Units, the decisions, constraints and rejected approaches, are added with `blueprint unit create`, as `/blueprint:records` shows. If the repository also uses caliper, `/caliper:init` sets that up.

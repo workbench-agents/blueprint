@@ -1,0 +1,7 @@
+{
+  "id": "D018",
+  "title": "A skill, badges, shows on a repository's README how far its records are built",
+  "statement": "The skill badges sets up the badges with the user, or brings them up to date: which files are the code, the workflow of [[badge-setup:D001]], and a line of their own in the README, apart from those of tests and coverage. init and the note of a newer release offer it.",
+  "why": "Which files are code and where a badge goes take judgement; the rest is the CLI's. A repository meets it when it starts and when it moves, and can run it at any time (the user's decisions, #332).",
+  "topic": "interface"
+}

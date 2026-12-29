@@ -1,7 +1,7 @@
 {
   "id": "D002",
   "title": "guide show takes the name of a skill, and init is none",
-  "statement": "`guide show` takes one name: records, sync or verify. init is not one of them.",
+  "statement": "`guide show` takes one name: badges, records, sync or verify. init is not one of them.",
   "why": "init sets a repository up, before it pins a release, and its first steps check what the command itself needs, such as uv.",
   "topic": "interface",
   "section": "input"

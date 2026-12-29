@@ -1,7 +1,7 @@
 {
   "id": "D014",
   "title": "The text of a skill is the pinned release's",
-  "statement": "The files of the skills records, sync and verify hold their description and one step: run `blueprint guide show <name>` and do what its text says. When the release does not know the command, the skill tells the user that the repository has to move to a newer one.",
+  "statement": "The files of the skills records, sync, verify and badges hold their description and one step: run `blueprint guide show <name>` and do what its text says. When the release does not know the command or the text, the skill tells the user that the repository has to move to a newer one.",
   "why": "A repository pinned behind was driven by newer skills than its CLI. What an agent is told now matches the version the repository pins, as with caliper and level (the user's decision, #387). The form was delegated (U4).",
   "topic": "interface"
 }

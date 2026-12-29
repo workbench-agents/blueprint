@@ -1,0 +1,88 @@
+{
+  "state": "implemented",
+  "wording": "f3525c5c5f095259",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/badges.md",
+      "start": 17,
+      "end": 17,
+      "name": "name the code: which files are the code, the workflow, and a line of their own in the README",
+      "fingerprint": "0484f89f94e089a0"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/badges.md",
+      "start": 29,
+      "end": 31,
+      "name": "set up or brought up to date: the skill badges sets the badges up with the user, or brings them up to date",
+      "fingerprint": "b983b7b60923433d"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/badges.md",
+      "start": 31,
+      "end": 31,
+      "name": "write the workflow: which files are the code, the workflow, and a line of their own in the README",
+      "fingerprint": "f77ada71440f94ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/badges.md",
+      "start": 36,
+      "end": 36,
+      "name": "the line in the README: which files are the code, the workflow, and a line of their own in the README",
+      "fingerprint": "51031aefd7ace6f7"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "start": 60,
+      "end": 60,
+      "name": "the note offers it: init and the note of a newer release offer it",
+      "fingerprint": "25e865270e57f59b"
+    },
+    {
+      "file": "plugin/skills/badges/SKILL.md",
+      "start": 2,
+      "end": 3,
+      "name": "the skill badges: the skill badges sets the badges up with the user, or brings them up to date",
+      "fingerprint": "cb4f57b57d63927b"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 57,
+      "end": 57,
+      "name": "init offers it: init and the note of a newer release offer it",
+      "fingerprint": "75655b3eae852661"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "start": 62,
+      "end": 65,
+      "name": "test_the_guide_to_badges_names_the_commands_it_runs_on_and_a_table_coverage_takes: which files are the code, the workflow, and a line of their own in the README",
+      "fingerprint": "e5176d667816a888"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "start": 86,
+      "end": 100,
+      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: init and the note of a newer release offer it",
+      "fingerprint": "b4c54e2f852dbc46"
+    },
+    {
+      "file": "tests/plugin/skills/badges/test_skill.py",
+      "start": 8,
+      "end": 13,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: the skill badges sets the badges up with the user, or brings them up to date",
+      "fingerprint": "ce535521229ebc7e"
+    },
+    {
+      "file": "tests/plugin/skills/init/test_skill.py",
+      "start": 25,
+      "end": 30,
+      "name": "test_the_skill_asks_about_the_badges_and_adds_none_on_a_no: init and the note of a newer release offer it",
+      "fingerprint": "ea9274697b48346b"
+    }
+  ],
+  "references": {
+    "badge-setup:D001": "34e06d02f2b93c3b"
+  }
+}

@@ -37,6 +37,7 @@ Blueprint is a Claude Code plugin that keeps your design decisions, and the reas
 - **Each decision on its own**, as a numbered unit with its reason. Constraints and rejected approaches are units too.
 - **Links from decisions to code and tests.** When the code changes, Claude is told which decisions to look at again.
 - **A strict format**, checked by a command-line tool that calls no model.
+- **Badges for your README**: how far your decisions are built, and how much of your code they cover. Run `/blueprint:badges`.
 
 Needs macOS or Linux, [uv](https://docs.astral.sh/uv/) and git. Works with Claude Code only.
 
