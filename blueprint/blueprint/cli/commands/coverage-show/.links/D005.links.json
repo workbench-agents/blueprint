@@ -1,0 +1,33 @@
+{
+  "state": "implemented",
+  "wording": "9dc66878432911d8",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "start": 78,
+      "end": 80,
+      "name": "show: the places in step: only places of units not stale cover lines; show: the places in step: at the lines their code is at now",
+      "fingerprint": "bb053078edfaa633"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 109,
+      "end": 114,
+      "name": "test_lines_that_shifted_or_moved_are_covered_where_they_are_now: at the lines their code is at now",
+      "fingerprint": "3395072cfe28a8ee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 117,
+      "end": 120,
+      "name": "test_a_stale_unit_covers_nothing: only places of units not stale cover lines",
+      "fingerprint": "3e00703dcf195205"
+    }
+  ],
+  "references": {
+    "links:D006": "5cdd82ae5a7cf7c3",
+    "links:D040": "1586a34e8fb56902"
+  }
+}

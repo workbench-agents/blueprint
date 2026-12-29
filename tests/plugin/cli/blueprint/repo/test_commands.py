@@ -131,6 +131,16 @@ def test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named(re
     assert path.read_bytes() == text
 
 
+def test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command(repo, cli):
+    # What it holds is for `coverage show` alone to refuse.
+    path = repo / ".workbench.toml"
+    path.write_text(f'[blueprint]\nversion = "{OWN}"\n\n[blueprint.coverage]\nwrong = 1\n')
+
+    code, reply = cli("repo", "setup")
+
+    assert (code, reply["written"]) == (0, False), reply
+
+
 def test_outside_a_git_repository_nothing_is_written(tmp_path, cli, monkeypatch):
     monkeypatch.chdir(tmp_path)
 

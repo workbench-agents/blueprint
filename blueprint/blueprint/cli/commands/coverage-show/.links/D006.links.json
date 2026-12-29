@@ -1,0 +1,37 @@
+{
+  "state": "implemented",
+  "wording": "f89a08855fa31bc3",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "start": 51,
+      "end": 58,
+      "name": "measured: files sorted by uncovered lines, one with none covered too",
+      "fingerprint": "5aa6ae98f2e6b96b"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "start": 81,
+      "end": 85,
+      "name": "show: the reply: outside lists the linked files neither named nor left out",
+      "fingerprint": "c4ad14ca358e0a13"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 65,
+      "end": 71,
+      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first: files sorted by uncovered lines, one with none covered too",
+      "fingerprint": "bcf54828d0798c1d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 100,
+      "end": 106,
+      "name": "test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not: outside lists the linked files neither named nor left out",
+      "fingerprint": "7341adc66e8661fb"
+    }
+  ],
+  "references": {}
+}

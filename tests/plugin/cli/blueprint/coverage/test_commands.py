@@ -1,0 +1,164 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from tests.plugin.cli.blueprint.links.support import commit, edit, git, linked_repo
+from tests.plugin.cli.blueprint.support import links_file, refused_as_damaged, write_links
+
+PIN = '[blueprint]\nversion = "0.1.0"\n\n'
+FOLDERS = 'code = ["src"]\ntests = ["tests"]\n'
+
+
+def name(repo: Path, table: str) -> None:
+    (repo / ".workbench.toml").write_text(f"{PIN}[blueprint.coverage]\n{table}")
+
+
+@pytest.fixture
+def linked(repo, cli) -> Path:
+    # auth:D001 is linked to 2 of the 5 lines of src/login.py that are not blank, and to its whole test.
+    linked_repo(repo, cli)
+    name(repo, FOLDERS)
+    return repo
+
+
+def add(repo: Path, file: str, content: str | bytes) -> None:
+    path = repo / file
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(content if isinstance(content, bytes) else content.encode())
+    git(repo, "add", file)
+
+
+def show(cli) -> dict:
+    code, reply = cli("coverage", "show")
+    assert code == 0, reply
+    return reply
+
+
+def files(part: dict) -> dict[str, tuple[int, int]]:
+    return {row["file"]: (row["covered"], row["lines"]) for row in part["files"]}
+
+
+def refused(cli, error: str) -> dict:
+    code, reply = cli("coverage", "show")
+    assert (code, reply["error"]) == (1, error), reply
+    return reply
+
+
+def test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file(linked, cli):
+    reply = show(cli)
+    assert reply["code"] == {
+        "share": 40,
+        "covered": 2,
+        "lines": 5,
+        "files": [{"file": "src/login.py", "share": 40, "covered": 2, "lines": 5}],
+    }
+    assert reply["tests"] == {
+        "share": 100,
+        "covered": 2,
+        "lines": 2,
+        "files": [{"file": "tests/test_login.py", "share": 100, "covered": 2, "lines": 2}],
+    }
+    assert reply["outside"] == []
+
+
+def test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first(linked, cli):
+    add(linked, "src/big.py", "x = 1\n" * 9)
+    add(linked, "src/small.py", "# a comment counts\n")
+    reply = show(cli)
+    assert (reply["code"]["covered"], reply["code"]["lines"]) == (2, 15)
+    assert reply["code"]["share"] == 13  # 13.3, rounded down
+    assert [row["file"] for row in reply["code"]["files"]] == ["src/big.py", "src/login.py", "src/small.py"]
+
+
+def test_a_line_two_units_are_linked_to_counts_once(linked, cli):
+    link = {"anchors": [{"file": "src/login.py", "start": 4, "end": 8}]}
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=link)[0] == 0
+    assert files(show(cli)["code"]) == {"src/login.py": (3, 5)}
+
+
+def test_only_text_that_git_holds_counts(linked, cli):
+    add(linked, "src/icon.png", b"\x89PNG\n\0\0\nx\n")
+    add(linked, "src/__init__.py", "")
+    (linked / "src" / "link.py").symlink_to("login.py")
+    git(linked, "add", "src/link.py")
+    (linked / "src" / "untracked.py").write_text("x = 1\n")
+    add(linked, "src/deleted.py", "x = 1\n")
+    (linked / "src" / "deleted.py").unlink()
+    assert files(show(cli)["code"]) == {"src/login.py": (2, 5)}
+
+
+def test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out(linked, cli):
+    add(linked, "src/deep/login_test.go", "a\nb\n")
+    add(linked, "src/uv.lock", "a\nb\n")
+    name(linked, 'code = ["src"]\ntests = ["*_test.go"]\nleave_out = ["*.lock"]\n')
+    reply = show(cli)
+    assert files(reply["code"]) == {"src/login.py": (2, 5)}
+    assert files(reply["tests"]) == {"src/deep/login_test.go": (0, 2)}
+
+
+def test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not(linked, cli):
+    name(linked, 'code = ["src"]\n')
+    reply = show(cli)
+    assert reply["tests"] is None
+    assert reply["outside"] == ["tests/test_login.py"]
+    name(linked, 'code = ["src"]\nleave_out = ["tests"]\n')
+    assert show(cli)["outside"] == []
+
+
+def test_lines_that_shifted_or_moved_are_covered_where_they_are_now(linked, cli):
+    edit(linked, "src/login.py", "import os\n", "import os\nimport re\n\nx = 1\n")
+    assert files(show(cli)["code"]) == {"src/login.py": (2, 7)}
+    git(linked, "mv", "src/login.py", "src/signin.py")
+    commit(linked, "rename")
+    assert files(show(cli)["code"]) == {"src/signin.py": (2, 7)}
+
+
+def test_a_stale_unit_covers_nothing(linked, cli):
+    edit(linked, "src/login.py", "return check(user)", "return user")
+    reply = show(cli)
+    assert (reply["code"]["covered"], reply["tests"]["covered"]) == (0, 0)
+
+
+@pytest.mark.parametrize("text", [None, "", PIN])
+def test_a_repository_that_does_not_name_its_code_is_told_how(linked, cli, text):
+    path = linked / ".workbench.toml"
+    path.unlink()
+    if text is not None:
+        path.write_text(text)
+    reply = refused(cli, "not_allowed_now")
+    assert str(path) in reply["message"]
+    assert "[blueprint.coverage]" in reply["hint"]
+    assert "`blueprint repo setup`" in reply["hint"]
+
+
+@pytest.mark.parametrize(
+    ("table", "field"),
+    [
+        ("", "code"),
+        ("code = []\n", "code"),
+        ('code = "src"\n', "code"),
+        ('code = [""]\n', "code.0"),
+        ('code = ["src"]\nomit = ["x"]\n', "omit"),
+    ],
+)
+def test_a_table_that_cannot_be_used_is_refused_with_its_field(linked, cli, table, field):
+    name(linked, table)
+    reply = refused(cli, "environment")
+    assert f"[blueprint.coverage] in {linked / '.workbench.toml'} cannot be used: {field}: " in reply["message"]
+
+
+def test_an_entry_that_matches_no_file_is_refused_and_named(linked, cli):
+    name(linked, 'code = ["src", "scr"]\ntests = ["test"]\nleave_out = ["*.lock"]\n')
+    assert refused(cli, "not_found")["message"].endswith("names what no file git holds matches: scr, test.")
+
+
+def test_a_damaged_links_file_stops_it(linked, cli):
+    held = json.loads(links_file(linked, "D001").read_text())
+    write_links(linked, "D001", json.dumps(held | {"state": "planned"}))
+    refused_as_damaged(cli("coverage", "show"), "blueprint/auth/.links/D001.links.json")
+
+
+def test_an_extra_argument_is_refused(linked, cli):
+    code, reply = cli("coverage", "show", "auth")
+    assert (code, reply["error"]) == (1, "invalid_input")

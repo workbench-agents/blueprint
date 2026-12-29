@@ -1,0 +1,8 @@
+{
+  "id": "D008",
+  "title": "An entry that matches no file is refused",
+  "statement": "An entry of `code` or `tests` that matches no file git holds is refused as `not_found` and named. One of `leave_out` may match nothing.",
+  "why": "A folder renamed or misspelled would drop out of the count, and the number would change with nothing said. Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

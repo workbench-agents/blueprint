@@ -1,0 +1,23 @@
+{
+  "state": "implemented",
+  "wording": "8211961fb000d491",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "start": 68,
+      "end": 73,
+      "name": "show: an entry with no file: an entry of code or tests with no file is not_found and named; leave_out may match nothing",
+      "fingerprint": "b34072e002a96738"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "start": 151,
+      "end": 153,
+      "name": "test_an_entry_that_matches_no_file_is_refused_and_named: an entry of code or tests with no file is not_found and named; leave_out may match nothing",
+      "fingerprint": "20932b6dbd3802f1"
+    }
+  ],
+  "references": {}
+}
