@@ -38,6 +38,20 @@
       "end": 299,
       "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss; Such a proof serves the claim",
       "fingerprint": "3b18a0f73f334708"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_model.py",
+      "start": 14,
+      "end": 35,
+      "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss",
+      "fingerprint": "6c0d2f53aadb6f1c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_model.py",
+      "start": 38,
+      "end": 42,
+      "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss",
+      "fingerprint": "2b8bf8b2d57bc10d"
     }
   ],
   "references": {}
