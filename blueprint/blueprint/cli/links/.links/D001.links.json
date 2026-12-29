@@ -39,10 +39,10 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 185,
-      "end": 194,
+      "start": 180,
+      "end": 188,
       "name": "the CLI joins the two for a combined view",
-      "fingerprint": "f4669f64e57bf09c"
+      "fingerprint": "bd422d8f2b392010"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
@@ -104,8 +104,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 165,
-      "end": 171,
+      "start": 166,
+      "end": 172,
       "name": "it holds the unproven claims too",
       "fingerprint": "caa75a152e58ea70"
     }

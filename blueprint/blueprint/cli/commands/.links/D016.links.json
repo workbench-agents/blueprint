@@ -5,9 +5,9 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "start": 83,
-      "end": 85,
+      "end": 84,
       "name": "created: read the model, then write: A command validates everything before it writes",
-      "fingerprint": "85f8764a010663ae"
+      "fingerprint": "227f6acbfa3a0dbc"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
@@ -25,17 +25,17 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 156,
-      "end": 158,
+      "start": 155,
+      "end": 157,
       "name": "create: a repeat: Run again, it is harmless or refused with a code, and never does the work again",
-      "fingerprint": "2ad5798bb9640b3c"
+      "fingerprint": "fc8b93241cc722e9"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 159,
-      "end": 166,
+      "start": 158,
+      "end": 165,
       "name": "create: checks, then the number and the write: A command validates everything before it writes",
-      "fingerprint": "22bf0381f428c461"
+      "fingerprint": "af042b85c9ffdcb5"
     }
   ],
   "proofs": [

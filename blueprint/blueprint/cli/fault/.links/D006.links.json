@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 87,
-      "end": 104,
+      "start": 86,
+      "end": 103,
       "name": "outline revise",
-      "fingerprint": "90ab886b25db9956"
+      "fingerprint": "09c5a6df49c67335"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 182,
-      "end": 190,
+      "start": 180,
+      "end": 188,
       "name": "unit revise: whatever the file holds, while others are damaged",
-      "fingerprint": "694ee914d795d2b7"
+      "fingerprint": "480cfeaee83f7148"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
@@ -25,8 +25,8 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 92,
-      "end": 99,
+      "start": 93,
+      "end": 100,
       "name": "unit link: write",
       "fingerprint": "3226872550f7033b"
     },

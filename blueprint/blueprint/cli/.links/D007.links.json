@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 154,
-      "end": 156,
+      "start": 167,
+      "end": 168,
       "name": "show: the state from the files: Where things stand is worked out from the files",
-      "fingerprint": "09ae45931e9f83de"
+      "fingerprint": "d684b35126d5cebc"
     }
   ],
   "proofs": [

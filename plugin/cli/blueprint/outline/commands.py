@@ -69,39 +69,38 @@ def revise(args: list[str]) -> dict[str, object]:
     records.check_short_name(short_name)
     outline = read_model(Outline, SCHEMA.text, "The outline was not revised.")
     root = repo.repo_root()
-    with repo.file_errors_refused():
-        folder = tree.find(root, short_name)
-        # Under the lock that unit writes take, so no unit is placed where this outline is being changed.
-        with repo.locked(folder):
-            record = records.load(folder)
-            found = problems(record.types, outline)
-            if found:
-                raise RefusalError(
-                    ErrorCode.INVALID_INPUT,
-                    f"The outline was not revised. {'; '.join(found)}.",
-                    f"The record's types ({', '.join(record.types)}) require: "
-                    f"{required_places(record.types).listed()}. A section is declared under one of these topics; "
-                    "a mark is put on one of these topics or sections.",
-                )
-            units = read_units(folder, unit_numbers(folder))
-            # Damaged units hold no place, and a damaged outline has nothing to compare with: once both are repaired,
-            # record validate reports a unit whose place is gone.
-            placed = {number: (unit.topic, unit.section) for number, unit in units.sound.items() if unit.topic}
-            old = store.read_outline(folder, record.types)
-            held = (
-                []
-                if isinstance(old, Faulty)
-                else held_marks(record.types, outline, old, placed) + held_sections(record.types, outline, old, placed)
+    folder = tree.find(root, short_name)
+    # Under the lock that unit writes take, so no unit is placed where this outline is being changed.
+    with repo.locked(folder):
+        record = records.load(folder)
+        found = problems(record.types, outline)
+        if found:
+            raise RefusalError(
+                ErrorCode.INVALID_INPUT,
+                f"The outline was not revised. {'; '.join(found)}.",
+                f"The record's types ({', '.join(record.types)}) require: "
+                f"{required_places(record.types).listed()}. A section is declared under one of these topics; "
+                "a mark is put on one of these topics or sections.",
             )
-            if held:
-                raise RefusalError(
-                    ErrorCode.CONFLICT,
-                    f"The outline was not revised. {'; '.join(held)}.",
-                    f"A place that holds units can be neither newly marked nor removed. Move each unit named "
-                    f"first with `blueprint unit revise {short_name} --unit <number>`, or send the outline without "
-                    "that mark and with that section.",
-                )
-            store.write_outline(folder, outline)
+        units = read_units(folder, unit_numbers(folder))
+        # Damaged units hold no place, and a damaged outline has nothing to compare with: once both are repaired,
+        # record validate reports a unit whose place is gone.
+        placed = {number: (unit.topic, unit.section) for number, unit in units.sound.items() if unit.topic}
+        old = store.read_outline(folder, record.types)
+        held = (
+            []
+            if isinstance(old, Faulty)
+            else held_marks(record.types, outline, old, placed) + held_sections(record.types, outline, old, placed)
+        )
+        if held:
+            raise RefusalError(
+                ErrorCode.CONFLICT,
+                f"The outline was not revised. {'; '.join(held)}.",
+                f"A place that holds units can be neither newly marked nor removed. Move each unit named "
+                f"first with `blueprint unit revise {short_name} --unit <number>`, or send the outline without "
+                "that mark and with that section.",
+            )
+        store.write_outline(folder, outline)
     return {"outline": outline.stored(), "folder": str(folder)}
 
 

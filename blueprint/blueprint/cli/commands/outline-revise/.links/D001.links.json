@@ -12,9 +12,9 @@
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
       "start": 67,
-      "end": 105,
+      "end": 104,
       "name": "revise",
-      "fingerprint": "0276f5c5f0c5dc0a"
+      "fingerprint": "fe93ed4453e1ed04"
     }
   ],
   "proofs": [

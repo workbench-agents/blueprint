@@ -4,24 +4,24 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 175,
-      "end": 175,
+      "start": 174,
+      "end": 174,
       "name": "unit revise takes all written fields and overwrites the file",
       "fingerprint": "cdf1da538dd6e496"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 185,
-      "end": 188,
+      "start": 183,
+      "end": 186,
       "name": "the checks of a new unit are run",
-      "fingerprint": "b9caf38fb7390ed7"
+      "fingerprint": "422fffe28a81484a"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 188,
-      "end": 190,
+      "start": 186,
+      "end": 188,
       "name": "unit revise takes all written fields and overwrites the file; sending the same content twice changes nothing",
-      "fingerprint": "055778e79473f5a6"
+      "fingerprint": "c041b75a00dd8b27"
     }
   ],
   "proofs": [

@@ -5,14 +5,14 @@
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
       "start": 11,
-      "end": 28,
+      "end": 27,
       "name": "setup",
-      "fingerprint": "4b3aea9e9836a07c"
+      "fingerprint": "a2f76d84aec9b0ba"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 63,
-      "end": 75,
+      "start": 64,
+      "end": 76,
       "name": "write_text",
       "fingerprint": "cece8859ca873899"
     }
@@ -34,8 +34,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
-      "start": 144,
-      "end": 149,
+      "start": 154,
+      "end": 159,
       "name": "test_unexpected_arguments_are_invalid_input",
       "fingerprint": "a11d1d2179298eac"
     }

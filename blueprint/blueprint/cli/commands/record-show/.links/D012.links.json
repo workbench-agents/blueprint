@@ -11,17 +11,17 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 167,
-      "end": 172,
+      "start": 164,
+      "end": 168,
       "name": "show: with --unit: --unit leaves both out",
-      "fingerprint": "8585e336e0d017cf"
+      "fingerprint": "fc044f5ebc58807b"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 169,
-      "end": 172,
+      "start": 166,
+      "end": 168,
       "name": "show: the state: for a whole record, record carries state and unit_states",
-      "fingerprint": "c855242f2b0a96b2"
+      "fingerprint": "731b1cb4fbfdd6ba"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",

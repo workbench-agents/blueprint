@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 82,
-      "end": 87,
+      "start": 84,
+      "end": 89,
       "name": "the files a refusal names: units, then links files",
       "fingerprint": "ee183e1345db7962"
     },
@@ -25,24 +25,24 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 154,
-      "end": 155,
+      "start": 153,
+      "end": 154,
       "name": "unit create waits for the outline",
-      "fingerprint": "00e74fdd6f40ae41"
+      "fingerprint": "f3fe7b2aafe929be"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 182,
-      "end": 184,
+      "start": 180,
+      "end": 182,
       "name": "unit revise waits for the outline",
-      "fingerprint": "09435f1f5b35fc31"
+      "fingerprint": "df22972f831376f6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 162,
-      "end": 166,
+      "start": 172,
+      "end": 176,
       "name": "the units, then the links files",
       "fingerprint": "2977d01fd37c9ac9"
     },

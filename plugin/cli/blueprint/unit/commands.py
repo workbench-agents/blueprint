@@ -146,24 +146,23 @@ def create(args: list[str]) -> dict[str, object]:
     kind = chosen_kind(parsed.singles.get("kind"))
     new = read_model(NewUnit, SCHEMA.text, "The unit was not created.")
     root = repo.repo_root()
-    with repo.file_errors_refused():
-        folder = tree.find(root, short_name)
-        # One lock over the checks and the writes: two calls cannot both pass the title check or take one number.
-        with repo.locked(folder):
-            record = records.load(folder)
-            units = store.read_units(folder, store.unit_numbers(folder))
-            outline = sound_outline(root, folder, record.types, {short_name: damaged_units(folder, units)})
-            same = repeated(units, new, kind)
-            if same is not None:
-                return reply(folder, same)
-            check_of(folder, units.numbers, new, None)
-            check_links(root, folder, units.numbers, new, None)
-            check_place(folder, record, outline, new, None)
-            check_title(folder, units, new, kind, None)
-            # Taken only once every check passed, so a refused unit uses up no number.
-            number = f"{kind.value}{records.take_number(folder, record, kind):03}"
-            unit = UnitFile(id=number, **new.model_dump())
-            store.write_unit(folder, unit)
+    folder = tree.find(root, short_name)
+    # One lock over the checks and the writes: two calls cannot both pass the title check or take one number.
+    with repo.locked(folder):
+        record = records.load(folder)
+        units = store.read_units(folder, store.unit_numbers(folder))
+        outline = sound_outline(root, folder, record.types, {short_name: damaged_units(folder, units)})
+        same = repeated(units, new, kind)
+        if same is not None:
+            return reply(folder, same)
+        check_of(folder, units.numbers, new, None)
+        check_links(root, folder, units.numbers, new, None)
+        check_place(folder, record, outline, new, None)
+        check_title(folder, units, new, kind, None)
+        # Taken only once every check passed, so a refused unit uses up no number.
+        number = f"{kind.value}{records.take_number(folder, record, kind):03}"
+        unit = UnitFile(id=number, **new.model_dump())
+        store.write_unit(folder, unit)
     return reply(folder, unit)
 
 
@@ -174,20 +173,19 @@ def revise(args: list[str]) -> dict[str, object]:
     number = chosen_unit(parsed.singles.get("unit"), REVISE)
     new = read_model(NewUnit, SCHEMA.text, "The unit was not revised.")
     root = repo.repo_root()
-    with repo.file_errors_refused():
-        folder = tree.find(root, short_name)
-        with repo.locked(folder):
-            record = records.load(folder)
-            units = store.read_units(folder, store.unit_numbers(folder))
-            linking.check_present(folder, units, number)
-            # Other damaged units do not stop it: after a limit is lowered several are repaired, one by one.
-            outline = sound_outline(root, folder, record.types, {})
-            check_of(folder, units.numbers, new, number)
-            check_links(root, folder, units.numbers, new, number)
-            check_place(folder, record, outline, new, number)
-            check_title(folder, units, new, Kind(number[0]), number)
-            unit = UnitFile(id=number, **new.model_dump())
-            store.write_unit(folder, unit)
+    folder = tree.find(root, short_name)
+    with repo.locked(folder):
+        record = records.load(folder)
+        units = store.read_units(folder, store.unit_numbers(folder))
+        linking.check_present(folder, units, number)
+        # Other damaged units do not stop it: after a limit is lowered several are repaired, one by one.
+        outline = sound_outline(root, folder, record.types, {})
+        check_of(folder, units.numbers, new, number)
+        check_links(root, folder, units.numbers, new, number)
+        check_place(folder, record, outline, new, number)
+        check_title(folder, units, new, Kind(number[0]), number)
+        unit = UnitFile(id=number, **new.model_dump())
+        store.write_unit(folder, unit)
     return reply(folder, unit)
 
 
@@ -198,12 +196,11 @@ def link(args: list[str]) -> dict[str, object]:
     number = chosen_unit(parsed.singles.get("unit"), LINK)
     new = read_model(NewLinks, SCHEMA.text, "The unit was not linked.", where=", as link_schema")
     root = repo.repo_root()
-    with repo.file_errors_refused():
-        folder = tree.find(root, short_name)
-        with repo.locked(folder):
-            records.load(folder)  # refused when the record cannot be used
-            links_now = linking.prepared(root, folder, number, new)
-            written_now = linking.write(folder, number, links_now)
+    folder = tree.find(root, short_name)
+    with repo.locked(folder):
+        records.load(folder)  # refused when the record cannot be used
+        links_now = linking.prepared(root, folder, number, new)
+        written_now = linking.write(folder, number, links_now)
     return {
         "unit": number,
         "links": links_now.stored(),
@@ -223,10 +220,9 @@ def remove(args: list[str]) -> dict[str, object]:
         raise RefusalError(ErrorCode.INVALID_INPUT, "No unit was given.", f"Run it as: {REMOVE.text}")
     store.check_numbers(numbers)
     root = repo.repo_root()
-    with repo.file_errors_refused():
-        folder = tree.find(root, short_name)
-        with repo.locked(folder):
-            removal.remove(root, folder, numbers)
+    folder = tree.find(root, short_name)
+    with repo.locked(folder):
+        removal.remove(root, folder, numbers)
     return {"removed": numbers, "folder": str(folder)}
 
 

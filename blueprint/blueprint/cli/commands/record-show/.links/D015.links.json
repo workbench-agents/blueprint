@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 133,
-      "end": 140,
+      "start": 131,
+      "end": 138,
       "name": "its record, and a system above it",
       "fingerprint": "72e5cf85faacf41a"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 157,
-      "end": 160,
+      "start": 154,
+      "end": 157,
       "name": "with --unit only --links of its own unit",
-      "fingerprint": "fef3d40b4e4c6097"
+      "fingerprint": "c696b6ea5449dbe1"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",

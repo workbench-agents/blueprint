@@ -5,21 +5,21 @@
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
       "start": 11,
-      "end": 20,
+      "end": 19,
       "name": "setup: the first pin",
-      "fingerprint": "30ab4e6a60a4bfc3"
+      "fingerprint": "a8b47cec5dd91a48"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
-      "start": 31,
-      "end": 41,
+      "start": 33,
+      "end": 43,
       "name": "with_pin",
       "fingerprint": "81507717a81a721d"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 63,
-      "end": 75,
+      "start": 64,
+      "end": 76,
       "name": "write_text",
       "fingerprint": "cece8859ca873899"
     }

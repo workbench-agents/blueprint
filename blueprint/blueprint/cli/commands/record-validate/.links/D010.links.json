@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 206,
-      "end": 221,
+      "start": 211,
+      "end": 225,
       "name": "validate",
-      "fingerprint": "8501d72026be2b0a"
+      "fingerprint": "0fc73475edc11feb"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 378,
-      "end": 383,
+      "start": 328,
+      "end": 333,
       "name": "test_validating_writes_nothing_and_a_repeat_answers_the_same",
       "fingerprint": "68f45148895db165"
     }

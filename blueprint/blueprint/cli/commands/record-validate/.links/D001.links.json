@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 217,
-      "end": 232,
+      "start": 211,
+      "end": 225,
       "name": "validate",
-      "fingerprint": "8501d72026be2b0a"
+      "fingerprint": "0fc73475edc11feb"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",

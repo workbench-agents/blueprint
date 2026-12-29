@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 236,
-      "end": 236,
+      "start": 232,
+      "end": 232,
       "name": "remove: the repository's lock",
-      "fingerprint": "f40a474f070e5fd6"
+      "fingerprint": "554cd448cc663a8b"
     },
     {
       "file": "plugin/cli/blueprint/record/removal.py",
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 484,
-      "end": 488,
+      "start": 495,
+      "end": 499,
       "name": "test_remove_waits_for_the_records_lock",
       "fingerprint": "849512a4c10985f8"
     }
