@@ -1,13 +1,13 @@
 {
   "state": "implemented",
-  "wording": "4086ea953846c10a",
+  "wording": "42e34e9a16bf77a8",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/removal.py",
       "start": 81,
-      "end": 88,
+      "end": 87,
       "name": "remove: what git does not hold",
-      "fingerprint": "bf019782242f39f5"
+      "fingerprint": "9b5dc826c1b268fb"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
@@ -18,10 +18,10 @@
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 93,
-      "end": 112,
+      "start": 100,
+      "end": 119,
       "name": "uncommitted",
-      "fingerprint": "374e6a5efdfdb3b5"
+      "fingerprint": "e505b622f2549327"
     }
   ],
   "proofs": [
@@ -44,7 +44,7 @@
       "start": 484,
       "end": 503,
       "name": "test_remove_refuses_a_record_that_holds_a_file_git_ignores",
-      "fingerprint": "ef2a70f838c498a1"
+      "fingerprint": "52e1dddc110f15c0"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_repo.py",

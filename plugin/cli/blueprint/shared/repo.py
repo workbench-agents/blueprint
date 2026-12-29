@@ -90,10 +90,17 @@ def git(root: Path, *args: str, failed: str = "", allowed: Collection[int] = (0,
     return result.stdout
 
 
+# The hint of a removal refused for what git does not hold.
+COMMIT_FIRST = (
+    "Commit them first, so that git keeps what the removal deletes, then remove again. git cannot take one it ignores: "
+    "tell the user, who moves it elsewhere or stops ignoring it."
+)
+
+
 def uncommitted(root: Path, paths: list[Path]) -> list[str]:
     # What git does not hold in the files and folders, by path from the root: changed, staged, untracked and ignored
-    # files. Two do not count: a file only deleted, as git holds what it was, and an ignored one whose name starts with
-    # a dot, such as the .DS_Store the system leaves.
+    # files. Two do not count: a file only deleted, as git holds what it was, and an ignored .DS_Store, which macOS
+    # leaves in any folder.
     named = [str(path) for path in paths]
     failed = f"git could not tell what is committed in {', '.join(named)}"
     answer = git(root, "status", "--porcelain", "-z", "--untracked-files=all", "--ignored", "--", *named, failed=failed)
@@ -105,7 +112,7 @@ def uncommitted(root: Path, paths: list[Path]) -> list[str]:
         if skip or not entry:
             skip = False
             continue
-        left_by_the_system = entry[:2] == "!!" and Path(entry[3:]).name.startswith(".")
+        left_by_the_system = entry[:2] == "!!" and Path(entry[3:]).name == ".DS_Store"
         if set(entry[:2]) - {"D", " "} and not left_by_the_system:
             found.append(entry[3:])
         skip = entry[0] in "RC"

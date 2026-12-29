@@ -14,7 +14,7 @@
       "start": 63,
       "end": 69,
       "name": "refuses what git does not hold: how a decision changed is read from git",
-      "fingerprint": "4fbf045cf77698d6"
+      "fingerprint": "9867367f1a48d33a"
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",

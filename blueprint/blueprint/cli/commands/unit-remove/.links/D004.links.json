@@ -14,7 +14,7 @@
       "start": 33,
       "end": 70,
       "name": "remove",
-      "fingerprint": "b764f49c27768591"
+      "fingerprint": "ee4a95eb3ea23ad3"
     }
   ],
   "proofs": [
@@ -41,14 +41,14 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 714,
-      "end": 719,
+      "start": 725,
+      "end": 730,
       "name": "test_one_missing_unit_removes_none",
       "fingerprint": "7d04236207021d89"
     }
   ],
   "references": {
-    "record-remove:C002": "4086ea953846c10a",
+    "record-remove:C002": "42e34e9a16bf77a8",
     "record-remove:D006": "6f837cd07961200a"
   }
 }
