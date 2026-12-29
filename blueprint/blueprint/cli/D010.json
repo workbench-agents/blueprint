@@ -1,7 +1,0 @@
-{
-  "id": "D010",
-  "title": "A partial reply to a write is not a write that failed",
-  "statement": "A write that was refused is always `failed`. `partial` on a write says that each thing sent was written, was there already or waits for the user's word, and the reply says which. A write that repairs the last faulty file answers `ok`.",
-  "why": "An agent that reads `partial` after a write must not take it for a failure and send the write a second time.",
-  "topic": "conventions"
-}
