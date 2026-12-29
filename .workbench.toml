@@ -24,3 +24,9 @@ version = "0.7.0"
 # plugin is installed. blueprint repo setup wrote it; a move to another release changes this line.
 [blueprint]
 version = "0.17.0"
+
+# What `blueprint coverage show` counts, for the README's badge (units.yml).
+[blueprint.coverage]
+code = ["plugin"]
+tests = ["tests"]
+leave_out = ["*.lock", "plugin/LICENSE", "plugin/NOTICE"]
