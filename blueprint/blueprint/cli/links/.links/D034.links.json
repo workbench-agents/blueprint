@@ -1,116 +1,103 @@
 {
   "state": "implemented",
-  "wording": "dcbc258b5af2e5e2",
+  "wording": "d8ca19323bf5f135",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 63,
-      "end": 70,
-      "name": "Report.reply: beside stale, links check returns moved",
-      "fingerprint": "e048baf7eee7a6cc"
+      "start": 55,
+      "end": 61,
+      "name": "Report.reply: beside stale, links check returns moved; a stale unit is its answer, in an ok reply",
+      "fingerprint": "b60e26b13224e855"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 72,
-      "end": 74,
-      "name": "Report.answer: a stale unit is its answer, in an ok reply; Report.answer: a file it cannot read makes the reply partial",
-      "fingerprint": "078ed7bc2d40de69"
+      "start": 80,
+      "end": 80,
+      "name": "planned: every planned unit",
+      "fingerprint": "aa3996e499bade2d"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 99,
-      "end": 104,
-      "name": "planned: every planned unit, one whose links file cannot be read among them",
-      "fingerprint": "2b58ef696229bdb6"
+      "start": 82,
+      "end": 87,
+      "name": "report: a damaged file fails it",
+      "fingerprint": "ee183e1345db7962"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 130,
-      "end": 132,
+      "start": 106,
+      "end": 108,
       "name": "report: moved: beside stale, links check returns moved",
       "fingerprint": "f012f4553c75428a"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 133,
-      "end": 136,
+      "start": 109,
+      "end": 112,
       "name": "report: stale count and spread: records: each record's state, its units' states and how many are stale",
       "fingerprint": "8b0c7343069c6f9d"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 137,
-      "end": 139,
-      "name": "report: cause: a file it cannot read makes the reply partial",
-      "fingerprint": "bc5791aa5eab1f4a"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 230,
-      "end": 237,
+      "start": 194,
+      "end": 201,
       "name": "spread_of: records: each record's state, its units' states and how many are stale",
       "fingerprint": "083075b1a0de0e99"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 45,
-      "end": 57,
+      "start": 50,
+      "end": 61,
       "name": "state_of: records: each record's state, its units' states and how many are stale",
-      "fingerprint": "8fac67760dfd06b9"
+      "fingerprint": "f6ba718cec18e0d5"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 32,
-      "end": 39,
-      "name": "test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread: planned: every planned unit, one whose links file cannot be read among them; test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread: records: each record's state, its units' states and how many are stale",
+      "start": 39,
+      "end": 46,
+      "name": "test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread: planned: every planned unit; test_nothing_changed_reports_no_stale_unit_an",
       "fingerprint": "e0262c4ea327a40a"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 48,
-      "end": 64,
+      "start": 55,
+      "end": 71,
       "name": "test_an_edited_anchor_makes_its_unit_stale: a stale unit is its answer, in an ok reply",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 155,
-      "end": 164,
-      "name": "test_a_faulty_links_file_makes_the_reply_partial_and_names_its_repair: planned: every planned unit, one whose links file cannot be read among them; test_a_faulty_links_file_makes_the_reply_partial_and_names_its_repair: a file it cannot read makes the reply partial",
-      "fingerprint": "a9a5e92dccb5b4ba"
+      "start": 162,
+      "end": 166,
+      "name": "a damaged file fails it",
+      "fingerprint": "2977d01fd37c9ac9"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 167,
-      "end": 179,
+      "start": 169,
+      "end": 181,
       "name": "test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are_checked: records: each record's state, its units' states and how many are stale",
       "fingerprint": "60af4be3985ae43f"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 190,
-      "end": 197,
-      "name": "test_a_unit_file_that_cannot_be_read_makes_the_reply_partial_and_is_still_checked: a file it cannot read makes the reply partial",
-      "fingerprint": "ef9266674966294e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 222,
-      "end": 224,
+      "start": 199,
+      "end": 201,
       "name": "test_a_record_whose_file_cannot_be_read_still_has_its_spread: records: each record's state, its units' states and how many are stale",
       "fingerprint": "0f5f3ac1c3c8605c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 356,
-      "end": 364,
+      "start": 328,
+      "end": 336,
       "name": "test_lines_moved_to_another_file_as_they_were_leave_their_unit_intact_and_are_named: beside stale, links check returns moved",
       "fingerprint": "d03e1bfcc9fb879d"
     }
   ],
   "references": {
+    "fault:D008": "ef8c15edb5d8fd20",
     "lifecycle:D009": "66c4ff4d42353e8e",
     "links:D040": "1586a34e8fb56902"
   }

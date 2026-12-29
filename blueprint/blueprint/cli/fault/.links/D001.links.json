@@ -1,43 +1,106 @@
 {
   "state": "implemented",
-  "wording": "0ab1ddb7ef2fb013",
+  "wording": "d5364ca433378886",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 40,
-      "end": 45,
-      "name": "answered: faulty units",
-      "fingerprint": "c8470b8d5fcd746e"
+      "start": 23,
+      "end": 48,
+      "name": "every other command: refuse_damaged, sound_outline, refusal",
+      "fingerprint": "0251b861f937d123"
     },
     {
-      "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 113,
-      "end": 118,
-      "name": "read_units",
-      "fingerprint": "d029ad2a12453581"
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 37,
+      "end": 49,
+      "name": "unit, outline and links file as an issue marked damaged, with content",
+      "fingerprint": "c546c76aabc98d94"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 52,
+      "end": 63,
+      "name": "unit_file_issues",
+      "fingerprint": "369dc02515c4a7ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 139,
+      "end": 147,
+      "name": "an outline",
+      "fingerprint": "598999df0a7cbb91"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 167,
+      "end": 175,
+      "name": "a links file",
+      "fingerprint": "d8713f79ee695c2e"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 162,
+      "end": 166,
+      "name": "links check",
+      "fingerprint": "2977d01fd37c9ac9"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 133,
-      "end": 156,
-      "name": "test_only_the_files_of_the_units_asked_for_make_the_reply_partial",
-      "fingerprint": "9e7a7ecf90ca1789"
+      "start": 134,
+      "end": 148,
+      "name": "record show",
+      "fingerprint": "17812740c31585fc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "start": 150,
+      "end": 165,
+      "name": "an outline",
+      "fingerprint": "5378311a06e4e2ea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 185,
+      "end": 194,
+      "name": "sync judge",
+      "fingerprint": "29d025179fc9acbb"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 268,
-      "end": 278,
-      "name": "test_a_faulty_unit_file_does_not_block_a_write_and_is_named_in_its_reply",
-      "fingerprint": "32e876b77324475d"
+      "start": 269,
+      "end": 280,
+      "name": "unit create",
+      "fingerprint": "174578bd7e6c7e3b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1211,
+      "end": 1217,
+      "name": "a links file",
+      "fingerprint": "3fc0254fa0cc5c51"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
-      "start": 53,
-      "end": 67,
-      "name": "test_the_sound_units_are_returned_and_every_faulty_one_is_named_beside_them",
-      "fingerprint": "bca65632a4a73c26"
+      "start": 84,
+      "end": 97,
+      "name": "a unit",
+      "fingerprint": "c20fc30fe0d9506b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 356,
+      "end": 359,
+      "name": "verify show",
+      "fingerprint": "5e573a351d0002aa"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 362,
+      "end": 366,
+      "name": "verify judge",
+      "fingerprint": "388f62b0cab064b2"
     }
   ],
   "references": {}

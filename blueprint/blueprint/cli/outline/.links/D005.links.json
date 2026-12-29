@@ -1,18 +1,18 @@
 {
   "state": "implemented",
-  "wording": "693e52752f286d71",
+  "wording": "7a099c64d874f6b8",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
-      "start": 78,
-      "end": 89,
+      "start": 77,
+      "end": 88,
       "name": "misplaced_fields",
-      "fingerprint": "59f9da01003a79e5"
+      "fingerprint": "219ca8e1eb2c4545"
     },
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
-      "start": 112,
-      "end": 131,
+      "start": 105,
+      "end": 124,
       "name": "cover",
       "fingerprint": "bc76e4d61377300b"
     }
@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 109,
-      "end": 139,
+      "start": 117,
+      "end": 147,
       "name": "test_a_unit_whose_place_the_record_does_not_allow_is_returned_as_misplaced_and_covers_nothing",
       "fingerprint": "8ef784edb92dc52b"
     }

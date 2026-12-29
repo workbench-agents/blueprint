@@ -1,43 +1,113 @@
 {
   "state": "implemented",
-  "wording": "2184fe1a74d81095",
+  "wording": "ef8c15edb5d8fd20",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 82,
+      "end": 87,
+      "name": "links check, sync judge and verify: every record",
+      "fingerprint": "ee183e1345db7962"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 133,
+      "end": 140,
+      "name": "record show: its links files too",
+      "fingerprint": "72e5cf85faacf41a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 157,
+      "end": 160,
+      "name": "record show --unit; record show",
+      "fingerprint": "fef3d40b4e4c6097"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 75,
-      "end": 83,
-      "name": "check_of",
+      "start": 72,
+      "end": 80,
+      "name": "of may name a damaged unit",
       "fingerprint": "51189608f7a3c542"
     },
     {
-      "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 20,
-      "end": 23,
-      "name": "Faulty.text",
-      "fingerprint": "213ebd674ee396bd"
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 154,
+      "end": 155,
+      "name": "unit create",
+      "fingerprint": "00e74fdd6f40ae41"
     },
     {
-      "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 51,
-      "end": 58,
-      "name": "Units.titles",
-      "fingerprint": "5880e287d64c0456"
+      "file": "plugin/cli/blueprint/unit/removal.py",
+      "start": 41,
+      "end": 43,
+      "name": "unit remove",
+      "fingerprint": "cbdbaa9099a11ccf"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 230,
-      "end": 234,
-      "name": "test_of_may_name_a_unit_whose_file_is_faulty",
-      "fingerprint": "2e3529c21bf8047c"
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 162,
+      "end": 166,
+      "name": "links check",
+      "fingerprint": "2977d01fd37c9ac9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 134,
+      "end": 148,
+      "name": "record show",
+      "fingerprint": "17812740c31585fc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 337,
+      "end": 348,
+      "name": "record show: its links files too",
+      "fingerprint": "cab2fcdf5f4c4027"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "start": 185,
+      "end": 194,
+      "name": "sync judge",
+      "fingerprint": "29d025179fc9acbb"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 340,
-      "end": 346,
-      "name": "test_the_title_and_presence_of_a_faulty_unit_still_count",
-      "fingerprint": "088f576f529adaa9"
+      "start": 269,
+      "end": 280,
+      "name": "unit create",
+      "fingerprint": "174578bd7e6c7e3b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 306,
+      "end": 311,
+      "name": "of",
+      "fingerprint": "39414879b2add06a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 571,
+      "end": 575,
+      "name": "unit remove",
+      "fingerprint": "57ff5d2b76253a2a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 356,
+      "end": 359,
+      "name": "verify show",
+      "fingerprint": "5e573a351d0002aa"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 362,
+      "end": 366,
+      "name": "verify judge",
+      "fingerprint": "388f62b0cab064b2"
     }
   ],
   "references": {}

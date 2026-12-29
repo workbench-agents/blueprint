@@ -11,10 +11,10 @@
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 64,
-      "end": 79,
+      "start": 60,
+      "end": 74,
       "name": "main: The reply is always one JSON envelope",
-      "fingerprint": "023d1e0c9e29b419"
+      "fingerprint": "2f8213940efc8836"
     },
     {
       "file": "plugin/cli/blueprint/shared/stdin.py",
@@ -39,8 +39,8 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 151,
-      "end": 153,
+      "start": 150,
+      "end": 152,
       "name": "sync judge reads --from: Or, for sync judge and verify judge only, in a file named with --from",
       "fingerprint": "dd7f7532f0041b62"
     },
@@ -53,8 +53,8 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 126,
-      "end": 127,
+      "start": 130,
+      "end": 131,
       "name": "verify judge reads --from: Or, for sync judge and verify judge only, in a file named with --from",
       "fingerprint": "9df18faf5481e8d5"
     }
@@ -77,9 +77,9 @@
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "start": 21,
-      "end": 31,
+      "end": 27,
       "name": "test_status_is_the_first_name_of_every_reply: The reply is always one JSON envelope",
-      "fingerprint": "7825409d933e67ca"
+      "fingerprint": "63223045788da4c2"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_stdin.py",
@@ -97,15 +97,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 61,
-      "end": 65,
+      "start": 62,
+      "end": 66,
       "name": "test_the_judgement_can_be_in_a_file: Or, for sync judge and verify judge only, in a file named with --from",
       "fingerprint": "7ef351920fb64464"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 113,
-      "end": 117,
+      "start": 121,
+      "end": 125,
       "name": "test_the_judgement_can_be_in_a_file: Or, for sync judge and verify judge only, in a file named with --from",
       "fingerprint": "79e2896913a9c96b"
     }

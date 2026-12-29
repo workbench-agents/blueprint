@@ -1,13 +1,13 @@
 {
   "state": "implemented",
-  "wording": "75e550307182a2d0",
+  "wording": "774b12fa46d445ed",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 72,
+      "start": 74,
       "end": 74,
       "name": "main: the exit status",
-      "fingerprint": "2b2a2b09ea36b4e7"
+      "fingerprint": "c6e537c007d5b922"
     }
   ],
   "proofs": [
@@ -20,10 +20,10 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
-      "start": 34,
-      "end": 43,
-      "name": "test_a_partial_reply_is_the_fields_with_a_hint_and_exits_zero",
-      "fingerprint": "94365c1acf0c59e7"
+      "start": 21,
+      "end": 27,
+      "name": "test_status_is_the_first_name_of_every_reply",
+      "fingerprint": "63223045788da4c2"
     },
     {
       "file": "tests/plugin/cli/test_run.py",

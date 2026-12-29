@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "wording": "a88b579d342d9a81",
+  "wording": "c51f04a19b5d5c3b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 157,
-      "end": 157,
+      "start": 173,
+      "end": 173,
       "name": "show: the size",
       "fingerprint": "b0bff9b8bac3d3eb"
     },
@@ -49,20 +49,19 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_size.py",
       "start": 48,
-      "end": 55,
-      "name": "test_a_faulty_unit_is_not_counted_and_unit_leaves_the_size_out",
-      "fingerprint": "fb3cd02bb85c83cf"
+      "end": 51,
+      "name": "test_show_of_named_units_leaves_the_size_out",
+      "fingerprint": "f93808a23b2bfeeb"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_size.py",
-      "start": 58,
-      "end": 63,
+      "start": 54,
+      "end": 59,
       "name": "test_a_unit_whose_of_names_no_unit_is_not_counted",
       "fingerprint": "57d70b253b166d0e"
     }
   ],
   "references": {
-    "blueprint:D029": "8d88b2f02eb1f2e4",
-    "cli:D011": "2bd875e460aea54d"
+    "blueprint:D029": "8d88b2f02eb1f2e4"
   }
 }

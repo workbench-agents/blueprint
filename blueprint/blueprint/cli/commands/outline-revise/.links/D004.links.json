@@ -1,57 +1,36 @@
 {
   "state": "implemented",
-  "wording": "57f4cb6e6f0c3d8d",
+  "wording": "3145174b953eb034",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 38,
-      "end": 38,
-      "name": "held_marks: an old outline unread",
-      "fingerprint": "52898db0a279802f"
+      "start": 87,
+      "end": 104,
+      "name": "revise: no comparison with a damaged outline, no place for a damaged unit",
+      "fingerprint": "90ab886b25db9956"
     },
     {
-      "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 52,
-      "end": 53,
-      "name": "held_marks: the refusal",
-      "fingerprint": "aa14ef9c5e468676"
-    },
-    {
-      "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 63,
-      "end": 67,
-      "name": "held_sections: an old outline unread",
-      "fingerprint": "41d65aa43f4d789e"
-    },
-    {
-      "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 77,
-      "end": 82,
-      "name": "held_sections: the refusal",
-      "fingerprint": "a8b4c5564813e568"
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "start": 185,
+      "end": 190,
+      "name": "unit revise: check_place: the repair of a damaged unit is refused until its place is right",
+      "fingerprint": "5bb418e2f00b67ff"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "start": 115,
-      "end": 122,
-      "name": "test_while_the_old_outline_is_faulty_a_section_that_has_units_is_kept",
-      "fingerprint": "c06d6a18008d276b"
+      "end": 123,
+      "name": "test_a_damaged_outline_is_replaced: no comparison, and validate reports what lost its place",
+      "fingerprint": "29e79b110ba49613"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 181,
-      "end": 191,
-      "name": "test_while_the_old_outline_is_faulty_a_unit_out_of_place_is_named_as_maybe_declared",
-      "fingerprint": "5ddd1d606e15788f"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 239,
-      "end": 249,
-      "name": "test_while_the_old_outline_is_faulty_a_mark_on_a_place_with_units_may_be_new",
-      "fingerprint": "92ab2a833c2f8b12"
+      "start": 174,
+      "end": 192,
+      "name": "a damaged unit holds no place",
+      "fingerprint": "cc8bd6f4523ce71a"
     }
   ],
   "references": {}

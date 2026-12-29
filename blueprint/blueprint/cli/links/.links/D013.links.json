@@ -11,38 +11,38 @@
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 63,
-      "end": 66,
+      "start": 64,
+      "end": 67,
       "name": "a decision or constraint with no links file is planned",
-      "fingerprint": "1dcb99e81fa8bbd8"
+      "fingerprint": "24a447c6cb5af250"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 216,
-      "end": 238,
+      "start": 188,
+      "end": 210,
       "name": "links_issues",
-      "fingerprint": "49f12e3e69af59ac"
+      "fingerprint": "9cda7512fb7c2b6c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 404,
-      "end": 414,
+      "start": 357,
+      "end": 367,
       "name": "test_a_links_file_without_its_unit_is_an_issue",
       "fingerprint": "f185f1e0fdfb6ecd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 577,
-      "end": 587,
+      "start": 516,
+      "end": 526,
       "name": "test_a_new_unit_has_no_links_file_and_is_planned",
       "fingerprint": "7b074f5b9b3067a8"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1149,
-      "end": 1152,
+      "start": 1099,
+      "end": 1102,
       "name": "test_a_rejected_approach_is_not_linked",
       "fingerprint": "9ef379ecc9c05872"
     }

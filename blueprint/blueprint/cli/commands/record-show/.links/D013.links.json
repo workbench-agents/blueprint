@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 167,
-      "end": 170,
+      "start": 181,
+      "end": 184,
       "name": "show: --citations",
       "fingerprint": "7ad8684876b6be67"
     },
@@ -14,23 +14,23 @@
       "start": 91,
       "end": 111,
       "name": "citing, of_units",
-      "fingerprint": "b292e94bff89d155"
+      "fingerprint": "8aaaebb9b8c883ba"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 250,
-      "end": 260,
+      "start": 242,
+      "end": 252,
       "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it",
       "fingerprint": "50382924d3aeface"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 263,
-      "end": 269,
-      "name": "test_citations_of_a_faulty_unit_are_read_from_its_file_and_the_reply_is_partial",
-      "fingerprint": "d07bcee128de81ea"
+      "start": 255,
+      "end": 261,
+      "name": "test_what_a_damaged_unit_of_another_record_cites_still_counts",
+      "fingerprint": "5b17f12abe4f9414"
     }
   ],
   "references": {}

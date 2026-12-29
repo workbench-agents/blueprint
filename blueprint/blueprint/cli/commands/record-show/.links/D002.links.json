@@ -1,50 +1,50 @@
 {
   "state": "implemented",
-  "wording": "4bb2abaee2d9ce38",
+  "wording": "93493cebba5a476b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 144,
-      "end": 154,
+      "start": 154,
+      "end": 160,
       "name": "show: --unit",
-      "fingerprint": "31dc909457a41b43"
+      "fingerprint": "8016c98144ec79cc"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 172,
-      "end": 182,
+      "start": 185,
+      "end": 194,
       "name": "show: --links",
-      "fingerprint": "e29861391bcfc7f1"
+      "fingerprint": "f4669f64e57bf09c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 133,
-      "end": 156,
-      "name": "test_only_the_files_of_the_units_asked_for_make_the_reply_partial",
-      "fingerprint": "9e7a7ecf90ca1789"
+      "start": 134,
+      "end": 148,
+      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show",
+      "fingerprint": "17812740c31585fc"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 223,
-      "end": 235,
+      "start": 215,
+      "end": 227,
       "name": "test_with_unit_no_file_but_those_of_the_units_asked_for_is_read",
       "fingerprint": "b59ad47d29cc18e4"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 314,
-      "end": 320,
+      "start": 306,
+      "end": 312,
       "name": "test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for",
       "fingerprint": "ba0bdfa3d9d1871c"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 345,
-      "end": 358,
-      "name": "test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired",
-      "fingerprint": "8959247dc0acbf8a"
+      "start": 337,
+      "end": 348,
+      "name": "test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links",
+      "fingerprint": "cab2fcdf5f4c4027"
     }
   ],
   "references": {

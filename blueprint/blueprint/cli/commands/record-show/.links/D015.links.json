@@ -1,40 +1,46 @@
 {
   "state": "implemented",
-  "wording": "d002cb6711cbae58",
+  "wording": "3df5c8e091eaef35",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/store.py",
-      "start": 69,
-      "end": 75,
-      "name": "link_fix",
-      "fingerprint": "ab1e3f1db408f2c7"
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 133,
+      "end": 140,
+      "name": "damaged_in_view: its record, and a system above it",
+      "fingerprint": "72e5cf85faacf41a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "start": 157,
+      "end": 160,
+      "name": "show: with --unit only --links of its own unit",
+      "fingerprint": "fef3d40b4e4c6097"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 51,
-      "end": 57,
-      "name": "answered: faulty_links",
-      "fingerprint": "cda0d2adb8771a46"
-    },
-    {
-      "file": "plugin/cli/blueprint/shared/reply.py",
-      "start": 40,
-      "end": 41,
-      "name": "CAUSE_KEYS",
-      "fingerprint": "5693878249472ef2"
+      "start": 18,
+      "end": 20,
+      "name": "damaged_links",
+      "fingerprint": "61226ad6d96c2390"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 345,
-      "end": 358,
-      "name": "test_a_faulty_links_file_makes_show_with_links_partial_and_names_how_it_is_repaired",
-      "fingerprint": "8959247dc0acbf8a"
+      "start": 337,
+      "end": 348,
+      "name": "test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links",
+      "fingerprint": "cab2fcdf5f4c4027"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "start": 122,
+      "end": 134,
+      "name": "that of a system above it",
+      "fingerprint": "89f50901706997bf"
     }
   ],
   "references": {
-    "cli:D008": "5b01968d8896bed8",
-    "links:D025": "a3c7a663f809bbaf"
+    "fault:D001": "d5364ca433378886"
   }
 }

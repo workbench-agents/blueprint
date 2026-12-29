@@ -12,51 +12,51 @@
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
       "start": 14,
-      "end": 21,
+      "end": 16,
       "name": "owners",
-      "fingerprint": "63f8d7a9b30ae8be"
+      "fingerprint": "4ea3c72f8bd7f4ad"
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 45,
-      "end": 63,
+      "start": 41,
+      "end": 60,
       "name": "remove: what refers to the units",
-      "fingerprint": "612f7934653acbf1"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 20,
-      "end": 23,
-      "name": "Faulty.text",
-      "fingerprint": "213ebd674ee396bd"
+      "fingerprint": "757f82742ae698fe"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 628,
-      "end": 638,
+      "start": 558,
+      "end": 568,
       "name": "test_remove_refuses_a_unit_another_belongs_to_unless_both_go",
       "fingerprint": "303ffc7a19dfe939"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 648,
-      "end": 664,
+      "start": 571,
+      "end": 575,
+      "name": "a damaged unit left behind stops it",
+      "fingerprint": "57ff5d2b76253a2a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 578,
+      "end": 594,
       "name": "test_remove_refuses_a_unit_named_elsewhere",
       "fingerprint": "42febee87ca5caee"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 667,
-      "end": 672,
+      "start": 597,
+      "end": 602,
       "name": "test_a_reference_from_a_unit_removed_with_it_does_not_count",
       "fingerprint": "01d25f8470a7f20a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 704,
-      "end": 712,
+      "start": 634,
+      "end": 642,
       "name": "test_remove_refuses_a_unit_another_record_names",
       "fingerprint": "6c47170610987a81"
     }

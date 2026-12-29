@@ -4,31 +4,31 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
-      "start": 108,
-      "end": 109,
+      "start": 101,
+      "end": 102,
       "name": "in_order",
       "fingerprint": "830c671d3382afc9"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "start": 43,
-      "end": 70,
+      "start": 38,
+      "end": 60,
       "name": "gaps, outline_blocks",
-      "fingerprint": "fa52b7b078201c90"
+      "fingerprint": "77599cacde686345"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 222,
-      "end": 228,
+      "start": 196,
+      "end": 202,
       "name": "test_the_units_of_one_place_are_listed_by_kind_and_number",
       "fingerprint": "f77268eed1cd11fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 149,
-      "end": 193,
+      "start": 137,
+      "end": 181,
       "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last",
       "fingerprint": "f2be2cbcd3b3c37a"
     }

@@ -18,31 +18,31 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 150,
-      "end": 166,
+      "start": 165,
+      "end": 179,
       "name": "show: json or text",
-      "fingerprint": "c2121a7446c51494"
+      "fingerprint": "6e6369c1195b3d0c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 106,
-      "end": 114,
+      "start": 107,
+      "end": 115,
       "name": "test_json_is_the_format_when_none_is_named_and_may_be_named",
       "fingerprint": "ac5aa8d09a62f349"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 117,
-      "end": 122,
+      "start": 118,
+      "end": 123,
       "name": "test_the_text_format_replaces_the_units_with_text",
       "fingerprint": "0e1a56e9c3fad7c7"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 125,
-      "end": 130,
+      "start": 126,
+      "end": 131,
       "name": "test_an_unknown_format_is_refused_with_the_list",
       "fingerprint": "0b80f5a687958349"
     }

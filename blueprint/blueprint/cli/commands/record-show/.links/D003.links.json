@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 158,
-      "end": 164,
+      "start": 174,
+      "end": 179,
       "name": "show: the coverage",
-      "fingerprint": "0731ed3df85c754c"
+      "fingerprint": "05a20f5345c423eb"
     },
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
-      "start": 33,
-      "end": 76,
+      "start": 32,
+      "end": 75,
       "name": "Coverage: outline, missing, outline_fields",
       "fingerprint": "1f11ff7fe970c505"
     }
@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 33,
-      "end": 40,
+      "start": 41,
+      "end": 48,
       "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing",
       "fingerprint": "c7f9aa3bf65c87bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 77,
-      "end": 84,
+      "start": 85,
+      "end": 92,
       "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections",
       "fingerprint": "11fca999261098a7"
     }

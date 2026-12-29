@@ -4,22 +4,22 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 49,
-      "end": 60,
+      "start": 50,
+      "end": 61,
       "name": "of_units: unit_states counts decisions and constraints planned, implemented and verified",
-      "fingerprint": "4511006cc4d19b56"
+      "fingerprint": "dd1746cf88e69c42"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 152,
-      "end": 153,
+      "start": 167,
+      "end": 172,
       "name": "show: with --unit: --unit leaves both out",
-      "fingerprint": "b93d3080b7434a85"
+      "fingerprint": "8585e336e0d017cf"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 155,
-      "end": 158,
+      "start": 169,
+      "end": 172,
       "name": "show: the state: for a whole record, record carries state and unit_states",
       "fingerprint": "c855242f2b0a96b2"
     },
@@ -39,22 +39,22 @@
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 45,
-      "end": 57,
+      "start": 50,
+      "end": 61,
       "name": "state_of: a system's state comes from those of the components beneath it; state_of: a system's counts are its components' summed",
-      "fingerprint": "8fac67760dfd06b9"
+      "fingerprint": "f6ba718cec18e0d5"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 60,
-      "end": 66,
+      "start": 64,
+      "end": 70,
       "name": "computed: state is planned, partly_built or built",
       "fingerprint": "03add1c5c1bee511"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 69,
-      "end": 74,
+      "start": 73,
+      "end": 78,
       "name": "combined: a system's state comes from those of the components beneath it",
       "fingerprint": "091a4f6ccfa0c824"
     }
@@ -62,8 +62,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 25,
-      "end": 41,
+      "start": 26,
+      "end": 42,
       "name": "test_a_created_record_is_returned_by_show: for a whole record, record carries state and unit_states",
       "fingerprint": "b72aa4cb8f49e452"
     },

@@ -1,25 +1,25 @@
 {
   "state": "implemented",
-  "wording": "198af98def8714f8",
+  "wording": "2f5b681f84342a60",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 52,
-      "end": 60,
+      "start": 47,
+      "end": 55,
       "name": "the rule of sync:D006 for code that only moved",
       "fingerprint": "f9923e6107f69dbf"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 63,
-      "end": 77,
-      "name": "read from the confidence, the impact and whether the unit was ever linked; a unit with a link waits while a file cannot be read",
-      "fingerprint": "fef5a3ba76771f27"
+      "start": 58,
+      "end": 71,
+      "name": "read from the confidence, the impact and whether the unit was ever linked",
+      "fingerprint": "a84240810dc900a6"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 80,
-      "end": 88,
+      "start": 74,
+      "end": 82,
       "name": "one judged otherwise cannot be approved",
       "fingerprint": "69cb06d2be0c89a0"
     }
@@ -27,45 +27,31 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 107,
-      "end": 113,
+      "start": 115,
+      "end": 121,
       "name": "from the confidence",
       "fingerprint": "0ff30a86ea41e26c"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 116,
-      "end": 126,
+      "start": 124,
+      "end": 134,
       "name": "from the impact, and linked with --approved",
       "fingerprint": "3c20d94bbc514230"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 129,
-      "end": 134,
+      "start": 137,
+      "end": 142,
       "name": "refused for a unit judged otherwise",
       "fingerprint": "05ff20e360b1f48a"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 144,
-      "end": 148,
+      "start": 152,
+      "end": 156,
       "name": "from whether the unit was ever linked",
       "fingerprint": "7f92f2c1ce1c3aa5"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 177,
-      "end": 179,
-      "name": "a unit with a link waits while a file cannot be read",
-      "fingerprint": "23634cf07b78286a"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 182,
-      "end": 187,
-      "name": "a unit with a link waits while a file cannot be read",
-      "fingerprint": "53cf3ba81a35c693"
     }
   ],
   "references": {

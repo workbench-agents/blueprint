@@ -1,20 +1,20 @@
 {
   "state": "implemented",
-  "wording": "eccc340483cf6e56",
+  "wording": "ee060d5807f2af53",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
       "start": 8,
-      "end": 11,
+      "end": 10,
       "name": "Status",
-      "fingerprint": "8562a014c8796f79"
+      "fingerprint": "67e0e96ca4c1264c"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
-      "start": 89,
-      "end": 105,
+      "start": 68,
+      "end": 82,
       "name": "to_json",
-      "fingerprint": "c1b67f975677a649"
+      "fingerprint": "130377d729fa7f42"
     }
   ],
   "proofs": [
@@ -23,14 +23,14 @@
       "start": 17,
       "end": 18,
       "name": "test_the_statuses_are_the_fixed_list",
-      "fingerprint": "d39b5098954e9781"
+      "fingerprint": "051dc61e16e2ca9f"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "start": 21,
-      "end": 31,
+      "end": 27,
       "name": "test_status_is_the_first_name_of_every_reply",
-      "fingerprint": "7825409d933e67ca"
+      "fingerprint": "63223045788da4c2"
     }
   ],
   "references": {}

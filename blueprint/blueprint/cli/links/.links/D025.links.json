@@ -1,32 +1,32 @@
 {
   "state": "implemented",
-  "wording": "a3c7a663f809bbaf",
+  "wording": "bc703e16c5e44a28",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 69,
-      "end": 75,
+      "start": 70,
+      "end": 76,
       "name": "with no code yet no command writes it, and the fix says so",
-      "fingerprint": "ab1e3f1db408f2c7"
+      "fingerprint": "5e4068d8cac66d67"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 196,
-      "end": 203,
-      "name": "a faulty links file is reported",
-      "fingerprint": "f706279078fa9bfd"
+      "start": 167,
+      "end": 175,
+      "name": "a damaged links file is reported",
+      "fingerprint": "d8713f79ee695c2e"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 58,
-      "end": 60,
+      "start": 54,
+      "end": 56,
       "name": "unit link writes a faulty or missing file anew",
       "fingerprint": "bcb1d5677d400443"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 96,
-      "end": 103,
+      "start": 92,
+      "end": 99,
       "name": "unit link writes a faulty or missing file anew",
       "fingerprint": "3226872550f7033b"
     }
@@ -34,17 +34,17 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1261,
-      "end": 1267,
-      "name": "unit link writes a faulty or missing file anew",
-      "fingerprint": "6e91f2d3bf7c87d1"
+      "start": 1201,
+      "end": 1208,
+      "name": "unit link writes a damaged or missing file anew",
+      "fingerprint": "2e2771056d7b78c0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1270,
-      "end": 1275,
-      "name": "a faulty links file is reported; with no code yet the user removes it",
-      "fingerprint": "349b7eb1c1009cf2"
+      "start": 1211,
+      "end": 1217,
+      "name": "a damaged links file is reported; with no code yet the user removes it",
+      "fingerprint": "3fc0254fa0cc5c51"
     }
   ],
   "references": {

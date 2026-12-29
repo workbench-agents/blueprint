@@ -11,31 +11,31 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 99,
-      "end": 117,
+      "start": 96,
+      "end": 108,
       "name": "check_place",
-      "fingerprint": "92c0f9b826b7f193"
+      "fingerprint": "9d942848c764c901"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 440,
-      "end": 460,
+      "start": 405,
+      "end": 425,
       "name": "test_a_place_the_record_does_not_allow_is_refused_with_the_places_it_allows",
       "fingerprint": "884c5df939d070fe"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 463,
-      "end": 470,
+      "start": 428,
+      "end": 435,
       "name": "test_a_section_the_record_declares_is_a_place",
       "fingerprint": "55504b11e7926528"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 473,
-      "end": 492,
+      "start": 438,
+      "end": 457,
       "name": "test_a_place_marked_not_applicable_takes_no_unit",
       "fingerprint": "d4d34b302f9d72ef"
     }

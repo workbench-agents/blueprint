@@ -5,14 +5,14 @@
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 153,
-      "end": 164,
+      "end": 154,
       "name": "compared with the wording kept",
-      "fingerprint": "6d923989d948ab03"
+      "fingerprint": "3939160540f607bd"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 127,
-      "end": 131,
+      "start": 117,
+      "end": 121,
       "name": "wording",
       "fingerprint": "47671e2201e019ae"
     }
@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 109,
-      "end": 116,
+      "start": 123,
+      "end": 130,
       "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time",
       "fingerprint": "4d8113df1eb8d209"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 119,
-      "end": 122,
+      "start": 133,
+      "end": 136,
       "name": "test_a_new_why_or_another_place_in_the_outline_leaves_the_unit_intact",
       "fingerprint": "a0ab18a900abe992"
     }

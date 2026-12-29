@@ -98,8 +98,8 @@ def split(links: LinksFile) -> list[tuple[str, str, str]]:
 
 def wording(folder: Path, number: str) -> dict[str, str]:
     # The why is left out: it claims nothing (links:D041).
-    unit = store.read_units(folder, [number]).sound.get(number)
-    return {} if unit is None else {"title": unit.title, "statement": unit.statement}
+    unit = store.read_units(folder, [number]).sound[number]
+    return {"title": unit.title, "statement": unit.statement}
 
 
 def check(found: Report, judged: list[Verification]) -> None:

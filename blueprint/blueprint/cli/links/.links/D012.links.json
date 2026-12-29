@@ -4,30 +4,30 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 153,
-      "end": 164,
-      "fingerprint": "6d923989d948ab03"
+      "start": 155,
+      "end": 163,
+      "fingerprint": "6befdddc534b3f87"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 136,
-      "end": 145,
+      "start": 150,
+      "end": 159,
       "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
       "fingerprint": "046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 209,
-      "end": 214,
+      "start": 191,
+      "end": 196,
       "name": "test_a_cited_unit_that_is_gone_counts_as_revised",
       "fingerprint": "88290f1e0e3ad16b"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 237,
-      "end": 247,
+      "start": 219,
+      "end": 229,
       "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised",
       "fingerprint": "35c46fb62074ffa5"
     }
