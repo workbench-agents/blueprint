@@ -11,15 +11,15 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 37,
-      "end": 49,
+      "start": 38,
+      "end": 50,
       "name": "the content in an issue",
       "fingerprint": "c546c76aabc98d94"
     },
     {
-      "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 71,
-      "end": 78,
+      "file": "plugin/cli/blueprint/shared/stored.py",
+      "start": 28,
+      "end": 35,
       "name": "its JSON, or its text",
       "fingerprint": "8c5561c11e0ba74e"
     }
