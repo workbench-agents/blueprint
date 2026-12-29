@@ -4,6 +4,7 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
+from blueprint.badge.drawing import Colour, Part, badge
 from tests.plugin.cli.blueprint.links.support import edit, linked_repo
 from tests.plugin.cli.blueprint.support import links_file, refused_as_damaged, write_links
 
@@ -100,9 +101,23 @@ def test_the_parts_of_a_badge_lie_side_by_side_and_fill_it(linked, cli):
     assert sum(width for _, width in boxes) == int(root.attrib["width"])
 
 
+def test_each_text_is_in_the_middle_of_its_box_and_no_wider(linked, cli):
+    root = ET.fromstring(show(cli)["units"]["svg"])
+    boxes = [(int(box.attrib["x"]), int(box.attrib["width"])) for box in root.iter(f"{SVG}rect") if "x" in box.attrib]
+    texts = [text.attrib for text in root.iter(f"{SVG}text") if "aria-hidden" not in text.attrib]
+    # The texts are drawn at ten times the size and scaled down.
+    assert [int(text["x"]) for text in texts] == [10 * left + 5 * width for left, width in boxes]
+    assert all(int(text["textLength"]) < 10 * width for text, (_, width) in zip(texts, boxes, strict=True))
+
+
+def test_a_badge_can_hold_every_number():
+    assert "1234567890 stale" in badge("units", [Part("1234567890 stale", Colour.GREY)])
+
+
 def test_a_badge_needs_nothing_outside_its_file(linked, cli):
     svg = show(cli)["units"]["svg"]
-    assert svg.count("http") == 1  # the name of the format, which no viewer fetches
+    assert svg.count("//") == 1  # the name of the format, which no viewer fetches
+    assert svg.count("url(") == svg.count("url(#")
     assert not [element.tag for element in ET.fromstring(svg).iter() if "href" in " ".join(element.attrib)]
 
 

@@ -52,7 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BADGES: ${{ needs.draw.outputs.badges }}
         run: |
-          if [ -z "$BADGES" ]; then echo "The CLI drew no badges; they are left as they are."; exit 1; fi
+          if ! jq -e '.units | type == "string"' <<< "$BADGES" > /dev/null; then echo "The CLI drew no badges; they are left as they are."; exit 1; fi
           git init -q -b badges badges && cd badges
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -63,7 +63,7 @@ jobs:
           # The first run finds no branch and starts it; a fetch that fails otherwise ends in a refused push.
           if git fetch -q --depth=1 "$url" badges; then git reset -q --hard FETCH_HEAD; fi
           for name in units spec; do
-            if jq -e ".$name" <<< "$BADGES" > /dev/null; then jq -r ".$name" <<< "$BADGES" > "$name.svg"
+            if jq -e ".$name" <<< "$BADGES" > /dev/null; then jq -j ".$name" <<< "$BADGES" > "$name.svg"
             else rm -f "$name.svg"; fi
           done
           rm -f units.json spec.json  # what shields.io drew the badges from until #589

@@ -13,29 +13,29 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 44,
-      "end": 56,
+      "start": 45,
+      "end": 57,
       "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: the counts of planned, implemented, verified and stale as links check finds them, and the picture; test_the_units_badge_counts_each_state_on_a_colour_of_its_own: a stale unit counts in no other state, and stale is red unless it is 0",
       "fingerprint": "2896244e5206dba5"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 59,
-      "end": 61,
+      "start": 60,
+      "end": 62,
       "name": "test_a_verified_unit_counts_as_verified_alone: the counts of planned, implemented, verified and stale as links check finds them, and the picture",
       "fingerprint": "12682b5bbdd8af9e"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 64,
-      "end": 71,
+      "start": 65,
+      "end": 72,
       "name": "test_a_stale_unit_counts_as_stale_alone_and_in_red: a stale unit counts in no other state, and stale is red unless it is 0",
       "fingerprint": "17a15e481e05cae3"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 109,
-      "end": 113,
+      "start": 124,
+      "end": 128,
       "name": "test_a_unit_of_a_system_counts_once_it_is_linked: a system's own unit counts once it is linked",
       "fingerprint": "09699fe189c4eef5"
     }
