@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "start": 15,
-      "end": 36,
+      "start": 17,
+      "end": 51,
       "name": "references_to",
-      "fingerprint": "2c1d6bbca619aa61"
+      "fingerprint": "104fff15aada37b6"
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
@@ -27,36 +27,43 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 558,
-      "end": 568,
+      "start": 567,
+      "end": 577,
       "name": "test_remove_refuses_a_unit_another_belongs_to_unless_both_go",
       "fingerprint": "303ffc7a19dfe939"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 571,
-      "end": 575,
+      "start": 580,
+      "end": 584,
       "name": "a damaged unit left behind stops it",
       "fingerprint": "57ff5d2b76253a2a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 578,
-      "end": 594,
+      "start": 587,
+      "end": 603,
       "name": "test_remove_refuses_a_unit_named_elsewhere",
       "fingerprint": "42febee87ca5caee"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 597,
-      "end": 602,
+      "start": 606,
+      "end": 613,
+      "name": "only its references count",
+      "fingerprint": "f0913be8584f7313"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 625,
+      "end": 630,
       "name": "test_a_reference_from_a_unit_removed_with_it_does_not_count",
       "fingerprint": "01d25f8470a7f20a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 634,
-      "end": 642,
+      "start": 662,
+      "end": 670,
       "name": "test_remove_refuses_a_unit_another_record_names",
       "fingerprint": "6c47170610987a81"
     }

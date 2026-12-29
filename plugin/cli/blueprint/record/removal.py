@@ -1,8 +1,10 @@
+import json
 import re
 from pathlib import Path
 
 from blueprint.links import store as links
 from blueprint.links.model import LINKS_FOLDER
+from blueprint.record.model import SHORT_NAME_PATTERN
 from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.tree import store as tree
@@ -12,25 +14,38 @@ from blueprint.unit.model import NUMBER_PATTERN
 from blueprint.unit.store import unit_file, unit_numbers
 
 
+REFERENCE = re.compile(rf"(?<![a-z0-9-]){SHORT_NAME_PATTERN.strip('^$')}:{NUMBER_PATTERN}(?![0-9])")
+
+
+def referenced(path: Path) -> set[str]:
+    # The units a links file refers to: the keys of its references. Its other texts, such as the name of a place, may
+    # mention a unit without relying on it. A file too damaged to have references is read as text.
+    text = path.read_text(encoding="utf-8", errors="replace")
+    try:
+        held = json.loads(text)["references"].keys()
+    except (ValueError, RecursionError, TypeError, KeyError, AttributeError):
+        return set(REFERENCE.findall(text))
+    return set(held)
+
+
 def references_to(
     short_name: str, folders: list[Path], numbers: frozenset[str] | None = None, skipped: frozenset[Path] = frozenset()
 ) -> dict[str, list[str]]:
-    # A unit file refers by its wikilinks, a links file by the keys of its references, always as auth:D003.
-    # Neither is read as a unit, so a faulty file still holds a reference.
+    # A unit file refers by its wikilinks, a links file by its references. Neither is read as a unit, so a faulty file
+    # still holds a reference.
     # numbers narrows it to some units of the record; skipped files are the ones being removed with them.
-    key = re.compile(rf"(?<![a-z0-9-]){re.escape(short_name)}:({NUMBER_PATTERN})(?![0-9])")
     found: dict[str, list[str]] = {}
     for folder in folders:
         units = [unit_file(folder, number) for number in unit_numbers(folder)]
         for path in sorted([*units, *(folder / LINKS_FOLDER).glob("*.json")]):
             if not path.is_file() or path in skipped:
                 continue
-            if path.parent == folder:
-                targets = {target for target in in_file(path, folder.name) if target.startswith(f"{short_name}:")}
-            else:
-                text = path.read_text(encoding="utf-8", errors="replace")
-                targets = {f"{short_name}:{match[1]}" for match in key.finditer(text)}
-            named = sorted(target for target in targets if numbers is None or target.partition(":")[2] in numbers)
+            targets = in_file(path, folder.name) if path.parent == folder else referenced(path)
+            named = []
+            for target in sorted(targets):
+                record, _, number = target.partition(":")
+                if record == short_name and (numbers is None or number in numbers):
+                    named.append(target)
             if named:
                 found[f"{folder.name}/{path.relative_to(folder)}"] = named
     return found
