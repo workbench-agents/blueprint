@@ -56,6 +56,7 @@ def linked(state: str, **fields: object) -> dict[str, object]:
         (linked("implemented", anchors=[]), "has at least one anchor"),
         (linked("verified", anchors=[]), "has at least one anchor"),
         (linked("verified", proofs=[]), "a verified unit has at least one proof"),
+        (linked("verified", unproven=[{"claim": "x", "note": "n"}]), "a verified unit has no unproven claim"),
         (linked("implemented", references={"auth:D003": "D003"}), "should match pattern"),
     ],
 )

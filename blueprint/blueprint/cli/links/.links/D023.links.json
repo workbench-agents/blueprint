@@ -4,24 +4,31 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 101,
-      "end": 102,
+      "start": 109,
+      "end": 110,
       "name": "LinksFile.references",
       "fingerprint": "89bb65115d501e11"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "start": 120,
+      "end": 147,
+      "name": "wordings: each unit cited, with its wording",
+      "fingerprint": "a7ac21159494c537"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "start": 51,
-      "end": 64,
+      "end": 65,
       "name": "test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites",
-      "fingerprint": "885e87e57ff9d724"
+      "fingerprint": "60e678446556caf9"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 840,
-      "end": 885,
+      "start": 799,
+      "end": 844,
       "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings",
       "fingerprint": "63b119c6cf1b2332"
     }

@@ -1,7 +1,7 @@
 {
   "id": "D045",
-  "title": "links show returns the units linked to code in one file",
-  "statement": "`links show` takes a file, by its path from the repository root, and returns each unit with an anchor in it, with its title and statement. A unit with only a proof there is left out. A file with no anchor returns none; a damaged links file fails it.",
-  "why": "The plugin shows Claude the units of a file it is about to touch ([[plugin:D015]]), and only the CLI reads the records. The why is left to `record show`, to keep the answer short. This was delegated (U4), #404.",
-  "topic": "interface"
+  "title": "A links file keeps the claims a verifier found unproven",
+  "statement": "When a verifier finds the link of a unit right and some of its claims without a proof, the links file keeps each of those claims with what is missing, as `unproven`, left out when there is none. The unit stays implemented.",
+  "why": "The finding is about that link, so it goes with it ([[D030]]). A state of its own would count a claim that a test could prove as settled, which only a unit declared unproven is ([[blueprint:D025]]). Delegated (U4), #552.",
+  "topic": "data"
 }

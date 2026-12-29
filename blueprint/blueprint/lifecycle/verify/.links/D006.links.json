@@ -14,7 +14,7 @@
       "start": 12,
       "end": 13,
       "name": "skill: the user can start it for any unit, record or the whole tree",
-      "fingerprint": "229a26615d367cf0"
+      "fingerprint": "a9a74c6220a3311d"
     },
     {
       "file": "plugin/skills/verify/SKILL.md",
@@ -27,8 +27,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
-      "start": 43,
-      "end": 49,
+      "start": 49,
+      "end": 55,
       "name": "sync starts verify by its name once it has linked units",
       "fingerprint": "c357042f3859945f"
     }

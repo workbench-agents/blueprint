@@ -1,67 +1,47 @@
 {
   "state": "implemented",
-  "wording": "deaf54580b12a1e9",
+  "wording": "716f83ccfe1afdfa",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 206,
-      "end": 222,
-      "name": "show: returns each unit with an anchor in the file, with title and statement; show: a damaged links file fails it",
-      "fingerprint": "0f220d3c6a21744e"
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 93,
+      "end": 98,
+      "name": "what is kept of a claim: the claim and what is missing",
+      "fingerprint": "6914300f8a5118c4"
     },
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 214,
-      "end": 214,
-      "name": "only the anchors count: a unit with only a proof, or a file with no anchor, gives none",
-      "fingerprint": "d0a4ed6d993693c0"
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 163,
+      "end": 165,
+      "name": "left out when there is none",
+      "fingerprint": "213677144c6865b5"
     },
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 225,
-      "end": 233,
-      "name": "checked_path: takes a path from the repository root",
-      "fingerprint": "49af9fff08a44fa9"
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 163,
+      "end": 172,
+      "name": "kept when the verdict is unproven, and the unit stays implemented",
+      "fingerprint": "b781f392778b59dc"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 603,
-      "end": 606,
-      "name": "test_show_returns_the_units_linked_to_code_in_the_file_with_title_and_statement: returns each unit with an anchor in the file, with title and statement",
-      "fingerprint": "224c205a6d440c62"
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 134,
+      "end": 141,
+      "name": "the unit stays implemented",
+      "fingerprint": "424c29a027167975"
     },
     {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 609,
-      "end": 625,
-      "name": "test_show_returns_units_of_every_record_a_systems_too_and_of_any_anchor_and_leaves_out_the_rest: returns each unit with an anchor in the file, with title and statement",
-      "fingerprint": "810714f41afd78bd"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 628,
-      "end": 631,
-      "name": "test_show_finds_no_unit_for_a_file_that_holds_only_its_tests_or_that_none_names: a unit with only a proof, or a file with no anchor, gives none",
-      "fingerprint": "98f20ea720882d89"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 634,
-      "end": 637,
-      "name": "test_show_refuses_a_path_a_links_file_would_not_hold: takes a path from the repository root",
-      "fingerprint": "4202743ae2d00948"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 646,
-      "end": 652,
-      "name": "test_show_stops_at_a_damaged_links_file_and_at_a_damaged_unit_of_the_file: a damaged links file fails it",
-      "fingerprint": "ac8b304a94a85833"
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 165,
+      "end": 171,
+      "name": "a unit judged unproven is named apart, and its claims can be read",
+      "fingerprint": "caa75a152e58ea70"
     }
   ],
   "references": {
-    "plugin:D015": "cbe81cb8714c9fc8"
+    "blueprint:D025": "8a68717ff863e652",
+    "links:D030": "a50d5cbbad5e6752"
   }
 }

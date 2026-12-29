@@ -1,7 +1,14 @@
 {
   "state": "implemented",
-  "wording": "fd5ab9c77b9831ca",
+  "wording": "ebcb7c1b5340b7a1",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 27,
+      "end": 38,
+      "name": "NewPlace: a file, its lines and an optional name",
+      "fingerprint": "336e291d66cde738"
+    },
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "start": 60,
@@ -12,21 +19,43 @@
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "start": 93,
-      "end": 149,
+      "end": 98,
+      "name": "Unproven",
+      "fingerprint": "6914300f8a5118c4"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 101,
+      "end": 165,
       "name": "LinksFile",
-      "fingerprint": "a85faa79f298c87f"
+      "fingerprint": "4fa19d8eddf7873b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "start": 51,
-      "end": 64,
+      "end": 65,
       "name": "test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites",
-      "fingerprint": "885e87e57ff9d724"
+      "fingerprint": "60e678446556caf9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 799,
+      "end": 844,
+      "name": "the wording of each unit it cites",
+      "fingerprint": "63b119c6cf1b2332"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 165,
+      "end": 171,
+      "name": "a unit judged unproven is named apart, and its claims can be read",
+      "fingerprint": "caa75a152e58ea70"
     }
   ],
   "references": {
-    "links:D041": "1310f3823ed13e04"
+    "links:D041": "1310f3823ed13e04",
+    "links:D045": "716f83ccfe1afdfa"
   }
 }

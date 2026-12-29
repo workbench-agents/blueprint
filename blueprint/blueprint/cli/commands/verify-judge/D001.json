@@ -1,7 +1,7 @@
 {
   "id": "D001",
   "title": "verify show gives what is to be judged, and verify judge does all that follows",
-  "statement": "`verify show` returns the units that wait and, for a record, each unit with the text of its linked code and tests. `verify judge` takes the judgement of units, gives each its verdict, records it, and returns the table of the report.",
+  "statement": "`verify show` returns the units that wait and those judged unproven, and for a record each unit that waits with the text of its linked code and tests. `verify judge` takes the judgement of units, gives each its verdict, records it, and returns the table of the report.",
   "why": "What can be gathered and what follows from a judgement is the same every time, so code does it, where it is tested; only the judgement is the skill's. The user's decision, #528.",
   "topic": "purpose"
 }

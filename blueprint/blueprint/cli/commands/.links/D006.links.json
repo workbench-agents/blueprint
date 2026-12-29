@@ -60,10 +60,10 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 186,
-      "end": 206,
+      "start": 202,
+      "end": 222,
       "name": "verify COMMANDS: A command reads or writes the tree, a record, a unit with its links, an outline or the pin, or reports what can be done or sent",
-      "fingerprint": "80fb99667d5505e8"
+      "fingerprint": "00ca96ac84f21d9f"
     }
   ],
   "proofs": [],

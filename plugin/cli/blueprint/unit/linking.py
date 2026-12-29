@@ -84,9 +84,10 @@ def prepared(root: Path, folder: Path, number: str, new: NewLinks) -> LinksFile:
     )
     path = links.links_file(folder, number)
     kept = links.read_links(path) if path.is_file() else None
-    # What a verifier confirmed still holds when the same link is sent again (links:D030).
-    confirmed = isinstance(kept, LinksFile) and kept.state is UnitState.VERIFIED and kept.same_link(linked)
-    return linked.model_copy(update={"state": UnitState.VERIFIED}) if confirmed else linked
+    # What a verifier found still holds when the same link is sent again (links:D030).
+    if isinstance(kept, LinksFile) and kept.same_link(linked):
+        return linked.model_copy(update={"state": kept.state, "unproven": kept.unproven})
+    return linked
 
 
 def write(folder: Path, number: str, new: LinksFile) -> bool:

@@ -1,8 +1,9 @@
+from collections.abc import Iterable
 from contextlib import ExitStack
 from pathlib import Path
 
 from blueprint.links.commands import Report, report
-from blueprint.links.model import LinksFile, UnitState
+from blueprint.links.model import LinksFile, UnitState, Unproven
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
@@ -34,12 +35,22 @@ def schema(args: list[str]) -> dict[str, object]:
 
 
 def waiting(found: Report) -> dict[str, list[str]]:
-    # The units a verifier has not confirmed, by record.
+    # The units whose link, as it is now, no verifier has judged right.
+    return by_record(
+        name for name, links in found.intact.items() if links.state is UnitState.IMPLEMENTED and not links.unproven
+    )
+
+
+def unproven(found: Report) -> dict[str, list[str]]:
+    # The units judged, whose link is right and which have a claim with no proof (verify-judge:D008).
+    return by_record(name for name, links in found.intact.items() if links.unproven)
+
+
+def by_record(names: Iterable[str]) -> dict[str, list[str]]:
     units: dict[str, list[str]] = {}
-    for name, links in found.intact.items():
-        if links.state is UnitState.IMPLEMENTED and why_not(found, name) is None:
-            short_name, _, number = name.partition(":")
-            units.setdefault(short_name, []).append(number)
+    for name in names:
+        short_name, _, number = name.partition(":")
+        units.setdefault(short_name, []).append(number)
     return units
 
 
@@ -60,7 +71,7 @@ def show(args: list[str]) -> dict[str, object]:
         if numbers:
             raise RefusalError(ErrorCode.INVALID_INPUT, "--unit needs the record it is of.", f"Run it as: {SHOW.text}")
         found = report(root)
-        return {"waiting": waiting(found)}
+        return {"waiting": waiting(found), "unproven": unproven(found)}
     with repo.file_errors_refused():
         folder = tree.find(root, parsed.positional)
         store.check_numbers(numbers)
@@ -150,10 +161,15 @@ def idle_of(judged: Verification, found: Report) -> list[str]:
 
 
 def state_in(found: Report, judged: Verification, verdicts: dict[str, Verdict]) -> LinksFile:
-    state = UnitState.VERIFIED if verdicts[judged.unit] is Verdict.VERIFIED else UnitState.IMPLEMENTED
+    verdict = verdicts[judged.unit]
+    state = UnitState.VERIFIED if verdict is Verdict.VERIFIED else UnitState.IMPLEMENTED
+    # A link that is wrong is judged again once it is put right, so nothing is kept of it.
+    kept = [Unproven(claim=claim.claim, note=claim.note or "") for claim in open_claims(judged)]
+    judged_as = {"state": state, "unproven": kept if verdict is Verdict.UNPROVEN else []}
     links = found.intact[judged.unit]
-    # With no change of state nothing is written, so a place that shifted keeps the lines and the baseline it had.
-    return found.linked[judged.unit] if links.state is state else links.model_copy(update={"state": state})
+    # When nothing new was found nothing is written, so a place that shifted keeps the lines and the baseline it had.
+    same = (links.state, links.unproven) == (state, judged_as["unproven"])
+    return found.linked[judged.unit] if same else links.model_copy(update=judged_as)
 
 
 def open_claims(judged: Verification) -> list[Claim]:
@@ -193,14 +209,14 @@ COMMANDS = [
     Command(
         "verify",
         "show",
-        "Return the units no verifier has confirmed, or for one record each unit with the text of its linked code and "
-        "tests.",
+        "Return the units that wait for a verifier and those with an unproven claim, or for one record each unit that "
+        "waits, with the text of its linked code and tests.",
         show,
     ),
     Command(
         "verify",
         "judge",
-        "Give the link of each judged unit its verdict, and record the proven ones as verified.",
+        "Give the link of each judged unit its verdict, and record the units verified and the claims with no proof.",
         judge,
     ),
 ]
