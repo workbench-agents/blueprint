@@ -21,7 +21,7 @@
       "start": 10,
       "end": 14,
       "name": "the file and its names",
-      "fingerprint": "f6b72f18920e16f0"
+      "fingerprint": "cf281954d25b2a07"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",

@@ -232,6 +232,13 @@ def test_gaps_since_a_commit_keeps_the_lines_changed_since_committed_or_not(link
     assert gaps(cli)["src/login.py"] == [(1, 2), (9, 10)]
 
 
+def test_gaps_since_a_commit_leaves_out_what_is_no_code(linked, cli):
+    start = commit(linked, "start")
+    add(linked, "tests/helper.py", "h = 1\n")
+    add(linked, "README.md", "Text.\n")
+    assert gaps(cli, "--since", start) == {}
+
+
 def test_lines_removed_or_moved_with_a_renamed_file_are_no_change(linked, cli):
     start = commit(linked, "start")
     git(linked, "mv", "src/login.py", "src/signin.py")
@@ -258,7 +265,9 @@ def test_what_git_is_set_to_print_changes_no_gap(linked, cli):
     git(linked, "config", "color.ui", "always")
     git(linked, "config", "diff.external", "false")
     git(linked, "config", "diff.context", "9")
-    assert gaps(cli, "--since", start) == {"src/login.py": [(9, 9)]}
+    git(linked, "config", "diff.interHunkContext", "9")
+    edit(linked, "src/login.py", "import os\n", "import re\n")
+    assert gaps(cli, "--since", start) == {"src/login.py": [(1, 1), (9, 9)]}
 
 
 @pytest.mark.parametrize("since", ["nowhere", "HEAD:src/login.py"])

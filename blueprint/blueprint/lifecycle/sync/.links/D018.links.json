@@ -14,7 +14,7 @@
       "start": 55,
       "end": 55,
       "name": "a conflict is raised, not fixed",
-      "fingerprint": "65a31e1676a7f22d"
+      "fingerprint": "8470f8a10833a4cf"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",

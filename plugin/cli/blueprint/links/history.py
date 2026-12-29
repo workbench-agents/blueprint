@@ -50,10 +50,7 @@ def changes(root: Path, base: str) -> dict[str, str | None]:
 def left(root: Path, commit: str) -> str:
     # The commit at which the branch left the one named, as a pull request is compared.
     check_full_history(root)
-    named = git(
-        root, "rev-parse", "--verify", "--quiet", "--end-of-options", f"{commit}^{{commit}}", allowed=(0, 1, 128)
-    )
-    base = git(root, "merge-base", named.decode().strip(), "HEAD", allowed=(0, 1, 128)) if named else b""
+    base = git(root, "merge-base", commit, "HEAD", allowed=(0, 1, 128))
     if not base:
         raise RefusalError(
             ErrorCode.NOT_FOUND,
@@ -64,6 +61,8 @@ def left(root: Path, commit: str) -> str:
     return base.decode().strip()
 
 
+# Each change by itself, with no line around it, whatever the user's settings say.
+PLAIN = ["-U0", "--inter-hunk-context=0", "--no-color", "--no-ext-diff", "--no-textconv"]
 HUNK = re.compile(rb"^@@ -\S+ \+(\d+)(?:,(\d+))? @@", re.MULTILINE)
 
 
@@ -72,7 +71,7 @@ def changed_lines(root: Path, base: str, among: Collection[str]) -> dict[str, se
     found: dict[str, set[int]] = {}
     for was, now in changes(root, base).items():
         if now is not None and now in among:
-            hunks = git(root, "diff", *RENAMES, "--no-color", "--no-ext-diff", "-U0", base, "--", *{was, now})
+            hunks = git(root, "--literal-pathspecs", "diff", *RENAMES, *PLAIN, base, "--", *{was, now})
             found[now] = {
                 line
                 for start, count in HUNK.findall(hunks)

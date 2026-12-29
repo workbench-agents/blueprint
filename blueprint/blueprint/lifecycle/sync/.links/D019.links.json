@@ -7,21 +7,28 @@
       "start": 39,
       "end": 39,
       "name": "names to the user a decision no unit holds, with its lines; writes no unit for it",
-      "fingerprint": "03bc363a68a2e47f"
+      "fingerprint": "87bd43b0109d4938"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "start": 50,
       "end": 50,
       "name": "proposed, and written only once the user agrees",
-      "fingerprint": "c952646b5c5641c1"
+      "fingerprint": "662e123e7f2c8445"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "start": 55,
       "end": 55,
       "name": "names to the user a decision no unit holds, with its lines",
-      "fingerprint": "65a31e1676a7f22d"
+      "fingerprint": "8470f8a10833a4cf"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 62,
+      "end": 62,
+      "name": "written once the user agrees",
+      "fingerprint": "a19e206ead917322"
     }
   ],
   "proofs": [],
