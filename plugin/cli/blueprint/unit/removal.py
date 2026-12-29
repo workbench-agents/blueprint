@@ -65,6 +65,6 @@ def remove(root: Path, folder: Path, numbers: list[str]) -> None:
         raise RefusalError(
             ErrorCode.NOT_ALLOWED_NOW,
             f"Files of the units to remove are not as git holds them: {', '.join(changed)}. Nothing was removed.",
-            "Commit them first, so that git keeps what the removal deletes, then remove the units.",
+            repo.COMMIT_FIRST,
         )
     repo.discard(files)
