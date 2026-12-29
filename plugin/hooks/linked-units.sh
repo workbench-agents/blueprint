@@ -52,7 +52,7 @@ shown=$shown/$session.$agent
 { printf '%s\n' "$units" | cut -f 1 >>"$shown"; } 2>/dev/null
 
 # Claude Code shows Claude only the start of a text over 10,000 characters: past 8,000, a unit is its title alone.
-context="Blueprint: the code in $path carries out these units of the repository's design records, its decisions (D) and constraints (C). An edit that goes against one changes the design, which is the user's to decide. blueprint record show <record> --unit <number> gives a unit's reason; auth:D001 is unit D001 of the record auth."
+context="Blueprint: the code in $path carries out these units of the repository's design records, its decisions (D) and constraints (C). An edit that goes against one changes the design, which is the user's to decide. blueprint record show <record> --unit <number> gives a unit's reason; a unit's name is its record and its number."
 printf '{"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": "%s%s"}}\n' "$(json "$context")" \
   "$(printf '%s\n' "$units" | awk -F '\t' '{ size += length; printf "\\n- %s %s.%s", $1, $2, (size > 8000 ? "" : " " $3) }')"
 exit 0
