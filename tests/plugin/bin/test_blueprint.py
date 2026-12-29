@@ -337,6 +337,17 @@ def test_a_pinned_release_runs_again_offline_without_asking_the_network(tmp_path
     assert log.read_text().splitlines() == ["offline=1"]
 
 
+def test_the_text_of_a_skill_is_the_pinned_releases(tmp_path, source):
+    guide = source / "plugin" / "cli" / "blueprint" / "guide" / "records.md"
+    guide.write_text("# As 9.9.9 does it\n")
+    git("commit", "-qam", "other text", cwd=source)
+    git("tag", "-f", "blueprint--v9.9.9", cwd=source)
+
+    result = pinned(tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', "guide", "show", "records")
+
+    assert json.loads(result.stdout)["text"] == "# As 9.9.9 does it\n", result.stdout + result.stderr
+
+
 def test_the_users_index_does_not_stop_a_pinned_release(tmp_path, source):
     result = pinned(
         tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', UV_DEFAULT_INDEX="https://index.invalid/simple"

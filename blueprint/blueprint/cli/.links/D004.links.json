@@ -10,18 +10,18 @@
       "fingerprint": "4b6e92dea7225740"
     },
     {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 5,
+      "end": 5,
+      "name": "You judge; the blueprint command does the rest: It owns the bookkeeping of records, their checks and anchors; the skills do the judgement",
+      "fingerprint": "3a0ddb4dcc2fa391"
+    },
+    {
       "file": "plugin/cli/run.py",
       "start": 1,
       "end": 3,
       "name": "run.py: The CLI is a program bundled with the plugin",
       "fingerprint": "e9a1e967332d4fd5"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 11,
-      "end": 11,
-      "name": "You judge; the blueprint command does the rest: It owns the bookkeeping of records, their checks and anchors; the skills do the judgement",
-      "fingerprint": "3a0ddb4dcc2fa391"
     }
   ],
   "proofs": [

@@ -3,6 +3,27 @@
   "wording": "52b159026cd174e8",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 5,
+      "end": 5,
+      "name": "sync applies no revision on its own",
+      "fingerprint": "3a0ddb4dcc2fa391"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 45,
+      "end": 45,
+      "name": "every revise verdict is raised with the user",
+      "fingerprint": "6aa52e94d1664357"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 51,
+      "end": 51,
+      "name": "sync applies no revision on its own",
+      "fingerprint": "080d892107033e4c"
+    },
+    {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "start": 60,
       "end": 63,
@@ -15,41 +36,20 @@
       "end": 83,
       "name": "check_approved: only the verdict in step may be applied alone",
       "fingerprint": "69cb06d2be0c89a0"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 11,
-      "end": 11,
-      "name": "sync applies no revision on its own",
-      "fingerprint": "3a0ddb4dcc2fa391"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 51,
-      "end": 51,
-      "name": "every revise verdict is raised with the user",
-      "fingerprint": "6aa52e94d1664357"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 57,
-      "end": 57,
-      "name": "sync applies no revision on its own",
-      "fingerprint": "080d892107033e4c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 77,
-      "end": 88,
+      "start": 78,
+      "end": 89,
       "name": "only the verdict in step may be applied alone",
       "fingerprint": "839f65dd1e45d9e0"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 136,
-      "end": 141,
+      "start": 137,
+      "end": 142,
       "name": "only the verdict in step may be applied alone",
       "fingerprint": "05ff20e360b1f48a"
     }

@@ -3,9 +3,23 @@
   "wording": "be1db3b5ea42ffbb",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 5,
+      "end": 5,
+      "name": "the agent judges, the CLI gives the verdict",
+      "fingerprint": "3a0ddb4dcc2fa391"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 16,
+      "end": 16,
+      "name": "one agent marks each claim",
+      "fingerprint": "f58550ed7291cf35"
+    },
+    {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 63,
-      "end": 77,
+      "start": 58,
+      "end": 72,
       "name": "only a unit in step is linked",
       "fingerprint": "fef5a3ba76771f27"
     },
@@ -36,27 +50,13 @@
       "end": 179,
       "name": "the verdict follows from the marks",
       "fingerprint": "9d500b30e7474029"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 11,
-      "end": 11,
-      "name": "the agent judges, the CLI gives the verdict",
-      "fingerprint": "3a0ddb4dcc2fa391"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 22,
-      "end": 22,
-      "name": "one agent marks each claim",
-      "fingerprint": "f58550ed7291cf35"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 69,
-      "end": 80,
+      "start": 78,
+      "end": 89,
       "name": "only a unit in step is linked",
       "fingerprint": "839f65dd1e45d9e0"
     },

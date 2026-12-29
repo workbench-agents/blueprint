@@ -3,9 +3,9 @@
   "wording": "89edd820acdd90d5",
   "anchors": [
     {
-      "file": "plugin/skills/verify/SKILL.md",
-      "start": 28,
-      "end": 28,
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "start": 20,
+      "end": 20,
       "name": "skill: verify makes up changes that make the claim false; skill: takes the one the test is likeliest to miss and follows the test with it; skill: the claim is proven only when an assertion fails",
       "fingerprint": "dbf61d3d343c2cf2"
     }

@@ -3,6 +3,13 @@
   "wording": "7bf3ad93da6c7f5e",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 23,
+      "end": 23,
+      "name": "sync looks for what says it was meant: judgement says whether drift is a bug or an intended change",
+      "fingerprint": "51d9ab855ea0103b"
+    },
+    {
       "file": "plugin/cli/blueprint/sync/model.py",
       "start": 37,
       "end": 43,
@@ -15,13 +22,6 @@
       "end": 179,
       "name": "verdict_of: judgement says whether drift is a bug or an intended change",
       "fingerprint": "9d500b30e7474029"
-    },
-    {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 29,
-      "end": 29,
-      "name": "sync looks for what says it was meant: judgement says whether drift is a bug or an intended change",
-      "fingerprint": "51d9ab855ea0103b"
     }
   ],
   "proofs": [

@@ -1,7 +1,7 @@
 {
   "id": "C001",
-  "title": "Skills and hooks are the installed plugin's, not the pinned release's",
-  "statement": "Only the CLI follows the pin. Claude Code loads the skills and hooks of the installed plugin, so a repository pinned behind may be driven by newer skills than its CLI.",
-  "why": "Claude Code installs one copy of a plugin for every repository. Accepted for now, as caliper does (the user's choice); #387 is to bring the whole of a release in line with the pin.",
+  "title": "The hooks, the skill init and when a skill is used follow the installed plugin",
+  "statement": "Claude Code loads the hooks and the files of the skills from the installed plugin. So what a hook says, the skill init, and the description that tells Claude when to use a skill are the plugin's release's, not the pinned one's.",
+  "why": "Claude Code installs one copy of a plugin for every repository, and reads a skill's description before the skill runs. The hooks need no uv, but for the stale warning, and say little that differs between releases. init runs before there is a pin. What a skill says to do follows the pin ([[D014]]).",
   "topic": "interface"
 }

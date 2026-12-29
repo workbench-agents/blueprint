@@ -3,41 +3,41 @@
   "wording": "5994dd9718046564",
   "anchors": [
     {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 11,
-      "end": 11,
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 5,
+      "end": 5,
       "name": "the skill says how to judge",
       "fingerprint": "3a0ddb4dcc2fa391"
     },
     {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 15,
-      "end": 15,
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 9,
+      "end": 9,
       "name": "the words of a judgement and what each means come from sync schema",
       "fingerprint": "d9ac21e456d9487b"
     },
     {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 43,
-      "end": 43,
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 37,
+      "end": 37,
       "name": "what follows from them comes from the reply of sync judge",
       "fingerprint": "4dc3c2c49e7e516a"
     },
     {
-      "file": "plugin/skills/sync/SKILL.md",
-      "start": 51,
-      "end": 52,
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 45,
+      "end": 46,
       "name": "what follows from them comes from the reply of sync judge",
       "fingerprint": "b4c9ec0a46378b9a"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/skills/sync/test_skill.py",
-      "start": 25,
-      "end": 30,
-      "name": "test_the_skill_repeats_no_list_the_cli_holds: the words of a judgement and what each means come from sync schema",
-      "fingerprint": "bceb25fce2658923"
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "start": 52,
+      "end": 63,
+      "name": "the words of a judgement and what each means come from sync schema",
+      "fingerprint": "91fea67e91f7781b"
     }
   ],
   "references": {}

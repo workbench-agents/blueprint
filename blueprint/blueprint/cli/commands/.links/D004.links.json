@@ -1,75 +1,82 @@
 {
   "state": "implemented",
-  "wording": "c47bf8ec90161bc5",
+  "wording": "b4ed0c74d9f70980",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/index.py",
-      "start": 13,
-      "end": 16,
-      "name": "COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
-      "fingerprint": "e819c5bd3557af75"
+      "start": 14,
+      "end": 17,
+      "name": "the commands built are exactly the 22 listed",
+      "fingerprint": "55c45a01402a9272"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/commands.py",
+      "start": 28,
+      "end": 28,
+      "name": "COMMANDS: guide show",
+      "fingerprint": "b915d1b8174fe60a"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 248,
-      "end": 256,
-      "name": "links COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
+      "start": 240,
+      "end": 248,
+      "name": "links COMMANDS: The commands built are exactly the 22 listed, verify schema, show and judge among them",
       "fingerprint": "4f959cff2e75f8ad"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
       "start": 126,
       "end": 134,
-      "name": "outline COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
+      "name": "outline COMMANDS: The commands built are exactly the 22 listed, verify schema, show and judge among them",
       "fingerprint": "ee6dc01dea488fd7"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 234,
-      "end": 266,
-      "name": "record COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
+      "start": 241,
+      "end": 273,
+      "name": "record COMMANDS: The commands built are exactly the 22 listed, verify schema, show and judge among them",
       "fingerprint": "eb3ad804657fc520"
     },
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
       "start": 31,
       "end": 38,
-      "name": "repo COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
+      "name": "repo COMMANDS: The commands built are exactly the 22 listed, verify schema, show and judge among them",
       "fingerprint": "5151ade6c87b908e"
     },
     {
       "file": "plugin/cli/blueprint/status/commands.py",
       "start": 36,
       "end": 36,
-      "name": "status COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
+      "name": "status COMMANDS: The commands built are exactly the 22 listed, verify schema, show and judge among them",
       "fingerprint": "ed7e0dd60d8a6d42"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "start": 171,
       "end": 184,
-      "name": "sync COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
+      "name": "sync COMMANDS: The commands built are exactly the 22 listed, verify schema, show and judge among them",
       "fingerprint": "21ec2db57061ff41"
     },
     {
       "file": "plugin/cli/blueprint/tree/commands.py",
       "start": 15,
       "end": 22,
-      "name": "tree COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
+      "name": "tree COMMANDS: The commands built are exactly the 22 listed, verify schema, show and judge among them",
       "fingerprint": "5b127ca669f50ce4"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 275,
-      "end": 296,
-      "name": "unit COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
+      "start": 243,
+      "end": 264,
+      "name": "unit COMMANDS: The commands built are exactly the 22 listed, verify schema, show and judge among them",
       "fingerprint": "b3885caa62d9d27d"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 182,
-      "end": 202,
-      "name": "verify COMMANDS: The commands built are exactly the 21 listed, verify schema, show and judge among them",
+      "start": 189,
+      "end": 209,
+      "name": "verify COMMANDS: The commands built are exactly the 22 listed, verify schema, show and judge among them",
       "fingerprint": "80fb99667d5505e8"
     }
   ],

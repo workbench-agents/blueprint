@@ -1,0 +1,8 @@
+{
+  "id": "D004",
+  "title": "Another name is refused with those there are",
+  "statement": "A name that is no guide, or none, is refused as `invalid_input`, and the hint lists the guides.",
+  "why": "The agent then picks one, or sees that the release has none for its task.",
+  "topic": "interface",
+  "section": "failure"
+}

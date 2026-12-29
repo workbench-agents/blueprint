@@ -3,6 +3,13 @@
   "wording": "30f4e8a3d9684f53",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "start": 3,
+      "end": 3,
+      "name": "records skill: a unit is a decision, a constraint or a rejected approach",
+      "fingerprint": "5c39fa057ac5f863"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/model.py",
       "start": 12,
       "end": 15,
@@ -18,17 +25,10 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 82,
-      "end": 82,
+      "start": 75,
+      "end": 75,
       "name": "why: each unit carries its justification",
       "fingerprint": "906efca616335491"
-    },
-    {
-      "file": "plugin/skills/records/SKILL.md",
-      "start": 9,
-      "end": 9,
-      "name": "records skill: a unit is a decision, a constraint or a rejected approach",
-      "fingerprint": "5c39fa057ac5f863"
     }
   ],
   "proofs": [

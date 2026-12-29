@@ -1,0 +1,13 @@
+{
+  "name": "guide show",
+  "short_name": "guide-show",
+  "types": [
+    "command"
+  ],
+  "schema_version": 1,
+  "next_number": {
+    "D": 5,
+    "C": 1,
+    "R": 1
+  }
+}

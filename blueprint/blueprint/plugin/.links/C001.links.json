@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "f12eaa705be0af29",
+  "wording": "d168032587bc8364",
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
@@ -33,5 +33,7 @@
       "fingerprint": "7f8b99e6fe9c97f9"
     }
   ],
-  "references": {}
+  "references": {
+    "plugin:D014": "f290c21b13609179"
+  }
 }

@@ -72,7 +72,7 @@
       "start": 19,
       "end": 22,
       "name": "every command it names exists",
-      "fingerprint": "a0a1835dd8cca93b"
+      "fingerprint": "0e72d52a0247d48f"
     },
     {
       "file": "tests/plugin/skills/init/test_skill.py",
