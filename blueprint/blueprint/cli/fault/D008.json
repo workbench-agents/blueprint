@@ -1,7 +1,7 @@
 {
   "id": "D008",
-  "title": "A faulty unit still counts for the title rule and for of",
-  "statement": "The title rule uses whatever title a faulty file has, and `of` may name a faulty unit.",
-  "why": "The unit is there, though its file does not fit.",
+  "title": "A command is stopped only by a damaged file it reads",
+  "statement": "`record show --unit` still returns a healthy unit. `unit create` and `unit remove` read every unit of the record, `record show` its links files too, and `links check`, `sync judge` and `verify` every record, so any damaged file there stops them. `of` may name a damaged unit.",
+  "why": "What a command did not read cannot make its answer wrong; what it could not read may. Delegated (U4).",
   "of": "D001"
 }

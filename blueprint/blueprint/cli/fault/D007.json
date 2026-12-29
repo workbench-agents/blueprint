@@ -1,7 +1,7 @@
 {
   "id": "D007",
-  "title": "The hint is in the order of repair",
-  "statement": "The hint is in the order of repair: that a write happened and was checked only against the files that could be read, then the outline, then the units, then the links files. It says once how each is repaired.",
-  "why": "A faulty outline comes first because a unit placed in a section it declares is refused until the outline is repaired. A links file comes last because a unit is repaired before it is linked ([[links:C001]]).",
+  "title": "The outline is repaired first, then the units, then the links files",
+  "statement": "The issues of `record validate` and the files a refusal names are in the order of repair: the outline, the units, the links files. `unit create` and `unit revise` refuse while the outline is damaged, for a unit with no place too.",
+  "why": "A unit's place is checked against the outline, and a unit is repaired before it is linked ([[links:C001]]). Delegated (U4).",
   "of": "D001"
 }

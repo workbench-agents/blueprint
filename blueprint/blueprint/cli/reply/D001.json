@@ -1,7 +1,7 @@
 {
   "id": "D001",
-  "title": "A reply says ok, partial or failed",
-  "statement": "The first name of every reply is `status`, a closed list: `ok`, `partial` or `failed`.",
+  "title": "A reply says ok or failed",
+  "statement": "The first name of every reply is `status`, a closed list: `ok` or `failed`.",
   "why": "The caller is an agent, which needs an answer that lets it go on or hand the problem up.",
   "topic": "interface"
 }

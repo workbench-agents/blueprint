@@ -1,7 +1,7 @@
 {
   "id": "R001",
-  "title": "Refusing the show and every write until the files are repaired by hand",
-  "statement": "While a unit file is faulty, the CLI would refuse to show the record or to write to it.",
+  "title": "Repairing damaged files by hand",
+  "statement": "While a unit file is damaged, the CLI would refuse every write to the record, the repair too.",
   "why": "The repair then skips the checks the CLI exists to run.",
   "of": "D001"
 }

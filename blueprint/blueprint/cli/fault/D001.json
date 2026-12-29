@@ -1,8 +1,8 @@
 {
   "id": "D001",
-  "title": "A faulty unit file never blocks the record",
-  "statement": "`record show` returns the units that fit the model and names each faulty one beside them, with what is wrong. `unit create` and `unit revise` work while a file is faulty and name the faulty ones the same way.",
-  "why": "After a limit is lowered several units are faulty at once. If a faulty file refused the show, the agent could not read the text it has to shorten; if it refused a write, the repair could not go through the CLI and its checks.",
+  "title": "Only record validate returns a damaged file",
+  "statement": "`record validate` with a name returns each unit, outline and links file that cannot be used as written as an issue marked `damaged`, with what it holds in `content`. Every other command that needs such a file answers `failed`, names it and points there.",
+  "why": "The agent gets the problem, the content and the fix in one place, and no other command works around a damaged file. None was found in a real record in the sessions kept on the user's Mac. The user's decision, #556.",
   "topic": "interface",
   "section": "failure"
 }

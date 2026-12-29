@@ -1,7 +1,7 @@
 {
   "id": "D011",
-  "title": "An outline.json that is not a file is not a faulty outline",
+  "title": "An outline.json that is not a file is not a damaged outline",
   "statement": "An `outline.json` that is a folder is a path the CLI cannot read, answered `failed` with `environment`. One that is a link to nothing reads as no outline, and `outline revise` writes a file in its place.",
-  "why": "Treating them as a faulty outline was hardening nobody asked for, and its hint named a repair that could not work.",
+  "why": "Treating them as a damaged outline was hardening nobody asked for, and its hint named a repair that could not work.",
   "of": "D003"
 }

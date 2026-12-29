@@ -1,7 +1,7 @@
 {
   "id": "D004",
-  "title": "A faulty unit covers nothing",
-  "statement": "A unit whose file is faulty covers no topic and no section, in `record show` and in `record validate` alike.",
+  "title": "A damaged unit covers nothing",
+  "statement": "In `record validate`, a unit whose file is damaged covers no topic and no section.",
   "why": "Its place cannot be relied on while its file does not fit the model.",
   "topic": "interface",
   "section": "failure"

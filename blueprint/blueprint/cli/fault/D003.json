@@ -1,8 +1,8 @@
 {
   "id": "D003",
-  "title": "A faulty outline.json does not block the record",
-  "statement": "`record show` returns the record and its units, reports the outline as faulty, and computes coverage from the types alone. An outline that fits its model but breaks a rule against the record's types counts as one that cannot be used.",
-  "why": "The agent has to read the record to repair its outline.",
+  "title": "An outline that breaks a rule against the record's types is damaged",
+  "statement": "An `outline.json` that fits its model but breaks a rule against the record's types is damaged, as one that does not fit its model is.",
+  "why": "`outline revise` would refuse it, so only a change outside the CLI, or a newer rule, left it so.",
   "topic": "interface",
   "section": "failure"
 }

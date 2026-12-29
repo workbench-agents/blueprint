@@ -1,7 +1,7 @@
 {
   "id": "D015",
-  "title": "A links file that cannot be read makes --links partial",
-  "statement": "With `--links`, the links file of a unit shown that does not fit its model is named in `faulty_links`, with its `file` and `problems`; the unit has no entry in `links`, and the reply is partial. Without the switch no links file makes a reply partial.",
-  "why": "Shown as planned, a unit whose places were lost is what an agent overlooks ([[cli:D008]]). The hint names `unit link`, which writes the file anew ([[links:D025]]).",
+  "title": "A damaged links file stops the view that reads it",
+  "statement": "A links file that does not fit its model stops `record show` of its record, whose state is computed from the links files, and that of a system above it. With `--unit` it stops only `--links` of its own unit.",
+  "why": "Shown as planned, a unit whose places were lost is what an agent overlooks. The refusal points to `record validate` ([[fault:D001]]).",
   "of": "D014"
 }

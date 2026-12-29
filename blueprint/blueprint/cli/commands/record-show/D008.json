@@ -1,7 +1,7 @@
 {
   "id": "D008",
   "title": "The blocks of the text, in order",
-  "statement": "After the heading, the text of a whole record has: a line that says `outline.json` is faulty, when it is; `Missing:` and `Not applicable:`; a block per place that holds units, headed `Topic:` or `Section:`; the units with no topic; the misplaced units with their children; and last the faulty units.",
-  "why": "The line about a faulty outline explains why places read as missing and units as misplaced, so it comes with the gaps.",
+  "statement": "After the heading, the text of a whole record has: `Missing:` and `Not applicable:`; a block per place that holds units, headed `Topic:` or `Section:`; the units with no topic; and last the misplaced units with their children.",
+  "why": "The gaps come first, so neither the user nor the agent walks the tree to find one.",
   "of": "D005"
 }
