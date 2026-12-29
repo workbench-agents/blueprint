@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 18,
-      "end": 27,
+      "start": 21,
+      "end": 30,
       "name": "files_of",
       "fingerprint": "0ac95bc348a40af2"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 74,
-      "end": 76,
+      "start": 84,
+      "end": 86,
       "name": "show: which files count",
-      "fingerprint": "c0f2c0ccdf1f9a6e"
+      "fingerprint": "74a7d068198c02c2"
     },
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",

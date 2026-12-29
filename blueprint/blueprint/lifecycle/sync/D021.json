@@ -1,0 +1,7 @@
+{
+  "id": "D021",
+  "title": "In a pull request, sync looks at the changed code no unit covers",
+  "statement": "When sync runs for a pull request, it reads each stretch of code that the change added or edited and no unit covers, as `coverage gaps` lists them, and gives one of three answers: a unit already describes it, it is a decision no unit holds, or nothing was decided there.",
+  "why": "The stale check sees only linked code, so a decision made in new code reached no record. Limited to the change, since older code is mostly settled and long to read: that only when the user asks. The user's decision, #467.",
+  "topic": "scope"
+}

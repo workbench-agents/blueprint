@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 78,
-      "end": 80,
+      "start": 88,
+      "end": 94,
       "name": "show: the places in step",
-      "fingerprint": "bb053078edfaa633"
+      "fingerprint": "e623ae01d294dce8"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 135,
-      "end": 148,
+      "start": 137,
+      "end": 150,
       "name": "at_now",
       "fingerprint": "afa49284b9999dfa"
     }

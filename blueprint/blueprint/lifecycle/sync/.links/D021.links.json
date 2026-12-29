@@ -1,0 +1,22 @@
+{
+  "state": "implemented",
+  "wording": "bda8d9366270858d",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 45,
+      "end": 45,
+      "name": "for a pull request, or older code when asked",
+      "fingerprint": "28bec722573e8b1e"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 47,
+      "end": 47,
+      "name": "three answers",
+      "fingerprint": "14830a0cf1954df1"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

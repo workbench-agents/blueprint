@@ -1,0 +1,36 @@
+{
+  "state": "implemented",
+  "wording": "82c40f15bbbdd4df",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 49,
+      "end": 49,
+      "name": "linked through sync judge",
+      "fingerprint": "23f4e9a612d1fcb0"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 50,
+      "end": 50,
+      "name": "proposed, written once the user agrees",
+      "fingerprint": "3551de2b8f26ba2d"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 51,
+      "end": 51,
+      "name": "only counted",
+      "fingerprint": "516d49161f0758a5"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 55,
+      "end": 55,
+      "name": "the report",
+      "fingerprint": "65a31e1676a7f22d"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

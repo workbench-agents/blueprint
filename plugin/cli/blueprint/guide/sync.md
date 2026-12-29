@@ -36,17 +36,27 @@ New wording says what was decided, never how the code does it, and changes as li
 
 Write the JSON to a temporary file, one or more units in it, and run `blueprint sync judge --from /full/path/judgement.json`. The reply gives each unit its verdict, its impact and what happens next. Units in step are linked, unless the reply says that the user is asked first.
 
-Did what you read settle something that no unit records, such as a new rule in the change, or break a unit you were not asked about? Name it to the user with its lines. Do not write a unit: only the user knows why it was decided.
+Did what you read break a unit you were not asked about, or settle something in a file that is not code, such as a new rule? Name it to the user with its lines.
 
 **Then have the links verified.** When units were linked, start the skill `blueprint:verify` with their names. It judges the links in a context of its own, without what you know of them: don't tell it what you think. Judge each unit in its `to_fix` again, with what it found, and send that. Do this once: what is still wrong after it goes in the report.
 
-## 4. Report
+## 4. Look at the changed code no unit covers
 
-1. **What the user has to decide**, one item each, in the order of the reply's `to_decide`: a conflict, with what the unit says, what the code does and where, and both ways out; a unit to revise, with its new wording, and any rule or doc that still says the old thing; a unit not built, with what is missing; a unit in step that waits for their word, and why; the decisions no unit holds.
+Do this once the units are linked, for a pull request; for older code, only when the user asks. `blueprint coverage gaps --since <the branch it merges into>`, such as `origin/main`, lists the stretches the change added or edited that no unit is linked to; without `--since`, all there are. When it answers `not_allowed_now`, the repository has not said which files are its code: skip this part and say so in the report.
+
+Read each stretch with the code around it, and give it one of three answers:
+
+1. **A unit already describes it.** Search the records for it, `blueprint record show <record> --format text`, those of the parts it belongs to and the ones above. Judge that unit as in 2, with the old places that still hold and this one, and send it.
+2. **It is a decision no unit holds.** Someone chose this among ways that would also have worked, and changing it would matter to whoever uses or builds on it: what is refused, what is kept and where, a limit, an order, a default. Propose a unit to the user: its record, its kind, title, statement and why, and the lines. When nothing says why it was done so, ask; don't make up a reason. Write it only once they agree, with `blueprint unit create`, then link it.
+3. **Nothing was decided there.** An import, a helper, the plain way to do what a unit says. Most stretches are this. Count them in the report and leave them; never link them to raise the number.
+
+## 5. Report
+
+1. **What the user has to decide**, one item each, in the order of the reply's `to_decide`: a conflict, with what the unit says, what the code does and where, and both ways out; a unit to revise, with its new wording, and any rule or doc that still says the old thing; a unit not built, with what is missing; a unit in step that waits for their word, and why; the units you propose, ready to be written, and how many stretches held no decision.
 2. **The table** of the reply. In a pull request, put it in the description.
 3. **The claims with no proof**, from the verifier's report, or from the reply when it did not run, and any old link that was wrong. Say whether you ran the proofs. Run them only in an environment that is already set up. Never break code to test a proof, unless in a copy with a throwaway home folder.
 
-## 5. Once the user decided
+## 6. Once the user decided
 
 - They agree to new wording: `blueprint unit revise <record> --unit D003`, with every field but `id`, on standard input. Then judge the unit again and send it, with `--approved`, as they have agreed.
 - They agree to link a unit that waited: send the same judgement with `--approved <record>:D003`.
