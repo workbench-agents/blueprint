@@ -1,0 +1,7 @@
+{
+  "id": "R001",
+  "title": "The numbers as files that shields.io draws",
+  "statement": "The reply would hold each badge's label, message and colour as shields.io's endpoint takes them, and the README's link would go through that service.",
+  "why": "It cannot show a private repository's badge, and it gives a badge one colour for all its numbers.",
+  "of": "D002"
+}

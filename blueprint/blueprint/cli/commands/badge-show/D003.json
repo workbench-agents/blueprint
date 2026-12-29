@@ -1,0 +1,8 @@
+{
+  "id": "D003",
+  "title": "The units badge shows four counts, and a stale unit counts only as stale",
+  "statement": "`units` holds how many units are planned, implemented, verified and stale, as links check finds them, and the picture. A stale unit counts in no other state. Stale is red unless it is 0. A system's own unit counts once it is linked.",
+  "why": "Counts, not shares: a few verified units would show as 2%. Counted once, the four add up. Most of a system's own units are carried out by no code ([[blueprint:D018]]), so none counts as planned. The four states are the user's choice (#332); the rest delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

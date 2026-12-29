@@ -1,0 +1,32 @@
+{
+  "state": "implemented",
+  "wording": "20030af0bc447cd9",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "start": 31,
+      "end": 40,
+      "name": "spec: the shares of coverage show and the picture, always blue; spec: null while the table is not there, and no tests when none are named",
+      "fingerprint": "22f08221a80ca848"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/settings.py",
+      "start": 23,
+      "end": 24,
+      "name": "named: null while the table is not there, and no tests when none are named",
+      "fingerprint": "f6f2a371def87462"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "start": 74,
+      "end": 87,
+      "name": "test_the_spec_badge_is_there_once_the_repository_names_its_code: the shares of coverage show and the picture, always blue; test_the_spec_badge_is_there_once_the_repository_names_its_code: null while the table is not there, and no tests when none are named",
+      "fingerprint": "1d2b64b639484840"
+    }
+  ],
+  "references": {
+    "coverage-show:D004": "d40a0996abb435a2"
+  }
+}

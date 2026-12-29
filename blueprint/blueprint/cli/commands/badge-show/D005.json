@@ -1,0 +1,8 @@
+{
+  "id": "D005",
+  "title": "What stops a count stops every badge",
+  "statement": "A damaged file, or a [blueprint.coverage] table that cannot be used, is refused as links check and coverage show refuse it, and no badge is returned.",
+  "why": "A badge with a wrong number looks as good as a right one. The refusal names what to repair, and the badges shown before stay. Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

@@ -1,0 +1,44 @@
+{
+  "state": "implemented",
+  "wording": "d94155d6d2cc4e74",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/badge/drawing.py",
+      "start": 32,
+      "end": 38,
+      "name": "class Colour: a label, then each part on its own colour, in the look of shields.io",
+      "fingerprint": "3fa39a7a4304cb06"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/drawing.py",
+      "start": 51,
+      "end": 75,
+      "name": "badge: a label, then each part on its own colour, in the look of shields.io; badge: showing it needs no service outside the repository",
+      "fingerprint": "66156fffef7d1649"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "start": 44,
+      "end": 56,
+      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: a label, then each part on its own colour, in the look of shields.io",
+      "fingerprint": "2896244e5206dba5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "start": 96,
+      "end": 100,
+      "name": "test_the_parts_of_a_badge_lie_side_by_side_and_fill_it: a label, then each part on its own colour, in the look of shields.io",
+      "fingerprint": "e12f5f6d366daeb1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "start": 103,
+      "end": 106,
+      "name": "test_a_badge_needs_nothing_outside_its_file: showing it needs no service outside the repository",
+      "fingerprint": "8751ccd308a45c24"
+    }
+  ],
+  "references": {}
+}

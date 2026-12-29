@@ -1,0 +1,7 @@
+{
+  "id": "D001",
+  "title": "badge show draws the badges a repository's README shows",
+  "statement": "`blueprint badge show` counts a repository's units and returns its badges, each as the text of an SVG file with the numbers on it. It writes nothing.",
+  "why": "The counts, words and colours stay with the release, so a workflow only saves what it is given, and a repository that moves to another release gets that release's badges with no edit (settled with the user, #332).",
+  "topic": "purpose"
+}

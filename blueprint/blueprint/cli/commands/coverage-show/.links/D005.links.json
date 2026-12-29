@@ -4,16 +4,16 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 78,
-      "end": 80,
-      "name": "show: the places in step",
-      "fingerprint": "bb053078edfaa633"
+      "start": 83,
+      "end": 85,
+      "name": "count: the places in step: only places of units not stale cover lines, where their code is now",
+      "fingerprint": "09875bee7d0e45a1"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 135,
-      "end": 148,
-      "name": "at_now",
+      "start": 137,
+      "end": 150,
+      "name": "at_now: only places of units not stale cover lines, where their code is now",
       "fingerprint": "afa49284b9999dfa"
     }
   ],
@@ -22,14 +22,14 @@
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "start": 135,
       "end": 140,
-      "name": "test_lines_that_shifted_or_moved_are_covered_where_they_are_now",
+      "name": "test_lines_that_shifted_or_moved_are_covered_where_they_are_now: only places of units not stale cover lines, where their code is now",
       "fingerprint": "3395072cfe28a8ee"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "start": 143,
       "end": 146,
-      "name": "test_a_stale_unit_covers_nothing",
+      "name": "test_a_stale_unit_covers_nothing: only places of units not stale cover lines, where their code is now",
       "fingerprint": "3e00703dcf195205"
     }
   ],

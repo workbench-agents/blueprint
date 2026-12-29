@@ -9,7 +9,7 @@ from blueprint.shared.reply import ErrorCode, RefusalError
 # One file for the workbench's tools, a section each: Blueprint reads and writes [blueprint] and ignores the rest.
 PIN_FILE = ".workbench.toml"
 SECTION = "blueprint"
-# The table beneath it that says what coverage counts; `coverage show` alone reads what it holds.
+# The table beneath it that says what coverage counts; `coverage show` and `badge show` alone read what it holds.
 COVERAGE = "coverage"
 VERSION = r"^[0-9]+\.[0-9]+\.[0-9]+$"
 

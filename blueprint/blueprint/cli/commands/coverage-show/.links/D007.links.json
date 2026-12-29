@@ -1,49 +1,56 @@
 {
   "state": "implemented",
-  "wording": "01b8d8cc8d050ad6",
+  "wording": "808046beddbcf457",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/coverage/settings.py",
-      "start": 24,
-      "end": 34,
-      "name": "read: no table",
-      "fingerprint": "c65fffaf4d9d7b20"
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "start": 31,
+      "end": 40,
+      "name": "spec: of the other commands only badge show reads what the table holds",
+      "fingerprint": "22f08221a80ca848"
     },
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",
-      "start": 35,
-      "end": 43,
-      "name": "read: a table it cannot use",
-      "fingerprint": "ed93306e0c512f61"
+      "start": 27,
+      "end": 47,
+      "name": "read: coverage show is refused without a table, or with one of another form",
+      "fingerprint": "dec1b6991763b2d3"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
       "start": 17,
       "end": 20,
-      "name": "Release",
+      "name": "class Release: of the other commands only badge show reads what the table holds",
       "fingerprint": "ba11e8e42ef22274"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "start": 90,
+      "end": 93,
+      "name": "test_a_coverage_table_that_cannot_be_used_is_refused: of the other commands only badge show reads what the table holds",
+      "fingerprint": "e392ec2090501dba"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "start": 149,
       "end": 159,
-      "name": "test_a_repository_that_does_not_name_its_code_is_told_how",
+      "name": "test_a_repository_that_does_not_name_its_code_is_told_how: coverage show is refused without a table, or with one of another form",
       "fingerprint": "acd7730a17424e00"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "start": 162,
       "end": 175,
-      "name": "test_a_table_that_cannot_be_used_is_refused_with_its_field",
+      "name": "test_a_table_that_cannot_be_used_is_refused_with_its_field: coverage show is refused without a table, or with one of another form",
       "fingerprint": "4a297509c4d22f9f"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "start": 134,
       "end": 141,
-      "name": "test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command",
+      "name": "test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command: coverage show is refused without a table, or with one of another form; test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command: of the other commands only badge show reads what the table holds",
       "fingerprint": "f0334bfd354fd6a6"
     }
   ],

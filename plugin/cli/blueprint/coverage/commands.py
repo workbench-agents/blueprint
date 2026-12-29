@@ -3,7 +3,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from blueprint.coverage import settings
-from blueprint.links.commands import report
+from blueprint.links.commands import Report, report
 from blueprint.links.model import Place
 from blueprint.links.stale import content_of
 from blueprint.repo.pin import PIN_FILE
@@ -63,6 +63,11 @@ def show(args: list[str]) -> dict[str, object]:
     root = repo.repo_root()
     with repo.file_errors_refused():
         wanted = settings.read(root / PIN_FILE)
+    return count(root, wanted, report(root))
+
+
+def count(root: Path, wanted: settings.Settings, found: Report) -> dict[str, object]:
+    with repo.file_errors_refused():
         code, tests, left_out = (files_of(root, of) for of in (wanted.code, wanted.tests, wanted.leave_out))
         # A folder renamed or misspelled would drop out of the count without a word.
         if empty := [entry for entry, files in [*code.items(), *tests.items()] if not files]:
@@ -75,7 +80,7 @@ def show(args: list[str]) -> dict[str, object]:
         in_tests = set().union(*tests.values()) - left
         in_code = set().union(*code.values()) - left - in_tests
         # A stale unit covers nothing until it is synced: whether it still describes its code is not known.
-        in_step = report(root).intact.values()
+        in_step = found.intact.values()
         anchors = lines_in(place for links in in_step for place in links.anchors)
         proofs = lines_in(place for links in in_step for place in links.proofs)
         return {
