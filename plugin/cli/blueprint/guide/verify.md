@@ -9,7 +9,7 @@ What to verify is what the skill `/blueprint:verify` was given.
 ## 1. Get the units
 
 1. `blueprint verify schema` returns the form of a judgement and what each word in it means. Judge with those words.
-2. `blueprint verify show` names the units that wait, by record. Take the ones you were asked for; with none named, all of them, a record at a time.
+2. `blueprint verify show` names the units that wait, by record, and apart from them those judged before that have a claim with no proof, which wait again once sync links them anew, after a change or to a new test. Take the ones you were asked for, also one that does not wait; with none named, all that wait, a record at a time.
 3. `blueprint verify show <record> --unit D003 --unit D004` gives each unit, the wording of the units it cites, and its anchors and proofs with their text, each under an id. Take about eight at a time.
 
 ## 2. Judge each unit
@@ -39,7 +39,7 @@ Write the JSON to a temporary file outside the repository, all the units of the 
 Your reply goes to a session that did not see your work. Give:
 
 1. the units in the `to_fix` of each reply, in that order: what is wrong, with the file and lines, and what would put it right;
-2. the claims with no proof, one line each, those that would hurt most if they broke first;
+2. the claims with no proof, one line each, those that would hurt most if they broke first, and how many units `verify show` named as judged before;
 3. the `table` of each reply, as it is;
-4. the units now recorded as verified: the command changed their links files, which are to be committed with the rest;
+4. the units it recorded, those with `written` true: the command changed their links files, which are to be committed with the rest;
 5. what you could not tell.

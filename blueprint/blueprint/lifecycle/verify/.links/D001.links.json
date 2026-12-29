@@ -32,17 +32,17 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 155,
-      "end": 159,
+      "start": 163,
+      "end": 172,
       "name": "state_in: a unit whose every claim is proven is then verified",
-      "fingerprint": "08435a95cbb947ad"
+      "fingerprint": "b781f392778b59dc"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 107,
-      "end": 112,
+      "start": 113,
+      "end": 118,
       "name": "test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing: a unit whose every claim is proven is then verified",
       "fingerprint": "f3faf13ebe50de7e"
     }

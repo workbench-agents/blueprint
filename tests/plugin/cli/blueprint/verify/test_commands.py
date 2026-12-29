@@ -62,12 +62,18 @@ def test_schema_returns_the_form_and_what_each_word_means(cli):
     assert "seen" in reply["schema"]["$defs"]["Verification"]["properties"]
     assert list(reply["marks"]) == ["proven", "unproven", "unanchored", "broken", "not_code"]
     assert list(reply["verdicts"]) == ["broken", "wrong_link", "unproven", "verified"]
+    assert all([*reply["marks"].values(), *reply["verdicts"].values()])
 
 
 def test_show_names_the_units_that_wait_and_no_planned_stale_or_verified_one(linked, cli):
     assert show(cli)["waiting"] == {"auth": ["D001"]}
     judge(cli, judged(cli))
     assert show(cli)["waiting"] == {}
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    assert show(cli)["waiting"] == {}
+
+
+def test_an_implemented_unit_that_went_stale_does_not_wait(linked, cli):
     edit(linked, "src/login.py", "return check(user)", "return None")
     assert show(cli)["waiting"] == {}
 
@@ -129,7 +135,7 @@ def test_a_unit_with_a_claim_no_test_proves_stays_implemented(linked, cli):
     # Its test is used by the other claim, so the link is right.
     reply = judge(cli, judged(cli, PROVEN, UNPROVEN | {"claim": "never logs"}))
     [unit] = reply["units"]
-    assert (unit["verdict"], unit["state"], unit["written"], unit["idle"]) == ("unproven", "implemented", False, [])
+    assert (unit["verdict"], unit["state"], unit["written"], unit["idle"]) == ("unproven", "implemented", True, [])
     assert unit["open"] == [{"claim": "never logs", "mark": "unproven", "note": "No test logs in."}]
     assert reply["to_fix"] == []
     assert state(linked) == "implemented"
@@ -138,6 +144,122 @@ def test_a_unit_with_a_claim_no_test_proves_stays_implemented(linked, cli):
 def test_a_proof_that_catches_only_some_ways_the_claim_can_break_is_no_mistake_of_the_link(linked, cli):
     [unit] = judge(cli, judged(cli, UNPROVEN | {"proofs": PROVEN["proofs"]}))["units"]
     assert (unit["verdict"], unit["idle"], unit["state"]) == ("unproven", [], "implemented")
+
+
+def found_unproven(cli) -> None:
+    # The link of D001 is right, and two of its claims have no proof.
+    people = {"claim": "who may ask", "mark": "not_code", "note": "People."}
+    unproven = [UNPROVEN | {"claim": claim} for claim in ("never logs", "never waits")]
+    judge(cli, judged(cli, PROVEN, *unproven, people))
+
+
+KEPT = [{"claim": claim, "note": "No test logs in."} for claim in ("never logs", "never waits")]
+
+
+def kept(cli) -> list | None:
+    code, reply = cli("record", "show", "auth", "--links")
+    assert code == 0, reply
+    return reply["links"]["D001"].get("unproven")
+
+
+def test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read(linked, cli):
+    assert (show(cli)["unproven"], kept(cli)) == ({}, None)
+    found_unproven(cli)
+    listed = show(cli)
+    assert (listed["waiting"], listed["unproven"]) == ({}, {"auth": ["D001"]})
+    assert show(cli, "auth")["units"] == []
+    assert kept(cli) == KEPT
+
+
+def test_the_same_finding_again_writes_nothing_though_the_code_shifted(linked, cli):
+    found_unproven(cli)
+    before = links_file(linked, "D001").read_bytes()
+    (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
+    found_unproven(cli)
+    assert links_file(linked, "D001").read_bytes() == before
+
+
+def test_a_unit_judged_unproven_can_still_be_named_and_is_shown_without_what_was_found(linked, cli):
+    [before] = show(cli, "auth", "--unit", "D001")["units"]
+    found_unproven(cli)
+    assert show(cli, "auth", "--unit", "D001")["units"] == [before]
+
+
+def test_an_unproven_unit_whose_code_only_shifted_does_not_wait(linked, cli):
+    found_unproven(cli)
+    commit(linked, "verify")
+    (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
+    assert show(cli)["waiting"] == {}
+
+
+@pytest.mark.parametrize("change", ["code", "test", "wording", "a cited unit"])
+def test_an_unproven_unit_waits_again_once_it_is_linked_after_a_change(linked, cli, change):
+    fields = UNIT | {"statement": "As [[D002]]."}
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=fields)[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    found_unproven(cli)
+    commit(linked, "verify")
+    if change == "code":
+        edit(linked, "src/login.py", "return check(user)", "return check(user) or None")
+    elif change == "test":
+        edit(linked, "tests/test_login.py", "'ann'", "'bob'")
+    else:
+        number, new = ("D001", fields) if change == "wording" else ("D002", UNIT)
+        assert cli("unit", "revise", "auth", "--unit", number, stdin=new | {"title": "Reworded"})[0] == 0
+    # Stale: it is sync's to link again before a verifier judges it.
+    stale = show(cli)
+    assert (stale["waiting"], stale["unproven"]) == ({}, {})
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    again = show(cli)
+    assert (again["waiting"], again["unproven"], kept(cli)) == ({"auth": ["D001"]}, {}, None)
+
+
+@pytest.mark.parametrize("file", ["src/login.py", "src/signin.py"])
+def test_an_unproven_unit_waits_again_once_it_is_linked_where_its_code_went(linked, cli, file):
+    # Shifted in its file, or in another: the text is the same, and what stands around it may not be.
+    found_unproven(cli)
+    commit(linked, "verify")
+    if file == "src/login.py":
+        (linked / file).write_text("# new\n" + (linked / file).read_text())
+    else:
+        git(linked, "mv", "src/login.py", file)
+    [unit] = show(cli, "auth", "--unit", "D001")["units"]
+    start, end = unit["anchors"]["A1"]["at"].partition(":")[2].split("-")
+    link = LINK | {"anchors": [{"file": file, "start": int(start), "end": int(end)}]}
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=link)[0] == 0
+    assert (show(cli)["waiting"], kept(cli)) == ({"auth": ["D001"]}, None)
+
+
+def test_sending_the_same_link_again_keeps_what_was_found_unproven(linked, cli):
+    found_unproven(cli)
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    assert (show(cli)["waiting"], kept(cli)) == ({}, KEPT)
+
+
+@pytest.mark.parametrize(("proofs", "left"), [(LINK["proofs"], KEPT), ([], None)])
+def test_sync_keeps_what_was_found_unproven_only_for_the_same_link(linked, cli, proofs, left):
+    found_unproven(cli)
+    claim = {"claim": "login checks", "mark": "holds", "anchors": LINK["anchors"], "proofs": proofs}
+    sent = {"unit": "auth:D001", "confidence": "high", "reason": "Read.", "claims": [claim]}
+    code, reply = cli("sync", "judge", "--approved", "auth:D001", stdin={"units": [sent]})
+    assert (code, reply["units"][0]["action"]) == (0, "linked")
+    assert kept(cli) == left
+
+
+@pytest.mark.parametrize(
+    ("claim", "waits"),
+    [
+        (PROVEN, {}),
+        # The test is left unused, so the link is wrong.
+        (UNPROVEN, {"auth": ["D001"]}),
+        ({"claim": "x", "mark": "broken", "anchors": ["A1"], "note": "It returns."}, {"auth": ["D001"]}),
+    ],
+)
+def test_what_was_found_unproven_is_dropped_once_the_unit_is_judged_otherwise(linked, cli, claim, waits):
+    found_unproven(cli)
+    [unit] = judge(cli, judged(cli, claim))["units"]
+    listed = show(cli)
+    assert (unit["written"], listed["waiting"], listed["unproven"], kept(cli)) == (True, waits, {}, None)
 
 
 @pytest.mark.parametrize(
@@ -272,11 +394,11 @@ def test_the_ids_follow_the_order_of_the_places_and_a_judgement_of_another_order
     assert "is not as `verify show` gave it" in refused(cli, sent)["message"]
 
 
-def test_a_unit_that_stays_implemented_keeps_the_lines_it_was_linked_at(linked, cli):
+def test_a_unit_whose_link_is_wrong_keeps_the_lines_it_was_linked_at(linked, cli):
     # Else its baseline moves though nothing was confirmed.
     before = links_file(linked, "D001").read_bytes()
     (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
-    judge(cli, judged(cli, UNPROVEN | {"proofs": PROVEN["proofs"]}))
+    judge(cli, judged(cli, UNPROVEN))
     assert links_file(linked, "D001").read_bytes() == before
 
 

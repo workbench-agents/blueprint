@@ -1,27 +1,34 @@
 {
   "state": "implemented",
-  "wording": "84a0bd66881441ae",
+  "wording": "f34b3a24c5f4b069",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 106,
-      "end": 120,
+      "start": 105,
+      "end": 106,
+      "name": "the wording",
+      "fingerprint": "4516ca86c50dcdb3"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "start": 115,
+      "end": 134,
       "name": "what each state needs",
-      "fingerprint": "462d19d87ed5ad5c"
+      "fingerprint": "2636267ed05de352"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "start": 51,
-      "end": 64,
+      "end": 65,
       "name": "test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites",
-      "fingerprint": "885e87e57ff9d724"
+      "fingerprint": "60e678446556caf9"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 67,
-      "end": 69,
+      "start": 68,
+      "end": 70,
       "name": "test_an_implemented_unit_may_lack_a_proof_and_a_verified_one_has_one",
       "fingerprint": "561a9b63e42ccd6d"
     }
