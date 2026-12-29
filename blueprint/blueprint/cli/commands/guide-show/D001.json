@@ -1,7 +1,7 @@
 {
   "id": "D001",
   "title": "guide show returns the text of a skill",
-  "statement": "`blueprint guide show <name>` returns, as `text` in Markdown, what the skill of that name tells the agent to do: badges, records, sync or verify. The texts are files of the CLI's package.",
+  "statement": "`blueprint guide show <name>` returns, as `text` in Markdown, what the skill of that name tells the agent to do: badges, badges, badges, records, sync or verify. The texts are files of the CLI's package.",
   "why": "The CLI is what runs as the release a repository pins, so a text it holds matches its commands ([[plugin:D014]]).",
   "topic": "purpose"
 }

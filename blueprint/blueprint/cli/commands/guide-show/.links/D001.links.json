@@ -1,32 +1,32 @@
 {
   "state": "implemented",
-  "wording": "0d3181dd3dbc74a1",
+  "wording": "cea01af85f5ec917",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/commands.py",
       "start": 9,
-      "end": 13,
-      "name": "the guides there are",
-      "fingerprint": "35f795392224b4ca"
+      "end": 14,
+      "name": "the guides there are: guide show returns the text of badges, records, sync or verify, a file of the package",
+      "fingerprint": "a771add09a4e7d1e"
     },
     {
       "file": "plugin/cli/blueprint/guide/commands.py",
-      "start": 19,
-      "end": 25,
-      "name": "show",
+      "start": 20,
+      "end": 26,
+      "name": "show: guide show returns the text of badges, records, sync or verify, a file of the package",
       "fingerprint": "54c88a96ba8203f4"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
-      "start": 27,
-      "end": 30,
-      "name": "test_a_guide_is_shown_and_every_command_it_names_exists",
+      "start": 31,
+      "end": 34,
+      "name": "test_a_guide_is_shown_and_every_command_it_names_exists: guide show returns the text of badges, records, sync or verify, a file of the package",
       "fingerprint": "d2f0f951a8498575"
     }
   ],
   "references": {
-    "plugin:D014": "f290c21b13609179"
+    "plugin:D014": "45160fc581b78754"
   }
 }
