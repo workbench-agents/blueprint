@@ -21,7 +21,7 @@
       "start": 9,
       "end": 14,
       "name": "the hook tells Claude about records",
-      "fingerprint": "c70fb8f2336c3e4d"
+      "fingerprint": "cc6e1cfa905256f8"
     },
     {
       "file": "plugin/skills/init/SKILL.md",

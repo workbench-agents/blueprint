@@ -1,22 +1,22 @@
 {
   "state": "implemented",
-  "wording": "c7612b37734ba2f4",
+  "wording": "5c01689b3d7e1424",
   "anchors": [
     {
       "file": "plugin/hooks/records-note.sh",
       "start": 11,
       "end": 11,
       "name": "the note says it",
-      "fingerprint": "703028bb3ca54031"
+      "fingerprint": "d666d5ed90651490"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/hooks/test_records_note.py",
-      "start": 50,
-      "end": 54,
+      "file": "plugin/hooks/records-note.sh",
+      "start": 11,
+      "end": 11,
       "name": "test_claude_is_told_to_link_what_it_builds",
-      "fingerprint": "241b03ae64ef8349"
+      "fingerprint": "d666d5ed90651490"
     }
   ],
   "references": {

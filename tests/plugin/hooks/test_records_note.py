@@ -51,7 +51,7 @@ def test_claude_is_told_that_records_change_only_through_the_cli(tmp_path):
 def test_claude_is_told_to_link_what_it_builds(tmp_path, event):
     output = json.loads(note(repo_with_records(tmp_path), event))["hookSpecificOutput"]
     assert "link the unit to its code and tests in the same pull request" in output["additionalContext"]
-    assert "the skill blueprint:sync" in output["additionalContext"]
+    assert "start the skill blueprint:sync with the name of the unit" in output["additionalContext"]
 
 
 def test_the_note_is_given_in_a_folder_below_the_root(tmp_path):

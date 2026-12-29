@@ -1,7 +1,7 @@
 {
   "id": "D017",
   "title": "Claude is told to link the units it builds",
-  "statement": "The note of [[D004]] also tells Claude, and each subagent, to link a unit to its code and tests in the same pull request when a change builds or alters what the unit describes, and names the skill sync, which says how.",
+  "statement": "The note of [[D004]] also tells Claude, and each subagent, that when a change builds or alters what a unit describes, the unit is linked to its code and tests in the same pull request, by starting the skill sync with the unit's name.",
   "why": "Whatever workflow writes the code, the agent that wrote it knows best where a decision is carried out. A new unit left unlinked is only planned, which no check refuses. Asked for in #398; one more sentence in the note, and not a hook of its own, was delegated (U4).",
   "topic": "interface"
 }
