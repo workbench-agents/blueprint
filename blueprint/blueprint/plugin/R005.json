@@ -1,0 +1,7 @@
+{
+  "id": "R005",
+  "title": "The first edit of a file refused, to show its units before it",
+  "statement": "The hook would deny Claude's first edit of a file it had not opened with the Read tool, and give the units as the reason.",
+  "why": "It would make sure that the units come first, but breaks an edit that is fine to bring a text that then comes with the edit's result anyway. Claude can still correct the edit. Delegated (U4).",
+  "of": "D015"
+}

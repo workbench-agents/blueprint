@@ -1,0 +1,7 @@
+{
+  "id": "D045",
+  "title": "links show returns the units linked to code in one file",
+  "statement": "`links show` takes a file, by its path from the repository root, and returns each unit with an anchor in it, with its title and statement. A unit with only a proof there is left out. A file with no anchor returns none; a damaged links file fails it.",
+  "why": "The plugin shows Claude the units of a file it is about to touch ([[plugin:D015]]), and only the CLI reads the records. The why is left to `record show`, to keep the answer short. This was delegated (U4), #404.",
+  "topic": "interface"
+}

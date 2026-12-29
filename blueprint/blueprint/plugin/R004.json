@@ -1,0 +1,7 @@
+{
+  "id": "R004",
+  "title": "Every unit of the records above, or their conventions' titles, shown too",
+  "statement": "Beside the units linked to the file, the hook would show all the units of the records above, or once in a session the titles of their conventions.",
+  "why": "All of them pass what Claude Code takes from a hook for 62 of 73 files, and many conventions say nothing of the edit. The cost of leaving them out: a system's rule shows only in the files it is linked to. The user's decision, #404.",
+  "of": "D015"
+}

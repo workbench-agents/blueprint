@@ -1,8 +1,8 @@
 #!/bin/sh
 # Claude Code runs this after each git command of the agent's, a failed one too, as its commit may have landed before
 # the rest failed: its one argument names the event, PostToolUse or PostToolUseFailure, as the reply must. After a commit or a push in a repository that holds
-# Blueprint records, it runs the stale check and names the stale units to Claude; it blocks nothing. It is the one
-# hook that needs more than the shell, POSIX tools and git: the blueprint command, which runs with uv. When that
+# Blueprint records, it runs the stale check and names the stale units to Claude; it blocks nothing. It
+# needs more than the shell, POSIX tools and git: the blueprint command, which runs with uv. When that
 # gives no answer (no uv, a pinned release without the check, a damaged file in a record), it says nothing.
 # After the command, not before it: Claude reads the note with the command's result either way, and only then does
 # the check see what the whole command changed.

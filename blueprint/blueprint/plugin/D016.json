@@ -1,0 +1,7 @@
+{
+  "id": "D016",
+  "title": "A unit is shown once in a session, and again after a compaction",
+  "statement": "The hook of [[D015]] keeps the names of the units it showed in the user's cache, a file for each session and for each subagent, and leaves those out. A compaction or a clear empties the session's file. A session start deletes files over a week old.",
+  "why": "Shown twice, a unit costs context and says nothing new; but a subagent starts with an empty context, and a compaction drops what was shown. The CLI is stateless ([[cli:D007]]), so the hook remembers. Two reads at once may show a unit twice. Delegated (U4).",
+  "of": "D015"
+}

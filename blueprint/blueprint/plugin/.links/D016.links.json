@@ -1,0 +1,61 @@
+{
+  "state": "implemented",
+  "wording": "0d8384107feb8823",
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 41,
+      "end": 49,
+      "name": "registered for a session start: a compaction or a clear empties the session's file; files over a week old go",
+      "fingerprint": "c5d4c1e575f81a3c"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "start": 22,
+      "end": 26,
+      "name": "the names forgotten: a compaction or a clear empties the session's file; files over a week old go",
+      "fingerprint": "4324e7bd9e1812a8"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "start": 49,
+      "end": 52,
+      "name": "what was shown: names kept in a file for each session and each subagent, and left out",
+      "fingerprint": "ade1d9b84a4e35e0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "start": 82,
+      "end": 89,
+      "name": "test_a_unit_is_shown_once_in_a_session_whatever_file_brings_it: names kept in a file for each session and each subagent, and left out",
+      "fingerprint": "6c69ed1efe2fc91e"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "start": 92,
+      "end": 98,
+      "name": "test_another_session_and_each_subagent_are_shown_it_again: names kept in a file for each session and each subagent, and left out",
+      "fingerprint": "0767de979540094b"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "start": 101,
+      "end": 109,
+      "name": "test_after_a_compaction_the_session_is_shown_it_again_and_its_subagents_are_not: a compaction or a clear empties the session's file; files over a week old go",
+      "fingerprint": "fe305e648432e966"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "start": 112,
+      "end": 119,
+      "name": "test_a_session_start_drops_what_sessions_of_over_a_week_ago_were_shown: a compaction or a clear empties the session's file; files over a week old go",
+      "fingerprint": "1d542fa25ce2663b"
+    }
+  ],
+  "references": {
+    "cli:D007": "3d3d8377349dcc2b",
+    "plugin:D015": "cbe81cb8714c9fc8"
+  }
+}

@@ -597,3 +597,36 @@ def test_a_cited_unit_revised_but_not_committed_is_named_by_its_file(linked, cli
     commit(linked, "cite D002")
     revised(linked, "D002")
     assert stale(cli)["auth:D001"]["uncommitted"] == ["blueprint/auth/D002.json"]
+
+
+def test_show_returns_the_units_linked_to_code_in_the_file_with_title_and_statement(linked, cli):
+    code, reply = cli("links", "show", "src/login.py")
+    assert (code, reply["status"], reply["file"]) == (0, "ok", "src/login.py")
+    assert reply["units"] == [{"unit": "auth:D001", "title": UNIT["title"], "statement": UNIT["statement"]}]
+
+
+@pytest.mark.parametrize("file", ["tests/test_login.py", "src/new.py"])
+def test_show_finds_no_unit_for_a_file_that_holds_only_its_tests_or_that_none_names(linked, cli, file):
+    code, reply = cli("links", "show", file)
+    assert (code, reply["units"]) == (0, [])
+
+
+@pytest.mark.parametrize("file", ["/src/login.py", "./src/login.py", "src/../src/login.py", "src//login.py", ""])
+def test_show_refuses_a_path_a_links_file_would_not_hold(linked, cli, file):
+    code, reply = cli("links", "show", file)
+    assert (code, reply["error"]) == (1, "invalid_input")
+
+
+@pytest.mark.parametrize("args", [[], ["src/login.py", "src/other.py"]])
+def test_show_takes_exactly_one_file(linked, cli, args):
+    code, reply = cli("links", "show", *args)
+    assert (code, reply["error"]) == (1, "invalid_input")
+
+
+def test_show_stops_at_a_damaged_links_file_and_at_a_damaged_unit_of_the_file(linked, cli):
+    unit_file(linked, "D002").write_text("{}")
+    assert cli("links", "show", "src/login.py")[0] == 0
+    unit_file(linked, "D001").write_text("{}")
+    refused_as_damaged(cli("links", "show", "src/login.py"), "blueprint/auth/D001.json")
+    write_links(linked, "D001", "{}")
+    refused_as_damaged(cli("links", "show", "src/login.py"), "blueprint/auth/.links/D001.links.json")
