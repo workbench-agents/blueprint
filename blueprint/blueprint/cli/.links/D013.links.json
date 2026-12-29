@@ -27,7 +27,7 @@
       "file": "plugin/cli/blueprint/unit/model.py",
       "start": 37,
       "end": 39,
-      "name": "TRIMMED, Title, Statement, Why: The edges of a unit's title, statement and why and of a record's name are trimmed before counting, comparing and storing",
+      "name": "Title, Statement, Why: The edges of a unit's title, statement and why and of a record's name are trimmed before counting, comparing and storing",
       "fingerprint": "f7a1cbfd371dc89b"
     },
     {

@@ -15,6 +15,13 @@
       "end": 43,
       "name": "file_errors_refused",
       "fingerprint": "251eba0e46c2caab"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/stored.py",
+      "start": 38,
+      "end": 44,
+      "name": "read",
+      "fingerprint": "1f9f4b6131549c5f"
     }
   ],
   "proofs": [
