@@ -44,11 +44,11 @@ Did what you read break a unit you were not asked about, or settle something in 
 
 Do this once the units are linked, for a pull request; for older code, only when the user asks. `blueprint coverage gaps --since <the branch it merges into>`, such as `origin/main`, lists the stretches the change added or edited that no unit is linked to; without `--since`, all there are. When it answers `not_allowed_now`, the repository has not said which files are its code: skip this part and say so in the report.
 
-Read each stretch with the code around it, and give it one of three answers:
+Imports, signatures and closing brackets need only a glance. Read each other stretch with the code around it, which may hold the decision though a unit is linked to it, and give it one of three answers. A long stretch can hold several things, each with its own answer.
 
-1. **A unit already describes it.** Search the records for it, `blueprint record show <record> --format text`, those of the parts it belongs to and the ones above. Judge that unit as in 2, with the old places that still hold and this one, and send it.
-2. **It is a decision no unit holds.** Someone chose this among ways that would also have worked, and changing it would matter to whoever uses or builds on it: what is refused, what is kept and where, a limit, an order, a default. Propose a unit to the user: its record, its kind, title, statement and why, and the lines. When nothing says why it was done so, ask; don't make up a reason. Write it only once they agree, with `blueprint unit create`, then link it.
-3. **Nothing was decided there.** An import, a helper, the plain way to do what a unit says. Most stretches are this. Count them in the report and leave them; never link them to raise the number.
+1. **A unit already describes it.** `blueprint links show <file>` gives the units linked to the file; then look in the records of the parts it belongs to and of those above, `blueprint record show <record> --format text`. When the unit's link misses the lines that carry one of its claims, judge the unit as in 2 and send it with them. When its link is whole without these lines, leave them.
+2. **It is a decision no unit holds.** Someone chose this among ways that would also have worked, and changing it would matter to whoever uses or builds on it: what is refused, what is kept and where, a limit, an order, a default. Propose a unit to the user: its record, its kind, title, statement and why, and the lines. When a unit says almost this, propose new wording for that one instead. When it goes against a unit, say so. The reason is in a comment, the commit message or the issue; when none gives it, ask, and don't make one up. Write it only once they agree, with `blueprint unit create`, then link it.
+3. **Nothing was decided there.** An import, a helper, the plain way to do what a unit says. Most stretches are this. Count the stretches that hold nothing else in the report and leave them; never link them to raise the number.
 
 ## 5. Report
 
