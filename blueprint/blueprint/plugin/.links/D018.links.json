@@ -4,29 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/badges.md",
-      "start": 15,
-      "end": 15,
+      "start": 17,
+      "end": 17,
       "name": "name the code: which files are the code, the workflow, and a line of their own in the README",
       "fingerprint": "0484f89f94e089a0"
     },
     {
       "file": "plugin/cli/blueprint/guide/badges.md",
-      "start": 27,
-      "end": 29,
-      "name": "set up or brought up to date: the skill badges sets the badges up with the user, or brings them up to date",
-      "fingerprint": "6ba976ab42b3881d"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/badges.md",
       "start": 29,
-      "end": 29,
-      "name": "write the workflow: which files are the code, the workflow, and a line of their own in the README",
-      "fingerprint": "8c5335915c2dc3a3"
+      "end": 31,
+      "name": "set up or brought up to date: the skill badges sets the badges up with the user, or brings them up to date",
+      "fingerprint": "b983b7b60923433d"
     },
     {
       "file": "plugin/cli/blueprint/guide/badges.md",
-      "start": 34,
-      "end": 34,
+      "start": 31,
+      "end": 31,
+      "name": "write the workflow: which files are the code, the workflow, and a line of their own in the README",
+      "fingerprint": "f77ada71440f94ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/badges.md",
+      "start": 36,
+      "end": 36,
       "name": "the line in the README: which files are the code, the workflow, and a line of their own in the README",
       "fingerprint": "51031aefd7ace6f7"
     },
@@ -35,7 +35,7 @@
       "start": 60,
       "end": 60,
       "name": "the note offers it: init and the note of a newer release offer it",
-      "fingerprint": "a88326fce296e2b8"
+      "fingerprint": "25e865270e57f59b"
     },
     {
       "file": "plugin/skills/badges/SKILL.md",

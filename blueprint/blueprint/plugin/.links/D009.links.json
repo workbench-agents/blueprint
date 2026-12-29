@@ -14,7 +14,7 @@
       "start": 1,
       "end": 63,
       "name": "release-note.sh: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
-      "fingerprint": "3d86fb2489cb7733"
+      "fingerprint": "9de23921f72b2396"
     },
     {
       "file": "plugin/lib/common.sh",
