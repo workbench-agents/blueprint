@@ -477,3 +477,10 @@ def test_every_fault_the_write_refuses_is_a_reference_issue(repo, auth, cli, fie
     issues = [issue for issue in validated(cli, "auth")["issues"] if issue["kind"] == "reference"]
     assert len(issues) == 1
     assert problem in issues[0]["problem"]
+
+
+def test_a_fault_of_a_links_file_that_no_command_can_repair_is_left_to_the_user(repo, auth, cli):
+    write_links(repo, "D002", json.dumps({"state": "planned"}))
+    (repo / "blueprint" / "auth" / ".links" / "notes.txt").write_text("x")
+    fixes = [issue["fix"] for issue in issues(cli) if issue["kind"] == "links"]
+    assert [fix.partition(" to ")[0] for fix in fixes] == ["Tell the user", "Tell the user"]

@@ -10,6 +10,20 @@
       "fingerprint": "87fbaf82a648f220"
     },
     {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "start": 37,
+      "end": 37,
+      "name": "Both ends included, from the root",
+      "fingerprint": "c2cc9c91349702e9"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "start": 72,
+      "end": 72,
+      "name": "Both ends included, from the root",
+      "fingerprint": "221997601b697968"
+    },
+    {
       "file": "plugin/cli/blueprint/links/model.py",
       "start": 27,
       "end": 57,
@@ -20,24 +34,52 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 53,
-      "end": 55,
+      "start": 13,
+      "end": 16,
+      "name": "Lines count from 1",
+      "fingerprint": "4a8e7c2d15e5a969"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_model.py",
+      "start": 42,
+      "end": 44,
       "name": "test_a_path_runs_from_the_repository_root",
       "fingerprint": "9b1175143cd819e1"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 58,
-      "end": 61,
+      "start": 47,
+      "end": 50,
       "name": "test_a_path_that_does_not_run_from_the_root_with_slashes_is_refused",
       "fingerprint": "4f6200c1d607ad5d"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1082,
-      "end": 1089,
+      "start": 799,
+      "end": 844,
+      "name": "Both ends included",
+      "fingerprint": "63b119c6cf1b2332"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1028,
+      "end": 1032,
+      "name": "Its path runs from the root",
+      "fingerprint": "239f5e5637cf6f72"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1035,
+      "end": 1042,
       "name": "test_lines_are_counted_as_git_counts_them_so_a_lone_cr_ends_no_line",
       "fingerprint": "9e0f090eb4825bef"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1102,
+      "end": 1120,
+      "name": "Lines count from 1",
+      "fingerprint": "bac179f47605ce68"
     }
   ],
   "references": {}

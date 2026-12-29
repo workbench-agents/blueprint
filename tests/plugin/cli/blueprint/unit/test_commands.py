@@ -1017,6 +1017,21 @@ def test_a_final_newline_added_or_dropped_gives_another_fingerprint(code, cli):
     assert reply["links"]["anchors"][0]["fingerprint"] != first
 
 
+def test_a_cr_with_no_lf_after_it_counts_in_the_fingerprint(code, cli):
+    (code / "src" / "login.py").write_bytes(b"a = 1\rb = 2\r")
+    commit_all(code)
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": [lines(1, 1)]})
+    assert code_ == 0, reply
+    assert reply["links"]["anchors"][0]["fingerprint"] == fingerprint("a = 1\rb = 2\r")
+
+
+def test_a_place_runs_from_the_root_wherever_the_command_is_run(code, cli, monkeypatch):
+    monkeypatch.chdir(code / "src")
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)
+    assert code_ == 0, reply
+    assert reply["links"]["anchors"][0]["file"] == "src/login.py"
+
+
 def test_lines_are_counted_as_git_counts_them_so_a_lone_cr_ends_no_line(code, cli):
     (code / "src" / "login.py").write_bytes(b"a = 1\rb = 2\r")
     commit_all(code)
@@ -1034,6 +1049,10 @@ def test_lines_that_stand_twice_in_their_file_are_refused_until_widened(code, cl
     code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=once)
     assert code_ == 1
     assert "src/login.py lines 2 to 2 also stand at lines 11 to 11" in reply["message"]
+    copy = {"anchors": [{"file": "src/login.py", "start": 11, "end": 11}]}
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=copy)
+    assert code_ == 1
+    assert "src/login.py lines 11 to 11 also stand at lines 2 to 2" in reply["message"]
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)[0] == 0
 
 
@@ -1091,6 +1110,7 @@ def test_a_tracked_file_deleted_from_the_working_tree_is_refused(code, cli):
         ({"anchors": [{"file": "src/login.py", "start": 2, "end": 1}]}, "end comes before start"),
         ({"anchors": [{"file": "a.py", "start": 1, "end": 1, "fingerprint": "0123456789abcdef"}]}, "fingerprint"),
         ({"anchors": [{"file": "a.py", "start": 1, "end": 1}] * 2}, "a.py lines 1 to 1 are given twice"),
+        (ANCHORED | {"proofs": [{"file": "b.py", "start": 1, "end": 1}] * 2}, "b.py lines 1 to 1 are given twice"),
     ],
 )
 def test_links_that_do_not_fit_the_schema_are_refused(code, cli, sent, problem):
@@ -1143,6 +1163,15 @@ def test_a_damaged_cited_unit_is_repaired_first(code, cli):
     assert "auth:D001: its file is damaged" in reply["message"]
     assert "`blueprint record validate auth`" in reply["hint"]
     assert "unit link" not in reply["hint"].removesuffix(" Then link it again.")
+
+
+def test_each_cited_unit_that_cannot_be_read_gets_the_fix_for_its_own_cause(billing, code, cli):
+    cites(code, "D002", "[[D009]]", "[[billing:D001]]")
+    (billing / "D001.json").write_text("{")
+    code_, reply = cli("unit", "link", "auth", "--unit", "D002", stdin=ANCHORED)
+    assert (code_, reply["error"]) == (1, "not_allowed_now"), reply
+    assert "`blueprint unit revise auth --unit D002`" in reply["hint"]
+    assert "`blueprint record validate billing`" in reply["hint"]
 
 
 @pytest.mark.parametrize(
@@ -1223,7 +1252,7 @@ def test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_it
     [issue] = [issue for issue in validated["issues"] if issue["kind"] == "links"]
     assert (issue["damaged"], issue["content"]) == (True, {"state": "verified"})
     assert issue["fix"].startswith("`blueprint unit link auth --unit D001` writes it anew when the unit has code")
-    assert "tell the user to remove .links/D001.links.json" in issue["fix"]
+    assert "With no code yet, it needs no links file: tell the user to remove .links/D001.links.json" in issue["fix"]
 
 
 def test_link_holds_the_records_lock(code, cli, monkeypatch):

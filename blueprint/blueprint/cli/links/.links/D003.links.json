@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "e9f655d3071acc93",
   "anchors": [
     {
@@ -13,8 +13,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 31,
-      "end": 34,
+      "start": 13,
+      "end": 16,
       "name": "test_a_place_ends_at_or_after_its_start",
       "fingerprint": "4a8e7c2d15e5a969"
     }

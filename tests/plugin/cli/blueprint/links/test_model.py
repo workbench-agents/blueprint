@@ -32,6 +32,13 @@ def test_places_and_references_are_written_sorted_and_keys_in_a_fixed_order():
     assert list(stored["references"]) == ["auth:D003", "zeta:D001"]
 
 
+def test_proofs_are_written_sorted_as_anchors_are():
+    proofs = [place("b.py", 1, 4), place("a.py", 9, 12), place("a.py", 2, 5)]
+    links = LinksFile.model_validate(linked("implemented") | {"proofs": [proof.model_dump() for proof in proofs]})
+    stored: dict = links.stored()
+    assert [(found["file"], found["start"]) for found in stored["proofs"]] == [("a.py", 2), ("a.py", 9), ("b.py", 1)]
+
+
 @pytest.mark.parametrize("file", ["a.py", "src/a.py", ".github/workflows/x.yml"])
 def test_a_path_runs_from_the_repository_root(file):
     assert place(file, 1, 1).file == file

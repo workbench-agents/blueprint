@@ -27,8 +27,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 60,
-      "end": 66,
+      "start": 61,
+      "end": 67,
       "name": "verify schema returns the schema of what verify judge takes; and the closed lists of marks and verdicts, each word with what it means",
       "fingerprint": "9f5301b0e3a8302c"
     }
@@ -38,8 +38,12 @@
   },
   "unproven": [
     {
+      "claim": "verify schema returns the schema of what verify judge takes",
+      "note": "model.py:55, 63, 75: drop json_schema_extra: the schema no longer tells the limits judge refuses by, and all stays green. sync's schema test checks maxLength 160; no test does for verify."
+    },
+    {
       "claim": "Each word comes with what it means",
-      "note": "P1 asks only that each text is not empty. DescribedEnum.table() returning the word itself, or the meanings of two marks swapped, passes every test; shared/test_described.py tests about and described(), not table()."
+      "note": "model.py:33-34: swap UNLINKED_ABOUT and UNPROVEN_ABOUT, or any two meanings: P1 asserts only that each is not empty. No test ties a mark or verdict to its meaning."
     }
   ]
 }

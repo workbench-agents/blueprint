@@ -20,50 +20,50 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 56,
-      "end": 72,
+      "start": 57,
+      "end": 73,
       "name": "An anchor changed",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 81,
-      "end": 83,
+      "start": 82,
+      "end": 84,
       "name": "a proof changed",
       "fingerprint": "964b13c5e39158fb"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 120,
-      "end": 123,
+      "start": 121,
+      "end": 124,
       "name": "a proof was lost",
       "fingerprint": "6552e26627797d47"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 133,
-      "end": 140,
+      "start": 134,
+      "end": 141,
       "name": "the unit was revised",
       "fingerprint": "4d8113df1eb8d209"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 160,
-      "end": 169,
+      "start": 170,
+      "end": 179,
       "name": "a cited unit was revised",
       "fingerprint": "046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 209,
-      "end": 213,
+      "start": 251,
+      "end": 255,
       "name": "The list is closed",
       "fingerprint": "f750af232318fb5c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 431,
-      "end": 437,
+      "start": 499,
+      "end": 505,
       "name": "an anchor was lost",
       "fingerprint": "b235cdd5c5145cbc"
     }
@@ -71,8 +71,8 @@
   "references": {},
   "unproven": [
     {
-      "claim": "Every reason that applies is given, when there are several",
-      "note": "Every test has one reason. With `elif cited` in place of `if cited` (stale.py:161), a unit reworded with its cited unit loses a reason and no test fails. test_a_stale_unit_has_its_impact_with_why_it_is_high (links/test_commands.py) catches a proof's reason lost behind an anchor's."
+      "claim": "Gives every reason that holds when several hold at once",
+      "note": "No test asserts two reasons. stale.py:164 cut to the last reason, or :161 `if cited and not reasons`, leaves all green. Only the first kept is caught by test_a_stale_unit_has_its_impact_with_why_it_is_high (links/test_commands.py), not linked."
     }
   ]
 }
