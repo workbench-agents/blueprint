@@ -7,21 +7,21 @@
       "start": 7,
       "end": 9,
       "name": "records: run the command and do what its text says; an older release is told",
-      "fingerprint": "ec3be2cde1453647"
+      "fingerprint": "c63391a15791a854"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
       "start": 7,
       "end": 9,
       "name": "sync: the same",
-      "fingerprint": "8c344d60c98bd761"
+      "fingerprint": "b81d5d1c7418070b"
     },
     {
       "file": "plugin/skills/verify/SKILL.md",
       "start": 11,
       "end": 13,
       "name": "verify: the same",
-      "fingerprint": "cfbb511da7cce400"
+      "fingerprint": "94040b47dc7662ab"
     }
   ],
   "proofs": [

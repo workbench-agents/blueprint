@@ -2,6 +2,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from tests.plugin.skills.support import commands_named
+
 PLUGIN = Path(__file__).parents[3] / "plugin"
 HOOK = PLUGIN / "hooks" / "records-note.sh"
 # The hook needs nothing beyond the system's own tools: no uv, no Python.
@@ -39,6 +41,8 @@ def test_claude_is_told_that_records_change_only_through_the_cli(tmp_path):
     assert output["hookEventName"] == "SessionStart"
     assert "change only through the blueprint command" in output["additionalContext"]
     assert "blueprint:records" in output["additionalContext"]
+    # The commands are the pinned release's, which the note is not.
+    assert commands_named(output["additionalContext"].replace("blueprint command", "")) == set()
 
 
 def test_the_note_is_given_in_a_folder_below_the_root(tmp_path):

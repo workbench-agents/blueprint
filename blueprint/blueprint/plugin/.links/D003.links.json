@@ -48,15 +48,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
-      "start": 21,
-      "end": 24,
+      "start": 27,
+      "end": 30,
       "name": "every command it names exists",
-      "fingerprint": "77c098dcdc15e115"
+      "fingerprint": "d2f0f951a8498575"
     },
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
-      "start": 38,
-      "end": 40,
+      "start": 44,
+      "end": 46,
       "name": "every command that changes a record is in it",
       "fingerprint": "1d6d454b018cb38c"
     },

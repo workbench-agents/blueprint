@@ -1,11 +1,17 @@
+from pathlib import Path
+
 import pytest
 
 from blueprint.cli.index import COMMANDS
+from blueprint.guide import commands
 from blueprint.guide.commands import Guide
 from blueprint.links.impact import HighImpact
 from blueprint.sync import model as sync
 from blueprint.verify import model as verify
 from tests.plugin.skills.support import commands_named
+
+
+GUIDES = Path(commands.__file__).parent
 
 
 @pytest.fixture
@@ -20,7 +26,7 @@ def text(cli):
 
 @pytest.mark.parametrize("name", Guide)
 def test_a_guide_is_shown_and_every_command_it_names_exists(text, name):
-    assert text(name).startswith("# ")
+    assert text(name) == (GUIDES / f"{name}.md").read_text(encoding="utf-8")
     assert commands_named(text(name)) <= set(COMMANDS)
 
 
