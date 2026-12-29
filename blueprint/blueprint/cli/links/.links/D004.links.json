@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 129,
       "end": 164,
-      "name": "checked",
+      "name": "Stale when an anchor or a proof changed or was lost; its wording differs from the one its links file keeps; or the wording of a unit it cites does; With none of these it is not stale; The stale check computes it and never stores it",
       "fingerprint": "a75efa2935ff78d3"
     }
   ],
@@ -15,50 +15,57 @@
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 56,
       "end": 72,
-      "name": "test_an_edited_anchor_makes_its_unit_stale",
+      "name": "Stale when an anchor or a proof changed or was lost",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 75,
       "end": 78,
-      "name": "never stored",
+      "name": "The stale check computes it and never stores it",
       "fingerprint": "d390771eb9d3521d"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 86,
       "end": 91,
-      "name": "a place that only moved makes no unit stale",
+      "name": "With none of these it is not stale",
       "fingerprint": "c64b4aabb9a357de"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 120,
       "end": 123,
-      "name": "test_a_deleted_test_loses_the_proof",
+      "name": "Stale when an anchor or a proof changed or was lost",
       "fingerprint": "6552e26627797d47"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 133,
       "end": 140,
-      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time",
+      "name": "its wording differs from the one its links file keeps",
       "fingerprint": "4d8113df1eb8d209"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 143,
       "end": 146,
-      "name": "a new why makes no unit stale",
+      "name": "With none of these it is not stale",
       "fingerprint": "a0ab18a900abe992"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "start": 160,
       "end": 169,
-      "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
+      "name": "or the wording of a unit it cites does",
       "fingerprint": "046729cf60aa6e49"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 304,
+      "end": 307,
+      "name": "With none of these it is not stale",
+      "fingerprint": "7dc2b508edc149a2"
     }
   ],
   "references": {}

@@ -172,6 +172,17 @@ def test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_rea
     assert kept(cli) == KEPT
 
 
+def test_every_unit_of_a_record_is_named_and_shown_when_several_wait_or_were_judged_unproven(linked, cli):
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
+    both = ["D001", "D002"]
+    assert show(cli)["waiting"] == {"auth": both}
+    assert [unit["unit"] for unit in show(cli, "auth")["units"]] == ["auth:D001", "auth:D002"]
+    partial = UNPROVEN | {"proofs": PROVEN["proofs"]}
+    judge(cli, *(judged(cli, partial, unit=unit) for unit in both))
+    listed = show(cli)
+    assert (listed["waiting"], listed["unproven"]) == ({}, {"auth": both})
+
+
 def test_the_same_finding_again_writes_nothing_though_the_code_shifted(linked, cli):
     found_unproven(cli)
     before = links_file(linked, "D001").read_bytes()

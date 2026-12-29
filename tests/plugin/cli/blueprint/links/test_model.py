@@ -65,6 +65,11 @@ def test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cite
         LinksFile.model_validate(fields)
 
 
+def test_a_links_file_holds_nothing_else():
+    with pytest.raises(ValidationError, match="Extra inputs"):
+        LinksFile.model_validate(linked("implemented", checked="2026-12-29"))
+
+
 def test_an_implemented_unit_may_lack_a_proof_and_a_verified_one_has_one():
     assert LinksFile.model_validate(linked("implemented", proofs=[])).state is UnitState.IMPLEMENTED
     assert LinksFile.model_validate(linked("verified", references={"auth:D003": FINGERPRINT})).proofs
