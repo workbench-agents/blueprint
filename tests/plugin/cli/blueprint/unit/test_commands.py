@@ -650,6 +650,17 @@ def test_remove_refuses_a_links_file_git_does_not_hold(three, repo, cli):
     assert "D002.links.json" in reply["message"]
 
 
+def test_remove_refuses_a_file_git_ignores(three, repo, cli):
+    (repo / ".gitignore").write_text(".links/\n")
+    commit_all(repo)
+    write_links(repo, "D002", json.dumps(LINKED_LINKS))
+    code, reply = cli("unit", "remove", "auth", "--unit", "D002")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "D002.links.json" in reply["message"]
+    assert "stops ignoring it" in reply["hint"]
+    assert links_file(repo, "D002").is_file()
+
+
 def test_one_missing_unit_removes_none(three, cli):
     code, reply = cli("unit", "remove", "auth", "--unit", "R001", "--unit", "D009")
     assert code == 1

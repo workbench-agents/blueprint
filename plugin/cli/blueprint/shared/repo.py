@@ -90,12 +90,20 @@ def git(root: Path, *args: str, failed: str = "", allowed: Collection[int] = (0,
     return result.stdout
 
 
+# The hint of a removal refused for what git does not hold.
+COMMIT_FIRST = (
+    "Commit them first, so that git keeps what the removal deletes, then remove again. git cannot take one it ignores: "
+    "tell the user, who moves it elsewhere or stops ignoring it."
+)
+
+
 def uncommitted(root: Path, paths: list[Path]) -> list[str]:
-    # What git does not hold in the files and folders: changed, staged or untracked files, by path from the root. A file
-    # only deleted is not one of them, as git holds what it was.
+    # What git does not hold in the files and folders, by path from the root: changed, staged, untracked and ignored
+    # files. Two do not count: a file only deleted, as git holds what it was, and an ignored .DS_Store, which macOS
+    # leaves in any folder.
     named = [str(path) for path in paths]
     failed = f"git could not tell what is committed in {', '.join(named)}"
-    answer = git(root, "status", "--porcelain", "-z", "--untracked-files=all", "--", *named, failed=failed)
+    answer = git(root, "status", "--porcelain", "-z", "--untracked-files=all", "--ignored", "--", *named, failed=failed)
     # Each entry is two status letters, a space and the path; a rename carries its old path as the next entry.
     entries = answer.decode(errors="replace").split("\0")
     found: list[str] = []
@@ -104,7 +112,8 @@ def uncommitted(root: Path, paths: list[Path]) -> list[str]:
         if skip or not entry:
             skip = False
             continue
-        if set(entry[:2]) - {"D", " "}:
+        left_by_the_system = entry[:2] == "!!" and Path(entry[3:]).name == ".DS_Store"
+        if set(entry[:2]) - {"D", " "} and not left_by_the_system:
             found.append(entry[3:])
         skip = entry[0] in "RC"
     return found

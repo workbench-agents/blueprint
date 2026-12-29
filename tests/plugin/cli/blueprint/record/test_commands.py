@@ -470,6 +470,28 @@ def test_remove_outside_a_working_git_repository_is_refused(repo, cli):
     assert (repo / "blueprint" / "blueprint" / "auth").is_dir()
 
 
+def test_remove_refuses_a_record_that_holds_a_file_git_ignores(two_records, repo, cli):
+    # git cannot bring such a file back. Only the .DS_Store macOS leaves does not count.
+    (repo / ".gitignore").write_text(".notes\nscratch/\n.DS_Store\n")
+    commit_all(repo)
+    folder = two_records / "auth"
+    (folder / ".DS_Store").write_text("")
+    (folder / ".notes").write_text("mine")
+    (folder / "scratch").mkdir()
+    (folder / "scratch" / "draft.md").write_text("mine")
+    code, reply = cli("record", "remove", "auth")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "auth/.notes" in reply["message"]
+    assert "auth/scratch/draft.md" in reply["message"]
+    assert ".DS_Store" not in reply["message"]
+    assert "moves it elsewhere" in reply["hint"]
+    assert (folder / ".notes").read_text() == "mine"
+
+    (folder / ".notes").unlink()
+    (folder / "scratch" / "draft.md").unlink()
+    assert cli("record", "remove", "auth")[0] == 0
+
+
 def test_remove_waits_for_the_records_lock(two_records, cli, monkeypatch):
     held = []
     monkeypatch.setattr("blueprint.shared.repo.discard", lambda paths: held.append(lock_is_held(paths[0])))
