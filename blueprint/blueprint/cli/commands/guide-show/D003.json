@@ -2,7 +2,7 @@
   "id": "D003",
   "title": "The text comes whole in one field",
   "statement": "The reply holds the whole text in `text`, as Markdown, and nothing else of its own.",
-  "why": "The skill has the agent read one field and follow it; every reply is one JSON object ([[cli:D011]]).",
+  "why": "The skill has the agent read one field and follow it.",
   "topic": "interface",
   "section": "output"
 }

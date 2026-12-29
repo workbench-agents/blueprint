@@ -1,0 +1,23 @@
+{
+  "state": "implemented",
+  "wording": "24538527a151aa86",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/commands.py",
+      "start": 21,
+      "end": 24,
+      "name": "refused, with the guides there are",
+      "fingerprint": "cb134a04ab049f15"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "start": 27,
+      "end": 31,
+      "name": "test_a_name_that_is_no_guide_is_refused",
+      "fingerprint": "6079c6fee094299d"
+    }
+  ],
+  "references": {}
+}
