@@ -15,8 +15,8 @@ session=$(field session_id)
 case $session in '' | *[!A-Za-z0-9_-]*) exit 0 ;; esac
 agent=$(field agent_id)
 case $agent in *[!A-Za-z0-9_-]*) exit 0 ;; esac
-# The names of the units shown, a line each, in a file for each session and for each subagent, which starts with an
-# empty context.
+# What was shown, in a file for each session and for each subagent, which starts with an empty context: a line for each
+# file asked about, by its full path, and for each unit, by its name.
 shown=$(cache_dir blueprint)/shown
 
 if [ "${1:-PreToolUse}" = SessionStart ]; then
@@ -32,21 +32,27 @@ file=$(field file_path | sed 's/\\\(["\\/]\)/\1/g')
 CDPATH= cd -- "$(dirname -- "$file")" 2>/dev/null && root=$(repo_root) || exit 0
 path=$(pwd -P)/$(basename -- "$file")
 path=${path#"$root"/}
+folder=$shown
+shown=$shown/$session.$agent
+! grep -qxF -- "$root/$path" "$shown" 2>/dev/null || exit 0
 
-# Most files have no unit, and the command takes a third of a second: it runs only when a links file names this one.
-# A path that is not ASCII is escaped there, and not found.
-[ -n "$(find "$root/blueprint" -path '*/.links/*' -type f -exec grep -lF "\"file\": \"$(json "$path")\"" {} + 2>/dev/null | head -n 1)" ] || exit 0
+# Most files have no unit, and the command takes half a second: it runs only when a links file names this one. A path
+# that is not plain ASCII is written escaped there, so the command is asked.
+[ -n "$(printf '%s' "$path" | LC_ALL=C tr -d ' -~')" ] || [ -n "$(find "$root/blueprint" -path '*/.links/*' -type f -exec grep -lF "\"file\": \"$(json "$path")\"" {} + 2>/dev/null | head -n 1)" ] || exit 0
+
+reply=$(cd "$root" && "$(dirname -- "$0")/../bin/blueprint" links show "$path" 2>/dev/null </dev/null)
+case $reply in '{"status": "ok"'*) ;; *) exit 0 ;; esac
+mkdir -p "$folder" 2>/dev/null
+{ printf '%s\n' "$root/$path" >>"$shown"; } 2>/dev/null
 
 # Each unit of the reply on a line: its name, its title and its statement, a tab between them. The texts are still
 # escaped, as they go into the hook's own JSON.
 text='"(([^"\\]|\\.)*)"'
-units=$(cd "$root" && "$(dirname -- "$0")/../bin/blueprint" links show "$path" 2>/dev/null </dev/null |
+units=$(printf '%s\n' "$reply" |
   grep -oE "\{\"unit\": $text, \"title\": $text, \"statement\": $text\}" |
   sed -E "s/^\{\"unit\": $text, \"title\": $text, \"statement\": $text\}\$/\1	\3	\5/")
 [ -n "$units" ] || exit 0
 
-mkdir -p "$shown" 2>/dev/null
-shown=$shown/$session.$agent
 [ ! -f "$shown" ] || units=$(printf '%s\n' "$units" | awk 'new { if (!($1 in had)) print; next } { had[$1] }' "$shown" new=1 -)
 [ -n "$units" ] || exit 0
 { printf '%s\n' "$units" | cut -f 1 >>"$shown"; } 2>/dev/null

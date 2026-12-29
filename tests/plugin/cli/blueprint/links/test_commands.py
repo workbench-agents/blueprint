@@ -8,6 +8,7 @@ import pytest
 from tests.plugin.cli.blueprint.links.support import LINK, LOGIN, commit, edit, git, linked_repo
 from tests.plugin.cli.blueprint.support import (
     AUTH,
+    SYSTEM,
     UNIT,
     links_file,
     refused_as_damaged,
@@ -603,6 +604,25 @@ def test_show_returns_the_units_linked_to_code_in_the_file_with_title_and_statem
     code, reply = cli("links", "show", "src/login.py")
     assert (code, reply["status"], reply["file"]) == (0, "ok", "src/login.py")
     assert reply["units"] == [{"unit": "auth:D001", "title": UNIT["title"], "statement": UNIT["statement"]}]
+
+
+def test_show_returns_units_of_every_record_a_systems_too_and_of_any_anchor_and_leaves_out_the_rest(repo, cli):
+    git(repo, "init", "-q")
+    cli("tree", "init", stdin=SYSTEM)
+    cli("record", "create", "--under", "blueprint", stdin=AUTH)
+    (repo / "a.py").write_text("x = 1\n")
+    (repo / "b.py").write_text("y = 1\n")
+    git(repo, "add", "-A")
+    both = {"anchors": [{"file": file, "start": 1, "end": 1} for file in ("a.py", "b.py")]}
+    for record in ("blueprint", "auth"):
+        for unit in ("D001", "D002", "D003"):
+            code, reply = cli("unit", "create", record, "--kind", "D", stdin=UNIT | {"title": f"{record} {unit}"})
+            assert code == 0, reply
+        for unit in ("D001", "D003"):
+            assert cli("unit", "link", record, "--unit", unit, stdin=both)[0] == 0
+    code, reply = cli("links", "show", "b.py")
+    assert code == 0, reply
+    assert [unit["unit"] for unit in reply["units"]] == ["auth:D001", "auth:D003", "blueprint:D001", "blueprint:D003"]
 
 
 @pytest.mark.parametrize("file", ["tests/test_login.py", "src/new.py"])

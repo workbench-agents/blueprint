@@ -27,29 +27,36 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 602,
-      "end": 605,
+      "start": 603,
+      "end": 606,
       "name": "test_show_returns_the_units_linked_to_code_in_the_file_with_title_and_statement: returns each unit with an anchor in the file, with title and statement",
       "fingerprint": "224c205a6d440c62"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 608,
-      "end": 611,
+      "start": 609,
+      "end": 625,
+      "name": "test_show_returns_units_of_every_record_a_systems_too_and_of_any_anchor_and_leaves_out_the_rest: returns each unit with an anchor in the file, with title and statement",
+      "fingerprint": "810714f41afd78bd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 628,
+      "end": 631,
       "name": "test_show_finds_no_unit_for_a_file_that_holds_only_its_tests_or_that_none_names: a unit with only a proof, or a file with no anchor, gives none",
       "fingerprint": "98f20ea720882d89"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 614,
-      "end": 617,
+      "start": 634,
+      "end": 637,
       "name": "test_show_refuses_a_path_a_links_file_would_not_hold: takes a path from the repository root",
       "fingerprint": "4202743ae2d00948"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 626,
-      "end": 632,
+      "start": 646,
+      "end": 652,
       "name": "test_show_stops_at_a_damaged_links_file_and_at_a_damaged_unit_of_the_file: a damaged links file fails it",
       "fingerprint": "ac8b304a94a85833"
     }

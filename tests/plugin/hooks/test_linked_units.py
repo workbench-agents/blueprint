@@ -45,7 +45,7 @@ def repo(tmp_path: Path) -> Path:
 
 def run(hook: Path, tmp_path: Path, event: str, **fields: object) -> str:
     result = subprocess.run(
-        [hook, event], check=False, cwd=tmp_path, input=json.dumps({"session_id": "s-1"} | fields),
+        [hook, event], check=False, cwd=tmp_path, input=json.dumps({"session_id": "s-1"} | fields, ensure_ascii=False),
         env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)}, capture_output=True, text=True, timeout=30,
     )  # fmt: skip
     assert (result.returncode, result.stderr) == (0, "")
@@ -82,6 +82,8 @@ def test_claude_is_shown_the_units_of_the_file_it_is_about_to_touch(hook, repo, 
 def test_a_unit_is_shown_once_in_a_session_whatever_file_brings_it(hook, repo, tmp_path):
     assert note(hook, tmp_path, repo / "src" / "login.py")
     assert note(hook, tmp_path, repo / "src" / "login.py") is None
+    # Its name alone is kept, beside the file's.
+    assert shown_files(tmp_path)[0].read_text() == f"{repo.resolve()}/src/login.py\nauth:D001\n"
     answer(tmp_path, [UNIT, UNIT | {"unit": "auth:D0011"}])
     told = note(hook, tmp_path, repo / "src" / "other.py")
     assert told is not None
@@ -113,8 +115,9 @@ def test_a_session_start_drops_what_sessions_of_over_a_week_ago_were_shown(hook,
     for session in ("old", "new"):
         note(hook, tmp_path, repo / "src" / "login.py", session_id=session)
     [new, old] = shown_files(tmp_path)
-    past = time.time() - 9 * 24 * 3600
-    os.utime(old, (past, past))
+    for file, days in ((new, 6), (old, 9)):
+        past = time.time() - days * 24 * 3600
+        os.utime(file, (past, past))
     run(hook, tmp_path, "SessionStart", source="startup")
     assert shown_files(tmp_path) == [new]
 
@@ -130,6 +133,21 @@ def test_a_file_no_links_file_names_does_not_run_the_command(hook, repo, tmp_pat
 def test_without_units_in_the_answer_it_says_nothing(hook, repo, tmp_path, reply):
     (tmp_path / "reply.json").write_text(reply)
     assert note(hook, tmp_path, repo / "src" / "login.py") is None
+
+
+def test_a_file_the_command_answered_for_is_not_asked_about_again_and_one_it_did_not_is(hook, repo, tmp_path):
+    file = repo / "src" / "login.py"
+    (tmp_path / "reply.json").write_text('{"status": "failed"}')
+    assert note(hook, tmp_path, file) is None
+    answer(tmp_path, [])
+    assert note(hook, tmp_path, file) is None
+    answer(tmp_path, [UNIT])
+    assert note(hook, tmp_path, file) is None
+    assert len((tmp_path / "ran").read_text().splitlines()) == 2
+
+
+def test_a_file_whose_name_is_not_ascii_is_asked_about(hook, repo, tmp_path):
+    assert note(hook, tmp_path, repo / "src" / "é.py")
 
 
 @pytest.mark.parametrize("fields", [{"session_id": "../../x"}, {"session_id": ""}, {"agent_id": "a/b"}])
