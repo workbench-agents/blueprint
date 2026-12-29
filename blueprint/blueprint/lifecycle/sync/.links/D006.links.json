@@ -27,64 +27,64 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 93,
-      "end": 98,
+      "start": 94,
+      "end": 99,
       "name": "one never linked is linked without asking, unless the agent could not tell",
       "fingerprint": "623d76d8f8e04606"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 106,
-      "end": 112,
+      "start": 107,
+      "end": 113,
       "name": "a linked unit in step, stale or not, is linked again alone when highly sure and of low impact",
       "fingerprint": "0ff30a86ea41e26c"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 115,
-      "end": 125,
+      "start": 116,
+      "end": 126,
       "name": "it asks the user first otherwise",
       "fingerprint": "3c20d94bbc514230"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 136,
-      "end": 140,
+      "start": 137,
+      "end": 141,
       "name": "a linked unit in step, stale or not, is linked again alone when highly sure and of low impact",
       "fingerprint": "5863d6195160f586"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 143,
-      "end": 147,
+      "start": 144,
+      "end": 148,
       "name": "it asks the user first otherwise",
       "fingerprint": "7f92f2c1ce1c3aa5"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 162,
-      "end": 173,
+      "start": 163,
+      "end": 174,
       "name": "or when its code only moved",
       "fingerprint": "34a23fccd010dff8"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 176,
-      "end": 178,
+      "start": 177,
+      "end": 179,
       "name": "it asks the user first otherwise",
       "fingerprint": "23634cf07b78286a"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 181,
+      "start": 182,
       "end": 187,
       "name": "it asks the user first otherwise",
-      "fingerprint": "6dc41c7c8d24f766"
+      "fingerprint": "53cf3ba81a35c693"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 190,
-      "end": 193,
+      "start": 191,
+      "end": 194,
       "name": "it asks the user first otherwise",
       "fingerprint": "dbbeb0e7e68587c3"
     }

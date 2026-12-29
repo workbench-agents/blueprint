@@ -285,7 +285,7 @@ def test_revise_with_a_faulty_unit_file_is_written_and_answers_partial_naming_it
     add_unit(repo, "D001", title="x" * 100)
     unit_file(repo, "D002").write_text("{")
     code, reply = cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
-    # Partial on a write means written: a write that did not happen is always failed.
+    # A partial reply is not a write that failed: the hint says it was written.
     assert (code, reply["status"]) == (0, "partial")
     assert json.loads(outline_file(repo).read_text())["declared_sections"] == [RETRIES]
     assert {number: unit["repair"] for number, unit in reply["faulty"].items()} == {

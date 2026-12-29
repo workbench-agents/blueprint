@@ -30,7 +30,7 @@
       "start": 298,
       "end": 308,
       "name": "test_a_faulty_unit_file_does_not_block_a_write_and_is_named_in_its_reply",
-      "fingerprint": "4a1f5b4b595958fb"
+      "fingerprint": "c000ee65caa4c5ae"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
