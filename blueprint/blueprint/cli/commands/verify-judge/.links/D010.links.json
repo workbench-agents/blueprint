@@ -1,33 +1,33 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "8a2887fb3026d7ab",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "start": 70,
       "end": 72,
-      "name": "fits_its_mark: refuses a proven claim with no proof",
+      "name": "fits_its_mark: proven needs a proof: refuses a proven claim with no proof",
       "fingerprint": "743ec8831f6fd86f"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "start": 73,
       "end": 75,
-      "name": "fits_its_mark: refuses any other claim with no note",
+      "name": "fits_its_mark: a note: refuses any other claim with no note",
       "fingerprint": "0b7a391a3e48f6e0"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "start": 76,
       "end": 78,
-      "name": "fits_its_mark: refuses anchors for an unanchored claim",
+      "name": "fits_its_mark: no anchors: refuses anchors for an unanchored claim",
       "fingerprint": "75cb45cad3154da3"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "start": 76,
       "end": 81,
-      "name": "fits_its_mark: refuses places for a claim no code could carry",
+      "name": "fits_its_mark: no places for not_code: refuses places for a claim no code could carry",
       "fingerprint": "dbd184d13f0cfc47"
     },
     {
@@ -49,9 +49,9 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
       "start": 14,
-      "end": 34,
+      "end": 35,
       "name": "test_a_judgement_that_contradicts_itself_is_refused: refuses a proven claim with no proof; test_a_judgement_that_contradicts_itself_is_refused: refuses any other claim with no note; test_a_judgement_that_contradicts_itself_is_refused: refuses anchors for an unanchored claim; test_a_judgement_that_contradicts_itself_is_refused: refuses places for a claim no code could carry; test_a_judgement_that_contradicts_itself_is_refused: refuses a unit judged twice",
-      "fingerprint": "a6856d7baba3cf69"
+      "fingerprint": "6c0d2f53aadb6f1c"
     }
   ],
   "references": {}

@@ -1,56 +1,91 @@
 {
   "state": "implemented",
-  "wording": "25f1e6960d6e145a",
+  "wording": "563566401907e82e",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "start": 59,
+      "end": 61,
+      "name": "Report.unreadable: both refuse a unit whose file, or a cited unit's, cannot be read",
+      "fingerprint": "8ad75f88e709d4b1"
+    },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "start": 36,
       "end": 43,
       "name": "waiting: the units that wait are those implemented and not stale",
-      "fingerprint": "f802d1e985a974be"
+      "fingerprint": "922c80d45def0472"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "start": 46,
-      "end": 52,
-      "name": "why_not: verify show refuses a unit that is planned or stale; why_not: the refusal says that sync comes first",
-      "fingerprint": "455e08a36a0d3f5f"
+      "end": 55,
+      "name": "why_not: verify show refuses a unit that is not linked or is stale",
+      "fingerprint": "4fefbf8aeac8047a"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 72,
-      "end": 74,
-      "name": "show: verify show refuses a unit that is planned or stale",
-      "fingerprint": "41a40ce616652d62"
+      "start": 48,
+      "end": 50,
+      "name": "why_not: unreadable: both refuse a unit whose file, or a cited unit's, cannot be read",
+      "fingerprint": "5c378b39c150d9f5"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 105,
-      "end": 108,
-      "name": "check: verify judge refuses a unit that is planned or stale",
-      "fingerprint": "6fb623fe31723d45"
+      "start": 51,
+      "end": 54,
+      "name": "why_not: sync first: the refusal says that sync comes first",
+      "fingerprint": "742909e67706a475"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 75,
+      "end": 81,
+      "name": "show: the refusal: verify show refuses a unit that is not linked or is stale",
+      "fingerprint": "72819b5854b7c760"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 113,
+      "end": 115,
+      "name": "check: why_not: verify judge refuses a unit that is not linked or is stale",
+      "fingerprint": "82cd1a35bc4863cd"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 59,
-      "end": 64,
+      "start": 61,
+      "end": 66,
       "name": "test_show_names_the_units_that_wait_and_no_planned_stale_or_verified_one: the units that wait are those implemented and not stale",
       "fingerprint": "02cf9955108abae7"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 92,
-      "end": 97,
-      "name": "test_show_refuses_a_unit_that_is_not_linked_or_is_stale: verify show refuses a unit that is planned or stale",
+      "start": 94,
+      "end": 99,
+      "name": "test_show_refuses_a_unit_that_is_not_linked_or_is_stale: verify show refuses a unit that is not linked or is stale",
       "fingerprint": "118d43a12010107d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 204,
-      "end": 211,
-      "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: verify judge refuses a unit that is planned or stale",
+      "start": 232,
+      "end": 249,
+      "name": "test_what_was_seen_changes_with_all_that_was_shown: verify judge refuses a unit that is not linked or is stale",
+      "fingerprint": "529b0b795c7818e3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 294,
+      "end": 302,
+      "name": "test_a_unit_is_not_judged_while_its_file_or_that_of_one_it_cites_cannot_be_read: both refuse a unit whose file, or a cited unit's, cannot be read",
+      "fingerprint": "3b64e8c40e719246"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 346,
+      "end": 353,
+      "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: verify judge refuses a unit that is not linked or is stale",
       "fingerprint": "0ba93cd24471e405"
     }
   ],
