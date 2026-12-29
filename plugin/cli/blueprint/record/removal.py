@@ -83,7 +83,8 @@ def remove(root: Path, short_name: str) -> Path:
             raise RefusalError(
                 ErrorCode.NOT_ALLOWED_NOW,
                 f"The record in {folder} has files git does not hold yet: {', '.join(changed)}.",
-                "Commit them first, so that git keeps what the removal deletes, then remove the record.",
+                "Commit them first, so that git keeps what the removal deletes, then remove the record. One that git "
+                "ignores is the user's: tell them to move it elsewhere first.",
             )
         repo.discard([folder])
     return folder

@@ -91,11 +91,12 @@ def git(root: Path, *args: str, failed: str = "", allowed: Collection[int] = (0,
 
 
 def uncommitted(root: Path, paths: list[Path]) -> list[str]:
-    # What git does not hold in the files and folders: changed, staged or untracked files, by path from the root. A file
-    # only deleted is not one of them, as git holds what it was.
+    # What git does not hold in the files and folders: changed, staged, untracked or ignored files, by path from
+    # the root. A file only deleted is not one of them, as git holds what it was, nor is an ignored one whose name starts
+    # with a dot, such as the .DS_Store the system leaves.
     named = [str(path) for path in paths]
     failed = f"git could not tell what is committed in {', '.join(named)}"
-    answer = git(root, "status", "--porcelain", "-z", "--untracked-files=all", "--", *named, failed=failed)
+    answer = git(root, "status", "--porcelain", "-z", "--untracked-files=all", "--ignored", "--", *named, failed=failed)
     # Each entry is two status letters, a space and the path; a rename carries its old path as the next entry.
     entries = answer.decode(errors="replace").split("\0")
     found: list[str] = []
@@ -104,7 +105,8 @@ def uncommitted(root: Path, paths: list[Path]) -> list[str]:
         if skip or not entry:
             skip = False
             continue
-        if set(entry[:2]) - {"D", " "}:
+        left_by_the_system = entry[:2] == "!!" and Path(entry[3:]).name.startswith(".")
+        if set(entry[:2]) - {"D", " "} and not left_by_the_system:
             found.append(entry[3:])
         skip = entry[0] in "RC"
     return found

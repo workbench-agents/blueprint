@@ -12,9 +12,9 @@
     {
       "file": "plugin/cli/blueprint/record/removal.py",
       "start": 58,
-      "end": 89,
+      "end": 90,
       "name": "remove",
-      "fingerprint": "6195bc6fa08339f3"
+      "fingerprint": "dc9f1c54301f2d9a"
     }
   ],
   "proofs": [
