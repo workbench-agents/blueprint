@@ -11,17 +11,17 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 180,
-      "end": 181,
+      "start": 179,
+      "end": 180,
       "name": "create: the outline",
-      "fingerprint": "40f43cbd3cd5434e"
+      "fingerprint": "9738cb2fdc6dde89"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 216,
-      "end": 217,
+      "start": 215,
+      "end": 216,
       "name": "revise: the outline",
-      "fingerprint": "40f43cbd3cd5434e"
+      "fingerprint": "8a2364fa6245c93f"
     }
   ],
   "proofs": [
@@ -30,12 +30,12 @@
       "start": 283,
       "end": 297,
       "name": "test_revise_with_a_faulty_unit_file_is_written_and_answers_partial_naming_it",
-      "fingerprint": "611f68eb9f966d86"
+      "fingerprint": "b756939f7887c4d6"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 555,
-      "end": 571,
+      "start": 564,
+      "end": 580,
       "name": "test_a_write_while_the_outline_is_faulty_is_partial_whether_the_unit_is_placed_or_not",
       "fingerprint": "5cb8a315443f0eeb"
     }
