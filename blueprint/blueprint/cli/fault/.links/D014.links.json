@@ -1,0 +1,15 @@
+{
+  "state": "implemented",
+  "wording": "b6372927621dd4c5",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "start": 71,
+      "end": 71,
+      "name": "the records guide says it",
+      "fingerprint": "048cdef6c290113d"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

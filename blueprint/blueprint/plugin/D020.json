@@ -1,0 +1,7 @@
+{
+  "id": "D020",
+  "title": "The units shown come from the repository the file is in",
+  "statement": "The hook of [[D015]] takes the units from the git repository that holds the file, not from the one the session's folder is in. A file in no repository shows none.",
+  "why": "Agents often work in a worktree the session is not in, and it is that worktree's units its code carries out. Delegated (U4).",
+  "of": "D015"
+}
