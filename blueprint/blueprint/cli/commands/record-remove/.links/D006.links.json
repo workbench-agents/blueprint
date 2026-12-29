@@ -1,13 +1,13 @@
 {
   "state": "implemented",
-  "wording": "486eaebb412fbbcb",
+  "wording": "6f837cd07961200a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 112,
-      "end": 118,
+      "start": 113,
+      "end": 127,
       "name": "discard",
-      "fingerprint": "b136de203ee3cbfa"
+      "fingerprint": "1d9bd438df6056cc"
     }
   ],
   "proofs": [

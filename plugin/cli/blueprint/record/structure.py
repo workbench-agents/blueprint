@@ -41,7 +41,8 @@ def stray_file(entry: os.DirEntry[str]) -> Issue:
         file=entry.name,
         kind=IssueKind.STRUCTURE,
         problem=f"{entry.name} is no part of the record: {HOLDS}.",
-        fix=f"{MOVE_OUT}, or to rename it when it is one of these under a wrong name.",
+        fix=f"When it is one of these under a wrong name, such as another case, tell the user to rename it with "
+        f"`git mv`. Else: {MOVE_OUT}.",
     )
 
 

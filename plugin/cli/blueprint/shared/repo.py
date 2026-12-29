@@ -1,6 +1,7 @@
 import fcntl
 import json
 import os
+import shlex
 import shutil
 import subprocess
 from collections.abc import Collection, Generator
@@ -110,9 +111,18 @@ def uncommitted(root: Path, paths: list[Path]) -> list[str]:
 
 
 def discard(paths: list[Path]) -> None:
-    # The caller made sure that git holds every file, so one that fails halfway is put back with git.
-    for path in paths:
-        if path.is_dir():
-            shutil.rmtree(path)
-        else:
-            path.unlink()
+    # The caller made sure that git holds the files, so when a delete fails, git brings back the ones already gone.
+    try:
+        for path in paths:
+            if path.is_dir():
+                shutil.rmtree(path)
+            else:
+                path.unlink()
+    except OSError as error:
+        named = " ".join(shlex.quote(str(path)) for path in paths)
+        raise RefusalError(
+            ErrorCode.ENVIRONMENT,
+            f"The removal stopped halfway: {error.strerror}: {error.filename}. Some of the files may be gone.",
+            f"Bring them back with `git restore {named}`, tell the user what "
+            "could not be deleted, and remove again once that is fixed.",
+        ) from None

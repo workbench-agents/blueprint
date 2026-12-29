@@ -2,7 +2,8 @@ import subprocess
 
 import pytest
 
-from blueprint.shared.repo import uncommitted
+from blueprint.shared.reply import ErrorCode, RefusalError
+from blueprint.shared.repo import discard, uncommitted
 from tests.plugin.cli.blueprint.support import AUTH, commit_all, record_file
 
 
@@ -48,6 +49,21 @@ def test_a_current_folder_that_was_deleted_is_an_environment_error(tmp_path, mon
     code, reply = cli("record", "show", "auth")
     assert code == 1
     assert reply["error"] == "environment"
+
+
+def test_a_delete_that_fails_says_how_the_files_already_gone_come_back(repo):
+    folder = repo / "blueprint" / "auth"
+    folder.mkdir(parents=True)
+    (folder / "D001.json").write_text("{}")
+    commit_all(repo)
+    with pytest.raises(RefusalError, match="stopped halfway") as refused:
+        discard([folder / "D001.json", folder / "D002.json"])
+    assert not (folder / "D001.json").exists()
+    assert refused.value.code is ErrorCode.ENVIRONMENT
+    command = refused.value.hint.partition("`")[2].partition("`")[0]
+    assert command.startswith("git restore ")
+    subprocess.run(["git", "restore", str(folder / "D001.json")], cwd=repo, check=True)
+    assert (folder / "D001.json").is_file()
 
 
 def test_a_staged_rename_counts_once_by_its_new_path(repo):

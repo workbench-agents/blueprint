@@ -1,8 +1,8 @@
 {
   "id": "D006",
   "title": "A removal that fails halfway is put back with git",
-  "statement": "`record remove` and `unit remove` check everything first, then delete the files one after the other. When a delete fails, the command fails and `git restore` brings back what is gone.",
-  "why": "A removal is refused unless git holds every file ([[C002]]), so nothing can be lost. Moving the files aside and back guarded against a failure never seen; the user dropped it in #551, reversing #78.",
+  "statement": "`record remove` and `unit remove` check everything first, then delete the files one after the other. When a delete fails, the command fails, and its hint gives the `git restore` that brings back what is gone.",
+  "why": "A removal is refused while a file of it is untracked or changed ([[C002]]), so git has what was deleted. Moving the files aside and back guarded against a failure never seen; the user dropped it in #551, reversing #78.",
   "topic": "interface",
   "section": "failure"
 }
