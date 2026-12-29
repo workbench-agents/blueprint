@@ -1,19 +1,26 @@
 {
   "state": "implemented",
-  "wording": "426562cfff2502a6",
+  "wording": "6da9cbba2fd66c36",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "start": 49,
+      "end": 57,
+      "name": "badge COMMANDS: the commands built so far",
+      "fingerprint": "9d99c67d5bdcbdd9"
+    },
+    {
       "file": "plugin/cli/blueprint/cli/index.py",
-      "start": 15,
-      "end": 18,
+      "start": 16,
+      "end": 19,
       "name": "the index of commands: the commands built so far",
-      "fingerprint": "96873e5cd7227d8a"
+      "fingerprint": "5a32f81044b86b76"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
       "start": 145,
       "end": 159,
-      "name": "coverage show: the commands built so far",
+      "name": "coverage COMMANDS: the commands built so far",
       "fingerprint": "1ef52bb034999a2b"
     },
     {

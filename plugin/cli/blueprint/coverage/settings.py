@@ -20,6 +20,10 @@ class Settings(BaseModel):
     leave_out: list[GitPath] = []
 
 
+def named(path: Path) -> bool:
+    return (pin.section(path) or {}).get(pin.COVERAGE) is not None
+
+
 def read(path: Path) -> Settings:
     found = (pin.section(path) or {}).get(pin.COVERAGE)
     if found is None:

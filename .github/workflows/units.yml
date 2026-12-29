@@ -1,8 +1,7 @@
-# Blueprint's own badges, written on each commit to main to the branch badges, where the README's read them through
-# shields.io. units.json (#302, #340) holds the share of the decisions and constraints beneath the top record that are
-# implemented or verified, as the CLI computes it (blueprint:D023), rounded down so 100% means every one. spec.json
-# (#574) holds how much of the code, and of the tests, the units cover, as `coverage show` counts it (coverage-show).
-# The coverage badge, which every repo with the tests has, is tests.yml's.
+# Blueprint's own badges, drawn by `blueprint badge show` (badge-show) on each commit to main and written to the branch
+# badges, where the README's show them: units.svg, how many units are planned, implemented, verified and stale, and
+# spec.svg, how much of the code and of the tests they cover. The coverage badge, which every repo with the tests has,
+# is tests.yml's.
 name: Units
 
 on:
@@ -18,34 +17,25 @@ env:
 
 jobs:
   # Runs the CLI, and so its dependencies, with no token that can write.
-  share:
+  draw:
     runs-on: ubuntu-latest
-    continue-on-error: true  # the badge job then finds no share and leaves that badge as it is
+    continue-on-error: true  # the job write then finds no badges and leaves them as they are
     outputs:
-      implemented: ${{ steps.units.outputs.implemented }}
-      covered: ${{ steps.spec.outputs.covered }}
+      badges: ${{ steps.badges.outputs.badges }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0  # where code that moved to another file went is read from the history
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
-      - id: units
-        continue-on-error: true  # so the other number is still counted
+      - id: badges
         run: |
-          share=$(plugin/bin/blueprint record show blueprint | jq -r '.record.unit_states
-            | (.implemented + .verified) as $done | ([.[]] | add) as $all
-            | if $all == 0 then 0 else ($done * 100 / $all | floor) end')
-          echo "implemented=$share" >> "$GITHUB_OUTPUT"
-      - id: spec
-        continue-on-error: true
-        run: |
-          covered=$(plugin/bin/blueprint coverage show | jq -r '"\(.code.share)% code, \(.tests.share)% tests"')
-          echo "covered=$covered" >> "$GITHUB_OUTPUT"
+          reply=$(plugin/bin/blueprint badge show) || { echo "$reply"; exit 1; }
+          echo "badges=$(jq -c '{units: .units.svg, spec: .spec.svg}' <<< "$reply")" >> "$GITHUB_OUTPUT"
 
   # Writes the badges; it checks nothing out and runs no code of the repo.
-  badge:
-    needs: share
+  write:
+    needs: draw
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -57,32 +47,27 @@ jobs:
       group: badges
       queue: max
     steps:
-      - name: Write units.json and spec.json to the branch badges
+      - name: Write units.svg and spec.svg to the branch badges
         env:
           GH_TOKEN: ${{ github.token }}
-          SHARE: ${{ needs.share.outputs.implemented }}
-          COVERED: ${{ needs.share.outputs.covered }}
+          BADGES: ${{ needs.draw.outputs.badges }}
         run: |
+          if ! jq -e '.units | type == "string"' <<< "$BADGES" > /dev/null; then echo "The CLI drew no badges; they are left as they are."; exit 1; fi
           git init -q -b badges badges && cd badges
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           # Only the tip of main writes, so a late or rerun run of an older commit cannot replace a newer number.
           tip=$(git ls-remote "$url" refs/heads/main | cut -f1)
-          if [ "$tip" != "$GITHUB_SHA" ]; then echo "$GITHUB_SHA is not the tip of main ($tip); badge left as is."; exit 0; fi
+          if [ "$tip" != "$GITHUB_SHA" ]; then echo "$GITHUB_SHA is not the tip of main ($tip); badges left as they are."; exit 0; fi
           # The first run finds no branch and starts it; a fetch that fails otherwise ends in a refused push.
           if git fetch -q --depth=1 "$url" badges; then git reset -q --hard FETCH_HEAD; fi
-          badge() { printf '{"schemaVersion": 1, "label": "%s", "message": "%s", "color": "%s"}\n' "$2" "$3" "$4" > "$1"; }
-          missing=0
-          # Green once every unit is implemented; blue while the build is under way.
-          colour=blue; if [ "$SHARE" = 100 ]; then colour=brightgreen; fi
-          if [[ "$SHARE" =~ ^[0-9]+$ ]]; then badge units.json "units implemented" "$SHARE%" "$colour"
-          else echo "No share of units from the CLI: '$SHARE'"; missing=1; fi
-          # Always blue: some code needs no unit, so no number is the goal.
-          if [[ "$COVERED" =~ ^[0-9]+%\ code,\ [0-9]+%\ tests$ ]]; then badge spec.json "spec coverage" "$COVERED" blue
-          else echo "No coverage from the CLI: '$COVERED'"; missing=1; fi
+          for name in units spec; do
+            if jq -e ".$name" <<< "$BADGES" > /dev/null; then jq -j ".$name" <<< "$BADGES" > "$name.svg"
+            else rm -f "$name.svg"; fi
+          done
+          rm -f units.json spec.json  # what shields.io drew the badges from until #589
           git add -A
-          if git diff --cached --quiet; then echo "Badges unchanged."; exit "$missing"; fi
+          if git diff --cached --quiet; then echo "Badges unchanged."; exit 0; fi
           git commit -q -m "ci: the badges at $GITHUB_SHA"
           git push -q "$url" HEAD:badges
-          exit "$missing"

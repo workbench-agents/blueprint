@@ -1,0 +1,13 @@
+{
+  "name": "badge show",
+  "short_name": "badge-show",
+  "types": [
+    "command"
+  ],
+  "schema_version": 1,
+  "next_number": {
+    "D": 7,
+    "C": 1,
+    "R": 2
+  }
+}

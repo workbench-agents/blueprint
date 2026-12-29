@@ -1,0 +1,8 @@
+{
+  "id": "D004",
+  "title": "The spec coverage badge is there once the repository names its code",
+  "statement": "`spec` holds the shares of the code and of the tests that coverage show counts ([[coverage-show:D004]]), and the picture, always blue. It is null while [blueprint.coverage] is not there, and leaves out tests when none are named.",
+  "why": "A repository that names no code still gets its units badge. Some code needs no unit, so no share is a goal to colour green. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

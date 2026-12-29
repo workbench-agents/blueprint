@@ -1,0 +1,8 @@
+{
+  "id": "D006",
+  "title": "badge show takes no argument",
+  "statement": "It takes no argument and no flag. It reads the records, the code they are linked to and the table [blueprint.coverage] of .workbench.toml.",
+  "why": "The repository says all there is to say, so there is one way to call it and every repository's badges look the same. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}

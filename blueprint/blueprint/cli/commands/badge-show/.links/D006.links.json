@@ -1,0 +1,51 @@
+{
+  "state": "implemented",
+  "wording": "6813c41774017ce1",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "start": 14,
+      "end": 14,
+      "name": "SHOW: no argument and no flag",
+      "fingerprint": "de72f7f5535505f7"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "start": 31,
+      "end": 39,
+      "name": "spec: it reads the records, their code and the coverage table",
+      "fingerprint": "6313f83c3fd7c695"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "start": 42,
+      "end": 46,
+      "name": "show: no argument and no flag; show: it reads the records, their code and the coverage table",
+      "fingerprint": "23e3f96c27fbc6a6"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "start": 45,
+      "end": 57,
+      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: it reads the records, their code and the coverage table",
+      "fingerprint": "2896244e5206dba5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "start": 75,
+      "end": 88,
+      "name": "test_the_spec_badge_is_there_once_the_repository_names_its_code: it reads the records, their code and the coverage table",
+      "fingerprint": "1d2b64b639484840"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "start": 140,
+      "end": 142,
+      "name": "test_an_extra_argument_is_refused: no argument and no flag",
+      "fingerprint": "312459eccd202b7a"
+    }
+  ],
+  "references": {}
+}
