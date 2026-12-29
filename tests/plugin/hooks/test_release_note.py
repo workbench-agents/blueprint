@@ -96,6 +96,8 @@ def test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_m
     assert "blueprint record validate" in context
     assert "https://github.com/workbench-agents/blueprint/releases/tag/blueprint--v0.10.0" in context
     assert "runs on Blueprint 0.10.0" in context
+    assert "has .github/workflows/blueprint-badges.yml, run blueprint badge setup" in context
+    assert "ask the user once whether its README should show Blueprint's badges" in context
 
 
 @pytest.mark.parametrize("tags", ["", "0.1.0 0.2.0", "0.1.9"])
