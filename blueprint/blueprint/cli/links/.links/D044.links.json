@@ -3,18 +3,18 @@
   "wording": "0423dc9de385278f",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 174,
-      "end": 187,
+      "file": "plugin/cli/blueprint/links/report.py",
+      "start": 91,
+      "end": 103,
       "name": "two places now at the same lines count as one",
-      "fingerprint": "afa49284b9999dfa"
+      "fingerprint": "f7c6d664f95bc11c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 277,
-      "end": 291,
+      "start": 437,
+      "end": 451,
       "name": "two anchors now at the same lines count as one",
       "fingerprint": "f47bb1d14b30c25d"
     }

@@ -4,66 +4,66 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 151,
-      "end": 169,
+      "start": 36,
+      "end": 60,
       "name": "its baseline and files not committed",
-      "fingerprint": "66325eb287b444da"
+      "fingerprint": "00b28e6ede583299"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 69,
-      "end": 83,
+      "start": 84,
+      "end": 98,
       "name": "each place not intact with its state and where it is now",
       "fingerprint": "9cba01858ff76e53"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 129,
-      "end": 164,
+      "start": 144,
+      "end": 192,
       "name": "each stale unit named with its state and reasons; each cited unit reworded or gone",
-      "fingerprint": "a75efa2935ff78d3"
+      "fingerprint": "fb20e8176b9e7eb7"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 55,
-      "end": 71,
+      "start": 56,
+      "end": 72,
       "name": "each stale unit named with its state and reasons",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 150,
-      "end": 159,
+      "start": 160,
+      "end": 169,
       "name": "each cited unit reworded or gone",
       "fingerprint": "046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 191,
-      "end": 196,
+      "start": 201,
+      "end": 206,
       "name": "each cited unit reworded or gone",
       "fingerprint": "88290f1e0e3ad16b"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 212,
-      "end": 216,
+      "start": 229,
+      "end": 233,
       "name": "each stale unit named with its state and reasons",
       "fingerprint": "8372d104b5596a50"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 432,
-      "end": 439,
+      "start": 458,
+      "end": 465,
       "name": "each place not intact with its state and where it is now",
       "fingerprint": "832b2c9011943beb"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 569,
-      "end": 576,
+      "start": 595,
+      "end": 602,
       "name": "its baseline and files not committed",
       "fingerprint": "92a61fb3a71df05c"
     }

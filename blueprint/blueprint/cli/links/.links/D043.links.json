@@ -4,24 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 82,
-      "end": 82,
-      "name": "why high: cited or owns",
-      "fingerprint": "ff82cc602f9570d0"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 114,
-      "end": 114,
-      "name": "why high: cited or owns",
-      "fingerprint": "1fb50c11700b1d76"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 125,
-      "end": 126,
+      "start": 36,
+      "end": 60,
       "name": "links check returns the impact of each stale unit, high or low",
-      "fingerprint": "2e598fa82c0e544c"
+      "fingerprint": "00b28e6ede583299"
     },
     {
       "file": "plugin/cli/blueprint/links/impact.py",
@@ -57,6 +43,20 @@
       "end": 34,
       "name": "the reasons are the closed list of sync:D007",
       "fingerprint": "ba336e8b13e23d63"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "start": 38,
+      "end": 41,
+      "name": "why high: cited or owns",
+      "fingerprint": "93bc465b9c390e27"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "start": 62,
+      "end": 63,
+      "name": "why high: cited or owns",
+      "fingerprint": "c007e18dd9191057"
     }
   ],
   "proofs": [
@@ -69,22 +69,22 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 37,
-      "end": 49,
+      "start": 38,
+      "end": 50,
       "name": "the reasons are the closed list of sync:D007",
       "fingerprint": "704e07004a44a183"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 106,
-      "end": 112,
+      "start": 115,
+      "end": 121,
       "name": "links check returns the impact of each stale unit, high or low",
       "fingerprint": "0ff30a86ea41e26c"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 115,
-      "end": 125,
+      "start": 124,
+      "end": 134,
       "name": "links check returns the impact of each stale unit, high or low; why high: cited or owns",
       "fingerprint": "3c20d94bbc514230"
     }

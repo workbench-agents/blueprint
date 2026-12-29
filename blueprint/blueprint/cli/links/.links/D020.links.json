@@ -11,31 +11,31 @@
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 34,
-      "end": 36,
+      "start": 20,
+      "end": 33,
       "name": "check: links check computes for every unit with a links file whether it is stale and why",
-      "fingerprint": "c42ae7d1660bffcb"
+      "fingerprint": "977ed3f4a15e8f5f"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 101,
-      "end": 110,
-      "name": "report: each linked unit checked: links check computes for every unit with a links file whether it is stale and why",
-      "fingerprint": "5df26e67021cdb94"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 196,
-      "end": 203,
+      "start": 63,
+      "end": 70,
       "name": "spread_of: and each record's spread of states",
-      "fingerprint": "083075b1a0de0e99"
+      "fingerprint": "636813ab91963662"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 236,
-      "end": 251,
+      "start": 103,
+      "end": 118,
       "name": "links COMMANDS: it is the stale check, a command called by name",
       "fingerprint": "d60ec8270aea1137"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "start": 72,
+      "end": 76,
+      "name": "report: each linked unit checked: links check computes for every unit with a links file whether it is stale and why",
+      "fingerprint": "ca6994ba68380801"
     }
   ],
   "proofs": [
@@ -62,8 +62,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 170,
-      "end": 182,
+      "start": 179,
+      "end": 191,
       "name": "test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are_checked: and each record's spread of states",
       "fingerprint": "60af4be3985ae43f"
     }

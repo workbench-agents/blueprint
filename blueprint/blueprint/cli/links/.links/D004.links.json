@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 129,
-      "end": 164,
+      "start": 163,
+      "end": 192,
       "name": "Stale when an anchor or a proof changed or was lost; its wording differs from the one its links file keeps; or the wording of a unit it cites does; With none of these it is not stale; The stale check computes it and never stores it",
-      "fingerprint": "a75efa2935ff78d3"
+      "fingerprint": "c1fa8f6d723aa592"
     }
   ],
   "proofs": [

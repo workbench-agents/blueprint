@@ -1,9 +1,9 @@
 from contextlib import ExitStack
 from pathlib import Path
 
-from blueprint.links.commands import Report, report
 from blueprint.links.impact import HighImpact, level
 from blueprint.links.model import LinksFile, NewLinks
+from blueprint.links.report import Report, report
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
@@ -46,7 +46,7 @@ def schema(args: list[str]) -> dict[str, object]:
 
 def only_moved(unit: str, found: Report, new: LinksFile) -> bool:
     # Whether the unit's code went to another file and the places sent hold all of what was linked, as it was.
-    if unit not in {moved["unit"] for moved in found.moved}:
+    if unit not in found.moved:
         return False
     kept = found.linked[unit]
     return all(

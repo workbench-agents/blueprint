@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 184,
-      "end": 202,
+      "start": 36,
+      "end": 60,
       "name": "since",
-      "fingerprint": "66325eb287b444da"
+      "fingerprint": "00b28e6ede583299"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
-      "start": 53,
-      "end": 66,
+      "start": 88,
+      "end": 101,
       "name": "dirty",
       "fingerprint": "ae4040b2067991e9"
     }
@@ -20,29 +20,29 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 612,
-      "end": 619,
+      "start": 595,
+      "end": 602,
       "name": "test_a_stale_unit_names_its_baseline_and_none_of_its_files_when_the_change_is_committed",
       "fingerprint": "92a61fb3a71df05c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 622,
-      "end": 625,
+      "start": 605,
+      "end": 608,
       "name": "test_a_stale_unit_names_its_files_with_a_change_not_committed_yet",
       "fingerprint": "a5a39683667d61a0"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 628,
-      "end": 634,
+      "start": 611,
+      "end": 617,
       "name": "a links file not committed names the commit that last wrote it",
       "fingerprint": "66565aa221e17e18"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 637,
-      "end": 642,
+      "start": 620,
+      "end": 625,
       "name": "test_a_cited_unit_revised_but_not_committed_is_named_by_its_file",
       "fingerprint": "d8636db6c5dde7e8"
     }

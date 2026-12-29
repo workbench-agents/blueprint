@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 23,
-      "end": 30,
+      "start": 25,
+      "end": 32,
       "name": "An anchor changed; an anchor was lost; a proof changed; a proof was lost; the unit was revised; a cited unit was revised; The list is closed",
       "fingerprint": "172fe1973b48d379"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 146,
-      "end": 164,
+      "start": 180,
+      "end": 192,
       "name": "An anchor changed; an anchor was lost; a proof changed; a proof was lost; the unit was revised; a cited unit was revised",
-      "fingerprint": "f56e44a5f9a32538"
+      "fingerprint": "0d94934bc56e4302"
     }
   ],
   "proofs": [
@@ -68,11 +68,5 @@
       "fingerprint": "b235cdd5c5145cbc"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Every reason that applies is given, when there are several",
-      "note": "Every test has one reason. With `elif cited` in place of `if cited` (stale.py:161), a unit reworded with its cited unit loses a reason and no test fails. test_a_stale_unit_has_its_impact_with_why_it_is_high (links/test_commands.py) catches a proof's reason lost behind an anchor's."
-    }
-  ]
+  "references": {}
 }

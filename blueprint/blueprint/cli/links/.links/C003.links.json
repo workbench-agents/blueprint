@@ -3,18 +3,18 @@
   "wording": "af8d32cd3503a15a",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 115,
-      "end": 134,
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 44,
+      "end": 81,
       "name": "searched",
-      "fingerprint": "91318297fcbb3667"
+      "fingerprint": "cd8eac8ac001c1d5"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 603,
-      "end": 615,
+      "start": 580,
+      "end": 592,
       "name": "test_a_file_renamed_on_a_branch_after_linking_is_lost_after_a_squash_merge",
       "fingerprint": "b29f6d6e484f68bf"
     }
