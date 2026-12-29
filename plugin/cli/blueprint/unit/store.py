@@ -106,7 +106,9 @@ def read_unit(path: Path) -> UnitFile | Faulty:
     except ValidationError as error:
         return Faulty(field_errors(error), as_far_as_read(data))
     if unit.id != path.stem:
-        return Faulty(f"id: {unit.id} is not {path.stem}, the unit its file name says", unit.stored())
+        # Revised with what the file holds, one unit would become a copy of the other.
+        told = f"id: {unit.id} is not {path.stem}, the unit its file name says; take the text of {path.stem} from git"
+        return Faulty(told, unit.stored())
     return unit
 
 

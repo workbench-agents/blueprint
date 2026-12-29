@@ -35,7 +35,10 @@ def test_a_unit_file_holds_its_id_and_its_written_fields(repo, cli):
         (json.dumps({"id": "D001"} | UNIT | {"topic": "testing"}), "topic:"),
         (json.dumps({"id": "D001"} | UNIT | {"section": "failure"}), "section:"),
         (json.dumps({"id": "D001"} | UNIT | {"of": "D009", "topic": "data"}), "topic:"),
-        (json.dumps({"id": "D002"} | UNIT), "id: D002 is not D001"),
+        (
+            json.dumps({"id": "D002"} | UNIT),
+            "id: D002 is not D001, the unit its file name says; take the text of D001 from git",
+        ),
         (json.dumps({"id": "C001"} | UNIT), "id: C001 is not D001"),
     ],
 )

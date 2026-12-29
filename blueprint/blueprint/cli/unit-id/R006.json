@@ -2,6 +2,6 @@
   "id": "R006",
   "title": "A revision after the number, as in D003.02",
   "statement": "The CLI would raise a revision in the id, once for each change of the unit that reaches main, and a check would refuse a changed unit whose revision is not one higher.",
-  "why": "All 675 units in four repositories were still at .01, as the raise was never built. Two branches that reword one text of a unit conflict in git, and a rewording is told by its fingerprint ([[links:D041]]). The user, #550.",
+  "why": "All 695 units in four repositories were still at .01, as the raise was never built. Two branches that reword one text of a unit conflict in git, and a rewording is told by its fingerprint ([[links:D041]]). The user, #550.",
   "of": "D001"
 }
