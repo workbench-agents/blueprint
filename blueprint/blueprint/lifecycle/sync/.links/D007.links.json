@@ -21,6 +21,18 @@
       "fingerprint": "a64a-93bc465b9c390e27"
     },
     {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 2,
+      "name": "high when a constraint, cited, owning, an anchor or a proof lost, or a proof changed",
+      "fingerprint": "127d-1fc1d32e63f86f59"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 2,
+      "name": "high when a constraint, cited, owning, an anchor or a proof lost, or a proof changed",
+      "fingerprint": "d9a3-faf9e960c01c5ddd"
+    },
+    {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 5,
       "name": "checked: reasons: lines moved to another file unchanged are neither lost nor changed",
@@ -39,6 +51,12 @@
       "lines": 5,
       "name": "test_a_stale_unit_has_its_impact_with_why_it_is_high: low otherwise, decided by facts the CLI can count",
       "fingerprint": "338d-c0570ad7d7f65cf9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "test_each_stale_unit_has_the_impact_of_its_own_whichever_record_it_is_in: high when a constraint, cited, owning, an anchor or a proof lost, or a proof changed",
+      "fingerprint": "4200-89354653c70b88a2"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",

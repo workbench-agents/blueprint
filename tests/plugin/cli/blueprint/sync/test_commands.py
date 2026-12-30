@@ -50,6 +50,46 @@ def test_schema_returns_the_form_and_what_each_word_means(cli):
     }  # fmt: skip
 
 
+def test_the_schema_says_of_each_word_its_own_meaning_and_that_one_unit_at_least_is_sent(cli):
+    _, reply = cli("sync", "schema")
+    meanings = {
+        "marks": {
+            "holds": "does what the claim says",
+            "differs": "would do the wrong thing",
+            "not_built": "No code carries the claim out yet",
+            "not_code": "No code could",
+        },
+        "confidence": {
+            "high": "read for every claim",
+            "medium": "rests on inference",
+            "low": "could not be told",
+        },
+        "verdicts": {
+            "conflict": "nothing shows that it was meant",
+            "revise": "and it was meant",
+            "not_built": "has no code yet",
+            "in_step": "Every claim holds",
+            "not_code": "No claim is one that code could carry out",
+        },
+        "actions": {
+            "linked": "is linked to the places sent",
+            "ask": "ask the user",
+            "raise": "the user decides what changes",
+        },
+        "high_impact": {
+            "constraint": "is a constraint",
+            "cited": "cite it",
+            "owns": "belong to it",
+            "anchor_lost": "file of an anchor is gone",
+            "proof_lost": "file of a proof is gone",
+            "proof_changed": "was edited",
+        },
+    }
+    for words, meant in meanings.items():
+        assert {word for word, about in reply[words].items() if meant[word] in about} == set(meant)
+    assert reply["schema"]["properties"]["units"]["minItems"] == 1
+
+
 def test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims(linked, cli):
     [unit] = judge(cli, judged())["units"]
     assert (unit["verdict"], unit["action"], unit["impact"], unit["written"]) == ("in_step", "linked", None, True)
@@ -242,6 +282,15 @@ def test_a_proof_whose_every_line_is_in_a_wider_one_is_not_lost(linked, cli):
     assert ([place["lines"] for place in unit["gained"]], unit["lost"]) == ([4], [])
 
 
+def test_a_widened_place_of_a_stale_unit_is_not_lost_when_its_file_was_renamed(linked, cli):
+    git(linked, "mv", "src/login.py", "src/signin.py")
+    edit(linked, "tests/test_login.py", "'ann'", "'bob'")
+    wider = THERE | {"anchors": [{"file": "src/signin.py", "start": 1, "end": 9}]}
+    [unit] = judge(cli, judged("auth:D001", wider))["units"]
+    assert unit["impact"]["because"] == ["proof_changed"]
+    assert [(place["kind"], place["file"]) for place in unit["lost"]] == [("proof", "tests/test_login.py")]
+
+
 def test_an_anchor_that_is_only_a_proof_now_is_lost(linked, cli):
     test = {"claim": "x", "mark": "holds", "anchors": [ANCHOR, PROOF], "proofs": [PROOF]}
     judge(cli, judged("auth:D001", test))
@@ -350,6 +399,19 @@ def test_the_table_has_a_row_for_each_unit(linked, cli):
     assert lines[2:] == [
         "| auth:D001 | in step | high | low | Read. | linked |",
         "| auth:D002 | conflict | high | never linked | a \\\\\\| b | the user decides |",
+    ]
+
+
+def test_the_reply_and_the_table_tell_each_of_several_units_apart(linked, cli):
+    make_stale(linked)
+    assert cli("unit", "create", "auth", "--kind", "R", stdin=UNIT | {"title": "Three", "of": "D001"})[0] == 0
+    unmet = [{"claim": "x", "mark": "differs"}, {"claim": "y", "mark": "not_built"}]
+    reply = judge(cli, judged("auth:D001", confidence="medium"), judged("auth:D002", *unmet, confidence="low"))
+    told = [(unit["unit"], unit["confidence"], unit.get("unmet")) for unit in reply["units"]]
+    assert told == [("auth:D001", "medium", None), ("auth:D002", "low", unmet)]
+    assert reply["table"].splitlines()[2:] == [
+        "| auth:D001 | in step | medium | high, owns | Read. | waits for the user |",
+        "| auth:D002 | conflict | low | never linked | Read. | the user decides |",
     ]
 
 

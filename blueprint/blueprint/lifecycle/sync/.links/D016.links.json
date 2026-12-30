@@ -16,6 +16,18 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 7,
+      "name": "in a few words",
+      "fingerprint": "2104-5795880be9206ff7"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 9,
+      "name": "in a few words",
+      "fingerprint": "1595-572bb25b1f617840"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 16,
       "name": "places: the name of an anchor or a proof says the claim it carries",
       "fingerprint": "a9b1-ce5d98bf9bac161c"
@@ -39,6 +51,12 @@
       "lines": 5,
       "name": "test_a_place_is_named_after_every_claim_it_carries: the name of an anchor or a proof says the claim it carries",
       "fingerprint": "5512-af3a6fc2e44853ec"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 6,
+      "name": "test_each_name_of_a_place_that_is_too_long_is_told_beside_the_other_fields: in a few words",
+      "fingerprint": "6ddb-b2946c1f337f4356"
     }
   ],
   "references": {}

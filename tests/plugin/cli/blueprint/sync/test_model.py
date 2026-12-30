@@ -57,6 +57,11 @@ def test_a_judgement_that_does_not_fit_itself_is_refused(claims, fields, problem
         judged(*claims, **fields)
 
 
+def test_proofs_alone_are_refused_for_a_claim_that_does_not_hold():
+    with pytest.raises(ValidationError, match="anchors and proofs are for a claim that holds"):
+        judged(NOT_BUILT | {"proofs": [ANCHOR]})
+
+
 def test_every_text_over_its_limit_is_told_with_the_limit_and_its_length():
     with pytest.raises(ValidationError) as refused:
         judged(HOLDS | {"claim": "x" * 161}, HOLDS | {"anchors": [ANCHOR | {"name": "x" * 170}]}, reason="x" * 301)
