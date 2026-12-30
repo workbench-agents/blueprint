@@ -1,6 +1,6 @@
 {
   "id": "D013",
-  "title": "The CLI trims every prose field it takes",
+  "title": "The CLI trims the prose of a unit and the name of a record",
   "statement": "Spaces and line ends at the edges of a unit's title, statement and why, and of a record's name, are dropped before the text is counted against its limit, compared or stored. The schema does not mention it, and a file written by hand is read the same way.",
   "why": "It is mechanical, and the agent has nothing to do about it.",
   "topic": "conventions"
