@@ -338,6 +338,15 @@ def test_units_are_counted_only_once_every_record_file_can_be_used(linked, cli, 
     assert "blueprint/auth/record.json" in reply["message"]
 
 
+def test_units_are_not_counted_while_the_record_file_of_a_later_record_cannot_be_used(linked, cli):
+    edit_record(linked, types=["system", "code"])
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    (linked / "blueprint" / "auth" / "billing" / "record.json").write_text("{")
+    code, reply = cli("links", "check")
+    assert (code, reply["error"]) == (1, "invalid_input"), reply
+    assert "billing/record.json" in reply["message"]
+
+
 def test_two_records_with_one_short_name_are_refused(linked, cli):
     copy = linked / "blueprint" / "auth" / "auth"
     copy.mkdir()
@@ -893,7 +902,9 @@ def test_show_finds_no_unit_for_a_file_that_holds_only_its_tests_or_that_none_na
     assert (code, reply["units"]) == (0, [])
 
 
-@pytest.mark.parametrize("file", ["/src/login.py", "./src/login.py", "src/../src/login.py", "src//login.py", ""])
+@pytest.mark.parametrize(
+    "file", ["/src/login.py", "./src/login.py", "src/../src/login.py", "src//login.py", "src\\login.py", ""]
+)
 def test_show_refuses_a_path_a_links_file_would_not_hold(linked, cli, file):
     code, reply = cli("links", "show", file)
     assert (code, reply["error"]) == (1, "invalid_input")

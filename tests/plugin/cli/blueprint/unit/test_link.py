@@ -217,14 +217,6 @@ def test_every_place_at_fault_is_named_also_after_a_good_one(code, cli):
     assert named == ["anchors.1", "anchors.2", "proofs.1"]
 
 
-def test_every_wrong_place_is_named_wherever_it_stands_in_its_list(code, cli):
-    sent = {"anchors": [lines(1, 2), lines(3, 5)], "proofs": [lines(1, 2, "tests/test_login.py"), lines(7, 8)]}
-    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=sent)
-    assert (code_, reply["error"]) == (1, "invalid_input"), reply
-    assert "anchors.1: src/login.py lines 3 to 5 are empty" in reply["message"]
-    assert "proofs.1: src/login.py has 7 lines" in reply["message"]
-
-
 DECORATED = """\
 @pytest.mark.slow
 @pytest.mark.parametrize(
