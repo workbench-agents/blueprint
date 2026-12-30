@@ -67,5 +67,11 @@
   ],
   "references": {
     "plugin:D015": "cbe81cb8714c9fc8"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "a unit is returned whichever of its anchors is in the file",
+      "note": "P2 links two anchors, a.py and b.py, and asks only for b.py, the last one; every other test has one anchor. Looking at the last anchor alone, kept.anchors[-1], at commands.py:98 leaves out a unit whose first anchor is in the file, and every test stays green. P2 asking for a.py too would catch it."
+    }
+  ]
 }

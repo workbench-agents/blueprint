@@ -107,5 +107,11 @@
       "fingerprint": "ef56-b981694e2864e288"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "They are looked for in files renamed since, under the name and suffix they have now",
+      "note": "stale.py:69-71 with `was` in place of `file`: in self.content the lines that went into a renamed file are not found and the unit is stale; in Located they are named under the old name; in Path(file).suffix a file renamed from .txt to .py is left out, and one from .py to .txt searched. No test moves lines into a file renamed since: in P7 the renamed file held a copy before, in P10 git takes d.py for a new one."
+    }
+  ]
 }
