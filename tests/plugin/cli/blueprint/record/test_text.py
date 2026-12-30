@@ -103,6 +103,25 @@ def test_a_unit_whose_of_is_not_there_is_shown_at_the_top_with_its_of(auth, repo
     assert "\nD001 unit D001\n" in shown
 
 
+def test_the_text_mentions_neither_a_faulty_of_nor_a_structure_issue(auth, repo, cli):
+    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
+    add_unit(repo, "D001", of="D009")
+    (auth / "notes.md").write_text("")
+    # The of is there as it stands, and nothing says that it is wrong.
+    assert text(cli) == (
+        "auth: Sign-in (planned)\n"
+        "\n"
+        "Missing: purpose, scope, interface, interface / failure, data\n"
+        "\n"
+        "No topic\n"
+        "\n"
+        "D001 unit D001\n"
+        "  A statement.\n"
+        "  Why: A reason.\n"
+        "  Of: D009"
+    )
+
+
 def test_units_whose_of_form_a_loop_are_all_shown_at_the_top_with_their_of(auth, repo, cli):
     edit_record(repo, next_number={"D": 4, "C": 2, "R": 1})
     add_unit(repo, "D001", of="D002")

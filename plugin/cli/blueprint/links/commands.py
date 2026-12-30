@@ -80,8 +80,7 @@ def where_it_was(root: Path, baseline: str | None, found: Traced) -> dict[str, o
 
 
 def spread(found: Report, short_name: str) -> dict[str, object]:
-    # A record's spread of states (links:D020): a system's comes from its components, as its state does, and a record
-    # whose file cannot be read counts as a component.
+    # A record's spread of states (links:D020): a system's comes from its components, as its state does.
     record = found.records[short_name]
     counted = {short_name, *(below.short_name for below in record.beneath)} if record.is_system else {short_name}
     stale = sum(name.partition(":")[0] in counted for name in found.stale)

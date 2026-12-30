@@ -1,31 +1,43 @@
 {
-  "state": "implemented",
-  "wording": "d57dc43f4f47341b",
+  "state": "verified",
+  "wording": "4afca0d12af39d2b",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 5,
+      "name": "structure_issues: may the record hold records: Nor is whether the record may hold records",
+      "fingerprint": "a239-31caa628a207b067"
+    },
+    {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 9,
-      "name": "outline_issues: a damaged outline",
-      "fingerprint": "54dd-598999df0a7cbb91"
+      "lines": 11,
+      "name": "outline_issues: a damaged outline: While outline.json is damaged, places and coverage are not reported",
+      "fingerprint": "54dd-d4574e603db0f39e"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 17,
-      "name": "record_issues: a faulty record file",
+      "name": "record_issues: a faulty record file: While record.json cannot be read, counters, outline, places and coverage are not reported, and the fix says so",
       "fingerprint": "7f31-c15eee3822b18c10"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 5,
+      "name": "test_a_record_file_that_cannot_be_read_hides_whether_the_record_may_hold_records: Nor is whether the record may hold records",
+      "fingerprint": "9173-bd2acee20433aa10"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 9,
-      "name": "test_a_faulty_outline_is_an_issue_and_hides_places_and_coverage",
+      "name": "test_a_faulty_outline_is_an_issue_and_hides_places_and_coverage: While outline.json is damaged, places and coverage are not reported",
       "fingerprint": "5f27-f331f1d3abe88101"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 23,
-      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked",
+      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: While record.json cannot be read, counters, outline, places and coverage are not reported, and the fix says so",
       "fingerprint": "af34-273cfb19c96733e8"
     }
   ],

@@ -134,3 +134,11 @@ def test_structure_issues_come_last_in_a_records_list(repo, auth, cli):
     add_unit(repo, "D001", title="")
     (repo / "blueprint" / "auth" / "notes.md").write_text("")
     assert kinds(issues(cli)) == ["counter", "unit_file", "structure"]
+
+
+def test_the_fix_of_a_record_in_the_wrong_place_says_where_it_belongs(repo, auth, cli):
+    shutil.copytree(repo / "blueprint" / "auth", repo / "blueprint" / "auth" / "billing")
+    (repo / "blueprint" / "old").mkdir()
+    held, beside = [issue["fix"] for issue in validated(cli, "auth")["issues"]]
+    assert "add system to types in record.json, or to move those records beneath a system record" in held
+    assert "a record in it is moved beneath the top record" in beside

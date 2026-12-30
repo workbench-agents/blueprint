@@ -124,7 +124,10 @@ def chosen_format(given: str) -> Format:
 def damaged_in_view(record: Loaded) -> dict[str, list[Path]]:
     # The damaged files a view of the whole record would be made from, but for its outline.
     damaged = {record.short_name: record.damaged_units(record.units) + record.damaged_links(record.links)}
-    # The state of a system is computed from the links files of the components beneath it.
+    # The state of a system is computed from the links files of the components beneath it, and record.json says which
+    # records are components: one that cannot be used is refused.
+    for below in record.beneath if record.is_system else []:
+        _ = below.types
     for component in components(record):
         if component is not record:
             damaged[component.short_name] = component.damaged_links(component.links)

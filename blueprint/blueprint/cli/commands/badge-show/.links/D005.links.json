@@ -5,22 +5,94 @@
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 5,
-      "name": "show: a damaged file or a table that cannot be used is refused as the two commands do, with no badge",
+      "name": "show: No badge is returned then",
       "fingerprint": "6aca-a19216f675bed530"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 7,
+      "name": "read, an entry with no file: A coverage table that cannot be used is refused as coverage show refuses it",
+      "fingerprint": "2306-6989b722c4815dca"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/settings.py",
+      "lines": 2,
+      "name": "named: an empty table is there: A coverage table that cannot be used is refused as coverage show refuses it",
+      "fingerprint": "c31c-f6f2a371def87462"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/settings.py",
+      "lines": 9,
+      "name": "read, a table it cannot use: A coverage table that cannot be used is refused as coverage show refuses it",
+      "fingerprint": "ada5-ed93306e0c512f61"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 3,
+      "name": "report_of, damaged files: A damaged file is refused as links check refuses it",
+      "fingerprint": "a7d2-c75f4189be631f76"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 2,
+      "name": "report_of, record.json: A damaged file is refused as links check refuses it",
+      "fingerprint": "6671-03d9270684010e0d"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 4,
-      "name": "test_a_coverage_table_that_cannot_be_used_is_refused: a damaged file or a table that cannot be used is refused as the two commands do, with no badge",
+      "name": "test_a_coverage_table_that_cannot_be_used_is_refused: No badge is returned then; test_a_coverage_table_that_cannot_be_used_is_refused: A coverage table that cannot be used is refused as coverage show refuses it",
       "fingerprint": "864e-e392ec2090501dba"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 4,
+      "name": "test_a_coverage_table_with_nothing_in_it_is_refused_too: A coverage table that cannot be used is refused as coverage show refuses it",
+      "fingerprint": "ec9b-c6091bef841d7bb2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 3,
-      "name": "test_a_damaged_links_file_stops_it: a damaged file or a table that cannot be used is refused as the two commands do, with no badge",
+      "name": "test_a_damaged_links_file_stops_it: No badge is returned then; test_a_damaged_links_file_stops_it: A damaged file is refused as links check refuses it",
       "fingerprint": "b65d-e506a2b6334908be"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 14,
+      "name": "test_a_table_that_cannot_be_used_is_refused_with_its_field: A coverage table that cannot be used is refused as coverage show refuses it",
+      "fingerprint": "af34-4a297509c4d22f9f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 3,
+      "name": "test_an_entry_that_matches_no_file_is_refused_and_named: A coverage table that cannot be used is refused as coverage show refuses it",
+      "fingerprint": "3a6e-20932b6dbd3802f1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "test_every_damaged_unit_and_links_file_of_the_tree_stops_the_check: A damaged file is refused as links check refuses it",
+      "fingerprint": "9bb7-2977d01fd37c9ac9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "test_the_damaged_files_of_every_record_are_named_with_the_command_for_each: A damaged file is refused as links check refuses it",
+      "fingerprint": "d116-74a154b512719d3f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "test_units_are_counted_only_once_every_record_file_can_be_used: A damaged file is refused as links check refuses it",
+      "fingerprint": "3d02-147e3e218094f2a8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 4,
+      "name": "test_nothing_is_shown_while_any_file_of_the_tree_is_damaged: A damaged file is refused as links check refuses it",
+      "fingerprint": "9b27-5e573a351d0002aa"
     }
   ],
   "references": {}

@@ -264,6 +264,11 @@ def test_what_a_damaged_unit_of_another_record_cites_still_counts(two_records, r
     assert cli("record", "show", "auth", "--citations")[1]["citations"]["D001"]["cited_by"] == ["billing:D001"]
 
 
+def test_citations_and_links_are_each_returned_only_when_asked_for(two_records, cli):
+    for flag, returned in (("--citations", {"citations"}), ("--links", {"links"})):
+        assert cli("record", "show", "auth", flag)[1].keys() & {"citations", "links"} == returned
+
+
 LOGIN = "def login(user):\n    return check(user)\n"
 CHECK = "def check(user):\n    return True\n"
 TEST = "def test_login():\n    assert login('ann')\n"
@@ -381,6 +386,34 @@ def test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_link
     assert cli("record", "show", "auth", "--unit", "D001", "--links")[0] == 0
 
 
+def test_every_damaged_links_file_of_a_record_is_named_and_returned(linked, cli):
+    for number in ("D001", "D002"):
+        write_links(linked, number, "{")
+    files = [f".links/{number}.links.json" for number in ("D001", "D002")]
+    refused_as_damaged(cli("record", "show", "auth"), *(f"blueprint/auth/{file}" for file in files))
+    issues = cli("record", "validate", "auth")[1]["issues"]
+    assert [issue["file"] for issue in issues if "damaged" in issue] == files
+
+
+def test_show_names_the_damaged_files_it_needs_in_the_order_they_are_repaired_in(two_records, repo, cli):
+    for title in ("First", "Second"):
+        cli("unit", "create", "blueprint", "--kind", "D", stdin=UNIT | {"title": title})
+    unit_file(repo, "D001", "blueprint").write_text("{")
+    write_links(repo, "D002", "{", "blueprint")
+    outline_file(repo, "blueprint").write_text("{")
+    write_links(repo, "D001", "{", "blueprint/auth")
+    # The state of the system is read from the links files beneath it, and from no unit there.
+    unit_file(repo, "D001", "blueprint/billing").write_text("{")
+    own = ("blueprint/blueprint/D001.json", "blueprint/blueprint/.links/D002.links.json")
+    refused_as_damaged(
+        cli("record", "show", "blueprint"),
+        "blueprint/blueprint/outline.json",
+        *own,
+        "blueprint/blueprint/auth/.links/D001.links.json",
+    )
+    refused_as_damaged(cli("record", "show", "blueprint", "--unit", "D001", "--unit", "D002", "--links"), *own)
+
+
 def test_a_system_shows_the_links_of_the_units_that_have_them(two_records, repo, cli):
     for title in ("One", "Two"):
         sent = UNIT | {"topic": "purpose", "title": title}
@@ -431,6 +464,19 @@ def test_remove_refuses_a_record_another_record_refers_to(two_records, cli, wher
     assert "authors" not in reply["message"]
     assert ("blueprint unit link" in reply["hint"]) == where.startswith(".links")
     assert (two_records / "auth").is_dir()
+
+
+def test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again(two_records, cli):
+    citing = UNIT | {"statement": "Billing signs in as [[auth:D001]] says."}
+    cli("unit", "revise", "billing", "--unit", "D001", stdin=citing)
+    path = two_records / "billing" / ".links" / "D001.links.json"
+    path.parent.mkdir()
+    path.write_text(json.dumps(LINKED_LINKS | {"references": {"auth:D001": "0" * 16}}))
+    code, reply = cli("record", "remove", "auth")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "billing/D001.json names auth:D001" in reply["message"]
+    assert "billing/.links/D001.links.json names auth:D001" in reply["message"]
+    assert "blueprint unit link" in reply["hint"]
 
 
 def test_the_lesson_of_a_replaced_record_goes_in_a_rejected_approach_of_its_replacement(two_records, cli):
