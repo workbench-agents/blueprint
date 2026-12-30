@@ -4,9 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "lines": 23,
-      "name": "is_top, remove: what it holds",
-      "fingerprint": "fc3e-7ef1f6d99d208b60"
+      "lines": 18,
+      "name": "remove: what it holds",
+      "fingerprint": "28b9-6ae774d75c5bd111"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 5,
+      "name": "the top record",
+      "fingerprint": "1e0e-9d7969e4a59842f0"
     }
   ],
   "proofs": [

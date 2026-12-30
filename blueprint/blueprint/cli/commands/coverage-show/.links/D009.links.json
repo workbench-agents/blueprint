@@ -4,12 +4,6 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "lines": 7,
-      "name": "counted as show counts",
-      "fingerprint": "ea72-0c11afeafd07342f"
-    },
-    {
-      "file": "plugin/cli/blueprint/coverage/commands.py",
       "lines": 17,
       "name": "gaps",
       "fingerprint": "ba6b-4db6195d15bf393e"
@@ -19,6 +13,12 @@
       "lines": 13,
       "name": "stretches",
       "fingerprint": "a461-11db29da34043e31"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 7,
+      "name": "counted as show counts",
+      "fingerprint": "ea72-0c11afeafd07342f"
     }
   ],
   "proofs": [

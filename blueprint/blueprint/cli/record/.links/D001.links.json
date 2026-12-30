@@ -3,16 +3,16 @@
   "wording": "396f2fa8082e82af",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 23,
+      "name": "create",
+      "fingerprint": "31a5-560956066ffa1699"
+    },
+    {
       "file": "plugin/cli/blueprint/record/model.py",
       "lines": 42,
       "name": "NewRecord, RecordFile",
       "fingerprint": "ab1c-da2454ca0c428e68"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 23,
-      "name": "create",
-      "fingerprint": "31a5-560956066ffa1699"
     }
   ],
   "proofs": [

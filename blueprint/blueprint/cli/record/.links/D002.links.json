@@ -3,7 +3,7 @@
   "wording": "948c45f77602005c",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/store.py",
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 2,
       "name": "create: record.json",
       "fingerprint": "99ed-58fe753142f74ad9"
@@ -17,7 +17,7 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
       "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under",
       "fingerprint": "e377-b39e58e8e84aa737"

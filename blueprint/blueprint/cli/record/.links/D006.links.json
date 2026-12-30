@@ -3,7 +3,7 @@
   "wording": "e9983d1786d6e7ef",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/store.py",
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 1,
       "name": "create: the lock",
       "fingerprint": "554c-554cd448cc663a8b"

@@ -4,9 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "lines": 14,
-      "name": "tops, structure_issues",
-      "fingerprint": "e2ee-7f2cb0436ed54c38"
+      "lines": 28,
+      "name": "structure_issues",
+      "fingerprint": "ef6c-4c8d0bbf65a1c9f3"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 5,
+      "name": "tops",
+      "fingerprint": "1e0e-9d7969e4a59842f0"
     }
   ],
   "proofs": [

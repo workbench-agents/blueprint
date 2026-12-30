@@ -7,7 +7,7 @@ from blueprint.shared import repo
 from blueprint.shared.args import UsageAskedError
 from blueprint.shared.command import Command
 from blueprint.shared.reply import ErrorCode, Failure, NextAction, Ok, RefusalError, Reply, to_json
-from blueprint.status.commands import version
+from blueprint.status.release import version
 
 BUG_FORM = "https://github.com/workbench-agents/blueprint/issues/new?template=bug.yml"
 

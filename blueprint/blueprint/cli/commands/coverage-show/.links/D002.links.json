@@ -3,13 +3,13 @@
   "wording": "cc4de20d1c483ddc",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 10,
       "name": "files_of",
       "fingerprint": "9e40-0ac95bc348a40af2"
     },
     {
-      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 3,
       "name": "show: which files count",
       "fingerprint": "d664-74a7d068198c02c2"

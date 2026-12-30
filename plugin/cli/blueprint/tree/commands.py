@@ -1,4 +1,4 @@
-from blueprint.record.commands import created
+from blueprint.record.creation import created
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command

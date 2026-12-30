@@ -4,7 +4,7 @@ from pathlib import Path
 
 from blueprint.badge.drawing import Colour, Part, badge
 from blueprint.coverage import settings
-from blueprint.coverage.commands import measure
+from blueprint.coverage.measure import measure
 from blueprint.links.model import UnitState
 from blueprint.links.report import Report, report
 from blueprint.repo import pin

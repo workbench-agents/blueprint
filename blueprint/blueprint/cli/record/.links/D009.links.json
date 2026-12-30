@@ -3,7 +3,7 @@
   "wording": "2e72272fc04e0a7c",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/store.py",
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 11,
       "name": "create: a name taken",
       "fingerprint": "2516-f4f7be92b6e2284b"

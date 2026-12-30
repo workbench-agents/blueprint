@@ -3,13 +3,13 @@
   "wording": "fa606e2b8d8fd96e",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/store.py",
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 1,
       "name": "folder beneath it: a component's record sits in the system's folder",
       "fingerprint": "3185-3185497952fe60fe"
     },
     {
-      "file": "plugin/cli/blueprint/record/store.py",
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 9,
       "name": "under_folder: a component's record sits in the system's folder",
       "fingerprint": "99d1-2312c922d6e52ad6"
@@ -17,13 +17,13 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
       "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: a component's record sits in the system's folder",
       "fingerprint": "e377-b39e58e8e84aa737"
     },
     {
-      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 8,
       "name": "test_under_has_to_name_a_system: a component's record sits in the system's folder",
       "fingerprint": "8475-7adcf7a3fd155793"

@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 19,
       "name": "missing_under, create",
-      "fingerprint": "2af8-6ed91d104ab4837a"
+      "fingerprint": "2af8-8f8ec2a4cd574edd"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
@@ -17,19 +17,19 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 6,
       "name": "test_under_has_to_be_a_short_name",
       "fingerprint": "639d-b9199c28a6a80eea"
     },
     {
-      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 8,
       "name": "test_under_has_to_name_a_record",
       "fingerprint": "6ecb-5a7240e04278f0a5"
     },
     {
-      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 15,
       "name": "test_under_is_required_and_its_hint_names_tree_init_when_there_is_no_tree",
       "fingerprint": "5a4d-46aee2770a63b493"

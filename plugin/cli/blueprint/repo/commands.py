@@ -3,7 +3,7 @@ from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
 from blueprint.shared.reply import ErrorCode, RefusalError
-from blueprint.status.commands import version
+from blueprint.status.release import version
 
 SETUP = Usage("blueprint repo setup")
 

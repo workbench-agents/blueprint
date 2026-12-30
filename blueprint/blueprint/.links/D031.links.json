@@ -3,16 +3,16 @@
   "wording": "0f2ff7613a2f451e",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 9,
+      "name": "under_folder: the top record of a branch is of type system",
+      "fingerprint": "99d1-2312c922d6e52ad6"
+    },
+    {
       "file": "plugin/cli/blueprint/record/model.py",
       "lines": 4,
       "name": "types field: it may have a second type",
       "fingerprint": "c3c8-fa36f66d4f901a2c"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 9,
-      "name": "under_folder: the top record of a branch is of type system",
-      "fingerprint": "99d1-2312c922d6e52ad6"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
@@ -29,7 +29,7 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 8,
       "name": "test_under_has_to_name_a_system: the top record of a branch is of type system",
       "fingerprint": "8475-7adcf7a3fd155793"

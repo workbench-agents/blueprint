@@ -9,10 +9,10 @@
       "fingerprint": "2c26-3d5c004ed3caf1ff"
     },
     {
-      "file": "plugin/cli/blueprint/status/commands.py",
-      "lines": 20,
+      "file": "plugin/cli/blueprint/status/release.py",
+      "lines": 18,
       "name": "version",
-      "fingerprint": "0fc9-af67b7ed783c0791"
+      "fingerprint": "0fc9-f560ad052dfd97ee"
     },
     {
       "file": "plugin/cli/pyproject.toml",
@@ -29,10 +29,10 @@
       "fingerprint": "4c1a-27590c97bf319dcc"
     },
     {
-      "file": "tests/plugin/cli/blueprint/status/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/status/test_release.py",
       "lines": 8,
       "name": "test_a_release_run_as_a_package_takes_its_version_from_the_launcher",
-      "fingerprint": "7731-18bde85f125e0db7"
+      "fingerprint": "7731-30b09f9a6063b99a"
     }
   ],
   "references": {}

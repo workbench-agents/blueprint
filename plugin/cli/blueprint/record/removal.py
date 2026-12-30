@@ -22,16 +22,11 @@ def referred_to(short_name: str, referring: dict[str, list[str]]) -> RefusalErro
     )
 
 
-def is_top(root: Path, folder: Path) -> bool:
-    # The only record directly in the records folder. A record beside it is misplaced, and may be removed.
-    beside = [found for found in tree.records_under(root / RECORDS_FOLDER) if found.parent == folder.parent]
-    return folder.parent == root / RECORDS_FOLDER and beside == [folder]
-
-
 def remove(root: Path, short_name: str) -> Path:
     # The caller holds the lock of the root, as record create does, so no record is created beneath it meanwhile.
     folder = tree.find(root, short_name)
-    if is_top(root, folder):
+    # A record beside another one in the records folder is misplaced, and may be removed.
+    if tree.tops(root) == [folder] and folder.parent == root / RECORDS_FOLDER:
         raise RefusalError(
             ErrorCode.NOT_ALLOWED_NOW,
             f"{short_name!r} is the top record of the tree, in {folder}; every other record sits beneath it.",
