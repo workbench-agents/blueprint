@@ -133,6 +133,14 @@ def test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind(repo, auth, cl
     assert "next_number.R has to be 2" in found[1]["fix"]
 
 
+def test_a_counter_issue_has_the_words_record_show_refuses_the_record_with(repo, auth, cli):
+    # What a merge can leave: the unit of one branch with the counter of the other.
+    add_unit(repo, "D002")
+    [issue] = issues(cli)
+    _, refused = cli("record", "show", "auth")
+    assert (issue["problem"], issue["fix"]) == (refused["message"], refused["hint"])
+
+
 @pytest.mark.parametrize(
     ("fields", "named", "fix"),
     [
@@ -313,6 +321,13 @@ def test_a_record_that_is_not_there_is_not_found(repo, auth, cli):
     assert "auth" in reply["hint"]
 
 
+@pytest.mark.parametrize("argv", [[], ["auth"]])
+def test_validating_outside_a_repository_fails_and_is_not_an_empty_valid_answer(tmp_path, monkeypatch, cli, argv):
+    monkeypatch.chdir(tmp_path)
+    code, reply = cli("record", "validate", *argv)
+    assert (code, reply["status"], reply["error"]) == (1, "failed", "environment")
+
+
 @pytest.mark.parametrize("argv", [["auth", "billing"], [""], ["../auth"], ["auth", "--unit", "D001"]])
 def test_an_extra_or_malformed_argument_is_refused(repo, auth, cli, argv):
     code, reply = cli("record", "validate", *argv)
@@ -325,6 +340,14 @@ def test_validating_writes_nothing_and_a_repeat_answers_the_same(repo, auth, cli
     before = {path: path.read_bytes() for path in folder.rglob("*") if path.is_file()}
     assert validated(cli, "auth") == validated(cli, "auth")
     assert {path: path.read_bytes() for path in folder.rglob("*") if path.is_file()} == before
+
+
+@pytest.mark.parametrize("argv", [[], ["auth"]])
+def test_validating_takes_no_lock(repo, auth, cli, monkeypatch, argv):
+    taken = []
+    monkeypatch.setattr("fcntl.flock", lambda handle, how: taken.append(how))
+    validated(cli, *argv)
+    assert taken == []
 
 
 def test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer(repo, auth, cli):

@@ -1,20 +1,32 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "b917d32e397807f8",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 7,
+      "name": "the command links check: check is kept for the stale check and the check of a pull request; no other command is named so",
+      "fingerprint": "4dc6-f65bd7d5a025350f"
+    },
+    {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 6,
-      "name": "the command record validate",
+      "name": "the command record validate: The command is record validate",
       "fingerprint": "4dc6-8885ab388c449bb9"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/cli/test_index.py",
+      "lines": 4,
+      "name": "test_only_the_stale_check_has_the_word_check_in_its_name: check is kept for the stale check and the check of a pull request; no other command is named so",
+      "fingerprint": "bb06-1e0b4eaebb7f6123"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 4,
-      "name": "test_an_extra_or_malformed_argument_is_refused",
-      "fingerprint": "9314-e1c4e116c68fed2d"
+      "name": "test_a_new_planned_record_is_valid: The command is record validate",
+      "fingerprint": "9736-278ace507e3b4e38"
     }
   ],
   "references": {

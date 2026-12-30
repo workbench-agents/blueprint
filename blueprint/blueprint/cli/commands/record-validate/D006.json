@@ -1,7 +1,7 @@
 {
   "id": "D006",
-  "title": "A structure issue and a faulty of are reported by record validate only",
-  "statement": "A `structure` issue and a faulty `of` stay unmentioned in `record show`. `record validate` reports them.",
+  "title": "Structure issues and a faulty of are for record validate to report",
+  "statement": "A `structure` issue and a faulty `of` stay unmentioned in `record show`, except a short name two records hold, which refuses the command ([[record:D009]]). `record validate` reports them.",
   "why": "They are findings about the record as it stands on disk, which is the question `record validate` answers.",
   "topic": "interface",
   "section": "output"
