@@ -10,6 +10,7 @@ from tests.plugin.cli.blueprint.support import (
     AUTH,
     SYSTEM,
     UNIT,
+    edit_record,
     links_file,
     refused_as_damaged,
     unit_file,
@@ -146,6 +147,15 @@ def test_a_new_why_or_another_place_in_the_outline_leaves_the_unit_intact(linked
     assert stale(cli) == {}
 
 
+@pytest.mark.parametrize("place", [{"topic": "interface", "section": "failure"}, {"of": "D002"}])
+def test_a_unit_moved_to_a_section_or_under_another_unit_stays_intact(linked, cli, place):
+    record = linked / "blueprint" / "auth" / "record.json"
+    record.write_text(json.dumps(json.loads(record.read_text()) | {"types": ["command"]}))
+    code, reply = cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | place)
+    assert code == 0, reply
+    assert stale(cli) == {}
+
+
 @pytest.mark.parametrize(("before", "after"), [("Plain.", "As [[D002]] says."), ("As [[D002]] says.", "Plain.")])
 def test_a_why_that_cites_another_unit_than_before_makes_its_unit_stale(linked, cli, before, after):
     # Else a unit cited since would be reworded unseen, and one no longer cited would still count.
@@ -169,14 +179,25 @@ def test_a_reworded_cited_unit_makes_the_unit_stale(linked, cli):
     assert unit["cited"] == [{"unit": "auth:D002", "gone": False}]
 
 
-def test_a_unit_reworded_together_with_the_unit_it_cites_is_given_both_reasons(linked, cli):
-    cites = UNIT | {"statement": "As [[D002]] says."}
-    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=cites)[0] == 0
+def test_the_planned_units_of_every_record_are_listed(linked, cli):
+    edit_record(linked, types=["system", "code"])
+    for name in ("billing", "mail"):
+        cli("record", "create", "--under", "auth", stdin=AUTH | {"name": name.title(), "short_name": name})
+        assert cli("unit", "create", name, "--kind", "D", stdin=UNIT)[0] == 0
+    assert cli("unit", "create", "mail", "--kind", "D", stdin=UNIT | {"title": "Send them"})[0] == 0
+    assert check(cli)["planned"] == ["billing:D001", "mail:D001", "mail:D002"]
+
+
+def test_each_reason_a_unit_is_stale_is_given_when_several_hold(linked, cli):
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"statement": "As [[D002]] says."})[0] == 0
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
     commit(linked, "cite D002")
-    revised(linked, "D001")
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    (linked / "tests" / "test_login.py").unlink()
+    revised(linked, "D001", title="Use passkeys")
     revised(linked, "D002")
-    assert stale(cli)["auth:D001"]["reasons"] == ["unit_revised", "cited_unit_revised"]
+    reasons = stale(cli)["auth:D001"]["reasons"]
+    assert sorted(reasons) == ["anchor_changed", "cited_unit_revised", "proof_lost", "unit_revised"]
 
 
 def test_every_damaged_unit_and_links_file_of_the_tree_stops_the_check(linked, cli):
@@ -199,6 +220,30 @@ def test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are
     assert reply["planned"] == []
     spread = {"state": "partly_built", "unit_states": {"planned": 0, "implemented": 1, "verified": 0}}
     assert reply["records"] == {"auth": spread | {"stale": 2}, "billing": spread | {"stale": 1}}
+
+
+def test_a_check_writes_no_lines_anew_for_a_unit_that_only_shifted(linked, cli):
+    edit(linked, "src/login.py", "import os\n", "import os\nimport re\n")
+    assert check(cli)["stale"] == []
+    assert git(linked, "status", "--porcelain").split() == ["M", "src/login.py"]
+
+
+def test_a_why_that_cites_one_unit_in_place_of_another_makes_its_unit_stale(linked, cli):
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"why": "As [[D002]] says."})[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"why": "As [[R001]] says."})[0] == 0
+    assert stale(cli)["auth:D001"]["reasons"] == ["unit_revised"]
+
+
+def test_the_baseline_is_that_of_the_units_own_links_file(linked, cli):
+    # Another unit linked after the rename says nothing of where the file of this one went.
+    git(linked, "mv", "src/login.py", "src/signin.py")
+    commit(linked, "rename")
+    other = {"anchors": [{"file": "tests/test_login.py", "start": 1, "end": 2}]}
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=other)[0] == 0
+    commit(linked, "link D002")
+    reply = check(cli)
+    assert (reply["stale"], [unit["unit"] for unit in reply["moved"]]) == ([], ["auth:D001"])
 
 
 def test_a_damaged_links_file_of_a_systems_unit_stops_the_check(linked, cli):
@@ -363,6 +408,16 @@ def test_lines_moved_to_another_file_as_they_were_leave_their_unit_intact_and_ar
     assert (anchor["state"], anchor["now"]) == ("moved", {"file": "src/enter.py", "start": 4, "end": 6})
 
 
+def test_lines_moved_to_a_file_that_was_there_before_are_found_in_it(long, cli):
+    (long / "src" / "enter.py").write_text("import login\n\n\nx = 1\n")
+    commit(long, "enter")
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LONG_LINK | {"proofs": []})[0] == 0
+    commit(long, "link again")
+    split(long)
+    [unit] = check(cli)["moved"]
+    assert unit["places"][0]["now"] == {"file": "src/enter.py", "start": 4, "end": 6}
+
+
 def test_lines_that_shifted_in_their_file_are_found_there_though_another_file_has_a_new_copy(long, cli):
     (long / "src" / "login.py").write_text(f"import os\n\n\n{LONG}\n\n{CHECK}")
     (long / "src" / "enter.py").write_text(LONG)
@@ -377,6 +432,32 @@ def test_a_renamed_file_is_named_among_the_moved_ones(linked, cli):
     reply = check(cli)
     assert reply["stale"] == []
     assert [unit["unit"] for unit in reply["moved"]] == ["auth:D001"]
+
+
+def test_a_renamed_file_is_looked_in_before_the_others(long, cli):
+    git(long, "mv", "src/login.py", "src/signin.py")
+    (long / "src" / "enter.py").write_text(LONG)
+    commit(long, "rename and copy")
+    [unit] = check(cli)["moved"]
+    assert unit["places"][0]["now"] == {"file": "src/signin.py", "start": 1, "end": 3}
+
+
+def test_lines_moved_to_another_file_on_a_branch_after_linking_are_lost_after_a_squash_merge(long, cli):
+    # As for a renamed file (links:C003): in the squash commit the lines are where they went already.
+    main = git(long, "branch", "--show-current")
+    git(long, "checkout", "-q", "-b", "feat")
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LONG_LINK)[0] == 0
+    commit(long, "link D002")
+    split(long)
+    assert check(cli)["stale"] == []
+    git(long, "checkout", "-q", main)
+    git(long, "merge", "-q", "--squash", "feat")
+    git(long, "commit", "-q", "-m", "squash")
+    assert stale(cli)["auth:D002"]["reasons"] == ["anchor_changed"]
+    (moved, *_) = LONG_LINK["anchors"]
+    again = LONG_LINK | {"anchors": [moved | {"file": "src/enter.py", "start": 4, "end": 6}]}
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=again)[0] == 0
+    assert "auth:D002" not in stale(cli)
 
 
 def test_lines_moved_to_another_file_are_listed_there_when_their_unit_is_stale(long, cli):
@@ -417,6 +498,17 @@ def test_a_copy_that_stood_there_before_is_not_where_the_lines_went(long, cli):
     (long / "src" / "old.py").write_text(f"# old\n{LONG}")
     edit(long, "src/login.py", "return found", "return None")
     commit(long, "edit")
+    assert stale(cli)["auth:D001"]["reasons"] == ["anchor_changed"]
+
+
+def test_a_copy_that_stood_in_a_file_renamed_since_is_not_where_the_lines_went(long, cli):
+    (long / "src" / "old.py").write_text(LONG)
+    commit(long, "a copy")
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LONG_LINK | {"proofs": []})[0] == 0
+    commit(long, "link again")
+    git(long, "mv", "src/old.py", "src/older.py")
+    edit(long, "src/login.py", "return found", "return None")
+    commit(long, "rename the copy and edit")
     assert stale(cli)["auth:D001"]["reasons"] == ["anchor_changed"]
 
 
@@ -495,6 +587,19 @@ def test_a_file_renamed_after_its_links_file_was_merged_in_is_found(linked, cli)
     git(linked, "merge", "-q", "--no-edit", "feat")
     git(linked, "mv", "src/login.py", "src/signin.py")
     commit(linked, "rename")
+    assert check(cli)["stale"] == []
+
+
+def test_a_file_renamed_on_main_before_a_branch_that_linked_it_was_merged_in_is_found(linked, cli):
+    # The merge took the links file from the branch, whose commit still has the file under its old name (links:D038).
+    main = branch(linked)
+    git(linked, "checkout", "-q", "-b", "feat")
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
+    commit(linked, "feat links D002")
+    git(linked, "checkout", "-q", main)
+    git(linked, "mv", "src/login.py", "src/signin.py")
+    commit(linked, "rename")
+    git(linked, "merge", "-q", "--no-edit", "feat")
     assert check(cli)["stale"] == []
 
 
@@ -616,6 +721,26 @@ def test_a_stale_unit_names_its_files_with_a_change_not_committed_yet(linked, cl
     edit(linked, "src/login.py", "return check(user)", "return None")
     (linked / "tests" / "test_login.py").unlink()
     assert stale(cli)["auth:D001"]["uncommitted"] == ["src/login.py", "tests/test_login.py"]
+
+
+def test_a_stale_unit_names_its_own_file_and_a_staged_one_under_its_new_name(linked, cli):
+    revised(linked, "D001")
+    git(linked, "mv", "src/login.py", "src/auth.py")
+    assert stale(cli)["auth:D001"]["uncommitted"] == ["blueprint/auth/D001.json", "src/auth.py", "src/login.py"]
+
+
+def test_a_change_that_is_only_staged_is_named(linked, cli):
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    git(linked, "add", "src/login.py")
+    assert stale(cli)["auth:D001"]["uncommitted"] == ["src/login.py"]
+
+
+def test_a_links_file_that_is_staged_keeps_the_baseline_of_the_commit_that_last_wrote_it(linked, cli):
+    link = git(linked, "rev-parse", "HEAD")
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK | {"proofs": []})[0] == 0
+    git(linked, "add", "-A")
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    assert stale(cli)["auth:D001"]["baseline"] == link
 
 
 def test_a_unit_linked_again_but_not_committed_names_the_commit_that_last_wrote_its_file(linked, cli):

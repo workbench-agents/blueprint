@@ -20,21 +20,21 @@
       "file": "plugin/cli/blueprint/links/impact.py",
       "start": 18,
       "end": 22,
-      "name": "why high: constraint, anchor or proof lost, proof changed",
+      "name": "constraint, anchor or proof lost, proof changed",
       "fingerprint": "71cf9537a2a4d2f2"
     },
     {
       "file": "plugin/cli/blueprint/links/impact.py",
       "start": 27,
       "end": 29,
-      "name": "why high: constraint, anchor or proof lost, proof changed",
+      "name": "constraint, anchor or proof lost, proof changed",
       "fingerprint": "a7165f103c3ee18d"
     },
     {
       "file": "plugin/cli/blueprint/links/impact.py",
       "start": 30,
       "end": 33,
-      "name": "why high: cited or owns",
+      "name": "cited or owns",
       "fingerprint": "1d826a33bd6124d8"
     },
     {
@@ -43,6 +43,13 @@
       "end": 34,
       "name": "the reasons are the closed list of sync:D007",
       "fingerprint": "ba336e8b13e23d63"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/impact.py",
+      "start": 37,
+      "end": 39,
+      "name": "High or low",
+      "fingerprint": "cd5a8fd2c053c18b"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
@@ -60,6 +67,13 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 127,
+      "end": 131,
+      "name": "From what was found of the unit",
+      "fingerprint": "c0570ad7d7f65cf9"
+    },
     {
       "file": "tests/plugin/cli/blueprint/links/test_impact.py",
       "start": 7,
@@ -85,7 +99,7 @@
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "start": 124,
       "end": 134,
-      "name": "links check returns the impact of each stale unit, high or low; why high: cited or owns",
+      "name": "cited or owns; links check returns the impact of each stale unit, high or low",
       "fingerprint": "3c20d94bbc514230"
     }
   ],

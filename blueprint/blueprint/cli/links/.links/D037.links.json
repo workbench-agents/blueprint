@@ -20,10 +20,17 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 520,
-      "end": 530,
+      "start": 635,
+      "end": 645,
       "name": "test_a_shallow_clone_is_refused_only_when_a_file_must_be_found_in_history",
       "fingerprint": "9ccccad9f57216ec"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 648,
+      "end": 657,
+      "name": "Refuses for lines not found in a file still there",
+      "fingerprint": "f730b1b387f2d63d"
     }
   ],
   "references": {}

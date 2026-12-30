@@ -25,8 +25,8 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 92,
-      "end": 99,
+      "start": 93,
+      "end": 100,
       "name": "unit link writes a faulty or missing file anew",
       "fingerprint": "3226872550f7033b"
     }
@@ -34,17 +34,31 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1201,
-      "end": 1208,
+      "start": 799,
+      "end": 844,
+      "name": "From the anchors and proofs it is given",
+      "fingerprint": "63b119c6cf1b2332"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1239,
+      "end": 1246,
       "name": "unit link writes a damaged or missing file anew",
       "fingerprint": "2e2771056d7b78c0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1211,
-      "end": 1217,
+      "start": 1249,
+      "end": 1255,
       "name": "a damaged links file is reported; with no code yet the user removes it",
       "fingerprint": "3fc0254fa0cc5c51"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1258,
+      "end": 1262,
+      "name": "A unit with no code yet needs no file",
+      "fingerprint": "ea1c2088ce4652fc"
     }
   ],
   "references": {

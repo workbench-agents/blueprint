@@ -82,6 +82,13 @@
       "fingerprint": "e87e22d120e2be26"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 306,
+      "end": 312,
+      "name": "The reader joins the two",
+      "fingerprint": "ba0bdfa3d9d1871c"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
       "start": 525,
       "end": 535,
@@ -103,9 +110,23 @@
       "fingerprint": "20fc979487279bed"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "start": 27,
+      "end": 33,
+      "name": "A unit's file holds only the design",
+      "fingerprint": "0172a6666f3b1764"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "start": 36,
+      "end": 63,
+      "name": "A unit's file holds only the design",
+      "fingerprint": "45c0a71feedc848f"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 165,
-      "end": 171,
+      "start": 196,
+      "end": 202,
       "name": "it holds the unproven claims too",
       "fingerprint": "caa75a152e58ea70"
     }

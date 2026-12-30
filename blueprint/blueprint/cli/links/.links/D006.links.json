@@ -20,8 +20,15 @@
       "file": "plugin/cli/blueprint/links/stale.py",
       "start": 84,
       "end": 98,
-      "name": "A place whose lines are where its links file says, as they were, is intact; Any other is looked for by its fingerprint in its file; When the file is gone from its path, git is asked for its new name since the baseline; Then D040 says where else",
+      "name": "When the file is gone from its path, git is asked for its new name since the baseline; A place whose lines are where its links file says, as they were, is intact; Any other is looked for by its fingerprint in its file; Then D040 says where else",
       "fingerprint": "9cba01858ff76e53"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 101,
+      "end": 113,
+      "name": "Any other is looked for by its fingerprint in its file",
+      "fingerprint": "4bbf93baa590e1f4"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
@@ -34,73 +41,94 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 56,
-      "end": 72,
+      "start": 57,
+      "end": 73,
       "name": "A place whose lines are where its links file says, as they were, is intact",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 86,
-      "end": 91,
+      "start": 87,
+      "end": 92,
       "name": "Any other is looked for by its fingerprint in its file",
       "fingerprint": "c64b4aabb9a357de"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 94,
-      "end": 103,
+      "start": 95,
+      "end": 104,
       "name": "taken nearest to where it was",
       "fingerprint": "ad840436a0961397"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 106,
-      "end": 117,
+      "start": 107,
+      "end": 118,
       "name": "Any other is looked for by its fingerprint in its file",
       "fingerprint": "af79817388a70579"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 267,
-      "end": 278,
+      "start": 322,
+      "end": 333,
       "name": "A place whose lines are where its links file says, as they were, is intact; Any other is looked for by its fingerprint in its file",
       "fingerprint": "c0d899cfa204b32c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 310,
-      "end": 318,
+      "start": 365,
+      "end": 373,
       "name": "When the file is gone from its path, git is asked for its new name since the baseline",
       "fingerprint": "b87b1d561234fe2c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 345,
-      "end": 353,
+      "start": 400,
+      "end": 408,
       "name": "Then D040 says where else",
       "fingerprint": "d03e1bfcc9fb879d"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 356,
-      "end": 362,
+      "start": 421,
+      "end": 427,
       "name": "Then D040 says where else",
       "fingerprint": "242ce634d3e5e58e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 574,
-      "end": 577,
+      "start": 437,
+      "end": 442,
+      "name": "The file git names is looked in first",
+      "fingerprint": "0d6d3c40d5488848"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 617,
+      "end": 623,
+      "name": "When the file is gone from its path, git is asked for its new name since the baseline",
+      "fingerprint": "c830903549ba07bb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 689,
+      "end": 692,
       "name": "When the file is gone from its path, git is asked for its new name since the baseline",
       "fingerprint": "46cf197348d7094e"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 918,
+      "end": 923,
+      "name": "Any other is looked for by its fingerprint in its file",
+      "fingerprint": "8b63c8665eabe701"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 437,
-      "end": 451,
+      "start": 502,
+      "end": 519,
       "name": "Then D040 says where else",
-      "fingerprint": "f47bb1d14b30c25d"
+      "fingerprint": "b981694e2864e288"
     }
   ],
   "references": {

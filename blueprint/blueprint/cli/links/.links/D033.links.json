@@ -27,45 +27,52 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 56,
-      "end": 72,
+      "start": 57,
+      "end": 73,
       "name": "each stale unit named with its state and reasons",
       "fingerprint": "4031fe754a182c0e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 160,
-      "end": 169,
+      "start": 170,
+      "end": 179,
       "name": "each cited unit reworded or gone",
       "fingerprint": "046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 201,
-      "end": 206,
+      "start": 256,
+      "end": 261,
       "name": "each cited unit reworded or gone",
       "fingerprint": "88290f1e0e3ad16b"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 229,
-      "end": 233,
+      "start": 284,
+      "end": 288,
       "name": "each stale unit named with its state and reasons",
       "fingerprint": "8372d104b5596a50"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 458,
-      "end": 465,
+      "start": 560,
+      "end": 567,
       "name": "each place not intact with its state and where it is now",
       "fingerprint": "832b2c9011943beb"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 595,
-      "end": 602,
+      "start": 710,
+      "end": 717,
       "name": "its baseline and files not committed",
       "fingerprint": "92a61fb3a71df05c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 720,
+      "end": 723,
+      "name": "Files not committed",
+      "fingerprint": "a5a39683667d61a0"
     }
   ],
   "references": {

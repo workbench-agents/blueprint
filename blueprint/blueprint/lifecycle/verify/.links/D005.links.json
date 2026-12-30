@@ -6,28 +6,35 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "start": 41,
       "end": 41,
-      "name": "sync skill: it sees the units, their code and tests, and nothing of the session that linked them",
+      "name": "it sees the units, their code and tests, and nothing of the session that linked them",
       "fingerprint": "2cc48a706a4b353c"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 39,
-      "end": 39,
-      "name": "skill: what it finds comes back to the session that started it",
+      "start": 13,
+      "end": 13,
+      "name": "It sees the units, their code and their tests",
+      "fingerprint": "afcae30ea7af6ab6"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "start": 41,
+      "end": 41,
+      "name": "what it finds comes back to the session that started it",
       "fingerprint": "115f34ec96dc4842"
     },
     {
       "file": "plugin/skills/verify/SKILL.md",
       "start": 5,
       "end": 5,
-      "name": "frontmatter: the skill runs in a forked context; frontmatter: it sees the units, their code and tests, and nothing of the session that linked them",
+      "name": "it sees the units, their code and tests, and nothing of the session that linked them; the skill runs in a forked context",
       "fingerprint": "08358f85e785d762"
     },
     {
       "file": "plugin/skills/verify/SKILL.md",
       "start": 6,
       "end": 6,
-      "name": "frontmatter: what it finds comes back to the session that started it",
+      "name": "what it finds comes back to the session that started it",
       "fingerprint": "eff4d94e8a252ffd"
     }
   ],
@@ -35,9 +42,9 @@
     {
       "file": "tests/plugin/skills/verify/test_skill.py",
       "start": 9,
-      "end": 14,
-      "name": "test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own: the skill runs in a forked context",
-      "fingerprint": "aa29cc4ae914ad64"
+      "end": 16,
+      "name": "the skill runs in a forked context",
+      "fingerprint": "c7bbb8b3fcc5ae9c"
     }
   ],
   "references": {}

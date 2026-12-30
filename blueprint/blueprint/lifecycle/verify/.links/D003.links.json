@@ -6,15 +6,15 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "start": 5,
       "end": 5,
-      "name": "skill: it makes no such change and runs no test",
+      "name": "Makes no such change and runs no test",
       "fingerprint": "1fe2acc9eac51ba0"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "start": 20,
       "end": 20,
-      "name": "skill: verify names the change that would break a claim and follows the test with it by reading",
-      "fingerprint": "dbf61d3d343c2cf2"
+      "name": "Names the change and follows the test by reading",
+      "fingerprint": "d87fd81f4061a552"
     }
   ],
   "proofs": [],
