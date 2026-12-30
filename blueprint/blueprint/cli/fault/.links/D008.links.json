@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "5e4595ef46356273",
+  "wording": "75bce9e3614cf688",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
@@ -23,7 +23,7 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 5,
-      "name": "record show --unit: record show --unit still returns a healthy unit",
+      "name": "record show --unit: record show --unit returns a healthy unit",
       "fingerprint": "1569-0b21a996228dda74"
     },
     {
@@ -35,7 +35,7 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
-      "name": "the units asked for: record show --unit still returns a healthy unit",
+      "name": "the units asked for: record show --unit returns a healthy unit",
       "fingerprint": "9b68-9b68059c14d01eef"
     },
     {
@@ -89,6 +89,12 @@
       "fingerprint": "03eb-ac8b304a94a85833"
     },
     {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "of any record: any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "fingerprint": "d116-74a154b512719d3f"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 12,
       "name": "its links files: a damaged unit or links file stops record show",
@@ -96,8 +102,14 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 17,
+      "name": "record show of a system, a unit beneath it: a command is stopped only by a damaged file it reads",
+      "fingerprint": "dad3-9597e5c233610588"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 15,
-      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show: record show --unit still returns a healthy unit; test_only_a_damaged_file_of_the_units_asked_for_stops_show: a damaged unit or links file stops record show",
+      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show: record show --unit returns a healthy unit; test_only_a_damaged_file_of_the_units_asked_for_stops_show: a damaged unit or links file stops record show",
       "fingerprint": "69ef-17812740c31585fc"
     },
     {
@@ -131,6 +143,18 @@
       "fingerprint": "2a4e-174578bd7e6c7e3b"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 5,
+      "name": "unit create, a links file: a command is stopped only by a damaged file it reads",
+      "fingerprint": "d124-beaf2f32de956737"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 6,
+      "name": "one that goes too: a damaged unit stops unit remove unless it goes too",
+      "fingerprint": "db38-e68305fd3b2453e8"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 5,
       "name": "test_remove_waits_while_a_unit_left_behind_is_damaged: a damaged unit stops unit remove unless it goes too",
@@ -149,19 +173,5 @@
       "fingerprint": "9b27-5e573a351d0002aa"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "A damaged unit does not stop unit remove when it goes too",
-      "note": "No test removes a damaged unit. `if number not in removed` left out (remove.py:49), or units.sound for units.numbers in the check of missing ones, stays green: unit/test_remove.py test_remove_refuses_units_git_does_not_hold damages R001 but takes the same error and file name."
-    },
-    {
-      "claim": "They are stopped by such a file in any record of the tree",
-      "note": "Every test of these commands has its damage in the only record. `damaged = {short_name: ...}` for `damaged[short_name] = ...` (report.py:77) keeps the last record alone, so damage in an earlier one passes, and every test stays green."
-    },
-    {
-      "claim": "A damaged file a command does not need stops none",
-      "note": "No test: unit create with a damaged links file (create.py:49 + damaged_links), record show of a system with a damaged unit in a component (commands.py:130 + damaged_units). unit remove with a damaged links file: unit/test_remove.py test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal."
-    }
-  ]
+  "references": {}
 }

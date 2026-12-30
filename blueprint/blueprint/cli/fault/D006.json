@@ -1,7 +1,7 @@
 {
   "id": "D006",
   "title": "A damaged file is replaced through the CLI while others are damaged",
-  "statement": "`unit revise`, `outline revise` and `unit link` replace a damaged unit, outline or links file whatever it holds. Other damaged units do not stop them, but for one the linked unit cites. A unit's id is the name of its file. When a file holds another unit, its fix says to take the text from git.",
+  "statement": "`unit revise`, `outline revise` and `unit link` replace the damaged file whatever it holds ([[R005]] aside). Other damaged units do not stop them, but for one the linked unit cites. A unit's id is the name of its file. When a file holds another unit, its fix says to take the text from git.",
   "why": "A lowered limit damages several units at once, and each repair goes through the checks the CLI exists to run. No unit is left for the user to repair by hand.",
   "of": "D001"
 }

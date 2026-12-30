@@ -27,17 +27,13 @@
       "lines": 7,
       "name": "test_a_folder_where_the_outline_file_should_be_is_named_in_the_refusal: an outline.json that is a folder is answered failed with environment",
       "fingerprint": "bc5c-0c55afce1a8693dc"
-    }
-  ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "An outline.json that is a folder is not taken for a damaged outline",
-      "note": "shared/stored.py:25 catching OSError and giving a Faulty leaves P1 green: outline revise then replaces the \"damaged\" outline and its write fails as environment. Needs a read, as record show or validate, of a folder outline."
     },
     {
-      "claim": "It is a path the CLI cannot read, not a missing outline",
-      "note": "is_file() for exists() (outline/store.py:25): record show gives an empty outline, P1 stays green as its write fails. record/test_commands.py test_with_unit_no_file_but_those_of_the_units_asked_for_is_read sees it only as root: else D002, chmod 0, gives environment first."
+      "file": "tests/plugin/cli/blueprint/outline/test_store.py",
+      "lines": 6,
+      "name": "a command that reads it: an outline.json that is a folder is answered failed with environment",
+      "fingerprint": "ae70-c8654a8fc2c439d2"
     }
-  ]
+  ],
+  "references": {}
 }

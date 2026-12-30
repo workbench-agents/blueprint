@@ -53,6 +53,12 @@
       "fingerprint": "e98a-ac4f01f8003efb53"
     },
     {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 12,
+      "name": "several of a kind: with no name the damaged files are counted and nothing they hold is returned",
+      "fingerprint": "638c-1b9ed9263d10af76"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
       "lines": 8,
       "name": "a file that holds another unit: the content is its JSON, or its text when it is not JSON",

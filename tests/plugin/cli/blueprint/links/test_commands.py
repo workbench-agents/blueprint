@@ -221,6 +221,14 @@ def test_every_damaged_unit_and_links_file_of_the_tree_stops_the_check(linked, c
     refused_as_damaged(cli("links", "check"), "blueprint/auth/D001.json", "blueprint/auth/.links/D002.links.json")
 
 
+def test_the_damaged_files_of_every_record_are_named_with_the_command_for_each(linked, cli):
+    edit_record(linked, types=["system", "code"])
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    unit_file(linked, "D002").write_text("{")
+    unit_file(linked, "D001", "auth/billing").write_text("{")
+    refused_as_damaged(cli("links", "check"), "blueprint/auth/D002.json", "blueprint/auth/billing/D001.json")
+
+
 def test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are_checked(linked, cli):
     # D001 of auth is linked, and D002 is not: a system's unit without a link is not a planned one.
     record = linked / "blueprint" / "auth" / "record.json"
@@ -821,3 +829,11 @@ def test_show_stops_at_a_damaged_links_file_and_at_a_damaged_unit_of_the_file(li
     refused_as_damaged(cli("links", "show", "src/login.py"), "blueprint/auth/D001.json")
     write_links(linked, "D001", "{}")
     refused_as_damaged(cli("links", "show", "src/login.py"), "blueprint/auth/.links/D001.links.json")
+
+
+def test_show_names_the_damaged_units_before_the_links_files(linked, cli):
+    unit_file(linked, "D001").write_text("{}")
+    write_links(linked, "D002", "{}")
+    refused_as_damaged(
+        cli("links", "show", "src/login.py"), "blueprint/auth/D001.json", "blueprint/auth/.links/D002.links.json"
+    )

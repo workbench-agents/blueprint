@@ -76,12 +76,6 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 9,
-      "name": "issues_of: the folder's name: Another fault may hide it",
-      "fingerprint": "2a96-ea788e474b0c3e9b"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 1,
       "name": "links_issues: a damaged unit: Another fault may hide it",
       "fingerprint": "bef1-bef1df3b40ec3c39"
@@ -156,6 +150,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "files of two records: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "d116-74a154b512719d3f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
       "name": "links check: Every other command that needs it answers failed, names it and points to record validate",
       "fingerprint": "9bb7-2977d01fd37c9ac9"
@@ -165,6 +165,12 @@
       "lines": 7,
       "name": "links show: Every other command that needs it answers failed, names it and points to record validate",
       "fingerprint": "03eb-ac8b304a94a85833"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 17,
+      "name": "files of a system and of a component: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "dad3-9597e5c233610588"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
@@ -183,6 +189,12 @@
       "lines": 16,
       "name": "an outline: record validate with a name returns a damaged unit, outline or links file as an issue marked damaged, with content",
       "fingerprint": "af34-5378311a06e4e2ea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 13,
+      "name": "record show of a system above: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "68ef-8cd7685e2dcc1c08"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
@@ -213,6 +225,12 @@
       "lines": 7,
       "name": "a links file: record validate with a name returns a damaged unit, outline or links file as an issue marked damaged, with content",
       "fingerprint": "79a1-3fc0254fa0cc5c51"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 7,
+      "name": "the record of the cited unit: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "1168-53f22a41768d5419"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",

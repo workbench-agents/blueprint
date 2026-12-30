@@ -3,6 +3,18 @@
   "wording": "2c9e6d8b7f97ebe8",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 9,
+      "name": "problems: declared sections: an outline.json that breaks a rule against the types is damaged, as one that does not fit its model",
+      "fingerprint": "56bb-1008c0ecf4cc8fa4"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 4,
+      "name": "problems: marks: an outline.json that breaks a rule against the types is damaged, as one that does not fit its model",
+      "fingerprint": "5ddf-d930ca8b11fcd552"
+    },
+    {
       "file": "plugin/cli/blueprint/outline/store.py",
       "lines": 7,
       "name": "read_outline: an outline.json that breaks a rule against the types is damaged, as one that does not fit its model",
@@ -16,6 +28,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 31,
+      "name": "each rule: an outline.json that breaks a rule against the types is damaged, as one that does not fit its model",
+      "fingerprint": "af34-ef218b296918470a"
+    },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_store.py",
       "lines": 7,

@@ -1,7 +1,7 @@
 {
   "id": "D012",
   "title": "The fix of a record.json that does not fit names no cause",
-  "statement": "When `record.json` does not fit its model, the fix says so, and that it is repaired by hand: each field at fault with what is wrong, and any name it may not hold as one to remove. Only a file that is not JSON, or a counter not above the numbers in use, is said to be changed outside Blueprint.",
+  "statement": "When `record.json` does not fit its model, the fix says so, and that it is repaired by hand: each field at fault and why, and a name it may not hold as one to remove. Only a file that is not JSON ([[R005]] aside), or a counter not above the numbers in use, is said to be changed outside Blueprint.",
   "why": "An earlier Blueprint may have written a field, a type or a length that this one no longer takes, and the agent would then tell the user of an edit nobody made. No Blueprint writes a file that is not JSON or a counter that is too low. This was delegated (U4).",
   "of": "D002"
 }

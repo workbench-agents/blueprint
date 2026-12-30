@@ -54,9 +54,27 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "links show: the files a refusal names are in the order outline, units, links files",
+      "fingerprint": "16fa-b7b1dffc520c0908"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
       "name": "the units, then the links files: the files a refusal names are in the order outline, units, links files",
       "fingerprint": "9bb7-2977d01fd37c9ac9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 17,
+      "name": "record show: the files a refusal names are in the order outline, units, links files",
+      "fingerprint": "dad3-9597e5c233610588"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 6,
+      "name": "every issue of a unit: the issues of record validate are in the order outline, units, links files",
+      "fingerprint": "7236-0b4a665d99536891"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
@@ -79,15 +97,5 @@
   ],
   "references": {
     "links:C001": "a220555253f423f3"
-  },
-  "unproven": [
-    {
-      "claim": "record validate lists a unit's other issues (of, citations) before the links files too",
-      "note": "links_issues moved above of_issues or citation_issues (validation.py:247-249) leaves every test green: none has a unit with a bad of or citation together with a links issue. record/test_validation.py test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order has no links file."
-    },
-    {
-      "claim": "A refusal of record show, with or without --unit, and of links show names the units before the links files",
-      "note": "damaged_links before damaged_units in record/commands.py:126, record/commands.py:152 or links/commands.py:100 leaves every test green: none has a damaged unit and a damaged links file at once for these commands."
-    }
-  ]
+  }
 }

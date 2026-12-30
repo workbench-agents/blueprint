@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "ab04c3bfd81a25dc",
+  "wording": "393a30892779f8ce",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
@@ -30,6 +30,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 25,
+      "name": "each of the four faults: only a file that is not JSON, or a counter not above the numbers in use, is said to be changed outside Blueprint",
+      "fingerprint": "af34-2a40190da17c8de2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
       "lines": 9,
       "name": "test_a_field_a_record_file_may_not_hold_is_to_be_removed_and_no_one_is_said_to_have_added_it: a file that does not fit gets each field at fault, and that it is repaired by hand; test_a_field_a_record_file_may_not_hold_is_to_be_removed_and_no_one_is_said_to_have_added_it: a name it may not hold is one to remove",
       "fingerprint": "b208-bd556d7be49ebd58"
@@ -47,6 +53,12 @@
       "fingerprint": "86e9-62035be0c7c19dea"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 7,
+      "name": "test_a_wrong_or_missing_field_of_a_record_file_is_told_with_what_is_wrong_with_it: a file that does not fit gets each field at fault, and that it is repaired by hand",
+      "fingerprint": "6d59-22e823a969b85e59"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 8,
       "name": "test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind: only a file that is not JSON, or a counter not above the numbers in use, is said to be changed outside Blueprint",
@@ -59,5 +71,7 @@
       "fingerprint": "ce33-d2b51916aa93547f"
     }
   ],
-  "references": {}
+  "references": {
+    "fault:R005": "88a5b8175da6f866"
+  }
 }

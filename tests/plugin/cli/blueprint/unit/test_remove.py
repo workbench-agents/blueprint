@@ -76,6 +76,14 @@ def test_remove_waits_while_a_unit_left_behind_is_damaged(three, cli):
     assert (three / "D002.json").exists()
 
 
+def test_a_damaged_unit_is_removed(three, repo, cli):
+    (three / "R001.json").write_text("{")
+    commit_all(repo)
+    code, reply = cli("unit", "remove", "auth", "--unit", "R001")
+    assert code == 0, reply
+    assert not (three / "R001.json").exists()
+
+
 @pytest.mark.parametrize("where", ["D001.json", ".links/D001.links.json"])
 def test_remove_refuses_a_unit_named_elsewhere(three, repo, cli, where):
     path = three / where
