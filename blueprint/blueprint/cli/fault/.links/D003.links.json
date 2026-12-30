@@ -3,29 +3,53 @@
   "wording": "2c9e6d8b7f97ebe8",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 9,
+      "name": "problems: declared sections: An outline.json that breaks a rule against the types is damaged, as one that does not fit its model",
+      "fingerprint": "56bb-1008c0ecf4cc8fa4"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 4,
+      "name": "problems: marks: An outline.json that breaks a rule against the types is damaged, as one that does not fit its model",
+      "fingerprint": "5ddf-d930ca8b11fcd552"
+    },
+    {
       "file": "plugin/cli/blueprint/outline/store.py",
-      "lines": 12,
-      "name": "read_outline",
-      "fingerprint": "1aea-fa5c1efb3c4fde2a"
+      "lines": 7,
+      "name": "read_outline: An outline.json that breaks a rule against the types is damaged, as one that does not fit its model",
+      "fingerprint": "c042-60a1e6062a197768"
     },
     {
       "file": "plugin/cli/blueprint/shared/stored.py",
       "lines": 7,
-      "name": "read",
+      "name": "read: An outline.json that breaks a rule against the types is damaged, as one that does not fit its model",
       "fingerprint": "14e3-1f9f4b6131549c5f"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 31,
+      "name": "each rule: An outline.json that breaks a rule against the types is damaged, as one that does not fit its model",
+      "fingerprint": "af34-ef218b296918470a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 6,
+      "name": "test_a_declared_section_under_a_topic_marked_not_applicable_is_refused: An outline.json that breaks a rule against the types is damaged, as one that does not fit its model",
+      "fingerprint": "aa11-2a10ea50b5034b6c"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/outline/test_store.py",
       "lines": 7,
-      "name": "test_an_outline_file_that_fits_the_model_but_not_the_types_is_faulty",
+      "name": "test_an_outline_file_that_fits_the_model_but_not_the_types_is_faulty: An outline.json that breaks a rule against the types is damaged, as one that does not fit its model",
       "fingerprint": "b431-d2d7bf2b4d1674f6"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 16,
-      "name": "test_a_damaged_outline_stops_show_and_validate_returns_what_it_holds",
+      "name": "test_a_damaged_outline_stops_show_and_validate_returns_what_it_holds: An outline.json that breaks a rule against the types is damaged, as one that does not fit its model",
       "fingerprint": "af34-5378311a06e4e2ea"
     }
   ],

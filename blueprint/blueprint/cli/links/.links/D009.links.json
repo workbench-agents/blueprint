@@ -1,17 +1,17 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "25b8770d9c9cb6b6",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 3,
-      "name": "LINKS_FOLDER, LINKS_SUFFIX, LINKS_FILE",
+      "name": "In the folder .links of its record; Named after the unit, as in D003.links.json",
       "fingerprint": "312b-1f3fa24b4546b4d3"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
       "lines": 2,
-      "name": "links_file",
+      "name": "In the folder .links of its record; Named after the unit, as in D003.links.json",
       "fingerprint": "9565-840c8ffdd6d98b62"
     }
   ],
@@ -19,13 +19,13 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
-      "name": "In the folder .links of its record, named after the unit",
+      "name": "In the folder .links of its record; Named after the unit, as in D003.links.json",
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 8,
-      "name": "test_link_writes_a_links_file_that_is_missing_or_damaged_while_another_unit_is_damaged",
+      "name": "Named after the unit, as in D003.links.json",
       "fingerprint": "0291-2e2771056d7b78c0"
     }
   ],

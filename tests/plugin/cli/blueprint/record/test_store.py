@@ -1,9 +1,10 @@
+import re
 from pathlib import Path
 
 import pytest
 
 from blueprint.record import loaded
-from tests.plugin.cli.blueprint.support import AUTH, add_unit, edit_record, record_file
+from tests.plugin.cli.blueprint.support import AUTH, COUNTERS, UNIT, add_unit, edit_record, record_file
 
 
 def test_a_missing_record_is_not_found_and_the_hint_lists_the_ones_there(repo, cli):
@@ -67,6 +68,42 @@ def test_a_record_file_no_blueprint_writes_is_said_to_be_changed_outside_it(repo
     assert "was changed outside Blueprint" in reply["hint"]
 
 
+@pytest.mark.parametrize(
+    ("changes", "outside"),
+    [(None, True), ({"next_number": COUNTERS}, True), ({"types": ["widget"]}, False), ({"short_name": "b"}, False)],
+)
+def test_no_write_to_a_record_goes_on_until_the_user_has_repaired_its_file(repo, cli, changes, outside):
+    cli("tree", "init", stdin=AUTH | {"types": ["system", "code"]})
+    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
+    if changes is None:
+        record_file(repo).write_text("{")
+    else:
+        edit_record(repo, **changes)
+    before = {path: path.read_bytes() for path in repo.rglob("*.json")}
+    for *argv, sent in (
+        ("unit", "create", "auth", "--kind", "D", UNIT | {"title": "Another"}),
+        ("unit", "revise", "auth", "--unit", "D001", UNIT | {"title": "Another"}),
+        ("unit", "link", "auth", "--unit", "D001", {"anchors": [{"file": "a.py", "start": 1, "end": 1}]}),
+        ("outline", "revise", "auth", {}),
+        ("record", "create", "--under", "auth", AUTH | {"short_name": "billing"}),
+    ):
+        code, reply = cli(*argv, stdin=sent)
+        assert (code, reply["error"]) in {(1, "invalid_input"), (1, "conflict")}, reply
+        assert "blueprint/auth/record.json" in reply["message"]
+        assert re.match(r"Tell the user that .* has to be ", reply["hint"])
+        assert ("outside Blueprint" in reply["hint"]) is outside
+    assert {path: path.read_bytes() for path in repo.rglob("*.json")} == before
+
+
+def test_a_wrong_or_missing_field_of_a_record_file_is_told_with_what_is_wrong_with_it(repo, cli):
+    cli("tree", "init", stdin=AUTH)
+    edit_record(repo, types="code", next_number={"D": 1, "C": 1})
+    _, reply = cli("record", "show", "auth")
+    assert "types: Input should be a valid array" in reply["hint"]
+    assert "next_number: " in reply["hint"]
+    assert "remove this field" not in reply["hint"]
+
+
 @pytest.mark.parametrize("text", ["{", "[]", "null", "5", ""])
 def test_a_record_file_that_is_not_a_json_object_is_refused(repo, cli, text):
     cli("tree", "init", stdin=AUTH)
@@ -84,6 +121,17 @@ def test_a_counter_at_or_below_an_existing_unit_is_a_conflict(repo, cli):
     assert code == 1
     assert reply["error"] == "conflict"
     assert "next_number.C has to be 2" in reply["hint"]
+
+
+def test_a_counter_above_only_some_of_the_units_is_a_conflict_too(repo, cli):
+    # A merge of two branches can leave the lower counter.
+    cli("tree", "init", stdin=AUTH)
+    for number in ("D001", "D002"):
+        add_unit(repo, number)
+    edit_record(repo, next_number=COUNTERS | {"D": 2})
+    code, reply = cli("record", "show", "auth")
+    assert (code, reply["error"]) == (1, "conflict")
+    assert "next_number.D has to be 3" in reply["hint"]
 
 
 def test_a_folder_named_like_a_record_file_is_no_record(repo, cli):

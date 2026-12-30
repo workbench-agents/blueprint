@@ -1,61 +1,97 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "f5b049a78e620996",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 1,
+      "name": "links show: the files a refusal names are in the order outline, units, links files",
+      "fingerprint": "5128-5128393f702299f5"
+    },
+    {
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 5,
-      "name": "the files a refusal names: units, then links files",
+      "name": "links check, sync, verify: the files a refusal names are in the order outline, units, links files",
       "fingerprint": "8d7b-0676d6ff8ed74afa"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 2,
+      "name": "record show --unit: the files a refusal names are in the order outline, units, links files",
+      "fingerprint": "4a2e-3630e75331aba83f"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "record show: the files a refusal names are in the order outline, units, links files",
+      "fingerprint": "0788-078807fa9fc55a64"
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
       "lines": 8,
-      "name": "the files a refusal names: the outline first",
+      "name": "the outline first: the files a refusal names are in the order outline, units, links files",
       "fingerprint": "70ee-dc304d3626105e40"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 19,
-      "name": "the issues of record validate",
+      "name": "issues_of: the issues of record validate are in the order outline, units, links files",
       "fingerprint": "d7c6-cf62991963c861a6"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 1,
-      "name": "unit create waits for the outline",
+      "name": "unit create: unit create refuses while the outline is damaged, for a unit with no place too",
       "fingerprint": "16e3-16e30808dc289ab1"
     },
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 3,
-      "name": "unit revise waits for the outline",
+      "name": "unit revise: unit revise refuses while the outline is damaged, for a unit with no place too",
       "fingerprint": "3cff-6e59a5697e42d904"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "links show: the files a refusal names are in the order outline, units, links files",
+      "fingerprint": "16fa-b7b1dffc520c0908"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
-      "name": "the units, then the links files",
+      "name": "the units, then the links files: the files a refusal names are in the order outline, units, links files",
       "fingerprint": "9bb7-2977d01fd37c9ac9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 17,
+      "name": "record show: the files a refusal names are in the order outline, units, links files",
+      "fingerprint": "dad3-9597e5c233610588"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 6,
+      "name": "every issue of a unit: the issues of record validate are in the order outline, units, links files",
+      "fingerprint": "7236-0b4a665d99536891"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 18,
-      "name": "the issues",
+      "name": "the issues: the issues of record validate are in the order outline, units, links files",
       "fingerprint": "e98a-ac4f01f8003efb53"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 12,
-      "name": "the outline, then the units; unit create waits",
+      "name": "the outline, then the units: the files a refusal names are in the order outline, units, links files; unit create waits: unit create refuses while the outline is damaged, for a unit with no place too",
       "fingerprint": "2a4e-174578bd7e6c7e3b"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 9,
-      "name": "unit revise waits, for a unit with no place too",
+      "name": "test_a_unit_is_revised_only_once_a_damaged_outline_is_repaired: unit revise refuses while the outline is damaged, for a unit with no place too",
       "fingerprint": "bbef-6bca341dbffea40a"
     }
   ],

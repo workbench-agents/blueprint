@@ -1,3 +1,5 @@
+import pytest
+
 from blueprint.outline.model import Outline
 from blueprint.outline.store import read_outline
 from blueprint.topics.model import TypeName
@@ -35,3 +37,11 @@ def test_an_outline_file_that_fits_the_model_but_not_the_types_is_faulty(repo):
     read = read_outline(folder, [TypeName.CODE])
     assert isinstance(read, Faulty)
     assert "flow is not required" in read.problems
+
+
+@pytest.mark.parametrize("verb", ["show", "validate"])
+def test_a_folder_in_place_of_the_outline_is_neither_a_damaged_outline_nor_a_missing_one(repo, auth, cli, verb):
+    outline_file(repo).mkdir()
+    code, reply = cli("record", verb, "auth")
+    assert (code, reply["error"]) == (1, "environment")
+    assert str(outline_file(repo)) in reply["message"]
