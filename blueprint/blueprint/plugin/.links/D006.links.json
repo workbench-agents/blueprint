@@ -4,89 +4,77 @@
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 2,
-      "end": 3,
-      "name": "the plugin ships the skill init",
-      "fingerprint": "0ebd583ee11b4ec7"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 9,
-      "end": 9,
+      "lines": 1,
       "name": "a step at a time, with the user",
-      "fingerprint": "23783ca986bc6d4f"
+      "fingerprint": "2378-23783ca986bc6d4f"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 11,
-      "end": 11,
-      "name": "says what Blueprint cannot do yet",
-      "fingerprint": "bec078c346060fe3"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 15,
-      "end": 17,
+      "lines": 3,
       "name": "checks uv and the git repository",
-      "fingerprint": "37fc8c1c8b90af4e"
+      "fingerprint": "1e96-37fc8c1c8b90af4e"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 18,
-      "end": 18,
-      "name": "stops where records exist",
-      "fingerprint": "f1b364b39d02539a"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 28,
-      "end": 53,
+      "lines": 26,
       "name": "creates the top record and the ones beneath",
-      "fingerprint": "62f81914a0ff3f8a"
+      "fingerprint": "58ec-62f81914a0ff3f8a"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 57,
-      "end": 57,
+      "lines": 1,
+      "name": "says what Blueprint cannot do yet",
+      "fingerprint": "bec0-bec078c346060fe3"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "stops where records exist",
+      "fingerprint": "f1b3-f1b364b39d02539a"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 2,
+      "name": "the plugin ships the skill init",
+      "fingerprint": "31ed-0ebd583ee11b4ec7"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
       "name": "validates them",
-      "fingerprint": "aa939999522c0946"
+      "fingerprint": "aa93-aa939999522c0946"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 58,
-      "end": 58,
+      "lines": 1,
       "name": "writes no CLAUDE.md line",
-      "fingerprint": "c30c9196e09a5b24"
+      "fingerprint": "c30c-c30c9196e09a5b24"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/skills/init/test_skill.py",
-      "start": 12,
-      "end": 16,
-      "name": "the skill is named init and says when to use it",
-      "fingerprint": "dd78929736de26f2"
-    },
-    {
-      "file": "tests/plugin/skills/init/test_skill.py",
-      "start": 19,
-      "end": 22,
-      "name": "every command it names exists",
-      "fingerprint": "0e72d52a0247d48f"
-    },
-    {
-      "file": "tests/plugin/skills/init/test_skill.py",
-      "start": 32,
-      "end": 44,
-      "name": "its examples create a valid tree",
-      "fingerprint": "e3756647bbc5c57e"
-    },
-    {
-      "file": "tests/plugin/skills/init/test_skill.py",
-      "start": 47,
-      "end": 53,
+      "lines": 7,
       "name": "checked 0 tells a repository without records",
-      "fingerprint": "56a97f4cce7b3132"
+      "fingerprint": "a0dc-56a97f4cce7b3132"
+    },
+    {
+      "file": "tests/plugin/skills/init/test_skill.py",
+      "lines": 4,
+      "name": "every command it names exists",
+      "fingerprint": "3352-0e72d52a0247d48f"
+    },
+    {
+      "file": "tests/plugin/skills/init/test_skill.py",
+      "lines": 13,
+      "name": "its examples create a valid tree",
+      "fingerprint": "622d-e3756647bbc5c57e"
+    },
+    {
+      "file": "tests/plugin/skills/init/test_skill.py",
+      "lines": 5,
+      "name": "the skill is named init and says when to use it",
+      "fingerprint": "bd5a-dd78929736de26f2"
     }
   ],
   "references": {}

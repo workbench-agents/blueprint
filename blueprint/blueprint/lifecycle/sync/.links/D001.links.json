@@ -4,96 +4,83 @@
   "anchors": [
     {
       "file": ".github/workflows/stale-units.yml",
-      "start": 29,
-      "end": 47,
+      "lines": 19,
       "name": "the merge gate: a pull request lands its code and the decisions it changes together",
-      "fingerprint": "73ea9a8129151dc9"
+      "fingerprint": "6bed-50965a6b6395be8c"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 10,
-      "end": 10,
+      "lines": 1,
       "name": "after the code changes, takes each unit the stale check reports",
-      "fingerprint": "dab655c6d382f347"
+      "fingerprint": "dab6-dab655c6d382f347"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 13,
-      "end": 13,
+      "lines": 1,
       "name": "links each planned unit to the code and tests that carry it out",
-      "fingerprint": "4a9a5ab295946f42"
+      "fingerprint": "4a9a-4a9a5ab295946f42"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 55,
-      "end": 55,
+      "lines": 1,
       "name": "links it again, has its wording revised, or raises it with the user",
-      "fingerprint": "8470f8a10833a4cf"
+      "fingerprint": "080d-080d892107033e4c"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 63,
-      "end": 63,
+      "lines": 1,
       "name": "links it again, has its wording revised, or raises it with the user",
-      "fingerprint": "080d892107033e4c"
+      "fingerprint": "8470-8470f8a10833a4cf"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 58,
-      "end": 71,
-      "name": "action_of: links it again, has its wording revised, or raises it with the user",
-      "fingerprint": "a84240810dc900a6"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 66,
-      "end": 67,
+      "lines": 2,
       "name": "action_of: links each planned unit to the code and tests that carry it out",
-      "fingerprint": "512bfc120356b804"
+      "fingerprint": "abfd-512bfc120356b804"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 164,
-      "end": 165,
+      "lines": 14,
+      "name": "action_of: links it again, has its wording revised, or raises it with the user",
+      "fingerprint": "1865-a84240810dc900a6"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 2,
       "name": "judge: only linked units are written: links each planned unit to the code and tests that carry it out",
-      "fingerprint": "aacfd9b4b04542b7"
+      "fingerprint": "7ce2-aacfd9b4b04542b7"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 3,
-      "end": 3,
+      "lines": 1,
       "name": "links each planned unit to the code and tests that carry it out",
-      "fingerprint": "c60961eb691237a5"
+      "fingerprint": "c609-c60961eb691237a5"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 53,
-      "end": 59,
+      "lines": 7,
       "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: links each planned unit to the code and tests that carry it out",
-      "fingerprint": "8412752cbc89d918"
+      "fingerprint": "d81e-8412752cbc89d918"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 78,
-      "end": 89,
-      "name": "test_a_unit_not_in_step_is_not_linked: links it again, has its wording revised, or raises it with the user",
-      "fingerprint": "839f65dd1e45d9e0"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 92,
-      "end": 99,
-      "name": "test_a_unit_to_revise_keeps_its_proposal_and_what_showed_it_was_meant: links it again, has its wording revised, or raises it with the user",
-      "fingerprint": "ec663133b4d0d86c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 115,
-      "end": 121,
+      "lines": 7,
       "name": "test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: links it again, has its wording revised, or raises it with the user",
-      "fingerprint": "0ff30a86ea41e26c"
+      "fingerprint": "53a8-0ff30a86ea41e26c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 12,
+      "name": "test_a_unit_not_in_step_is_not_linked: links it again, has its wording revised, or raises it with the user",
+      "fingerprint": "af34-839f65dd1e45d9e0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 8,
+      "name": "test_a_unit_to_revise_keeps_its_proposal_and_what_showed_it_was_meant: links it again, has its wording revised, or raises it with the user",
+      "fingerprint": "1544-ec663133b4d0d86c"
     }
   ],
   "references": {}

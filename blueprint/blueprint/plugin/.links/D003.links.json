@@ -4,68 +4,59 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/records.md",
-      "start": 5,
-      "end": 5,
-      "name": "records change only through the blueprint command: the skill records tells how to read and change records, with the pinned release's text",
-      "fingerprint": "97eb8d0917e4f39f"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/records.md",
-      "start": 17,
-      "end": 42,
+      "lines": 26,
       "name": "how to add and revise a unit: the skill records tells how to read and change records, with the pinned release's text",
-      "fingerprint": "e765490e992aabd3"
+      "fingerprint": "8ca7-e765490e992aabd3"
     },
     {
       "file": "plugin/cli/blueprint/guide/records.md",
-      "start": 44,
-      "end": 50,
-      "name": "the other changes: the skill records tells how to read and change records, with the pinned release's text",
-      "fingerprint": "ef339030fbb4a3a0"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/records.md",
-      "start": 52,
-      "end": 54,
-      "name": "record validate after a change: the skill records tells how to read and change records, with the pinned release's text",
-      "fingerprint": "a6697ee51c7c2d30"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/records.md",
-      "start": 56,
-      "end": 63,
+      "lines": 8,
       "name": "how to read a reply: the skill records tells how to read and change records, with the pinned release's text",
-      "fingerprint": "148749472cad6d39"
+      "fingerprint": "3057-148749472cad6d39"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 3,
+      "name": "record validate after a change: the skill records tells how to read and change records, with the pinned release's text",
+      "fingerprint": "fbdd-a6697ee51c7c2d30"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 1,
+      "name": "records change only through the blueprint command: the skill records tells how to read and change records, with the pinned release's text",
+      "fingerprint": "97eb-97eb8d0917e4f39f"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 7,
+      "name": "the other changes: the skill records tells how to read and change records, with the pinned release's text",
+      "fingerprint": "a427-ef339030fbb4a3a0"
     },
     {
       "file": "plugin/skills/records/SKILL.md",
-      "start": 2,
-      "end": 3,
+      "lines": 2,
       "name": "the plugin carries the skill records: the skill records tells how to read and change records, with the pinned release's text",
-      "fingerprint": "fe732248727f8346"
+      "fingerprint": "60ec-fe732248727f8346"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
-      "start": 31,
-      "end": 34,
+      "lines": 4,
       "name": "every command it names exists: the skill records tells how to read and change records, with the pinned release's text",
-      "fingerprint": "d2f0f951a8498575"
+      "fingerprint": "b1f3-d2f0f951a8498575"
     },
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
-      "start": 48,
-      "end": 50,
+      "lines": 3,
       "name": "every command that changes a record is in it: the skill records tells how to read and change records, with the pinned release's text",
-      "fingerprint": "1d6d454b018cb38c"
+      "fingerprint": "626c-1d6d454b018cb38c"
     },
     {
       "file": "tests/plugin/skills/records/test_skill.py",
-      "start": 8,
-      "end": 13,
+      "lines": 6,
       "name": "the skill is named records and says when to use it: the skill records tells how to read and change records, with the pinned release's text",
-      "fingerprint": "e9d9bea398542a24"
+      "fingerprint": "bd5a-e9d9bea398542a24"
     }
   ],
   "references": {

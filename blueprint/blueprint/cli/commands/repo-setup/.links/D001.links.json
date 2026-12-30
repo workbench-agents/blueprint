@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
-      "start": 11,
-      "end": 19,
+      "lines": 9,
       "name": "setup: the first pin",
-      "fingerprint": "a8b47cec5dd91a48"
+      "fingerprint": "d5c3-a8b47cec5dd91a48"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
-      "start": 33,
-      "end": 43,
+      "lines": 11,
       "name": "with_pin",
-      "fingerprint": "81507717a81a721d"
+      "fingerprint": "0b3a-81507717a81a721d"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 64,
-      "end": 76,
+      "lines": 13,
       "name": "write_text",
-      "fingerprint": "cece8859ca873899"
+      "fingerprint": "d311-cece8859ca873899"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
-      "start": 11,
-      "end": 19,
-      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it",
-      "fingerprint": "33df907613de5e85"
+      "lines": 8,
+      "name": "test_setup_from_a_folder_inside_the_repository_pins_its_root",
+      "fingerprint": "8226-ac1c20288f4980db"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
-      "start": 22,
-      "end": 29,
-      "name": "test_setup_from_a_folder_inside_the_repository_pins_its_root",
-      "fingerprint": "ac1c20288f4980db"
+      "lines": 9,
+      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it",
+      "fingerprint": "7b96-33df907613de5e85"
     }
   ],
   "references": {}

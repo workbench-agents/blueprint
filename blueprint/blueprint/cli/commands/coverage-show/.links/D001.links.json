@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 54,
-      "end": 76,
+      "lines": 23,
       "name": "measured",
-      "fingerprint": "5f485152dd95a443"
+      "fingerprint": "f69a-5f485152dd95a443"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 121,
-      "end": 140,
+      "lines": 20,
       "name": "show: the reply",
-      "fingerprint": "867feb5fdaa930f6"
+      "fingerprint": "26c9-867feb5fdaa930f6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
-      "start": 55,
-      "end": 71,
+      "lines": 17,
       "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file",
-      "fingerprint": "b367d4cd5622b7a0"
+      "fingerprint": "bd04-b367d4cd5622b7a0"
     }
   ],
   "references": {}

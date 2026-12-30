@@ -2,7 +2,7 @@ import re
 from collections.abc import Collection
 from pathlib import Path
 
-from blueprint.links.code import lines_of
+from blueprint.links.code import Content, lines_of
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.repo import changed, git
 
@@ -80,9 +80,9 @@ def changed_lines(root: Path, base: str, among: Collection[str]) -> dict[str, se
     return found
 
 
-def lines_at(root: Path, base: str, file: str) -> list[bytes]:
+def lines_at(root: Path, base: str, file: str) -> Content:
     # What a file held at base; no line when it was not there.
-    return lines_of(git(root, "show", f"{base}:{file}", allowed=(0, 128)))
+    return Content(lines_of(git(root, "show", f"{base}:{file}", allowed=(0, 128))))
 
 
 def dirty(root: Path) -> set[str]:

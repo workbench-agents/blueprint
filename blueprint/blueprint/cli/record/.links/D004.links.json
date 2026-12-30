@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/tree/store.py",
-      "start": 6,
-      "end": 17,
+      "lines": 12,
       "name": "RECORDS_FOLDER, records",
-      "fingerprint": "30c4f7c8ecf60281"
+      "fingerprint": "cf0a-30c4f7c8ecf60281"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
-      "start": 41,
-      "end": 59,
+      "lines": 19,
       "name": "find",
-      "fingerprint": "54caf710d3105d5d"
+      "fingerprint": "f2dd-54caf710d3105d5d"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
-      "start": 41,
-      "end": 48,
+      "lines": 8,
       "name": "test_a_command_finds_a_record_nested_in_another_records_folder",
-      "fingerprint": "68049be0f08d6b91"
+      "fingerprint": "bf09-68049be0f08d6b91"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
-      "start": 116,
-      "end": 120,
+      "lines": 5,
       "name": "test_an_unknown_name_lists_the_records_of_the_whole_tree",
-      "fingerprint": "d06259d810b553f6"
+      "fingerprint": "57bd-d06259d810b553f6"
     }
   ],
   "references": {}

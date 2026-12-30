@@ -1,47 +1,42 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "716f83ccfe1afdfa",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 93,
-      "end": 98,
-      "name": "what is kept of a claim: the claim and what is missing",
-      "fingerprint": "6914300f8a5118c4"
+      "lines": 3,
+      "name": "left out when there is none",
+      "fingerprint": "76fb-213677144c6865b5"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 163,
-      "end": 165,
-      "name": "left out when there is none",
-      "fingerprint": "213677144c6865b5"
+      "lines": 6,
+      "name": "what is kept of a claim: the claim and what is missing",
+      "fingerprint": "559f-6914300f8a5118c4"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 163,
-      "end": 172,
+      "lines": 10,
       "name": "kept when the verdict is unproven, and the unit stays implemented",
-      "fingerprint": "b781f392778b59dc"
+      "fingerprint": "52aa-669d04e251f318f6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 136,
-      "end": 143,
-      "name": "the unit stays implemented",
-      "fingerprint": "424c29a027167975"
+      "lines": 7,
+      "name": "a unit judged unproven is named apart, and its claims can be read",
+      "fingerprint": "afa5-caa75a152e58ea70"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 167,
-      "end": 173,
-      "name": "a unit judged unproven is named apart, and its claims can be read",
-      "fingerprint": "caa75a152e58ea70"
+      "lines": 8,
+      "name": "the unit stays implemented",
+      "fingerprint": "79a7-424c29a027167975"
     }
   ],
   "references": {
     "blueprint:D025": "8a68717ff863e652",
-    "links:D030": "a50d5cbbad5e6752"
+    "links:D030": "ac599e43582220b3"
   }
 }

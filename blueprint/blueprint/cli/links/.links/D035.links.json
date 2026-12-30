@@ -4,61 +4,53 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/history.py",
-      "start": 25,
-      "end": 30,
+      "lines": 6,
       "name": "last_written",
-      "fingerprint": "a053bc06f71095ac"
+      "fingerprint": "7516-a053bc06f71095ac"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 61,
-      "end": 63,
+      "lines": 3,
       "name": "A file of its that is gone is lost",
-      "fingerprint": "bb657fa18bf13809"
+      "fingerprint": "61b8-bb657fa18bf13809"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 92,
-      "end": 98,
+      "lines": 6,
       "name": "A file of its that is gone is lost",
-      "fingerprint": "862988ada7784362"
+      "fingerprint": "3eba-f7ce5808b9d87252"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 660,
-      "end": 671,
-      "name": "test_a_repository_with_no_commit_checks_against_the_working_tree",
-      "fingerprint": "27ed97c111b80e10"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 674,
-      "end": 686,
-      "name": "test_a_links_file_git_never_held_has_no_baseline",
-      "fingerprint": "42c0887b21cfd49e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 689,
-      "end": 692,
-      "name": "test_a_staged_rename_is_found_from_a_links_file_not_committed",
-      "fingerprint": "46cf197348d7094e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 738,
-      "end": 743,
-      "name": "Staged",
-      "fingerprint": "543d3e55fec4199a"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 746,
-      "end": 752,
+      "lines": 7,
       "name": "Changed: the commit that last wrote it",
-      "fingerprint": "66565aa221e17e18"
+      "fingerprint": "a67f-66565aa221e17e18"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "Staged",
+      "fingerprint": "8f8a-543d3e55fec4199a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 13,
+      "name": "test_a_links_file_git_never_held_has_no_baseline",
+      "fingerprint": "aef2-42c0887b21cfd49e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 12,
+      "name": "test_a_repository_with_no_commit_checks_against_the_working_tree",
+      "fingerprint": "4100-27ed97c111b80e10"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "test_a_staged_rename_is_found_from_a_links_file_not_committed",
+      "fingerprint": "91ec-46cf197348d7094e"
     }
   ],
   "references": {}

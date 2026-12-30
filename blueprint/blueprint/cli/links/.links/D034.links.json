@@ -4,110 +4,95 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 26,
-      "end": 33,
+      "lines": 8,
       "name": "Report.reply: beside stale, links check returns moved; a stale unit is its answer, in an ok reply",
-      "fingerprint": "7e705f5386b16ed0"
+      "fingerprint": "139e-98af90c8d1f1f8da"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 63,
-      "end": 70,
+      "lines": 8,
       "name": "spread_of: records: each record's state, its units' states and how many are stale",
-      "fingerprint": "636813ab91963662"
+      "fingerprint": "d307-636813ab91963662"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
-      "start": 64,
-      "end": 71,
-      "name": "report: a damaged file fails it",
-      "fingerprint": "fcd87b91133dcd9c"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/report.py",
-      "start": 67,
-      "end": 68,
+      "lines": 2,
       "name": "planned: every planned unit",
-      "fingerprint": "013caea009297b49"
+      "fingerprint": "cc9c-013caea009297b49"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
-      "start": 77,
-      "end": 84,
+      "lines": 8,
+      "name": "report: a damaged file fails it",
+      "fingerprint": "52ca-fcd87b91133dcd9c"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 8,
       "name": "report: moved: beside stale, links check returns moved",
-      "fingerprint": "189bf9a27c0bd11a"
+      "fingerprint": "b03d-54c5b90c1466d3de"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 32,
-      "end": 36,
+      "lines": 5,
       "name": "Its units' states",
-      "fingerprint": "3c154214f32536bd"
+      "fingerprint": "6f09-3c154214f32536bd"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 50,
-      "end": 61,
+      "lines": 12,
       "name": "each record's state, its units' states and how many are stale",
-      "fingerprint": "f6ba718cec18e0d5"
+      "fingerprint": "6dc7-f6ba718cec18e0d5"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 41,
-      "end": 48,
-      "name": "every planned unit; test_nothing_changed_reports_no_stale_unit_an",
-      "fingerprint": "e0262c4ea327a40a"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 57,
-      "end": 73,
-      "name": "a stale unit is its answer, in an ok reply",
-      "fingerprint": "4031fe754a182c0e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 182,
-      "end": 188,
+      "lines": 7,
       "name": "Every planned unit",
-      "fingerprint": "9bc7854cd842e54f"
+      "fingerprint": "1df4-9bc7854cd842e54f"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 203,
-      "end": 207,
+      "lines": 5,
       "name": "a damaged file fails it",
-      "fingerprint": "2977d01fd37c9ac9"
+      "fingerprint": "9bb7-2977d01fd37c9ac9"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 210,
-      "end": 222,
-      "name": "each record's state, its units' states and how many are stale",
-      "fingerprint": "60af4be3985ae43f"
+      "lines": 16,
+      "name": "a stale unit is its answer, in an ok reply",
+      "fingerprint": "334c-47a606dd2b494177"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 271,
-      "end": 273,
-      "name": "each record's state, its units' states and how many are stale",
-      "fingerprint": "0f5f3ac1c3c8605c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 400,
-      "end": 408,
+      "lines": 9,
       "name": "beside stale, links check returns moved",
-      "fingerprint": "d03e1bfcc9fb879d"
+      "fingerprint": "c982-d03e1bfcc9fb879d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 3,
+      "name": "each record's state, its units' states and how many are stale",
+      "fingerprint": "e0b4-0f5f3ac1c3c8605c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 13,
+      "name": "each record's state, its units' states and how many are stale",
+      "fingerprint": "d0b5-60af4be3985ae43f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "every planned unit; test_nothing_changed_reports_no_stale_unit_an",
+      "fingerprint": "6596-e0262c4ea327a40a"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
-      "start": 138,
-      "end": 143,
+      "lines": 6,
       "name": "Its units' states",
-      "fingerprint": "f6a878b4db19bd16"
+      "fingerprint": "b07b-f6a878b4db19bd16"
     }
   ],
   "references": {

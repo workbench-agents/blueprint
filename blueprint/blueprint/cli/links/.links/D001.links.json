@@ -3,132 +3,114 @@
   "wording": "ce84e04798039862",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/model.py",
-      "start": 11,
-      "end": 11,
-      "name": "each decision and constraint of a component has its own links file",
-      "fingerprint": "f6ca90894aaa12e7"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/model.py",
-      "start": 101,
-      "end": 165,
-      "name": "the links file, owned and written by the CLI, holds all of the implementation",
-      "fingerprint": "4fa19d8eddf7873b"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/model.py",
-      "start": 154,
-      "end": 161,
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 17,
       "name": "the CLI joins the two for a combined view",
-      "fingerprint": "102bbf4891471b35"
+      "fingerprint": "a3f4-c5c1bd5850ac18ad"
     },
     {
-      "file": "plugin/cli/blueprint/links/store.py",
-      "start": 21,
-      "end": 22,
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 1,
       "name": "each decision and constraint of a component has its own links file",
-      "fingerprint": "840c8ffdd6d98b62"
+      "fingerprint": "f6ca-f6ca90894aaa12e7"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 57,
+      "name": "the links file, owned and written by the CLI, holds all of the implementation",
+      "fingerprint": "a453-d53f200ac18f3411"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 79,
-      "end": 81,
+      "lines": 2,
+      "name": "each decision and constraint of a component has its own links file",
+      "fingerprint": "9565-840c8ffdd6d98b62"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "lines": 3,
       "name": "each linked unit has a links file of its own",
-      "fingerprint": "ae0a1a018ea51f11"
+      "fingerprint": "d622-ae0a1a018ea51f11"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 180,
-      "end": 188,
+      "lines": 9,
       "name": "the CLI joins the two for a combined view",
-      "fingerprint": "bd422d8f2b392010"
+      "fingerprint": "35e0-e496e123d9965481"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 188,
-      "end": 210,
+      "lines": 23,
       "name": "a links file belongs to a decision or a constraint",
-      "fingerprint": "9cda7512fb7c2b6c"
+      "fingerprint": "0323-9cda7512fb7c2b6c"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 93,
-      "end": 100,
+      "lines": 8,
       "name": "the links file, owned and written by the CLI, holds all of the implementation",
-      "fingerprint": "3226872550f7033b"
+      "fingerprint": "fe43-3226872550f7033b"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 70,
-      "end": 89,
+      "lines": 3,
       "name": "a unit file holds only the design",
-      "fingerprint": "b90b90b8a1e870a8"
+      "fingerprint": "bb81-4cd962fbd034beb0"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 109,
-      "end": 111,
+      "lines": 20,
       "name": "a unit file holds only the design",
-      "fingerprint": "4cd962fbd034beb0"
+      "fingerprint": "466a-b90b90b8a1e870a8"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 297,
-      "end": 303,
-      "name": "the CLI joins the two for a combined view",
-      "fingerprint": "e87e22d120e2be26"
+      "lines": 7,
+      "name": "The reader joins the two",
+      "fingerprint": "3bc9-ba0bdfa3d9d1871c"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 306,
-      "end": 312,
-      "name": "The reader joins the two",
-      "fingerprint": "ba0bdfa3d9d1871c"
+      "lines": 7,
+      "name": "the CLI joins the two for a combined view",
+      "fingerprint": "ee2c-e87e22d120e2be26"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 525,
-      "end": 535,
+      "lines": 11,
       "name": "a unit has one only once it is linked",
-      "fingerprint": "7b074f5b9b3067a8"
+      "fingerprint": "c683-7b074f5b9b3067a8"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 799,
-      "end": 844,
+      "lines": 43,
       "name": "the links file, owned and written by the CLI, holds all of the implementation",
-      "fingerprint": "63b119c6cf1b2332"
+      "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
-      "start": 77,
-      "end": 88,
+      "lines": 12,
       "name": "a unit file holds only the design",
-      "fingerprint": "20fc979487279bed"
+      "fingerprint": "d7ea-20fc979487279bed"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
-      "start": 27,
-      "end": 33,
+      "lines": 7,
       "name": "A unit's file holds only the design",
-      "fingerprint": "0172a6666f3b1764"
+      "fingerprint": "de81-0172a6666f3b1764"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
-      "start": 36,
-      "end": 63,
+      "lines": 28,
       "name": "A unit's file holds only the design",
-      "fingerprint": "45c0a71feedc848f"
+      "fingerprint": "af34-45c0a71feedc848f"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 196,
-      "end": 202,
+      "lines": 7,
       "name": "it holds the unproven claims too",
-      "fingerprint": "caa75a152e58ea70"
+      "fingerprint": "afa5-caa75a152e58ea70"
     }
   ],
   "references": {}

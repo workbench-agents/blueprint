@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 67,
-      "end": 69,
+      "lines": 3,
       "name": "main: a refusal",
-      "fingerprint": "e41f64bf9cedebcb"
+      "fingerprint": "a7a8-e41f64bf9cedebcb"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
-      "start": 29,
-      "end": 34,
-      "name": "RefusalError",
-      "fingerprint": "60dd9dd64d1d2e01"
-    },
-    {
-      "file": "plugin/cli/blueprint/shared/reply.py",
-      "start": 57,
-      "end": 62,
+      "lines": 6,
       "name": "Failure",
-      "fingerprint": "63775344ed1ca80c"
+      "fingerprint": "f69a-63775344ed1ca80c"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/reply.py",
+      "lines": 6,
+      "name": "RefusalError",
+      "fingerprint": "aaf0-60dd9dd64d1d2e01"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
-      "start": 42,
-      "end": 51,
+      "lines": 10,
       "name": "test_every_refusal_code_uses_the_failure_envelope",
-      "fingerprint": "eb17521e544fdfb0"
+      "fingerprint": "3aa1-eb17521e544fdfb0"
     }
   ],
   "references": {}

@@ -4,103 +4,89 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 5,
-      "end": 5,
+      "lines": 1,
       "name": "every change it makes to a unit or a links file goes through the CLI",
-      "fingerprint": "3a0ddb4dcc2fa391"
+      "fingerprint": "3a0d-3a0ddb4dcc2fa391"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 10,
-      "end": 10,
+      "lines": 1,
+      "name": "every change it makes to a unit or a links file goes through the CLI",
+      "fingerprint": "4dc3-4dc3c2c49e7e516a"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 2,
+      "name": "every change it makes to a unit or a links file goes through the CLI",
+      "fingerprint": "080d-18c54cb3437d1e66"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
       "name": "finding what changed is the CLI's stale check, links check; sync judges the units it reports stale, moved or planned",
-      "fingerprint": "dab655c6d382f347"
+      "fingerprint": "dab6-dab655c6d382f347"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 18,
-      "end": 18,
+      "lines": 1,
       "name": "sync judges the units it reports stale, moved or planned",
-      "fingerprint": "649be40a94fb1f4d"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 37,
-      "end": 37,
-      "name": "every change it makes to a unit or a links file goes through the CLI",
-      "fingerprint": "4dc3c2c49e7e516a"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 63,
-      "end": 64,
-      "name": "every change it makes to a unit or a links file goes through the CLI",
-      "fingerprint": "18c54cb3437d1e66"
+      "fingerprint": "649b-649be40a94fb1f4d"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 163,
-      "end": 192,
+      "lines": 29,
       "name": "checked: finding what changed is the CLI's stale check, links check",
-      "fingerprint": "c1fa8f6d723aa592"
+      "fingerprint": "f69a-2778280f09c10d82"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 104,
-      "end": 125,
+      "lines": 22,
       "name": "shown: the CLI gives the verdict and the impact",
-      "fingerprint": "d56989c67350512d"
+      "fingerprint": "965f-d56989c67350512d"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "start": 172,
-      "end": 179,
+      "lines": 8,
       "name": "verdict_of: the CLI gives the verdict and the impact",
-      "fingerprint": "9d500b30e7474029"
+      "fingerprint": "5b21-9d500b30e7474029"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 56,
-      "end": 72,
-      "name": "test_an_edited_anchor_makes_its_unit_stale: finding what changed is the CLI's stale check, links check",
-      "fingerprint": "4031fe754a182c0e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 120,
-      "end": 123,
+      "lines": 4,
       "name": "test_a_deleted_test_loses_the_proof: finding what changed is the CLI's stale check, links check",
-      "fingerprint": "6552e26627797d47"
+      "fingerprint": "6fc8-6552e26627797d47"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 133,
-      "end": 140,
-      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: finding what changed is the CLI's stale check, links check",
-      "fingerprint": "4d8113df1eb8d209"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 160,
-      "end": 169,
+      "lines": 10,
       "name": "test_a_reworded_cited_unit_makes_the_unit_stale: finding what changed is the CLI's stale check, links check",
-      "fingerprint": "046729cf60aa6e49"
+      "fingerprint": "6fe0-046729cf60aa6e49"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: finding what changed is the CLI's stale check, links check",
+      "fingerprint": "0c1e-4d8113df1eb8d209"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 16,
+      "name": "test_an_edited_anchor_makes_its_unit_stale: finding what changed is the CLI's stale check, links check",
+      "fingerprint": "334c-47a606dd2b494177"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 124,
-      "end": 134,
+      "lines": 11,
       "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: the CLI gives the verdict and the impact",
-      "fingerprint": "3c20d94bbc514230"
+      "fingerprint": "b8be-3c20d94bbc514230"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "start": 20,
-      "end": 35,
+      "lines": 16,
       "name": "test_the_verdict_follows_from_the_marks_and_from_what_was_meant: the CLI gives the verdict and the impact",
-      "fingerprint": "3e8979691b82a580"
+      "fingerprint": "af34-3e8979691b82a580"
     }
   ],
   "references": {

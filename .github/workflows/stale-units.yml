@@ -37,7 +37,7 @@ jobs:
             | "::error::\($unit) is stale: \($why)",
               (.cited // [] | .[] | "  it cites \(.unit), which is \(if .gone then "gone" else "reworded" end)"),
               (.places[] | select(.state == "changed" or .state == "lost")
-                | "::error file=\(.file),line=\(.start),endLine=\(.end)::\($unit): \(.kind) \(.state) (\(.name // "no name"))")' \
+                | "::error file=\(.file)\(if .was then ",line=\(.was.start),endLine=\(.was.end)" else "" end)::\($unit): \(.kind) \(.state) (\(.name // "no name"))")' \
             <<< "$reply" || echo "$reply"
           if ! jq -e '.status == "ok"' <<< "$reply" > /dev/null; then
             echo "::error::blueprint links check could not check every unit."

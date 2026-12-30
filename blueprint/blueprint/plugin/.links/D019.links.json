@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/hooks/linked-units.sh",
-      "start": 61,
-      "end": 61,
+      "lines": 1,
       "name": "the note says it",
-      "fingerprint": "5159a88921f3583f"
+      "fingerprint": "5159-5159a88921f3583f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
-      "start": 82,
-      "end": 89,
+      "lines": 8,
       "name": "test_claude_is_told_to_change_small_decisions_itself_and_ask_about_those_that_matter",
-      "fingerprint": "01811682cfd9e0f6"
+      "fingerprint": "1226-01811682cfd9e0f6"
     }
   ],
   "references": {

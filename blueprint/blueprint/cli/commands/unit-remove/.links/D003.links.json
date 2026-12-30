@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 250,
-      "end": 250,
+      "lines": 1,
       "name": "remove: the reply",
-      "fingerprint": "ab825f0ad64d3fb3"
+      "fingerprint": "ab82-ab825f0ad64d3fb3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 609,
-      "end": 625,
+      "lines": 17,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers",
-      "fingerprint": "f54511bfccbb588e"
+      "fingerprint": "2616-f54511bfccbb588e"
     }
   ],
   "references": {

@@ -1,85 +1,74 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "cda67830d67268cd",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 120,
-      "end": 122,
+      "lines": 3,
       "name": "check: ids that are not there: a judgement names places by those ids, never by lines",
-      "fingerprint": "b7361a40db7f73c1"
+      "fingerprint": "f61b-b7361a40db7f73c1"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 43,
-      "end": 43,
-      "name": "Proof.proof: a judgement names places by those ids, never by lines",
-      "fingerprint": "77a5c005b9f73f95"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 44,
-      "end": 46,
-      "name": "Proof.breaks: each proof with the change that would make it fail",
-      "fingerprint": "67cd26033c7ea6c6"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 56,
-      "end": 58,
+      "lines": 3,
       "name": "Claim.anchors: a judgement names places by those ids, never by lines",
-      "fingerprint": "37299b9b19a59871"
+      "fingerprint": "5129-37299b9b19a59871"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 3,
+      "name": "Proof.breaks: each proof with the change that would make it fail",
+      "fingerprint": "2923-67cd26033c7ea6c6"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 1,
+      "name": "Proof.proof: a judgement names places by those ids, never by lines",
+      "fingerprint": "77a5-77a5c005b9f73f95"
     },
     {
       "file": "plugin/cli/blueprint/verify/seen.py",
-      "start": 11,
-      "end": 13,
-      "name": "by_id: verify show numbers the anchors A1, A2 and the proofs P1, P2",
-      "fingerprint": "899d13f598d7764f"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/seen.py",
-      "start": 22,
-      "end": 28,
+      "lines": 7,
       "name": "Linked.anchors and proofs: verify show numbers the anchors A1, A2 and the proofs P1, P2",
-      "fingerprint": "74f1311cdddcdf88"
+      "fingerprint": "f3d0-804a55c42dd905b1"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/seen.py",
+      "lines": 3,
+      "name": "by_id: verify show numbers the anchors A1, A2 and the proofs P1, P2",
+      "fingerprint": "e32d-a9200b8fbf548cc5"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 69,
-      "end": 74,
-      "name": "test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: verify show numbers the anchors A1, A2 and the proofs P1, P2",
-      "fingerprint": "1cd55430339a0af6"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 258,
-      "end": 266,
-      "name": "test_the_ids_follow_the_order_of_the_places_and_a_judgement_of_another_order_is_refused: verify show numbers the anchors A1, A2 and the proofs P1, P2",
-      "fingerprint": "ec901b20d8c62118"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 311,
-      "end": 312,
+      "lines": 2,
       "name": "test_a_judgement_with_wrong_ids_alone_is_invalid: a judgement names places by those ids, never by lines",
-      "fingerprint": "f918e6d6491c4ade"
+      "fingerprint": "953e-f918e6d6491c4ade"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 346,
-      "end": 353,
+      "lines": 8,
       "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: a judgement names places by those ids, never by lines",
-      "fingerprint": "0ba93cd24471e405"
+      "fingerprint": "d88c-0ba93cd24471e405"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: verify show numbers the anchors A1, A2 and the proofs P1, P2",
+      "fingerprint": "e402-1cd55430339a0af6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 9,
+      "name": "test_the_ids_follow_the_order_of_the_places_and_a_judgement_of_another_order_is_refused: verify show numbers the anchors A1, A2 and the proofs P1, P2",
+      "fingerprint": "b104-ec901b20d8c62118"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
-      "start": 14,
-      "end": 35,
+      "lines": 22,
       "name": "test_a_judgement_that_contradicts_itself_is_refused: each proof with the change that would make it fail",
-      "fingerprint": "6c0d2f53aadb6f1c"
+      "fingerprint": "af34-6c0d2f53aadb6f1c"
     }
   ],
   "references": {}

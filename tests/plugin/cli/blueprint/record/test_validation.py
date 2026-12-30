@@ -370,7 +370,7 @@ def test_a_links_file_without_its_unit_is_an_issue(repo, auth, cli, unit, why):
     assert why in problem
 
 
-ANCHOR = {"file": "a.py", "start": 1, "end": 1, "fingerprint": "0" * 16}
+ANCHOR = {"file": "a.py", "lines": 1, "fingerprint": "0000-" + "0" * 16}
 
 
 def test_the_links_file_of_a_systems_unit_is_checked_as_any_other(repo, cli):

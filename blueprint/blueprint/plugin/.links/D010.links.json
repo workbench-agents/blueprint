@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
-      "start": 22,
-      "end": 25,
+      "lines": 4,
       "name": "a release with no entry point",
-      "fingerprint": "3d5c004ed3caf1ff"
+      "fingerprint": "2c26-3d5c004ed3caf1ff"
     },
     {
       "file": "plugin/cli/blueprint/status/commands.py",
-      "start": 9,
-      "end": 28,
+      "lines": 20,
       "name": "version",
-      "fingerprint": "af67b7ed783c0791"
+      "fingerprint": "0fc9-af67b7ed783c0791"
     },
     {
       "file": "plugin/cli/pyproject.toml",
-      "start": 11,
-      "end": 23,
+      "lines": 13,
       "name": "the package and its entry point",
-      "fingerprint": "6793aed774a143b0"
+      "fingerprint": "4eab-6793aed774a143b0"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 357,
-      "end": 369,
+      "lines": 13,
       "name": "test_a_pinned_release_that_is_not_a_package_is_refused_and_does_not_call_itself",
-      "fingerprint": "27590c97bf319dcc"
+      "fingerprint": "4c1a-27590c97bf319dcc"
     },
     {
       "file": "tests/plugin/cli/blueprint/status/test_commands.py",
-      "start": 26,
-      "end": 33,
+      "lines": 8,
       "name": "test_a_release_run_as_a_package_takes_its_version_from_the_launcher",
-      "fingerprint": "18bde85f125e0db7"
+      "fingerprint": "7731-18bde85f125e0db7"
     }
   ],
   "references": {}

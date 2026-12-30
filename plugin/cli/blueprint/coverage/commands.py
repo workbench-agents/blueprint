@@ -5,9 +5,8 @@ from pathlib import Path
 
 from blueprint.coverage import settings
 from blueprint.links import history
-from blueprint.links.model import Place
+from blueprint.links.code import Located, content_of
 from blueprint.links.report import Report, report
-from blueprint.links.stale import content_of
 from blueprint.repo.pin import PIN_FILE
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
@@ -33,13 +32,13 @@ def files_of(root: Path, entries: list[str]) -> dict[str, set[str]]:
 def counted(root: Path, file: str) -> set[int]:
     # The lines that count: those not blank, of a file that is text. A comment counts, as telling it from code takes a
     # parser for each language.
-    content = content_of(root, file) or []
-    if any(b"\0" in line for line in content):
+    content = content_of(root, file)
+    if content is None or any(b"\0" in line for line in content.lines):
         return set()
-    return {number for number, line in enumerate(content, 1) if line.strip()}
+    return {number for number, line in enumerate(content.lines, 1) if line.strip()}
 
 
-def lines_in(places: Iterable[Place]) -> dict[str, set[int]]:
+def lines_in(places: Iterable[Located]) -> dict[str, set[int]]:
     found: dict[str, set[int]] = defaultdict(set)
     for place in places:
         found[place.file].update(range(place.start, place.end + 1))

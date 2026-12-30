@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 21,
-      "end": 30,
+      "lines": 10,
       "name": "files_of",
-      "fingerprint": "0ac95bc348a40af2"
+      "fingerprint": "9e40-0ac95bc348a40af2"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 84,
-      "end": 86,
+      "lines": 3,
       "name": "show: which files count",
-      "fingerprint": "74a7d068198c02c2"
+      "fingerprint": "d664-74a7d068198c02c2"
     },
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",
-      "start": 14,
-      "end": 20,
+      "lines": 7,
       "name": "Settings",
-      "fingerprint": "0c3270f4f1ba1163"
+      "fingerprint": "07c8-0c3270f4f1ba1163"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
-      "start": 103,
-      "end": 111,
-      "name": "test_only_text_that_git_holds_counts",
-      "fingerprint": "751c179dd59c9237"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
-      "start": 114,
-      "end": 121,
-      "name": "test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out",
-      "fingerprint": "14654df75b6f54c7"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
-      "start": 124,
-      "end": 132,
+      "lines": 9,
       "name": "test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not",
-      "fingerprint": "119626961c77f19f"
+      "fingerprint": "8454-119626961c77f19f"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
-      "start": 162,
-      "end": 175,
+      "lines": 8,
+      "name": "test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out",
+      "fingerprint": "b359-14654df75b6f54c7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 14,
       "name": "test_a_table_that_cannot_be_used_is_refused_with_its_field",
-      "fingerprint": "4a297509c4d22f9f"
+      "fingerprint": "af34-4a297509c4d22f9f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 9,
+      "name": "test_only_text_that_git_holds_counts",
+      "fingerprint": "c6b7-751c179dd59c9237"
     }
   ],
   "references": {}

@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 74,
-      "end": 74,
+      "lines": 1,
       "name": "main: the exit status",
-      "fingerprint": "c6e537c007d5b922"
+      "fingerprint": "c6e5-c6e537c007d5b922"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 46,
-      "end": 49,
+      "lines": 4,
       "name": "test_a_refusal_exits_with_1",
-      "fingerprint": "678abd8b9edc10b1"
+      "fingerprint": "8afd-678abd8b9edc10b1"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
-      "start": 21,
-      "end": 27,
+      "lines": 7,
       "name": "test_status_is_the_first_name_of_every_reply",
-      "fingerprint": "63223045788da4c2"
+      "fingerprint": "e4db-63223045788da4c2"
     },
     {
       "file": "tests/plugin/cli/test_run.py",
-      "start": 27,
-      "end": 33,
+      "lines": 7,
       "name": "test_run_exits_with_the_status_of_the_reply",
-      "fingerprint": "463e31355850cea8"
+      "fingerprint": "3f39-463e31355850cea8"
     }
   ],
   "references": {}

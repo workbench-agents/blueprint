@@ -4,110 +4,95 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 158,
-      "end": 160,
+      "lines": 3,
       "name": "the CLI finds them",
-      "fingerprint": "cafefab911ddcaa6"
+      "fingerprint": "bb24-cafefab911ddcaa6"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 96,
-      "end": 101,
-      "name": "The agent sends no verdict",
-      "fingerprint": "e7574f08e8a39b1a"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 112,
-      "end": 114,
-      "name": "the CLI finds them",
-      "fingerprint": "b8161a2c68c8fb90"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 136,
-      "end": 137,
+      "lines": 2,
       "name": "Broken when a claim is",
-      "fingerprint": "b64f32533fce0c53"
+      "fingerprint": "9439-b64f32533fce0c53"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 138,
-      "end": 139,
+      "lines": 6,
+      "name": "The agent sends no verdict",
+      "fingerprint": "d1af-e7574f08e8a39b1a"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 2,
       "name": "else a wrong link when a claim's anchor is there and not linked; or its test is there and not linked; or a place serves no claim",
-      "fingerprint": "5f3a6e9300e7567a"
+      "fingerprint": "1f1e-5f3a6e9300e7567a"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 140,
-      "end": 140,
+      "lines": 1,
       "name": "else unproven when a claim is, else verified",
-      "fingerprint": "7705aa6828a12274"
+      "fingerprint": "7705-7705aa6828a12274"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 3,
+      "name": "the CLI finds them",
+      "fingerprint": "88bd-b8161a2c68c8fb90"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 150,
-      "end": 155,
-      "name": "else unproven when a claim is, else verified",
-      "fingerprint": "f3faf13ebe50de7e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 165,
-      "end": 172,
-      "name": "else unproven when a claim is, else verified",
-      "fingerprint": "424c29a027167975"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 318,
-      "end": 331,
-      "name": "the CLI finds them; Broken when a claim is; or a place serves no claim",
-      "fingerprint": "62d153db2bdc756d"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 334,
-      "end": 346,
-      "name": "or its test is there and not linked",
-      "fingerprint": "5635ea59173dbd8d"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 354,
-      "end": 357,
+      "lines": 4,
       "name": "Broken when a claim is",
-      "fingerprint": "3c82693360f5a5bd"
+      "fingerprint": "baad-3c82693360f5a5bd"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 360,
-      "end": 375,
+      "lines": 16,
       "name": "The CLI finds the places no claim uses",
-      "fingerprint": "f70464bbc49efe17"
+      "fingerprint": "430b-f70464bbc49efe17"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 378,
-      "end": 380,
-      "name": "else unproven when a claim is, else verified",
-      "fingerprint": "82688722745d4c97"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 557,
-      "end": 560,
+      "lines": 4,
       "name": "else a wrong link when a claim's anchor is there and not linked",
-      "fingerprint": "3d1ee96d591461e5"
+      "fingerprint": "bc31-3d1ee96d591461e5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 3,
+      "name": "else unproven when a claim is, else verified",
+      "fingerprint": "eb9c-82688722745d4c97"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "else unproven when a claim is, else verified",
+      "fingerprint": "f3eb-f3faf13ebe50de7e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
+      "name": "else unproven when a claim is, else verified",
+      "fingerprint": "79a7-424c29a027167975"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 13,
+      "name": "or its test is there and not linked",
+      "fingerprint": "4b92-5635ea59173dbd8d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 14,
+      "name": "the CLI finds them; Broken when a claim is; or a place serves no claim",
+      "fingerprint": "af34-62d153db2bdc756d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
-      "start": 14,
-      "end": 35,
+      "lines": 22,
       "name": "The agent sends no verdict",
-      "fingerprint": "6c0d2f53aadb6f1c"
+      "fingerprint": "af34-6c0d2f53aadb6f1c"
     }
   ],
   "references": {}

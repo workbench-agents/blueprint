@@ -4,47 +4,41 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 41,
-      "end": 41,
+      "lines": 1,
       "name": "it sees the units, their code and tests, and nothing of the session that linked them",
-      "fingerprint": "2cc48a706a4b353c"
+      "fingerprint": "2cc4-2cc48a706a4b353c"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 13,
-      "end": 13,
+      "lines": 1,
       "name": "It sees the units, their code and their tests",
-      "fingerprint": "afcae30ea7af6ab6"
+      "fingerprint": "afca-afcae30ea7af6ab6"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 41,
-      "end": 41,
+      "lines": 1,
       "name": "what it finds comes back to the session that started it",
-      "fingerprint": "115f34ec96dc4842"
+      "fingerprint": "115f-115f34ec96dc4842"
     },
     {
       "file": "plugin/skills/verify/SKILL.md",
-      "start": 5,
-      "end": 5,
+      "lines": 1,
       "name": "it sees the units, their code and tests, and nothing of the session that linked them; the skill runs in a forked context",
-      "fingerprint": "08358f85e785d762"
+      "fingerprint": "0835-08358f85e785d762"
     },
     {
       "file": "plugin/skills/verify/SKILL.md",
-      "start": 6,
-      "end": 6,
+      "lines": 1,
       "name": "what it finds comes back to the session that started it",
-      "fingerprint": "eff4d94e8a252ffd"
+      "fingerprint": "eff4-eff4d94e8a252ffd"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/skills/verify/test_skill.py",
-      "start": 9,
-      "end": 16,
+      "lines": 8,
       "name": "the skill runs in a forked context",
-      "fingerprint": "c7bbb8b3fcc5ae9c"
+      "fingerprint": "7918-c7bbb8b3fcc5ae9c"
     }
   ],
   "references": {}

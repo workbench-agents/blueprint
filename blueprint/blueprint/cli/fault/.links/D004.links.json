@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 150,
-      "end": 151,
+      "lines": 2,
       "name": "outline_issues: coverage from the sound units",
-      "fingerprint": "0b9bffe226628cf5"
+      "fingerprint": "bcfa-0b9bffe226628cf5"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 60,
-      "end": 69,
+      "lines": 10,
       "name": "test_a_damaged_unit_covers_no_topic_and_no_section",
-      "fingerprint": "5eb230833b82aa13"
+      "fingerprint": "4576-5eb230833b82aa13"
     }
   ],
   "references": {}

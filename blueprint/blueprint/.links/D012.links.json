@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 20,
-      "end": 21,
+      "lines": 2,
       "name": "links_file: where a unit is built is kept in its links file",
-      "fingerprint": "840c8ffdd6d98b62"
+      "fingerprint": "9565-840c8ffdd6d98b62"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 78,
-      "end": 80,
+      "lines": 3,
       "name": "write_links: where a unit is built is kept in its links file",
-      "fingerprint": "ae0a1a018ea51f11"
+      "fingerprint": "d622-ae0a1a018ea51f11"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 840,
-      "end": 885,
+      "lines": 43,
       "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: where a unit is built is kept in its links file",
-      "fingerprint": "63b119c6cf1b2332"
+      "fingerprint": "3e3f-521dd846e82690fd"
     }
   ],
   "references": {}

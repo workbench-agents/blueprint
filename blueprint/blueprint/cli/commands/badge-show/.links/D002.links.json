@@ -4,47 +4,41 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/drawing.py",
-      "start": 32,
-      "end": 38,
-      "name": "class Colour: a label, then each part on its own colour, in the look of shields.io",
-      "fingerprint": "3fa39a7a4304cb06"
+      "lines": 25,
+      "name": "badge: a label, then each part on its own colour, in the look of shields.io; badge: showing it needs no service outside the repository",
+      "fingerprint": "cf34-66156fffef7d1649"
     },
     {
       "file": "plugin/cli/blueprint/badge/drawing.py",
-      "start": 51,
-      "end": 75,
-      "name": "badge: a label, then each part on its own colour, in the look of shields.io; badge: showing it needs no service outside the repository",
-      "fingerprint": "66156fffef7d1649"
+      "lines": 7,
+      "name": "class Colour: a label, then each part on its own colour, in the look of shields.io",
+      "fingerprint": "41d2-3fa39a7a4304cb06"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 45,
-      "end": 57,
-      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: a label, then each part on its own colour, in the look of shields.io",
-      "fingerprint": "2896244e5206dba5"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 97,
-      "end": 101,
-      "name": "test_the_parts_of_a_badge_lie_side_by_side_and_fill_it: a label, then each part on its own colour, in the look of shields.io",
-      "fingerprint": "e12f5f6d366daeb1"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 104,
-      "end": 110,
-      "name": "test_each_text_is_in_the_middle_of_its_box_and_no_wider: a label, then each part on its own colour, in the look of shields.io",
-      "fingerprint": "34758991cea59f8f"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 117,
-      "end": 121,
+      "lines": 5,
       "name": "test_a_badge_needs_nothing_outside_its_file: showing it needs no service outside the repository",
-      "fingerprint": "0af9cff762295f86"
+      "fingerprint": "1d46-0af9cff762295f86"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 7,
+      "name": "test_each_text_is_in_the_middle_of_its_box_and_no_wider: a label, then each part on its own colour, in the look of shields.io",
+      "fingerprint": "4279-34758991cea59f8f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 5,
+      "name": "test_the_parts_of_a_badge_lie_side_by_side_and_fill_it: a label, then each part on its own colour, in the look of shields.io",
+      "fingerprint": "0fb8-e12f5f6d366daeb1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 13,
+      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: a label, then each part on its own colour, in the look of shields.io",
+      "fingerprint": "4022-2896244e5206dba5"
     }
   ],
   "references": {}

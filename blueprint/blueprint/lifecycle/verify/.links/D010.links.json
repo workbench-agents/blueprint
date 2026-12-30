@@ -4,10 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 30,
-      "end": 30,
+      "lines": 1,
       "name": "Names every gap, and sees whether it breaks another unit's claim",
-      "fingerprint": "f0180c5689231bdf"
+      "fingerprint": "f018-f0180c5689231bdf"
     }
   ],
   "proofs": [],

@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 4,
-      "end": 15,
+      "lines": 12,
       "name": "the warning's hook",
-      "fingerprint": "94264f0e87c34782"
+      "fingerprint": "9ba9-94264f0e87c34782"
     },
     {
       "file": "plugin/hooks/session-start.sh",
-      "start": 1,
-      "end": 15,
+      "lines": 15,
       "name": "session-start.sh",
-      "fingerprint": "058869184952cbc8"
+      "fingerprint": "a807-058869184952cbc8"
     },
     {
       "file": "plugin/lib/common.sh",
-      "start": 21,
-      "end": 25,
+      "lines": 5,
       "name": "the plugin's own version",
-      "fingerprint": "824297c0013118c6"
+      "fingerprint": "50b5-824297c0013118c6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_hooks.py",
-      "start": 55,
-      "end": 57,
+      "lines": 3,
       "name": "test_the_warning_runs_when_a_session_starts",
-      "fingerprint": "fedc899d6ac39fa5"
+      "fingerprint": "1b65-fedc899d6ac39fa5"
     },
     {
       "file": "tests/plugin/hooks/test_session_start.py",
-      "start": 42,
-      "end": 47,
-      "name": "test_the_user_is_warned_that_the_installed_release_is_not_usable_yet",
-      "fingerprint": "0ef10899a1d3b12b"
-    },
-    {
-      "file": "tests/plugin/hooks/test_session_start.py",
-      "start": 50,
-      "end": 54,
+      "lines": 5,
       "name": "test_claude_is_told_the_same_in_its_context",
-      "fingerprint": "7fd7bf3f0613ae11"
+      "fingerprint": "d525-7fd7bf3f0613ae11"
     },
     {
       "file": "tests/plugin/hooks/test_session_start.py",
-      "start": 57,
-      "end": 60,
+      "lines": 6,
+      "name": "test_the_user_is_warned_that_the_installed_release_is_not_usable_yet",
+      "fingerprint": "861d-0ef10899a1d3b12b"
+    },
+    {
+      "file": "tests/plugin/hooks/test_session_start.py",
+      "lines": 4,
       "name": "test_the_version_is_read_from_the_manifest_when_the_hook_runs",
-      "fingerprint": "84574ae53395bc96"
+      "fingerprint": "926a-84574ae53395bc96"
     }
   ],
   "references": {}

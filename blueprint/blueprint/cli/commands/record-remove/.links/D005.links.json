@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "start": 52,
-      "end": 74,
+      "lines": 23,
       "name": "is_top, remove: what it holds",
-      "fingerprint": "7ef1f6d99d208b60"
+      "fingerprint": "fc3e-7ef1f6d99d208b60"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 427,
-      "end": 439,
+      "lines": 13,
       "name": "test_remove_refuses_a_record_that_holds_another",
-      "fingerprint": "faa87f67809fb309"
+      "fingerprint": "0824-faa87f67809fb309"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 442,
-      "end": 455,
+      "lines": 14,
       "name": "test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it",
-      "fingerprint": "6bccd25580222f7e"
+      "fingerprint": "0d9a-6bccd25580222f7e"
     }
   ],
   "references": {}

@@ -4,96 +4,83 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/code.py",
-      "start": 35,
-      "end": 36,
+      "lines": 2,
       "name": "refuses a file git does not track",
-      "fingerprint": "8784d3bd61c2107e"
+      "fingerprint": "4b69-8784d3bd61c2107e"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
-      "start": 41,
-      "end": 42,
-      "name": "refuses lines the file does not have",
-      "fingerprint": "8f4e68c84e33356f"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/code.py",
-      "start": 43,
-      "end": 44,
+      "lines": 2,
       "name": "refuses lines that are all empty",
-      "fingerprint": "9a686ccbfef2ff23"
+      "fingerprint": "1ddd-ff13be4c0aa806f1"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
-      "start": 68,
-      "end": 74,
+      "lines": 2,
+      "name": "refuses lines the file does not have",
+      "fingerprint": "69e7-ef5b93b261835ad9"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 7,
       "name": "the CLI takes the fingerprints",
-      "fingerprint": "c14c89cf10ca8234"
+      "fingerprint": "1ef1-54b1bb013f2343b1"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 27,
-      "end": 37,
+      "lines": 22,
       "name": "the agent gives each place's file, lines and optional name",
-      "fingerprint": "b47999508b420329"
+      "fingerprint": "c97c-8887bf68e273548a"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 78,
-      "end": 84,
+      "lines": 7,
       "name": "the CLI sets the state and the wordings",
-      "fingerprint": "e5f10902c88015e8"
+      "fingerprint": "e2a9-e5f10902c88015e8"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 93,
-      "end": 100,
+      "lines": 8,
       "name": "the CLI writes the file",
-      "fingerprint": "3226872550f7033b"
+      "fingerprint": "fe43-3226872550f7033b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 225,
-      "end": 228,
+      "lines": 4,
       "name": "Nothing else writes the file",
-      "fingerprint": "d4ae2c3e830e6cc1"
+      "fingerprint": "bd66-d4ae2c3e830e6cc1"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 799,
-      "end": 844,
-      "name": "the CLI takes the fingerprints; the agent gives each place's file, lines and optional name; the CLI sets the state and the wordings; the CLI writes the file",
-      "fingerprint": "63b119c6cf1b2332"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1068,
-      "end": 1085,
-      "name": "refuses a file git does not track; refuses lines the file does not have; refuses lines that are all empty",
-      "fingerprint": "43304c0a9ff6fc7f"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1088,
-      "end": 1092,
+      "lines": 5,
       "name": "Refuses lines that are not there, a proof's too",
-      "fingerprint": "65dcad686921ff62"
+      "fingerprint": "4b3e-65dcad686921ff62"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1102,
-      "end": 1120,
+      "lines": 19,
       "name": "The CLI takes the fingerprints",
-      "fingerprint": "bac179f47605ce68"
+      "fingerprint": "af34-bac179f47605ce68"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1123,
-      "end": 1125,
+      "lines": 3,
       "name": "The agent gives file, lines and an optional name",
-      "fingerprint": "38181f0a12cf7d80"
+      "fingerprint": "25c5-38181f0a12cf7d80"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 18,
+      "name": "refuses a file git does not track; refuses lines the file does not have; refuses lines that are all empty",
+      "fingerprint": "af34-43304c0a9ff6fc7f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 43,
+      "name": "the CLI takes the fingerprints; the agent gives each place's file, lines and optional name; the CLI sets the state and the wordings; the CLI writes the file",
+      "fingerprint": "3e3f-521dd846e82690fd"
     }
   ],
   "references": {}

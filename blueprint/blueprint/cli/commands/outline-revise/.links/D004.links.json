@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 76,
-      "end": 83,
-      "name": "the new one is checked against the types",
-      "fingerprint": "b1201daea1daa990"
+      "lines": 18,
+      "name": "no comparison with a damaged outline, no place for a damaged unit",
+      "fingerprint": "06db-09c5a6df49c67335"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 86,
-      "end": 103,
-      "name": "no comparison with a damaged outline, no place for a damaged unit",
-      "fingerprint": "09c5a6df49c67335"
+      "lines": 8,
+      "name": "the new one is checked against the types",
+      "fingerprint": "b2c5-b1201daea1daa990"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 111,
-      "end": 121,
+      "lines": 11,
       "name": "record validate reports each sound unit whose place is gone",
-      "fingerprint": "bc43982510649966"
+      "fingerprint": "e3c5-bc43982510649966"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 183,
-      "end": 188,
+      "lines": 6,
       "name": "the repair of a damaged unit is refused until its place is right",
-      "fingerprint": "2ac9f582fe40d6b6"
+      "fingerprint": "471a-2ac9f582fe40d6b6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 115,
-      "end": 123,
-      "name": "no comparison, and validate reports what lost its place",
-      "fingerprint": "29e79b110ba49613"
+      "lines": 21,
+      "name": "a damaged unit holds no place",
+      "fingerprint": "af34-b911de3209381207"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 174,
-      "end": 194,
-      "name": "a damaged unit holds no place",
-      "fingerprint": "b911de3209381207"
+      "lines": 9,
+      "name": "no comparison, and validate reports what lost its place",
+      "fingerprint": "c23c-29e79b110ba49613"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 306,
-      "end": 312,
+      "lines": 7,
       "name": "the repair of a damaged unit is refused until its place is right",
-      "fingerprint": "45fe2ed3f3fe47fd"
+      "fingerprint": "05c0-45fe2ed3f3fe47fd"
     }
   ],
   "references": {}

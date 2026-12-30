@@ -1,4 +1,5 @@
 import fcntl
+import hashlib
 import json
 import os
 import subprocess
@@ -76,11 +77,22 @@ def links_file(repo: Path, unit: str, short_name: str = "auth") -> Path:
     return repo / "blueprint" / short_name / ".links" / f"{unit}.links.json"
 
 
+def fingerprint(text: str) -> str:
+    # That of a unit's wording.
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+def code_fingerprint(text: str) -> str:
+    # That of a place: a mark of its first line, then the whole.
+    first = "".join(text.partition("\n")[:2])
+    return f"{fingerprint(first)[:4]}-{fingerprint(text)}"
+
+
 # What the links file of a unit linked to one line of code holds.
 LINKED_LINKS = {
     "state": "implemented",
     "wording": "0" * 16,
-    "anchors": [{"file": "a.py", "start": 1, "end": 1, "fingerprint": "0" * 16}],
+    "anchors": [{"file": "a.py", "lines": 1, "fingerprint": "0000-" + "0" * 16}],
     "proofs": [],
     "references": {},
 }

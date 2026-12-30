@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 70,
-      "end": 89,
-      "name": "the fields a unit is written with, none about its past",
-      "fingerprint": "b90b90b8a1e870a8"
+      "lines": 3,
+      "name": "and its id",
+      "fingerprint": "bb81-4cd962fbd034beb0"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 109,
-      "end": 111,
-      "name": "and its id",
-      "fingerprint": "4cd962fbd034beb0"
+      "lines": 20,
+      "name": "the fields a unit is written with, none about its past",
+      "fingerprint": "466a-b90b90b8a1e870a8"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
-      "start": 77,
-      "end": 88,
+      "lines": 12,
       "name": "the written fields are these",
-      "fingerprint": "20fc979487279bed"
+      "fingerprint": "d7ea-20fc979487279bed"
     }
   ],
   "references": {

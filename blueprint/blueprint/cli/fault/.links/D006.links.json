@@ -4,75 +4,65 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 86,
-      "end": 103,
+      "lines": 18,
       "name": "outline revise",
-      "fingerprint": "09c5a6df49c67335"
+      "fingerprint": "06db-09c5a6df49c67335"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 180,
-      "end": 188,
+      "lines": 9,
       "name": "unit revise: whatever the file holds, while others are damaged",
-      "fingerprint": "480cfeaee83f7148"
+      "fingerprint": "a0e4-480cfeaee83f7148"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 27,
-      "end": 37,
+      "lines": 11,
       "name": "unit link: only its own unit stops it",
-      "fingerprint": "21e1f8700bd1f10e"
+      "fingerprint": "201a-21e1f8700bd1f10e"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 93,
-      "end": 100,
+      "lines": 8,
       "name": "unit link: write",
-      "fingerprint": "3226872550f7033b"
+      "fingerprint": "fe43-3226872550f7033b"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 19,
-      "end": 28,
+      "lines": 10,
       "name": "revise_fix: a file that holds another unit",
-      "fingerprint": "14c4c14e5a03d06b"
+      "fingerprint": "305f-14c4c14e5a03d06b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 235,
-      "end": 242,
+      "lines": 8,
       "name": "the outline, while units are damaged",
-      "fingerprint": "bd1506d061118bbb"
+      "fingerprint": "349f-bd1506d061118bbb"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 283,
-      "end": 292,
-      "name": "several units",
-      "fingerprint": "ee9d6426facccf21"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 295,
-      "end": 303,
-      "name": "whatever it holds; the id is the name of its file",
-      "fingerprint": "796f289feb493fee"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1210,
-      "end": 1217,
+      "lines": 8,
       "name": "a links file, while a unit is damaged",
-      "fingerprint": "2e2771056d7b78c0"
+      "fingerprint": "0291-2e2771056d7b78c0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 10,
+      "name": "several units",
+      "fingerprint": "bc45-ee9d6426facccf21"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 9,
+      "name": "whatever it holds; the id is the name of its file",
+      "fingerprint": "af34-796f289feb493fee"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
-      "start": 125,
-      "end": 132,
+      "lines": 8,
       "name": "a file that holds another unit",
-      "fingerprint": "12bb175e469ba75d"
+      "fingerprint": "94bf-12bb175e469ba75d"
     }
   ],
   "references": {}

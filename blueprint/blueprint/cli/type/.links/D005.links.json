@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "start": 79,
-      "end": 87,
+      "lines": 9,
       "name": "the type system",
-      "fingerprint": "17eda9084e96c25f"
+      "fingerprint": "475d-17eda9084e96c25f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
-      "start": 23,
-      "end": 27,
+      "lines": 5,
       "name": "test_each_type_requires_its_topics_and_under_them_its_sections",
-      "fingerprint": "4b15684afb9c2640"
+      "fingerprint": "7f83-4b15684afb9c2640"
     }
   ],
   "references": {}

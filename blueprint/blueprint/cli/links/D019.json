@@ -1,7 +1,7 @@
 {
   "id": "D019",
   "title": "A links file is written in a fixed order",
-  "statement": "The CLI writes anchors and proofs sorted by file and line, keys in a fixed order, and no unit id inside.",
+  "statement": "The CLI writes anchors and proofs sorted by file, then name, keys in a fixed order, and no unit id inside.",
   "why": "A rewrite then changes only what changed, so its diff shows it. This was delegated (U4).",
   "topic": "data"
 }

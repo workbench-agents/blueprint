@@ -4,68 +4,59 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 5,
-      "end": 5,
-      "name": "the agent judges, the CLI gives the verdict",
-      "fingerprint": "3a0ddb4dcc2fa391"
+      "lines": 1,
+      "name": "one agent marks each claim",
+      "fingerprint": "f585-f58550ed7291cf35"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 16,
-      "end": 16,
-      "name": "one agent marks each claim",
-      "fingerprint": "f58550ed7291cf35"
+      "lines": 1,
+      "name": "the agent judges, the CLI gives the verdict",
+      "fingerprint": "3a0d-3a0ddb4dcc2fa391"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 58,
-      "end": 71,
+      "lines": 14,
       "name": "only a unit in step is linked",
-      "fingerprint": "a84240810dc900a6"
+      "fingerprint": "1865-a84240810dc900a6"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "start": 21,
-      "end": 28,
-      "name": "marks each claim",
-      "fingerprint": "3c8bcd2643f6130f"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/model.py",
-      "start": 31,
-      "end": 34,
+      "lines": 4,
       "name": "high, medium or low",
-      "fingerprint": "40d7b87b6793a8cb"
+      "fingerprint": "ce72-40d7b87b6793a8cb"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "start": 37,
-      "end": 43,
-      "name": "the verdicts",
-      "fingerprint": "536cbed0553e42c9"
+      "lines": 8,
+      "name": "marks each claim",
+      "fingerprint": "249f-3c8bcd2643f6130f"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "start": 172,
-      "end": 179,
+      "lines": 8,
       "name": "the verdict follows from the marks",
-      "fingerprint": "9d500b30e7474029"
+      "fingerprint": "5b21-9d500b30e7474029"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 7,
+      "name": "the verdicts",
+      "fingerprint": "62a5-536cbed0553e42c9"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 78,
-      "end": 89,
+      "lines": 12,
       "name": "only a unit in step is linked",
-      "fingerprint": "839f65dd1e45d9e0"
+      "fingerprint": "af34-839f65dd1e45d9e0"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "start": 20,
-      "end": 35,
+      "lines": 16,
       "name": "the verdict follows from the marks",
-      "fingerprint": "3e8979691b82a580"
+      "fingerprint": "af34-3e8979691b82a580"
     }
   ],
   "references": {

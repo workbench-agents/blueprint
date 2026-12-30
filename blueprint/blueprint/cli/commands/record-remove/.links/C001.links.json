@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "start": 13,
-      "end": 58,
+      "lines": 46,
       "name": "references_to, referred_to",
-      "fingerprint": "fc3c32174c8a7b08"
+      "fingerprint": "55d1-fc3c32174c8a7b08"
     },
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "start": 84,
-      "end": 87,
+      "lines": 4,
       "name": "remove: references",
-      "fingerprint": "03d6257eff3297b2"
+      "fingerprint": "364d-03d6257eff3297b2"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 382,
-      "end": 399,
+      "lines": 18,
       "name": "test_remove_refuses_a_record_another_record_refers_to",
-      "fingerprint": "d2d6972ce8028e4c"
+      "fingerprint": "cf97-d2d6972ce8028e4c"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 606,
-      "end": 613,
+      "lines": 8,
       "name": "only its references count",
-      "fingerprint": "f0913be8584f7313"
+      "fingerprint": "0af1-f0913be8584f7313"
     }
   ],
   "references": {

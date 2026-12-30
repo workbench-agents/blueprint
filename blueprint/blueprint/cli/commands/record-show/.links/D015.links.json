@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 131,
-      "end": 138,
+      "lines": 8,
       "name": "its record, and a system above it",
-      "fingerprint": "72e5cf85faacf41a"
+      "fingerprint": "c419-72e5cf85faacf41a"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 154,
-      "end": 157,
+      "lines": 4,
       "name": "with --unit only --links of its own unit",
-      "fingerprint": "c696b6ea5449dbe1"
+      "fingerprint": "1569-c696b6ea5449dbe1"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 18,
-      "end": 20,
+      "lines": 3,
       "name": "damaged_links",
-      "fingerprint": "61226ad6d96c2390"
+      "fingerprint": "ab93-61226ad6d96c2390"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 32,
-      "end": 36,
-      "name": "unit_states: the state is computed from the links files",
-      "fingerprint": "3c154214f32536bd"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/state.py",
-      "start": 50,
-      "end": 61,
+      "lines": 12,
       "name": "state_of: the state is computed from the links files",
-      "fingerprint": "f6ba718cec18e0d5"
+      "fingerprint": "6dc7-f6ba718cec18e0d5"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "lines": 5,
+      "name": "unit_states: the state is computed from the links files",
+      "fingerprint": "6f09-3c154214f32536bd"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 337,
-      "end": 348,
+      "lines": 12,
       "name": "its record, and --links of its own unit",
-      "fingerprint": "cab2fcdf5f4c4027"
+      "fingerprint": "52ae-cab2fcdf5f4c4027"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
-      "start": 122,
-      "end": 134,
+      "lines": 13,
       "name": "a system above it",
-      "fingerprint": "89f50901706997bf"
+      "fingerprint": "68ef-8cd7685e2dcc1c08"
     }
   ],
   "references": {

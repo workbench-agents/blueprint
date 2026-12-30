@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 195,
-      "end": 211,
+      "lines": 17,
       "name": "validate_all",
-      "fingerprint": "9213c64a3c7a4529"
+      "fingerprint": "5a0c-9213c64a3c7a4529"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 326,
-      "end": 342,
+      "lines": 17,
       "name": "test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised",
-      "fingerprint": "555e126e145b5a0d"
+      "fingerprint": "31a3-555e126e145b5a0d"
     }
   ],
   "references": {}

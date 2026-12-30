@@ -4,17 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 45,
-      "end": 45,
+      "lines": 1,
       "name": "for a pull request, or older code when asked",
-      "fingerprint": "bdccb85c6b9f218f"
+      "fingerprint": "bdcc-bdccb85c6b9f218f"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 47,
-      "end": 47,
+      "lines": 1,
       "name": "three answers",
-      "fingerprint": "0f0b3decfc0937d5"
+      "fingerprint": "0f0b-0f0b3decfc0937d5"
     }
   ],
   "proofs": [],

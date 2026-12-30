@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 128,
-      "end": 129,
+      "lines": 2,
       "name": "reply",
-      "fingerprint": "015934a386ec96fc"
+      "fingerprint": "6a6f-015934a386ec96fc"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 43,
-      "end": 50,
+      "lines": 8,
       "name": "test_a_created_unit_is_returned_with_its_id_and_the_records_folder",
-      "fingerprint": "ded22e29f1ee4e2e"
+      "fingerprint": "87f9-ded22e29f1ee4e2e"
     }
   ],
   "references": {}

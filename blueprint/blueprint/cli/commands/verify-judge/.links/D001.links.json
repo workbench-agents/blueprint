@@ -4,166 +4,143 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 44,
-      "end": 46,
+      "lines": 2,
+      "name": "and returns the table of the report",
+      "fingerprint": "a259-6e8f7adc09d378a4"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 4,
+      "name": "and returns the table of the report",
+      "fingerprint": "86ce-6adb0e9757a01319"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 3,
       "name": "and those judged unproven",
-      "fingerprint": "161d49bf72edc925"
+      "fingerprint": "3510-4e9b95cb319ff42a"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 70,
-      "end": 74,
+      "lines": 5,
       "name": "and those judged unproven; verify show returns the units that wait",
-      "fingerprint": "fde6edd128cb86b3"
+      "fingerprint": "cf15-fde6edd128cb86b3"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 82,
-      "end": 82,
+      "lines": 1,
       "name": "for a record each unit that waits",
-      "fingerprint": "cef09a12ad9280ab"
+      "fingerprint": "412f-412f065d467d76c6"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 90,
-      "end": 90,
+      "lines": 1,
       "name": "for a record each unit that waits",
-      "fingerprint": "412f065d467d76c6"
+      "fingerprint": "cef0-cef09a12ad9280ab"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 101,
-      "end": 102,
-      "name": "with the text of its linked code and tests",
-      "fingerprint": "3a43fcf8c3cad5c6"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 142,
-      "end": 142,
-      "name": "verify judge takes the judgement of units and gives each its verdict",
-      "fingerprint": "5b41d3016ca0f3d8"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 150,
-      "end": 151,
-      "name": "verify judge takes the judgement of units and gives each its verdict",
-      "fingerprint": "89440e051caf0c9b"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 152,
-      "end": 152,
+      "lines": 1,
       "name": "records it",
-      "fingerprint": "e5ae696ff648c123"
+      "fingerprint": "e5ae-e5ae696ff648c123"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 154,
-      "end": 155,
-      "name": "and returns the table of the report",
-      "fingerprint": "6e8f7adc09d378a4"
+      "lines": 1,
+      "name": "verify judge takes the judgement of units and gives each its verdict",
+      "fingerprint": "5b41-5b41d3016ca0f3d8"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 196,
-      "end": 199,
-      "name": "and returns the table of the report",
-      "fingerprint": "6adb0e9757a01319"
+      "lines": 2,
+      "name": "verify judge takes the judgement of units and gives each its verdict",
+      "fingerprint": "822c-89440e051caf0c9b"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 2,
+      "name": "with the text of its linked code and tests",
+      "fingerprint": "b38e-3a43fcf8c3cad5c6"
     },
     {
       "file": "plugin/cli/blueprint/verify/seen.py",
-      "start": 46,
-      "end": 56,
+      "lines": 9,
       "name": "with the text of its linked code and tests",
-      "fingerprint": "80d4cd770737a5a0"
+      "fingerprint": "76c7-328ead42a1942636"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 93,
-      "end": 98,
-      "name": "verify show returns the units that wait",
-      "fingerprint": "02cf9955108abae7"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 106,
-      "end": 111,
-      "name": "with the text of its linked code and tests",
-      "fingerprint": "1cd55430339a0af6"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 150,
-      "end": 155,
-      "name": "records it",
-      "fingerprint": "f3faf13ebe50de7e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 165,
-      "end": 172,
-      "name": "verify judge takes the judgement of units and gives each its verdict",
-      "fingerprint": "424c29a027167975"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 196,
-      "end": 202,
-      "name": "and those judged unproven",
-      "fingerprint": "caa75a152e58ea70"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 205,
-      "end": 213,
-      "name": "and those judged unproven; verify show returns the units that wait; for a record each unit that waits",
-      "fingerprint": "30dd3f19307d8997"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 216,
-      "end": 224,
-      "name": "for a record each unit that waits",
-      "fingerprint": "0665cae97436bc94"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 318,
-      "end": 331,
-      "name": "verify judge takes the judgement of units and gives each its verdict",
-      "fingerprint": "62d153db2bdc756d"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 383,
-      "end": 387,
-      "name": "records it",
-      "fingerprint": "ff576b719f88d860"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 532,
-      "end": 536,
-      "name": "verify judge takes the judgement of units and gives each its verdict",
-      "fingerprint": "08585a0efe80ed3f"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 589,
-      "end": 591,
-      "name": "and returns the table of the report",
-      "fingerprint": "1eda98a5f85c0bed"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 612,
-      "end": 626,
+      "lines": 15,
       "name": "Several units, each recorded and in the table",
-      "fingerprint": "41f3cd174846e6eb"
+      "fingerprint": "31df-41f3cd174846e6eb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 3,
+      "name": "and returns the table of the report",
+      "fingerprint": "6f2a-1eda98a5f85c0bed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 7,
+      "name": "and those judged unproven",
+      "fingerprint": "afa5-caa75a152e58ea70"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 9,
+      "name": "and those judged unproven; verify show returns the units that wait; for a record each unit that waits",
+      "fingerprint": "bde8-30dd3f19307d8997"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 9,
+      "name": "for a record each unit that waits",
+      "fingerprint": "0a0c-0665cae97436bc94"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 5,
+      "name": "records it",
+      "fingerprint": "5809-ff576b719f88d860"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "records it",
+      "fingerprint": "f3eb-f3faf13ebe50de7e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 5,
+      "name": "verify judge takes the judgement of units and gives each its verdict",
+      "fingerprint": "927a-08585a0efe80ed3f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
+      "name": "verify judge takes the judgement of units and gives each its verdict",
+      "fingerprint": "79a7-424c29a027167975"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 14,
+      "name": "verify judge takes the judgement of units and gives each its verdict",
+      "fingerprint": "af34-62d153db2bdc756d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "verify show returns the units that wait",
+      "fingerprint": "0dc7-02cf9955108abae7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "with the text of its linked code and tests",
+      "fingerprint": "e402-1cd55430339a0af6"
     }
   ],
   "references": {}

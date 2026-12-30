@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 46,
-      "end": 46,
+      "lines": 1,
       "name": "kept in the pull request's description",
-      "fingerprint": "b4d281cf54449c25"
+      "fingerprint": "b4d2-b4d281cf54449c25"
     },
     {
       "file": "plugin/cli/blueprint/shared/markdown.py",
-      "start": 6,
-      "end": 8,
+      "lines": 3,
       "name": "table: a table with each unit sync judged",
-      "fingerprint": "1ef7a8623605f686"
+      "fingerprint": "c69f-1ef7a8623605f686"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 32,
-      "end": 32,
+      "lines": 1,
       "name": "COLUMNS: its verdict, confidence, impact and a line of reasons",
-      "fingerprint": "20a0293197d83783"
+      "fingerprint": "20a0-20a0293197d83783"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 132,
-      "end": 140,
+      "lines": 9,
       "name": "report_table: a table with each unit sync judged; report_table: its verdict, confidence, impact and a line of reasons",
-      "fingerprint": "e549e5174a436e9e"
+      "fingerprint": "50d3-e549e5174a436e9e"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 281,
-      "end": 289,
+      "lines": 9,
       "name": "test_the_table_has_a_row_for_each_unit: a table with each unit sync judged; test_the_table_has_a_row_for_each_unit: its verdict, confidence, impact and a line of reasons",
-      "fingerprint": "769dea6c6d053acc"
+      "fingerprint": "8e2c-769dea6c6d053acc"
     }
   ],
   "references": {

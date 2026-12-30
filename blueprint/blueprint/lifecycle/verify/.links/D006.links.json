@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 41,
-      "end": 41,
+      "lines": 1,
       "name": "sync starts verify once it has linked units; and judges again each one that comes back wrong, once",
-      "fingerprint": "2cc48a706a4b353c"
+      "fingerprint": "2cc4-2cc48a706a4b353c"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 12,
-      "end": 13,
+      "lines": 2,
       "name": "the user can start it for any unit, record or the whole tree",
-      "fingerprint": "a9a74c6220a3311d"
+      "fingerprint": "b09f-a9a74c6220a3311d"
     },
     {
       "file": "plugin/skills/verify/SKILL.md",
-      "start": 9,
-      "end": 9,
+      "lines": 1,
       "name": "the user can start it for any unit, record or the whole tree",
-      "fingerprint": "9b2836cbee59191f"
+      "fingerprint": "9b28-9b2836cbee59191f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
-      "start": 53,
-      "end": 59,
+      "lines": 7,
       "name": "sync starts verify by its name once it has linked units",
-      "fingerprint": "c357042f3859945f"
+      "fingerprint": "fef8-c357042f3859945f"
     },
     {
       "file": "tests/plugin/skills/verify/test_skill.py",
-      "start": 19,
-      "end": 22,
+      "lines": 4,
       "name": "The user can start it for any unit",
-      "fingerprint": "e87d10fe5dd932d4"
+      "fingerprint": "fde9-e87d10fe5dd932d4"
     }
   ],
   "references": {}

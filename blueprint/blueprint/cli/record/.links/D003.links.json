@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 141,
-      "end": 189,
+      "lines": 49,
       "name": "show",
-      "fingerprint": "fd58eaf75b31784b"
+      "fingerprint": "6aca-7551f7aef1c638f4"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 26,
-      "end": 42,
+      "lines": 17,
       "name": "test_a_created_record_is_returned_by_show",
-      "fingerprint": "b72aa4cb8f49e452"
+      "fingerprint": "d1a2-b72aa4cb8f49e452"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 66,
-      "end": 84,
+      "lines": 19,
       "name": "test_show_returns_all_units_or_only_the_ones_asked_for",
-      "fingerprint": "5176038e18c73ae4"
+      "fingerprint": "e062-5176038e18c73ae4"
     }
   ],
   "references": {}

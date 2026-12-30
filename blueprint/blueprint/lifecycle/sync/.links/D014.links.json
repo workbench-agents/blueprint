@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 23,
-      "end": 23,
+      "lines": 1,
       "name": "meant when the commit message, a rule, a doc, another unit or a changed test says so; silence and a comment in the code do not",
-      "fingerprint": "51d9ab855ea0103b"
+      "fingerprint": "51d9-51d9ab855ea0103b"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "start": 74,
-      "end": 79,
+      "lines": 6,
       "name": "meant: meant when the commit message, a rule, a doc, another unit or a changed test says so; meant: silence and a comment in the code do not",
-      "fingerprint": "536fa1c050e58214"
+      "fingerprint": "7874-536fa1c050e58214"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "start": 174,
-      "end": 176,
+      "lines": 3,
       "name": "verdict_of: this tells revise from conflict",
-      "fingerprint": "939f9a08f7c2723e"
+      "fingerprint": "190f-939f9a08f7c2723e"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "start": 20,
-      "end": 35,
+      "lines": 16,
       "name": "this tells revise from conflict",
-      "fingerprint": "3e8979691b82a580"
+      "fingerprint": "af34-3e8979691b82a580"
     }
   ],
   "references": {}

@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 122,
-      "end": 137,
+      "lines": 16,
       "name": "discard",
-      "fingerprint": "783b39573c60fe0a"
+      "fingerprint": "c687-783b39573c60fe0a"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
-      "start": 54,
-      "end": 66,
+      "lines": 13,
       "name": "git holds every file before one is deleted",
-      "fingerprint": "2f5ae7e8ee02bff0"
+      "fingerprint": "57f1-2f5ae7e8ee02bff0"
     }
   ],
   "references": {

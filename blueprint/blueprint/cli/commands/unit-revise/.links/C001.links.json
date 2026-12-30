@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 186,
-      "end": 188,
+      "lines": 3,
       "name": "revise: the id is the number named",
-      "fingerprint": "c041b75a00dd8b27"
+      "fingerprint": "8d7e-c041b75a00dd8b27"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 167,
-      "end": 184,
+      "lines": 18,
       "name": "test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again",
-      "fingerprint": "776f1c24b410b384"
+      "fingerprint": "1944-776f1c24b410b384"
     }
   ],
   "references": {}

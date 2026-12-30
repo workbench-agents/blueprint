@@ -1,7 +1,7 @@
 {
   "id": "D006",
   "title": "An anchor is found by its fingerprint in its file, as git names it",
-  "statement": "A place whose lines are where its links file says, as they were, is intact. Any other is looked for by its fingerprint in its file, taken nearest to where it was. When the file is gone from its path, git is asked for its new name since the baseline. Then [[D040]] says where else.",
-  "why": "Lines that only moved are found whichever commit moved them, a squash merge's included, and a check whose files are all in place asks git nothing. The user left this to the agent, from the reviews of #447.",
+  "statement": "A place is looked for by its fingerprint in its file, and is intact when its lines are there; of several that say the same, the first is taken. When the file is gone from its path, git is asked for its new name since the baseline. Then [[D040]] says where else.",
+  "why": "Lines that only moved are found whichever commit moved them, a squash merge's included, and a check whose places are all in their files asks git nothing. Lines stand once in their file when they are linked ([[D031]]), so a second run is a copy made later. The user left this to the agent, from the reviews of #447.",
   "of": "D003"
 }

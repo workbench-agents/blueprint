@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/store.py",
-      "start": 23,
-      "end": 34,
+      "lines": 12,
       "name": "read_outline",
-      "fingerprint": "fa5c1efb3c4fde2a"
+      "fingerprint": "1aea-fa5c1efb3c4fde2a"
     },
     {
       "file": "plugin/cli/blueprint/shared/stored.py",
-      "start": 38,
-      "end": 44,
+      "lines": 7,
       "name": "read",
-      "fingerprint": "1f9f4b6131549c5f"
+      "fingerprint": "14e3-1f9f4b6131549c5f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_store.py",
-      "start": 31,
-      "end": 37,
+      "lines": 7,
       "name": "test_an_outline_file_that_fits_the_model_but_not_the_types_is_faulty",
-      "fingerprint": "d2d7bf2b4d1674f6"
+      "fingerprint": "b431-d2d7bf2b4d1674f6"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 150,
-      "end": 165,
+      "lines": 16,
       "name": "test_a_damaged_outline_stops_show_and_validate_returns_what_it_holds",
-      "fingerprint": "5378311a06e4e2ea"
+      "fingerprint": "af34-5378311a06e4e2ea"
     }
   ],
   "references": {}

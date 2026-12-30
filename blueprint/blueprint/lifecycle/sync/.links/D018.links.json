@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 5,
-      "end": 5,
-      "name": "changes no code and no test",
-      "fingerprint": "3a0ddb4dcc2fa391"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 55,
-      "end": 55,
+      "lines": 1,
       "name": "a conflict is raised, not fixed",
-      "fingerprint": "8470f8a10833a4cf"
+      "fingerprint": "8470-8470f8a10833a4cf"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 57,
-      "end": 57,
+      "lines": 1,
+      "name": "changes no code and no test",
+      "fingerprint": "3a0d-3a0ddb4dcc2fa391"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
       "name": "never breaks code to test a proof, unless in a copy with a throwaway home",
-      "fingerprint": "6ba3597ce7aedd45"
+      "fingerprint": "6ba3-6ba3597ce7aedd45"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 62,
-      "end": 63,
+      "lines": 2,
       "name": "action_of: a conflict is raised, not fixed",
-      "fingerprint": "d97116522b626392"
+      "fingerprint": "67f9-d97116522b626392"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 78,
-      "end": 89,
+      "lines": 12,
       "name": "test_a_unit_not_in_step_is_not_linked: a conflict is raised, not fixed",
-      "fingerprint": "839f65dd1e45d9e0"
+      "fingerprint": "af34-839f65dd1e45d9e0"
     }
   ],
   "references": {}

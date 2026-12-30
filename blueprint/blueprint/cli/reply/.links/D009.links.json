@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 50,
-      "end": 53,
+      "lines": 4,
       "name": "done once, around every command",
-      "fingerprint": "1228ca62e61a4526"
+      "fingerprint": "31f6-1228ca62e61a4526"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 33,
-      "end": 45,
+      "lines": 13,
       "name": "environment, naming the file; an error that names no file is a crash",
-      "fingerprint": "14e98ee98782bd65"
+      "fingerprint": "561f-14e98ee98782bd65"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
-      "start": 143,
-      "end": 158,
+      "lines": 16,
       "name": "environment and the file named; a crash without one",
-      "fingerprint": "93077e7163a15484"
+      "fingerprint": "af34-93077e7163a15484"
     }
   ],
   "references": {

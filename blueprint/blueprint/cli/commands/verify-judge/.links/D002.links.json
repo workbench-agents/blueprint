@@ -1,71 +1,62 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "e6ca25059afd2e7c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 88,
-      "end": 88,
-      "name": "brief: verify show gives the unit's title and statement",
-      "fingerprint": "b129494129dd44f0"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 89,
-      "end": 89,
+      "lines": 1,
       "name": "brief: and those of the units it cites",
-      "fingerprint": "57410a68bc484bfe"
+      "fingerprint": "5741-57410a68bc484bfe"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 90,
-      "end": 91,
+      "lines": 2,
       "name": "brief: each anchor and proof with its lines now and their text",
-      "fingerprint": "3a43fcf8c3cad5c6"
+      "fingerprint": "b38e-3a43fcf8c3cad5c6"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 95,
-      "end": 96,
+      "lines": 1,
+      "name": "brief: verify show gives the unit's title and statement",
+      "fingerprint": "b129-b129494129dd44f0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 2,
       "name": "split: and those of the units it cites",
-      "fingerprint": "6fc57d6770771091"
+      "fingerprint": "286d-6fc57d6770771091"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 99,
-      "end": 102,
+      "lines": 4,
       "name": "wording: verify show gives the unit's title and statement; wording: leaves out the unit's why",
-      "fingerprint": "c222bba33a751722"
+      "fingerprint": "dd3a-c222bba33a751722"
     },
     {
       "file": "plugin/cli/blueprint/verify/seen.py",
-      "start": 46,
-      "end": 56,
+      "lines": 9,
       "name": "shown: each anchor and proof with its lines now and their text; shown: leaves out the name of each place",
-      "fingerprint": "80d4cd770737a5a0"
+      "fingerprint": "76c7-328ead42a1942636"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 75,
-      "end": 80,
-      "name": "test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: verify show gives the unit's title and statement; test_show_gives_each_",
-      "fingerprint": "1cd55430339a0af6"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 83,
-      "end": 89,
-      "name": "test_show_gives_the_wording_of_the_units_it_cites: and those of the units it cites",
-      "fingerprint": "1452bf3d5ab6cf6d"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 92,
-      "end": 97,
+      "lines": 6,
       "name": "test_show_finds_code_that_shifted_and_code_that_moved_to_another_file: each anchor and proof with its lines now and their text",
-      "fingerprint": "c50630aa21aee7a9"
+      "fingerprint": "b09a-c50630aa21aee7a9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: verify show gives the unit's title and statement; test_show_gives_each_",
+      "fingerprint": "e402-1cd55430339a0af6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 7,
+      "name": "test_show_gives_the_wording_of_the_units_it_cites: and those of the units it cites",
+      "fingerprint": "bae7-1452bf3d5ab6cf6d"
     }
   ],
   "references": {

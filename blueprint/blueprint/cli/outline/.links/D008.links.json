@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
-      "start": 116,
-      "end": 120,
+      "lines": 5,
       "name": "cover: no topic",
-      "fingerprint": "197274731816146e"
+      "fingerprint": "34b1-197274731816146e"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "start": 65,
-      "end": 66,
+      "lines": 2,
       "name": "outline_blocks: no topic",
-      "fingerprint": "796bc85ec2b807ec"
+      "fingerprint": "0fdb-796bc85ec2b807ec"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 149,
-      "end": 193,
+      "lines": 45,
       "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last",
-      "fingerprint": "f2be2cbcd3b3c37a"
+      "fingerprint": "99c7-f2be2cbcd3b3c37a"
     }
   ],
   "references": {}

@@ -26,7 +26,7 @@ ON_GITHUB = re.compile(r"(?:^|[/@])github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?/?
 
 def units(found: Report) -> dict[str, object]:
     # A stale unit's links file still says implemented or verified: it counts as stale alone, so the four add up.
-    states = Counter(kept.state for kept in found.intact.values())
+    states = Counter(kept.links.state for kept in found.intact.values())
     counts = {
         "planned": len(found.planned),
         "implemented": states[UnitState.IMPLEMENTED],

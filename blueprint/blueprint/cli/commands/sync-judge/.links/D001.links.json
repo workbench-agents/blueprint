@@ -4,166 +4,143 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/markdown.py",
-      "start": 1,
-      "end": 8,
+      "lines": 8,
       "name": "cell and table: returns the table of the report",
-      "fingerprint": "5d9953b69d22fced"
+      "fingerprint": "a03d-5d9953b69d22fced"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 58,
-      "end": 71,
+      "lines": 14,
       "name": "action_of: says what happens next",
-      "fingerprint": "a84240810dc900a6"
+      "fingerprint": "1865-a84240810dc900a6"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 108,
-      "end": 108,
-      "name": "shown: gives each unit its verdict",
-      "fingerprint": "e9bcb6432d9f4ca7"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 109,
-      "end": 109,
-      "name": "shown: says what happens next",
-      "fingerprint": "743505579af0a9ff"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 111,
-      "end": 111,
-      "name": "shown: gives each unit its impact",
-      "fingerprint": "86cf7652d36f3649"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 131,
-      "end": 139,
-      "name": "report_table: returns the table of the report",
-      "fingerprint": "e549e5174a436e9e"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 152,
-      "end": 152,
+      "lines": 1,
       "name": "judge reads the judgement: takes the judgement of units: claims, marks, places and confidence",
-      "fingerprint": "9af1720bc0d4401a"
+      "fingerprint": "9af1-9af1720bc0d4401a"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 161,
-      "end": 161,
-      "name": "judge: the action of each unit: says what happens next",
-      "fingerprint": "5bdbb2bcd44d4d93"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 164,
-      "end": 165,
+      "lines": 2,
       "name": "judge: only linked units are written: links what may be linked",
-      "fingerprint": "aacfd9b4b04542b7"
+      "fingerprint": "7ce2-aacfd9b4b04542b7"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 167,
-      "end": 167,
+      "lines": 1,
+      "name": "judge: the action of each unit: says what happens next",
+      "fingerprint": "5bdb-5bdbb2bcd44d4d93"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
       "name": "judge: the reply: returns the table of the report",
-      "fingerprint": "061533fddbc7f7e2"
+      "fingerprint": "0615-061533fddbc7f7e2"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 9,
+      "name": "report_table: returns the table of the report",
+      "fingerprint": "50d3-e549e5174a436e9e"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "shown: gives each unit its impact",
+      "fingerprint": "86cf-86cf7652d36f3649"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "shown: gives each unit its verdict",
+      "fingerprint": "e9bc-e9bcb6432d9f4ca7"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "shown: says what happens next",
+      "fingerprint": "7435-743505579af0a9ff"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "start": 66,
-      "end": 87,
+      "lines": 22,
       "name": "Claim: takes the judgement of units: claims, marks, places and confidence",
-      "fingerprint": "b7cffe7d80aa7fed"
+      "fingerprint": "8205-b7cffe7d80aa7fed"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "start": 114,
-      "end": 129,
+      "lines": 16,
       "name": "Judgement: takes the judgement of units: claims, marks, places and confidence",
-      "fingerprint": "25b529dc725800d5"
+      "fingerprint": "1325-25b529dc725800d5"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "start": 163,
-      "end": 169,
+      "lines": 7,
       "name": "Judgements: takes the judgement of units: claims, marks, places and confidence",
-      "fingerprint": "613d4ce977f56cfd"
+      "fingerprint": "4be4-613d4ce977f56cfd"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "start": 172,
-      "end": 179,
+      "lines": 8,
       "name": "verdict_of: gives each unit its verdict",
-      "fingerprint": "9d500b30e7474029"
+      "fingerprint": "5b21-9d500b30e7474029"
     },
     {
       "file": "plugin/cli/blueprint/unit/batch.py",
-      "start": 37,
-      "end": 50,
+      "lines": 14,
       "name": "write: links what may be linked",
-      "fingerprint": "43bdd37c1ba29727"
+      "fingerprint": "dbf0-43bdd37c1ba29727"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 53,
-      "end": 59,
-      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: takes the judgement of units: claims, marks, places and confidence; test_a_planne",
-      "fingerprint": "8412752cbc89d918"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 62,
-      "end": 66,
-      "name": "test_the_judgement_can_be_in_a_file: takes the judgement of units: claims, marks, places and confidence",
-      "fingerprint": "7ef351920fb64464"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 78,
-      "end": 89,
-      "name": "test_a_unit_not_in_step_is_not_linked: gives each unit its verdict; test_a_unit_not_in_step_is_not_linked: links what may be linked",
-      "fingerprint": "839f65dd1e45d9e0"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 92,
-      "end": 99,
+      "lines": 8,
       "name": "gives each unit its verdict",
-      "fingerprint": "ec663133b4d0d86c"
+      "fingerprint": "1544-ec663133b4d0d86c"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 102,
-      "end": 107,
+      "lines": 6,
       "name": "test_a_low_confidence_leaves_a_planned_unit_to_the_user: says what happens next",
-      "fingerprint": "623d76d8f8e04606"
+      "fingerprint": "e24d-623d76d8f8e04606"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 115,
-      "end": 121,
-      "name": "test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: gives each unit its impact; test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent",
-      "fingerprint": "0ff30a86ea41e26c"
+      "lines": 7,
+      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: takes the judgement of units: claims, marks, places and confidence; test_a_planne",
+      "fingerprint": "d81e-8412752cbc89d918"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 124,
-      "end": 134,
+      "lines": 11,
       "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: gives each unit its impact",
-      "fingerprint": "3c20d94bbc514230"
+      "fingerprint": "b8be-3c20d94bbc514230"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 266,
-      "end": 274,
+      "lines": 7,
+      "name": "test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: gives each unit its impact; test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent",
+      "fingerprint": "53a8-0ff30a86ea41e26c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 12,
+      "name": "test_a_unit_not_in_step_is_not_linked: gives each unit its verdict; test_a_unit_not_in_step_is_not_linked: links what may be linked",
+      "fingerprint": "af34-839f65dd1e45d9e0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_the_judgement_can_be_in_a_file: takes the judgement of units: claims, marks, places and confidence",
+      "fingerprint": "86f2-7ef351920fb64464"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 9,
       "name": "test_the_table_has_a_row_for_each_unit: returns the table of the report",
-      "fingerprint": "769dea6c6d053acc"
+      "fingerprint": "8e2c-769dea6c6d053acc"
     }
   ],
   "references": {}

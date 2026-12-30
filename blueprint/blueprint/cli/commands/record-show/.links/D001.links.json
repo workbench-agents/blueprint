@@ -4,47 +4,41 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 37,
-      "end": 39,
+      "lines": 3,
       "name": "Format",
-      "fingerprint": "394cfa3339d706f6"
+      "fingerprint": "7cdf-394cfa3339d706f6"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 121,
-      "end": 128,
+      "lines": 8,
       "name": "chosen_format",
-      "fingerprint": "ddac9933f6e70187"
+      "fingerprint": "117e-ddac9933f6e70187"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 162,
-      "end": 175,
+      "lines": 14,
       "name": "show: json or text",
-      "fingerprint": "3d5efebb85d6fbe1"
+      "fingerprint": "82a5-3d5efebb85d6fbe1"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 107,
-      "end": 115,
-      "name": "test_json_is_the_format_when_none_is_named_and_may_be_named",
-      "fingerprint": "ac5aa8d09a62f349"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 118,
-      "end": 123,
-      "name": "test_the_text_format_replaces_the_units_with_text",
-      "fingerprint": "0e1a56e9c3fad7c7"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 126,
-      "end": 131,
+      "lines": 6,
       "name": "test_an_unknown_format_is_refused_with_the_list",
-      "fingerprint": "0b80f5a687958349"
+      "fingerprint": "ecd5-0b80f5a687958349"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
+      "name": "test_json_is_the_format_when_none_is_named_and_may_be_named",
+      "fingerprint": "6049-ac5aa8d09a62f349"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 6,
+      "name": "test_the_text_format_replaces_the_units_with_text",
+      "fingerprint": "f7a4-0e1a56e9c3fad7c7"
     }
   ],
   "references": {}

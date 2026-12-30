@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 53,
-      "end": 63,
+      "lines": 11,
       "name": "the release note's hook: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
-      "fingerprint": "d287d1ee8f16e678"
+      "fingerprint": "495b-d287d1ee8f16e678"
     },
     {
       "file": "plugin/hooks/release-note.sh",
-      "start": 1,
-      "end": 63,
+      "lines": 63,
       "name": "release-note.sh: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
-      "fingerprint": "9de23921f72b2396"
+      "fingerprint": "a807-9de23921f72b2396"
     },
     {
       "file": "plugin/lib/common.sh",
-      "start": 7,
-      "end": 16,
+      "lines": 10,
       "name": "the repository's root: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
-      "fingerprint": "bcd4e08f6f061c83"
+      "fingerprint": "b01c-bcd4e08f6f061c83"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_release_note.py",
-      "start": 86,
-      "end": 98,
-      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
-      "fingerprint": "cff48d6060cd37c9"
-    },
-    {
-      "file": "tests/plugin/hooks/test_release_note.py",
-      "start": 103,
-      "end": 105,
-      "name": "test_a_repo_at_or_ahead_of_the_newest_release_is_not_told: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
-      "fingerprint": "43eab5ea5ce8b007"
-    },
-    {
-      "file": "tests/plugin/hooks/test_release_note.py",
-      "start": 151,
-      "end": 154,
-      "name": "test_the_newest_release_is_asked_at_most_once_a_day: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
-      "fingerprint": "037976b42a731f47"
-    },
-    {
-      "file": "tests/plugin/hooks/test_release_note.py",
-      "start": 172,
-      "end": 176,
+      "lines": 5,
       "name": "test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
-      "fingerprint": "2e33fe7cab2a0700"
+      "fingerprint": "fc3f-2e33fe7cab2a0700"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 3,
+      "name": "test_a_repo_at_or_ahead_of_the_newest_release_is_not_told: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
+      "fingerprint": "7e2b-43eab5ea5ce8b007"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 13,
+      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
+      "fingerprint": "b18c-cff48d6060cd37c9"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 4,
+      "name": "test_the_newest_release_is_asked_at_most_once_a_day: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
+      "fingerprint": "af79-037976b42a731f47"
     }
   ],
   "references": {}

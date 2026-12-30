@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "start": 6,
-      "end": 14,
+      "lines": 9,
       "name": "Topic",
-      "fingerprint": "1242ce7bab475710"
+      "fingerprint": "20e5-1242ce7bab475710"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 196,
-      "end": 209,
+      "lines": 14,
       "name": "test_topics_follow_the_reading_order_whatever_order_the_units_were_made_in",
-      "fingerprint": "f61efe507091e54a"
+      "fingerprint": "5999-f61efe507091e54a"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
-      "start": 30,
-      "end": 38,
+      "lines": 9,
       "name": "test_the_topics_are_one_list_in_reading_order_each_described_once",
-      "fingerprint": "9f0999d2ec53ba4c"
+      "fingerprint": "ae91-9f0999d2ec53ba4c"
     }
   ],
   "references": {}

@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 228,
-      "end": 234,
+      "lines": 7,
       "name": "remove",
-      "fingerprint": "a18c335feec3dc08"
+      "fingerprint": "ddbd-a18c335feec3dc08"
     },
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "start": 58,
-      "end": 89,
+      "lines": 32,
       "name": "remove",
-      "fingerprint": "0f97afc842365b25"
+      "fingerprint": "28b9-0f97afc842365b25"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 366,
-      "end": 379,
+      "lines": 14,
       "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing",
-      "fingerprint": "694558318a0f414d"
+      "fingerprint": "38c5-694558318a0f414d"
     }
   ],
   "references": {

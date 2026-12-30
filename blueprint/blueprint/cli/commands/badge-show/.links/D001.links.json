@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "start": 52,
-      "end": 57,
+      "lines": 6,
       "name": "show: badge show counts the units and returns each badge as SVG text with the numbers on it",
-      "fingerprint": "b02902986d7a66a3"
+      "fingerprint": "6aca-b02902986d7a66a3"
     },
     {
       "file": "plugin/cli/blueprint/badge/drawing.py",
-      "start": 51,
-      "end": 75,
+      "lines": 25,
       "name": "badge: badge show counts the units and returns each badge as SVG text with the numbers on it",
-      "fingerprint": "66156fffef7d1649"
+      "fingerprint": "cf34-66156fffef7d1649"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 46,
-      "end": 58,
-      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: badge show counts the units and returns each badge as SVG text with the numbers on it",
-      "fingerprint": "2896244e5206dba5"
+      "lines": 14,
+      "name": "test_the_spec_badge_is_there_once_the_repository_names_its_code: badge show counts the units and returns each badge as SVG text with the numbers on it",
+      "fingerprint": "0ad5-1d2b64b639484840"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 76,
-      "end": 89,
-      "name": "test_the_spec_badge_is_there_once_the_repository_names_its_code: badge show counts the units and returns each badge as SVG text with the numbers on it",
-      "fingerprint": "1d2b64b639484840"
+      "lines": 13,
+      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: badge show counts the units and returns each badge as SVG text with the numbers on it",
+      "fingerprint": "4022-2896244e5206dba5"
     }
   ],
   "references": {}

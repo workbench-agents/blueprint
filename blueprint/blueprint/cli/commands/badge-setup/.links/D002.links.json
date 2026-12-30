@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
-      "start": 31,
-      "end": 35,
+      "lines": 5,
       "name": "the pinned release: no version in the file: the pin is read on each run and that release draws",
-      "fingerprint": "e512cf1ea459109d"
+      "fingerprint": "6988-e512cf1ea459109d"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
-      "start": 51,
-      "end": 56,
+      "lines": 6,
       "name": "test_the_badges_are_drawn_by_the_release_the_repository_pins: no version in the file: the pin is read on each run and that release draws",
-      "fingerprint": "f124d3535917264a"
+      "fingerprint": "11e9-f124d3535917264a"
     }
   ],
   "references": {}

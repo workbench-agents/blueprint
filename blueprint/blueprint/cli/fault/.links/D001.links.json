@@ -4,124 +4,107 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 23,
-      "end": 48,
+      "lines": 26,
       "name": "every other command: refuse_damaged, sound_outline, refusal",
-      "fingerprint": "0251b861f937d123"
+      "fingerprint": "e31b-0251b861f937d123"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 37,
-      "end": 49,
-      "name": "unit, outline and links file as an issue marked damaged, with content",
-      "fingerprint": "c546c76aabc98d94"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 52,
-      "end": 63,
-      "name": "unit_file_issues",
-      "fingerprint": "369dc02515c4a7ad"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 139,
-      "end": 147,
-      "name": "an outline",
-      "fingerprint": "598999df0a7cbb91"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 167,
-      "end": 175,
+      "lines": 9,
       "name": "a links file",
-      "fingerprint": "d8713f79ee695c2e"
+      "fingerprint": "9d43-d8713f79ee695c2e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 9,
+      "name": "an outline",
+      "fingerprint": "54dd-598999df0a7cbb91"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 13,
+      "name": "unit, outline and links file as an issue marked damaged, with content",
+      "fingerprint": "bd18-c546c76aabc98d94"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 12,
+      "name": "unit_file_issues",
+      "fingerprint": "fac5-369dc02515c4a7ad"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 162,
-      "end": 166,
+      "lines": 5,
       "name": "links check",
-      "fingerprint": "2977d01fd37c9ac9"
+      "fingerprint": "9bb7-2977d01fd37c9ac9"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 134,
-      "end": 148,
+      "lines": 15,
       "name": "record show",
-      "fingerprint": "17812740c31585fc"
+      "fingerprint": "69ef-17812740c31585fc"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 150,
-      "end": 165,
+      "lines": 16,
       "name": "an outline",
-      "fingerprint": "5378311a06e4e2ea"
+      "fingerprint": "af34-5378311a06e4e2ea"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 185,
-      "end": 194,
+      "lines": 10,
       "name": "sync judge",
-      "fingerprint": "29d025179fc9acbb"
+      "fingerprint": "29e0-29d025179fc9acbb"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 269,
-      "end": 280,
-      "name": "unit create",
-      "fingerprint": "174578bd7e6c7e3b"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 469,
-      "end": 477,
-      "name": "unit revise",
-      "fingerprint": "6bca341dbffea40a"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 580,
-      "end": 584,
-      "name": "unit remove",
-      "fingerprint": "57ff5d2b76253a2a"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1127,
-      "end": 1129,
-      "name": "unit link",
-      "fingerprint": "fc0f241b29657a73"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1220,
-      "end": 1226,
+      "lines": 7,
       "name": "a links file",
-      "fingerprint": "3fc0254fa0cc5c51"
+      "fingerprint": "79a1-3fc0254fa0cc5c51"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 12,
+      "name": "unit create",
+      "fingerprint": "2a4e-174578bd7e6c7e3b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 3,
+      "name": "unit link",
+      "fingerprint": "fc5b-fc0f241b29657a73"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 5,
+      "name": "unit remove",
+      "fingerprint": "4259-57ff5d2b76253a2a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 9,
+      "name": "unit revise",
+      "fingerprint": "bbef-6bca341dbffea40a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
-      "start": 84,
-      "end": 97,
+      "lines": 14,
       "name": "a unit",
-      "fingerprint": "c20fc30fe0d9506b"
+      "fingerprint": "2289-c20fc30fe0d9506b"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 356,
-      "end": 359,
-      "name": "verify show",
-      "fingerprint": "5e573a351d0002aa"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 362,
-      "end": 366,
+      "lines": 5,
       "name": "verify judge",
-      "fingerprint": "388f62b0cab064b2"
+      "fingerprint": "fe9f-388f62b0cab064b2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 4,
+      "name": "verify show",
+      "fingerprint": "9b27-5e573a351d0002aa"
     }
   ],
   "references": {

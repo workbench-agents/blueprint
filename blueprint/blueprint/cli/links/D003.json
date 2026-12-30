@@ -1,7 +1,7 @@
 {
   "id": "D003",
-  "title": "An anchor is a file and a line range",
-  "statement": "An anchor is a file and a line range.",
-  "why": "The anchor says where the code is, which narrows a diff to the lines that bear on the unit. Whether it is still the same code is for the stale check to tell.",
+  "title": "An anchor is some lines of a file, kept without their numbers",
+  "statement": "An anchor is a run of whole lines of a file. Its links file keeps the file, how many lines there are and their fingerprint ([[D010]]), not where in the file they stand: that is found each time it is asked for ([[D006]]).",
+  "why": "The anchor says where the code is, which narrows a diff to the lines that bear on the unit. An edit above it changes the numbers of its lines and nothing about it: kept, they were out of date for one place in four here, and branches conflicted on them. The user's decision, #628.",
   "topic": "data"
 }

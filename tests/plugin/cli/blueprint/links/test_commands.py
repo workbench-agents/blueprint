@@ -63,11 +63,10 @@ def test_an_edited_anchor_makes_its_unit_stale(linked, cli):
         {
             "kind": "anchor",
             "file": "src/login.py",
-            "start": 4,
-            "end": 5,
             "name": "login",
             "state": "changed",
             "now": None,
+            "was": {"start": 4, "end": 5},
         }
     ]
     assert check(cli)["records"]["auth"]["stale"] == 1
@@ -92,16 +91,31 @@ def test_an_anchor_moved_within_its_file_is_found_there(linked, cli):
     assert check(cli)["stale"] == []
 
 
-def test_lines_found_twice_are_taken_where_they_were_nearest(linked, cli):
-    # A copy at the top, three lines off, the original two lines below where the links file says, and another copy at
-    # the end: the original is nearest, and neither first nor last.
+def test_a_copy_of_its_lines_in_the_file_leaves_a_unit_in_step(linked, cli):
+    # Two runs that say the same are one to a search: the first is named.
     copy = "def login(user):\n    return check(user)\n"
     edit(linked, "src/login.py", "import os\n\n\n", f"{copy}\n\n\n")
-    with (linked / "src" / "login.py").open("a") as file:
-        file.write(f"\n\n{copy}")
-    edit(linked, "tests/test_login.py", "'ann'", "'bob'")
-    anchor = stale(cli)["auth:D001"]["places"][0]
-    assert anchor["now"] == {"file": "src/login.py", "start": 6, "end": 7}
+    assert check(cli)["stale"] == []
+    anchors = cli("record", "show", "auth", "--unit", "D001", "--links")[1]["links"]["D001"]["anchors"]
+    assert anchors == [{"file": "src/login.py", "start": 1, "end": 2, "name": "login"}]
+
+
+def test_lines_with_the_first_line_of_another_place_are_told_apart_by_the_rest(linked, cli):
+    edit(linked, "src/login.py", "import os\n\n\n", "def login(user):\n    return None\n\n\n")
+    assert check(cli)["stale"] == []
+    anchors = cli("record", "show", "auth", "--unit", "D001", "--links")[1]["links"]["D001"]["anchors"]
+    assert (anchors[0]["start"], anchors[0]["end"]) == (5, 6)
+
+
+def test_a_place_changed_since_a_commit_that_never_held_it_has_no_lines(linked, cli):
+    # The links file is committed before the code it was linked to, so its baseline has other lines.
+    edit(linked, "src/login.py", "return check(user)", "return check(user) or None")
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    git(linked, "add", "blueprint")
+    git(linked, "commit", "-q", "-m", "records first")
+    edit(linked, "src/login.py", "return check(user) or None", "return None")
+    [anchor] = stale(cli)["auth:D001"]["places"]
+    assert (anchor["state"], anchor["was"]) == ("changed", None)
 
 
 def test_a_unit_shifted_in_the_commit_that_wrote_its_links_file_is_found_after_a_squash_merge(linked, cli):
@@ -346,11 +360,10 @@ def test_an_anchor_edited_after_it_moved_makes_its_unit_stale(linked, cli):
         {
             "kind": "anchor",
             "file": "src/login.py",
-            "start": 4,
-            "end": 5,
             "name": "login",
             "state": "changed",
             "now": None,
+            "was": {"start": 4, "end": 5},
         }
     ]
     assert check(cli)["records"]["auth"]["stale"] == 1
@@ -421,10 +434,9 @@ def test_lines_moved_to_a_file_that_was_there_before_are_found_in_it(long, cli):
 def test_lines_that_shifted_in_their_file_are_found_there_though_another_file_has_a_new_copy(long, cli):
     (long / "src" / "login.py").write_text(f"import os\n\n\n{LONG}\n\n{CHECK}")
     (long / "src" / "enter.py").write_text(LONG)
-    edit(long, "tests/test_login.py", "'ann'", "'bob'")
     commit(long, "shift and copy")
-    anchor = stale(cli)["auth:D001"]["places"][0]
-    assert (anchor["state"], anchor["now"]) == ("shifted", {"file": "src/login.py", "start": 4, "end": 6})
+    reply = check(cli)
+    assert (reply["stale"], reply["moved"]) == ([], [])
 
 
 def test_a_renamed_file_is_named_among_the_moved_ones(linked, cli):
@@ -536,7 +548,8 @@ def test_a_deleted_file_loses_the_anchor_and_removed_lines_change_it(linked, cli
     (linked / "src" / "login.py").unlink()
     unit = stale(cli)["auth:D001"]
     assert unit["reasons"] == ["anchor_lost"]
-    assert (unit["places"][0]["state"], unit["places"][0]["now"]) == ("lost", None)
+    [anchor] = unit["places"]
+    assert (anchor["state"], anchor["now"], anchor["was"]) == ("lost", None, {"start": 4, "end": 5})
 
 
 def test_a_links_file_not_committed_is_checked_against_the_working_tree(linked, cli):
@@ -547,7 +560,7 @@ def test_a_links_file_not_committed_is_checked_against_the_working_tree(linked, 
 
 
 def test_a_links_file_committed_before_the_code_it_was_linked_against_still_reads_intact(linked, cli):
-    # The lines are where the links file says, as they were, so git is not asked (links:D006).
+    # The lines are in their file, so git is not asked (links:D006).
     edit(linked, "src/login.py", "import os\n", "import os\nimport re\n")
     shifted = LINK | {"anchors": [{"file": "src/login.py", "start": 5, "end": 6}]}
     assert cli("unit", "link", "auth", "--unit", "D002", stdin=shifted)[0] == 0
@@ -557,14 +570,11 @@ def test_a_links_file_committed_before_the_code_it_was_linked_against_still_read
     assert "auth:D002" not in stale(cli)
 
 
-def test_a_shifted_place_of_a_stale_unit_is_listed_with_its_new_lines(linked, cli):
+def test_only_the_places_that_changed_or_moved_are_listed_for_a_stale_unit(linked, cli):
     edit(linked, "src/login.py", "import os\n", "import os\nimport re\n")
     edit(linked, "tests/test_login.py", "'ann'", "'bob'")
     places = stale(cli)["auth:D001"]["places"]
-    assert [(place["kind"], place["state"], place["now"]) for place in places] == [
-        ("anchor", "shifted", {"file": "src/login.py", "start": 5, "end": 6}),
-        ("proof", "changed", None),
-    ]
+    assert [(place["kind"], place["state"]) for place in places] == [("proof", "changed")]
 
 
 def test_a_moved_place_of_a_stale_unit_is_listed_under_its_new_name(linked, cli):

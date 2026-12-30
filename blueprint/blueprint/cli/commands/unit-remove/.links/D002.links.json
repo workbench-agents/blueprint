@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 37,
-      "end": 41,
+      "lines": 5,
       "name": "REMOVE",
-      "fingerprint": "491bbab1015f0ada"
+      "fingerprint": "3747-491bbab1015f0ada"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 214,
-      "end": 222,
+      "lines": 9,
       "name": "remove: the units named",
-      "fingerprint": "42e026f50d972ca9"
+      "fingerprint": "ddbd-42e026f50d972ca9"
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 33,
-      "end": 39,
+      "lines": 7,
       "name": "remove: a unit not there",
-      "fingerprint": "88455a4fb9d3e313"
+      "fingerprint": "c0fe-88455a4fb9d3e313"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 636,
-      "end": 640,
-      "name": "test_remove_needs_a_record_and_well_formed_units",
-      "fingerprint": "eb1016b1133ef14a"
+      "lines": 6,
+      "name": "test_one_missing_unit_removes_none",
+      "fingerprint": "9a4e-7d04236207021d89"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 673,
-      "end": 678,
-      "name": "test_one_missing_unit_removes_none",
-      "fingerprint": "7d04236207021d89"
+      "lines": 5,
+      "name": "test_remove_needs_a_record_and_well_formed_units",
+      "fingerprint": "1d31-eb1016b1133ef14a"
     }
   ],
   "references": {

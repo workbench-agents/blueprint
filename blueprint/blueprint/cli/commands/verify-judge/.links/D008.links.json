@@ -1,113 +1,98 @@
 {
   "state": "implemented",
-  "wording": "84a19fba7989f72a",
+  "wording": "dd51f954e0da4c04",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 163,
-      "end": 172,
-      "name": "only a unit whose every claim code could carry is proven is recorded as verified",
-      "fingerprint": "b781f392778b59dc"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 165,
-      "end": 165,
+      "lines": 1,
       "name": "any other verdict leaves it implemented, or makes it implemented again",
-      "fingerprint": "33c5c74d195eca2f"
+      "fingerprint": "33c5-33c5c74d195eca2f"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 167,
-      "end": 168,
+      "lines": 2,
       "name": "one judged unproven keeps its unproven claims, another verdict none",
-      "fingerprint": "8e314a66e1df66d0"
+      "fingerprint": "6946-8e314a66e1df66d0"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 169,
-      "end": 172,
-      "name": "recorded in its links file at the lines its places are at now",
-      "fingerprint": "d70d20e7375b1354"
+      "lines": 10,
+      "name": "only a unit whose every claim code could carry is proven is recorded as verified",
+      "fingerprint": "52aa-669d04e251f318f6"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 4,
+      "name": "recorded in its links file each place under the file its lines are in now",
+      "fingerprint": "5006-74d595616b1eb9b8"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 140,
-      "end": 140,
+      "lines": 1,
       "name": "only a unit whose every claim code could carry is proven is recorded as verified",
-      "fingerprint": "7705aa6828a12274"
+      "fingerprint": "7705-7705aa6828a12274"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 150,
-      "end": 155,
-      "name": "only a unit whose every claim code could carry is proven is recorded as verified",
-      "fingerprint": "f3faf13ebe50de7e"
+      "lines": 4,
+      "name": "Only when every claim is proven",
+      "fingerprint": "baad-3c82693360f5a5bd"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 165,
-      "end": 172,
-      "name": "only a unit whose every claim code could carry is proven is recorded as verified; any other verdict leaves it implemented, or makes it implemented again",
-      "fingerprint": "424c29a027167975"
+      "lines": 13,
+      "name": "Only when every claim is proven",
+      "fingerprint": "4b92-5635ea59173dbd8d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 196,
-      "end": 202,
+      "lines": 7,
       "name": "a unit judged unproven is named apart, and its claims can be read",
-      "fingerprint": "caa75a152e58ea70"
+      "fingerprint": "afa5-caa75a152e58ea70"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 302,
-      "end": 315,
-      "name": "judged otherwise, the unproven claims are dropped",
-      "fingerprint": "8452e8852e82738c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 334,
-      "end": 346,
-      "name": "Only when every claim is proven",
-      "fingerprint": "5635ea59173dbd8d"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 354,
-      "end": 357,
-      "name": "Only when every claim is proven",
-      "fingerprint": "3c82693360f5a5bd"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 378,
-      "end": 380,
-      "name": "only a unit whose every claim code could carry is proven is recorded as verified",
-      "fingerprint": "82688722745d4c97"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 383,
-      "end": 387,
-      "name": "any other verdict leaves it implemented, or makes it implemented again",
-      "fingerprint": "ff576b719f88d860"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 390,
-      "end": 396,
-      "name": "recorded in its links file at the lines its places are at now",
-      "fingerprint": "6c89be4712afd513"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 557,
-      "end": 560,
+      "lines": 4,
       "name": "a unit with a claim that has no anchor is not verified",
-      "fingerprint": "3d1ee96d591461e5"
+      "fingerprint": "bc31-3d1ee96d591461e5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 5,
+      "name": "any other verdict leaves it implemented, or makes it implemented again",
+      "fingerprint": "5809-ff576b719f88d860"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 14,
+      "name": "judged otherwise, the unproven claims are dropped",
+      "fingerprint": "af34-8452e8852e82738c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 3,
+      "name": "only a unit whose every claim code could carry is proven is recorded as verified",
+      "fingerprint": "eb9c-82688722745d4c97"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "only a unit whose every claim code could carry is proven is recorded as verified",
+      "fingerprint": "f3eb-f3faf13ebe50de7e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
+      "name": "only a unit whose every claim code could carry is proven is recorded as verified; any other verdict leaves it implemented, or makes it implemented again",
+      "fingerprint": "79a7-424c29a027167975"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 7,
+      "name": "recorded in its links file each place under the file its lines are in now",
+      "fingerprint": "9a48-d7775c94fa8d9cdb"
     }
   ],
   "references": {

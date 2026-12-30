@@ -4,10 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/records.md",
-      "start": 10,
-      "end": 10,
+      "lines": 1,
       "name": "the records guide says it",
-      "fingerprint": "39b42fd4385756d4"
+      "fingerprint": "39b4-39b42fd4385756d4"
     }
   ],
   "proofs": [],

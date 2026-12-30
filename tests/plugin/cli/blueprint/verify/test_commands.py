@@ -267,20 +267,21 @@ def test_an_unproven_unit_waits_again_once_it_is_linked_after_a_change(linked, c
     assert (again["waiting"], again["unproven"], kept(cli)) == ({"auth": ["D001"]}, {}, None)
 
 
-@pytest.mark.parametrize("file", ["src/login.py", "src/signin.py"])
-def test_an_unproven_unit_waits_again_once_it_is_linked_where_its_code_went(linked, cli, file):
-    # Shifted in its file, or in another: the text is the same, and what stands around it may not be.
+@pytest.mark.parametrize(("file", "again"), [("src/login.py", False), ("src/signin.py", True)])
+def test_an_unproven_unit_waits_again_once_it_is_linked_in_another_file(linked, cli, file, again):
+    # The text is the same, and what stands around it in another file may not be. Shifted in its own, it is the same
+    # link.
     found_unproven(cli)
     commit(linked, "verify")
-    if file == "src/login.py":
-        (linked / file).write_text("# new\n" + (linked / file).read_text())
-    else:
+    if again:
         git(linked, "mv", "src/login.py", file)
+    else:
+        (linked / file).write_text("# new\n" + (linked / file).read_text())
     [unit] = show(cli, "auth", "--unit", "D001")["units"]
     start, end = unit["anchors"]["A1"]["at"].partition(":")[2].split("-")
     link = LINK | {"anchors": [{"file": file, "start": int(start), "end": int(end)}]}
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=link)[0] == 0
-    assert (show(cli)["waiting"], kept(cli)) == ({"auth": ["D001"]}, None)
+    assert (show(cli)["waiting"], kept(cli)) == (({"auth": ["D001"]}, None) if again else ({}, KEPT))
 
 
 def test_sending_the_same_link_again_keeps_what_was_found_unproven(linked, cli):
@@ -392,7 +393,7 @@ def test_a_unit_verified_where_its_code_shifted_is_not_stale(linked, cli):
     commit(linked, "shift")
     judge(cli, judged(cli))
     commit(linked, "verify")
-    assert json.loads(links_file(linked, "D001").read_text())["anchors"][0]["start"] == 5
+    assert state(linked) == "verified"
     assert cli("links", "check")[1]["stale"] == []
 
 
@@ -491,7 +492,7 @@ def test_the_ids_follow_the_order_of_the_places_and_a_judgement_of_another_order
     assert "is not as `verify show` gave it" in refused(cli, sent)["message"]
 
 
-def test_a_unit_whose_link_is_wrong_keeps_the_lines_it_was_linked_at(linked, cli):
+def test_a_unit_whose_link_is_wrong_keeps_its_links_file_as_it_was(linked, cli):
     # Else its baseline moves though nothing was confirmed.
     before = links_file(linked, "D001").read_bytes()
     (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())

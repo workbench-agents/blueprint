@@ -4,138 +4,119 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 66,
-      "end": 97,
+      "lines": 32,
       "name": "after git commands that worked and that failed",
-      "fingerprint": "0a7d68a4b99418b7"
+      "fingerprint": "cf16-0a7d68a4b99418b7"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "start": 13,
-      "end": 18,
-      "name": "only after a git commit or a git push",
-      "fingerprint": "36a355b88ae8e041"
-    },
-    {
-      "file": "plugin/hooks/stale-warning.sh",
-      "start": 23,
-      "end": 29,
-      "name": "the folder git -C or a leading cd names; silent when it cannot enter it",
-      "fingerprint": "d5db06844297e72b"
-    },
-    {
-      "file": "plugin/hooks/stale-warning.sh",
-      "start": 31,
-      "end": 31,
+      "lines": 1,
       "name": "else the session's repository, if it holds records",
-      "fingerprint": "3b24f3785a26daaf"
+      "fingerprint": "3b24-3b24f3785a26daaf"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "start": 34,
-      "end": 36,
-      "name": "runs links check; silent without an answer",
-      "fingerprint": "5b95f457a66999ca"
-    },
-    {
-      "file": "plugin/hooks/stale-warning.sh",
-      "start": 38,
-      "end": 44,
+      "lines": 7,
       "name": "names the stale units and the folder, as a note that blocks nothing",
-      "fingerprint": "9aeda7c0602c2195"
+      "fingerprint": "a408-9aeda7c0602c2195"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "lines": 6,
+      "name": "only after a git commit or a git push",
+      "fingerprint": "58bf-36a355b88ae8e041"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "lines": 3,
+      "name": "runs links check; silent without an answer",
+      "fingerprint": "7461-5b95f457a66999ca"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "lines": 7,
+      "name": "the folder git -C or a leading cd names; silent when it cannot enter it",
+      "fingerprint": "4a25-d5db06844297e72b"
     },
     {
       "file": "plugin/lib/common.sh",
-      "start": 5,
-      "end": 5,
+      "lines": 1,
       "name": "the folder escaped into JSON",
-      "fingerprint": "f21b92378aa9d974"
+      "fingerprint": "f21b-f21b92378aa9d974"
     },
     {
       "file": "plugin/lib/common.sh",
-      "start": 9,
-      "end": 16,
+      "lines": 8,
       "name": "the repository's root",
-      "fingerprint": "53698e73faf7167d"
+      "fingerprint": "9d03-53698e73faf7167d"
     },
     {
       "file": "plugin/lib/common.sh",
-      "start": 19,
-      "end": 19,
+      "lines": 1,
       "name": "whether it holds records",
-      "fingerprint": "1986ecfb846e9319"
+      "fingerprint": "1986-1986ecfb846e9319"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_hooks.py",
-      "start": 109,
-      "end": 116,
+      "lines": 8,
       "name": "registered for git commands that worked and that failed",
-      "fingerprint": "87f3a081a7eb2feb"
+      "fingerprint": "5c5a-87f3a081a7eb2feb"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
-      "start": 67,
-      "end": 85,
-      "name": "after a commit or a push it names the stale units",
-      "fingerprint": "96974167e88088cb"
-    },
-    {
-      "file": "tests/plugin/hooks/test_stale_warning.py",
-      "start": 88,
-      "end": 91,
-      "name": "after any other git command nothing is checked",
-      "fingerprint": "3c1c55c2a0c9b06f"
-    },
-    {
-      "file": "tests/plugin/hooks/test_stale_warning.py",
-      "start": 94,
-      "end": 97,
-      "name": "silent with no stale unit",
-      "fingerprint": "1a143ff5f8a99c9d"
-    },
-    {
-      "file": "tests/plugin/hooks/test_stale_warning.py",
-      "start": 100,
-      "end": 103,
-      "name": "silent without an answer from the check",
-      "fingerprint": "9a592f140c9198b3"
-    },
-    {
-      "file": "tests/plugin/hooks/test_stale_warning.py",
-      "start": 106,
-      "end": 109,
-      "name": "a repository without records is not checked",
-      "fingerprint": "6230217b2316bfae"
-    },
-    {
-      "file": "tests/plugin/hooks/test_stale_warning.py",
-      "start": 112,
-      "end": 131,
-      "name": "the folder git -C or cd names is the one checked",
-      "fingerprint": "4db7528b6c552109"
-    },
-    {
-      "file": "tests/plugin/hooks/test_stale_warning.py",
-      "start": 134,
-      "end": 137,
+      "lines": 4,
       "name": "a folder it cannot enter is not guessed at",
-      "fingerprint": "f43a553c2bf1f573"
+      "fingerprint": "810d-f43a553c2bf1f573"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
-      "start": 153,
-      "end": 157,
-      "name": "the folder is named as it is",
-      "fingerprint": "78f957d743fc81d1"
+      "lines": 4,
+      "name": "a repository without records is not checked",
+      "fingerprint": "295a-6230217b2316bfae"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
-      "start": 167,
-      "end": 195,
+      "lines": 19,
+      "name": "after a commit or a push it names the stale units",
+      "fingerprint": "af34-96974167e88088cb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 4,
+      "name": "after any other git command nothing is checked",
+      "fingerprint": "77a6-3c1c55c2a0c9b06f"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 29,
       "name": "reads the reply of the real command",
-      "fingerprint": "3a88d2b399279bfc"
+      "fingerprint": "d9fc-3a88d2b399279bfc"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 4,
+      "name": "silent with no stale unit",
+      "fingerprint": "e8ef-1a143ff5f8a99c9d"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 4,
+      "name": "silent without an answer from the check",
+      "fingerprint": "682c-9a592f140c9198b3"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 20,
+      "name": "the folder git -C or cd names is the one checked",
+      "fingerprint": "af34-4db7528b6c552109"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 5,
+      "name": "the folder is named as it is",
+      "fingerprint": "573c-78f957d743fc81d1"
     }
   ],
   "references": {

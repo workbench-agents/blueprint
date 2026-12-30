@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 67,
-      "end": 76,
+      "lines": 10,
       "name": "schema",
-      "fingerprint": "a314c7ba80d5caf9"
+      "fingerprint": "5099-a314c7ba80d5caf9"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "start": 63,
-      "end": 73,
+      "lines": 11,
       "name": "RecordType.detail",
-      "fingerprint": "2b1d4f639cd37d74"
+      "fingerprint": "d49a-2b1d4f639cd37d74"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 164,
-      "end": 169,
+      "lines": 6,
       "name": "test_the_schema_lists_every_type_with_its_description_alone",
-      "fingerprint": "b23eb67b99289181"
+      "fingerprint": "2449-b23eb67b99289181"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 172,
-      "end": 180,
+      "lines": 9,
       "name": "test_type_adds_the_topics_and_sections_of_the_types_named_only",
-      "fingerprint": "03a6a39bff4c3207"
+      "fingerprint": "4adb-03a6a39bff4c3207"
     }
   ],
   "references": {}

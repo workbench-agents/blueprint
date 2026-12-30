@@ -4,75 +4,71 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/code.py",
-      "start": 18,
-      "end": 21,
+      "lines": 2,
+      "name": "Both ends included",
+      "fingerprint": "063b-5ceb7187b3f7951a"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 1,
+      "name": "Both ends included, from the root",
+      "fingerprint": "2219-221997601b697968"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 3,
+      "name": "from the root",
+      "fingerprint": "2499-8ffae86efc3975ea"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 4,
       "name": "lines_of",
-      "fingerprint": "87fbaf82a648f220"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/code.py",
-      "start": 37,
-      "end": 37,
-      "name": "Both ends included, from the root",
-      "fingerprint": "c2cc9c91349702e9"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/code.py",
-      "start": 72,
-      "end": 72,
-      "name": "Both ends included, from the root",
-      "fingerprint": "221997601b697968"
+      "fingerprint": "d030-87fbaf82a648f220"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 27,
-      "end": 57,
+      "lines": 33,
       "name": "NewPlace",
-      "fingerprint": "3754b19ce0331873"
+      "fingerprint": "1adf-68c633a1005ec27d"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 42,
-      "end": 44,
+      "lines": 3,
       "name": "test_a_path_runs_from_the_repository_root",
-      "fingerprint": "9b1175143cd819e1"
+      "fingerprint": "a656-8c184784e438d588"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 47,
-      "end": 50,
+      "lines": 4,
       "name": "test_a_path_that_does_not_run_from_the_root_with_slashes_is_refused",
-      "fingerprint": "4f6200c1d607ad5d"
+      "fingerprint": "d465-95fd75a2b9c78fd3"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 799,
-      "end": 844,
+      "lines": 43,
       "name": "Both ends included",
-      "fingerprint": "63b119c6cf1b2332"
+      "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1028,
-      "end": 1032,
+      "lines": 5,
       "name": "Its path runs from the root",
-      "fingerprint": "239f5e5637cf6f72"
+      "fingerprint": "18c0-239f5e5637cf6f72"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1035,
-      "end": 1042,
-      "name": "test_lines_are_counted_as_git_counts_them_so_a_lone_cr_ends_no_line",
-      "fingerprint": "9e0f090eb4825bef"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1102,
-      "end": 1120,
+      "lines": 19,
       "name": "Lines count from 1",
-      "fingerprint": "bac179f47605ce68"
+      "fingerprint": "af34-bac179f47605ce68"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 8,
+      "name": "test_lines_are_counted_as_git_counts_them_so_a_lone_cr_ends_no_line",
+      "fingerprint": "599d-9e0f090eb4825bef"
     }
   ],
   "references": {}

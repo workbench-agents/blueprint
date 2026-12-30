@@ -4,17 +4,15 @@
   "anchors": [
     {
       "file": ".github/workflows/stale-units.yml",
-      "start": 8,
-      "end": 11,
-      "name": "runs on every PR and on main",
-      "fingerprint": "2c0e0549d6301cba"
+      "lines": 19,
+      "name": "refuse stale units",
+      "fingerprint": "6bed-50965a6b6395be8c"
     },
     {
       "file": ".github/workflows/stale-units.yml",
-      "start": 29,
-      "end": 47,
-      "name": "refuse stale units",
-      "fingerprint": "73ea9a8129151dc9"
+      "lines": 4,
+      "name": "runs on every PR and on main",
+      "fingerprint": "e96d-2c0e0549d6301cba"
     }
   ],
   "proofs": [],

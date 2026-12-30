@@ -4,89 +4,77 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 163,
-      "end": 192,
+      "lines": 29,
       "name": "Stale when an anchor or a proof changed or was lost; its wording differs from the one its links file keeps; or the wording of a unit it cites does; With none of these it is not stale; The stale check computes it and never stores it",
-      "fingerprint": "c1fa8f6d723aa592"
+      "fingerprint": "f69a-2778280f09c10d82"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 57,
-      "end": 73,
-      "name": "Stale when an anchor or a proof changed or was lost",
-      "fingerprint": "4031fe754a182c0e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 76,
-      "end": 79,
-      "name": "The stale check computes it and never stores it",
-      "fingerprint": "d390771eb9d3521d"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 82,
-      "end": 84,
-      "name": "Stale when an anchor or a proof changed or was lost",
-      "fingerprint": "964b13c5e39158fb"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 87,
-      "end": 92,
-      "name": "With none of these it is not stale",
-      "fingerprint": "c64b4aabb9a357de"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 121,
-      "end": 124,
-      "name": "Stale when an anchor or a proof changed or was lost",
-      "fingerprint": "6552e26627797d47"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 134,
-      "end": 141,
-      "name": "its wording differs from the one its links file keeps",
-      "fingerprint": "4d8113df1eb8d209"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 144,
-      "end": 147,
-      "name": "With none of these it is not stale",
-      "fingerprint": "a0ab18a900abe992"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 170,
-      "end": 179,
-      "name": "or the wording of a unit it cites does",
-      "fingerprint": "046729cf60aa6e49"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 255,
-      "end": 260,
+      "lines": 6,
       "name": "Stale when a cited unit was revised",
-      "fingerprint": "88290f1e0e3ad16b"
+      "fingerprint": "4b64-88290f1e0e3ad16b"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 358,
-      "end": 361,
-      "name": "With none of these it is not stale",
-      "fingerprint": "7dc2b508edc149a2"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 532,
-      "end": 538,
+      "lines": 3,
       "name": "Stale when an anchor or a proof changed or was lost",
-      "fingerprint": "b235cdd5c5145cbc"
+      "fingerprint": "e904-964b13c5e39158fb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "Stale when an anchor or a proof changed or was lost",
+      "fingerprint": "6fc8-6552e26627797d47"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "Stale when an anchor or a proof changed or was lost",
+      "fingerprint": "039b-dacc372f2a6ed556"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 16,
+      "name": "Stale when an anchor or a proof changed or was lost",
+      "fingerprint": "334c-47a606dd2b494177"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "The stale check computes it and never stores it",
+      "fingerprint": "fd37-d390771eb9d3521d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "With none of these it is not stale",
+      "fingerprint": "cf0c-a0ab18a900abe992"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "With none of these it is not stale",
+      "fingerprint": "deec-7dc2b508edc149a2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "With none of these it is not stale",
+      "fingerprint": "23bf-c64b4aabb9a357de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "its wording differs from the one its links file keeps",
+      "fingerprint": "0c1e-4d8113df1eb8d209"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 10,
+      "name": "or the wording of a unit it cites does",
+      "fingerprint": "6fe0-046729cf60aa6e49"
     }
   ],
   "references": {}

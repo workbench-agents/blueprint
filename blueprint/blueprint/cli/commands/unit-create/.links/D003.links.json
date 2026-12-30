@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 132,
-      "end": 139,
-      "name": "repeated",
-      "fingerprint": "5c487e18ec0a817b"
+      "lines": 3,
+      "name": "create: a repeat",
+      "fingerprint": "e5fb-fc8b93241cc722e9"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 155,
-      "end": 157,
-      "name": "create: a repeat",
-      "fingerprint": "fc8b93241cc722e9"
+      "lines": 8,
+      "name": "repeated",
+      "fingerprint": "49ed-5c487e18ec0a817b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 83,
-      "end": 89,
+      "lines": 7,
       "name": "test_a_repeated_create_returns_the_unit_and_writes_nothing",
-      "fingerprint": "1f0d467ce1fa2d59"
+      "fingerprint": "f6f0-1f0d467ce1fa2d59"
     }
   ],
   "references": {}

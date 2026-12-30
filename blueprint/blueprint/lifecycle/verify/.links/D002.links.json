@@ -4,45 +4,39 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 41,
-      "end": 41,
+      "lines": 1,
       "name": "which judges it again with sync",
-      "fingerprint": "2cc48a706a4b353c"
+      "fingerprint": "2cc4-2cc48a706a4b353c"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 5,
-      "end": 5,
-      "name": "Verify edits no code, no link and no wording, and records what it judged with verify judge alone",
-      "fingerprint": "1fe2acc9eac51ba0"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 28,
-      "end": 28,
-      "name": "It looks for a test only when the proofs do not hold a claim",
-      "fingerprint": "42d80dad90af4b29"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 33,
-      "end": 33,
-      "name": "It looks for no better anchor; It looks for a test only when the proofs do not hold a claim",
-      "fingerprint": "babea4d155f36564"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 37,
-      "end": 37,
-      "name": "Verify edits no code, no link and no wording, and records what it judged with verify judge alone",
-      "fingerprint": "b071a461d6793721"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 43,
-      "end": 43,
+      "lines": 1,
       "name": "A unit whose link or code is wrong it names to the session that asked",
-      "fingerprint": "042185fc0642048d"
+      "fingerprint": "0421-042185fc0642048d"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "It looks for a test only when the proofs do not hold a claim",
+      "fingerprint": "42d8-42d80dad90af4b29"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "It looks for no better anchor; It looks for a test only when the proofs do not hold a claim",
+      "fingerprint": "babe-babea4d155f36564"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "Verify edits no code, no link and no wording, and records what it judged with verify judge alone",
+      "fingerprint": "1fe2-1fe2acc9eac51ba0"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "Verify edits no code, no link and no wording, and records what it judged with verify judge alone",
+      "fingerprint": "b071-b071a461d6793721"
     }
   ],
   "proofs": [],

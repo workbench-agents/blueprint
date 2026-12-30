@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 96,
-      "end": 98,
+      "lines": 3,
       "name": "of_issues: sound units only",
-      "fingerprint": "20fa95b1287e10b1"
+      "fingerprint": "0c76-20fa95b1287e10b1"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 237,
-      "end": 260,
+      "lines": 24,
       "name": "test_the_fields_of_a_unit_file_that_does_not_fit_are_checked_by_the_revise_that_repairs_it",
-      "fingerprint": "a08ea1592bfbbc00"
+      "fingerprint": "af34-a08ea1592bfbbc00"
     }
   ],
   "references": {}

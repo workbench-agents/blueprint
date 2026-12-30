@@ -4,61 +4,53 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/index.py",
-      "start": 25,
-      "end": 29,
+      "lines": 5,
       "name": "next_actions: status show and an unknown command list every command",
-      "fingerprint": "cf7ad8970b2ff62a"
+      "fingerprint": "25a7-cf7ad8970b2ff62a"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 36,
-      "end": 36,
-      "name": "help_on: any other names status show",
-      "fingerprint": "256c4618da909cfe"
-    },
-    {
-      "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 52,
-      "end": 53,
+      "lines": 2,
       "name": "dispatch: every reply carries next, what can be done now",
-      "fingerprint": "71b3767d12b8116f"
+      "fingerprint": "d6d3-71b3767d12b8116f"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 66,
-      "end": 81,
+      "lines": 1,
+      "name": "help_on: any other names status show",
+      "fingerprint": "256c-256c4618da909cfe"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 16,
       "name": "internal_error: the reply to a crash names nothing",
-      "fingerprint": "05d3a20a759f35fc"
+      "fingerprint": "c155-05d3a20a759f35fc"
     },
     {
       "file": "plugin/cli/blueprint/status/commands.py",
-      "start": 31,
-      "end": 33,
+      "lines": 3,
       "name": "status show: status show and an unknown command list every command",
-      "fingerprint": "abc43823fc66fbfe"
+      "fingerprint": "6aca-abc43823fc66fbfe"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
-      "start": 17,
-      "end": 38,
+      "lines": 22,
       "name": "test_a_crash_is_an_internal_error_with_the_details_in_a_file: the reply to a crash names nothing",
-      "fingerprint": "2caa01b877aef6de"
+      "fingerprint": "1284-2caa01b877aef6de"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "start": 110,
-      "end": 113,
-      "name": "test_status_show_and_an_unknown_command_name_every_command_as_next: status show and an unknown command list every command",
-      "fingerprint": "070414ea82d7746e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "start": 116,
-      "end": 122,
+      "lines": 7,
       "name": "test_any_other_reply_names_only_status_show_as_next: every reply carries next, what can be done now; test_any_other_reply_names_only_status_show_as_next: any other names status show",
-      "fingerprint": "dbb6617eaec9cc07"
+      "fingerprint": "af34-dbb6617eaec9cc07"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 4,
+      "name": "test_status_show_and_an_unknown_command_name_every_command_as_next: status show and an unknown command list every command",
+      "fingerprint": "99fa-070414ea82d7746e"
     }
   ],
   "references": {}

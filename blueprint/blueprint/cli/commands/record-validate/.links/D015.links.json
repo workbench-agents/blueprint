@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 96,
-      "end": 119,
+      "lines": 24,
       "name": "of_issues",
-      "fingerprint": "cad0f76ac39e4242"
+      "fingerprint": "0c76-cad0f76ac39e4242"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 212,
-      "end": 227,
+      "lines": 16,
       "name": "test_of_has_to_name_another_unit_that_is_there_and_not_lead_back",
-      "fingerprint": "203bcff3e97b8e4f"
+      "fingerprint": "c27f-203bcff3e97b8e4f"
     }
   ],
   "references": {}

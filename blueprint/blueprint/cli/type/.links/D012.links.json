@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "start": 14,
-      "end": 14,
+      "lines": 1,
       "name": "Topic.DATA",
-      "fingerprint": "d1e6d82739dc370e"
+      "fingerprint": "d1e6-d1e6d82739dc370e"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
-      "start": 30,
-      "end": 38,
+      "lines": 9,
       "name": "test_the_topics_are_one_list_in_reading_order_each_described_once",
-      "fingerprint": "9f0999d2ec53ba4c"
+      "fingerprint": "ae91-9f0999d2ec53ba4c"
     }
   ],
   "references": {}

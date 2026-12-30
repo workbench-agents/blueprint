@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/model.py",
-      "start": 49,
-      "end": 60,
+      "lines": 12,
       "name": "RecordFile.next_number",
-      "fingerprint": "b907469cfcbaff3b"
+      "fingerprint": "2de0-b907469cfcbaff3b"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "start": 165,
-      "end": 172,
+      "lines": 8,
       "name": "take_number",
-      "fingerprint": "00939e6adbfb5710"
+      "fingerprint": "ba82-00939e6adbfb5710"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 52,
-      "end": 56,
+      "lines": 5,
       "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone",
-      "fingerprint": "f1c81eb88a6d2f34"
+      "fingerprint": "d1c8-f1c81eb88a6d2f34"
     }
   ],
   "references": {}

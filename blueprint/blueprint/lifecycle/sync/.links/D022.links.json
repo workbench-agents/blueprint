@@ -4,38 +4,33 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 49,
-      "end": 49,
+      "lines": 1,
       "name": "linked through sync judge",
-      "fingerprint": "822503b2f09dc771"
+      "fingerprint": "8225-822503b2f09dc771"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 50,
-      "end": 50,
-      "name": "proposed, written once the user agrees",
-      "fingerprint": "662e123e7f2c8445"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 51,
-      "end": 51,
+      "lines": 1,
       "name": "only counted",
-      "fingerprint": "86c882d17a508a06"
+      "fingerprint": "86c8-86c882d17a508a06"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 55,
-      "end": 55,
+      "lines": 1,
+      "name": "proposed, written once the user agrees",
+      "fingerprint": "662e-662e123e7f2c8445"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
       "name": "the report",
-      "fingerprint": "8470f8a10833a4cf"
+      "fingerprint": "8470-8470f8a10833a4cf"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 62,
-      "end": 62,
+      "lines": 1,
       "name": "written once the user agrees",
-      "fingerprint": "a19e206ead917322"
+      "fingerprint": "a19e-a19e206ead917322"
     }
   ],
   "proofs": [],
