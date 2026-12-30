@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 12,
       "name": "links check, sync judge and verify: every record",
-      "fingerprint": "62fc-03895c63f2aa594b"
+      "fingerprint": "7fb4-6dc066fc07d5c384"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
