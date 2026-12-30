@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/references.py",
-      "lines": 33,
+      "lines": 38,
       "name": "references_to",
-      "fingerprint": "55d1-8c9597a1b005d460"
+      "fingerprint": "55d1-8f9c23c81caf2b14"
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
@@ -16,9 +16,9 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
-      "lines": 20,
+      "lines": 19,
       "name": "remove: what refers to the units",
-      "fingerprint": "cbfb-757f82742ae698fe"
+      "fingerprint": "cbfb-aa40a726a9299777"
     }
   ],
   "proofs": [

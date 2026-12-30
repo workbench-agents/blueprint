@@ -2,9 +2,8 @@ from pathlib import Path
 
 from blueprint.links import linking
 from blueprint.links.model import LinksFile
-from blueprint.record import store as records
+from blueprint.record.loaded import Records
 from blueprint.shared.reply import ErrorCode, RefusalError
-from blueprint.tree import store as tree
 
 # What the commands that take the judgement of many units in one call share. refused says what was not done, such as
 # "Nothing was linked."
@@ -25,8 +24,9 @@ def folders_of(root: Path, short_names: set[str], refused: str) -> dict[str, Pat
     faults = []
     for short_name in sorted(short_names):
         try:
-            folders[short_name] = tree.find(root, short_name)
-            records.load(folders[short_name])  # refused when the record cannot be used
+            found = Records(root).find(short_name)
+            _ = found.record  # refused when the record cannot be used
+            folders[short_name] = found.folder
         except RefusalError as refusal:
             faults.append(refusal)
     if faults:

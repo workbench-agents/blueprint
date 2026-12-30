@@ -22,9 +22,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 8,
+      "lines": 7,
       "name": "spread_of: and each record's spread of states",
-      "fingerprint": "d307-636813ab91963662"
+      "fingerprint": "d307-c5030c5b3c700027"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
@@ -34,9 +34,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "lines": 5,
+      "lines": 4,
       "name": "Each record's spread of states",
-      "fingerprint": "6f09-3c154214f32536bd"
+      "fingerprint": "d7e7-6a9c9f2b5fb590d8"
     }
   ],
   "proofs": [

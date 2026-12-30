@@ -5,13 +5,13 @@ from pathlib import Path
 from blueprint.links import store as links
 from blueprint.links.code import shown as shown_links
 from blueprint.links.model import UnitState
-from blueprint.outline.model import Outline
 from blueprint.outline.places import applied
 from blueprint.record import creation, removal, store
 from blueprint.record.coverage import cover
 from blueprint.record.creation import SCHEMA_COMMAND
-from blueprint.record.faults import damaged_links, damaged_units, refuse_damaged, sound_outline
-from blueprint.record.model import SYSTEM, NewRecord, RecordFile
+from blueprint.record.faults import refuse_damaged
+from blueprint.record.loaded import Loaded, Records
+from blueprint.record.model import SYSTEM, NewRecord
 from blueprint.record.size import size_fields
 from blueprint.record.state import components, state_of
 from blueprint.record.structure import structure_issues
@@ -25,7 +25,7 @@ from blueprint.topics.model import TYPES, TypeName
 from blueprint.tree import store as tree
 from blueprint.tree.store import TREE_INIT
 from blueprint.unit import citations
-from blueprint.unit.store import Units, check_numbers, read_units, unit_numbers
+from blueprint.unit.store import check_numbers
 
 SCHEMA = Usage(f"{SCHEMA_COMMAND} [--type <name>]...", lists=frozenset({"type"}))
 CREATE = Usage(
@@ -121,13 +121,13 @@ def chosen_format(given: str) -> Format:
     return Format(given)
 
 
-def damaged_in_view(folder: Path, loaded: RecordFile, units: Units) -> dict[str, list[Path]]:
+def damaged_in_view(record: Loaded) -> dict[str, list[Path]]:
     # The damaged files a view of the whole record would be made from, but for its outline.
-    damaged = {folder.name: damaged_units(folder, units) + damaged_links(folder, units.numbers)}
+    damaged = {record.short_name: record.damaged_units(record.units) + record.damaged_links(record.links)}
     # The state of a system is computed from the links files of the components beneath it.
-    for component in components(folder, SYSTEM in loaded.types):
-        if component != folder:
-            damaged[component.name] = damaged_links(component, unit_numbers(component))
+    for component in components(record):
+        if component is not record:
+            damaged[component.short_name] = component.damaged_links(component.links)
     return damaged
 
 
@@ -138,64 +138,61 @@ def show(args: list[str]) -> dict[str, object]:
     shape = chosen_format(parsed.singles.get("format", Format.JSON))
     flat = bool(parsed.lists["unit"])
     root = repo.repo_root()
-    folder = tree.find(root, short_name)
-    loaded = store.load(folder)
-    present = unit_numbers(folder)
-    asked = wanted_units(parsed.lists["unit"], present, folder)
+    found = Records(root).find(short_name)
+    record = found.record
+    asked = wanted_units(parsed.lists["unit"], found.numbers, found.folder)
     # With --unit the reply is about the units asked for: no other file is read, and a damaged one does not stop it.
-    units = read_units(folder, asked)
-    if flat:
-        unread = damaged_links(folder, asked) if "links" in parsed.switches else []
-        refuse_damaged(root, {short_name: damaged_units(folder, units) + unread})
-        outline = Outline()
-    else:
-        outline = sound_outline(root, folder, loaded.types, damaged_in_view(folder, loaded, units))
-    record: dict[str, object] = loaded.model_dump(mode="json")
-    shown: dict[str, object] = {"record": record, "folder": str(folder)}
+    units = found.units_of(asked)
+    fields: dict[str, object] = record.model_dump(mode="json")
+    shown: dict[str, object] = {"record": fields, "folder": str(found.folder)}
     stored = {"units": {number: unit.stored() for number, unit in units.sound.items()}}
     if flat:
-        shown |= {"text": flat_text(loaded, units.sound)} if shape is Format.TEXT else stored
-    else:
         # The state of a system is read from every record beneath it, so a call about some units skips it.
-        state = state_of(folder, SYSTEM in loaded.types)
-        record |= state.fields()
+        unread = found.damaged_links(found.links_of(asked)) if "links" in parsed.switches else []
+        refuse_damaged(root, {short_name: found.damaged_units(units) + unread})
+        shown |= {"text": flat_text(record, units.sound)} if shape is Format.TEXT else stored
+    else:
+        outline = found.sound_outline(damaged_in_view(found))
+        state = state_of(found)
+        fields |= state.fields()
         shown |= size_fields(units.sound)
-        coverage = cover(applied(loaded.types, outline), units.sound)
+        coverage = cover(applied(record.types, outline), units.sound)
         shown |= coverage.misplaced_fields(short_name)
         shown |= (
-            {"text": outline_text(loaded, state.state, coverage)}
+            {"text": outline_text(record, state.state, coverage)}
             if shape is Format.TEXT
             else stored | coverage.outline_fields()
         )
     if "citations" in parsed.switches:
         # Both directions at once, for every unit shown; what cites a unit is read from the whole tree.
-        shown["citations"] = citations.of_units(root, folder, asked)
+        shown["citations"] = citations.of_units(found, asked)
     if "links" in parsed.switches:
         # Of a system's units, only those that were linked are shown (links:D042).
-        found, _ = links.of_units(folder, asked)
-        unlinked = links.planned(asked, found, system=SYSTEM in loaded.types)
+        linked = found.links_of(asked).sound
+        unlinked = links.planned(asked, linked, system=found.is_system)
         shown["links"] = {
-            number: shown_links(root, found[number]) if number in found else NOT_LINKED
+            number: shown_links(root, linked[number]) if number in linked else NOT_LINKED
             for number in asked
-            if number in found or number in unlinked
+            if number in linked or number in unlinked
         }
     return shown
 
 
 def validate_all(root: Path) -> dict[str, object]:
     # Only what is broken, and only how much of what kind: the detail is asked for one record at a time.
-    folders = [folder for named in tree.records(root).values() for folder in named]
-    structure = structure_issues(root)
+    records = Records(root)
+    every = records.all()
+    structure = structure_issues(records)
     counted: dict[str, Counter[str]] = {}
-    for folder in folders:
-        found = issues_of(root, folder) + structure[folder]
+    for record in every:
+        found = issues_of(record) + structure[record.folder]
         if found:
             # A name two folders hold sums their issues: the summary is by name, and a name is meant to be unique.
-            counted.setdefault(folder.name, Counter()).update(issue.kind.value for issue in found)
+            counted.setdefault(record.short_name, Counter()).update(issue.kind.value for issue in found)
     invalid = {name: {"issues": kinds.total(), "kinds": dict(kinds)} for name, kinds in counted.items()}
     return {
         "valid": not invalid,
-        "checked": len(folders),
+        "checked": len(every),
         "invalid": invalid,
         "detail": "`blueprint record validate <short_name>` returns a record's issues, each with its fix.",
     }
@@ -208,9 +205,10 @@ def validate(args: list[str]) -> dict[str, object]:
     root = repo.repo_root()
     if not short_name:
         return validate_all(root)
-    folder = tree.find(root, short_name)
+    record = Records(root).find(short_name)
+    folder = record.folder
     # The whole tree is looked at: what sits beside the top record is the top record's fault.
-    found = issues_of(root, folder) + structure_issues(root)[folder]
+    found = issues_of(record) + structure_issues(record.records)[folder]
     return {
         "folder": str(folder),
         "valid": not found,

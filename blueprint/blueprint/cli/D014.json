@@ -1,0 +1,7 @@
+{
+  "id": "D014",
+  "title": "A command reads each file of a record once",
+  "statement": "A command reads each file of a record at most once, when it first needs it, and one that locks a record only once it holds the lock. Only a damaged file may be read again, as text.",
+  "why": "Every step of a command then works from the same record, and a step that needs a file does not decide anew what a damaged one means. The user's decision, #636.",
+  "topic": "scope"
+}

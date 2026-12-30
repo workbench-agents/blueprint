@@ -4,33 +4,33 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/report.py",
-      "lines": 8,
+      "lines": 5,
       "name": "the files a refusal names: units, then links files",
-      "fingerprint": "52ca-fcd87b91133dcd9c"
+      "fingerprint": "03e2-e25cc05fe890f288"
     },
     {
-      "file": "plugin/cli/blueprint/record/faults.py",
+      "file": "plugin/cli/blueprint/record/loaded.py",
       "lines": 8,
       "name": "the files a refusal names: the outline first",
-      "fingerprint": "d76c-5b8177d0e2860e32"
+      "fingerprint": "70ee-dc304d3626105e40"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 23,
+      "lines": 19,
       "name": "the issues of record validate",
-      "fingerprint": "12dd-1dc37d26c34a56bb"
+      "fingerprint": "d7c6-cf62991963c861a6"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 2,
+      "lines": 1,
       "name": "unit create waits for the outline",
-      "fingerprint": "83a6-f3fe7b2aafe929be"
+      "fingerprint": "16e3-16e30808dc289ab1"
     },
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 3,
       "name": "unit revise waits for the outline",
-      "fingerprint": "0fc0-0978018915fac2d5"
+      "fingerprint": "3cff-6e59a5697e42d904"
     }
   ],
   "proofs": [

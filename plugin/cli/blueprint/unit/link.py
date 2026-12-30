@@ -1,10 +1,10 @@
 from blueprint.links import linking
 from blueprint.links.model import NewLinks
 from blueprint.record import store as records
+from blueprint.record.loaded import Records
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.stdin import read_model
-from blueprint.tree import store as tree
 from blueprint.unit.schema import SCHEMA
 from blueprint.unit.store import chosen_unit
 
@@ -22,10 +22,11 @@ def link(args: list[str]) -> dict[str, object]:
     number = chosen_unit(parsed.singles.get("unit"), LINK)
     new = read_model(NewLinks, SCHEMA.text, "The unit was not linked.", where=", as link_schema")
     root = repo.repo_root()
-    folder = tree.find(root, short_name)
+    found = Records(root).find(short_name)
+    folder = found.folder
     with repo.locked(folder):
-        records.load(folder)  # refused when the record cannot be used
-        links_now = linking.prepared(root, folder, number, new)
+        _ = found.record  # refused when the record cannot be used
+        links_now = linking.prepared(found, number, new)
         written_now = linking.write(folder, number, links_now)
     return {
         "unit": number,

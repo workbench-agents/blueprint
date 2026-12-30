@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "lines": 18,
+      "lines": 19,
       "name": "remove: what it holds",
-      "fingerprint": "28b9-6ae774d75c5bd111"
+      "fingerprint": "28b9-818d3c4197e9cb11"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",

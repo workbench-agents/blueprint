@@ -4,7 +4,7 @@ from pathlib import Path
 
 from blueprint.links.model import LINKS_FOLDER
 from blueprint.outline.store import OUTLINE_FILE
-from blueprint.record import store
+from blueprint.record.loaded import Records
 from blueprint.record.model import SYSTEM, RecordFile
 from blueprint.record.validation import RECORD_FILES, UNIT_FILE, Issue, IssueKind
 from blueprint.tree import store as tree
@@ -100,22 +100,23 @@ def duplicate(short_name: str, folders: list[Path]) -> Issue:
     )
 
 
-def structure_issues(root: Path) -> dict[Path, list[Issue]]:
+def structure_issues(records: Records) -> dict[Path, list[Issue]]:
     # The faults of the tree, each on the record whose folder holds it. Only what a folder holds directly is
     # looked at: what a reported folder holds is the user's to sort when they move it.
+    root = records.root
     named = tree.records(root)
     folders = sorted(folder for found in named.values() for folder in found)
     issues: dict[Path, list[Issue]] = defaultdict(list)
     if not folders:
         return issues
     for folder in folders:
-        found, records = folder_issues(folder)
+        found, held = folder_issues(folder)
         issues[folder] += found
-        if records:
+        if held:
             # A record file that cannot be read is an issue of its own, which names no type.
-            record = store.read_record(folder)
+            record = records.at(folder).stored
             if isinstance(record, RecordFile) and SYSTEM not in record.types:
-                issues[folder].append(not_a_system(folder.name, records))
+                issues[folder].append(not_a_system(folder.name, held))
     # A fault outside every record's folder is on the top record.
     for top in tree.tops(root):
         issues[top] += [

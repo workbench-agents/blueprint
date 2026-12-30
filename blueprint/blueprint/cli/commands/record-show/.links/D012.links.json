@@ -3,22 +3,22 @@
   "wording": "1d4f13abc6e6954a",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/store.py",
-      "lines": 12,
-      "name": "of_units: unit_states counts decisions and constraints planned, implemented and verified",
-      "fingerprint": "1946-dd1746cf88e69c42"
-    },
-    {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 3,
       "name": "show: the state: for a whole record, record carries state and unit_states",
-      "fingerprint": "f4ca-731b1cb4fbfdd6ba"
+      "fingerprint": "918f-f984dc8cec951ddd"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 5,
+      "lines": 9,
       "name": "show: with --unit: --unit leaves both out",
-      "fingerprint": "3ac9-fc044f5ebc58807b"
+      "fingerprint": "1569-23fc2512bf68c0e3"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 7,
+      "name": "links_of: unit_states counts decisions and constraints planned, implemented and verified",
+      "fingerprint": "948e-1a6494455ddbc564"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
@@ -36,7 +36,7 @@
       "file": "plugin/cli/blueprint/record/state.py",
       "lines": 3,
       "name": "components: a system's state comes from those of the components beneath it",
-      "fingerprint": "c44f-68101babdc9f6adf"
+      "fingerprint": "d23a-7eae75183ba06f7e"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
@@ -48,13 +48,13 @@
       "file": "plugin/cli/blueprint/record/state.py",
       "lines": 12,
       "name": "state_of: a system's state comes from those of the components beneath it; state_of: a system's counts are its components' summed",
-      "fingerprint": "6dc7-f6ba718cec18e0d5"
+      "fingerprint": "7c54-4102fb182995e735"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "lines": 5,
+      "lines": 4,
       "name": "unit_states: unit_states counts decisions and constraints planned, implemented and verified",
-      "fingerprint": "6f09-3c154214f32536bd"
+      "fingerprint": "d7e7-6a9c9f2b5fb590d8"
     }
   ],
   "proofs": [
@@ -86,7 +86,7 @@
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "lines": 9,
       "name": "test_a_verified_component_beside_an_empty_one_leaves_its_system_partly_built: a system's state comes from those of the components beneath it",
-      "fingerprint": "8793-95f49c93acdc66e4"
+      "fingerprint": "8793-cc1112098af43efb"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",

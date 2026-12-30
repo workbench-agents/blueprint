@@ -2,6 +2,7 @@ from pathlib import Path
 
 from blueprint.links import store as links
 from blueprint.links.model import LINKS_FOLDER
+from blueprint.record.loaded import Records
 from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.tree import store as tree
@@ -24,7 +25,8 @@ def referred_to(short_name: str, referring: dict[str, list[str]]) -> RefusalErro
 
 def remove(root: Path, short_name: str) -> Path:
     # The caller holds the lock of the root, as record create does, so no record is created beneath it meanwhile.
-    folder = tree.find(root, short_name)
+    records = Records(root)
+    folder = records.find(short_name).folder
     # A record beside another one in the records folder is misplaced, and may be removed.
     if tree.tops(root) == [folder] and folder.parent == root / RECORDS_FOLDER:
         raise RefusalError(
@@ -40,7 +42,7 @@ def remove(root: Path, short_name: str) -> Path:
             "Remove each of them first with `blueprint record remove <short_name>`, or move it elsewhere, "
             "so that one call never removes more than one record.",
         )
-    others = [found for named in tree.records(root).values() for found in named if found != folder]
+    others = [record for record in records.all() if record.folder != folder]
     referring = references_to(short_name, others)
     if referring:
         raise referred_to(short_name, referring)

@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
-      "lines": 6,
+      "lines": 5,
       "name": "prepared: what a verifier confirmed still holds: a verified unit stays so only when the very same link is sent: same text, same files, same wording",
-      "fingerprint": "f176-4be210d656439670"
+      "fingerprint": "db3f-38c1fd4bd9d6725a"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",

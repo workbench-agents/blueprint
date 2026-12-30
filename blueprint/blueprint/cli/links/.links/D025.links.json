@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/linking.py",
-      "lines": 2,
+      "lines": 1,
       "name": "unit link writes a faulty or missing file anew",
-      "fingerprint": "f176-7dd22001c5082906"
+      "fingerprint": "db3f-db3f1cfdb2b0a44b"
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",

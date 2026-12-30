@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "123efaf40d5251a1",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 2,
       "name": "outline_issues: coverage from the sound units",
-      "fingerprint": "bcfa-0b9bffe226628cf5"
+      "fingerprint": "1a9b-0b04053f7d3e7307"
     }
   ],
   "proofs": [

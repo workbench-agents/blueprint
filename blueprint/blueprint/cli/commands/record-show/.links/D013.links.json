@@ -6,13 +6,19 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 3,
       "name": "show: --citations",
-      "fingerprint": "e209-6325b0efa50e0918"
+      "fingerprint": "e209-82f763fac66ba00f"
     },
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
-      "lines": 21,
+      "lines": 11,
+      "name": "by_unit",
+      "fingerprint": "ed97-ee1217131ed5d674"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 20,
       "name": "citing, of_units",
-      "fingerprint": "4918-8aaaebb9b8c883ba"
+      "fingerprint": "5eba-242fdd1584aa39e8"
     }
   ],
   "proofs": [

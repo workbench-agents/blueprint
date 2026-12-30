@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 9,
       "name": "every record, a system too: each unit linked to the file's code: name, title and statement",
-      "fingerprint": "1afe-47c081f1d61d8a65"
+      "fingerprint": "3167-aaf2d4db254a7fb0"
     },
     {
       "file": "plugin/hooks/hooks.json",

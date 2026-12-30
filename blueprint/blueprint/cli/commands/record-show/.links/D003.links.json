@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 6,
       "name": "show: the coverage",
-      "fingerprint": "b713-05a20f5345c423eb"
+      "fingerprint": "165c-39c246a0dff37e9b"
     },
     {
       "file": "plugin/cli/blueprint/record/coverage.py",

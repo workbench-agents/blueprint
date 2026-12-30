@@ -12,13 +12,13 @@
       "file": "plugin/cli/blueprint/record/removal.py",
       "lines": 4,
       "name": "remove: references",
-      "fingerprint": "364d-03d6257eff3297b2"
+      "fingerprint": "15bd-24c986bb3b66abe7"
     },
     {
       "file": "plugin/cli/blueprint/unit/references.py",
-      "lines": 33,
+      "lines": 38,
       "name": "references_to",
-      "fingerprint": "55d1-8c9597a1b005d460"
+      "fingerprint": "55d1-8f9c23c81caf2b14"
     }
   ],
   "proofs": [

@@ -42,13 +42,13 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 9,
       "name": "the CLI joins the two for a combined view",
-      "fingerprint": "35e0-e496e123d9965481"
+      "fingerprint": "35e0-957f18cbabda5302"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 23,
+      "lines": 22,
       "name": "a links file belongs to a decision or a constraint",
-      "fingerprint": "0323-9cda7512fb7c2b6c"
+      "fingerprint": "815e-f24392faaf656ebd"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",

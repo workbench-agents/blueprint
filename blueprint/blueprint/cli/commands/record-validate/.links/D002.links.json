@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 23,
+      "lines": 19,
       "name": "issues_of",
-      "fingerprint": "12dd-1dc37d26c34a56bb"
+      "fingerprint": "d7c6-cf62991963c861a6"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",

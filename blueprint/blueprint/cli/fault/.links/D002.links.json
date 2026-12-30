@@ -3,16 +3,16 @@
   "wording": "0eae59fcbfc770e1",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 10,
-      "name": "load",
-      "fingerprint": "0f57-982dbf3c795e467b"
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 21,
+      "name": "stored, record: a record file is refused",
+      "fingerprint": "e05e-718759be4ca2fcde"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 16,
+      "lines": 17,
       "name": "record_issues",
-      "fingerprint": "e525-a838ded9dba5fd5c"
+      "fingerprint": "7f31-c15eee3822b18c10"
     }
   ],
   "proofs": [

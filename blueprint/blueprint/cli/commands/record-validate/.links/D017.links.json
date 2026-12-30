@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
       "name": "validate_all: every folder",
-      "fingerprint": "c364-c364a64da21be703"
+      "fingerprint": "dc57-dc579638c242a366"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",

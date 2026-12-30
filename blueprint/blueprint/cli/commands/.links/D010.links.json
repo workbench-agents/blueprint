@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 2,
       "name": "show: the state into record: A record's computed state sits inside record",
-      "fingerprint": "4044-d684b35126d5cebc"
+      "fingerprint": "d38a-e2e68ae914de9771"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",

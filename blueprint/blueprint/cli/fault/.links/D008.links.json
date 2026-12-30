@@ -4,33 +4,33 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/report.py",
-      "lines": 14,
+      "lines": 12,
       "name": "links check, sync judge and verify: every record",
-      "fingerprint": "2e8c-c792952f16b1b767"
+      "fingerprint": "7fb4-6dc066fc07d5c384"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 4,
+      "lines": 7,
       "name": "record show --unit; record show",
-      "fingerprint": "1569-c696b6ea5449dbe1"
+      "fingerprint": "1569-514aeec7f1f2e510"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 8,
       "name": "record show: its links files too",
-      "fingerprint": "c419-72e5cf85faacf41a"
+      "fingerprint": "96a2-a7453740ad324dce"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 2,
+      "lines": 1,
       "name": "unit create",
-      "fingerprint": "83a6-f3fe7b2aafe929be"
+      "fingerprint": "16e3-16e30808dc289ab1"
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 3,
       "name": "unit remove",
-      "fingerprint": "cbfb-cbdbaa9099a11ccf"
+      "fingerprint": "cbfb-2baa300d5990dcf2"
     },
     {
       "file": "plugin/cli/blueprint/unit/writing.py",

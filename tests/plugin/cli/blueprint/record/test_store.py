@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from blueprint.record import store
+from blueprint.record import loaded
 from tests.plugin.cli.blueprint.support import AUTH, add_unit, edit_record, record_file
 
 
@@ -121,14 +121,14 @@ def test_a_folder_named_like_a_record_file_is_no_record(repo, cli):
 
 def test_a_unit_created_while_the_record_is_loaded_is_no_conflict(repo, cli, monkeypatch):
     cli("tree", "init", stdin=AUTH)
-    listing = store.unit_numbers
+    listing = loaded.unit_numbers
 
     def another_process_creates_a_unit_first(folder: Path) -> list[str]:
         edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
         add_unit(repo, "D001")
         return listing(folder)
 
-    monkeypatch.setattr(store, "unit_numbers", another_process_creates_a_unit_first)
+    monkeypatch.setattr(loaded, "unit_numbers", another_process_creates_a_unit_first)
     code, reply = cli("record", "show", "auth")
     assert code == 0, reply
     assert reply["record"]["next_number"]["D"] == 2

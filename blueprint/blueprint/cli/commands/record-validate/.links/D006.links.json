@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
       "name": "validate: structure",
-      "fingerprint": "8692-869271d178cb27d9"
+      "fingerprint": "2be4-2be4674cfb2d06a9"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",

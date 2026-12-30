@@ -100,8 +100,8 @@ def test_a_system_is_built_only_when_every_record_beneath_it_is(states, expected
 def test_a_verified_component_beside_an_empty_one_leaves_its_system_partly_built(tree, cli, monkeypatch):
     units(cli, "auth", "D", "C")
 
-    def verified_in_auth(folder):
-        return [UnitState.VERIFIED if folder.name == "auth" else state for state in unit_states(folder)]
+    def verified_in_auth(record):
+        return [UnitState.VERIFIED if record.short_name == "auth" else state for state in unit_states(record)]
 
     monkeypatch.setattr("blueprint.record.state.unit_states", verified_in_auth)
     assert states(cli, "auth") == ("built", {"planned": 0, "implemented": 0, "verified": 2})

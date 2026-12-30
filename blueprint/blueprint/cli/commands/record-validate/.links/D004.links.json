@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 16,
+      "lines": 17,
       "name": "record_issues: a faulty record file",
-      "fingerprint": "e525-a838ded9dba5fd5c"
+      "fingerprint": "7f31-c15eee3822b18c10"
     }
   ],
   "proofs": [

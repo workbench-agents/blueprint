@@ -1,10 +1,10 @@
 from contextlib import ExitStack
-from pathlib import Path
 
 from blueprint.links import batch, linking
 from blueprint.links.impact import HighImpact, level
 from blueprint.links.model import LinksFile, NewLinks
 from blueprint.links.report import Report, report
+from blueprint.record.loaded import Loaded
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
@@ -21,7 +21,6 @@ from blueprint.sync.model import (
     places,
     verdict_of,
 )
-from blueprint.unit import store
 
 SCHEMA = Usage("blueprint sync schema")
 JUDGE = Usage(
@@ -83,18 +82,17 @@ def check_approved(judged: list[Judgement], approved: list[str]) -> None:
         )
 
 
-def prepared(root: Path, folders: dict[str, Path], judged: list[Judgement]) -> dict[str, LinksFile]:
+def prepared(records: dict[str, Loaded], judged: list[Judgement]) -> dict[str, LinksFile]:
     # What each unit in step would be linked to, whether it is now or after the user agreed.
     found: dict[str, LinksFile] = {}
     refused = []
     for one in judged:
-        folder = folders[one.record]
+        record = records[one.record]
         try:
             if verdict_of(one.claims) is Verdict.IN_STEP:
-                found[one.unit] = linking.prepared(root, folder, one.number, NewLinks(**places(one.claims)))
+                found[one.unit] = linking.prepared(record, one.number, NewLinks(**places(one.claims)))
             else:
-                units = store.read_units(folder, store.unit_numbers(folder))
-                linking.linkable(root, folder, units, one.number)
+                linking.linkable(record, one.number)
         except RefusalError as refusal:
             refused.append(RefusalError(refusal.code, f"{one.unit}: {refusal.message}", refusal.hint))
     if refused:
@@ -158,7 +156,7 @@ def judge(args: list[str]) -> dict[str, object]:
         for folder in folders.values():
             locks.enter_context(repo.locked(folder))
         found = report(root)
-        ready = prepared(root, folders, judged)
+        ready = prepared(found.records, judged)
         actions = {one.unit: action_of(one, found, ready.get(one.unit), one.unit in approved) for one in judged}
         # Before the write, as what a unit's impact was is told, and a unit just linked was never linked until now.
         lines = report_table(judged, actions, found)

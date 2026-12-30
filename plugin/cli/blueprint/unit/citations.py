@@ -3,10 +3,12 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from blueprint.record.loaded import Loaded, Records
 from blueprint.record.model import SHORT_NAME_PATTERN
+from blueprint.shared.stored import Faulty
 from blueprint.tree import store as tree
 from blueprint.unit.model import NUMBER_PATTERN
-from blueprint.unit.store import read_units, unit_file, unit_numbers
+from blueprint.unit.store import unit_file, unit_numbers
 
 # A unit cites another with a wikilink in its prose: [[D003]] in its own record, [[auth:D003]] from another.
 LINK = re.compile(r"\[\[([^\[\]]*)\]\]")
@@ -39,6 +41,19 @@ def in_file(path: Path, short_name: str) -> set[str]:
     if not isinstance(content, dict):
         return cited(text, short_name)
     return {target for value in content.values() if isinstance(value, str) for target in cited(value, short_name)}
+
+
+def by_unit(record: Loaded, number: str) -> set[str]:
+    # Every unit a unit cites. A damaged one is read again, as text when it holds nothing better.
+    unit = record.unit(number)
+    if isinstance(unit, Faulty):
+        return in_file(unit_file(record.folder, number), record.short_name)
+    return {
+        target
+        for value in unit.stored().values()
+        if isinstance(value, str)
+        for target in cited(value, record.short_name)
+    }
 
 
 @dataclass
@@ -88,25 +103,24 @@ def problems(fields: dict[str, str], number: str | None, lookup: Lookup) -> list
     return found
 
 
-def citing(root: Path) -> dict[str, set[str]]:
+def citing(records: Records) -> dict[str, set[str]]:
     # For each unit cited anywhere in the tree, the units that cite it; a damaged file counts too.
     found: dict[str, set[str]] = {}
-    for named in tree.records(root).values():
-        for folder in named:
-            for number in unit_numbers(folder):
-                for target in in_file(unit_file(folder, number), folder.name):
-                    found.setdefault(target, set()).add(f"{folder.name}:{number}")
+    for record in records.all():
+        for number in record.numbers:
+            for target in by_unit(record, number):
+                found.setdefault(target, set()).add(f"{record.short_name}:{number}")
     return found
 
 
-def of_units(root: Path, folder: Path, numbers: list[str]) -> dict[str, dict[str, list[str]]]:
+def of_units(record: Loaded, numbers: list[str]) -> dict[str, dict[str, list[str]]]:
     # Both directions for each unit named: what it cites, and what cites it.
-    citers = citing(root)
+    citers = citing(record.records)
     shown = {}
     for number in numbers:
         shown[number] = {
-            "cites": sorted(in_file(unit_file(folder, number), folder.name)),
-            "cited_by": sorted(citers.get(f"{folder.name}:{number}", set())),
+            "cites": sorted(by_unit(record, number)),
+            "cited_by": sorted(citers.get(f"{record.short_name}:{number}", set())),
         }
     return shown
 
@@ -117,17 +131,18 @@ RENAME = (
 )
 
 
-def wordings(root: Path, folder: Path, number: str) -> tuple[dict[str, str], list[tuple[str, str]]]:
+def wordings(record: Loaded, number: str) -> tuple[dict[str, str], list[tuple[str, str]]]:
     # The wording of each unit the unit cites, as it is now (links:D012), and for each one that cannot be read, what is
     # wrong and the fix that repairs it. Each fix is a command that does not lead back to `unit link`.
     found: dict[str, str] = {}
     wrong: list[tuple[str, str]] = []
-    records = tree.records(root)
+    folder = record.folder
+    records = tree.records(record.root)
     revise_own = (
         f"Send all the fields of {number}, with the link corrected or removed, to "
         f"`blueprint unit revise {folder.name} --unit {number}`."
     )
-    for target in sorted(in_file(unit_file(folder, number), folder.name)):
+    for target in sorted(by_unit(record, number)):
         short_name, _, cited_number = target.partition(":")
         folders = [folder] if short_name == folder.name else records.get(short_name, [])
         if not folders:
@@ -137,9 +152,8 @@ def wordings(root: Path, folder: Path, number: str) -> tuple[dict[str, str], lis
         elif not unit_file(folders[0], cited_number).is_file():
             wrong.append((f"{target}: the record {short_name!r} has no unit {cited_number}", revise_own))
         else:
-            units = read_units(folders[0], [cited_number])
-            unit = units.sound.get(cited_number)
-            if unit is None:
+            unit = record.records.at(folders[0]).unit(cited_number)
+            if isinstance(unit, Faulty):
                 fix = f"Repair {target} first: `blueprint record validate {short_name}` returns what its file holds."
                 wrong.append((f"{target}: its file is damaged", fix))
             else:

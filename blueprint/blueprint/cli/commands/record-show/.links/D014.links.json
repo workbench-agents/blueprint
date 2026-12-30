@@ -9,16 +9,16 @@
       "fingerprint": "a3f4-a1b1d8f0d9762b06"
     },
     {
-      "file": "plugin/cli/blueprint/links/store.py",
-      "lines": 12,
-      "name": "of_units",
-      "fingerprint": "1946-dd1746cf88e69c42"
-    },
-    {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 9,
       "name": "show: --links",
-      "fingerprint": "35e0-e496e123d9965481"
+      "fingerprint": "35e0-957f18cbabda5302"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 7,
+      "name": "links_of",
+      "fingerprint": "948e-1a6494455ddbc564"
     }
   ],
   "proofs": [

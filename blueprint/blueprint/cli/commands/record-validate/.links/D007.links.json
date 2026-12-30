@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 17,
+      "lines": 18,
       "name": "validate_all",
-      "fingerprint": "5a0c-9213c64a3c7a4529"
+      "fingerprint": "5a0c-62011b4ca2936755"
     }
   ],
   "proofs": [

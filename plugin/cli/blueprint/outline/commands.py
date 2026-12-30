@@ -2,15 +2,14 @@ from blueprint.outline import store
 from blueprint.outline.model import Outline, place_name
 from blueprint.outline.places import applied, problems, required_places
 from blueprint.record import store as records
+from blueprint.record.loaded import Records
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
 from blueprint.shared.reply import ErrorCode, RefusalError
-from blueprint.shared.stored import Faulty
 from blueprint.shared.stdin import read_model
+from blueprint.shared.stored import Faulty
 from blueprint.topics.model import Topic, TypeName
-from blueprint.tree import store as tree
-from blueprint.unit.store import read_units, unit_numbers
 
 SCHEMA = Usage("blueprint outline schema")
 REVISE = Usage(
@@ -70,24 +69,24 @@ def revise(args: list[str]) -> dict[str, object]:
     records.check_short_name(short_name)
     outline = read_model(Outline, SCHEMA.text, "The outline was not revised.")
     root = repo.repo_root()
-    folder = tree.find(root, short_name)
+    found = Records(root).find(short_name)
+    folder = found.folder
     # Under the lock that unit writes take, so no unit is placed where this outline is being changed.
     with repo.locked(folder):
-        record = records.load(folder)
-        found = problems(record.types, outline)
-        if found:
+        record = found.record
+        wrong = problems(record.types, outline)
+        if wrong:
             raise RefusalError(
                 ErrorCode.INVALID_INPUT,
-                f"The outline was not revised. {'; '.join(found)}.",
+                f"The outline was not revised. {'; '.join(wrong)}.",
                 f"The record's types ({', '.join(record.types)}) require: "
                 f"{required_places(record.types).listed()}. A section is declared under one of these topics; "
                 "a mark is put on one of these topics or sections.",
             )
-        units = read_units(folder, unit_numbers(folder))
         # Damaged units hold no place, and a damaged outline has nothing to compare with: once both are repaired,
         # record validate reports a unit whose place is gone.
-        placed = {number: (unit.topic, unit.section) for number, unit in units.sound.items() if unit.topic}
-        old = store.read_outline(folder, record.types)
+        placed = {number: (unit.topic, unit.section) for number, unit in found.units.sound.items() if unit.topic}
+        old = found.outline
         held = (
             []
             if isinstance(old, Faulty)

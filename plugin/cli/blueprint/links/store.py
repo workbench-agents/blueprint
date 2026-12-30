@@ -1,4 +1,3 @@
-from collections.abc import Collection
 from pathlib import Path
 
 from blueprint.links.model import LINKED_KINDS, LINKS_FILE, LINKS_FOLDER, LINKS_SUFFIX, LinksFile
@@ -37,20 +36,6 @@ def links_numbers(folder: Path) -> list[str]:
 
 def read_links(path: Path) -> LinksFile | Faulty:
     return read(LinksFile, path)
-
-
-def of_units(folder: Path, numbers: Collection[str]) -> tuple[dict[str, LinksFile], dict[str, Faulty]]:
-    # The links of the units named that were linked, and the links files that cannot be read.
-    sound: dict[str, LinksFile] = {}
-    faulty: dict[str, Faulty] = {}
-    for number in links_numbers(folder):
-        if number in numbers and is_linked(number):
-            found = read_links(links_file(folder, number))
-            if isinstance(found, LinksFile):
-                sound[number] = found
-            else:
-                faulty[number] = found
-    return sound, faulty
 
 
 def planned(numbers: list[str], linked: dict[str, LinksFile], *, system: bool) -> list[str]:
