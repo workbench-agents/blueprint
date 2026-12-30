@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 6,
+      "lines": 5,
       "name": "show: no argument and no flag; show: it reads the records, their code and the coverage table",
-      "fingerprint": "6aca-b02902986d7a66a3"
+      "fingerprint": "6aca-a19216f675bed530"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",

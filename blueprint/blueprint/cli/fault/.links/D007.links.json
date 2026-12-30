@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 5,
       "name": "the files a refusal names: units, then links files",
-      "fingerprint": "03e2-e25cc05fe890f288"
+      "fingerprint": "8d7b-0676d6ff8ed74afa"
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",

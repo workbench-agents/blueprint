@@ -22,9 +22,9 @@
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 23,
+      "lines": 22,
       "name": "setup: it reads the pin, the coverage table, the address of origin and its default branch",
-      "fingerprint": "d5c3-b5f6d8df80df5dea"
+      "fingerprint": "d5c3-09dd5858eed0a05b"
     }
   ],
   "proofs": [

@@ -52,9 +52,8 @@ def spec(root: Path, found: Report) -> dict[str, object] | None:
 def show(args: list[str]) -> dict[str, object]:
     parse(args, SHOW)
     root = repo.repo_root()
-    with repo.file_errors_refused():
-        found = report(root)
-        return {"units": units(found), "spec": spec(root, found)}
+    found = report(root)
+    return {"units": units(found), "spec": spec(root, found)}
 
 
 def on_github(root: Path) -> str:
@@ -93,25 +92,24 @@ def default_branch(root: Path) -> str:
 def setup(args: list[str]) -> dict[str, object]:
     parse(args, SETUP)
     root = repo.repo_root()
-    with repo.file_errors_refused():
-        if pin.read(root / pin.PIN_FILE) is None:
-            raise RefusalError(
-                ErrorCode.NOT_ALLOWED_NOW,
-                "This repository pins no Blueprint release, and the workflow runs the one it pins.",
-                "Run `blueprint repo setup` first.",
-            )
-        address = f"https://github.com/{on_github(root)}/raw/badges"
-        text = TEMPLATE.read_text(encoding="utf-8").replace("@branch@", default_branch(root))
-        path = root / WORKFLOW
-        held = path.read_bytes() if path.exists() else None
-        own = held is not None and not held.startswith(MARK.encode())
-        written = not own and held != text.encode()
-        if written:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            repo.write_text(path, text)
-        readme = [f"[![Units]({address}/units.svg)]({tree.RECORDS_FOLDER})"]
-        if settings.named(root / pin.PIN_FILE):
-            readme.append(f"[![Spec coverage]({address}/spec.svg)]({tree.RECORDS_FOLDER})")
+    if pin.read(root / pin.PIN_FILE) is None:
+        raise RefusalError(
+            ErrorCode.NOT_ALLOWED_NOW,
+            "This repository pins no Blueprint release, and the workflow runs the one it pins.",
+            "Run `blueprint repo setup` first.",
+        )
+    address = f"https://github.com/{on_github(root)}/raw/badges"
+    text = TEMPLATE.read_text(encoding="utf-8").replace("@branch@", default_branch(root))
+    path = root / WORKFLOW
+    held = path.read_bytes() if path.exists() else None
+    own = held is not None and not held.startswith(MARK.encode())
+    written = not own and held != text.encode()
+    if written:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        repo.write_text(path, text)
+    readme = [f"[![Units]({address}/units.svg)]({tree.RECORDS_FOLDER})"]
+    if settings.named(root / pin.PIN_FILE):
+        readme.append(f"[![Spec coverage]({address}/spec.svg)]({tree.RECORDS_FOLDER})")
     return {"file": str(path), "written": written, "own": own, "readme": readme}
 
 

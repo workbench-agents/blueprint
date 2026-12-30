@@ -74,21 +74,20 @@ def show(args: list[str]) -> dict[str, object]:
             raise RefusalError(ErrorCode.INVALID_INPUT, "--unit needs the record it is of.", f"Run it as: {SHOW.text}")
         found = report(root)
         return {"waiting": waiting(found), "unproven": unproven(found)}
-    with repo.file_errors_refused():
-        folder = tree.find(root, parsed.positional)
-        store.check_numbers(numbers)
-        for number in numbers:
-            store.check_present(folder, store.unit_numbers(folder), number)
-        found = report(root)
-        named = numbers or waiting(found).get(folder.name, [])
-        wrong = [why for number in named if (why := why_not(found, f"{folder.name}:{number}"))]
-        if wrong:
-            raise RefusalError(
-                ErrorCode.NOT_ALLOWED_NOW,
-                f"{'; '.join(wrong)}.",
-                "Leave them out, or put right what is said of each first.",
-            )
-        return {"units": [brief(root, found, f"{folder.name}:{number}") for number in dict.fromkeys(named)]}
+    folder = tree.find(root, parsed.positional)
+    store.check_numbers(numbers)
+    for number in numbers:
+        store.check_present(folder, store.unit_numbers(folder), number)
+    found = report(root)
+    named = numbers or waiting(found).get(folder.name, [])
+    wrong = [why for number in named if (why := why_not(found, f"{folder.name}:{number}"))]
+    if wrong:
+        raise RefusalError(
+            ErrorCode.NOT_ALLOWED_NOW,
+            f"{'; '.join(wrong)}.",
+            "Leave them out, or put right what is said of each first.",
+        )
+    return {"units": [brief(root, found, f"{folder.name}:{number}") for number in dict.fromkeys(named)]}
 
 
 def brief(root: Path, found: Report, name: str) -> dict[str, object]:

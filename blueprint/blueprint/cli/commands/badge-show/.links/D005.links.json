@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 6,
+      "lines": 5,
       "name": "show: a damaged file or a table that cannot be used is refused as the two commands do, with no badge",
-      "fingerprint": "6aca-b02902986d7a66a3"
+      "fingerprint": "6aca-a19216f675bed530"
     }
   ],
   "proofs": [

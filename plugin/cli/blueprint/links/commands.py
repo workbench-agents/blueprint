@@ -22,16 +22,13 @@ def check(args: list[str]) -> dict[str, object]:
     parse(args, CHECK)
     root = repo.repo_root()
     found = report(root)
-    with repo.file_errors_refused():
-        dirty = history.dirty(root) if found.stale else set()
-        return {
-            "stale": [stale_unit(root, found, name, dirty) for name in found.stale],
-            "moved": [
-                {"unit": name, "places": [told(place) for place in places]} for name, places in found.moved.items()
-            ],
-            "planned": found.planned,
-            "records": {short_name: spread(found, short_name) for short_name in found.records},
-        }
+    dirty = history.dirty(root) if found.stale else set()
+    return {
+        "stale": [stale_unit(root, found, name, dirty) for name in found.stale],
+        "moved": [{"unit": name, "places": [told(place) for place in places]} for name, places in found.moved.items()],
+        "planned": found.planned,
+        "records": {short_name: spread(found, short_name) for short_name in found.records},
+    }
 
 
 def stale_unit(root: Path, found: Report, name: str, dirty: set[str]) -> dict[str, object]:
@@ -96,17 +93,16 @@ def show(args: list[str]) -> dict[str, object]:
     root = repo.repo_root()
     shown: list[dict[str, object]] = []
     damaged: dict[str, list[Path]] = {}
-    with repo.file_errors_refused():
-        for short_name, record in Records(root).by_name().items():
-            held = record.links
-            carried_out = [number for number, kept in held.sound.items() if any(file == at.file for at in kept.anchors)]
-            units = record.units_of(carried_out)
-            damaged[short_name] = record.damaged_units(units) + record.damaged_links(held)
-            shown += [
-                {"unit": f"{short_name}:{number}", "title": unit.title, "statement": unit.statement}
-                for number, unit in units.sound.items()
-            ]
-        refuse_damaged(root, damaged)
+    for short_name, record in Records(root).by_name().items():
+        held = record.links
+        carried_out = [number for number, kept in held.sound.items() if any(file == at.file for at in kept.anchors)]
+        units = record.units_of(carried_out)
+        damaged[short_name] = record.damaged_units(units) + record.damaged_links(held)
+        shown += [
+            {"unit": f"{short_name}:{number}", "title": unit.title, "statement": unit.statement}
+            for number, unit in units.sound.items()
+        ]
+    refuse_damaged(root, damaged)
     return {"file": file, "units": shown}
 
 

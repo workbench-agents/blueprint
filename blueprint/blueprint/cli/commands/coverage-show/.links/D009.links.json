@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "lines": 17,
+      "lines": 16,
       "name": "gaps",
-      "fingerprint": "ba6b-4db6195d15bf393e"
+      "fingerprint": "ba6b-df2703aa606dd571"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",

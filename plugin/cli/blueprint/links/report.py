@@ -10,7 +10,6 @@ from blueprint.links.model import LinksFile, Place
 from blueprint.links.stale import Checked, Elsewhere, Kind, PlaceState, Traced, checked
 from blueprint.record.faults import refuse_damaged
 from blueprint.record.loaded import Loaded, Records
-from blueprint.shared import repo
 from blueprint.unit import citations
 
 # The stale check of every record. A unit is named with its record, as in auth:D003.
@@ -64,26 +63,25 @@ def report_of(tree: Records) -> Report:
     paths: dict[str, str] = {}
     planned: list[str] = []
     damaged: dict[str, list[Path]] = {}
-    with repo.file_errors_refused():
-        records = tree.by_name()
-        for short_name, record in records.items():
-            folder, numbers, units, held = record.folder, record.numbers, record.units, record.links
-            wordings |= {f"{short_name}:{number}": unit.wording for number, unit in units.sound.items()}
-            owners |= {f"{short_name}:{unit.of}" for unit in units.sound.values() if unit.of is not None}
-            cites |= {f"{short_name}:{of}": citations.by_unit(record, of) for of in numbers}
-            linked |= {f"{short_name}:{number}": kept for number, kept in held.sound.items()}
-            paths |= {f"{short_name}:{number}": links_path(root, folder, number) for number in held.sound}
-            unlinked = links.planned(numbers, held.sound, system=record.is_system)
-            planned += [f"{short_name}:{number}" for number in unlinked]
-            # Every unit file counts, as any of them may be one a linked unit cites.
-            damaged[short_name] = record.damaged_units(units) + record.damaged_links(held)
-        refuse_damaged(root, damaged)
-        content = cache(partial(content_of, root))
-        changes = cache(partial(history.changes, root))
-        found = {
-            name: checked(Elsewhere(root, paths[name], content, changes), name, kept, cites[name], wordings)
-            for name, kept in linked.items()
-        }
+    records = tree.by_name()
+    for short_name, record in records.items():
+        folder, numbers, units, held = record.folder, record.numbers, record.units, record.links
+        wordings |= {f"{short_name}:{number}": unit.wording for number, unit in units.sound.items()}
+        owners |= {f"{short_name}:{unit.of}" for unit in units.sound.values() if unit.of is not None}
+        cites |= {f"{short_name}:{of}": citations.by_unit(record, of) for of in numbers}
+        linked |= {f"{short_name}:{number}": kept for number, kept in held.sound.items()}
+        paths |= {f"{short_name}:{number}": links_path(root, folder, number) for number in held.sound}
+        unlinked = links.planned(numbers, held.sound, system=record.is_system)
+        planned += [f"{short_name}:{number}" for number in unlinked]
+        # Every unit file counts, as any of them may be one a linked unit cites.
+        damaged[short_name] = record.damaged_units(units) + record.damaged_links(held)
+    refuse_damaged(root, damaged)
+    content = cache(partial(content_of, root))
+    changes = cache(partial(history.changes, root))
+    found = {
+        name: checked(Elsewhere(root, paths[name], content, changes), name, kept, cites[name], wordings)
+        for name, kept in linked.items()
+    }
     in_step = {name: unit.places for name, unit in found.items() if not unit.reasons}
     gone = {name: [place for place in places if place.state is PlaceState.MOVED] for name, places in in_step.items()}
     return Report(
