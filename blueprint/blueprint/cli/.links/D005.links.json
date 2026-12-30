@@ -5,19 +5,19 @@
     {
       "file": ".github/workflows/records.yml",
       "lines": 1,
-      "name": "records: blueprint record validate: A check decided to be needed is a command of the CLI",
+      "name": "the check of the records: a check that is decided to be needed is a command of the CLI",
       "fingerprint": "0b1c-0b1c7e09e072ed1a"
     },
     {
       "file": ".github/workflows/stale-units.yml",
       "lines": 1,
-      "name": "stale units: blueprint links check: A check decided to be needed is a command of the CLI",
+      "name": "the check of stale units: a check that is decided to be needed is a command of the CLI",
       "fingerprint": "21be-21be7da3d0e06645"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 2,
-      "name": "the hook runs blueprint links check: A check decided to be needed is a command of the CLI",
+      "name": "the hook runs links check: a check that is decided to be needed is a command of the CLI",
       "fingerprint": "7461-e6af4861cb634710"
     }
   ],
@@ -25,13 +25,19 @@
     {
       "file": "tests/github/workflows/test_records.py",
       "lines": 14,
-      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: A check decided to be needed is a command of the CLI",
+      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: a check that is decided to be needed is a command of the CLI",
       "fingerprint": "02ee-fcecf97e0dd6de7f"
+    },
+    {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 30,
+      "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: a check that is decided to be needed is a command of the CLI",
+      "fingerprint": "af34-adf3fa08ecde4a04"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 29,
-      "name": "test_it_reads_the_reply_of_the_real_command: A check decided to be needed is a command of the CLI",
+      "name": "test_it_reads_the_reply_of_the_real_command: a check that is decided to be needed is a command of the CLI",
       "fingerprint": "d9fc-3a88d2b399279bfc"
     }
   ],

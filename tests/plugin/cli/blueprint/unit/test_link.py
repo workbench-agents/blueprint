@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -207,6 +208,15 @@ def test_a_proof_is_checked_like_an_anchor(code, cli):
     assert "proofs.0: tests/test_login.py has 2 lines" in reply["message"]
 
 
+def test_every_place_at_fault_is_named_also_after_a_good_one(code, cli):
+    good, far = ANCHORED["anchors"][0], {"file": "src/login.py", "start": 7, "end": 9}
+    sent = {"anchors": [good, far, far | {"end": 8}], "proofs": [good, far]}
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=sent)
+    assert code_ == 1
+    named = re.findall(r"(?:anchors|proofs)\.\d", reply["message"])
+    assert named == ["anchors.1", "anchors.2", "proofs.1"]
+
+
 DECORATED = """\
 @pytest.mark.slow
 @pytest.mark.parametrize(
@@ -279,6 +289,13 @@ def test_links_that_do_not_fit_the_schema_are_refused(code, cli, sent, problem):
     assert "link_schema" in reply["hint"]
 
 
+def test_a_place_given_twice_under_two_names_is_refused(code, cli):
+    sent = {"anchors": [lines(1, 2) | {"name": name} for name in ("login", "sign in")]}
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=sent)
+    assert (code_, reply["error"]) == (1, "invalid_input"), reply
+    assert "src/login.py lines 1 to 2 are given twice" in reply["message"]
+
+
 def test_a_rejected_approach_is_not_linked(code, cli):
     code_, reply = cli("unit", "link", "auth", "--unit", "R001", stdin=ANCHORED)
     assert (code_, reply["error"]) == (1, "invalid_input")
@@ -346,6 +363,16 @@ def test_a_citation_of_no_unit_is_fixed_by_revising_the_unit_and_then_it_links(c
     assert cli("unit", "link", "auth", "--unit", "D002", stdin=ANCHORED)[0] == 0
 
 
+def test_a_citation_of_a_unit_another_record_lacks_is_refused_though_the_citing_record_has_its_number(
+    billing, code, cli
+):
+    cites(code, "D001", "[[billing:D002]]")
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)
+    assert (code_, reply["error"]) == (1, "not_allowed_now"), reply
+    assert "billing:D002: the record 'billing' has no unit D002" in reply["message"]
+    assert "`blueprint unit revise auth --unit D001`" in reply["hint"]
+
+
 def test_a_citation_of_a_short_name_two_records_share_is_left_to_the_user(billing, code, cli):
     edit_record(code, types=["code"])
     assert cli("unit", "create", "auth", "--kind", "C", stdin=titled("Cites", why="As [[billing:D001]] says."))[0] == 0
@@ -356,6 +383,7 @@ def test_a_citation_of_a_short_name_two_records_share_is_left_to_the_user(billin
     assert (code_, reply["error"]) == (1, "not_allowed_now"), reply
     assert "billing:D001: 2 records are named 'billing'" in reply["message"]
     assert reply["hint"].startswith("Tell the user that a short name is unique")
+    assert "all but one of those records have to be renamed by hand" in reply["hint"]
 
 
 def test_a_failing_git_is_refused_as_the_environment(auth, cli):

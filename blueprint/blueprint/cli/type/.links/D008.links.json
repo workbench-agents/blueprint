@@ -1,20 +1,44 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "22379f285445038b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 1,
+      "name": "REQUIRED_SECTIONS: the sections a record is held to: the type requires purpose, scope, interface with failure, and data",
+      "fingerprint": "63c9-63c92fa09aaf52bb"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 1,
+      "name": "TypeName.CODE: code is a program, a library or a command-line tool, as its caller sees it",
+      "fingerprint": "9955-99555ce96879c0c3"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 4,
-      "name": "the type code",
+      "name": "the type code: the type requires purpose, scope, interface with failure, and data",
       "fingerprint": "475d-b6b319bf6616e85a"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 8,
+      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: the type requires purpose, scope, interface with failure, and data",
+      "fingerprint": "e720-c7f9aa3bf65c87bf"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 5,
-      "name": "test_each_type_requires_its_topics_and_under_them_its_sections",
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: the type requires purpose, scope, interface with failure, and data",
       "fingerprint": "7f83-4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 12,
+      "name": "test_each_type_topic_and_section_says_what_was_decided: code is a program, a library or a command-line tool, as its caller sees it",
+      "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
   "references": {}

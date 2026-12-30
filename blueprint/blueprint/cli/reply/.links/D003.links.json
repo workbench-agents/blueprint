@@ -1,31 +1,55 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "774b12fa46d445ed",
   "anchors": [
     {
+      "file": "plugin/bin/blueprint",
+      "lines": 5,
+      "name": "refuse: the exit status is 1 for failed",
+      "fingerprint": "9a0a-0bb8e233cedfe849"
+    },
+    {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 1,
-      "name": "main: the exit status",
+      "name": "main, the exit status: the exit status is 0 for ok; main, the exit status: the exit status is 1 for failed",
       "fingerprint": "c6e5-c6e537c007d5b922"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 3,
+      "name": "run: the exit status is 0 for ok; run: the exit status is 1 for failed",
+      "fingerprint": "15c8-6bad96eab212cb79"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 4,
-      "name": "test_a_refusal_exits_with_1",
+      "name": "test_a_refusal_exits_with_1: the exit status is 1 for failed",
       "fingerprint": "8afd-678abd8b9edc10b1"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_the_command_runs_by_name_from_any_folder: the exit status is 0 for ok",
+      "fingerprint": "cbeb-87c51f46ada54e3b"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_without_uv_the_reply_is_an_environment_error: the exit status is 1 for failed",
+      "fingerprint": "ebf2-eecae580847a377d"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "lines": 7,
-      "name": "test_status_is_the_first_name_of_every_reply",
+      "name": "test_status_is_the_first_name_of_every_reply: the exit status is 0 for ok; test_status_is_the_first_name_of_every_reply: the exit status is 1 for failed",
       "fingerprint": "e4db-63223045788da4c2"
     },
     {
       "file": "tests/plugin/cli/test_run.py",
       "lines": 7,
-      "name": "test_run_exits_with_the_status_of_the_reply",
+      "name": "test_run_exits_with_the_status_of_the_reply: the exit status is 0 for ok; test_run_exits_with_the_status_of_the_reply: the exit status is 1 for failed",
       "fingerprint": "3f39-463e31355850cea8"
     }
   ],

@@ -10,21 +10,27 @@
     },
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "lines": 1,
-      "name": "remove: one call removes one record",
-      "fingerprint": "d21b-d21b4cb1c560a830"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/removal.py",
-      "lines": 6,
-      "name": "remove: the top record: it refuses the top record, the only record directly in blueprint/; remove: the top record: a record misplaced beside it may be removed",
-      "fingerprint": "656f-c58affbeaf7db152"
+      "lines": 2,
+      "name": "remove, the hint: each is removed or moved first",
+      "fingerprint": "2053-080ae330453a0602"
     },
     {
       "file": "plugin/cli/blueprint/record/removal.py",
       "lines": 8,
-      "name": "remove: what it holds: a record whose folder holds other records is refused as not_allowed_now, and they are named; remove: what it holds: each is removed or moved first",
+      "name": "remove: a record whose folder holds other records is refused as not_allowed_now, and they are named",
       "fingerprint": "e27d-344f052e7cf3973a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "lines": 6,
+      "name": "remove: it refuses the top record of the tree, the only record directly in blueprint/; remove: a record misplaced beside it may be removed",
+      "fingerprint": "656f-c58affbeaf7db152"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "lines": 1,
+      "name": "remove: one call removes one record",
+      "fingerprint": "d21b-d21b4cb1c560a830"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
@@ -35,7 +41,7 @@
     {
       "file": "plugin/cli/blueprint/tree/store.py",
       "lines": 5,
-      "name": "tops: it refuses the top record, the only record directly in blueprint/",
+      "name": "tops: it refuses the top record of the tree, the only record directly in blueprint/; tops: a record misplaced beside it may be removed",
       "fingerprint": "1e0e-9d7969e4a59842f0"
     }
   ],
@@ -43,7 +49,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 8,
-      "name": "test_a_lone_record_that_is_not_directly_in_the_records_folder_is_no_top_and_is_removed: it refuses the top record, the only record directly in blueprint/",
+      "name": "test_a_lone_record_that_is_not_directly_in_the_records_folder_is_no_top_and_is_removed: it refuses the top record of the tree, the only record directly in blueprint/",
       "fingerprint": "6860-631b6057cea199b2"
     },
     {
@@ -67,7 +73,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 14,
-      "name": "test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it: it refuses the top record, the only record directly in blueprint/; test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it: a record misplaced beside it may be removed",
+      "name": "test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it: it refuses the top record of the tree, the only record directly in blueprint/; test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it: a record misplaced beside it may be removed",
       "fingerprint": "0d9a-6bccd25580222f7e"
     },
     {
@@ -77,5 +83,11 @@
       "fingerprint": "8450-3e48dd6b76922a94"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Or each record inside is moved first",
+      "note": "No test moves a record out and then removes the one that held it, and none reads this hint: with 'or move it elsewhere' dropped from removal.py:42, every test stays green."
+    }
+  ]
 }

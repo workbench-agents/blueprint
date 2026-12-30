@@ -1,7 +1,7 @@
 {
   "id": "D002",
   "title": "Every reply says what can be done next",
-  "statement": "Every reply carries `next`, what can be done now. The replies of `status show` and to an unknown command list every command there, any other names `status show`, and the reply to a crash names nothing.",
+  "statement": "Every reply carries `next`, what can be done now. The replies of `status show` and to an unknown command list every command there, any other names `status show`, and the reply to a crash, or the launcher's own ([[D007]]), names nothing.",
   "why": "Nothing about where things stand is stored, so each reply says it. The list in every reply was about 2 KB, and the agents that tried the sync skill named it as a main cost (#321). The user's decision, #529.",
   "topic": "interface"
 }

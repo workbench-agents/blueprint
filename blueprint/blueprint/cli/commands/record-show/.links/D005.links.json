@@ -5,7 +5,7 @@
     {
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 2,
-      "name": "flat_text: the heading is the short name and name, then the computed state for a whole record",
+      "name": "flat_text: the heading is the short name and name, then the computed state for a whole record; flat_text: A unit asked for by name is at the top with an Of: line",
       "fingerprint": "9fa3-3550c03c54029940"
     },
     {
@@ -81,6 +81,12 @@
       "lines": 48,
       "name": "test_units_are_a_tree_ordered_by_kind_then_number: a unit is its id and title on one line, then its statement, then its reason after Why:, the last two indented; test_units_are_a_tree_ordered_by_kind_then_number: a unit with an of sits one level under that unit, except in D009",
       "fingerprint": "653f-0006b40047fcc08f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 15,
+      "name": "test_units_named_with_unit_are_flat_in_the_order_asked_and_carry_their_of: A unit asked for by name is at the top with an Of: line",
+      "fingerprint": "b26a-ef017ebc48e9856d"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",

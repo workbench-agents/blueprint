@@ -37,20 +37,26 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 12,
-      "name": "A damaged links file stops record show of its record and of a system above it; With --unit it stops only --links of its own unit",
+      "name": "test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links: A damaged links file stops record show of its record and of a system above it; test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links: With --unit it stops only --links of its own unit",
       "fingerprint": "52ae-cab2fcdf5f4c4027"
     },
     {
-      "file": "tests/plugin/cli/blueprint/record/test_state.py",
-      "lines": 13,
-      "name": "A damaged links file stops record show of its record and of a system above it; test_a_unit_takes_its_state_from_its_links_file: The state of a record is computed from the links files",
-      "fingerprint": "68ef-8cd7685e2dcc1c08"
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 17,
+      "name": "test_show_names_the_damaged_files_it_needs_in_the_order_they_are_repaired_in: With --unit it stops only --links of its own unit",
+      "fingerprint": "dad3-9597e5c233610588"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "lines": 10,
       "name": "test_a_damaged_links_file_of_any_component_leaves_a_system_with_no_state: A damaged links file stops record show of its record and of a system above it",
       "fingerprint": "834d-7e81374b967a3ca2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 13,
+      "name": "test_a_unit_takes_its_state_from_its_links_file: A damaged links file stops record show of its record and of a system above it; test_a_unit_takes_its_state_from_its_links_file: The state of a record is computed from the links files",
+      "fingerprint": "68ef-8cd7685e2dcc1c08"
     }
   ],
   "references": {

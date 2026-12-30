@@ -1,35 +1,47 @@
 {
   "state": "implemented",
-  "wording": "0da06eb35070d9e8",
+  "wording": "b055ab783f207ccf",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 2,
-      "name": "show: a reply that returns a record names its folder by full path",
-      "fingerprint": "adc5-edef6e8acdbeea7f"
+      "lines": 1,
+      "name": "show: a reply that returns a record names the record's folder by its full path",
+      "fingerprint": "133d-133d3f30f2916f97"
     },
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 1,
-      "name": "created: a reply that returns a record names its folder by full path",
+      "name": "created: a reply that returns a record names the record's folder by its full path",
       "fingerprint": "a7f2-a7f2eca21c66284c"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/faults.py",
+      "lines": 1,
+      "name": "refusal: a refusal that names other damaged files gives each by its path from the repository's root",
+      "fingerprint": "03af-03af71b9ad2085d7"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 2,
+      "name": "record: the path given: a refusal about its record.json names the folder by its full path",
+      "fingerprint": "540e-905eaddbf5dc8617"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 2,
+      "name": "counter_faults: a refusal about its record.json names the folder by its full path",
+      "fingerprint": "e1f5-5f26743f1bb86961"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 29,
-      "name": "read_record: a refusal about a record's files names the full path",
+      "name": "read_record: a refusal about its record.json names the folder by its full path",
       "fingerprint": "fdcd-67eaacfe9051382c"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "lines": 13,
-      "name": "file_errors_refused: a refusal about a record's files names the full path",
-      "fingerprint": "561f-14e98ee98782bd65"
-    },
-    {
-      "file": "plugin/cli/blueprint/shared/repo.py",
       "lines": 17,
-      "name": "repo_root: a reply that returns a record names its folder by full path",
+      "name": "repo_root: a reply that returns a record names the record's folder by its full path",
       "fingerprint": "cd46-f8c411b156898cc3"
     }
   ],
@@ -37,8 +49,26 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 12,
-      "name": "test_a_reply_about_a_record_names_its_folder_in_full: a reply that returns a record names its folder by full path; test_a_reply_about_a_record_names_its_folder_in_full: a refusal about a record's files names the full path",
+      "name": "test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links: a refusal that names other damaged files gives each by its path from the repository's root",
+      "fingerprint": "52ae-cab2fcdf5f4c4027"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 12,
+      "name": "test_a_reply_about_a_record_names_its_folder_in_full: a reply that returns a record names the record's folder by its full path; test_a_reply_about_a_record_names_its_folder_in_full: a refusal about its record.json names the folder by its full path",
       "fingerprint": "6cc1-bb7ef0e5aa614d28"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 15,
+      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show: a refusal that names other damaged files gives each by its path from the repository's root",
+      "fingerprint": "69ef-17812740c31585fc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 9,
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: a reply that returns a record names the record's folder by its full path",
+      "fingerprint": "e377-b39e58e8e84aa737"
     }
   ],
   "references": {}

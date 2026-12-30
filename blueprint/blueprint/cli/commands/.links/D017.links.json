@@ -1,57 +1,221 @@
 {
   "state": "implemented",
-  "wording": "91f3d26383803431",
+  "wording": "6ce1b40b2063de91",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/commands.py",
+      "lines": 4,
+      "name": "guide show: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "1270-cb134a04ab049f15"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 1,
+      "name": "the unit of a judgement: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "b770-b7709e23cd419287"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "lines": 1,
+      "name": "outline revise: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "a79f-a79f653059b950f1"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "record create: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "7c29-7c29f190dd937c13"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 2,
+      "name": "record remove: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "b91c-0add581fe8617bb6"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "record show --unit: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "a1b6-a1b6ede5df8dd736"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 2,
+      "name": "record show: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "eb50-7d972630f6e3ae4e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 2,
+      "name": "record validate: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "ee8d-fe87179870465eef"
+    },
+    {
       "file": "plugin/cli/blueprint/record/model.py",
-      "lines": 3,
-      "name": "SHORT_NAME_PATTERN: A value that becomes a file or folder name is matched against a pattern with no separator, leading dot or control character",
-      "fingerprint": "dfb9-cdf9bad9caeafee6"
+      "lines": 2,
+      "name": "a short name: it is matched against a pattern with no path separator, no leading dot and no control character",
+      "fingerprint": "ac0c-632e7cc9d5216900"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "lines": 1,
+      "name": "the short name of a new record: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "d186-d186e12c9a45fdea"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "lines": 1,
+      "name": "the type of a short name: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "24e7-24e7ffc252e1872c"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 7,
-      "name": "check_short_name: Otherwise it is refused as invalid_input",
+      "name": "check_short_name: otherwise it is refused as invalid_input",
       "fingerprint": "f159-fc044f20cc35993f"
     },
     {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 1,
+      "name": "unit create: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "a79f-a79f653059b950f1"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/link.py",
+      "lines": 2,
+      "name": "unit link: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "a79f-345d220b4d122850"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "lines": 3,
-      "name": "NUMBER_PATTERN: A value that becomes a file or folder name is matched against a pattern with no separator, leading dot or control character",
-      "fingerprint": "aee2-50fde06770c479c3"
+      "lines": 2,
+      "name": "a unit number: it is matched against a pattern with no path separator, no leading dot and no control character",
+      "fingerprint": "1cff-3bdabd157ef2eca6"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 1,
+      "name": "unit remove --unit: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "41e5-41e566c12cb24bc7"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 1,
+      "name": "unit remove: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "a79f-a79f653059b950f1"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 2,
+      "name": "unit revise: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "a79f-ef62f1a70d6ff135"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
       "lines": 8,
-      "name": "check_numbers: Otherwise it is refused as invalid_input",
+      "name": "check_numbers: otherwise it is refused as invalid_input",
       "fingerprint": "d9b7-2e3efa88374cc56a"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 5,
+      "name": "chosen_unit: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "fedc-b189b7d5cbd2f57b"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 1,
+      "name": "verify show --unit: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "41e5-41e566c12cb24bc7"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 1,
+      "name": "verify show: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "ddbe-ddbe4fc375c8f36d"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "lines": 5,
+      "name": "test_a_name_that_is_no_guide_is_refused: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "12cb-6079c6fee094299d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 5,
+      "name": "test_a_malformed_record_name_is_refused: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "93fa-7d939a708fec228e"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_a_malformed_unit_number_is_refused: A value that becomes a file or folder name is matched against a pattern with no separator, leading dot or control character",
+      "name": "test_a_malformed_unit_number_is_refused: it is matched against a pattern with no path separator, no leading dot and no control character; test_a_malformed_unit_number_is_refused: every value that becomes a file or folder name is matched before use; test_a_malformed_unit_number_is_refused: otherwise it is refused as invalid_input",
       "fingerprint": "0743-d402de0c8acaaa0f"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 5,
-      "name": "test_a_name_that_could_leave_the_records_folder_is_refused: A value that becomes a file or folder name is matched against a pattern with no separator, leading dot or control character",
+      "name": "test_a_name_that_could_leave_the_records_folder_is_refused: it is matched against a pattern with no path separator, no leading dot and no control character; test_a_name_that_could_leave_the_records_folder_is_refused: every value that becomes a file or folder name is matched before use; test_a_name_that_could_leave_the_records_folder_is_refused: otherwise it is refused as invalid_input",
       "fingerprint": "947d-49cfcfe3db278dea"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 6,
-      "name": "test_under_has_to_be_a_short_name: Otherwise it is refused as invalid_input",
+      "name": "test_under_has_to_be_a_short_name: every value that becomes a file or folder name is matched before use",
       "fingerprint": "639d-b9199c28a6a80eea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "lines": 7,
+      "name": "test_every_failing_field_is_named_at_once_and_nothing_is_written: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "d225-70caebf4b95385a2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 4,
+      "name": "test_an_extra_or_malformed_argument_is_refused: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "9314-e1c4e116c68fed2d"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
       "lines": 8,
-      "name": "test_a_malformed_record_name_is_refused: Otherwise it is refused as invalid_input",
+      "name": "test_a_malformed_record_name_is_refused: every value that becomes a file or folder name is matched before use",
       "fingerprint": "49fa-3383ec8fed8508b4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 8,
+      "name": "test_a_missing_or_malformed_unit_number_is_refused: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "774b-c9d89622887ac624"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 5,
+      "name": "test_remove_needs_a_record_and_well_formed_units: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "1d31-eb1016b1133ef14a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 5,
+      "name": "test_show_refuses_a_malformed_record_name: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "b547-c6b232dc3bbaea27"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "the short name record remove and unit remove take is matched, else invalid_input",
+      "note": "With check_short_name dropped from record/commands.py:224 or unit/remove.py:81, `../auth` is answered not_found in place of invalid_input, and every test stays green: P10 sends a missing name and malformed units alone, P3 and P9 call other commands, and no test calls record remove or unit remove with a malformed name."
+    },
+    {
+      "claim": "the unit number verify show takes is matched, else invalid_input",
+      "note": "With check_numbers dropped from verify/commands.py:80, `--unit ../record` is answered not_found by check_present, and every test stays green: P11 sends malformed record names alone, and the tests of verify show --unit send well-formed numbers."
+    },
+    {
+      "claim": "the unit named in a judgement of sync judge and verify judge is matched, else invalid_input",
+      "note": "With the pattern dropped from OfUnit.unit, links/model.py:174, `../auth:D001` is answered not_found, and every test stays green: no test of sync judge or verify judge sends a malformed unit; links/test_model.py tries the pattern on the references of a links file alone."
+    }
+  ]
 }

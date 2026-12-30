@@ -4,18 +4,24 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/commands.py",
-      "lines": 7,
-      "name": "the whole text in one field",
-      "fingerprint": "6aca-54c88a96ba8203f4"
+      "lines": 1,
+      "name": "show: the reply holds the whole text in text, as Markdown",
+      "fingerprint": "7093-709305ad21293f0b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
       "lines": 4,
-      "name": "test_a_guide_is_shown_and_every_command_it_names_exists",
+      "name": "test_a_guide_is_shown_and_every_command_it_names_exists: the reply holds the whole text in text, as Markdown",
       "fingerprint": "b1f3-d2f0f951a8498575"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The reply holds nothing else of its own",
+      "note": "commands.py:26: a field added beside text, such as \"name\": name, leaves every test green. P1 reads only reply['text'], test_the_text_of_a_skill_is_the_pinned_releases (tests/plugin/bin/test_blueprint.py) only ['text'], and no test compares the names of this reply's fields."
+    }
+  ]
 }

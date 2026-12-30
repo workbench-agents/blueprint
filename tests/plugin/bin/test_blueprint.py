@@ -73,6 +73,12 @@ def test_when_the_cli_gives_no_reply_the_launcher_answers(tmp_path, status):
     assert "no network" in result.stderr
 
 
+def test_the_launchers_own_reply_starts_with_status_and_names_no_next_command():
+    reply = json.loads(blueprint("status", "show", path=SYSTEM_PATH).stdout)
+    assert next(iter(reply)) == "status"
+    assert reply["next"] == []
+
+
 def test_the_command_runs_through_a_symlink(tmp_path):
     (tmp_path / "bin").mkdir()
     (tmp_path / "bin" / "blueprint").symlink_to(BIN / "blueprint")
@@ -295,6 +301,7 @@ def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str) -
         ('[blueprint]\n  version = "9.9.9"\n', None),
         ('[blueprint]# ours\nversion = "9.9.9"\n', None),
         ('[other]\nx = """\n[blueprint]\nversion = "8.8.8"\n"""\n[blueprint]\nversion = "9.9.9"\n', "8.8.8"),
+        ('[other]\nx = """\n[blueprint]\nversion = "8.8.8"\n"""\n', "8.8.8"),
     ],
 )
 def test_a_pin_in_a_form_the_shell_does_not_follow_is_refused(tmp_path: Path, text: str, shell: str | None) -> None:
@@ -337,6 +344,50 @@ def test_a_pinned_release_runs_again_offline_without_asking_the_network(tmp_path
     assert log.read_text().splitlines() == ["offline=1"]
 
 
+def with_fake_uvx(tmp_path: Path, script: str, *args: str) -> subprocess.CompletedProcess[str]:
+    """Runs the launcher in a repository pinned to 9.9.9, whose commit is known, with a uvx that only runs script."""
+    cache = tmp_path / "cache" / "blueprint"
+    cache.mkdir(parents=True)
+    (cache / "blueprint--v9.9.9").write_text("0123456789abcdef\n")
+    fake = tmp_path / "fake" / "uvx"
+    fake.parent.mkdir()
+    fake.write_text(f"#!/bin/sh\n{script}\n")
+    fake.chmod(0o755)
+    path = f"{fake.parent}:{os.environ['PATH']}"
+    return pinned(tmp_path, tmp_path, '[blueprint]\nversion = "9.9.9"\n', *args, PATH=path)
+
+
+def test_a_pinned_release_that_gives_no_reply_is_answered_for(tmp_path):
+    result = with_fake_uvx(tmp_path, "echo 'error: no network' >&2\nexit 3")
+
+    reply = json.loads(result.stdout)
+    assert (result.returncode, reply["status"], reply["error"]) == (1, "failed", "environment")
+    assert "Blueprint 9.9.9, the release this repository pins, stopped without a reply" in reply["message"]
+    assert "(exit status 3)" in reply["message"]
+    assert "no network" in result.stderr
+
+
+@pytest.mark.parametrize("answers", ['[ -n "${UV_OFFLINE-}" ]', '[ -z "${UV_OFFLINE-}" ]'], ids=["fetched", "new"])
+def test_a_pinned_release_is_given_the_whole_call_fetched_before_or_not(tmp_path, answers):
+    result = with_fake_uvx(tmp_path, f'{answers} && echo "$*"', "record", "show", "auth", "--links")
+
+    assert result.stdout.endswith(" blueprint record show auth --links\n")
+
+
+@pytest.mark.parametrize("fetched", [True, False])
+def test_the_exit_status_of_a_pinned_release_is_passed_through(tmp_path, source, fetched):
+    fake = tmp_path / "bin" / "uvx"
+    fake.parent.mkdir()
+    offline = "" if fetched else '[ -z "${UV_OFFLINE-}" ] || exit 2\n'  # not in uv's cache: no reply while offline
+    fake.write_text(f'#!/bin/sh\n{offline}echo \'{{"status": "failed"}}\'\nexit 1\n')
+    fake.chmod(0o755)
+
+    result = pinned(tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', PATH=f"{fake.parent}:{os.environ['PATH']}")
+
+    assert result.returncode == 1
+    assert json.loads(result.stdout) == {"status": "failed"}
+
+
 def test_the_text_of_a_skill_is_the_pinned_releases(tmp_path, source):
     guide = source / "plugin" / "cli" / "blueprint" / "guide" / "records.md"
     guide.write_text("# As 9.9.9 does it\n")
@@ -351,6 +402,22 @@ def test_the_text_of_a_skill_is_the_pinned_releases(tmp_path, source):
 def test_the_users_index_does_not_stop_a_pinned_release(tmp_path, source):
     result = pinned(
         tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', UV_DEFAULT_INDEX="https://index.invalid/simple"
+    )
+
+    assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("setting", ["UV_INDEX", "uv.toml"])
+def test_an_index_the_user_added_is_not_asked_for_a_pinned_releases_packages(tmp_path, source, setting):
+    index = "https://index.invalid/simple"
+    config = tmp_path / "config" / "uv" / "uv.toml"
+    config.parent.mkdir(parents=True)
+    config.write_text(f'[[index]]\nurl = "{index}"\n')
+    env = {"XDG_CONFIG_HOME": str(tmp_path / "config")} if setting == "uv.toml" else {setting: index}
+
+    # A cache of its own: with the packages in it already, uv would ask no index.
+    result = pinned(
+        tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', UV_CACHE_DIR=str(tmp_path / "uv-cache"), **env
     )
 
     assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
@@ -468,6 +535,15 @@ def test_a_tab_in_a_path_keeps_the_refusal_json(tmp_path, source):
     result = pinned(odd, source, '[blueprint]\nversion = "latest"\n')
 
     assert "odd\tdir" in json.loads(result.stdout)["message"]
+
+
+def test_a_control_character_in_a_path_keeps_the_refusal_json(tmp_path, source):
+    odd = tmp_path / "odd\r\x01dir"
+    odd.mkdir()
+
+    result = pinned(odd, source, '[blueprint]\nversion = "latest"\n')
+
+    assert "odd??dir" in json.loads(result.stdout)["message"]
 
 
 @pytest.mark.skipif(

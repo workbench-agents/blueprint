@@ -338,6 +338,15 @@ def test_units_are_counted_only_once_every_record_file_can_be_used(linked, cli, 
     assert "blueprint/auth/record.json" in reply["message"]
 
 
+def test_units_are_not_counted_while_the_record_file_of_a_later_record_cannot_be_used(linked, cli):
+    edit_record(linked, types=["system", "code"])
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    (linked / "blueprint" / "auth" / "billing" / "record.json").write_text("{")
+    code, reply = cli("links", "check")
+    assert (code, reply["error"]) == (1, "invalid_input"), reply
+    assert "billing/record.json" in reply["message"]
+
+
 def test_two_records_with_one_short_name_are_refused(linked, cli):
     copy = linked / "blueprint" / "auth" / "auth"
     copy.mkdir()
@@ -628,6 +637,16 @@ def test_only_the_places_that_changed_or_moved_are_listed_for_a_stale_unit(linke
     assert [(place["kind"], place["state"]) for place in places] == [("proof", "changed")]
 
 
+def test_every_place_that_changed_is_listed_with_the_lines_it_had(linked, cli):
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    edit(linked, "tests/test_login.py", "'ann'", "'bob'")
+    places = stale(cli)["auth:D001"]["places"]
+    assert [(place["kind"], place["was"]) for place in places] == [
+        ("anchor", {"start": 4, "end": 5}),
+        ("proof", {"start": 1, "end": 2}),
+    ]
+
+
 def test_a_moved_place_of_a_stale_unit_is_listed_under_its_new_name(linked, cli):
     git(linked, "mv", "src/login.py", "src/signin.py")
     edit(linked, "tests/test_login.py", "'ann'", "'bob'")
@@ -719,6 +738,17 @@ def test_a_shallow_clone_is_refused_when_lines_must_be_looked_for_in_the_files_t
     assert (code, reply["error"]) == (1, "environment")
 
 
+def test_a_shallow_clone_is_refused_when_one_or_two_lines_are_not_in_their_file(linked, tmp_path, cli, monkeypatch):
+    # They are looked for nowhere else, but the reply names their baseline and where they stood there.
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    commit(linked, "edit")
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{linked}", str(clone)], check=True)
+    monkeypatch.chdir(clone)
+    code, reply = cli("links", "check")
+    assert (code, reply["error"]) == (1, "environment")
+
+
 def test_a_repository_with_no_commit_checks_against_the_working_tree(repo, cli):
     git(repo, "init", "-q")
     cli("tree", "init", stdin=AUTH)
@@ -791,6 +821,25 @@ def test_a_stale_unit_names_its_own_file_and_a_staged_one_under_its_new_name(lin
     assert stale(cli)["auth:D001"]["uncommitted"] == ["blueprint/auth/D001.json", "src/auth.py", "src/login.py"]
 
 
+def test_a_file_renamed_in_the_working_tree_alone_is_named_under_both_its_names(linked, cli):
+    revised(linked, "D001")
+    (linked / "src" / "login.py").rename(linked / "src" / "auth.py")
+    git(linked, "add", "--intent-to-add", "src/auth.py")
+    assert stale(cli)["auth:D001"]["uncommitted"] == ["blueprint/auth/D001.json", "src/auth.py", "src/login.py"]
+
+
+def test_a_stale_unit_git_does_not_hold_names_its_file_and_not_the_baseline_of_a_unit_it_cites(linked, cli):
+    record = linked / "blueprint" / "auth" / "record.json"
+    record.write_text(json.dumps(json.loads(record.read_text()) | {"types": ["system", "code"]}))
+    commit(linked, "a system")
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "pay", "short_name": "pay"})
+    cli("unit", "create", "pay", "--kind", "D", stdin=UNIT | {"statement": "As [[auth:D001]] says."})
+    assert cli("unit", "link", "pay", "--unit", "D001", stdin=LINK)[0] == 0
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    unit = stale(cli)["pay:D001"]
+    assert (unit["baseline"], unit["uncommitted"]) == (None, ["blueprint/auth/pay/D001.json", "src/login.py"])
+
+
 def test_a_change_that_is_only_staged_is_named(linked, cli):
     edit(linked, "src/login.py", "return check(user)", "return None")
     git(linked, "add", "src/login.py")
@@ -853,7 +902,9 @@ def test_show_finds_no_unit_for_a_file_that_holds_only_its_tests_or_that_none_na
     assert (code, reply["units"]) == (0, [])
 
 
-@pytest.mark.parametrize("file", ["/src/login.py", "./src/login.py", "src/../src/login.py", "src//login.py", ""])
+@pytest.mark.parametrize(
+    "file", ["/src/login.py", "./src/login.py", "src/../src/login.py", "src//login.py", "src\\login.py", ""]
+)
 def test_show_refuses_a_path_a_links_file_would_not_hold(linked, cli, file):
     code, reply = cli("links", "show", file)
     assert (code, reply["error"]) == (1, "invalid_input")

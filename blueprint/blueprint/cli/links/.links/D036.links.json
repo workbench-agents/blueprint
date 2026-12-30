@@ -5,13 +5,13 @@
     {
       "file": "plugin/cli/blueprint/links/history.py",
       "lines": 1,
-      "name": "RENAMES",
+      "name": "renames are asked for with -M and a limit of its own, so no setting of the user changes the file",
       "fingerprint": "13a1-13a1f5e5bb44ec4d"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
       "lines": 15,
-      "name": "changes",
+      "name": "renames are asked for with -M and a limit of its own, so no setting of the user changes the file",
       "fingerprint": "ed2f-6a3333134b2d0a29"
     }
   ],
@@ -19,7 +19,7 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 7,
-      "name": "test_a_git_setting_does_not_change_where_a_renamed_place_is_found",
+      "name": "test_a_git_setting_does_not_change_where_a_renamed_place_is_found: renames are asked for with -M and a limit of its own, so no setting of the user changes the file",
       "fingerprint": "67f8-c830903549ba07bb"
     }
   ],

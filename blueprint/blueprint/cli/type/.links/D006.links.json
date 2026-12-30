@@ -1,7 +1,13 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "4e44c3d5f8a86f3c",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 1,
+      "name": "REQUIRED_SECTIONS: the sections a record is held to: the type requires purpose, scope, interface with trigger and failure, and flow",
+      "fingerprint": "63c9-63c92fa09aaf52bb"
+    },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 1,

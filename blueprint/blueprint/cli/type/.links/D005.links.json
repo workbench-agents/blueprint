@@ -1,20 +1,50 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "caff98e3b8f3c9a7",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 1,
+      "name": "REQUIRED_SECTIONS: the sections a record is held to: the type requires purpose, scope with context, components with responsibilities, and conventions",
+      "fingerprint": "63c9-63c92fa09aaf52bb"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 1,
+      "name": "TypeName.SYSTEM: a system is a record whose parts are other records",
+      "fingerprint": "62be-62be20e43bc0f2e2"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 9,
-      "name": "the type system",
+      "name": "the type system: the type requires purpose, scope with context, components with responsibilities, and conventions",
       "fingerprint": "475d-17eda9084e96c25f"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 13,
+      "name": "test_a_required_topic_or_section_may_be_marked_and_a_section_declared_under_a_required_topic: the type requires purpose, scope with context, components with responsibilities, and conventions",
+      "fingerprint": "0468-2809be666e3729d0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 14,
+      "name": "test_topics_follow_the_reading_order_whatever_order_the_units_were_made_in: the type requires purpose, scope with context, components with responsibilities, and conventions",
+      "fingerprint": "5999-f61efe507091e54a"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 5,
-      "name": "test_each_type_requires_its_topics_and_under_them_its_sections",
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: the type requires purpose, scope with context, components with responsibilities, and conventions",
       "fingerprint": "7f83-4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 12,
+      "name": "test_each_type_topic_and_section_says_what_was_decided: a system is a record whose parts are other records",
+      "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
   "references": {}

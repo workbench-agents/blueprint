@@ -3,21 +3,43 @@
   "wording": "9403c99a14268210",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 1,
+      "name": "the guide to records: the CLI does not commit: the agent commits the deletion, with the reason",
+      "fingerprint": "2fc5-2fc58d68fda4b6cf"
+    },
+    {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
-      "name": "remove: the reply",
+      "name": "remove: the reply gives removed, the short name; remove: it gives folder, the full path that was deleted",
       "fingerprint": "0f74-0f7421aef66179e2"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "lines": 2,
+      "name": "remove, the folder: it gives folder, the full path that was deleted",
+      "fingerprint": "d21b-84466c6515b633ec"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 14,
-      "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing",
+      "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: the reply gives removed, the short name; test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: it gives folder, the full path that was deleted",
       "fingerprint": "38c5-694558318a0f414d"
     }
   ],
   "references": {
-    "commands:D012": "0da06eb35070d9e8"
-  }
+    "commands:D012": "b055ab783f207ccf"
+  },
+  "unproven": [
+    {
+      "claim": "The CLI does not commit",
+      "note": "With a git commit of the deletion added after repo.discard (removal.py:58), no assertion fails: no test reads the log or the status after a removal. A run on a machine where git has no identity may fail by chance."
+    },
+    {
+      "claim": "The agent commits the deletion, with the reason",
+      "note": "With 'the reason goes in the commit message' dropped from records.md:50, every test stays green."
+    }
+  ]
 }

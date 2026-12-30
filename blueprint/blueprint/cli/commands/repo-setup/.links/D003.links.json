@@ -4,26 +4,44 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
+      "lines": 1,
+      "name": "setup: A pin file it cannot read is refused as environment, with the form it must have",
+      "fingerprint": "b77e-b77ea2103f40cf02"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
       "lines": 8,
-      "name": "setup: a pin it does not write",
+      "name": "setup: A pin to another release is refused as conflict and nothing changes",
       "fingerprint": "8c31-d71f6d26581e40b8"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
+      "lines": 2,
+      "name": "setup: the hint: The hint says a move is a change to the version line in a PR of its own",
+      "fingerprint": "cab9-8bc1c606327bc62c"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 8,
+      "name": "read: the form: A pin file it cannot read is refused as environment, with the form it must have",
+      "fingerprint": "7de1-5d77963a957f9524"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 11,
-      "name": "test_a_pin_to_another_release_is_a_conflict_and_is_kept",
+      "name": "test_a_pin_to_another_release_is_a_conflict_and_is_kept: A pin to another release is refused as conflict and nothing changes; test_a_pin_to_another_release_is_a_conflict_and_is_kept: The hint says a move is a change to the version line in a PR of its own",
       "fingerprint": "9130-94d5c84174fa0822"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 27,
-      "name": "test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named",
+      "name": "test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named: A pin file it cannot read is refused as environment, with the form it must have",
       "fingerprint": "af34-88d8037acdb4a2b6"
     }
   ],
   "references": {
-    "plugin:D009": "46357f6f448064d3"
+    "plugin:D009": "f8d35c5e25a6fbaf"
   }
 }

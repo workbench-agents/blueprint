@@ -1,27 +1,107 @@
 {
   "state": "implemented",
-  "wording": "cf6054ac9c1e4db6",
+  "wording": "fe200bb206b614df",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "lines": 2,
+      "name": "outline revise: as unit create, unit revise, unit remove and outline revise do",
+      "fingerprint": "5290-30e6424ddcf7b43f"
+    },
+    {
       "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 2,
+      "name": "remove: record remove holds the repository's lock while it checks and deletes",
+      "fingerprint": "554c-21348853f35d771c"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 1,
-      "name": "remove: the repository's lock",
+      "name": "create: as record create does",
       "fingerprint": "554c-554cd448cc663a8b"
     },
     {
       "file": "plugin/cli/blueprint/record/removal.py",
+      "lines": 4,
+      "name": "remove, the scan before the lock: a reference written into another record meanwhile is not caught",
+      "fingerprint": "15bd-24c986bb3b66abe7"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "lines": 9,
+      "name": "remove: it holds the record's own lock from its last check, of what git holds, until the files are gone",
+      "fingerprint": "5290-15d4506f7c4feaf4"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 8,
+      "name": "locked: record remove holds the repository's lock while it checks and deletes; locked: it holds the record's own lock from its last check, of what git holds, until the files are gone",
+      "fingerprint": "561f-c1bbc063e6b483d0"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 2,
-      "name": "remove: the record's lock",
-      "fingerprint": "6c70-5c43f96d29e4224f"
+      "name": "unit create: as unit create, unit revise, unit remove and outline revise do",
+      "fingerprint": "5290-b37719946fbf1010"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 2,
+      "name": "unit remove: as unit create, unit revise, unit remove and outline revise do",
+      "fingerprint": "b380-1622f19ef2938fed"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 2,
+      "name": "unit revise: as unit create, unit revise, unit remove and outline revise do",
+      "fingerprint": "5290-b37719946fbf1010"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 13,
+      "name": "test_revise_writes_the_outline_under_the_record_folders_lock: as unit create, unit revise, unit remove and outline revise do",
+      "fingerprint": "c57a-fc6dc43d1f235ba3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 15,
+      "name": "test_a_record_is_created_under_the_lock_of_the_repository: as record create does",
+      "fingerprint": "da11-a0e9b601d0ef6e81"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 5,
-      "name": "test_remove_waits_for_the_records_lock",
+      "name": "test_remove_waits_for_the_records_lock: it holds the record's own lock from its last check, of what git holds, until the files are gone",
       "fingerprint": "7e0c-849512a4c10985f8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 5,
+      "name": "test_remove_holds_the_records_lock: as unit create, unit revise, unit remove and outline revise do",
+      "fingerprint": "79cc-672359094a3eb63c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 15,
+      "name": "test_a_unit_is_written_under_the_record_folders_lock: as unit create, unit revise, unit remove and outline revise do",
+      "fingerprint": "a911-e7a690a27f8d29d3"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "record remove holds the repository's lock while it checks and deletes",
+      "note": "With 'with repo.locked(root)' (record/commands.py:226) dropped, or put round a part of it, every test stays green: P3 asks only about the record's folder. A probe of lock_is_held(repo) at the first check and at discard would hold it."
+    },
+    {
+      "claim": "It holds the record's own lock already at its last check",
+      "note": "P3 looks at the lock only at discard. With repo.uncommitted (removal.py:51) moved above the 'with', a unit written between the check and the delete is lost, and every test stays green."
+    },
+    {
+      "claim": "A reference written into another record meanwhile is not caught",
+      "note": "No test writes a reference after the scan of removal.py:45-48. With a second scan before the delete, or the other records locked, the claim is false and every test stays green."
+    }
+  ]
 }

@@ -1,19 +1,31 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "e2e59826f401a66e",
   "anchors": [
     {
+      "file": "plugin/bin/blueprint",
+      "lines": 5,
+      "name": "refuse: the error codes are the seven named, and no other",
+      "fingerprint": "9a0a-0bb8e233cedfe849"
+    },
+    {
       "file": "plugin/cli/blueprint/shared/reply.py",
       "lines": 8,
-      "name": "ErrorCode: The error codes are the seven named, and no other",
+      "name": "ErrorCode: the error codes are the seven named, and no other",
       "fingerprint": "24a2-84dab219d01607e3"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_without_uv_the_reply_is_an_environment_error: the error codes are the seven named, and no other",
+      "fingerprint": "ebf2-eecae580847a377d"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "lines": 10,
-      "name": "test_the_error_codes_are_the_fixed_list: The error codes are the seven named, and no other",
+      "name": "test_the_error_codes_are_the_fixed_list: the error codes are the seven named, and no other",
       "fingerprint": "faab-a679e576df0da192"
     }
   ],

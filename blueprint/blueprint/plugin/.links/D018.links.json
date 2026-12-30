@@ -4,44 +4,38 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/badges.md",
-      "lines": 1,
-      "name": "name the code: which files are the code, the workflow, and a line of their own in the README",
-      "fingerprint": "0484-0484f89f94e089a0"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/badges.md",
-      "lines": 3,
-      "name": "set up or brought up to date: the skill badges sets the badges up with the user, or brings them up to date",
-      "fingerprint": "cf5c-b983b7b60923433d"
+      "lines": 2,
+      "name": "name the code: which files are the code",
+      "fingerprint": "0484-b4be7e7f7cfa6f8a"
     },
     {
       "file": "plugin/cli/blueprint/guide/badges.md",
       "lines": 1,
-      "name": "the line in the README: which files are the code, the workflow, and a line of their own in the README",
-      "fingerprint": "5103-51031aefd7ace6f7"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/badges.md",
-      "lines": 1,
-      "name": "write the workflow: which files are the code, the workflow, and a line of their own in the README",
+      "name": "set up, or brought up to date: The skill badges sets up the badges with the user, or brings them up to date; write the workflow: the workflow of badge-setup:D001",
       "fingerprint": "f77a-f77ada71440f94ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/badges.md",
+      "lines": 1,
+      "name": "where they go: a line of their own in the README, apart from those of tests and coverage",
+      "fingerprint": "5103-51031aefd7ace6f7"
     },
     {
       "file": "plugin/hooks/release-note.sh",
       "lines": 1,
-      "name": "the note offers it: init and the note of a newer release offer it",
+      "name": "the note: init and the note of a newer release offer it",
       "fingerprint": "25e8-25e865270e57f59b"
     },
     {
       "file": "plugin/skills/badges/SKILL.md",
       "lines": 2,
-      "name": "the skill badges: the skill badges sets the badges up with the user, or brings them up to date",
+      "name": "the skill: The skill badges sets up the badges with the user, or brings them up to date",
       "fingerprint": "fe3c-cb4f57b57d63927b"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "lines": 1,
-      "name": "init offers it: init and the note of a newer release offer it",
+      "name": "init: init and the note of a newer release offer it",
       "fingerprint": "7565-75655b3eae852661"
     }
   ],
@@ -49,7 +43,7 @@
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
       "lines": 4,
-      "name": "test_the_guide_to_badges_names_the_commands_it_runs_on_and_a_table_coverage_takes: which files are the code, the workflow, and a line of their own in the README",
+      "name": "test_the_guide_to_badges_names_the_commands_it_runs_on_and_a_table_coverage_takes: which files are the code; test_the_guide_to_badges_names_the_commands_it_runs_on_and_a_table_coverage_takes: the workflow of badge-setup:D001",
       "fingerprint": "9200-e5176d667816a888"
     },
     {
@@ -61,7 +55,7 @@
     {
       "file": "tests/plugin/skills/badges/test_skill.py",
       "lines": 6,
-      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: the skill badges sets the badges up with the user, or brings them up to date",
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: The skill badges sets up the badges with the user, or brings them up to date",
       "fingerprint": "bd5a-ce535521229ebc7e"
     },
     {
@@ -73,5 +67,23 @@
   ],
   "references": {
     "badge-setup:D001": "34e06d02f2b93c3b"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "It settles with the user which files are the code",
+      "note": "Leave out step 1 (badges.md:17), or \"The user decides.\", and every test stays green: P1 reads only the example table."
+    },
+    {
+      "claim": "It also brings badges that are there up to date",
+      "note": "Leave out \"Run it again at any time: it brings its own file up to date\" (badges.md:31) or \"asks to update or fix them\" (SKILL.md:3): no test reads either."
+    },
+    {
+      "claim": "It puts the badges on a line of their own in the README, apart from those of tests and coverage",
+      "note": "No test reads badges.md:36: say \"on the line that holds badges for tests\" and all stay green."
+    },
+    {
+      "claim": "What that note offers is the skill badges",
+      "note": "Leave out \"on a yes, do what the skill blueprint:badges says\" (release-note.sh:60), or name another skill there: P2 asserts the question and `badge setup`, not the skill, and no other test does."
+    }
+  ]
 }

@@ -5,64 +5,112 @@
     {
       "file": "plugin/cli/blueprint/cli/crash.py",
       "lines": 4,
-      "name": "command_line",
+      "name": "command_line: it holds the command and its flags, with <value> for every other argument",
       "fingerprint": "6bde-20af8bf4e05d8ca3"
     },
     {
       "file": "plugin/cli/blueprint/cli/crash.py",
+      "lines": 4,
+      "name": "raised, the frames: the traceback's files are named from their package",
+      "fingerprint": "52d2-5ae44eea8d583d60"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
       "lines": 7,
-      "name": "raised",
+      "name": "raised: it holds the traceback without the exceptions' messages",
       "fingerprint": "0a44-247afeec93fbbead"
     },
     {
       "file": "plugin/cli/blueprint/cli/crash.py",
       "lines": 5,
-      "name": "release",
+      "name": "release: it holds Blueprint's release",
       "fingerprint": "f89c-9a0a77dc0e3e793a"
     },
     {
       "file": "plugin/cli/blueprint/cli/crash.py",
-      "lines": 21,
-      "name": "save",
-      "fingerprint": "31c7-ef969a0d9068afcb"
+      "lines": 1,
+      "name": "save, the Python and the system: it holds the Python and the system",
+      "fingerprint": "d23e-d23eed218cdb2564"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "lines": 1,
+      "name": "save, the command: it holds the command and its flags, with <value> for every other argument",
+      "fingerprint": "c6ba-c6ba33fca9abceb3"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "lines": 1,
+      "name": "save, the release: it holds Blueprint's release",
+      "fingerprint": "dd3f-dd3f749456265032"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "lines": 14,
+      "name": "save, the report: it holds nothing of the user's project",
+      "fingerprint": "31c7-571e9047d4806cc2"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "lines": 6,
+      "name": "save, the time: the report holds the time",
+      "fingerprint": "779e-fd76691422c0e0cb"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "lines": 1,
+      "name": "save, the traceback: it holds the traceback without the exceptions' messages",
+      "fingerprint": "63cd-63cdb60738cae1b8"
     },
     {
       "file": "plugin/cli/blueprint/cli/crash.py",
       "lines": 4,
-      "name": "short_path",
+      "name": "short_path: the traceback's files are named from their package",
       "fingerprint": "05a4-0cc6367a7b3f1b0c"
     },
     {
       "file": "plugin/cli/blueprint/cli/crash.py",
       "lines": 7,
-      "name": "trace",
+      "name": "trace: it holds the traceback without the exceptions' messages",
       "fingerprint": "1db4-5b476caaf126d4f8"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 22,
+      "name": "test_a_crash_is_an_internal_error_with_the_details_in_a_file: it holds Blueprint's release",
+      "fingerprint": "1284-2caa01b877aef6de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 15,
-      "name": "test_a_crash_is_reported_when_the_release_is_not_known",
+      "name": "test_a_crash_is_reported_when_the_release_is_not_known: it holds Blueprint's release",
       "fingerprint": "f665-a52203d5bd89ec3f"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 2,
-      "name": "test_a_file_outside_the_import_path_is_named_without_its_folder",
+      "name": "test_a_file_outside_the_import_path_is_named_without_its_folder: the traceback's files are named from their package",
       "fingerprint": "761e-22b59d635f560ab7"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 14,
-      "name": "test_the_report_holds_the_failure_and_nothing_of_the_project",
+      "name": "test_the_report_holds_the_failure_and_nothing_of_the_project: it holds the command and its flags, with <value> for every other argument; test_the_report_holds_the_failure_and_nothing_of_the_project: it holds the traceback without the exceptions' messages; test_the_report_holds_the_failure_and_nothing_of_the_project: the traceback's files are named from their package; test_the_report_holds_the_failure_and_nothing_of_the_project: it holds nothing of the user's project",
       "fingerprint": "ee0d-9aa374112d8622fe"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 11,
-      "name": "test_the_report_names_each_chained_exception_once_the_first_one_first",
+      "name": "test_the_report_names_each_chained_exception_once_the_first_one_first: it holds the traceback without the exceptions' messages",
       "fingerprint": "105e-615402dc0c3b12b5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 13,
+      "name": "test_the_report_says_when_on_what_and_where_it_crashed: the report holds the time; test_the_report_says_when_on_what_and_where_it_crashed: it holds the Python and the system; test_the_report_says_when_on_what_and_where_it_crashed: it holds the traceback without the exceptions' messages",
+      "fingerprint": "2f91-776f5cdf0d92dcd0"
     }
   ],
   "references": {}

@@ -5,33 +5,57 @@
     {
       "file": "plugin/bin/blueprint",
       "lines": 4,
-      "name": "a release with no entry point",
+      "name": "pinned: the run through uvx: A release with no entry point is refused, never run; pinned: the run through uvx: Run as a package it has no manifest beside it, so the launcher names the release in BLUEPRINT_VERSION",
+      "fingerprint": "a600-50dc7ef9aec04389"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 4,
+      "name": "the refusal: A release with no entry point is refused, never run",
       "fingerprint": "2c26-3d5c004ed3caf1ff"
     },
     {
       "file": "plugin/cli/blueprint/status/release.py",
       "lines": 18,
-      "name": "version",
+      "name": "version: Run as a package it has no manifest beside it, so the launcher names the release in BLUEPRINT_VERSION",
       "fingerprint": "0fc9-f560ad052dfd97ee"
     },
     {
       "file": "plugin/cli/pyproject.toml",
-      "lines": 13,
-      "name": "the package and its entry point",
-      "fingerprint": "4eab-6793aed774a143b0"
+      "lines": 6,
+      "name": "the entry point and the build backend: plugin/cli builds with uv_build into a package with a blueprint entry point",
+      "fingerprint": "4eab-c816c6230d2dd337"
+    },
+    {
+      "file": "plugin/cli/pyproject.toml",
+      "lines": 3,
+      "name": "where the package is: plugin/cli builds with uv_build into a package with a blueprint entry point",
+      "fingerprint": "46b4-1c4a2f64e91a3d6b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_pin_to_another_release_runs_that_release: Run as a package it has no manifest beside it, so the launcher names the release in BLUEPRINT_VERSION; test_a_pin_to_another_release_runs_that_release: plugin/cli builds with uv_build into a package with a blueprint entry point",
+      "fingerprint": "abe0-7f8b99e6fe9c97f9"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 13,
-      "name": "test_a_pinned_release_that_is_not_a_package_is_refused_and_does_not_call_itself",
+      "name": "test_a_pinned_release_that_is_not_a_package_is_refused_and_does_not_call_itself: A release with no entry point is refused, never run",
       "fingerprint": "4c1a-27590c97bf319dcc"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_the_text_of_a_skill_is_the_pinned_releases: plugin/cli builds with uv_build into a package with a blueprint entry point",
+      "fingerprint": "0f03-e6360f9d9f583958"
     },
     {
       "file": "tests/plugin/cli/blueprint/status/test_release.py",
       "lines": 8,
-      "name": "test_a_release_run_as_a_package_takes_its_version_from_the_launcher",
+      "name": "test_a_release_run_as_a_package_takes_its_version_from_the_launcher: Run as a package it has no manifest beside it, so the launcher names the release in BLUEPRINT_VERSION",
       "fingerprint": "7731-30b09f9a6063b99a"
     }
   ],

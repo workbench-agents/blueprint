@@ -1,84 +1,198 @@
 {
   "state": "implemented",
-  "wording": "08ae343e85d0632a",
+  "wording": "d6200d39d0627698",
   "anchors": [
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 4,
+      "name": "a pinned release that gives no reply: Every call gets one JSON reply",
+      "fingerprint": "def7-4f18451e3d91ef38"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 5,
+      "name": "refuse: Every call gets one JSON reply",
+      "fingerprint": "9a0a-0bb8e233cedfe849"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 6,
+      "name": "the bundled CLI that gives no reply: Every call gets one JSON reply",
+      "fingerprint": "4b6e-4c9a6b9369a192a6"
+    },
     {
       "file": "plugin/cli/blueprint/cli/index.py",
       "lines": 4,
-      "name": "the index of commands: every call but one for help is a noun and a verb",
+      "name": "the index of commands: Every call but one for help is blueprint <noun> <verb>",
       "fingerprint": "eb1a-5a32f81044b86b76"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 3,
-      "name": "command_of: every call but one for help is a noun and a verb",
+      "name": "command_of: Every call but one for help is blueprint <noun> <verb>",
       "fingerprint": "d8f7-7cb78e1b36682056"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 2,
-      "name": "dispatch answers a call for help first: every call but one for help is a noun and a verb",
+      "name": "dispatch answers a call for help first: Every call but one for help is blueprint <noun> <verb>",
       "fingerprint": "6c39-959e3d6eaa7443a8"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 15,
-      "name": "main: every call gets one JSON reply",
+      "name": "main: Every call gets one JSON reply",
       "fingerprint": "a158-2f8213940efc8836"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/command.py",
+      "lines": 3,
+      "name": "spelling: Every call but one for help is blueprint <noun> <verb>",
+      "fingerprint": "f3d0-9446984d11b717bc"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
       "lines": 15,
-      "name": "to_json: every call gets one JSON reply",
+      "name": "to_json: Every call gets one JSON reply",
       "fingerprint": "c267-130377d729fa7f42"
     },
     {
       "file": "plugin/cli/blueprint/shared/stdin.py",
       "lines": 24,
-      "name": "read_input: what a command takes beyond its flags goes in as JSON",
+      "name": "read_input: What a command takes beyond its arguments goes in as JSON",
       "fingerprint": "1ddf-f728e72d9b7f5db2"
+    },
+    {
+      "file": "plugin/lib/common.sh",
+      "lines": 1,
+      "name": "json: Every call gets one JSON reply",
+      "fingerprint": "7105-71059a935c2958a8"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_control_character_in_a_path_keeps_the_refusal_json: Every call gets one JSON reply",
+      "fingerprint": "c9c9-19f199e54d897512"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_pin_to_another_release_runs_that_release: Every call gets one JSON reply",
+      "fingerprint": "abe0-7f8b99e6fe9c97f9"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 8,
+      "name": "test_a_pinned_release_that_gives_no_reply_is_answered_for: Every call gets one JSON reply",
+      "fingerprint": "8fbe-e19e76ce83d87fae"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_a_refusal_exits_with_1: Every call gets one JSON reply",
+      "fingerprint": "8afd-678abd8b9edc10b1"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_tab_in_a_path_keeps_the_refusal_json: Every call gets one JSON reply",
+      "fingerprint": "84c6-08192d8343c8997f"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 6,
-      "name": "test_standard_input_reaches_the_command: what a command takes beyond its flags goes in as JSON",
+      "name": "test_standard_input_reaches_the_command: What a command takes beyond its arguments goes in as JSON",
       "fingerprint": "0a28-4272a2fea479fab3"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 11,
+      "name": "test_when_the_cli_gives_no_reply_the_launcher_answers: Every call gets one JSON reply",
+      "fingerprint": "5ba0-a91f4f95f9aea4c8"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_without_uv_the_reply_is_an_environment_error: Every call gets one JSON reply",
+      "fingerprint": "ebf2-eecae580847a377d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 22,
+      "name": "test_a_crash_is_an_internal_error_with_the_details_in_a_file: Every call gets one JSON reply",
+      "fingerprint": "1284-2caa01b877aef6de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 11,
+      "name": "test_a_crash_still_answers_when_the_details_cannot_be_saved: Every call gets one JSON reply",
+      "fingerprint": "449a-4778b1b6f521d251"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_index.py",
       "lines": 2,
-      "name": "test_every_command_is_a_noun_and_a_verb: every call but one for help is a noun and a verb",
+      "name": "test_every_command_is_a_noun_and_a_verb: Every call but one for help is blueprint <noun> <verb>",
       "fingerprint": "bf37-04755f55a0091143"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 10,
+      "name": "test_fields_that_cannot_be_written_as_json_are_an_internal_error: Every call gets one JSON reply",
+      "fingerprint": "030d-edad478fa4d4e9c5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 4,
+      "name": "test_help_after_a_noun_lists_its_commands: Every call but one for help is blueprint <noun> <verb>",
+      "fingerprint": "e9a4-7b5bffa6cb4a8fee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 7,
-      "name": "test_help_and_no_command_list_every_command: every call but one for help is a noun and a verb",
+      "name": "test_help_and_no_command_list_every_command: Every call but one for help is blueprint <noun> <verb>",
       "fingerprint": "e0e7-1786e29ccde5cbb6"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 20,
-      "name": "test_unknown_command_says_what_can_be_run: every call but one for help is a noun and a verb; test_unknown_command_says_what_can_be_run: every call gets one JSON reply",
+      "name": "test_unknown_command_says_what_can_be_run: Every call but one for help is blueprint <noun> <verb>",
       "fingerprint": "af34-c56c0505fa44b4a3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_command.py",
+      "lines": 3,
+      "name": "test_a_command_is_spelled_with_the_program_its_noun_and_its_verb: Every call but one for help is blueprint <noun> <verb>",
+      "fingerprint": "a47e-50013ef6c18455b8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
+      "lines": 13,
+      "name": "test_a_reply_that_would_not_be_strict_json_is_an_internal_error: Every call gets one JSON reply",
+      "fingerprint": "7a14-b4b3409a533dcecd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
+      "lines": 10,
+      "name": "test_every_refusal_code_uses_the_failure_envelope: Every call gets one JSON reply",
+      "fingerprint": "3aa1-eb17521e544fdfb0"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "lines": 7,
-      "name": "test_status_is_the_first_name_of_every_reply: every call gets one JSON reply",
+      "name": "test_status_is_the_first_name_of_every_reply: Every call gets one JSON reply",
       "fingerprint": "e4db-63223045788da4c2"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_stdin.py",
       "lines": 6,
-      "name": "test_input_that_is_not_json_is_refused: what a command takes beyond its flags goes in as JSON",
+      "name": "test_input_that_is_not_json_is_refused: What a command takes beyond its arguments goes in as JSON",
       "fingerprint": "8571-737c08b68fe74086"
     }
   ],
   "references": {
     "commands:D008": "28b4e63ddfcfe469",
-    "commands:D018": "69272f058411fd54"
+    "commands:D018": "2e1dbf399cfbd3fc"
   }
 }

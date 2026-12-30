@@ -1,59 +1,78 @@
 {
   "state": "implemented",
-  "wording": "bc703e16c5e44a28",
+  "wording": "cb0e6c786e1f2a3f",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 1,
-      "name": "unit link writes a faulty or missing file anew",
+      "name": "prepared: only a sound file is kept from: unit link writes it anew from the anchors and proofs it is given",
       "fingerprint": "db3f-db3f1cfdb2b0a44b"
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 8,
-      "name": "unit link writes a faulty or missing file anew",
+      "name": "write: unit link writes it anew from the anchors and proofs it is given",
       "fingerprint": "fe43-3226872550f7033b"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
       "lines": 7,
-      "name": "with no code yet no command writes it, and the fix says so",
+      "name": "link_fix: With no code yet a unit needs no file: the fix says so, and has the user remove it",
       "fingerprint": "6615-cf06fcbb4cfa7973"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 9,
-      "name": "a damaged links file is reported",
+      "name": "damaged_links: A links file that does not fit its model is reported",
       "fingerprint": "9d43-d8713f79ee695c2e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 9,
+      "name": "links_issues: each links file of a unit: A links file that does not fit its model is reported",
+      "fingerprint": "3b6b-14a66c2b152138e5"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 5,
-      "name": "A unit with no code yet needs no file",
-      "fingerprint": "908a-ea1c2088ce4652fc"
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 18,
+      "name": "test_a_links_file_that_does_not_fit_its_model_is_an_issue: A links file that does not fit its model is reported",
+      "fingerprint": "af34-bbbcdc4aeed3395b"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 43,
-      "name": "From the anchors and proofs it is given",
-      "fingerprint": "3e3f-521dd846e82690fd"
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 15,
+      "name": "test_every_fault_in_the_links_folder_is_an_issue_that_names_its_file: A links file that does not fit its model is reported",
+      "fingerprint": "30e7-70fa5ef95a815773"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 7,
-      "name": "a damaged links file is reported; with no code yet the user removes it",
+      "name": "test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_its_fix: With no code yet a unit needs no file: the fix says so, and has the user remove it; test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_its_fix: A links file that does not fit its model is reported",
       "fingerprint": "79a1-3fc0254fa0cc5c51"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 43,
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: unit link writes it anew from the anchors and proofs it is given",
+      "fingerprint": "3e3f-521dd846e82690fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 8,
-      "name": "unit link writes a damaged or missing file anew",
+      "name": "test_link_writes_a_links_file_that_is_missing_or_damaged_while_another_unit_is_damaged: unit link writes it anew from the anchors and proofs it is given",
       "fingerprint": "0291-2e2771056d7b78c0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 5,
+      "name": "test_the_fix_of_a_damaged_links_file_says_that_a_unit_with_no_code_yet_needs_none: With no code yet a unit needs no file: the fix says so, and has the user remove it",
+      "fingerprint": "908a-ea1c2088ce4652fc"
     }
   ],
   "references": {
-    "links:C001": "a220555253f423f3"
+    "links:C001": "1539098a6f9f4cd2",
+    "record-validate:D024": "d48bf885f7a51638"
   }
 }

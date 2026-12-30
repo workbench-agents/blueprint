@@ -47,3 +47,9 @@ def test_a_file_that_cannot_be_used_is_refused_and_named(repo, cli, tmp_path, co
     code, reply = cli("verify", "judge", "--from", str(file))
     assert (code, reply["error"]) == (1, "invalid_input")
     assert f"{file} {problem}" in reply["message"]
+
+
+def test_a_folder_given_as_the_file_is_invalid_input(repo, cli, tmp_path):
+    code, reply = cli("verify", "judge", "--from", str(tmp_path))
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert f"{tmp_path} cannot be read" in reply["message"]

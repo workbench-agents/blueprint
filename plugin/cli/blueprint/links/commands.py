@@ -3,6 +3,7 @@ from pathlib import Path
 from blueprint.links import history
 from blueprint.links.code import located
 from blueprint.links.impact import level
+from blueprint.links.model import from_the_root
 from blueprint.links.report import Report, links_path, report
 from blueprint.links.stale import PlaceState, Traced
 from blueprint.record import state as states
@@ -74,6 +75,7 @@ def where_it_was(root: Path, baseline: str | None, found: Traced) -> dict[str, o
     # the file did not hold them there either, as after a squash merge.
     if found.now is not None:
         return {}
+    history.check_full_history(root)  # fewer lines than are looked for elsewhere were not checked for it yet
     held = None if baseline is None else history.lines_at(root, baseline, found.place.file)
     was = located(held, found.place, found.place.file)
     return {"was": None if was is None else {"start": was.start, "end": was.end}}
@@ -107,13 +109,14 @@ def show(args: list[str]) -> dict[str, object]:
 
 def checked_path(file: str) -> str:
     # As a links file writes it (links:D015): the file named any other way would be taken for one with no units.
-    if any(part in {"", ".", ".."} for part in file.split("/")):
+    try:
+        return from_the_root(file)
+    except ValueError as error:
         raise RefusalError(
             ErrorCode.INVALID_INPUT,
             f"{file!r} is not a path from the repository root.",
             "Name the file by its path from the repository root, with /, as in src/login.py.",
-        )
-    return file
+        ) from error
 
 
 COMMANDS = [

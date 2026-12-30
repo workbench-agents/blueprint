@@ -1,61 +1,67 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "c71cd4ed98a57c46",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/linking.py",
-      "lines": 6,
-      "name": "the wording is kept",
-      "fingerprint": "e2a9-a5948b23e37159ce"
+      "lines": 1,
+      "name": "the wording is kept as a fingerprint of title and statement, D017's hash with no mark",
+      "fingerprint": "8331-83311f557af7a519"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 1,
+      "name": "a unit that cites others than when it was linked counts as reworded",
+      "fingerprint": "d93b-d93b700829ff0122"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 2,
-      "name": "compared with the wording kept",
+      "name": "a unit that cites others than when it was linked counts as reworded",
       "fingerprint": "85a0-3939160540f607bd"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "lines": 5,
-      "name": "wording",
-      "fingerprint": "f3d0-47671e2201e019ae"
+      "lines": 4,
+      "name": "the wording is kept as a fingerprint of title and statement, D017's hash with no mark; a changed why or another place in the outline does not change it",
+      "fingerprint": "99ec-3a0764096cb90468"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 5,
-      "name": "Citing another unit makes it stale",
-      "fingerprint": "ba2b-406ff6c48c243079"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 9,
-      "name": "a unit that cites others counts as reworded",
-      "fingerprint": "5c25-17c63230cd601f12"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 7,
-      "name": "another place in the outline does not change it",
-      "fingerprint": "38f7-24e231024925135d"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 4,
-      "name": "test_a_new_why_or_another_place_in_the_outline_leaves_the_unit_intact",
+      "name": "test_a_new_why_or_another_place_in_the_outline_leaves_the_unit_intact: a changed why or another place in the outline does not change it",
       "fingerprint": "cf0c-a0ab18a900abe992"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 8,
-      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time",
+      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: the wording is kept as a fingerprint of title and statement, D017's hash with no mark",
       "fingerprint": "0c1e-4d8113df1eb8d209"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 7,
+      "name": "test_a_unit_moved_to_a_section_or_under_another_unit_stays_intact: a changed why or another place in the outline does not change it",
+      "fingerprint": "38f7-24e231024925135d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "test_a_why_that_cites_another_unit_than_before_makes_its_unit_stale: a unit that cites others than when it was linked counts as reworded",
+      "fingerprint": "5c25-17c63230cd601f12"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "test_a_why_that_cites_one_unit_in_place_of_another_makes_its_unit_stale: a unit that cites others than when it was linked counts as reworded",
+      "fingerprint": "ba2b-406ff6c48c243079"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
-      "name": "the fingerprint of the wording is kept",
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: the wording is kept as a fingerprint of title and statement, D017's hash with no mark",
       "fingerprint": "3e3f-521dd846e82690fd"
     }
   ],

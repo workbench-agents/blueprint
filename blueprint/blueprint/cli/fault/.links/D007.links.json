@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "f5b049a78e620996",
   "anchors": [
     {
@@ -96,6 +96,6 @@
     }
   ],
   "references": {
-    "links:C001": "a220555253f423f3"
+    "links:C001": "1539098a6f9f4cd2"
   }
 }

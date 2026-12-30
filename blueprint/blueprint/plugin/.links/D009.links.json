@@ -1,50 +1,200 @@
 {
   "state": "implemented",
-  "wording": "46357f6f448064d3",
+  "wording": "f8d35c5e25a6fbaf",
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "lines": 11,
-      "name": "the release note's hook: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
-      "fingerprint": "495b-d287d1ee8f16e678"
+      "lines": 5,
+      "name": "the hook: Each session start runs it",
+      "fingerprint": "6fc1-a6558faa71c04bc1"
     },
     {
       "file": "plugin/hooks/release-note.sh",
-      "lines": 63,
-      "name": "release-note.sh: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
-      "fingerprint": "a807-9de23921f72b2396"
+      "lines": 5,
+      "name": "an ask that failed counts too: git ls-remote asks at most once a day; the answer kept: Its last answer is cached",
+      "fingerprint": "f104-a25898ea50494046"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 1,
+      "name": "behind: It is silent when current",
+      "fingerprint": "ce34-ce341c879ba2e3c7"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 3,
+      "name": "behind: the line: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "ce34-568c4fd164bf3ebd"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 2,
+      "name": "no answer: It is silent with no answer cached, as offline or with no writable cache",
+      "fingerprint": "dd3e-ec43dab9a129d593"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 1,
+      "name": "no pin: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "2268-226889ddf760b6b1"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 2,
+      "name": "once a day: git ls-remote asks at most once a day; no writable cache: never asked: It is silent with no answer cached, as offline or with no writable cache",
+      "fingerprint": "cb89-0c4294f3b68baa45"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 5,
+      "name": "tell: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "b02f-90ad3c6f16eb51fa"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 1,
+      "name": "the answer read: Its last answer is cached",
+      "fingerprint": "dd3e-dd3ed647116e23d7"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 9,
+      "name": "the ask and its timer: It asks within 5 s",
+      "fingerprint": "8de8-4d0a9d054e548346"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 2,
+      "name": "the newest tag: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "d75b-4435e398297d5bfb"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 3,
+      "name": "the pin: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "1e84-8f306067b304a6e7"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 9,
+      "name": "the steps: Claude gets the steps to move it in a PR of its own, never unasked",
+      "fingerprint": "51a8-d0b535a6761c180d"
     },
     {
       "file": "plugin/lib/common.sh",
-      "lines": 10,
-      "name": "the repository's root: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
-      "fingerprint": "b01c-bcd4e08f6f061c83"
+      "lines": 8,
+      "name": "repo_root: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "9d03-53698e73faf7167d"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "lines": 6,
+      "name": "cache_dir: Its last answer is cached",
+      "fingerprint": "60cc-f696540b2f95c06d"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "lines": 1,
+      "name": "older: In a repository pinned behind the newest blueprint--v* tag, the user sees one line; older: It is silent when current",
+      "fingerprint": "79ad-79ad1f4eee37ea4c"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "lines": 4,
+      "name": "test_each_other_registered_hook_runs_from_the_plugin_root: Each session start runs it",
+      "fingerprint": "3f32-58a55c444000a5cc"
+    },
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "lines": 5,
+      "name": "test_the_release_note_runs_when_a_session_starts_but_not_after_a_compaction: Each session start runs it",
+      "fingerprint": "1b65-fbdde68fa9e6e8fa"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 8,
+      "name": "test_a_cache_that_cannot_be_written_is_never_asked_from: It is silent with no answer cached, as offline or with no writable cache",
+      "fingerprint": "12dd-bb8ef2a8c9d54dbb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 7,
+      "name": "test_a_failed_ask_keeps_the_version_known_before_it: git ls-remote asks at most once a day; test_a_failed_ask_keeps_the_version_known_before_it: Its last answer is cached",
+      "fingerprint": "02a0-244e491dc5f937c8"
+    },
+    {
       "file": "tests/plugin/hooks/test_release_note.py",
       "lines": 5,
-      "name": "test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
+      "name": "test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only: It asks within 5 s",
       "fingerprint": "fc3f-2e33fe7cab2a0700"
     },
     {
       "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 5,
+      "name": "test_a_newer_major_or_patch_release_is_told: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "556e-208a5cac6c4d3c84"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 5,
+      "name": "test_a_pin_file_that_names_no_release_is_not_asked_about: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "15f1-25053ff0f6a18816"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
       "lines": 3,
-      "name": "test_a_repo_at_or_ahead_of_the_newest_release_is_not_told: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
+      "name": "test_a_repo_at_or_ahead_of_the_newest_release_is_not_told: It is silent when current",
       "fingerprint": "7e2b-43eab5ea5ce8b007"
     },
     {
       "file": "tests/plugin/hooks/test_release_note.py",
-      "lines": 13,
-      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
-      "fingerprint": "b18c-cff48d6060cd37c9"
+      "lines": 15,
+      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: In a repository pinned behind the newest blueprint--v* tag, the user sees one line; test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: Claude gets the steps to move it in a PR of its own, never unasked",
+      "fingerprint": "b18c-b4c54e2f852dbc46"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 7,
+      "name": "test_an_answer_some_hours_old_is_not_asked_for_again: git ls-remote asks at most once a day",
+      "fingerprint": "36be-2d5dcefb455cb2e1"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 9,
+      "name": "test_an_old_answer_that_cannot_be_written_is_told_and_not_asked_for_again: git ls-remote asks at most once a day",
+      "fingerprint": "d5bc-27fd69afa6507617"
     },
     {
       "file": "tests/plugin/hooks/test_release_note.py",
       "lines": 4,
-      "name": "test_the_newest_release_is_asked_at_most_once_a_day: behind the newest tag, one line for the user and the steps for Claude; asked at most once a day, within 5 s, silent otherwise",
+      "name": "test_offline_it_says_nothing_and_asks_again_only_the_next_day: git ls-remote asks at most once a day; test_offline_it_says_nothing_and_asks_again_only_the_next_day: It is silent with no answer cached, as offline or with no writable cache",
+      "fingerprint": "57d0-fff0c0e4cd557255"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 3,
+      "name": "test_outside_a_pinned_repo_nothing_is_asked_or_said: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "2749-fd4fb580dd97a372"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 4,
+      "name": "test_the_cache_follows_an_absolute_cache_home: Its last answer is cached",
+      "fingerprint": "e8ae-04d39d0c52773720"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 4,
+      "name": "test_the_newest_release_is_asked_at_most_once_a_day: git ls-remote asks at most once a day; test_the_newest_release_is_asked_at_most_once_a_day: Its last answer is cached",
       "fingerprint": "af79-037976b42a731f47"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 6,
+      "name": "test_the_pin_is_blueprints_own_among_the_other_tools_sections: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "678f-25f6808a9c532bca"
     }
   ],
   "references": {}

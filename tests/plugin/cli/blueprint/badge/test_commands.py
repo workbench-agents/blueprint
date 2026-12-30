@@ -262,10 +262,10 @@ def test_any_address_of_a_repository_on_github_is_read(hosted, cli, url):
 
 
 def test_a_name_with_dots_dashes_and_slashes_is_read_whole(hosted, cli):
-    git(hosted, "remote", "set-url", "origin", "github.com:acme-co/bill.ing/")
+    git(hosted, "remote", "set-url", "origin", "github.com:acme-co/bill-i.ng/")
     git(hosted, "update-ref", "refs/remotes/origin/release/1.0-x", "HEAD")
     git(hosted, "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/release/1.0-x")
-    assert setup(cli)["readme"] == [UNITS_LINE.replace("acme/billing", "acme-co/bill.ing")]
+    assert setup(cli)["readme"] == [UNITS_LINE.replace("acme/billing", "acme-co/bill-i.ng")]
     assert "branches: ['release/1.0-x']" in (hosted / WORKFLOW).read_text()
 
 

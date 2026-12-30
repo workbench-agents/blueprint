@@ -1,7 +1,7 @@
 {
   "id": "D011",
   "title": "An error lists every failing field at once",
-  "statement": "When what was sent does not fit, the error lists every failing field at once, each with the limit and the actual count.",
+  "statement": "When what was sent does not fit its schema, the error lists every failing field at once, each with what it has to be: a limit of length with the actual count, a short name with its pattern.",
   "why": "One reply then tells the model everything it has to fix, which keeps the session context small.",
   "topic": "conventions"
 }

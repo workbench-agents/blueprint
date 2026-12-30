@@ -3,18 +3,84 @@
   "wording": "6f837cd07961200a",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "lines": 28,
+      "name": "record remove: record remove and unit remove check everything first",
+      "fingerprint": "656f-63f33a8b75bbe312"
+    },
+    {
       "file": "plugin/cli/blueprint/shared/repo.py",
       "lines": 16,
-      "name": "discard",
+      "name": "discard: then they delete the files one after the other; discard: when a delete fails, the command fails, and its hint gives the git restore that brings back what is gone",
       "fingerprint": "c687-783b39573c60fe0a"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 36,
+      "name": "unit remove: record remove and unit remove check everything first",
+      "fingerprint": "c0fe-42ada7b79bc3040e"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 14,
+      "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: then they delete the files one after the other",
+      "fingerprint": "38c5-694558318a0f414d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 18,
+      "name": "test_remove_refuses_a_record_another_record_refers_to: record remove and unit remove check everything first",
+      "fingerprint": "cf97-d2d6972ce8028e4c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 13,
+      "name": "test_remove_refuses_a_record_that_holds_another: record remove and unit remove check everything first",
+      "fingerprint": "0824-faa87f67809fb309"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 12,
+      "name": "test_remove_refuses_a_record_with_files_git_does_not_hold: record remove and unit remove check everything first",
+      "fingerprint": "ecc5-b9e31342fb367f97"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 14,
+      "name": "test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it: record remove and unit remove check everything first",
+      "fingerprint": "0d9a-6bccd25580222f7e"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
       "lines": 13,
-      "name": "git holds every file before one is deleted",
+      "name": "test_a_delete_that_fails_says_how_the_files_already_gone_come_back: then they delete the files one after the other; test_a_delete_that_fails_says_how_the_files_already_gone_come_back: when a delete fails, the command fails, and its hint gives the git restore that brings back what is gone",
       "fingerprint": "57f1-2f5ae7e8ee02bff0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 6,
+      "name": "test_one_missing_unit_removes_none: record remove and unit remove check everything first",
+      "fingerprint": "9a4e-7d04236207021d89"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 17,
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: then they delete the files one after the other",
+      "fingerprint": "2616-f54511bfccbb588e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 11,
+      "name": "test_remove_refuses_a_unit_another_belongs_to_unless_both_go: record remove and unit remove check everything first",
+      "fingerprint": "3fee-303ffc7a19dfe939"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 13,
+      "name": "test_remove_refuses_units_git_does_not_hold: record remove and unit remove check everything first",
+      "fingerprint": "ecc5-a80318c4d658f02b"
     }
   ],
   "references": {

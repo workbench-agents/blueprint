@@ -3,25 +3,65 @@
   "wording": "262240844834b9b1",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/cli/index.py",
+      "lines": 4,
+      "name": "COMMANDS: a command is blueprint, a noun and a verb; COMMANDS: no two verbs mean nearly the same",
+      "fingerprint": "eb1a-5a32f81044b86b76"
+    },
+    {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 3,
-      "name": "command_of: a command is a noun and a verb, matched exactly, with no abbreviation and no default subcommand",
+      "name": "command_of: it is matched exactly, with no abbreviation; command_of: there is no default subcommand",
       "fingerprint": "d8f7-7cb78e1b36682056"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 8,
-      "name": "dispatch refuses any other: a command is a noun and a verb, matched exactly, with no abbreviation and no default subcommand",
+      "name": "dispatch, an unknown command: it is matched exactly, with no abbreviation; dispatch, an unknown command: there is no default subcommand",
       "fingerprint": "bba8-5f5ffd717a41879c"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/command.py",
+      "lines": 10,
+      "name": "Command: a command is blueprint, a noun and a verb",
+      "fingerprint": "f69a-deb0164e144d3034"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/cli/test_index.py",
+      "lines": 2,
+      "name": "test_every_command_is_a_noun_and_a_verb: a command is blueprint, a noun and a verb",
+      "fingerprint": "bf37-04755f55a0091143"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_index.py",
+      "lines": 4,
+      "name": "test_only_the_stale_check_has_the_word_check_in_its_name: no two verbs mean nearly the same",
+      "fingerprint": "bb06-1e0b4eaebb7f6123"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 20,
-      "name": "test_unknown_command_says_what_can_be_run: a command is a noun and a verb, matched exactly, with no abbreviation and no default subcommand",
+      "name": "test_unknown_command_says_what_can_be_run: it is matched exactly, with no abbreviation; test_unknown_command_says_what_can_be_run: there is no default subcommand",
       "fingerprint": "af34-c56c0505fa44b4a3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_command.py",
+      "lines": 3,
+      "name": "test_a_command_is_spelled_with_the_program_its_noun_and_its_verb: a command is blueprint, a noun and a verb",
+      "fingerprint": "a47e-50013ef6c18455b8"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "No abbreviation of the verb",
+      "note": "command_of (cli/main.py:17) taking a verb that starts with argv[1] makes `record sho` run, and every test stays green: P3 has `rec show` for the noun, but for the verb only `nope` and `show auth`, which begin no verb. No other test sends a shortened verb. A case [\"record\", \"sho\"] in P3 would prove it."
+    },
+    {
+      "claim": "No two verbs mean nearly the same",
+      "note": "P2 watches one word. A `record update` beside `unit revise`, or a `record delete` beside `record remove`, with its usage, leaves every test green: no test holds the list of verbs."
+    }
+  ]
 }

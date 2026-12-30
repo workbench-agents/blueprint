@@ -1,19 +1,31 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "24538527a151aa86",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/commands.py",
+      "lines": 1,
+      "name": "SHOW: no name is refused as invalid_input, and the hint lists the guides",
+      "fingerprint": "2d14-2d14a1641b1d32ae"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/commands.py",
       "lines": 4,
-      "name": "refused, with the guides there are",
+      "name": "show: a name that is no guide is refused as invalid_input, and the hint lists the guides",
       "fingerprint": "1270-cb134a04ab049f15"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "lines": 2,
+      "name": "parse: no name is refused as invalid_input, and the hint lists the guides",
+      "fingerprint": "af5e-ecdcd38b861a77ba"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
       "lines": 5,
-      "name": "test_a_name_that_is_no_guide_is_refused",
+      "name": "test_a_name_that_is_no_guide_is_refused: a name that is no guide is refused as invalid_input, and the hint lists the guides; test_a_name_that_is_no_guide_is_refused: no name is refused as invalid_input, and the hint lists the guides",
       "fingerprint": "12cb-6079c6fee094299d"
     }
   ],

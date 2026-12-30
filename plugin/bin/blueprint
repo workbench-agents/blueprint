@@ -71,12 +71,13 @@ if [ -n "$pin" ] && [ "$pin" != "$own" ]; then
   esac
   # A release with no blueprint entry point, from before Blueprint was a package, makes uvx run the blueprint on the
   # PATH, this launcher, which would call uvx again without end: BLUEPRINT_PINNED marks the run, and the check at the
-  # top refuses it. --default-index: as for the bundled CLI below, an index the user set elsewhere must not be used.
+  # top refuses it. No index the user set elsewhere may be used: --default-index replaces a default one, as for the
+  # bundled CLI below, and --index puts PyPI before any other (UV_INDEX, uv.toml), where uv finds every package first.
   # Offline first: uv rechecks the index every few minutes, and a release fetched once needs no network; online only
   # when it is not in uv's cache yet. The CLI always prints its reply, so no output means it never started.
   pinned() {
     BLUEPRINT_VERSION=$pin BLUEPRINT_PINNED=$pin uvx --quiet --default-index https://pypi.org/simple \
-      --from "git+$SOURCE_URL@$ref#subdirectory=plugin/cli" blueprint "$@"
+      --index https://pypi.org/simple --from "git+$SOURCE_URL@$ref#subdirectory=plugin/cli" blueprint "$@"
   }
   reply=$(UV_OFFLINE=1 pinned "$@" 2>/dev/null)
   status=$?

@@ -1,7 +1,7 @@
 {
   "id": "D001",
   "title": "The command line is how a skill or an agent calls the CLI",
-  "statement": "Every call but one for help ([[D018]]) is `blueprint <noun> <verb>`, and every call gets one JSON reply; what a command takes beyond its flags goes in as JSON ([[D008]]). This record holds what every command shares, and a command's own decisions are in its record.",
+  "statement": "Every call but one for help ([[D018]]) is `blueprint <noun> <verb>`, and every call gets one JSON reply; what a command takes beyond its arguments goes in as JSON ([[D008]]). This record holds what every command shares, and a command's own decisions are in its record.",
   "why": "One way of calling keeps every command predictable to an agent that has to guess a spelling.",
   "topic": "purpose"
 }

@@ -1,61 +1,73 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "5cf1d81644146873",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
-      "name": "REMOVE: record remove takes one positional argument, the record's short name; REMOVE: It takes no flag",
+      "name": "REMOVE: it takes one positional argument, the record's short name; REMOVE: it takes no flag",
       "fingerprint": "a881-a8815c6e0b6217ea"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 7,
+      "name": "remove: it takes no standard input",
+      "fingerprint": "ddbd-a18c335feec3dc08"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 2,
-      "name": "remove: the short name: record remove takes one positional argument, the record's short name",
+      "name": "remove: it takes one positional argument, the record's short name",
       "fingerprint": "b91c-0add581fe8617bb6"
     },
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "lines": 2,
-      "name": "remove: the record is found first: A short name no record holds is not_found, so a repeat removes nothing",
-      "fingerprint": "0674-9bc269fc06b1cc9c"
+      "lines": 1,
+      "name": "remove: a short name no record holds is not_found, so a repeat removes nothing",
+      "fingerprint": "5e6a-5e6ab444399cc320"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
-      "lines": 10,
-      "name": "find: A short name no record holds is not_found, so a repeat removes nothing",
-      "fingerprint": "fbca-19541f1f6e10eb4f"
+      "lines": 8,
+      "name": "find: a short name no record holds is not_found, so a repeat removes nothing",
+      "fingerprint": "f424-8a698c0a38d14f88"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 6,
-      "name": "test_every_command_refuses_an_unknown_flag: It takes no flag",
+      "name": "test_every_command_refuses_an_unknown_flag: it takes no flag",
       "fingerprint": "f307-aab9896b49956bed"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 10,
-      "name": "test_every_flag_a_command_takes_is_in_its_usage: It takes no flag",
+      "name": "test_every_flag_a_command_takes_is_in_its_usage: it takes no flag",
       "fingerprint": "9177-70a9694adf142bfb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 4,
+      "name": "test_help_after_arguments_gives_the_usage_too: it takes no flag",
+      "fingerprint": "75a2-c0147495e262ee70"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 14,
-      "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: record remove takes one positional argument, the record's short name; test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: A short name no record holds is not_found, so a repeat removes nothing",
+      "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: it takes one positional argument, the record's short name; test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: a short name no record holds is not_found, so a repeat removes nothing",
       "fingerprint": "38c5-694558318a0f414d"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 4,
-      "name": "test_remove_reads_no_standard_input: It takes no standard input",
+      "name": "test_remove_reads_no_standard_input: it takes no standard input",
       "fingerprint": "7804-67e7c921db8886a6"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_remove_takes_one_record_and_nothing_else: record remove takes one positional argument, the record's short name",
+      "name": "test_remove_takes_one_record_and_nothing_else: it takes one positional argument, the record's short name",
       "fingerprint": "8450-3e48dd6b76922a94"
     }
   ],

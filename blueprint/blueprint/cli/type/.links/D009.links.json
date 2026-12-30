@@ -1,20 +1,50 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "d6dee97d89d14bc1",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 5,
+      "name": "OUTPUT: output is what it returns and the files it writes or changes, without their format",
+      "fingerprint": "e41e-b52f5a7e58e3bd88"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 1,
+      "name": "REQUIRED_SECTIONS: the sections a record is held to: the type requires purpose, and interface with input, output and failure",
+      "fingerprint": "63c9-63c92fa09aaf52bb"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 1,
+      "name": "TypeName.COMMAND: a command is one command of a command-line tool, as its caller sees it",
+      "fingerprint": "911f-911f331700a4c553"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 4,
-      "name": "the type command",
+      "name": "the type command: the type requires purpose, and interface with input, output and failure",
       "fingerprint": "475d-2b848c87596f0d00"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 4,
+      "name": "test_a_command_beside_a_skill_lists_the_interface_sections_in_one_order: the type requires purpose, and interface with input, output and failure",
+      "fingerprint": "10f9-28384914164c7e87"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 5,
-      "name": "test_each_type_requires_its_topics_and_under_them_its_sections",
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: the type requires purpose, and interface with input, output and failure",
       "fingerprint": "7f83-4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 12,
+      "name": "test_each_type_topic_and_section_says_what_was_decided: a command is one command of a command-line tool, as its caller sees it; test_each_type_topic_and_section_says_what_was_decided: output is what it returns and the files it writes or changes, without their format",
+      "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
   "references": {}

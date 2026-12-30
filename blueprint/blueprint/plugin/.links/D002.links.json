@@ -1,49 +1,73 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "a1d7c0c407cbcdc8",
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "lines": 12,
-      "name": "the warning's hook",
-      "fingerprint": "9ba9-94264f0e87c34782"
+      "lines": 5,
+      "name": "the hook: The warning comes at the start of every session, a resumed or cleared one included",
+      "fingerprint": "6fc1-1524797578e246f9"
     },
     {
       "file": "plugin/hooks/session-start.sh",
-      "lines": 15,
-      "name": "session-start.sh",
-      "fingerprint": "a807-058869184952cbc8"
+      "lines": 4,
+      "name": "the context: Claude is told it",
+      "fingerprint": "c99f-5a1b3111cbc4f0d2"
+    },
+    {
+      "file": "plugin/hooks/session-start.sh",
+      "lines": 2,
+      "name": "the reply: It says that this is Blueprint release X and not usable yet, and the user is shown it",
+      "fingerprint": "9764-d843d7d4cefb04b7"
+    },
+    {
+      "file": "plugin/hooks/session-start.sh",
+      "lines": 3,
+      "name": "the version: The version is read from the plugin's manifest each time",
+      "fingerprint": "69bc-5dc154ca40c5a9da"
+    },
+    {
+      "file": "plugin/hooks/session-start.sh",
+      "lines": 4,
+      "name": "the warning: It says that this is Blueprint release X and not usable yet, and the user is shown it",
+      "fingerprint": "5c67-765685636450216f"
     },
     {
       "file": "plugin/lib/common.sh",
-      "lines": 5,
-      "name": "the plugin's own version",
-      "fingerprint": "50b5-824297c0013118c6"
+      "lines": 3,
+      "name": "own_version: The version is read from the plugin's manifest each time",
+      "fingerprint": "52ab-ad8d9fb52aa7e96c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_hooks.py",
+      "lines": 4,
+      "name": "test_the_registered_command_runs_the_hook_from_the_plugin_root: The warning comes at the start of every session, a resumed or cleared one included",
+      "fingerprint": "b6c0-dafc6011035cc528"
+    },
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
       "lines": 3,
-      "name": "test_the_warning_runs_when_a_session_starts",
+      "name": "test_the_warning_runs_when_a_session_starts: The warning comes at the start of every session, a resumed or cleared one included",
       "fingerprint": "1b65-fedc899d6ac39fa5"
     },
     {
       "file": "tests/plugin/hooks/test_session_start.py",
       "lines": 5,
-      "name": "test_claude_is_told_the_same_in_its_context",
+      "name": "test_claude_is_told_the_same_in_its_context: Claude is told it",
       "fingerprint": "d525-7fd7bf3f0613ae11"
     },
     {
       "file": "tests/plugin/hooks/test_session_start.py",
       "lines": 6,
-      "name": "test_the_user_is_warned_that_the_installed_release_is_not_usable_yet",
+      "name": "test_the_user_is_warned_that_the_installed_release_is_not_usable_yet: It says that this is Blueprint release X and not usable yet, and the user is shown it",
       "fingerprint": "861d-0ef10899a1d3b12b"
     },
     {
       "file": "tests/plugin/hooks/test_session_start.py",
       "lines": 4,
-      "name": "test_the_version_is_read_from_the_manifest_when_the_hook_runs",
+      "name": "test_the_version_is_read_from_the_manifest_when_the_hook_runs: The version is read from the plugin's manifest each time",
       "fingerprint": "926a-84574ae53395bc96"
     }
   ],

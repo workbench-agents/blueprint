@@ -4,23 +4,95 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/commands.py",
-      "lines": 7,
-      "name": "show: guide show returns the text of badges, records, sync or verify, a file of the package",
-      "fingerprint": "6aca-54c88a96ba8203f4"
+      "lines": 6,
+      "name": "Guide: the names are badges, records, sync and verify",
+      "fingerprint": "6ae0-a771add09a4e7d1e"
     },
     {
       "file": "plugin/cli/blueprint/guide/commands.py",
-      "lines": 6,
-      "name": "the guides there are: guide show returns the text of badges, records, sync or verify, a file of the package",
-      "fingerprint": "6ae0-a771add09a4e7d1e"
+      "lines": 1,
+      "name": "show: guide show returns the text as Markdown, in text; show: the texts are files of the CLI's package",
+      "fingerprint": "7093-709305ad21293f0b"
+    },
+    {
+      "file": "plugin/skills/badges/SKILL.md",
+      "lines": 1,
+      "name": "the skill badges: the text is what the skill of that name tells the agent to do",
+      "fingerprint": "617b-617bfca204c2add0"
+    },
+    {
+      "file": "plugin/skills/records/SKILL.md",
+      "lines": 1,
+      "name": "the skill records: the text is what the skill of that name tells the agent to do",
+      "fingerprint": "1278-1278f5c99b64b89c"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "lines": 1,
+      "name": "the skill sync: the text is what the skill of that name tells the agent to do",
+      "fingerprint": "84fe-84fea0a4656749b3"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "lines": 1,
+      "name": "the skill verify: the text is what the skill of that name tells the agent to do",
+      "fingerprint": "2720-2720c8ca09d8f6c7"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_the_text_of_a_skill_is_the_pinned_releases: the texts are files of the CLI's package",
+      "fingerprint": "0f03-e6360f9d9f583958"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
       "lines": 4,
-      "name": "test_a_guide_is_shown_and_every_command_it_names_exists: guide show returns the text of badges, records, sync or verify, a file of the package",
+      "name": "test_a_guide_is_shown_and_every_command_it_names_exists: guide show returns the text as Markdown, in text; test_a_guide_is_shown_and_every_command_it_names_exists: the texts are files of the CLI's package",
       "fingerprint": "b1f3-d2f0f951a8498575"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "lines": 6,
+      "name": "test_every_command_that_changes_a_record_is_in_the_guide_to_records: the names are badges, records, sync and verify",
+      "fingerprint": "626c-b6082c08bf0515ed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "lines": 4,
+      "name": "test_the_guide_to_badges_names_the_commands_it_runs_on_and_a_table_coverage_takes: the names are badges, records, sync and verify",
+      "fingerprint": "9200-e5176d667816a888"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "lines": 7,
+      "name": "test_the_guides_to_sync_and_verify_name_the_commands_they_run_on: the names are badges, records, sync and verify",
+      "fingerprint": "fef8-c357042f3859945f"
+    },
+    {
+      "file": "tests/plugin/skills/badges/test_skill.py",
+      "lines": 2,
+      "name": "test_its_text_is_the_pinned_releases: the text is what the skill of that name tells the agent to do",
+      "fingerprint": "fde9-246a39b2e8d1665b"
+    },
+    {
+      "file": "tests/plugin/skills/records/test_skill.py",
+      "lines": 2,
+      "name": "test_its_text_is_the_pinned_releases: the text is what the skill of that name tells the agent to do",
+      "fingerprint": "fde9-246a39b2e8d1665b"
+    },
+    {
+      "file": "tests/plugin/skills/sync/test_skill.py",
+      "lines": 2,
+      "name": "test_its_text_is_the_pinned_releases: the text is what the skill of that name tells the agent to do",
+      "fingerprint": "fde9-246a39b2e8d1665b"
+    },
+    {
+      "file": "tests/plugin/skills/verify/test_skill.py",
+      "lines": 4,
+      "name": "test_its_text_is_the_pinned_releases: the text is what the skill of that name tells the agent to do",
+      "fingerprint": "fde9-e87d10fe5dd932d4"
     }
   ],
   "references": {

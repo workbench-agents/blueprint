@@ -1,51 +1,67 @@
 {
   "state": "implemented",
-  "wording": "dfc226e21b435744",
+  "wording": "6678bdc5a914228f",
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
       "lines": 13,
-      "name": "registered at session start",
+      "name": "the note registered at session start: Blueprint tells Claude about records only through its plugin",
       "fingerprint": "495b-f0d10e71e07ecb5e"
     },
     {
       "file": "plugin/hooks/hooks.json",
       "lines": 14,
-      "name": "registered at subagent start",
+      "name": "the note registered at subagent start: Blueprint tells Claude about records only through its plugin",
       "fingerprint": "4620-aafc873aae9be726"
     },
     {
       "file": "plugin/hooks/records-note.sh",
       "lines": 6,
-      "name": "the hook tells Claude about records",
+      "name": "the note: Blueprint tells Claude about records only through its plugin",
       "fingerprint": "3b24-cc6e1cfa905256f8"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "lines": 1,
-      "name": "nothing goes into CLAUDE.md",
+      "name": "init: It adds no line to CLAUDE.md; a repository that uses Blueprint is assumed to have its plugin",
       "fingerprint": "c30c-c30c9196e09a5b24"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "lines": 12,
+      "name": "test_a_repeat_changes_nothing: It adds no line to CLAUDE.md; a repository that uses Blueprint is assumed to have its plugin",
+      "fingerprint": "6656-47a4aa2d92d4b083"
+    },
+    {
       "file": "tests/plugin/hooks/test_hooks.py",
       "lines": 12,
-      "name": "test_each_subagent_is_told_that_records_change_only_through_the_cli",
+      "name": "test_each_subagent_is_told_that_records_change_only_through_the_cli: Blueprint tells Claude about records only through its plugin",
       "fingerprint": "02f4-0f34b3fe37180833"
     },
     {
       "file": "tests/plugin/hooks/test_hooks.py",
       "lines": 3,
-      "name": "test_the_records_note_runs_when_a_session_starts_and_after_a_compaction",
+      "name": "test_the_records_note_runs_when_a_session_starts_and_after_a_compaction: Blueprint tells Claude about records only through its plugin",
       "fingerprint": "abb5-bbb33fe3af963e37"
     },
     {
       "file": "tests/plugin/hooks/test_records_note.py",
-      "lines": 5,
-      "name": "test_claude_is_told_that_records_change_only_through_the_cli",
-      "fingerprint": "4670-e2d1073a6369acde"
+      "lines": 7,
+      "name": "test_claude_is_told_that_records_change_only_through_the_cli: Blueprint tells Claude about records only through its plugin",
+      "fingerprint": "4670-415da735fb2c20a8"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "No other command that writes (tree init, record create, badge setup) adds a line to CLAUDE.md",
+      "note": "No command does so today. When tree init, record create or badge setup also writes CLAUDE.md at the root, every test stays green: P1 lists the root only after repo setup, and the tests of the others look only beneath blueprint/ or at the workflow's file."
+    },
+    {
+      "claim": "The skill init has nothing put into CLAUDE.md",
+      "note": "Turn SKILL.md:62 round, or drop it, and tests/plugin/skills/init/test_skill.py stays green: it reads nothing on CLAUDE.md."
+    }
+  ]
 }

@@ -5,25 +5,55 @@
     {
       "file": "plugin/hooks/linked-units.sh",
       "lines": 1,
-      "name": "the command runs there",
+      "name": "the command runs there: The units come from the git repository that holds the file, not the session's folder",
       "fingerprint": "7c6a-7c6ad9de7e51c7a9"
     },
     {
       "file": "plugin/hooks/linked-units.sh",
       "lines": 2,
-      "name": "the repository is found from the file",
+      "name": "the repository of the file: A file in no repository shows none",
       "fingerprint": "a075-5923d9b1d4446ced"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "lines": 4,
+      "name": "the repository of the file: The units come from the git repository that holds the file, not the session's folder",
+      "fingerprint": "a075-6cc78165c43ecc54"
+    },
+    {
+      "file": "plugin/lib/common.sh",
+      "lines": 8,
+      "name": "repo_root: The units come from the git repository that holds the file, not the session's folder",
+      "fingerprint": "9d03-53698e73faf7167d"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 7,
-      "name": "test_claude_is_shown_the_units_of_the_file_it_is_about_to_touch",
+      "name": "test_claude_is_shown_the_units_of_the_file_it_is_about_to_touch: The units come from the git repository that holds the file, not the session's folder",
       "fingerprint": "e855-9d4a8f87c4a72acf"
+    },
+    {
+      "file": "tests/plugin/hooks/test_records_note.py",
+      "lines": 5,
+      "name": "test_a_worktree_whose_git_is_a_file_counts_as_a_repository: The units come from the git repository that holds the file, not the session's folder",
+      "fingerprint": "a7b6-0ac2ef49fd2d40dd"
+    },
+    {
+      "file": "tests/plugin/hooks/test_records_note.py",
+      "lines": 4,
+      "name": "test_records_of_an_enclosing_repository_do_not_count_for_a_nested_one: The units come from the git repository that holds the file, not the session's folder",
+      "fingerprint": "86de-0e2bf4951ed9725d"
     }
   ],
   "references": {
     "plugin:D015": "cbe81cb8714c9fc8"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "Nor from the session's repository when the file's folder does not exist yet",
+      "note": "linked-units.sh:32: with ; for the && after the cd, a Write into a new folder leaves the hook in the session's folder, and it shows the units of that repository's file of the same name. No test has a session folder inside a repository; gone/x.py in tests/plugin/hooks/test_linked_units.py:137 runs from one outside any, so stays silent."
+    }
+  ]
 }

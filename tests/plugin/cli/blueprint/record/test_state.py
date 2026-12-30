@@ -82,6 +82,12 @@ def test_a_damaged_links_file_of_any_component_leaves_a_system_with_no_state(tre
     )
 
 
+def test_a_damaged_links_file_of_a_system_beneath_does_not_stop_a_system_as_its_state_needs_none(tree, repo, cli):
+    units(cli, "lifecycle", "D")
+    write_links(repo, "D001", "{", "blueprint/lifecycle")
+    assert states(cli, "blueprint") == ("planned", planned(0))
+
+
 @pytest.mark.parametrize(
     ("planned_units", "implemented", "verified", "expected"),
     [

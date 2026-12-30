@@ -1,37 +1,91 @@
 {
-  "state": "verified",
-  "wording": "5aa5e2c6b53fdcaa",
+  "state": "implemented",
+  "wording": "6c4333b7e727eea6",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "lines": 1,
+      "name": "ShortName: A short name is told with its pattern",
+      "fingerprint": "24e7-24e7ffc252e1872c"
+    },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
       "lines": 13,
-      "name": "field_errors: An error lists every failing field at once",
+      "name": "field_errors: When what was sent does not fit its schema, the error lists every failing field at once; field_errors: A short name is told with its pattern",
       "fingerprint": "f7c8-c98cb3ebfbec2154"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
       "lines": 3,
-      "name": "field_errors: the count: Each failing field comes with the limit and the actual count",
+      "name": "field_errors: the count: A limit of length is told with the actual count",
       "fingerprint": "481f-9de38a8e0052902c"
     },
     {
       "file": "plugin/cli/blueprint/shared/stdin.py",
       "lines": 14,
-      "name": "read_model: An error lists every failing field at once",
+      "name": "read_model: When what was sent does not fit its schema, the error lists every failing field at once",
       "fingerprint": "8d20-48646ac88b97d439"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/text.py",
+      "lines": 13,
+      "name": "within: A limit of length is told with the actual count",
+      "fingerprint": "0076-a48b1dc0bbc57eb3"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 1,
+      "name": "ClaimPlace: When what was sent does not fit its schema, the error lists every failing field at once",
+      "fingerprint": "9e32-9e32453d45a4a78d"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 5,
+      "name": "named_in_a_line: When what was sent does not fit its schema, the error lists every failing field at once; named_in_a_line: A limit of length is told with the actual count",
+      "fingerprint": "1595-4599fb538a480a4b"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 8,
+      "name": "within: A limit of length is told with the actual count",
+      "fingerprint": "0076-f4ded6654790c1f5"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "lines": 4,
+      "name": "test_an_empty_text_and_a_short_name_that_is_too_long_are_told_what_they_have_to_be: A limit of length is told with the actual count; test_an_empty_text_and_a_short_name_that_is_too_long_are_told_what_they_have_to_be: A short name is told with its pattern",
+      "fingerprint": "f68f-1c08746e772c845e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
       "lines": 7,
-      "name": "test_every_failing_field_is_named_at_once_and_nothing_is_written: An error lists every failing field at once; test_every_failing_field_is_named_at_once_and_nothing_is_written: Each failing field comes with the limit and the actual count",
+      "name": "test_every_failing_field_is_named_at_once_and_nothing_is_written: When what was sent does not fit its schema, the error lists every failing field at once; test_every_failing_field_is_named_at_once_and_nothing_is_written: A limit of length is told with the actual count",
       "fingerprint": "d225-70caebf4b95385a2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 6,
+      "name": "test_each_name_of_a_place_that_is_too_long_is_told_beside_the_other_fields: When what was sent does not fit its schema, the error lists every failing field at once",
+      "fingerprint": "6ddb-b2946c1f337f4356"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 6,
+      "name": "test_every_text_over_its_limit_is_told_with_the_limit_and_its_length: A limit of length is told with the actual count",
+      "fingerprint": "6ef5-1eaf18670317ee24"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 10,
+      "name": "test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else: A limit of length is told with the actual count",
+      "fingerprint": "4f14-c2a1ce0d62b6dc4e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 5,
-      "name": "test_every_failing_field_is_named_at_once: An error lists every failing field at once",
+      "name": "test_every_failing_field_is_named_at_once: When what was sent does not fit its schema, the error lists every failing field at once",
       "fingerprint": "384f-023000864c286d48"
     }
   ],
