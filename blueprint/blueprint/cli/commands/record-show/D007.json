@@ -1,7 +1,7 @@
 {
   "id": "D007",
   "title": "A unit carries no priority",
-  "statement": "No priority is stored on a unit, and a record is not ordered by one. What ranks a decision is whether it was discussed with the user or delegated to the agent.",
+  "statement": "No priority is stored on a unit, and a record is not ordered by one.",
   "why": "A rank given on the day of writing is not revisited when the design moves, and the agent would assign it, so it would be an opinion stored as a fact.",
   "of": "D004"
 }

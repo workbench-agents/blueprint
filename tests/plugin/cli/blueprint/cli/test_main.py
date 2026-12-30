@@ -76,6 +76,16 @@ def test_help_after_arguments_gives_the_usage_too(capsys):
     assert reply["commands"] == ["blueprint record remove <short_name>"]
 
 
+def test_a_bad_pin_at_the_root_stops_a_command_run_in_a_folder_below_it(repo, cli, monkeypatch):
+    (repo / ".workbench.toml").write_text('[blueprint]\nversion = "1.2.3"\nother = 1\n')
+    below = repo / "src"
+    below.mkdir()
+    monkeypatch.chdir(below)
+    code, reply = cli("status", "show")
+    assert (code, reply["error"]) == (1, "environment")
+    assert str(repo / ".workbench.toml") in reply["message"]
+
+
 def test_every_flag_a_command_takes_is_in_its_usage():
     usages = [
         value

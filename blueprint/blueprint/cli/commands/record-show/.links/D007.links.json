@@ -1,19 +1,25 @@
 {
   "state": "implemented",
-  "wording": "c7f6d8dfe139b8ef",
+  "wording": "0a53bf70d30b7f34",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "lines": 20,
-      "name": "NewUnit",
-      "fingerprint": "466a-b90b90b8a1e870a8"
+      "lines": 2,
+      "name": "kind_order: a record is not ordered by a priority",
+      "fingerprint": "d2ef-b36f7f1497bab444"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 7,
+      "name": "test_the_units_of_one_place_are_listed_by_kind_and_number: a record is not ordered by a priority",
+      "fingerprint": "793a-f77268eed1cd11fd"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 12,
-      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds",
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: no priority is stored on a unit",
       "fingerprint": "d7ea-20fc979487279bed"
     }
   ],

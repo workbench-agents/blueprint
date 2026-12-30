@@ -4,34 +4,46 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/creation.py",
-      "lines": 1,
-      "name": "create: the lock",
-      "fingerprint": "554c-554cd448cc663a8b"
+      "lines": 15,
+      "name": "create: the lock: the CLI takes a lock while it creates a record",
+      "fingerprint": "554c-71643fcd89be3a14"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
       "lines": 8,
-      "name": "locked",
+      "name": "locked: two processes may write one record at once; locked: the CLI takes a lock while it hands out a number; locked: the CLI takes a lock while it creates a record",
       "fingerprint": "561f-c1bbc063e6b483d0"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 3,
+      "name": "create: the lock: the CLI takes a lock while it hands out a number",
+      "fingerprint": "589b-fb955c47e1035b15"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 2,
-      "name": "create: the lock",
-      "fingerprint": "589b-98cbb141473d64fd"
+      "name": "create: the number: the CLI takes a lock while it hands out a number",
+      "fingerprint": "d5f3-ac21236b5e488e59"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 15,
+      "name": "test_a_record_is_created_under_the_lock_of_the_repository: the CLI takes a lock while it creates a record",
+      "fingerprint": "da11-a0e9b601d0ef6e81"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 13,
-      "name": "test_processes_creating_units_at_once_get_different_numbers",
+      "name": "test_processes_creating_units_at_once_get_different_numbers: two processes may write one record at once; test_processes_creating_units_at_once_get_different_numbers: the CLI takes a lock while it hands out a number",
       "fingerprint": "764d-5c7f0738e9e1d6cd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
       "lines": 15,
-      "name": "test_a_unit_is_written_under_the_record_folders_lock",
+      "name": "test_a_unit_is_written_under_the_record_folders_lock: the CLI takes a lock while it hands out a number",
       "fingerprint": "a911-e7a690a27f8d29d3"
     }
   ],

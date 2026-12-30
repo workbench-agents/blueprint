@@ -4,17 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 1,
+      "name": "TypeName.SKILL: a skill is instructions an agent follows in a session, with the user there to ask",
+      "fingerprint": "c2c5-c2c54e48ae65a657"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 4,
-      "name": "the type skill",
+      "name": "the type skill: the type requires purpose, scope, interface with trigger and failure, and flow",
       "fingerprint": "475d-f09ae733b3c71864"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 4,
+      "name": "test_a_command_beside_a_skill_lists_the_interface_sections_in_one_order: the type requires purpose, scope, interface with trigger and failure, and flow",
+      "fingerprint": "10f9-28384914164c7e87"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 5,
-      "name": "test_each_type_requires_its_topics_and_under_them_its_sections",
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: the type requires purpose, scope, interface with trigger and failure, and flow",
       "fingerprint": "7f83-4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 12,
+      "name": "test_each_type_topic_and_section_says_what_was_decided: a skill is instructions an agent follows in a session, with the user there to ask",
+      "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
   "references": {}

@@ -3,24 +3,90 @@
   "wording": "24686e1d87760ae3",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 3,
+      "name": "Places.marked: one with a mark is not reported as missing",
+      "fingerprint": "7e0b-30b067f7b630c9dd"
+    },
+    {
       "file": "plugin/cli/blueprint/record/coverage.py",
       "lines": 14,
-      "name": "Coverage.missing",
+      "name": "Coverage.missing: a required topic or section with no unit is reported as missing; Coverage.missing: one with a mark is not reported as missing; Coverage.missing: one unit covers a topic or a required section",
       "fingerprint": "244f-76190013cc9b77a7"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 4,
+      "name": "outline_fields: a required topic or section with no unit is reported as missing",
+      "fingerprint": "801f-956b10f1ba06dcdf"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 3,
+      "name": "gaps: a required topic or section with no unit is reported as missing",
+      "fingerprint": "b539-e24fabbba12db6c2"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 10,
+      "name": "coverage_issues: a required topic or section with no unit is reported as missing",
+      "fingerprint": "1ddc-be8f359964ec9913"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 6,
+      "name": "test_the_text_format_replaces_the_units_with_text: a required topic or section with no unit is reported as missing",
+      "fingerprint": "f7a4-0e1a56e9c3fad7c7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 6,
+      "name": "test_a_declared_section_is_in_the_outline_and_never_missing: a required topic or section with no unit is reported as missing",
+      "fingerprint": "448e-0aa03b8556a9ed6f"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 8,
-      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing",
+      "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections: one with a mark is not reported as missing",
+      "fingerprint": "5cd6-11fca999261098a7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 7,
+      "name": "test_a_mark_on_a_section_is_carried_by_the_section: one with a mark is not reported as missing",
+      "fingerprint": "a9af-36d208a9ff3830ad"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 8,
+      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: a required topic or section with no unit is reported as missing",
       "fingerprint": "e720-c7f9aa3bf65c87bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 4,
-      "name": "test_a_unit_in_a_section_covers_its_topic_but_not_the_other_sections",
+      "name": "test_a_unit_in_a_section_covers_its_topic_but_not_the_other_sections: one unit covers a topic or a required section",
       "fingerprint": "a824-10f0add03fd20281"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 11,
+      "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent: one unit covers a topic or a required section",
+      "fingerprint": "b845-6d6d95c360d063b7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 45,
+      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: a required topic or section with no unit is reported as missing",
+      "fingerprint": "99c7-f2be2cbcd3b3c37a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 19,
+      "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none: a required topic or section with no unit is reported as missing",
+      "fingerprint": "4d8f-b5dd89c937f8fcb2"
     }
   ],
   "references": {}

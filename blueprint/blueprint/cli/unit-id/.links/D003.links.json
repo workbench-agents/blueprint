@@ -3,17 +3,35 @@
   "wording": "b7fbb8a50280142a",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 1,
+      "name": "create: decisions, constraints and rejected approaches are numbered apart, each with its own counter",
+      "fingerprint": "2ee9-2ee97d5d907f26b4"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "lines": 10,
+      "name": "RecordFile.next_number: decisions, constraints and rejected approaches are numbered apart, each with its own counter",
+      "fingerprint": "e022-2e5375b2a68d7577"
+    },
+    {
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 8,
-      "name": "take_number",
+      "name": "take_number: decisions, constraints and rejected approaches are numbered apart, each with its own counter",
       "fingerprint": "ba82-00939e6adbfb5710"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 1,
+      "name": "create: D003, C003 and R003 can exist together",
+      "fingerprint": "a288-a288f6fa761c7e06"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 5,
-      "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone",
+      "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: decisions, constraints and rejected approaches are numbered apart, each with its own counter; test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: D003, C003 and R003 can exist together",
       "fingerprint": "d1c8-f1c81eb88a6d2f34"
     }
   ],
