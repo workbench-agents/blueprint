@@ -1,11 +1,11 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "e06f1ce29426721c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/link.py",
       "lines": 8,
-      "name": "the reply",
+      "name": "link: the reply: The reply holds the links as written, whether the file was written, and the gaps; link: the reply: gaps is no_proof when the unit has no proof",
       "fingerprint": "7677-d1dd93314e9b92cb"
     }
   ],
@@ -13,19 +13,19 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 7,
-      "name": "Whether the file was written",
+      "name": "test_a_repeated_link_writes_nothing: The reply holds the links as written, whether the file was written, and the gaps",
       "fingerprint": "35c8-67a9a3f643c5e6ea"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 4,
-      "name": "test_a_unit_linked_with_no_proof_is_implemented_and_reported_as_a_gap",
+      "name": "test_a_unit_linked_with_no_proof_is_implemented_and_reported_as_a_gap: gaps is no_proof when the unit has no proof",
       "fingerprint": "5ab3-ca34c2df3c04f4c7"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
-      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings",
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: The reply holds the links as written, whether the file was written, and the gaps; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: gaps is no_proof when the unit has no proof",
       "fingerprint": "3e3f-521dd846e82690fd"
     }
   ],

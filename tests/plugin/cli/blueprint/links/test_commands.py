@@ -628,6 +628,16 @@ def test_only_the_places_that_changed_or_moved_are_listed_for_a_stale_unit(linke
     assert [(place["kind"], place["state"]) for place in places] == [("proof", "changed")]
 
 
+def test_every_place_that_changed_is_listed_with_the_lines_it_had(linked, cli):
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    edit(linked, "tests/test_login.py", "'ann'", "'bob'")
+    places = stale(cli)["auth:D001"]["places"]
+    assert [(place["kind"], place["was"]) for place in places] == [
+        ("anchor", {"start": 4, "end": 5}),
+        ("proof", {"start": 1, "end": 2}),
+    ]
+
+
 def test_a_moved_place_of_a_stale_unit_is_listed_under_its_new_name(linked, cli):
     git(linked, "mv", "src/login.py", "src/signin.py")
     edit(linked, "tests/test_login.py", "'ann'", "'bob'")
