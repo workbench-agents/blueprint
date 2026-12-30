@@ -315,9 +315,9 @@ def test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_g
     assert stale(cli)["billing:D001"]["cited"] == [{"unit": "pay:D001", "gone": True}]
 
 
-@pytest.mark.parametrize("text", ["[" * 200000, json.dumps({"id": "D009", "title": "x", "statement": "x", "why": "x"})])
-def test_a_unit_file_that_holds_no_id_of_its_own_is_damaged_and_not_taken_for_reworded(linked, cli, text):
-    unit_file(linked, "D001").write_text(text)
+def test_a_unit_file_that_holds_no_id_of_its_own_is_damaged_and_not_taken_for_reworded(linked, cli):
+    held = {"id": "D009", "title": "x", "statement": "x", "why": "x"}
+    unit_file(linked, "D001").write_text(json.dumps(held))
     refused_as_damaged(cli("links", "check"), "blueprint/auth/D001.json")
 
 

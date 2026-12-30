@@ -1,31 +1,68 @@
 {
   "state": "implemented",
-  "wording": "0a4f5a5b17fddbe7",
+  "wording": "be7932ad211c3ee7",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/stale.py",
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 1,
+      "name": "Keeps the wording each cited unit was checked against",
+      "fingerprint": "d8fc-d8fcb98013c3b558"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 7,
-      "fingerprint": "3276-455ff443e2b76288"
+      "name": "Keeps the wording each cited unit was checked against",
+      "fingerprint": "e2a9-e5f10902c88015e8"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 1,
+      "name": "Always with the short name",
+      "fingerprint": "1f06-1f066e8d7a58484c"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 1,
+      "name": "Always with the short name",
+      "fingerprint": "6138-6138f8ac02629b84"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "lines": 4,
+      "name": "Another wording of a cited unit makes it stale; Until it is linked again",
+      "fingerprint": "cb5b-5815db1766f49fa7"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 6,
-      "name": "test_a_cited_unit_that_is_gone_counts_as_revised",
+      "name": "test_a_cited_unit_that_is_gone_counts_as_revised: Another wording of a cited unit makes it stale",
       "fingerprint": "4b64-88290f1e0e3ad16b"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 10,
-      "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
+      "name": "test_a_reworded_cited_unit_makes_the_unit_stale: Another wording of a cited unit makes it stale",
       "fingerprint": "6fe0-046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 11,
-      "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised",
+      "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised: Another wording of a cited unit makes it stale",
       "fingerprint": "2817-35c46fb62074ffa5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 43,
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: Keeps the wording each cited unit was checked against; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: Always with the short name",
+      "fingerprint": "3e3f-521dd846e82690fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 18,
+      "name": "test_what_was_seen_changes_with_all_that_was_shown: Until it is linked again",
+      "fingerprint": "2150-529b0b795c7818e3"
     }
   ],
   "references": {}

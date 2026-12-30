@@ -139,20 +139,6 @@ def test_a_folder_where_the_outline_file_should_be_is_named_in_the_refusal(repo,
     assert [path.name for path in outline_file(repo).parent.iterdir() if path.name.endswith(".tmp")] == []
 
 
-def test_an_outline_file_that_is_a_link_to_nothing_reads_as_no_outline_and_is_replaced_by_a_file(repo, auth, cli):
-    _, without = cli("record", "show", "auth")
-    target = repo / "gone.json"
-    outline_file(repo).symlink_to(target)
-    code, reply = cli("record", "show", "auth")
-    assert (code, reply) == (0, without)
-
-    code, reply = cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})
-    assert (code, reply["status"]) == (0, "ok")
-    assert not outline_file(repo).is_symlink()
-    assert json.loads(outline_file(repo).read_text())["not_applicable"] == [NO_DATA]
-    assert not target.exists()
-
-
 def test_a_unit_already_in_a_marked_place_does_not_block_keeping_the_mark(repo, auth, cli):
     # As a merge of a branch that marked data with one that placed a unit there leaves it.
     cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})

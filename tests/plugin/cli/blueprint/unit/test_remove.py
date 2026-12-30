@@ -108,10 +108,9 @@ def test_a_unit_only_mentioned_in_the_texts_of_a_links_file_is_removed(three, re
 @pytest.mark.parametrize(
     "damage",
     [
-        "{auth:R001",
-        '{"references": ["auth:R001"]}',
-        '{"reference": {"auth:R001": ""}}',
-        '{"references": {"auth:R001 ": ""}}',
+        "<<<<<<< auth:R001",
+        # As an earlier Blueprint wrote it, when a unit had a revision.
+        '{"revision": 1, "references": {"auth:R001": ""}}',
     ],
 )
 def test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal(three, repo, cli, damage):

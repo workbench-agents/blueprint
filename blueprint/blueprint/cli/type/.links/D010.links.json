@@ -5,28 +5,28 @@
     {
       "file": "plugin/cli/blueprint/record/model.py",
       "lines": 4,
-      "name": "NewRecord.types",
+      "name": "NewRecord.types: record create refuses an unknown type and lists the types; NewRecord.types: a record file that names one is refused when it is loaded",
       "fingerprint": "c3c8-fa36f66d4f901a2c"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 11,
-      "name": "read_record: strict",
-      "fingerprint": "ada5-268180442f13f24b"
+      "lines": 10,
+      "name": "read_record: a record file that names one is refused when it is loaded",
+      "fingerprint": "ada5-cfdb0b7f3eb03ef5"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_a_record_of_a_type_the_cli_does_not_know_is_not_created",
+      "name": "test_a_record_of_a_type_the_cli_does_not_know_is_not_created: record create refuses an unknown type and lists the types",
       "fingerprint": "9213-00f03c004496e2f8"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "lines": 26,
-      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field",
-      "fingerprint": "af34-11d9e35efaa16dc4"
+      "lines": 20,
+      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: a record file that names one is refused when it is loaded",
+      "fingerprint": "af34-c0bccd58a239af29"
     }
   ],
   "references": {}
