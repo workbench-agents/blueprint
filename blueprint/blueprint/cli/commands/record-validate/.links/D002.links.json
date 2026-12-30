@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "7e074a8534fec38f",
+  "wording": "5ee99dc872c6ec51",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
@@ -25,6 +25,12 @@
       "lines": 3,
       "name": "links_issues: a damaged links file: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
       "fingerprint": "0565-c352d9767902228b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 1,
+      "name": "links_issues: whose unit is not damaged: Only a links file is passed over while its unit's own file is damaged",
+      "fingerprint": "bef1-bef1df3b40ec3c39"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
@@ -72,10 +78,31 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 10,
+      "name": "test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired: Only a links file is passed over while its unit's own file is damaged",
+      "fingerprint": "17d9-76e595957732bbcf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 17,
+      "name": "test_a_link_that_names_no_unit_is_a_reference_issue: The rest of the record is still checked as far as it can be",
+      "fingerprint": "d8e6-9eb89aeb4905eed0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 15,
+      "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order: The rest of the record is still checked as far as it can be",
+      "fingerprint": "7fd6-2f3673331ea2df7b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 7,
       "name": "test_the_links_files_are_checked_while_the_record_file_is_faulty: The rest of the record is still checked as far as it can be",
       "fingerprint": "493a-0110533dd889a2ee"
     }
   ],
-  "references": {}
+  "references": {
+    "record-validate:D004": "4afca0d12af39d2b",
+    "record-validate:D024": "63c33e31038ba4bb"
+  }
 }

@@ -1,12 +1,18 @@
 {
   "state": "implemented",
-  "wording": "2554fb56180e4d24",
+  "wording": "ad3417a1742f2816",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
       "name": "validate: structure: record validate reports a structure issue",
       "fingerprint": "2be4-2be4674cfb2d06a9"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 4,
+      "name": "structure_issues: a name two records hold: A short name two records hold refuses record show, and record validate reports it",
+      "fingerprint": "c01c-f44bd43103d0a24b"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
@@ -19,9 +25,27 @@
       "lines": 24,
       "name": "of_issues: record validate reports a faulty of",
       "fingerprint": "0c76-cad0f76ac39e4242"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 7,
+      "name": "find: a name two records hold: A short name two records hold refuses record show, and record validate reports it",
+      "fingerprint": "d245-11f30fe971401f2b"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 10,
+      "name": "test_two_records_with_one_short_name_are_each_reported_and_the_name_is_refused: A short name two records hold refuses record show, and record validate reports it",
+      "fingerprint": "c506-fc559bece11229d4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 17,
+      "name": "test_the_text_mentions_neither_a_faulty_of_nor_a_structure_issue: record show mentions neither",
+      "fingerprint": "0f51-8dde44b473a90c2e"
+    },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 17,
@@ -33,7 +57,15 @@
       "lines": 16,
       "name": "test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: record validate reports a faulty of",
       "fingerprint": "c27f-203bcff3e97b8e4f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 9,
+      "name": "test_a_name_two_records_hold_refuses_the_command: A short name two records hold refuses record show, and record validate reports it",
+      "fingerprint": "bf09-3eb3ade3072d7e05"
     }
   ],
-  "references": {}
+  "references": {
+    "record:D009": "2e72272fc04e0a7c"
+  }
 }

@@ -11,10 +11,10 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "lines": 17,
-      "name": "test_a_folder_record_create_has_not_written_into_yet_is_reported_until_the_write_ends: It takes no lock",
-      "fingerprint": "acd2-5c38ec690f6f4dda"
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 6,
+      "name": "test_validating_takes_no_lock: It takes no lock",
+      "fingerprint": "fa69-dff663e1e175bdda"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
@@ -23,19 +23,5 @@
       "fingerprint": "157a-68f45148895db165"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "record validate <name> takes no lock",
-      "note": "P1 holds only the root's lock, which record create takes. `with repo.locked(folder)` round commands.py:211, the lock unit create, revise and link take, leaves every test green. No test runs validate while a record's lock is held."
-    },
-    {
-      "claim": "record validate without a name takes no lock",
-      "note": "P1 validates a named record. repo.locked(root), or a lock on each record's folder, in validate_all (commands.py:181) leaves every test green: none runs it under a lock."
-    },
-    {
-      "claim": "a repeated call without a name is harmless",
-      "note": "P2 repeats only `record validate auth`. validate_all writing into a record's folder, such as its counts, leaves every test green: none compares the files or a second reply."
-    }
-  ]
+  "references": {}
 }

@@ -17,10 +17,10 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 8,
-      "name": "test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread: check is kept for the stale check and the check of a pull request; no other command is named so",
-      "fingerprint": "6596-e0262c4ea327a40a"
+      "file": "tests/plugin/cli/blueprint/cli/test_index.py",
+      "lines": 4,
+      "name": "test_only_the_stale_check_has_the_word_check_in_its_name: check is kept for the stale check and the check of a pull request; no other command is named so",
+      "fingerprint": "bb06-1e0b4eaebb7f6123"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
@@ -31,11 +31,5 @@
   ],
   "references": {
     "links:D020": "d415cb177a2e815b"
-  },
-  "unproven": [
-    {
-      "claim": "check is kept for these: no other command has the word",
-      "note": "No other command is spelled so today. A second command `record check` in record/commands.py COMMANDS leaves every test green: cli/test_index.py asserts only the shape of a noun and a verb."
-    }
-  ]
+  }
 }

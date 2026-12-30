@@ -24,6 +24,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 10,
+      "name": "test_two_records_with_one_short_name_are_each_reported_and_the_name_is_refused: It answers valid, checked, and for each invalid record only its number of issues and the count by kind",
+      "fingerprint": "c506-fc559bece11229d4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 6,
       "name": "test_two_top_records_each_report_the_other: It answers valid, checked, and for each invalid record only its number of issues and the count by kind",
       "fingerprint": "ae4d-4e74ffea6345617a"
@@ -45,6 +51,12 @@
       "lines": 6,
       "name": "test_validate_without_a_name_checks_a_nested_record: With no name every record is checked",
       "fingerprint": "3e0f-3b53b9e1548ad98a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 12,
+      "name": "test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name: With no name every record is checked; test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name: It answers valid, checked, and for each invalid record only its number of issues and the count by kind",
+      "fingerprint": "638c-1b9ed9263d10af76"
     }
   ],
   "references": {}
