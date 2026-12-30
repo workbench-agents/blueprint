@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "53d0a6cf33110ff0",
   "anchors": [
     {
@@ -57,6 +57,12 @@
       "lines": 6,
       "name": "it keeps its unproven claims, whichever file the same text is in now",
       "fingerprint": "4ae7-9097ce6645dd384d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 15,
+      "name": "it stays verified in whatever order its places are sent",
+      "fingerprint": "ef56-12d66988e12efb50"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",

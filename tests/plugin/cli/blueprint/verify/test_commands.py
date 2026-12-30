@@ -440,6 +440,23 @@ def test_a_verified_unit_stays_so_when_its_code_only_moved(linked, cli, folder):
     assert state(linked) == "verified"
 
 
+@pytest.mark.parametrize("kind", ["anchors", "proofs"])
+def test_a_verified_unit_stays_so_in_whatever_order_its_places_are_sent(linked, cli, kind):
+    other = {
+        "anchors": {"file": "src/login.py", "start": 8, "end": 9},
+        "proofs": {"file": "tests/test_login.py", "start": 2, "end": 2},
+    }[kind]
+    places = [*LINK[kind], other]
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK | {kind: places})[0] == 0
+    seen = {"anchors": ["A1", "A2"], "proofs": [{"proof": proof, "breaks": "return None"} for proof in ("P1", "P2")]}
+    judge(cli, judged(cli, PROVEN | {kind: seen[kind]}))
+    assert state(linked) == "verified"
+    # One of the two orders is not the one the links file holds.
+    for sent in (places, places[::-1]):
+        assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK | {kind: sent})[0] == 0
+        assert state(linked) == "verified"
+
+
 def test_a_verified_unit_that_loses_one_of_two_places_with_the_same_text_is_implemented_again(linked, cli):
     (linked / "src" / "copy.py").write_text((linked / "src" / "login.py").read_text())
     git(linked, "add", "-A")
