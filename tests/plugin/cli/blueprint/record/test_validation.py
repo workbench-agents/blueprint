@@ -165,19 +165,20 @@ def test_a_unit_file_that_is_not_json_is_an_issue(repo, auth, cli):
 
 def test_of_has_to_name_another_unit_that_is_there_and_not_lead_back(repo, auth, cli):
     edit_record(repo, next_number={"D": 6, "C": 1, "R": 1})
-    add_unit(repo, "D001")
+    add_unit(repo, "D001", of="D001")
     add_unit(repo, "D002", of="D009")
     add_unit(repo, "D003", of="D004")
     add_unit(repo, "D004", of="D003")
     add_unit(repo, "D005", of="D003")
     found = issues(cli)
-    assert kinds(found) == ["reference"] * 3
+    assert kinds(found) == ["reference"] * 4
     assert [(issue["unit"], issue["problem"]) for issue in found] == [
+        ("D001", "of: D001 cannot belong to itself."),
         ("D002", "of: the record has no unit D009."),
         ("D003", "of: D004 leads back to D003, so these units belong to each other in a circle."),
         ("D004", "of: D003 leads back to D004, so these units belong to each other in a circle."),
     ]
-    assert "unit revise auth --unit D002" in found[0]["fix"]
+    assert "unit revise auth --unit D002" in found[1]["fix"]
 
 
 def test_of_may_name_a_unit_whose_file_is_faulty(repo, auth, cli):
