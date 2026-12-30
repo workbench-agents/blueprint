@@ -11,31 +11,37 @@
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "A unit whose link or code is wrong it names to the session that asked",
+      "name": "edits no code, no link and no wording",
+      "fingerprint": "3f1b-3f1b364b25012ae3"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "looks for a test only when the proofs do not hold a claim",
+      "fingerprint": "3dcd-3dcd2b3b82668dae"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "looks for no better anchor; looks for a test only when the proofs do not hold a claim",
+      "fingerprint": "67a2-67a2585b3f020a5a"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "names a unit whose link or code is wrong to the session that asked",
       "fingerprint": "0421-042185fc0642048d"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "It looks for a test only when the proofs do not hold a claim",
-      "fingerprint": "42d8-42d80dad90af4b29"
+      "name": "names a unit whose link or code is wrong to the session that asked",
+      "fingerprint": "115f-115f34ec96dc4842"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "It looks for a test only when the proofs do not hold a claim; It looks for no better anchor",
-      "fingerprint": "babe-babea4d155f36564"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/verify.md",
-      "lines": 1,
-      "name": "Verify edits no code, no link and no wording, and records what it judged with verify judge alone",
-      "fingerprint": "1fe2-1fe2acc9eac51ba0"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/verify.md",
-      "lines": 1,
-      "name": "Verify edits no code, no link and no wording, and records what it judged with verify judge alone",
+      "name": "records what it judged with verify judge alone",
       "fingerprint": "b071-b071a461d6793721"
     }
   ],

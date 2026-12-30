@@ -1,0 +1,20 @@
+{
+  "state": "implemented",
+  "wording": "7fa6d4e38a604340",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "before calling a claim broken, looks for a unit that settles the case; in the unit's own record, its rejected approaches too, and where a comment of the code names one; when one does, the claim holds; the report names the unit that does not cite it",
+      "fingerprint": "86ee-86ee282a406822b4"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "the report names the unit that does not cite it",
+      "fingerprint": "4237-42377f8bd7e6de95"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}
