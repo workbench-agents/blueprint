@@ -47,6 +47,12 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 16,
+      "name": "test_a_damaged_outline_stops_show_and_validate_returns_what_it_holds: An issue names its file and its unit when it has one, a kind, the problem and the fix",
+      "fingerprint": "af34-5378311a06e4e2ea"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 14,
       "name": "test_a_file_that_is_no_part_of_the_record_is_a_structure_issue: An issue names its file and its unit when it has one, a kind, the problem and the fix",
@@ -54,9 +60,33 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 6,
+      "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record: An issue names its file and its unit when it has one, a kind, the problem and the fix",
+      "fingerprint": "d583-9c4e56bf1d429733"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 9,
+      "name": "test_a_folder_without_a_record_file_is_a_structure_issue_and_what_it_holds_is_not: An issue names its file and its unit when it has one, a kind, the problem and the fix",
+      "fingerprint": "e09d-b5319eae2e94c355"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 8,
       "name": "test_a_record_that_holds_records_and_is_no_system_is_a_structure_issue: An issue names its file and its unit when it has one, a kind, the problem and the fix",
       "fingerprint": "36dc-d863371e60eb79f0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 8,
+      "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record: An issue names its file and its unit when it has one, a kind, the problem and the fix",
+      "fingerprint": "d6c9-f3b615ac31e17b28"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 6,
+      "name": "test_the_fix_of_a_record_in_the_wrong_place_says_where_it_belongs: An issue names its file and its unit when it has one, a kind, the problem and the fix",
+      "fingerprint": "e48b-ed4ee4d44c90f505"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
@@ -75,6 +105,12 @@
       "lines": 6,
       "name": "test_a_counter_issue_has_the_words_record_show_refuses_the_record_with: Its words are those of record show where show has them",
       "fingerprint": "81f6-22eb35bc90b7619a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 5,
+      "name": "test_a_fault_of_a_links_file_that_no_command_can_repair_is_left_to_the_user: An issue names its file and its unit when it has one, a kind, the problem and the fix",
+      "fingerprint": "eda6-0a799233b246fbff"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
@@ -126,9 +162,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 8,
+      "name": "test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind: An issue names its file and its unit when it has one, a kind, the problem and the fix",
+      "fingerprint": "71ea-ac369357c25bcb4c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 19,
       "name": "test_a_unit_file_that_does_not_fit_the_model_is_an_issue_with_its_repair: An issue names its file and its unit when it has one, a kind, the problem and the fix",
       "fingerprint": "af34-8cff382dc37877f9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 15,
+      "name": "test_every_fault_in_the_links_folder_is_an_issue_that_names_its_file: An issue names its file and its unit when it has one, a kind, the problem and the fix",
+      "fingerprint": "30e7-70fa5ef95a815773"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
@@ -159,6 +207,12 @@
       "lines": 7,
       "name": "test_the_links_files_are_checked_while_the_record_file_is_faulty: An issue names its file and its unit when it has one, a kind, the problem and the fix",
       "fingerprint": "493a-0110533dd889a2ee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 7,
+      "name": "test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_its_fix: An issue names its file and its unit when it has one, a kind, the problem and the fix",
+      "fingerprint": "79a1-3fc0254fa0cc5c51"
     }
   ],
   "references": {}

@@ -509,3 +509,20 @@ def test_a_fault_of_a_links_file_that_no_command_can_repair_is_left_to_the_user(
     (repo / "blueprint" / "auth" / ".links" / "notes.txt").write_text("x")
     fixes = [issue["fix"] for issue in issues(cli) if issue["kind"] == "links"]
     assert [fix.partition(" to ")[0] for fix in fixes] == ["Tell the user", "Tell the user"]
+
+
+def test_every_fault_in_the_links_folder_is_an_issue_that_names_its_file(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    for unit in ("D001", "D002"):
+        add_unit(repo, unit)
+        write_links(repo, unit, "{")
+    write_links(repo, "D009", json.dumps({"state": "planned"}))
+    (repo / "blueprint" / "auth" / ".links" / "notes.txt").write_text("")
+    found = issues(cli)
+    assert [issue["file"] for issue in found] == [
+        ".links/D001.links.json",
+        ".links/D002.links.json",
+        ".links/D009.links.json",
+        ".links/notes.txt",
+    ]
+    assert "notes.txt is not a links file" in found[3]["problem"]
