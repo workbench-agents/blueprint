@@ -179,7 +179,6 @@ def test_show_names_each_unit_that_cannot_be_judged_beside_one_that_can(linked, 
     assert "auth:D003 is not linked" in reply["message"]
 
 
-
 def test_show_needs_a_record_for_a_unit(linked, cli):
     code, reply = cli("verify", "show", "--unit", "D001")
     assert (code, reply["error"]) == (1, "invalid_input")
@@ -455,7 +454,6 @@ def test_a_claim_that_needs_no_test_can_name_a_proof(linked, cli):
     assert (unit["verdict"], unit["idle"]) == ("verified", [])
 
 
-
 def test_a_unit_whose_claims_all_need_no_test_is_verified_with_no_proof(linked, cli):
     assert cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": LINK["anchors"]})[0] == 0
     [unit] = judge(cli, judged(cli, TOLD))["units"]
@@ -604,7 +602,6 @@ def test_what_was_seen_changes_with_each_unit_cited(linked, cli, reworded):
     assert cli("unit", "revise", "auth", "--unit", reworded, stdin=UNIT | {"title": "Reworded"})[0] == 0
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
     assert "auth:D001 is not as `verify show` gave it" in refused(cli, sent)["message"]
-
 
 
 def test_a_judgement_still_holds_when_the_code_only_shifted_since_it_was_shown(linked, cli):
