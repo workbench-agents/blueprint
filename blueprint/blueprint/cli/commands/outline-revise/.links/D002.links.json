@@ -3,29 +3,59 @@
   "wording": "2ca6031e62252079",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "lines": 9,
+      "name": "revise, the check against the types: it refuses a topic the record's types do not require; revise, the check against the types: it refuses a mark on something that is not required; revise, the check against the types: it refuses a section declared under a topic marked not applicable; revise, the check against the types: it refuses before it writes",
+      "fingerprint": "1075-3ea576ba30179490"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "lines": 1,
+      "name": "revise, the input: it refuses a mark without a reason; revise, the input: it refuses before it writes",
+      "fingerprint": "e937-e937ed27db8af9e5"
+    },
+    {
       "file": "plugin/cli/blueprint/outline/model.py",
       "lines": 1,
-      "name": "NotApplicable.reason",
+      "name": "NotApplicable.reason: it refuses a mark without a reason",
       "fingerprint": "79c7-79c7ffb17f745b44"
     },
     {
       "file": "plugin/cli/blueprint/outline/places.py",
-      "lines": 22,
-      "name": "problems",
-      "fingerprint": "f411-d680a02343fea208"
+      "lines": 4,
+      "name": "problems, a declared section: it refuses a topic the record's types do not require",
+      "fingerprint": "56bb-5eeb7e4370fb6e21"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 6,
+      "name": "problems, a mark: it refuses a topic the record's types do not require; problems, a mark: it refuses a mark on something that is not required",
+      "fingerprint": "d778-13679dbba0bfa4e2"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 3,
+      "name": "problems, a section under a marked topic: it refuses a section declared under a topic marked not applicable",
+      "fingerprint": "9bc3-268572aba61905f1"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/outline/test_model.py",
+      "lines": 27,
+      "name": "test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: it refuses a mark without a reason; test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: it refuses before it writes",
+      "fingerprint": "af34-ed8952983e366fd7"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/outline/test_places.py",
       "lines": 6,
-      "name": "test_a_declared_section_under_a_topic_marked_not_applicable_is_refused",
+      "name": "test_a_declared_section_under_a_topic_marked_not_applicable_is_refused: it refuses a section declared under a topic marked not applicable; test_a_declared_section_under_a_topic_marked_not_applicable_is_refused: it refuses before it writes",
       "fingerprint": "aa11-2a10ea50b5034b6c"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_places.py",
       "lines": 31,
-      "name": "test_what_the_types_do_not_require_is_refused_and_nothing_is_written",
+      "name": "test_what_the_types_do_not_require_is_refused_and_nothing_is_written: it refuses a topic the record's types do not require; test_what_the_types_do_not_require_is_refused_and_nothing_is_written: it refuses a mark on something that is not required; test_what_the_types_do_not_require_is_refused_and_nothing_is_written: it refuses before it writes",
       "fingerprint": "af34-ef218b296918470a"
     }
   ],

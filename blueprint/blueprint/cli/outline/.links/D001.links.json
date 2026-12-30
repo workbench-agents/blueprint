@@ -4,35 +4,101 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/model.py",
+      "lines": 1,
+      "name": "NotApplicable.reason: it marks a required topic or section not applicable, with a reason",
+      "fingerprint": "79c7-79c7ffb17f745b44"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/model.py",
       "lines": 11,
-      "name": "Outline",
+      "name": "Outline, its fields: a record declares sections of its own; Outline, its fields: it marks a required topic or section not applicable, with a reason",
       "fingerprint": "4959-4bef91f924c82029"
     },
     {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 7,
+      "name": "applied: a record declares sections of its own",
+      "fingerprint": "b28d-925a0a7fabadd2da"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 6,
+      "name": "problems, a mark: it marks a required topic or section not applicable, with a reason",
+      "fingerprint": "d778-13679dbba0bfa4e2"
+    },
+    {
       "file": "plugin/cli/blueprint/outline/store.py",
-      "lines": 26,
-      "name": "OUTLINE_FILE, read_outline",
-      "fingerprint": "842c-57a10e1c7f559162"
+      "lines": 5,
+      "name": "OUTLINE_FILE, outline_file: both are held in outline.json in the record's folder",
+      "fingerprint": "842c-d3b93da3873adff1"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/store.py",
+      "lines": 2,
+      "name": "read_outline, no file: no file means no adjustments",
+      "fingerprint": "08a3-b8a7f1c810775ebd"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/store.py",
+      "lines": 1,
+      "name": "read_outline, the read: both are held in outline.json in the record's folder",
+      "fingerprint": "c042-c042b8c4df5b862a"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/store.py",
+      "lines": 2,
+      "name": "write_outline: both are held in outline.json in the record's folder",
+      "fingerprint": "a6c0-bdda1b8915fda7f0"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 7,
-      "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder",
+      "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder: both are held in outline.json in the record's folder",
       "fingerprint": "ddf8-3a19b3690b71b091"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_model.py",
+      "lines": 27,
+      "name": "test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: it marks a required topic or section not applicable, with a reason",
+      "fingerprint": "af34-ed8952983e366fd7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 13,
+      "name": "test_a_required_topic_or_section_may_be_marked_and_a_section_declared_under_a_required_topic: a record declares sections of its own; test_a_required_topic_or_section_may_be_marked_and_a_section_declared_under_a_required_topic: it marks a required topic or section not applicable, with a reason",
+      "fingerprint": "0468-2809be666e3729d0"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_store.py",
       "lines": 6,
-      "name": "test_an_outline_file_that_fits_is_read",
+      "name": "test_an_outline_file_that_fits_is_read: both are held in outline.json in the record's folder",
       "fingerprint": "7f77-09e99dc1a7839b0c"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_store.py",
       "lines": 4,
-      "name": "test_no_outline_file_is_an_empty_outline",
+      "name": "test_no_outline_file_is_an_empty_outline: no file means no adjustments",
       "fingerprint": "8921-0030eb1ebf690aae"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 6,
+      "name": "test_a_declared_section_is_in_the_outline_and_never_missing: a record declares sections of its own",
+      "fingerprint": "448e-0aa03b8556a9ed6f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 8,
+      "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections: it marks a required topic or section not applicable, with a reason",
+      "fingerprint": "5cd6-11fca999261098a7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 7,
+      "name": "test_a_mark_on_a_section_is_carried_by_the_section: it marks a required topic or section not applicable, with a reason",
+      "fingerprint": "a9af-36d208a9ff3830ad"
     }
   ],
   "references": {}

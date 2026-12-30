@@ -3,29 +3,65 @@
   "wording": "dd01a733d3ab0fe4",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 10,
+      "name": "cover: its place is that of the unit at the top of its tree",
+      "fingerprint": "34b1-05df67d609b06e54"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/tree.py",
+      "lines": 7,
+      "name": "top_level: its place is that of the unit at the top of its tree",
+      "fingerprint": "0a2f-4e52e78a1ac67f62"
+    },
+    {
       "file": "plugin/cli/blueprint/record/tree.py",
       "lines": 13,
-      "name": "trees",
+      "name": "trees: its place is that of the unit at the top of its tree",
       "fingerprint": "5e2a-3233b9ba8b00c44c"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 7,
-      "name": "not_with_of",
+      "name": "NewUnit.not_with_of: a unit with of names neither a topic nor a section, and giving it one is refused",
       "fingerprint": "ffcd-fc4a830db3de200a"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 8,
+      "name": "NewUnit.with_its_topic: a unit with of names neither a topic nor a section, and giving it one is refused",
+      "fingerprint": "1d83-5e820a53cdd55a8f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 11,
-      "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent",
+      "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent: its place is that of the unit at the top of its tree",
       "fingerprint": "b845-6d6d95c360d063b7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 8,
+      "name": "test_a_misplaced_units_children_are_shown_with_it: its place is that of the unit at the top of its tree",
+      "fingerprint": "5972-8e031b1c2912d66c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 48,
+      "name": "test_units_are_a_tree_ordered_by_kind_then_number: its place is that of the unit at the top of its tree",
+      "fingerprint": "653f-0006b40047fcc08f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 4,
+      "name": "test_a_section_without_its_topic_is_refused: a unit with of names neither a topic nor a section, and giving it one is refused",
+      "fingerprint": "3528-17aa3317571a8891"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 7,
-      "name": "test_a_unit_with_of_names_no_topic_since_it_sits_where_its_parent_does",
+      "name": "test_a_unit_with_of_names_no_topic_since_it_sits_where_its_parent_does: a unit with of names neither a topic nor a section, and giving it one is refused",
       "fingerprint": "cd37-01051926e91bd181"
     }
   ],
