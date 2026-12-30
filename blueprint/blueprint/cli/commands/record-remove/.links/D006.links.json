@@ -24,6 +24,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 20,
+      "name": "test_a_removal_that_fails_halfway_is_refused_with_the_command_that_brings_the_files_back: when a delete fails, the command fails, and its hint gives the git restore that brings back what is gone",
+      "fingerprint": "2486-3f640ce83bb01599"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 14,
       "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: then they delete the files one after the other",
       "fingerprint": "38c5-694558318a0f414d"
@@ -81,6 +87,12 @@
       "lines": 13,
       "name": "test_remove_refuses_units_git_does_not_hold: record remove and unit remove check everything first",
       "fingerprint": "ecc5-a80318c4d658f02b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 5,
+      "name": "test_remove_waits_while_a_unit_left_behind_is_damaged: record remove and unit remove check everything first",
+      "fingerprint": "4259-57ff5d2b76253a2a"
     }
   ],
   "references": {

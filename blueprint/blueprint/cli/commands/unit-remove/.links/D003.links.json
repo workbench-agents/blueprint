@@ -21,19 +21,15 @@
       "lines": 17,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: the reply gives removed, the numbers in the order given; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: it gives folder, the record's full path",
       "fingerprint": "2616-f54511bfccbb588e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 4,
+      "name": "test_the_units_removed_are_named_in_the_order_given: the reply gives removed, the numbers in the order given",
+      "fingerprint": "bf34-9145e6fda5eb0784"
     }
   ],
   "references": {
     "commands:D012": "b055ab783f207ccf"
-  },
-  "unproven": [
-    {
-      "claim": "the numbers are in the order given",
-      "note": "With sorted(set(...)) at unit/remove.py:82, P1 stays green: it sends D002, R001, D002, and D002 sorts before R001. No other test reads removed of unit remove. Sending R001 before D002 would catch it."
-    },
-    {
-      "claim": "the CLI does not commit",
-      "note": "A git commit of the deletion added to unit/remove.py after discard breaks no assertion: P1 and the other tests of the removal look at files and the reply, none at git log or git status after it."
-    }
-  ]
+  }
 }

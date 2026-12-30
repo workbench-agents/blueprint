@@ -162,6 +162,18 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 13,
+      "name": "test_a_declared_section_that_has_units_cannot_be_left_out: a command validates everything before it writes",
+      "fingerprint": "4a5b-fa3e0d47464b5a03"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 20,
+      "name": "test_a_mark_on_a_place_that_has_units_is_a_conflict: a command validates everything before it writes",
+      "fingerprint": "af34-0f0c1995f39b3691"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 8,
       "name": "test_revising_twice_changes_nothing: run a second time it is harmless or refused with a code that says why, and never does the work again",
       "fingerprint": "c4bf-6aa3ffefc940f9e2"

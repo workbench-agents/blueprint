@@ -85,3 +85,10 @@ def test_a_place_keeps_no_line_numbers():
 def test_an_implemented_unit_may_lack_a_proof_and_a_verified_one_has_one():
     assert LinksFile.model_validate(linked("implemented", proofs=[])).state is UnitState.IMPLEMENTED
     assert LinksFile.model_validate(linked("verified", references={"auth:D003": FINGERPRINT})).proofs
+
+
+@pytest.mark.parametrize("noun", ["sync", "verify"])
+def test_a_judgement_of_a_malformed_unit_is_refused(auth, cli, noun):
+    code, reply = cli(noun, "judge", stdin={"units": [{"unit": "../auth:D001"}]})
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "units.0.unit: " in reply["message"]

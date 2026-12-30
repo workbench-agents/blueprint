@@ -66,9 +66,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 15,
+      "name": "test_every_unit_and_links_file_of_every_other_record_is_searched_for_references: it refuses, as not_allowed_now, while a unit of another record links to one of its units; test_every_unit_and_links_file_of_every_other_record_is_searched_for_references: it refuses while a links file names one in its references; test_every_unit_and_links_file_of_every_other_record_is_searched_for_references: for a links file the hint says to link that unit again once it no longer cites them",
+      "fingerprint": "d20d-ad3de3c468dafe87"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 18,
       "name": "test_remove_refuses_a_record_another_record_refers_to: it refuses, as not_allowed_now, while a unit of another record links to one of its units; test_remove_refuses_a_record_another_record_refers_to: it refuses while a links file names one in its references; test_remove_refuses_a_record_another_record_refers_to: for a links file the hint says to link that unit again once it no longer cites them",
       "fingerprint": "cf97-d2d6972ce8028e4c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_what_a_damaged_unit_of_another_record_cites_still_counts: it refuses, as not_allowed_now, while a unit of another record links to one of its units",
+      "fingerprint": "a9eb-5b17f12abe4f9414"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

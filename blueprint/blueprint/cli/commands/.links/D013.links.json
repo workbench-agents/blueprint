@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "92a423ca60574436",
+  "wording": "443233294dd23050",
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
@@ -35,14 +35,14 @@
     {
       "file": "plugin/cli/pyproject.toml",
       "lines": 1,
-      "name": "the dependencies: plugin/cli is a uv project whose pyproject.toml lists pydantic, and uv.lock pins it with hashes",
+      "name": "the dependencies: plugin/cli is a uv project whose pyproject.toml lists pydantic, and uv.lock pins it",
       "fingerprint": "fce4-fce46e056bf7ed7f"
     },
     {
       "file": "plugin/cli/uv.lock",
-      "lines": 1,
-      "name": "the lock of that project: plugin/cli is a uv project whose pyproject.toml lists pydantic, and uv.lock pins it with hashes",
-      "fingerprint": "db2d-db2de124650377ad"
+      "lines": 2,
+      "name": "pydantic's entry; its version, just below, changes at each update: plugin/cli is a uv project whose pyproject.toml lists pydantic, and uv.lock pins it",
+      "fingerprint": "b153-0649a33a2fb57265"
     },
     {
       "file": "plugin/lib/pin.sh",
@@ -66,6 +66,12 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 10,
+      "name": "test_each_lock_has_an_environment_of_its_own: there is one environment per lock",
+      "fingerprint": "0528-d7f648de3b013217"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 8,
       "name": "test_nothing_is_written_into_a_writable_plugin: it is never in the plugin's folder",
       "fingerprint": "729d-86d19d2d2b13c499"
@@ -79,7 +85,7 @@
     {
       "file": "tests/plugin/cli/test_run.py",
       "lines": 5,
-      "name": "test_the_tests_run_against_the_dependency_versions_the_plugin_ships: plugin/cli is a uv project whose pyproject.toml lists pydantic, and uv.lock pins it with hashes",
+      "name": "test_the_tests_run_against_the_dependency_versions_the_plugin_ships: plugin/cli is a uv project whose pyproject.toml lists pydantic, and uv.lock pins it",
       "fingerprint": "a2f8-5e13c1e5ca7f7b6a"
     }
   ],
