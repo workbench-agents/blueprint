@@ -17,13 +17,13 @@
     {
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 5,
-      "name": "take_number: record.json stores the next free number for each kind; take_number: the CLI hands out a unit's number from it",
+      "name": "take_number: record.json stores the next free number for each kind; take_number: The CLI hands out a unit's number from it",
       "fingerprint": "def9-388a75f7245d3aa0"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 1,
-      "name": "create: the CLI hands out a unit's number from it",
+      "name": "create: The CLI hands out a unit's number from it",
       "fingerprint": "a288-a288f6fa761c7e06"
     }
   ],
@@ -37,13 +37,13 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 6,
-      "name": "test_the_number_of_a_deleted_unit_is_not_handed_out_again: the CLI hands out a unit's number from it",
+      "name": "test_the_number_of_a_deleted_unit_is_not_handed_out_again: The CLI hands out a unit's number from it",
       "fingerprint": "1735-b1f2ed7d3320f3de"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 5,
-      "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: record.json stores the next free number for each kind; test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: the CLI hands out a unit's number from it",
+      "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: record.json stores the next free number for each kind; test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: The CLI hands out a unit's number from it",
       "fingerprint": "d1c8-f1c81eb88a6d2f34"
     }
   ],

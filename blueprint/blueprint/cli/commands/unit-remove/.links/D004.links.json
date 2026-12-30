@@ -3,41 +3,95 @@
   "wording": "9cce2b0c81827fc3",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "lines": 7,
+      "name": "record remove: It refuses, as not_allowed_now, files git does not hold, as record remove does",
+      "fingerprint": "6d08-9b5dc826c1b268fb"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "lines": 1,
+      "name": "record remove: It removes them through the step record remove uses",
+      "fingerprint": "d21b-d21b4cb1c560a830"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 7,
+      "name": "uncommitted: It refuses, as not_allowed_now, files git does not hold, as record remove does",
+      "fingerprint": "b3f5-5f9bf8e1f374b7bd"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/remove.py",
-      "lines": 39,
-      "name": "delete",
-      "fingerprint": "6778-eb29e7783383e8ad"
+      "lines": 36,
+      "name": "delete: It checks every unit before it removes any",
+      "fingerprint": "c0fe-42ada7b79bc3040e"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 7,
+      "name": "delete: It refuses, as not_allowed_now, files git does not hold, as record remove does",
+      "fingerprint": "d299-9867367f1a48d33a"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 1,
+      "name": "delete: It removes them through the step record remove uses",
+      "fingerprint": "213e-213e00812fc45e3c"
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 2,
-      "name": "remove: the record's lock",
+      "name": "remove: It does so under the record's own lock",
       "fingerprint": "b380-1622f19ef2938fed"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 12,
+      "name": "test_remove_refuses_a_record_with_files_git_does_not_hold: It refuses, as not_allowed_now, files git does not hold, as record remove does",
+      "fingerprint": "ecc5-b9e31342fb367f97"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 5,
+      "name": "test_remove_waits_for_the_records_lock: It removes them through the step record remove uses",
+      "fingerprint": "7e0c-849512a4c10985f8"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 6,
-      "name": "test_one_missing_unit_removes_none",
+      "name": "test_one_missing_unit_removes_none: It checks every unit before it removes any",
       "fingerprint": "9a4e-7d04236207021d89"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 5,
-      "name": "test_remove_holds_the_records_lock",
+      "name": "test_remove_holds_the_records_lock: It does so under the record's own lock; test_remove_holds_the_records_lock: It removes them through the step record remove uses",
       "fingerprint": "79cc-672359094a3eb63c"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 9,
+      "name": "test_remove_refuses_a_file_git_ignores: It refuses, as not_allowed_now, files git does not hold, as record remove does",
+      "fingerprint": "f1fc-c5c1a54eaa604f1f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 6,
-      "name": "test_remove_refuses_a_links_file_git_does_not_hold",
+      "name": "test_remove_refuses_a_links_file_git_does_not_hold: It refuses, as not_allowed_now, files git does not hold, as record remove does",
       "fingerprint": "a036-1c041d1f859eabdd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 11,
+      "name": "test_remove_refuses_a_unit_another_belongs_to_unless_both_go: It checks every unit before it removes any",
+      "fingerprint": "3fee-303ffc7a19dfe939"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 13,
-      "name": "test_remove_refuses_units_git_does_not_hold",
+      "name": "test_remove_refuses_units_git_does_not_hold: It refuses, as not_allowed_now, files git does not hold, as record remove does",
       "fingerprint": "ecc5-a80318c4d658f02b"
     }
   ],

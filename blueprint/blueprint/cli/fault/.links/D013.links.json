@@ -3,17 +3,41 @@
   "wording": "1ca44eef1820ef01",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 1,
+      "name": "read_record: Only record.json has an unknown field named as one to remove",
+      "fingerprint": "344f-344fae9ebd046111"
+    },
+    {
       "file": "plugin/cli/blueprint/shared/reply.py",
-      "lines": 13,
-      "name": "field_errors",
-      "fingerprint": "f7c8-c98cb3ebfbec2154"
+      "lines": 1,
+      "name": "field_errors: Only record.json has an unknown field named as one to remove",
+      "fingerprint": "c9e8-c9e8e78668513415"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/stdin.py",
+      "lines": 1,
+      "name": "read_model: In the input of a command it is reported in the words of the model",
+      "fingerprint": "e9a5-e9a5d44ceb2329da"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/stored.py",
+      "lines": 1,
+      "name": "read: In a unit file, outline.json or a links file it is reported in the words of the model",
+      "fingerprint": "d009-d009f3dc2f722767"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 9,
+      "name": "test_a_field_a_record_file_may_not_hold_is_to_be_removed_and_no_one_is_said_to_have_added_it: Only record.json has an unknown field named as one to remove",
+      "fingerprint": "b208-bd556d7be49ebd58"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
       "lines": 4,
-      "name": "test_an_unknown_field_in_the_input_is_not_said_to_be_one_to_remove",
+      "name": "test_an_unknown_field_in_the_input_is_not_said_to_be_one_to_remove: In the input of a command it is reported in the words of the model",
       "fingerprint": "8c26-a592b7281ef64703"
     }
   ],
