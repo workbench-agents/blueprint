@@ -3,7 +3,8 @@ import json
 import pytest
 
 from blueprint.record.state import RecordState, UnitState, combined, computed, unit_states
-from tests.plugin.cli.blueprint.support import SYSTEM, UNIT, refused_as_damaged
+from tests.plugin.cli.blueprint.links.support import LINK, linked_repo
+from tests.plugin.cli.blueprint.support import SYSTEM, UNIT, links_file, refused_as_damaged
 
 UNDER = ("record", "create", "--under")
 
@@ -132,3 +133,11 @@ def test_a_unit_takes_its_state_from_its_links_file(tree, repo, cli):
     path.write_text("{")
     for record in ("auth", "blueprint"):
         refused_as_damaged(cli("record", "show", record), "blueprint/blueprint/auth/.links/D001.links.json")
+
+
+def test_a_verified_unit_is_counted_apart_from_an_implemented_one(repo, cli):
+    linked_repo(repo, cli)
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
+    path = links_file(repo, "D001")
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"state": "verified"}))
+    assert states(cli, "auth") == ("partly_built", {"planned": 0, "implemented": 1, "verified": 1})

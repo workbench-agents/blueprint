@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "b10d1130f0f1d878",
   "anchors": [
     {
@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 84,
-      "end": 84,
+      "start": 82,
+      "end": 82,
       "name": "a proof is anchored by its file and range like the code",
       "fingerprint": "1e9e936961f78c6c"
     }
@@ -20,8 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1131,
-      "end": 1135,
+      "start": 799,
+      "end": 844,
+      "name": "A proof is anchored in the same way as the code",
+      "fingerprint": "63b119c6cf1b2332"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1069,
+      "end": 1073,
       "name": "a proof is anchored by its file and range like the code",
       "fingerprint": "65dcad686921ff62"
     }

@@ -27,19 +27,20 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 60,
-      "end": 66,
+      "start": 61,
+      "end": 67,
       "name": "verify schema returns the schema of what verify judge takes; and the closed lists of marks and verdicts, each word with what it means",
       "fingerprint": "9f5301b0e3a8302c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 70,
+      "end": 90,
+      "name": "Each word with what it means",
+      "fingerprint": "2c28a1c76d2e9952"
     }
   ],
   "references": {
     "sync-judge:D002": "204523d8e4e27710"
-  },
-  "unproven": [
-    {
-      "claim": "Each word comes with what it means",
-      "note": "P1 asks only that each text is not empty. DescribedEnum.table() returning the word itself, or the meanings of two marks swapped, passes every test; shared/test_described.py tests about and described(), not table()."
-    }
-  ]
+  }
 }
