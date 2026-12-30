@@ -4,16 +4,46 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/tree/store.py",
-      "lines": 27,
-      "name": "records, records_under",
-      "fingerprint": "9d9b-676b9979733db841"
+      "lines": 3,
+      "name": "find: a command finds its folder by walking blueprint/ for folders that hold a record.json",
+      "fingerprint": "f2dd-f4183fb2d171640d"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 6,
+      "name": "records: a command finds its folder by walking blueprint/ for folders that hold a record.json",
+      "fingerprint": "9d9b-443f7176ac64bb5f"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 19,
+      "name": "records_under: a command finds its folder by walking blueprint/ for folders that hold a record.json; records_under: it skips symlinked folders and folders whose name starts with a dot",
+      "fingerprint": "c295-a3bf8a745b08eede"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 7,
+      "name": "test_a_folder_named_like_a_record_file_is_no_record: a command finds its folder by walking blueprint/ for folders that hold a record.json",
+      "fingerprint": "f8ee-091e1b5a9b34f789"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 6,
+      "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record: a command finds its folder by walking blueprint/ for folders that hold a record.json",
+      "fingerprint": "d583-9c4e56bf1d429733"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 8,
+      "name": "test_a_command_finds_a_record_nested_in_another_records_folder: a command finds its folder by walking blueprint/ for folders that hold a record.json",
+      "fingerprint": "bf09-68049be0f08d6b91"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
       "lines": 9,
-      "name": "test_the_walk_skips_symlinked_and_dot_folders",
+      "name": "test_the_walk_skips_symlinked_and_dot_folders: it skips symlinked folders and folders whose name starts with a dot",
       "fingerprint": "bb81-7f9bbe7f45770e7e"
     }
   ],

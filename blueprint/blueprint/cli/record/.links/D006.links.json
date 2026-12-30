@@ -9,22 +9,28 @@
       "fingerprint": "554c-71643fcd89be3a14"
     },
     {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 8,
+      "name": "take_number: the CLI takes a lock while it hands out a number",
+      "fingerprint": "ba82-00939e6adbfb5710"
+    },
+    {
       "file": "plugin/cli/blueprint/shared/repo.py",
       "lines": 8,
-      "name": "locked: two processes may write one record at once; locked: the CLI takes a lock while it hands out a number; locked: the CLI takes a lock while it creates a record",
+      "name": "locked: two processes may write one record at once",
       "fingerprint": "561f-c1bbc063e6b483d0"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 3,
+      "lines": 2,
       "name": "create: the lock: the CLI takes a lock while it hands out a number",
-      "fingerprint": "589b-fb955c47e1035b15"
+      "fingerprint": "5290-b37719946fbf1010"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 2,
+      "lines": 4,
       "name": "create: the number: the CLI takes a lock while it hands out a number",
-      "fingerprint": "d5f3-ac21236b5e488e59"
+      "fingerprint": "d5f3-e86d77f8e725005f"
     }
   ],
   "proofs": [

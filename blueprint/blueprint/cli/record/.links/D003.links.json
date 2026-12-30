@@ -3,24 +3,42 @@
   "wording": "01f7b804b0fd04d6",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 1,
+      "name": "the guide to records: links: a person or an agent reads a record through the CLI, not its files",
+      "fingerprint": "8f4e-8f4ec509dca676b5"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 1,
+      "name": "the guide to records: record show: a person or an agent reads a record through the CLI, not its files",
+      "fingerprint": "39b4-39b42fd4385756d4"
+    },
+    {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 45,
-      "name": "show",
-      "fingerprint": "6aca-7a4c5d555609aa5a"
+      "lines": 26,
+      "name": "show: the CLI loads the whole record, or the units asked for, and passes them on",
+      "fingerprint": "5b33-fc4881576498b212"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 17,
-      "name": "test_a_created_record_is_returned_by_show",
+      "name": "test_a_created_record_is_returned_by_show: the CLI loads the whole record, or the units asked for, and passes them on",
       "fingerprint": "d1a2-b72aa4cb8f49e452"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 19,
-      "name": "test_show_returns_all_units_or_only_the_ones_asked_for",
+      "name": "test_show_returns_all_units_or_only_the_ones_asked_for: the CLI loads the whole record, or the units asked for, and passes them on",
       "fingerprint": "e062-5176038e18c73ae4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 13,
+      "name": "test_with_unit_no_file_but_those_of_the_units_asked_for_is_read: the CLI loads the whole record, or the units asked for, and passes them on",
+      "fingerprint": "69ef-b59ad47d29cc18e4"
     }
   ],
   "references": {}

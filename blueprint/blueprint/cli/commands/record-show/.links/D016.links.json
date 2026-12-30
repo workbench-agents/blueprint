@@ -5,19 +5,19 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
-      "name": "show: for a whole record, and --unit leaves size out",
+      "name": "show: for a whole record, size is given, and --unit leaves it out",
       "fingerprint": "b0bf-b0bff9b8bac3d3eb"
     },
     {
       "file": "plugin/cli/blueprint/record/size.py",
       "lines": 3,
-      "name": "SIGNAL, RULE: signal is 20, over_signal and a hint naming the rule when there are more",
+      "name": "SIGNAL, RULE: signal is 20, over_signal says when there are more, and then a hint names the rule",
       "fingerprint": "1e2f-397f60c5d80ee35f"
     },
     {
       "file": "plugin/cli/blueprint/record/size.py",
       "lines": 11,
-      "name": "size_fields: top_level_units counts the units without of; size_fields: signal is 20, over_signal and a hint naming the rule when there are more; size_fields: over the signal alone leaves the reply ok",
+      "name": "size_fields: top_level_units counts the units without of; size_fields: signal is 20, over_signal says when there are more, and then a hint names the rule; size_fields: that alone leaves the reply ok",
       "fingerprint": "0693-119ebd66624c8bcd"
     }
   ],
@@ -25,19 +25,19 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_size.py",
       "lines": 5,
-      "name": "test_a_record_at_the_signal_is_not_over_it_and_gets_no_hint: signal is 20, over_signal and a hint naming the rule when there are more",
+      "name": "test_a_record_at_the_signal_is_not_over_it_and_gets_no_hint: top_level_units counts the units without of; test_a_record_at_the_signal_is_not_over_it_and_gets_no_hint: signal is 20, over_signal says when there are more, and then a hint names the rule",
       "fingerprint": "d11f-960b40b6af219014"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_size.py",
       "lines": 9,
-      "name": "test_a_record_over_the_signal_says_so_with_a_hint_that_names_the_rule: signal is 20, over_signal and a hint naming the rule when there are more",
+      "name": "test_a_record_over_the_signal_says_so_with_a_hint_that_names_the_rule: for a whole record, size is given, and --unit leaves it out; test_a_record_over_the_signal_says_so_with_a_hint_that_names_the_rule: signal is 20, over_signal says when there are more, and then a hint names the rule; test_a_record_over_the_signal_says_so_with_a_hint_that_names_the_rule: that alone leaves the reply ok",
       "fingerprint": "69ef-61b162d034effa03"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_size.py",
       "lines": 8,
-      "name": "test_a_record_over_the_signal_still_validates_and_still_takes_a_unit: over the signal alone leaves the reply ok",
+      "name": "test_a_record_over_the_signal_still_validates_and_still_takes_a_unit: that alone leaves the reply ok",
       "fingerprint": "f930-5354acd4425b9bd7"
     },
     {
@@ -49,7 +49,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_size.py",
       "lines": 4,
-      "name": "test_show_of_named_units_leaves_the_size_out: for a whole record, and --unit leaves size out",
+      "name": "test_show_of_named_units_leaves_the_size_out: for a whole record, size is given, and --unit leaves it out",
       "fingerprint": "bffe-f93808a23b2bfeeb"
     }
   ],
