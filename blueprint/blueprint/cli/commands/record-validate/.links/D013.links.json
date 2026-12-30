@@ -3,17 +3,29 @@
   "wording": "dea4b7a578fecaa4",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/outline/model.py",
+      "lines": 2,
+      "name": "place_name: it names the topic or section in its text",
+      "fingerprint": "b69a-4388bcb3aa94fd1a"
+    },
+    {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 10,
-      "name": "coverage_issues",
-      "fingerprint": "1ddc-be8f359964ec9913"
+      "lines": 3,
+      "name": "Issue.stored: an issue of the kind coverage has no file",
+      "fingerprint": "f7a8-ff600d409dff4779"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 6,
+      "name": "coverage_issues: an issue of the kind coverage has no file; coverage_issues: it names the topic or section in its text",
+      "fingerprint": "3fed-8ea3bf894ad9de8c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 19,
-      "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none",
+      "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none: an issue of the kind coverage has no file; test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none: it names the topic or section in its text",
       "fingerprint": "4d8f-b5dd89c937f8fcb2"
     }
   ],

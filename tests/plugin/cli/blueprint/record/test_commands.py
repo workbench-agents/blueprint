@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from blueprint.shared import repo as repository
 from blueprint.unit.model import UNIT_NUMBER_SHAPE
 from tests.plugin.cli.blueprint.support import (
     AUTH,
@@ -462,6 +463,42 @@ def test_remove_refuses_a_record_that_holds_another(two_records, cli):
 
     assert cli("record", "remove", "design")[0] == 0
     assert cli("record", "remove", "lifecycle")[0] == 0
+
+
+def test_remove_names_every_record_inside_the_one_it_refuses(two_records, cli):
+    cli("record", "create", "--under", "blueprint", stdin=SYSTEM | {"short_name": "lifecycle"})
+    for inside in ("design", "judge"):
+        cli("record", "create", "--under", "lifecycle", stdin=AUTH | {"short_name": inside})
+    code, holds = cli("record", "remove", "lifecycle")
+    assert (code, holds["error"]) == (1, "not_allowed_now")
+    assert "holds other records: design, judge." in holds["message"]
+
+
+def test_a_lone_record_that_is_not_directly_in_the_records_folder_is_no_top_and_is_removed(repo, cli):
+    folder = repo / "blueprint" / "stray" / "auth"
+    folder.mkdir(parents=True)
+    (folder / "record.json").write_text(json.dumps(AUTH | {"schema_version": 1, "next_number": COUNTERS}))
+    commit_all(repo)
+    code, reply = cli("record", "remove", "auth")
+    assert code == 0, reply
+    assert not folder.exists()
+
+
+@pytest.mark.parametrize("words", [["tree", "init"], ["record", "create", "--under", "blueprint"]])
+def test_a_record_is_created_under_the_lock_of_the_repository(repo, cli, monkeypatch, words):
+    if words[0] == "record":
+        cli("tree", "init", stdin=SYSTEM)
+    held = []
+    write = repository.write_json
+
+    def probed(path: Path, data: object) -> None:
+        held.append(lock_is_held(repo))
+        write(path, data)
+
+    monkeypatch.setattr("blueprint.shared.repo.write_json", probed)
+    code, reply = cli(*words, stdin=AUTH | {"short_name": "billing"})
+    assert code == 0, reply
+    assert held == [True]
 
 
 def test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it(repo, cli):

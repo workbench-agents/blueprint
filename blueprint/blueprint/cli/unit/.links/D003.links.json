@@ -3,24 +3,54 @@
   "wording": "efea7b532138596a",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 4,
+      "name": "Loaded.unit: each unit file the CLI reads is checked against the model, every time",
+      "fingerprint": "ec4d-cd4cd5bb705652c4"
+    },
+    {
       "file": "plugin/cli/blueprint/shared/stored.py",
       "lines": 7,
-      "name": "read",
+      "name": "read: each unit file the CLI reads is checked against the model, every time",
       "fingerprint": "14e3-1f9f4b6131549c5f"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
-      "lines": 5,
-      "name": "read_unit",
-      "fingerprint": "05e8-f91544c27494a2d7"
+      "lines": 2,
+      "name": "read_unit: a file whose id and name disagree does not fit",
+      "fingerprint": "1fe9-317365f687d9dff5"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 2,
+      "name": "read_unit: each unit file the CLI reads is checked against the model, every time",
+      "fingerprint": "05e8-64f8665f5ecd14f1"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 15,
+      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show: each unit file the CLI reads is checked against the model, every time",
+      "fingerprint": "69ef-17812740c31585fc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 12,
+      "name": "test_create_waits_until_the_damaged_units_and_outline_are_repaired: each unit file the CLI reads is checked against the model, every time",
+      "fingerprint": "2a4e-174578bd7e6c7e3b"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
       "lines": 28,
-      "name": "test_a_unit_file_that_does_not_fit_the_model_is_returned_as_damaged_by_validate_alone",
+      "name": "test_a_unit_file_that_does_not_fit_the_model_is_returned_as_damaged_by_validate_alone: each unit file the CLI reads is checked against the model, every time; test_a_unit_file_that_does_not_fit_the_model_is_returned_as_damaged_by_validate_alone: a file whose id and name disagree does not fit",
       "fingerprint": "af34-45c0a71feedc848f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 16,
+      "name": "test_every_damaged_unit_is_named_at_once_and_a_healthy_one_can_still_be_read: each unit file the CLI reads is checked against the model, every time",
+      "fingerprint": "1147-a0ff8a7cf3892a84"
     }
   ],
   "references": {}
