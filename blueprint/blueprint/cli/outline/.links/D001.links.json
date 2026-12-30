@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/model.py",
-      "start": 45,
-      "end": 55,
+      "start": 46,
+      "end": 56,
       "name": "Outline",
       "fingerprint": "4bef91f924c82029"
     },
     {
       "file": "plugin/cli/blueprint/outline/store.py",
-      "start": 12,
-      "end": 40,
+      "start": 9,
+      "end": 34,
       "name": "OUTLINE_FILE, read_outline",
-      "fingerprint": "22fa91001a377064"
+      "fingerprint": "57a10e1c7f559162"
     }
   ],
   "proofs": [
