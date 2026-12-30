@@ -3,30 +3,48 @@
   "wording": "2fd3060a48547d65",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 1,
+      "name": "refuses a shallow clone for lines not found in their file",
+      "fingerprint": "8c50-8c50b28bca8216f8"
+    },
+    {
       "file": "plugin/cli/blueprint/links/history.py",
       "lines": 9,
-      "name": "check_full_history",
+      "name": "refuses a shallow clone for lines not found in their file; says to fetch the whole history",
       "fingerprint": "69cf-85b8acc99a40d7f5"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "lines": 8,
-      "name": "baseline: asked of git only then",
-      "fingerprint": "e05e-c65a731329d465d4"
+      "lines": 3,
+      "name": "refuses a shallow clone for lines not found in their file",
+      "fingerprint": "a0e8-e9c8aea693a9422d"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "lines": 2,
+      "name": "runs in one when every line is in its file",
+      "fingerprint": "e9c9-fd4026170e44343d"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 11,
+      "name": "test_a_shallow_clone_is_refused_only_when_a_file_must_be_found_in_history: refuses a shallow clone for lines not found in their file; test_a_shallow_clone_is_refused_only_when_a_file_must_be_found_in_history: runs in one when every line is in its file; test_a_shallow_clone_is_refused_only_when_a_file_must_be_found_in_history: says to fetch the whole history",
+      "fingerprint": "9d5f-9ccccad9f57216ec"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 10,
-      "name": "Refuses for lines not found in a file still there",
+      "name": "test_a_shallow_clone_is_refused_when_lines_must_be_looked_for_in_the_files_that_changed: refuses a shallow clone for lines not found in their file",
       "fingerprint": "3c49-f730b1b387f2d63d"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 11,
-      "name": "test_a_shallow_clone_is_refused_only_when_a_file_must_be_found_in_history",
-      "fingerprint": "9d5f-9ccccad9f57216ec"
+      "lines": 9,
+      "name": "test_a_shallow_clone_is_refused_when_one_or_two_lines_are_not_in_their_file: refuses a shallow clone for lines not found in their file",
+      "fingerprint": "c482-e126b7b4c4a2021d"
     }
   ],
   "references": {}

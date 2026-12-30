@@ -3,6 +3,18 @@
   "wording": "1586a34e8fb56902",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 1,
+      "name": "links check names such a unit as moved, not stale",
+      "fingerprint": "f589-f589af4a8a43d7ee"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/history.py",
+      "lines": 15,
+      "name": "in files of the same suffix that git holds and that changed since the baseline",
+      "fingerprint": "ed2f-6a3333134b2d0a29"
+    },
+    {
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 8,
       "name": "links check names such a unit as moved, not stale",
@@ -10,88 +22,88 @@
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "lines": 38,
-      "name": "Elsewhere",
-      "fingerprint": "b6fb-0a2e8d57802e4f03"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/stale.py",
-      "lines": 6,
-      "name": "Looked for when their file no longer holds them",
-      "fingerprint": "3eba-f7ce5808b9d87252"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/stale.py",
-      "lines": 2,
-      "name": "Three lines or more",
-      "fingerprint": "f4bc-4bb11e32076dafd5"
+      "lines": 12,
+      "name": "in files of the same suffix that git holds and that changed since the baseline; moved when they stand in one place there; and did not stand there before",
+      "fingerprint": "53f5-68366f261f05a715"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 11,
-      "name": "traced",
+      "name": "looked for when their file no longer holds them",
       "fingerprint": "8f8f-a08e72d6e9a6a856"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "lines": 1,
+      "name": "three lines or more",
+      "fingerprint": "4374-43743f448f0113b4"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "lines": 2,
+      "name": "three lines or more",
+      "fingerprint": "c7b2-648c497017e81513"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 8,
-      "name": "Files that changed, new or not",
-      "fingerprint": "88aa-769f295f5c1a406c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 6,
-      "name": "Looked for when their file no longer holds them",
-      "fingerprint": "7052-8be58bc09541a563"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 9,
-      "name": "Same suffix, held by git",
+      "name": "test_a_copy_in_another_kind_of_file_or_one_git_does_not_hold_is_not_where_the_lines_went: in files of the same suffix that git holds and that changed since the baseline",
       "fingerprint": "4f36-d205770c049a404e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 5,
-      "name": "Three lines or more",
-      "fingerprint": "f452-f8e3dd33f1c17959"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 9,
-      "name": "Where they did not stand before",
+      "name": "test_a_copy_that_stood_in_a_file_renamed_since_is_not_where_the_lines_went: and did not stand there before",
       "fingerprint": "684b-7c108580a510da45"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 10,
-      "name": "test_a_copy_that_stood_there_before_is_not_where_the_lines_went",
+      "name": "test_a_copy_that_stood_there_before_is_not_where_the_lines_went: and did not stand there before",
       "fingerprint": "cae1-692b9f1cc7488933"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "test_a_place_of_two_lines_is_not_looked_for_in_other_files: three lines or more",
+      "fingerprint": "f452-f8e3dd33f1c17959"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "test_lines_moved_to_a_file_that_was_there_before_are_found_in_it: in files of the same suffix that git holds and that changed since the baseline",
+      "fingerprint": "88aa-769f295f5c1a406c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 11,
-      "name": "test_lines_moved_to_another_file_are_listed_there_when_their_unit_is_stale",
+      "name": "test_lines_moved_to_another_file_are_listed_there_when_their_unit_is_stale: links check names such a unit as moved, not stale",
       "fingerprint": "21cc-4dfe284f1e08cecc"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 9,
-      "name": "test_lines_moved_to_another_file_as_they_were_leave_their_unit_intact_and_are_named",
+      "name": "test_lines_moved_to_another_file_as_they_were_leave_their_unit_intact_and_are_named: three lines or more; test_lines_moved_to_another_file_as_they_were_leave_their_unit_intact_and_are_named: links check names such a unit as moved, not stale",
       "fingerprint": "c982-d03e1bfcc9fb879d"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 7,
-      "name": "test_lines_that_now_stand_twice_are_not_guessed_at",
+      "name": "test_lines_that_now_stand_twice_are_not_guessed_at: moved when they stand in one place there",
       "fingerprint": "6b73-878d327327715047"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "test_lines_that_shifted_in_their_file_are_found_there_though_another_file_has_a_new_copy: looked for when their file no longer holds them",
+      "fingerprint": "7052-8be58bc09541a563"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 18,
-      "name": "Looked for when their file is gone",
+      "name": "test_places_that_end_up_at_the_same_lines_are_one: looked for when their file no longer holds them",
       "fingerprint": "ef56-b981694e2864e288"
     }
   ],
