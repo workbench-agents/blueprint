@@ -10,8 +10,14 @@
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 6,
+      "name": "refuses a file git does not track",
+      "fingerprint": "6e40-597a25bc33376d9c"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
       "lines": 2,
-      "name": "refuses lines that are all empty",
+      "name": "refuses lines that are all empty, and no others for a blank line",
       "fingerprint": "1ddd-ff13be4c0aa806f1"
     },
     {
@@ -23,63 +29,93 @@
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 7,
-      "name": "the CLI takes the fingerprints",
+      "name": "takes the fingerprints",
       "fingerprint": "1ef1-54b1bb013f2343b1"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 9,
+      "name": "the CLI checks each anchor and each proof, and refuses",
+      "fingerprint": "29c7-68c0c29ce34dc3d1"
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 7,
-      "name": "the CLI sets the state and the wordings",
+      "name": "sets the state and the wordings",
       "fingerprint": "e2a9-e5f10902c88015e8"
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 5,
+      "name": "the CLI checks each anchor and each proof, and refuses",
+      "fingerprint": "ac2d-7550623f4a67f680"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 8,
-      "name": "the CLI writes the file",
+      "name": "writes the file",
       "fingerprint": "fe43-3226872550f7033b"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "lines": 22,
-      "name": "the agent gives each place's file, lines and optional name",
-      "fingerprint": "c97c-8887bf68e273548a"
+      "lines": 6,
+      "name": "the agent gives each anchor's and proof's file, lines and optional name",
+      "fingerprint": "d9a4-209f73c9c2068db9"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 7,
+      "name": "the agent gives each anchor's and proof's file, lines and optional name",
+      "fingerprint": "5d58-98bc234e7e181426"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "lines": 3,
+      "name": "writes the file",
+      "fingerprint": "d622-ae0a1a018ea51f11"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 3,
+      "name": "test_a_line_two_units_are_linked_to_counts_once: refuses lines that are all empty, and no others for a blank line",
+      "fingerprint": "9105-3920b7c86e166dc8"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 4,
-      "name": "Nothing else writes the file",
+      "name": "test_a_check_writes_no_lines_anew_for_a_unit_that_only_shifted: nothing else writes the file",
       "fingerprint": "bd66-d4ae2c3e830e6cc1"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 5,
-      "name": "Refuses lines that are not there, a proof's too",
+      "name": "test_a_proof_is_checked_like_an_anchor: the CLI checks each anchor and each proof, and refuses; test_a_proof_is_checked_like_an_anchor: refuses lines the file does not have",
       "fingerprint": "4b3e-65dcad686921ff62"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 19,
-      "name": "The CLI takes the fingerprints",
-      "fingerprint": "af34-bac179f47605ce68"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 18,
-      "name": "refuses a file git does not track; refuses lines the file does not have; refuses lines that are all empty",
+      "name": "test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: the CLI checks each anchor and each proof, and refuses; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses a file git does not track; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses lines the file does not have; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses lines that are all empty, and no others for a blank line",
       "fingerprint": "af34-43304c0a9ff6fc7f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
-      "name": "the CLI takes the fingerprints; the agent gives each place's file, lines and optional name; the CLI sets the state and the wordings; the CLI writes the file",
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: the agent gives each anchor's and proof's file, lines and optional name; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: takes the fingerprints; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: sets the state and the wordings; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: writes the file",
       "fingerprint": "3e3f-521dd846e82690fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 19,
+      "name": "test_links_that_do_not_fit_the_schema_are_refused: the agent gives each anchor's and proof's file, lines and optional name",
+      "fingerprint": "af34-bac179f47605ce68"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_schema.py",
       "lines": 3,
-      "name": "The agent gives file, lines and an optional name",
+      "name": "test_the_schema_of_a_link_is_published: the agent gives each anchor's and proof's file, lines and optional name",
       "fingerprint": "25c5-38181f0a12cf7d80"
     }
   ],

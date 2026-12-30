@@ -4,20 +4,44 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 30,
-      "name": "since",
-      "fingerprint": "b748-d4427dddc49f4706"
+      "lines": 6,
+      "name": "names its code, tests and unit files, and no others",
+      "fingerprint": "4bf3-77db9f258978e27a"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 1,
+      "name": "names its code, tests and unit files, and no others; those the working tree or the index has otherwise than HEAD",
+      "fingerprint": "13e2-13e2b606803fa363"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 1,
+      "name": "names the baseline of each stale unit, from which git log names the commits",
+      "fingerprint": "93cf-93cfc334f28d31e5"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 1,
+      "name": "names the baseline of each stale unit, from which git log names the commits",
+      "fingerprint": "bd96-bd96fee2126fe3ce"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/history.py",
+      "lines": 6,
+      "name": "names the baseline of each stale unit, from which git log names the commits",
+      "fingerprint": "7516-a053bc06f71095ac"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
       "lines": 4,
-      "name": "dirty",
+      "name": "those the working tree or the index has otherwise than HEAD",
       "fingerprint": "166e-457ca37a58886454"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
       "lines": 7,
-      "name": "changed",
+      "name": "those the working tree or the index has otherwise than HEAD",
       "fingerprint": "d3b5-17cb876e673ffebf"
     }
   ],
@@ -25,38 +49,38 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 4,
-      "name": "Files the index has otherwise than HEAD",
+      "name": "test_a_change_that_is_only_staged_is_named: those the working tree or the index has otherwise than HEAD",
       "fingerprint": "c896-d5e931c319172d8c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 4,
-      "name": "Its own unit file, and a renamed file under its new name",
-      "fingerprint": "9a8f-2ca33e989229bb29"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 7,
-      "name": "a links file not committed names the commit that last wrote it",
-      "fingerprint": "a67f-66565aa221e17e18"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 6,
-      "name": "test_a_cited_unit_revised_but_not_committed_is_named_by_its_file",
+      "name": "test_a_cited_unit_revised_but_not_committed_is_named_by_its_file: names its code, tests and unit files, and no others",
       "fingerprint": "2dbf-d8636db6c5dde7e8"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 8,
-      "name": "test_a_stale_unit_names_its_baseline_and_none_of_its_files_when_the_change_is_committed",
+      "name": "test_a_stale_unit_names_its_baseline_and_none_of_its_files_when_the_change_is_committed: names the baseline of each stale unit, from which git log names the commits; test_a_stale_unit_names_its_baseline_and_none_of_its_files_when_the_change_is_committed: those the working tree or the index has otherwise than HEAD",
       "fingerprint": "afee-92a61fb3a71df05c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 4,
-      "name": "test_a_stale_unit_names_its_files_with_a_change_not_committed_yet",
+      "name": "test_a_stale_unit_names_its_files_with_a_change_not_committed_yet: names its code, tests and unit files, and no others; test_a_stale_unit_names_its_files_with_a_change_not_committed_yet: those the working tree or the index has otherwise than HEAD",
       "fingerprint": "433a-a5a39683667d61a0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "test_a_stale_unit_names_its_own_file_and_a_staged_one_under_its_new_name: names its code, tests and unit files, and no others",
+      "fingerprint": "9a8f-2ca33e989229bb29"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 7,
+      "name": "test_a_unit_linked_again_but_not_committed_names_the_commit_that_last_wrote_its_file: names the baseline of each stale unit, from which git log names the commits; test_a_unit_linked_again_but_not_committed_names_the_commit_that_last_wrote_its_file: names its code, tests and unit files, and no others",
+      "fingerprint": "a67f-66565aa221e17e18"
     }
   ],
   "references": {

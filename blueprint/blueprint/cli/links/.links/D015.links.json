@@ -4,71 +4,119 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/code.py",
-      "lines": 2,
-      "name": "Both ends included",
-      "fingerprint": "063b-5ceb7187b3f7951a"
+      "lines": 4,
+      "name": "a line ends only at LF, as git counts lines",
+      "fingerprint": "d030-87fbaf82a648f220"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 1,
-      "name": "Both ends included, from the root",
+      "name": "both ends are included",
       "fingerprint": "2219-221997601b697968"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 2,
+      "name": "both ends are included",
+      "fingerprint": "17b6-5f2a1d92e5dc6b78"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 1,
+      "name": "its path runs from the repository root with /",
+      "fingerprint": "c4b9-c4b91b1d0c88a453"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
       "lines": 3,
-      "name": "from the root",
+      "name": "its path runs from the repository root with /",
       "fingerprint": "2499-8ffae86efc3975ea"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
-      "lines": 4,
-      "name": "lines_of",
-      "fingerprint": "d030-87fbaf82a648f220"
+      "lines": 2,
+      "name": "lines count from 1",
+      "fingerprint": "52ab-aab253036c693ecf"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 2,
+      "name": "lines count from 1; both ends are included",
+      "fingerprint": "063b-5ceb7187b3f7951a"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "lines": 33,
-      "name": "NewPlace",
-      "fingerprint": "1adf-68c633a1005ec27d"
+      "lines": 5,
+      "name": "both ends are included",
+      "fingerprint": "4856-3577f4cb12fff10d"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 1,
+      "name": "its path runs from the repository root with /",
+      "fingerprint": "9f90-9f9002d103e65548"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 6,
+      "name": "its path runs from the repository root with /",
+      "fingerprint": "1adf-f7e3ece99b69df3c"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 2,
+      "name": "lines count from 1",
+      "fingerprint": "451e-8e097dbbec138ba0"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "lines": 3,
-      "name": "test_a_path_runs_from_the_repository_root",
+      "name": "test_a_path_runs_from_the_repository_root: its path runs from the repository root with /",
       "fingerprint": "a656-8c184784e438d588"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "lines": 4,
-      "name": "test_a_path_that_does_not_run_from_the_root_with_slashes_is_refused",
+      "name": "test_a_path_that_does_not_run_from_the_root_with_slashes_is_refused: its path runs from the repository root with /",
       "fingerprint": "d465-95fd75a2b9c78fd3"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 43,
-      "name": "Both ends included",
-      "fingerprint": "3e3f-521dd846e82690fd"
+      "file": "tests/plugin/cli/blueprint/links/test_model.py",
+      "lines": 4,
+      "name": "test_a_place_ends_at_or_after_its_start: both ends are included",
+      "fingerprint": "8957-8490afad77193322"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_the_places_show_with_links_returns_are_at_the_lines_their_code_is_at_now: lines count from 1; test_the_places_show_with_links_returns_are_at_the_lines_their_code_is_at_now: both ends are included",
+      "fingerprint": "9d2e-cbb19e022a8ba97a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 5,
-      "name": "Its path runs from the root",
+      "name": "test_a_place_runs_from_the_root_wherever_the_command_is_run: its path runs from the repository root with /",
       "fingerprint": "18c0-239f5e5637cf6f72"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 19,
-      "name": "Lines count from 1",
-      "fingerprint": "af34-bac179f47605ce68"
+      "lines": 8,
+      "name": "test_lines_are_counted_as_git_counts_them_so_a_lone_cr_ends_no_line: a line ends only at LF, as git counts lines",
+      "fingerprint": "599d-9e0f090eb4825bef"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 8,
-      "name": "test_lines_are_counted_as_git_counts_them_so_a_lone_cr_ends_no_line",
-      "fingerprint": "599d-9e0f090eb4825bef"
+      "lines": 43,
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: lines count from 1; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: both ends are included",
+      "fingerprint": "3e3f-521dd846e82690fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 19,
+      "name": "test_links_that_do_not_fit_the_schema_are_refused: lines count from 1",
+      "fingerprint": "af34-bac179f47605ce68"
     }
   ],
   "references": {}
