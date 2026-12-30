@@ -23,5 +23,11 @@
       "fingerprint": "157a-68f45148895db165"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "A repeated call without a name, or anywhere outside the record's folder, writes nothing",
+      "note": "P1 calls record validate auth alone and compares only the files of blueprint/auth. A validate_all that writes, such as a summary kept in a file or a record.json brought up to date, and a named call that writes at the root of the repository or beside the record, leave every test green. No test that is not linked looks at it. P1 with argv [] and [auth], as P2 has it, comparing every file of repo, would prove it."
+    }
+  ]
 }

@@ -67,5 +67,11 @@
   ],
   "references": {
     "record:D009": "2e72272fc04e0a7c"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "record show --unit mentions neither a structure issue nor a faulty of",
+      "note": "show() has its own branch for --unit (commands.py:149-153). Adding the issues found there, in the way of misplaced_fields (nothing when there are none), leaves every test green: P2 and P4 show the whole record only. test_only_a_damaged_file_of_the_units_asked_for_stops_show (record/test_commands.py) and test_units_named_with_unit_come_without_the_coverage (record/test_coverage.py) pin the reply's names, but with neither fault there."
+    }
+  ]
 }
