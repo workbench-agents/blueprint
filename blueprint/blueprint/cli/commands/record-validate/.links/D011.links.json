@@ -1,19 +1,49 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "325699bdb8e34f8c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 6,
-      "name": "validate: one list",
+      "name": "validate: one list: The issues are one list, not grouped",
       "fingerprint": "2be4-221d39a8687d75fb"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 7,
+      "name": "issues_of: The issues are one list, not grouped",
+      "fingerprint": "0474-b05888b2e105891e"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 4,
+      "name": "test_structure_issues_come_last_in_a_records_list: The issues are one list, not grouped",
+      "fingerprint": "5cab-f39750f81f4c0ea3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 18,
+      "name": "test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer: The issues are one list, not grouped",
+      "fingerprint": "e98a-ac4f01f8003efb53"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 23,
+      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: The issues are one list, not grouped",
+      "fingerprint": "af34-273cfb19c96733e8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 17,
+      "name": "test_a_link_that_names_no_unit_is_a_reference_issue: The issues are one list, not grouped",
+      "fingerprint": "d8e6-9eb89aeb4905eed0"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 15,
-      "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order",
+      "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order: The issues are one list, not grouped",
       "fingerprint": "7fd6-2f3673331ea2df7b"
     }
   ],

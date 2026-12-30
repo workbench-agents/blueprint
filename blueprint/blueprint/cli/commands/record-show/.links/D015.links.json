@@ -4,32 +4,32 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 8,
-      "name": "its record, and a system above it",
-      "fingerprint": "96a2-a7453740ad324dce"
+      "lines": 4,
+      "name": "With --unit it stops only --links of its own unit",
+      "fingerprint": "1569-33d23cce53da7551"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 4,
-      "name": "with --unit only --links of its own unit",
-      "fingerprint": "1569-33d23cce53da7551"
+      "lines": 9,
+      "name": "damaged_in_view: A damaged links file stops record show of its record and of a system above it",
+      "fingerprint": "0788-80d814537261a3a1"
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
       "lines": 2,
-      "name": "damaged_links",
+      "name": "A damaged links file stops record show of its record and of a system above it",
       "fingerprint": "5c08-3534419b0b9a3ea2"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
       "lines": 12,
-      "name": "state_of: the state is computed from the links files",
+      "name": "state_of: The state of a record is computed from the links files",
       "fingerprint": "7c54-4102fb182995e735"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
       "lines": 4,
-      "name": "unit_states: the state is computed from the links files",
+      "name": "unit_states: The state of a record is computed from the links files",
       "fingerprint": "d7e7-6a9c9f2b5fb590d8"
     }
   ],
@@ -37,14 +37,20 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 12,
-      "name": "its record, and --links of its own unit",
+      "name": "A damaged links file stops record show of its record and of a system above it; With --unit it stops only --links of its own unit",
       "fingerprint": "52ae-cab2fcdf5f4c4027"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "lines": 13,
-      "name": "a system above it",
+      "name": "A damaged links file stops record show of its record and of a system above it; test_a_unit_takes_its_state_from_its_links_file: The state of a record is computed from the links files",
       "fingerprint": "68ef-8cd7685e2dcc1c08"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 10,
+      "name": "test_a_damaged_links_file_of_any_component_leaves_a_system_with_no_state: A damaged links file stops record show of its record and of a system above it",
+      "fingerprint": "834d-7e81374b967a3ca2"
     }
   ],
   "references": {

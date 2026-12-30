@@ -1,50 +1,98 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "34e06d02f2b93c3b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 22,
-      "name": "setup: setup writes one workflow, for commits to the default branch",
-      "fingerprint": "d5c3-09dd5858eed0a05b"
+      "lines": 1,
+      "name": "WORKFLOW: setup writes one GitHub workflow",
+      "fingerprint": "d38a-d38afe50b148dde9"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 1,
+      "name": "setup, the address: the README shows them from that branch",
+      "fingerprint": "bb91-bb91b80ef9470fb0"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 1,
+      "name": "setup, the branch: it runs on each commit to the default branch",
+      "fingerprint": "0a5f-0a5feebf22df5769"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 7,
+      "name": "setup, the file: setup writes one GitHub workflow",
+      "fingerprint": "7b74-6d6711e78818ec10"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 3,
+      "name": "setup, the lines for the README: the README shows them from that branch",
+      "fingerprint": "f086-6a33a64e14e17138"
     },
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
       "lines": 2,
-      "name": "draw the badges: it draws the badges of badge show and writes them to the branch badges",
+      "name": "draw the badges: it draws the badges of badge show",
       "fingerprint": "5b3c-34b4bca9a19dbecd"
     },
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
       "lines": 3,
-      "name": "the trigger: setup writes one workflow, for commits to the default branch",
+      "name": "the trigger: it runs on each commit to the default branch",
       "fingerprint": "e96d-937e18a7fbd85bd3"
     },
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
-      "lines": 8,
-      "name": "write the badges: it draws the badges of badge show and writes them to the branch badges",
-      "fingerprint": "b030-a94e7e18fa20c626"
+      "lines": 10,
+      "name": "write the badges: it writes them to the branch badges",
+      "fingerprint": "1af1-0a0932ea2db850cc"
     }
   ],
   "proofs": [
     {
+      "file": "tests/github/workflows/test_blueprint_badges.py",
+      "lines": 3,
+      "name": "test_blueprints_own_workflow_is_the_one_it_ships_but_for_the_cli_it_runs: it runs on each commit to the default branch",
+      "fingerprint": "2e08-6fd77dd7a5baa8f3"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 11,
-      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: setup writes one workflow, for commits to the default branch",
+      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: setup writes one GitHub workflow; test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: it runs on each commit to the default branch; test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: the README shows them from that branch",
       "fingerprint": "f8dd-81a8f54587b1fb26"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 4,
+      "name": "test_the_spec_line_is_given_once_the_repository_names_its_code: the README shows them from that branch",
+      "fingerprint": "2392-cf5346f1e1f639b7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "lines": 3,
+      "name": "test_a_repository_that_no_longer_names_its_code_loses_the_spec_badge_alone: it writes them to the branch badges",
+      "fingerprint": "61ca-8eba3848905fe1e0"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
       "lines": 6,
-      "name": "test_the_badges_are_drawn_by_the_release_the_repository_pins: it draws the badges of badge show and writes them to the branch badges",
+      "name": "test_the_badges_are_drawn_by_the_release_the_repository_pins: it draws the badges of badge show",
       "fingerprint": "11e9-f124d3535917264a"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
       "lines": 5,
-      "name": "test_the_badges_are_written_to_their_branch_and_the_rest_of_it_is_kept: it draws the badges of badge show and writes them to the branch badges",
+      "name": "test_the_badges_are_written_to_their_branch_and_the_rest_of_it_is_kept: it writes them to the branch badges",
       "fingerprint": "fa56-fa0f63acaf2ac538"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "lines": 3,
+      "name": "test_the_first_run_starts_the_branch: it writes them to the branch badges",
+      "fingerprint": "72ec-6a38466c8f022b96"
     }
   ],
   "references": {}

@@ -1,20 +1,50 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "8d056e4be09ab90f",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
-      "lines": 5,
-      "name": "the pinned release: no version in the file: the pin is read on each run and that release draws",
-      "fingerprint": "6988-e512cf1ea459109d"
+      "lines": 2,
+      "name": "the pin: it reads the pin in .workbench.toml on each run",
+      "fingerprint": "794a-9c1c157dc8ce6d4a"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/workflow.yml",
+      "lines": 3,
+      "name": "the pinned release: it draws with that release",
+      "fingerprint": "34cf-b205f8c7206047ee"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "lines": 3,
+      "name": "test_a_pin_is_read_under_an_indented_header_with_a_comment: it reads the pin in .workbench.toml on each run",
+      "fingerprint": "b94d-1272f12a8e697cd4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "lines": 3,
+      "name": "test_a_pin_is_read_whatever_its_line_endings: it reads the pin in .workbench.toml on each run",
+      "fingerprint": "cbf8-6f988b22bbfa5beb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
       "lines": 6,
-      "name": "test_the_badges_are_drawn_by_the_release_the_repository_pins: no version in the file: the pin is read on each run and that release draws",
+      "name": "test_the_badges_are_drawn_by_the_release_the_repository_pins: it reads the pin in .workbench.toml on each run; test_the_badges_are_drawn_by_the_release_the_repository_pins: it draws with that release",
       "fingerprint": "11e9-f124d3535917264a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "lines": 4,
+      "name": "test_the_release_is_fetched_from_blueprints_repository: it draws with that release",
+      "fingerprint": "2793-4a00e23dbd1e09b1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "lines": 2,
+      "name": "test_with_no_pin_nothing_is_fetched_or_handed_over: it reads the pin in .workbench.toml on each run",
+      "fingerprint": "e267-fdc025302c27ba70"
     }
   ],
   "references": {}

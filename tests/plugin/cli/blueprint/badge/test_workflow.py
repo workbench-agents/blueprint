@@ -61,6 +61,17 @@ def test_a_pin_is_read_whatever_its_line_endings(drawn):
     assert called.startswith("1.2.3 ")
 
 
+def test_a_pin_is_read_under_an_indented_header_with_a_comment(drawn):
+    _, _, called = drawn({"units": {"svg": BADGES["units"]}}, 0, '  [blueprint]  # ours\nversion = "1.2.3"\n')
+    assert called.startswith("1.2.3 ")
+
+
+def test_the_release_is_fetched_from_blueprints_repository(drawn):
+    _, _, called = drawn({"units": {"svg": BADGES["units"]}}, 0)
+    source = "git+https://github.com/workbench-agents/blueprint@blueprint--v1.2.3#subdirectory=plugin/cli"
+    assert f"--from {source} blueprint badge show\n" in called
+
+
 def test_with_no_pin_nothing_is_fetched_or_handed_over(drawn):
     assert drawn({}, 0, "") == (1, "", "")
 

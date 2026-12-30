@@ -76,6 +76,14 @@ def test_remove_waits_while_a_unit_left_behind_is_damaged(three, cli):
     assert (three / "D002.json").exists()
 
 
+def test_a_damaged_unit_is_removed(three, repo, cli):
+    (three / "R001.json").write_text("{")
+    commit_all(repo)
+    code, reply = cli("unit", "remove", "auth", "--unit", "R001")
+    assert code == 0, reply
+    assert not (three / "R001.json").exists()
+
+
 @pytest.mark.parametrize("where", ["D001.json", ".links/D001.links.json"])
 def test_remove_refuses_a_unit_named_elsewhere(three, repo, cli, where):
     path = three / where
@@ -93,6 +101,30 @@ def test_remove_refuses_a_unit_named_elsewhere(three, repo, cli, where):
     assert reply["error"] == "not_allowed_now"
     assert f"auth/{where} names auth:R001" in reply["message"]
     assert ("blueprint unit link" in reply["hint"]) == where.startswith(".links")
+
+
+def test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again(three, repo, cli):
+    # The usual case: the unit is linked and still cites the one to remove.
+    path = three / "D001.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"statement": "As [[R001]] says."}))
+    write_links(repo, "D001", json.dumps(LINKED_LINKS | {"references": {"auth:R001": "0" * 16}}))
+    commit_all(repo)
+    code, reply = cli("unit", "remove", "auth", "--unit", "R001")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "auth/D001.json names auth:R001" in reply["message"]
+    assert "auth/.links/D001.links.json names auth:R001" in reply["message"]
+    assert "blueprint unit link" in reply["hint"]
+
+
+def test_a_links_file_without_its_unit_that_stops_a_removal_is_left_to_the_user(three, repo, cli):
+    # As a merge leaves it, when one side removed the unit and the other linked it: unit link finds no unit.
+    write_links(repo, "D003", json.dumps(LINKED_LINKS | {"references": {"auth:R001": "0" * 16}}))
+    commit_all(repo)
+    code, reply = cli("unit", "remove", "auth", "--unit", "R001")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "auth/.links/D003.links.json names auth:R001" in reply["message"]
+    assert "When it has no unit" in reply["hint"]
+    assert "tell the user to remove the file" in reply["hint"]
 
 
 def test_a_unit_only_mentioned_in_the_texts_of_a_links_file_is_removed(three, repo, cli):
