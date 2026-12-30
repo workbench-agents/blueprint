@@ -110,6 +110,12 @@ def test_a_malformed_unit_number_is_refused(repo, cli, unit):
     assert reply["hint"] == f"A unit number is {UNIT_NUMBER_SHAPE}."
 
 
+def test_a_malformed_unit_number_after_a_right_one_is_refused(auth, cli):
+    code, reply = cli("record", "show", "auth", "--unit", "D001", "--unit", "../record")
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert reply["message"] == "Not a unit number: ../record."
+
+
 @pytest.mark.parametrize("flags", [[], ["--format", "json"]])
 def test_json_is_the_format_when_none_is_named_and_may_be_named(repo, cli, flags):
     cli("tree", "init", stdin=AUTH)

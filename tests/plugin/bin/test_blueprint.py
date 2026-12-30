@@ -343,6 +343,13 @@ def test_a_list_that_names_the_tool_is_not_its_section(tmp_path: Path) -> None:
     assert read_by_the_shell(path) == []
 
 
+def test_the_version_of_the_next_tool_is_not_taken_for_a_missing_pin(tmp_path: Path) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text('[blueprint]\n\n[caliper]\nversion = "9.9.9"\n')
+
+    assert read_by_the_shell(path) == ["section"]
+
+
 def spy_on(tmp_path: Path, name: str, line: str) -> Path:
     """A stand-in for a tool on the PATH that logs line, with the shell's expansions, and runs the real one."""
     real = shutil.which(name)
