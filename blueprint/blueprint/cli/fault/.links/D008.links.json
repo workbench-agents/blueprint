@@ -104,7 +104,7 @@
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 10,
       "name": "test_a_damaged_file_a_command_does_not_read_does_not_stop_it: A command is stopped only by a damaged file it reads",
-      "fingerprint": "0d67-ec64b69ac1aa13cd"
+      "fingerprint": "0d67-0eea2455c8c4d821"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
@@ -135,6 +135,12 @@
       "lines": 13,
       "name": "those of a component: A damaged unit or links file stops record show",
       "fingerprint": "68ef-8cd7685e2dcc1c08"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 5,
+      "name": "test_units_named_with_unit_show_no_outline: Record show --unit returns a healthy unit",
+      "fingerprint": "c9c3-6ca75ba9b60b64b8"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
@@ -174,9 +180,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 14,
+      "name": "test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal: A command is stopped only by a damaged file it reads",
+      "fingerprint": "af34-166490aa24a43d00"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 5,
       "name": "test_remove_waits_while_a_unit_left_behind_is_damaged: A damaged unit stops unit remove unless it goes too",
       "fingerprint": "4259-57ff5d2b76253a2a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 16,
+      "name": "test_every_damaged_unit_is_named_at_once_and_a_healthy_one_can_still_be_read: Record show --unit returns a healthy unit",
+      "fingerprint": "1147-a0ff8a7cf3892a84"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",

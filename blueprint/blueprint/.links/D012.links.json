@@ -5,31 +5,37 @@
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "the skill sync: a unit may hold a decision about the implementation, and no description of it",
+      "name": "the skill sync, what a decision is: An implementation decision is a choice among alternatives that binds whoever builds it",
+      "fingerprint": "662e-662e123e7f2c8445"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "the skill sync: A unit may hold a decision about the implementation, and no description of it",
       "fingerprint": "3e67-3e6714c2c50e476a"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
       "lines": 2,
-      "name": "links_file: where a unit is built is kept in its links file",
+      "name": "links_file: Where a unit is built is kept in its links file",
       "fingerprint": "9565-840c8ffdd6d98b62"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
       "lines": 3,
-      "name": "write_links: where a unit is built is kept in its links file",
+      "name": "write_links: Where a unit is built is kept in its links file",
       "fingerprint": "d622-ae0a1a018ea51f11"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 1,
-      "name": "the wording sync proposes: a unit may hold a decision about the implementation, and no description of it",
+      "name": "the wording sync proposes: A unit may hold a decision about the implementation, and no description of it",
       "fingerprint": "1e34-1e347aea9c0969c4"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 2,
-      "name": "NewUnit takes no other field: a unit has no field for where it is built",
+      "name": "NewUnit takes no other field: A unit has no field for where it is built",
       "fingerprint": "466a-a656ebdd8172404b"
     }
   ],
@@ -37,25 +43,25 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
-      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: where a unit is built is kept in its links file",
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: Where a unit is built is kept in its links file",
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 21,
-      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: a unit has no field for where it is built",
+      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: A unit has no field for where it is built",
       "fingerprint": "af34-29ede7efc162737f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 12,
-      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: a unit has no field for where it is built",
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: A unit has no field for where it is built",
       "fingerprint": "d7ea-20fc979487279bed"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
       "lines": 7,
-      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: a unit has no field for where it is built",
+      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: A unit has no field for where it is built",
       "fingerprint": "de81-0172a6666f3b1764"
     }
   ],

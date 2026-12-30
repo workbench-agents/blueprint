@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "ec511d11a6191c3b",
+  "wording": "c64e3656b2a43f35",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/batch.py",
@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 2,
-      "name": "links check, badge show, coverage, sync, verify: one that counts units needs record.json of every record it counts",
+      "name": "links check, badge show, coverage, sync, verify: One that counts units needs record.json of every record it counts",
       "fingerprint": "6671-03d9270684010e0d"
     },
     {
@@ -23,7 +23,7 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 2,
-      "name": "record show of a system: one that counts units needs record.json of every record it counts",
+      "name": "record show of a system: One that counts units needs record.json of every record it counts",
       "fingerprint": "502c-3cd6cfa82c66c900"
     },
     {
@@ -37,6 +37,12 @@
       "lines": 14,
       "name": "types, record: A command that needs record.json answers failed when it cannot be used",
       "fingerprint": "f3d0-13e7c41b5f243dd7"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 5,
+      "name": "types: One that counts units does not need its counters",
+      "fingerprint": "f3d0-ed8ef5e88c42e340"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
@@ -97,13 +103,19 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 9,
-      "name": "test_units_are_counted_only_once_every_record_file_can_be_used: one that counts units needs record.json of every record it counts",
+      "name": "test_units_are_counted_only_once_every_record_file_can_be_used: One that counts units needs record.json of every record it counts",
       "fingerprint": "3d02-147e3e218094f2a8"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "test_units_are_counted_while_a_counter_is_too_low: One that counts units does not need its counters",
+      "fingerprint": "3d02-c26422ad4254ac28"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 7,
-      "name": "test_units_are_not_counted_while_the_record_file_of_a_later_record_cannot_be_used: one that counts units needs record.json of every record it counts",
+      "name": "test_units_are_not_counted_while_the_record_file_of_a_later_record_cannot_be_used: One that counts units needs record.json of every record it counts",
       "fingerprint": "8394-f8c50cd310cdccce"
     },
     {
@@ -115,7 +127,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "lines": 10,
-      "name": "test_a_system_has_no_state_while_the_file_of_a_record_beneath_it_cannot_be_used: one that counts units needs record.json of every record it counts",
+      "name": "test_a_system_has_no_state_while_the_file_of_a_record_beneath_it_cannot_be_used: One that counts units needs record.json of every record it counts",
       "fingerprint": "ddb1-941942b1f6c37f34"
     },
     {

@@ -5,31 +5,31 @@
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 10,
-      "name": "files_of: an entry is a file, a folder or a git pattern; files_of: the files git holds that code or tests match count, unless leave_out matches them",
+      "name": "files_of: An entry is a file, a folder or a git pattern; files_of: The files git holds that code or tests match count, unless leave_out matches them",
       "fingerprint": "9e40-0ac95bc348a40af2"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 2,
-      "name": "read, the table: the table [blueprint.coverage] of .workbench.toml holds code and, when wanted, tests and leave_out",
+      "name": "read, the table: The table [blueprint.coverage] of .workbench.toml holds code and, when wanted, tests and leave_out",
       "fingerprint": "fef7-10dba85dc92d5ca7"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 3,
-      "name": "read, which files count: the files git holds that code or tests match count, unless leave_out matches them; read, which files count: a file that both code and tests match is a test",
+      "name": "read, which files count: The files git holds that code or tests match count, unless leave_out matches them; read, which files count: A file that both code and tests match is a test",
       "fingerprint": "d664-74a7d068198c02c2"
     },
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",
       "lines": 7,
-      "name": "Settings: the table [blueprint.coverage] of .workbench.toml holds code and, when wanted, tests and leave_out",
+      "name": "Settings: The table [blueprint.coverage] of .workbench.toml holds code and, when wanted, tests and leave_out",
       "fingerprint": "07c8-0c3270f4f1ba1163"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
       "lines": 1,
-      "name": "the name of the table: the table [blueprint.coverage] of .workbench.toml holds code and, when wanted, tests and leave_out",
+      "name": "the name of the table: The table [blueprint.coverage] of .workbench.toml holds code and, when wanted, tests and leave_out",
       "fingerprint": "e245-e24575a42452d8eb"
     }
   ],
@@ -37,39 +37,39 @@
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 9,
-      "name": "test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not: the table [blueprint.coverage] of .workbench.toml holds code and, when wanted, tests and leave_out",
+      "name": "test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not: The table [blueprint.coverage] of .workbench.toml holds code and, when wanted, tests and leave_out",
       "fingerprint": "8454-119626961c77f19f"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 8,
-      "name": "test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out: an entry is a file, a folder or a git pattern; test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out: the files git holds that code or tests match count, unless leave_out matches them; test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out: a file that both code and tests match is a test",
+      "name": "test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out: An entry is a file, a folder or a git pattern; test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out: The files git holds that code or tests match count, unless leave_out matches them; test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out: A file that both code and tests match is a test",
       "fingerprint": "b359-14654df75b6f54c7"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 14,
-      "name": "test_a_table_that_cannot_be_used_is_refused_with_its_field: the table [blueprint.coverage] of .workbench.toml holds code and, when wanted, tests and leave_out",
+      "name": "test_a_table_that_cannot_be_used_is_refused_with_its_field: The table [blueprint.coverage] of .workbench.toml holds code and, when wanted, tests and leave_out",
       "fingerprint": "af34-4a297509c4d22f9f"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 17,
-      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: the files git holds that code or tests match count, unless leave_out matches them",
+      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: The files git holds that code or tests match count, unless leave_out matches them",
       "fingerprint": "bd04-b367d4cd5622b7a0"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 9,
-      "name": "test_only_text_that_git_holds_counts: the files git holds that code or tests match count, unless leave_out matches them",
+      "name": "test_only_text_that_git_holds_counts: The files git holds that code or tests match count, unless leave_out matches them",
       "fingerprint": "c6b7-751c179dd59c9237"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 7,
+      "name": "test_the_files_of_every_entry_count: The files git holds that code or tests match count, unless leave_out matches them",
+      "fingerprint": "c325-97886a6d936c0e0b"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "With several entries in code or in tests, the files of each entry count",
-      "note": "measure.py:93-94: with next(iter(code.values())) or the same for tests, only the first entry's files count and every test stays green. All tests that count files name one entry in code and one in tests; the only table with two, in test_an_entry_that_matches_no_file_is_refused_and_named, is refused before the count. Two entries are tested for leave_out alone."
-    }
-  ]
+  "references": {}
 }

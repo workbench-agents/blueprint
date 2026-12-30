@@ -5,43 +5,43 @@
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
       "lines": 9,
-      "name": "show: the reply holds code, whose lines anchors cover, and tests, whose lines proofs cover; show: with no tests named, tests is null",
+      "name": "show: The reply holds code, whose lines anchors cover, and tests, whose lines proofs cover; show: With no tests named, tests is null",
       "fingerprint": "6aca-ad390f055da1c23a"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 16,
-      "name": "Measured: each has its share, rounded down, and its lines, covered and in all",
+      "name": "Measured: Each has its share, rounded down, and its lines, covered and in all",
       "fingerprint": "f69a-87ed6632f56a1080"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 5,
-      "name": "lines_in: a line linked twice counts once",
+      "name": "lines_in: A line linked twice counts once",
       "fingerprint": "8a8d-52cac200f9a582a6"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 8,
-      "name": "measure: the reply holds code, whose lines anchors cover, and tests, whose lines proofs cover; measure: with no tests named, tests is null",
+      "name": "measure: The reply holds code, whose lines anchors cover, and tests, whose lines proofs cover; measure: With no tests named, tests is null",
       "fingerprint": "26c9-835f95607f307d3e"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 5,
-      "name": "measured: each has its share, rounded down, and its lines, covered and in all",
+      "name": "measured: Each has its share, rounded down, and its lines, covered and in all",
       "fingerprint": "420b-31d8de718e5a94e6"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 8,
-      "name": "read, the lines covered: the reply holds code, whose lines anchors cover, and tests, whose lines proofs cover; read, the lines covered: with no tests named, tests is null",
+      "name": "read, the lines covered: The reply holds code, whose lines anchors cover, and tests, whose lines proofs cover; read, the lines covered: With no tests named, tests is null",
       "fingerprint": "0a20-540f22b20e9c6947"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 3,
-      "name": "share: each has its share, rounded down, and its lines, covered and in all",
+      "name": "share: Each has its share, rounded down, and its lines, covered and in all",
       "fingerprint": "797c-ddfbb33686ed1dc9"
     }
   ],
@@ -49,39 +49,39 @@
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 13,
-      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first: each has its share, rounded down, and its lines, covered and in all",
+      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first: Each has its share, rounded down, and its lines, covered and in all",
       "fingerprint": "2e9b-77dc13b515c6f88f"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 3,
-      "name": "test_a_line_two_units_are_linked_to_counts_once: a line linked twice counts once",
+      "name": "test_a_line_two_units_are_linked_to_counts_once: A line linked twice counts once",
       "fingerprint": "9105-3920b7c86e166dc8"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 9,
-      "name": "test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not: with no tests named, tests is null",
+      "name": "test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not: With no tests named, tests is null",
       "fingerprint": "8454-119626961c77f19f"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 7,
-      "name": "test_a_proof_covers_no_code_and_an_anchor_no_test: the reply holds code, whose lines anchors cover, and tests, whose lines proofs cover",
+      "name": "test_a_proof_covers_no_code_and_an_anchor_no_test: The reply holds code, whose lines anchors cover, and tests, whose lines proofs cover",
       "fingerprint": "a6c6-55db648f9e88d5ab"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 17,
-      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: the reply holds code, whose lines anchors cover, and tests, whose lines proofs cover; test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: each has its share, rounded down, and its lines, covered and in all",
+      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: The reply holds code, whose lines anchors cover, and tests, whose lines proofs cover; test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: Each has its share, rounded down, and its lines, covered and in all",
       "fingerprint": "bd04-b367d4cd5622b7a0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 3,
+      "name": "test_each_place_in_a_file_covers_its_lines: The reply holds code, whose lines anchors cover, and tests, whose lines proofs cover",
+      "fingerprint": "3b6b-c2318b244da52266"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "The lines of every anchor or proof of a file count, also with several in one file",
-      "note": "measure.py:38 with = for .update( keeps only the last place of a file, and every test stays green. P4, the only test with two places in one file, links D001 to 4-5 and D002, read last, to 4-8, which holds them. Two places apart in one file, such as lines 1 and 4-5, would show it."
-    }
-  ]
+  "references": {}
 }

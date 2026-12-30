@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "4f812449441d3fa9",
   "anchors": [
     {
@@ -36,7 +36,7 @@
       "file": "plugin/skills/init/SKILL.md",
       "lines": 26,
       "name": "the top record and the first beneath it: It creates the top record and the ones beneath it",
-      "fingerprint": "58ec-62f81914a0ff3f8a"
+      "fingerprint": "58ec-3c82f77f17fedb3a"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
