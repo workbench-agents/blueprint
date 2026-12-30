@@ -5,7 +5,7 @@
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 7,
-      "name": "prepared: the links file: It replaces what the links file held; prepared: the links file: It marks the unit implemented (links:D030)",
+      "name": "prepared: the links file: unit link takes all of a unit's anchors and proofs as JSON, an anchor at least; prepared: the links file: It replaces what the links file held; prepared: the links file: It marks the unit implemented (links:D030)",
       "fingerprint": "e2a9-e5f10902c88015e8"
     },
     {
@@ -57,6 +57,12 @@
       "lines": 12,
       "name": "test_a_verified_unit_linked_to_anything_else_is_implemented_again: It marks the unit implemented (links:D030)",
       "fingerprint": "af34-02d13a401e87dfc9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 15,
+      "name": "test_a_verified_unit_stays_so_in_whatever_order_its_places_are_sent: unit link takes all of a unit's anchors and proofs as JSON, an anchor at least",
+      "fingerprint": "ef56-12d66988e12efb50"
     }
   ],
   "references": {

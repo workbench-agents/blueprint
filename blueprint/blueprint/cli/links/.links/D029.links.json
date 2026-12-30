@@ -36,9 +36,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 10,
+      "lines": 11,
       "name": "test_a_citation_of_a_short_name_two_records_share_is_left_to_the_user: Refuses a unit that cites one missing, damaged or of a shared short name; test_a_citation_of_a_short_name_two_records_share_is_left_to_the_user: Each refusal names the fix for its cause",
-      "fingerprint": "b052-24081327d218c71e"
+      "fingerprint": "b052-b05170e698414741"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 8,
+      "name": "test_a_citation_of_a_unit_another_record_lacks_is_refused_though_the_citing_record_has_its_number: Refuses a unit that cites one missing, damaged or of a shared short name; test_a_citation_of_a_unit_another_record_lacks_is_refused_though_the_citing_record_has_its_number: Each refusal names the fix for its cause",
+      "fingerprint": "cf4d-515937fac28bdae0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
@@ -67,15 +73,5 @@
   ],
   "references": {
     "links:D012": "be7932ad211c3ee7"
-  },
-  "unproven": [
-    {
-      "claim": "a unit that cites a unit missing from another record is refused, with that fix",
-      "note": "No test cites a number that another record lacks and the citing record has, such as [[billing:D002]] in auth. With `folders[0]` made `folder` in citations.py 152, or the check made `cited_number not in record.numbers`, every test stays green, and that citation passes the check, so read_unit opens a file that is not there and the command crashes as `internal`. P3 and P4 have only [[D009]] of the own record and a record that is not there."
-    },
-    {
-      "claim": "the refusal of a shared short name names its fix: rename all but one of the records by hand",
-      "note": "P5 checks only how the hint starts, `Tell the user that a short name is unique`. With the rest of RENAME left out (citations.py 129-130, `all but one of those records have to be renamed by hand`), which is the fix itself, every test stays green. No other test reads this hint of unit link."
-    }
-  ]
+  }
 }

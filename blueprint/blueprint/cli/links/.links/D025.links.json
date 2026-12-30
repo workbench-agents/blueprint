@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "bc703e16c5e44a28",
+  "wording": "cb0e6c786e1f2a3f",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/linking.py",
@@ -41,6 +41,12 @@
       "fingerprint": "af34-bbbcdc4aeed3395b"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 15,
+      "name": "test_every_fault_in_the_links_folder_is_an_issue_that_names_its_file: A links file that does not fit its model is reported",
+      "fingerprint": "30e7-70fa5ef95a815773"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 7,
       "name": "test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_its_fix: A links file that does not fit its model is reported; test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_its_fix: With no code yet a unit needs no file: the fix says so, and has the user remove it",
@@ -66,6 +72,7 @@
     }
   ],
   "references": {
-    "links:C001": "a220555253f423f3"
+    "links:C001": "a220555253f423f3",
+    "record-validate:D024": "63c33e31038ba4bb"
   }
 }

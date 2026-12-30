@@ -23,7 +23,7 @@
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 9,
-      "name": "problems: It refuses a place in a file of a .links folder",
+      "name": "problems: It refuses a place in a file of a .links folder; problems: Each place is held to this, wherever it stands in its list",
       "fingerprint": "29c7-68c0c29ce34dc3d1"
     },
     {
@@ -54,6 +54,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 5,
+      "name": "test_a_place_given_twice_under_two_names_is_refused: It refuses a place given twice",
+      "fingerprint": "c72d-a188071e692a96b8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 7,
       "name": "test_a_place_in_a_links_folder_is_refused: It refuses a place in a file of a .links folder",
       "fingerprint": "ef56-95dfeaf051663da7"
@@ -78,6 +84,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 6,
+      "name": "test_every_wrong_place_is_named_wherever_it_stands_in_its_list: Each place is held to this, wherever it stands in its list",
+      "fingerprint": "ed23-e555405d475d1d5c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 12,
       "name": "test_lines_that_stand_twice_in_their_file_are_refused_until_widened: It refuses a place whose lines stand more than once in its file",
       "fingerprint": "c001-0c6a883169a84224"
@@ -90,16 +102,7 @@
     }
   ],
   "references": {
-    "links:D006": "58cd9814622b59c2"
-  },
-  "unproven": [
-    {
-      "claim": "a place whose path git holds and that is a folder in the working tree, as a submodule is, is refused",
-      "note": "No test has one: `src` in P3 is not held by git, so it stops earlier. With is_file() made exists() in code.py 63, P4 and P6 stay green, and a submodule's path, which git ls-files lists, crashes as `internal` in read_bytes in place of the refusal."
-    },
-    {
-      "claim": "each place is held to this, also one that is not the first of its list",
-      "note": "Every test of a wrong place sends it first in its list (anchors.0, proofs.0). With code.py 146 going through places[:1] only, every test stays green, and a second anchor in a .links folder, in a symbolic link or whose lines stand twice is linked. No test reads anchors.1 or proofs.1, those of sync judge neither."
-    }
-  ]
+    "links:D006": "58cd9814622b59c2",
+    "links:D044": "0423dc9de385278f"
+  }
 }

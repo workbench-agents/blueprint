@@ -138,6 +138,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 20,
+      "name": "test_an_anchor_edited_after_it_moved_makes_its_unit_stale: when not found, the lines it had at the baseline, if it was there",
+      "fingerprint": "9bec-73bf865a4cf9e653"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 16,
       "name": "test_an_edited_anchor_makes_its_unit_stale: Each stale unit is named as auth:D003, with its state; test_an_edited_anchor_makes_its_unit_stale: its reasons; test_an_edited_anchor_makes_its_unit_stale: each place not intact with its state and where it is now; test_an_edited_anchor_makes_its_unit_stale: when not found, the lines it had at the baseline, if it was there",
       "fingerprint": "334c-47a606dd2b494177"
@@ -147,6 +153,18 @@
       "lines": 10,
       "name": "test_each_reason_a_unit_is_stale_is_given_when_several_hold: its reasons",
       "fingerprint": "7f57-b663c87592ad2214"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "test_every_place_that_changed_is_listed_with_the_lines_it_had: each place not intact with its state and where it is now; test_every_place_that_changed_is_listed_with_the_lines_it_had: when not found, the lines it had at the baseline, if it was there",
+      "fingerprint": "61ea-4a4d428fca108110"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "test_every_reworded_cited_unit_is_named_and_the_first_alone_makes_a_unit_stale: each cited unit that was reworded or is gone",
+      "fingerprint": "6732-1f2b2eefa9273632"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
