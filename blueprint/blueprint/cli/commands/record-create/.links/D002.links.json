@@ -3,13 +3,13 @@
   "wording": "bea10905f5823710",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/store.py",
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 13,
       "name": "create: under the lock",
       "fingerprint": "554c-fb7fad2971fbfc63"
     },
     {
-      "file": "plugin/cli/blueprint/record/store.py",
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 9,
       "name": "under_folder",
       "fingerprint": "99d1-2312c922d6e52ad6"

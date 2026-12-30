@@ -38,6 +38,13 @@ def records_under(top: Path) -> list[Path]:
     return sorted(found)
 
 
+def tops(root: Path) -> list[Path]:
+    # The top record, or the records nearest to the records folder when some are misplaced.
+    folders = records_under(root / RECORDS_FOLDER)
+    depth = min((len(folder.parts) for folder in folders), default=0)
+    return [folder for folder in folders if len(folder.parts) == depth]
+
+
 def find(root: Path, short_name: str) -> Path:
     found = records(root)
     folders = found.get(short_name, [])

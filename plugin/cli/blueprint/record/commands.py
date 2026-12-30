@@ -7,8 +7,9 @@ from blueprint.links.code import shown as shown_links
 from blueprint.links.model import UnitState
 from blueprint.outline.model import Outline
 from blueprint.outline.places import applied
-from blueprint.record import removal, store
+from blueprint.record import creation, removal, store
 from blueprint.record.coverage import cover
+from blueprint.record.creation import SCHEMA_COMMAND
 from blueprint.record.faults import damaged_links, damaged_units, refuse_damaged, sound_outline
 from blueprint.record.model import SYSTEM, NewRecord, RecordFile
 from blueprint.record.size import size_fields
@@ -20,14 +21,12 @@ from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
 from blueprint.shared.reply import ErrorCode, RefusalError
-from blueprint.shared.stdin import read_model
 from blueprint.topics.model import TYPES, TypeName
 from blueprint.tree import store as tree
 from blueprint.tree.store import TREE_INIT
 from blueprint.unit import citations
 from blueprint.unit.store import Units, check_numbers, read_units, unit_numbers
 
-SCHEMA_COMMAND = "blueprint record schema"
 SCHEMA = Usage(f"{SCHEMA_COMMAND} [--type <name>]...", lists=frozenset({"type"}))
 CREATE = Usage(
     "blueprint record create --under <short_name>, with the record as JSON on standard input",
@@ -79,13 +78,6 @@ def schema(args: list[str]) -> dict[str, object]:
     return reply
 
 
-def created(root: Path, under: str | None) -> dict[str, object]:
-    # What record create and tree init share: the record from standard input, written at its place.
-    new = read_model(NewRecord, SCHEMA_COMMAND, "The record was not created.")
-    record, folder = store.create(root, new, under)
-    return {"record": record.model_dump(mode="json"), "folder": str(folder)}
-
-
 def missing_under(root: Path) -> RefusalError:
     found = tree.records(root)
     if not found:
@@ -104,7 +96,7 @@ def create(args: list[str]) -> dict[str, object]:
     if under is None:
         raise missing_under(root)
     store.check_short_name(under)
-    return created(root, under)
+    return creation.created(root, under)
 
 
 def wanted_units(asked: list[str], present: list[str], folder: Path) -> list[str]:

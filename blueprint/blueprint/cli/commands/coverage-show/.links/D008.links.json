@@ -3,7 +3,7 @@
   "wording": "8211961fb000d491",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 6,
       "name": "show: an entry with no file: an entry of code or tests with no file is not_found and named; leave_out may match nothing",
       "fingerprint": "2545-38c8b17e139ab7b9"

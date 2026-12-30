@@ -3,7 +3,7 @@ import pytest
 from blueprint.cli.index import COMMANDS
 from blueprint.cli.main import main
 from blueprint.shared.command import Command
-from blueprint.status.commands import version
+from blueprint.status.release import version
 from tests.plugin.cli.blueprint.support import FAILURE_KEYS, register, run
 
 

@@ -3,10 +3,10 @@
   "wording": "5ae40aa0391dbd5b",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 13,
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 11,
       "name": "top_folder",
-      "fingerprint": "d246-a21d0328e7f80cf1"
+      "fingerprint": "d246-cd540b1a7e307332"
     },
     {
       "file": "plugin/cli/blueprint/tree/commands.py",

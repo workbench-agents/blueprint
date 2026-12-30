@@ -3,13 +3,13 @@
   "wording": "fa606e2b8d8fd96e",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/store.py",
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 1,
       "name": "folder beneath it: a component's record sits in the system's folder",
       "fingerprint": "3185-3185497952fe60fe"
     },
     {
-      "file": "plugin/cli/blueprint/record/store.py",
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 9,
       "name": "under_folder: a component's record sits in the system's folder",
       "fingerprint": "99d1-2312c922d6e52ad6"

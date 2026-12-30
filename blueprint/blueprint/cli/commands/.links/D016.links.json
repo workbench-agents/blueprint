@@ -3,16 +3,16 @@
   "wording": "859ca89d6a872bf2",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/commands.py",
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 2,
       "name": "created: read the model, then write: A command validates everything before it writes",
-      "fingerprint": "5d6d-227f6acbfa3a0dbc"
+      "fingerprint": "5d6d-e12bd75df644dae3"
     },
     {
-      "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 13,
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 11,
       "name": "top_folder: a second top record is a conflict: Run again, it is harmless or refused with a code, and never does the work again",
-      "fingerprint": "d246-a21d0328e7f80cf1"
+      "fingerprint": "d246-cd540b1a7e307332"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",

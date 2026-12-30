@@ -3,7 +3,7 @@
   "wording": "9dc66878432911d8",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 9,
       "name": "show: the places in step",
       "fingerprint": "78bd-8ef05f024372aa01"

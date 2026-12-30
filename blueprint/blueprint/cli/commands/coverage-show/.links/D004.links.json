@@ -3,28 +3,28 @@
   "wording": "d40a0996abb435a2",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 5,
       "name": "lines_in",
       "fingerprint": "8a8d-52cac200f9a582a6"
     },
     {
-      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 3,
       "name": "share",
       "fingerprint": "797c-ddfbb33686ed1dc9"
     },
     {
-      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 9,
       "name": "show: the places in step",
       "fingerprint": "78bd-8ef05f024372aa01"
     },
     {
-      "file": "plugin/cli/blueprint/coverage/commands.py",
-      "lines": 20,
+      "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 16,
       "name": "show: the reply",
-      "fingerprint": "26c9-867feb5fdaa930f6"
+      "fingerprint": "f69a-c17216c638c2743d"
     }
   ],
   "proofs": [

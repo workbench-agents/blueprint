@@ -3,13 +3,13 @@
   "wording": "9648f04fa0014e39",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/store.py",
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 23,
       "name": "create: a new noun is a new child record",
       "fingerprint": "31a5-560956066ffa1699"
     },
     {
-      "file": "plugin/cli/blueprint/record/store.py",
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 9,
       "name": "under_folder: each record sits in the folder of the system it is part of",
       "fingerprint": "99d1-2312c922d6e52ad6"

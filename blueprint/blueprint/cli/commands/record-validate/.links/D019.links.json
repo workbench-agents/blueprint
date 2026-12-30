@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "lines": 35,
+      "lines": 29,
       "name": "a record that may hold none, what is beside the top, a duplicate",
-      "fingerprint": "a4c8-362f2c855f27f4aa"
+      "fingerprint": "a4c8-f42298099d9961c9"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",

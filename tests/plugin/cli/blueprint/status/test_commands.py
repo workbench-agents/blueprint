@@ -24,7 +24,7 @@ def test_the_plugin_manifest_names_the_plugin():
 
 
 def test_a_release_run_as_a_package_takes_its_version_from_the_launcher(capsys, monkeypatch, tmp_path):
-    monkeypatch.setattr("blueprint.status.commands.PLUGIN_MANIFEST", tmp_path / "none.json")
+    monkeypatch.setattr("blueprint.status.release.PLUGIN_MANIFEST", tmp_path / "none.json")
     monkeypatch.setenv("BLUEPRINT_VERSION", "9.9.9")
 
     code, reply = run(capsys, "status", "show")
@@ -34,7 +34,7 @@ def test_a_release_run_as_a_package_takes_its_version_from_the_launcher(capsys, 
 
 
 def test_with_no_manifest_and_no_version_named_it_is_an_environment_error(capsys, monkeypatch, tmp_path):
-    monkeypatch.setattr("blueprint.status.commands.PLUGIN_MANIFEST", tmp_path / "none.json")
+    monkeypatch.setattr("blueprint.status.release.PLUGIN_MANIFEST", tmp_path / "none.json")
     monkeypatch.delenv("BLUEPRINT_VERSION", raising=False)
 
     code, reply = run(capsys, "status", "show")

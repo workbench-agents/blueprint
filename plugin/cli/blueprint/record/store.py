@@ -4,11 +4,10 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from blueprint.record.model import SCHEMA_VERSION, SHORT_NAME, SHORT_NAME_SHAPE, SYSTEM, NewRecord, RecordFile
+from blueprint.record.model import SHORT_NAME, SHORT_NAME_SHAPE, RecordFile
 from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError, field_errors
-from blueprint.tree import store as tree
-from blueprint.tree.store import RECORD_FILE, RECORDS_FOLDER
+from blueprint.tree.store import RECORD_FILE
 from blueprint.unit.model import Kind
 from blueprint.unit.store import unit_numbers
 
@@ -92,57 +91,6 @@ def load(folder: Path) -> RecordFile:
     for fault in counter_faults(record, present, folder / RECORD_FILE):
         raise fault.refusal()
     return record
-
-
-def top_folder(root: Path) -> Path:
-    # Only the top record is placed by its short name alone; every other one goes beneath a record.
-    folders = [folder for named in tree.records(root).values() for folder in named]
-    if folders:
-        depth = min(len(folder.parts) for folder in folders)
-        tops = sorted(str(folder) for folder in folders if len(folder.parts) == depth)
-        raise RefusalError(
-            ErrorCode.CONFLICT,
-            f"The tree already has its top record, in {', '.join(tops)}.",
-            "A tree has one top record. `blueprint record create --under <short_name>` creates a record beneath "
-            "a system record in it.",
-        )
-    return root / RECORDS_FOLDER
-
-
-def under_folder(root: Path, under: str) -> Path:
-    folder = tree.find(root, under)
-    if SYSTEM not in load(folder).types:
-        raise RefusalError(
-            ErrorCode.INVALID_INPUT,
-            f"The record was not created. --under: {under!r} is not a record with the type {SYSTEM}.",
-            f"Only a {SYSTEM} record holds other records. Name a {SYSTEM} record with --under.",
-        )
-    return folder
-
-
-def create(root: Path, new: NewRecord, under: str | None) -> tuple[RecordFile, Path]:
-    # under is None for the top record of the tree.
-    record = RecordFile(
-        **new.model_dump(),
-        schema_version=SCHEMA_VERSION,
-        next_number=dict.fromkeys(Kind, 1),
-    )
-    with repo.locked(root):
-        folder = (top_folder(root) if under is None else under_folder(root, under)) / new.short_name
-        taken = tree.records(root).get(new.short_name, [])
-        # The walk skips a symlinked folder, and a filesystem that ignores case finds Auth/ for auth:
-        # a record file already at the path is never written over.
-        if not taken and (folder / RECORD_FILE).is_file():
-            taken = [folder]
-        if taken:
-            raise RefusalError(
-                ErrorCode.CONFLICT,
-                f"A record named {new.short_name!r} already exists in {taken[0]}.",
-                f"`blueprint record show {new.short_name}` returns it. A new record needs another short_name.",
-            )
-        folder.mkdir(parents=True, exist_ok=True)
-        repo.write_json(folder / RECORD_FILE, record.model_dump(mode="json"))
-    return record, folder
 
 
 def take_number(folder: Path, record: RecordFile, kind: Kind) -> int:

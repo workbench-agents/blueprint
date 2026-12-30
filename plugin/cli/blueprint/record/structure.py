@@ -100,12 +100,6 @@ def duplicate(short_name: str, folders: list[Path]) -> Issue:
     )
 
 
-def tops(folders: list[Path]) -> list[Path]:
-    # The record or records nearest to the records folder; a fault outside every record's folder is theirs.
-    depth = min(len(folder.parts) for folder in folders)
-    return [folder for folder in folders if len(folder.parts) == depth]
-
-
 def structure_issues(root: Path) -> dict[Path, list[Issue]]:
     # The faults of the tree, each on the record whose folder holds it. Only what a folder holds directly is
     # looked at: what a reported folder holds is the user's to sort when they move it.
@@ -122,7 +116,8 @@ def structure_issues(root: Path) -> dict[Path, list[Issue]]:
             record = store.read_record(folder)
             if isinstance(record, RecordFile) and SYSTEM not in record.types:
                 issues[folder].append(not_a_system(folder.name, records))
-    for top in tops(folders):
+    # A fault outside every record's folder is on the top record.
+    for top in tree.tops(root):
         issues[top] += [
             beside_top(entry, top)
             for entry in entries(root / RECORDS_FOLDER)

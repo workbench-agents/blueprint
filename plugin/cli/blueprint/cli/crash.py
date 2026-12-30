@@ -6,7 +6,7 @@ import traceback
 from datetime import UTC, datetime
 from pathlib import Path
 
-from blueprint.status.commands import version
+from blueprint.status.release import version
 
 
 def crash_dir() -> Path:

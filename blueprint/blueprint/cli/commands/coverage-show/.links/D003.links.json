@@ -3,7 +3,7 @@
   "wording": "77dec1bb51af0fe4",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 7,
       "name": "counted",
       "fingerprint": "ea72-0c11afeafd07342f"
