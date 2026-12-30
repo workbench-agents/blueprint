@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/bin/blueprint",
-      "lines": 4,
+      "lines": 5,
       "name": "pinned: uvx: uv fetches what it needs on first run; pinned: uvx: The noun, the verb and the rest of the call reach the program",
-      "fingerprint": "a600-50dc7ef9aec04389"
+      "fingerprint": "a600-763fbac5c95c56c8"
     },
     {
       "file": "plugin/bin/blueprint",

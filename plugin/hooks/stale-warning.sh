@@ -12,7 +12,9 @@
 # The command, from the JSON on standard input: its first "command", which is the tool's input.
 command=$(grep -oE '"command": *"([^"\\]|\\.)*"' | head -n 1 |
   sed -E 's/^"command": *"//; s/"$//; s/\\n/;/g; s/\\t/ /g; s/\\(.)/\1/g')
-folder="('[^']*'|\"[^\"]*\"|[^ ;&|]+)"
+# Only the plain forms are read, as no pattern can read all of the shell: git, then -C or -c with a value, --name or
+# --name=value, then commit or push. A value may be quoted, whole or in part. Any other form is passed over.
+folder="(('[^']*'|\"[^\"]*\"|[^ ;&|'\"])+)"
 git=$(printf '%s\n' "$command" |
   grep -oE "(^|[^[:alnum:]_.-])git( +(-[cC] +$folder|--[a-z-]+(=$folder)?))* +(commit|push)([^[:alnum:]_-]|\$)" | head -n 1)
 [ -n "$git" ] || exit 0
