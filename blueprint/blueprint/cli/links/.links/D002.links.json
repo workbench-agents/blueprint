@@ -27,15 +27,15 @@
       "file": "plugin/cli/blueprint/links/model.py",
       "start": 101,
       "end": 165,
-      "name": "A links file holds the unit's state (implemented or verified); the wording of the unit its code last matched; anchors and proofs, each a file, its lines, an optional name and a fingerprint; the wording of each unit it cites, as it was then; and the claims found unproven; It holds nothing else",
+      "name": "anchors and proofs, each a file, its lines, an optional name and a fingerprint; and the claims found unproven; A links file holds the unit's state (implemented or verified); the wording of the unit its code last matched; the wording of each unit it cites, as it was then; It holds nothing else",
       "fingerprint": "4fa19d8eddf7873b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 149,
-      "end": 157,
+      "start": 159,
+      "end": 167,
       "name": "the wording of each unit it cites, as it was then",
       "fingerprint": "17c63230cd601f12"
     },
@@ -48,15 +48,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 51,
-      "end": 65,
+      "start": 58,
+      "end": 72,
       "name": "A links file holds the unit's state (implemented or verified)",
       "fingerprint": "60e678446556caf9"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 68,
-      "end": 70,
+      "start": 75,
+      "end": 77,
       "name": "It holds nothing else",
       "fingerprint": "5b557501abc2b187"
     },
@@ -64,13 +64,27 @@
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
       "start": 799,
       "end": 844,
-      "name": "A links file holds the unit's state (implemented or verified); the wording of the unit its code last matched; anchors and proofs, each a file, its lines, an optional name and a fingerprint; the wording of each unit it cites, as it was then",
+      "name": "anchors and proofs, each a file, its lines, an optional name and a fingerprint; A links file holds the unit's state (implemented or verified); the wording of the unit its code last matched; the wording of each unit it cites, as it was then",
       "fingerprint": "63b119c6cf1b2332"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1102,
+      "end": 1120,
+      "name": "A links file holds nothing else of a place",
+      "fingerprint": "bac179f47605ce68"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 165,
-      "end": 171,
+      "start": 150,
+      "end": 155,
+      "name": "A links file holds the unit's state (implemented or verified)",
+      "fingerprint": "f3faf13ebe50de7e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 196,
+      "end": 202,
       "name": "and the claims found unproven",
       "fingerprint": "caa75a152e58ea70"
     }
