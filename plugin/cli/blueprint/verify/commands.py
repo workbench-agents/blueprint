@@ -4,6 +4,7 @@ from pathlib import Path
 from blueprint.links import batch
 from blueprint.links.model import LinksFile, UnitState, Unproven
 from blueprint.links.report import Report, report
+from blueprint.record import store as records
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
@@ -74,6 +75,7 @@ def show(args: list[str]) -> dict[str, object]:
             raise RefusalError(ErrorCode.INVALID_INPUT, "--unit needs the record it is of.", f"Run it as: {SHOW.text}")
         found = report(root)
         return {"waiting": waiting(found), "unproven": unproven(found)}
+    records.check_short_name(parsed.positional)
     folder = tree.find(root, parsed.positional)
     store.check_numbers(numbers)
     for number in numbers:
