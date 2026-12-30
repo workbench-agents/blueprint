@@ -53,13 +53,13 @@
       "fingerprint": "0cae-6b2edfcc51d89584"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 19,
       "name": "A links file holds nothing else of a place",
       "fingerprint": "af34-bac179f47605ce68"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
       "name": "anchors and proofs, each a file, how many lines it has, an optional name and a fingerprint; A links file holds the unit's state (implemented or verified); the wording of the unit its code last matched; the wording of each unit it cites, as it was then",
       "fingerprint": "3e3f-521dd846e82690fd"

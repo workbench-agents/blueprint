@@ -29,13 +29,13 @@
       "fingerprint": "d0b5-60af4be3985ae43f"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
       "name": "unit link takes a constraint",
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 5,
       "name": "unit link takes a unit of a system record",
       "fingerprint": "b9a4-3380624e5ff48771"

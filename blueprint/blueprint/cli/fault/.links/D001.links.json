@@ -59,31 +59,31 @@
       "fingerprint": "29e0-29d025179fc9acbb"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "lines": 7,
-      "name": "a links file",
-      "fingerprint": "79a1-3fc0254fa0cc5c51"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 12,
       "name": "unit create",
       "fingerprint": "2a4e-174578bd7e6c7e3b"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 7,
+      "name": "a links file",
+      "fingerprint": "79a1-3fc0254fa0cc5c51"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 3,
       "name": "unit link",
       "fingerprint": "fc5b-fc0f241b29657a73"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 5,
       "name": "unit remove",
       "fingerprint": "4259-57ff5d2b76253a2a"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 9,
       "name": "unit revise",
       "fingerprint": "bbef-6bca341dbffea40a"

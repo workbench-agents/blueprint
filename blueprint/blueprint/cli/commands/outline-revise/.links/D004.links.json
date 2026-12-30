@@ -21,7 +21,7 @@
       "fingerprint": "e3c5-bc43982510649966"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 6,
       "name": "the repair of a damaged unit is refused until its place is right",
       "fingerprint": "471a-2ac9f582fe40d6b6"
@@ -41,7 +41,7 @@
       "fingerprint": "c23c-29e79b110ba49613"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 7,
       "name": "the repair of a damaged unit is refused until its place is right",
       "fingerprint": "05c0-45fe2ed3f3fe47fd"

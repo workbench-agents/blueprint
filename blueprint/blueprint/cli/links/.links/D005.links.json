@@ -17,13 +17,13 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
       "name": "A proof is anchored in the same way as the code",
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 5,
       "name": "a proof is anchored by its file, number of lines and fingerprint like the code",
       "fingerprint": "4b3e-65dcad686921ff62"

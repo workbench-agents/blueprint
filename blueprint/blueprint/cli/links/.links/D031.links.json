@@ -29,37 +29,37 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 18,
       "name": "A file git holds",
       "fingerprint": "af34-43304c0a9ff6fc7f"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 7,
       "name": "test_a_place_in_a_links_folder_is_refused",
       "fingerprint": "ef56-95dfeaf051663da7"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 8,
       "name": "test_a_symlink_git_holds_is_no_file_to_anchor",
       "fingerprint": "6517-6ef4d13d9d0d1c39"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 5,
       "name": "test_a_tracked_file_deleted_from_the_working_tree_is_refused",
       "fingerprint": "171f-de484489c1277e80"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 12,
       "name": "test_lines_that_stand_twice_in_their_file_are_refused_until_widened",
       "fingerprint": "c001-0c6a883169a84224"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 19,
       "name": "test_links_that_do_not_fit_the_schema_are_refused",
       "fingerprint": "af34-bac179f47605ce68"

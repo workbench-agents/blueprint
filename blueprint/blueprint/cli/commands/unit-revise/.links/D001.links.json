@@ -3,19 +3,19 @@
   "wording": "7b95d12199043894",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 4,
       "name": "the checks of a new unit are run",
       "fingerprint": "471a-422fffe28a81484a"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 1,
       "name": "unit revise takes all written fields and overwrites the file",
       "fingerprint": "cdf1-cdf1da538dd6e496"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 3,
       "name": "unit revise takes all written fields and overwrites the file; sending the same content twice changes nothing",
       "fingerprint": "8d7e-c041b75a00dd8b27"
@@ -23,25 +23,25 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 9,
       "name": "sending the same content twice changes nothing",
       "fingerprint": "c4bf-0cae3f380742e419"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 5,
       "name": "the checks of a new unit are run",
       "fingerprint": "2f28-44cb1525c617c452"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 8,
       "name": "the checks of a new unit are run",
       "fingerprint": "f47e-9d2209f7a5746d23"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 11,
       "name": "unit revise takes all written fields and overwrites the file; the unit keeps its number",
       "fingerprint": "9ca7-683ef5745f0d89f6"

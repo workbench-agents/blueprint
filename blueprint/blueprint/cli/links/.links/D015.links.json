@@ -47,25 +47,25 @@
       "fingerprint": "d465-95fd75a2b9c78fd3"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
       "name": "Both ends included",
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 5,
       "name": "Its path runs from the root",
       "fingerprint": "18c0-239f5e5637cf6f72"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 19,
       "name": "Lines count from 1",
       "fingerprint": "af34-bac179f47605ce68"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 8,
       "name": "test_lines_are_counted_as_git_counts_them_so_a_lone_cr_ends_no_line",
       "fingerprint": "599d-9e0f090eb4825bef"

@@ -11,13 +11,13 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 13,
       "name": "test_a_refused_create_writes_nothing_and_uses_up_no_number",
       "fingerprint": "af34-a08ddd8613335712"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 6,
       "name": "test_the_number_of_a_deleted_unit_is_not_handed_out_again",
       "fingerprint": "1735-b1f2ed7d3320f3de"

@@ -77,13 +77,13 @@
       "fingerprint": "ee2c-e87e22d120e2be26"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
       "name": "a unit has one only once it is linked",
       "fingerprint": "c683-7b074f5b9b3067a8"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
       "name": "the links file, owned and written by the CLI, holds all of the implementation",
       "fingerprint": "3e3f-521dd846e82690fd"

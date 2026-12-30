@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from blueprint.shared import repo
+from blueprint.shared.args import Usage
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.stored import Faulty, read
 from blueprint.unit.model import UNIT_NUMBER, UNIT_NUMBER_SHAPE, UnitFile, kind_order
@@ -46,6 +47,13 @@ def check_numbers(numbers: list[str]) -> None:
             f"Not a unit number: {', '.join(malformed)}.",
             f"A unit number is {UNIT_NUMBER_SHAPE}.",
         )
+
+
+def chosen_unit(given: str | None, usage: Usage) -> str:
+    if given is None:
+        raise RefusalError(ErrorCode.INVALID_INPUT, "No unit was given.", f"Run it as: {usage.text}")
+    check_numbers([given])
+    return given
 
 
 def check_present(folder: Path, units: Units, number: str) -> None:

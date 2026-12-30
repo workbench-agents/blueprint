@@ -29,7 +29,7 @@
       "fingerprint": "a297-dbeae115bcc921b0"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
       "name": "The CLI writes it so",
       "fingerprint": "3e3f-521dd846e82690fd"

@@ -53,37 +53,37 @@
       "fingerprint": "eda6-0a799233b246fbff"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 3,
       "name": "A unit is revised or repaired before it is linked",
       "fingerprint": "fc5b-fc0f241b29657a73"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 8,
       "name": "A unit is revised or repaired before it is linked",
       "fingerprint": "a386-1f205fc84c0afdf0"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 10,
       "name": "test_a_citation_of_a_short_name_two_records_share_is_left_to_the_user",
       "fingerprint": "b052-24081327d218c71e"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 16,
       "name": "test_a_citation_of_no_unit_is_fixed_by_revising_the_unit_and_then_it_links",
       "fingerprint": "af34-4b5682953b3a6a77"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 7,
       "name": "test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_its_fix",
       "fingerprint": "79a1-3fc0254fa0cc5c51"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 13,
       "name": "test_a_unit_removed_from_a_links_file_by_linking_again_after_its_citation_is_revised",
       "fingerprint": "036a-9d204dfdd74a64d5"

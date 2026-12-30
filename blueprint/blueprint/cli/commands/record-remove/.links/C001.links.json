@@ -29,7 +29,7 @@
       "fingerprint": "cf97-d2d6972ce8028e4c"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 8,
       "name": "only its references count",
       "fingerprint": "0af1-f0913be8584f7313"

@@ -29,7 +29,7 @@
       "fingerprint": "af34-60e678446556caf9"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
       "name": "references maps each unit the unit cites to the wording it was checked against; as auth:D003, to a fingerprint",
       "fingerprint": "3e3f-521dd846e82690fd"

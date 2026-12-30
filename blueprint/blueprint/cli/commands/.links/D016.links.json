@@ -15,19 +15,19 @@
       "fingerprint": "d246-cd540b1a7e307332"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 3,
       "name": "create: a repeat: Run again, it is harmless or refused with a code, and never does the work again",
       "fingerprint": "e5fb-fc8b93241cc722e9"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 8,
       "name": "create: checks, then the number and the write: A command validates everything before it writes",
       "fingerprint": "b955-af042b85c9ffdcb5"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 8,
       "name": "repeated: Run again, it is harmless or refused with a code, and never does the work again",
       "fingerprint": "49ed-5c487e18ec0a817b"
@@ -59,13 +59,13 @@
       "fingerprint": "cd82-b86e49d3e426feeb"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 7,
       "name": "test_a_repeated_create_returns_the_unit_and_writes_nothing: Run again, it is harmless or refused with a code, and never does the work again",
       "fingerprint": "f6f0-1f0d467ce1fa2d59"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 9,
       "name": "test_revising_twice_changes_nothing: Run again, it is harmless or refused with a code, and never does the work again",
       "fingerprint": "c4bf-0cae3f380742e419"
