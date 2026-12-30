@@ -5,69 +5,75 @@
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 5,
-      "name": "linked anew, a unit waits again",
+      "name": "one waits again once it is linked anew, such as after it went stale",
       "fingerprint": "db3f-38c1fd4bd9d6725a"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 1,
+      "name": "named with --unit, it is shown to be judged anew, without what was found before",
+      "fingerprint": "e6a4-e6a4ef7c57054316"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 10,
-      "name": "a unit named, without what was found before",
+      "name": "named with --unit, it is shown to be judged anew, without what was found before",
       "fingerprint": "10cb-7921a3d4c322c9c1"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "lines": 5,
-      "name": "both, apart",
-      "fingerprint": "cf15-fde6edd128cb86b3"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 2,
-      "name": "judged broken or a wrong link, it waits again",
+      "name": "or is judged broken or a wrong link",
       "fingerprint": "6946-8e314a66e1df66d0"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 3,
-      "name": "those judged unproven",
+      "name": "verify show with no record names the units judged unproven apart from those that wait",
       "fingerprint": "3510-4e9b95cb319ff42a"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 5,
+      "name": "verify show with no record names the units judged unproven apart from those that wait",
+      "fingerprint": "cf15-fde6edd128cb86b3"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 7,
-      "name": "without those judged unproven",
+      "name": "verify show with no record names the units judged unproven apart from those that wait",
       "fingerprint": "46a5-566561660c2e3f91"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 9,
-      "name": "Names every unit judged unproven",
-      "fingerprint": "bde8-30dd3f19307d8997"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 7,
-      "name": "a unit judged unproven is named apart, and its claims can be read",
-      "fingerprint": "afa5-caa75a152e58ea70"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 4,
-      "name": "a unit named is shown without what was found",
+      "name": "test_a_unit_judged_unproven_can_still_be_named_and_is_shown_without_what_was_found: named with --unit, it is shown to be judged anew, without what was found before",
       "fingerprint": "3551-2b1eaaac4feb14a7"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 7,
+      "name": "test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: verify show with no record names the units judged unproven apart from those that wait",
+      "fingerprint": "afa5-caa75a152e58ea70"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 20,
-      "name": "an unproven unit waits again once it is linked after a change",
+      "name": "test_an_unproven_unit_waits_again_once_it_is_linked_after_a_change: one waits again once it is linked anew, such as after it went stale",
       "fingerprint": "815d-7a8caec7f96d20a4"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 9,
+      "name": "test_every_unit_of_a_record_is_named_and_shown_when_several_wait_or_were_judged_unproven: verify show with no record names the units judged unproven apart from those that wait",
+      "fingerprint": "bde8-30dd3f19307d8997"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 14,
-      "name": "judged otherwise, the unproven claims are dropped",
+      "name": "test_what_was_found_unproven_is_dropped_once_the_unit_is_judged_otherwise: or is judged broken or a wrong link",
       "fingerprint": "af34-8452e8852e82738c"
     }
   ],

@@ -17,7 +17,7 @@
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 2,
-      "name": "none of its claims is kept as unproven",
+      "name": "and none of its claims is kept as unproven",
       "fingerprint": "6946-8e314a66e1df66d0"
     },
     {
@@ -40,9 +40,9 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 1,
+      "lines": 3,
       "name": "the note names the tests",
-      "fingerprint": "67c5-67c55e88602290d1"
+      "fingerprint": "67c5-0b7a391a3e48f6e0"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
@@ -61,25 +61,25 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 13,
-      "name": "a unit with an unlinked claim is a wrong link; none of its claims is kept as unproven",
+      "name": "test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: a unit with an unlinked claim is a wrong link; test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: and none of its claims is kept as unproven",
       "fingerprint": "4b92-5635ea59173dbd8d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 7,
-      "name": "unlinked when tests that are not linked would close the gap",
+      "name": "test_schema_returns_the_form_and_what_each_word_means: unlinked when tests that are not linked would close the gap",
       "fingerprint": "e89e-9f5301b0e3a8302c"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 21,
-      "name": "unlinked when tests that are not linked would close the gap; else unproven",
+      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: unlinked when tests that are not linked would close the gap; test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: else unproven",
       "fingerprint": "e1ad-1cdef8989dd6d43b"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
       "lines": 5,
-      "name": "the note names the tests",
+      "name": "test_a_claim_whose_test_is_not_linked_needs_a_note: the note names the tests",
       "fingerprint": "a16c-2b8bf8b2d57bc10d"
     }
   ],

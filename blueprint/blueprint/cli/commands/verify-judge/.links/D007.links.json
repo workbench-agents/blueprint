@@ -3,6 +3,12 @@
   "wording": "b12217079c4cee91",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "with a note on the way they miss",
+      "fingerprint": "7e6f-7e6f8e6ff8888a10"
+    },
+    {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 5,
       "name": "a claim that is unproven or unlinked can name the proofs that catch it breaking in some way",
@@ -30,32 +36,32 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 3,
-      "name": "a claim that is unproven or unlinked can name the proofs that catch it breaking in some way; such a proof serves the claim",
-      "fingerprint": "2ee7-3b18a0f73f334708"
+      "lines": 16,
+      "name": "test_a_place_any_claim_uses_is_not_idle: such a proof serves the claim",
+      "fingerprint": "430b-f70464bbc49efe17"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 3,
-      "name": "a claim that is unproven or unlinked can name the proofs that catch it breaking in some way; such a proof serves the claim",
+      "name": "test_a_proof_that_catches_only_some_ways_the_claim_can_break_is_no_mistake_of_the_link: a claim that is unproven or unlinked can name the proofs that catch it breaking in some way; test_a_proof_that_catches_only_some_ways_the_claim_can_break_is_no_mistake_of_the_link: such a proof serves the claim",
       "fingerprint": "ca5c-f30df1d4a5547c8d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 16,
-      "name": "such a proof serves the claim",
-      "fingerprint": "430b-f70464bbc49efe17"
+      "lines": 3,
+      "name": "test_a_proof_that_catches_part_of_a_claim_whose_other_test_is_not_linked_serves_it: a claim that is unproven or unlinked can name the proofs that catch it breaking in some way; test_a_proof_that_catches_part_of_a_claim_whose_other_test_is_not_linked_serves_it: such a proof serves the claim",
+      "fingerprint": "2ee7-3b18a0f73f334708"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
       "lines": 5,
-      "name": "with a note on the way they miss",
+      "name": "test_a_claim_whose_test_is_not_linked_needs_a_note: with a note on the way they miss",
       "fingerprint": "a16c-2b8bf8b2d57bc10d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
       "lines": 22,
-      "name": "with a note on the way they miss",
+      "name": "test_a_judgement_that_contradicts_itself_is_refused: with a note on the way they miss",
       "fingerprint": "af34-6c0d2f53aadb6f1c"
     }
   ],

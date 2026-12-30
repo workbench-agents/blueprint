@@ -3,36 +3,48 @@
   "wording": "c1df5b50d020f7a9",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "lines": 1,
-      "name": "and the closed lists of marks and verdicts, each word with what it means",
-      "fingerprint": "6ea0-6ea0926846b89c1a"
+      "file": "plugin/cli/blueprint/shared/described.py",
+      "lines": 3,
+      "name": "each word with what it means",
+      "fingerprint": "820b-e390ff1976494bdb"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 4,
+      "name": "each word with what it means",
+      "fingerprint": "1b22-ce9b6ae965bf7de9"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 3,
-      "name": "verify schema returns the schema of what verify judge takes",
+      "name": "verify schema returns the schema of what verify judge takes; and the closed lists of marks and verdicts",
       "fingerprint": "5099-357e6b2c15ed11f3"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 18,
-      "name": "and the closed lists of marks and verdicts, each word with what it means",
+      "name": "and the closed lists of marks and verdicts; each word with what it means",
       "fingerprint": "249f-ce0c5da626f44455"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 18,
+      "name": "each word with what it means",
+      "fingerprint": "57a9-da670ba8123c02fd"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 21,
-      "name": "and the closed lists of marks and verdicts, each word with what it means",
-      "fingerprint": "e1ad-1cdef8989dd6d43b"
+      "lines": 7,
+      "name": "test_schema_returns_the_form_and_what_each_word_means: verify schema returns the schema of what verify judge takes; test_schema_returns_the_form_and_what_each_word_means: and the closed lists of marks and verdicts",
+      "fingerprint": "e89e-9f5301b0e3a8302c"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 7,
-      "name": "verify schema returns the schema of what verify judge takes; and the closed lists of marks and verdicts, each word with what it means",
-      "fingerprint": "e89e-9f5301b0e3a8302c"
+      "lines": 21,
+      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: verify schema returns the schema of what verify judge takes; test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: each word with what it means",
+      "fingerprint": "e1ad-1cdef8989dd6d43b"
     }
   ],
   "references": {
