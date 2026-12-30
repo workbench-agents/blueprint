@@ -105,6 +105,13 @@ def test_a_repo_at_or_ahead_of_the_newest_release_is_not_told(bin_dir, repo, tag
     assert run(bin_dir, repo, FAKE_TAGS=tags) is None
 
 
+@pytest.mark.parametrize(("pin", "newest"), [("0.9.9", "1.0.0"), ("0.2.9", "0.2.10")])
+def test_a_newer_major_or_patch_release_is_told(bin_dir, repo, pin, newest):
+    (repo / ".workbench.toml").write_text(f'[blueprint]\nversion = "{pin}"\n')
+
+    assert f"Blueprint: {newest} is out" in note(run(bin_dir, repo, FAKE_TAGS=f"{newest} {pin}"))
+
+
 def test_outside_a_pinned_repo_nothing_is_asked_or_said(bin_dir, tmp_path):
     assert run(bin_dir, tmp_path, FAKE_TAGS="9.0.0") is None
     assert asks(bin_dir) == 0
@@ -151,6 +158,15 @@ def test_without_git_it_says_nothing(bin_dir, repo):
 def test_the_newest_release_is_asked_at_most_once_a_day(bin_dir, repo):
     for _ in range(2):
         assert "Blueprint: 0.3.0 is out" in note(run(bin_dir, repo, FAKE_TAGS="0.3.0"))
+    assert asks(bin_dir) == 1
+
+
+def test_an_answer_some_hours_old_is_not_asked_for_again(bin_dir, repo):
+    run(bin_dir, repo, FAKE_TAGS="0.3.0")
+    hours_ago = time.time() - 20 * 60 * 60
+    os.utime(cache(bin_dir) / "latest", (hours_ago, hours_ago))
+
+    assert "Blueprint: 0.3.0 is out" in note(run(bin_dir, repo, FAKE_TAGS="0.4.0"))
     assert asks(bin_dir) == 1
 
 
@@ -203,6 +219,17 @@ def test_a_cache_that_cannot_be_written_is_never_asked_from(bin_dir, repo):
         assert run(bin_dir, repo, FAKE_TAGS="0.3.0") is None
     finally:
         cache(bin_dir).chmod(0o755)
+    assert asks(bin_dir) == 0
+
+
+def test_an_old_answer_that_cannot_be_written_is_told_and_not_asked_for_again(bin_dir, repo):
+    cache(bin_dir).mkdir(parents=True)
+    latest = cache(bin_dir) / "latest"
+    latest.write_text("0.3.0\n")
+    latest.chmod(0o444)
+    os.utime(latest, (0, 0))
+
+    assert "Blueprint: 0.3.0 is out" in note(run(bin_dir, repo, FAKE_TAGS="0.4.0"))
     assert asks(bin_dir) == 0
 
 
