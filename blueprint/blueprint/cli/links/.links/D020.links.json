@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 14,
+      "lines": 11,
       "name": "check: links check computes for every unit with a links file whether it is stale and why",
-      "fingerprint": "df89-178f219a9b49eef2"
+      "fingerprint": "df89-1f7b9259c53098cf"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
@@ -30,7 +30,7 @@
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 6,
       "name": "report: each linked unit checked: links check computes for every unit with a links file whether it is stale and why",
-      "fingerprint": "c38b-55783d61bd927728"
+      "fingerprint": "ce54-5069282be3f07168"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",

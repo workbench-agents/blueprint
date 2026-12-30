@@ -12,7 +12,7 @@
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 6,
       "name": "The stale check checks it",
-      "fingerprint": "62fc-028f119c3690aa0c"
+      "fingerprint": "cb0e-831b5a0b947ce7a9"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",

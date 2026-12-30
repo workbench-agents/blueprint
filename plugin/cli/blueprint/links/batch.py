@@ -30,7 +30,7 @@ def judging(root: Path, judged: Sequence[OfUnit], refused: str) -> Generator[Rep
     records = Records(root)
     found: dict[str, Loaded] = {}
     faults: dict[str, RefusalError] = {}
-    with repo.file_errors_refused(), ExitStack() as locks:
+    with ExitStack() as locks:
         for short_name in sorted({one.record for one in judged}):
             try:
                 found[short_name] = records.find(short_name)

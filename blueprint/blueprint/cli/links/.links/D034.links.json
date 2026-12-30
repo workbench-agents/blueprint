@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 8,
+      "lines": 6,
       "name": "Report.reply: beside stale, links check returns moved; a stale unit is its answer, in an ok reply",
-      "fingerprint": "139e-98af90c8d1f1f8da"
+      "fingerprint": "7677-e68f2d06c04d9458"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
@@ -18,13 +18,13 @@
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 2,
       "name": "planned: every planned unit",
-      "fingerprint": "03e2-39ea6ed2b2dfb202"
+      "fingerprint": "8d7b-a1740cb877c14ef0"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
-      "lines": 5,
+      "lines": 2,
       "name": "report: a damaged file fails it",
-      "fingerprint": "03e2-e25cc05fe890f288"
+      "fingerprint": "5128-e3fb4c0414d5c997"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",

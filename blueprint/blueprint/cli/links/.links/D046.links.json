@@ -12,13 +12,13 @@
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 1,
       "name": "only the anchors count: a unit with only a proof, or a file with no anchor, gives none",
-      "fingerprint": "8bd0-8bd0c0d1d771daa5"
+      "fingerprint": "536d-536da53cbd5caaf4"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 17,
+      "lines": 16,
       "name": "show: returns each unit with an anchor in the file, with title and statement; show: a damaged links file fails it",
-      "fingerprint": "6aca-5da0161ce84e93b6"
+      "fingerprint": "6aca-b7357aab9f116ec7"
     }
   ],
   "proofs": [

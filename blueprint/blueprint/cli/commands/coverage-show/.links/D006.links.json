@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "lines": 10,
+      "lines": 9,
       "name": "show: the reply",
-      "fingerprint": "6aca-a578653b90946596"
+      "fingerprint": "6aca-ad390f055da1c23a"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",

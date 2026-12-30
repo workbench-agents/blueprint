@@ -30,7 +30,7 @@
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 7,
       "name": "verify show refuses a unit that is not linked or is stale",
-      "fingerprint": "4083-72819b5854b7c760"
+      "fingerprint": "fd61-c0d02cb511543f2c"
     }
   ],
   "proofs": [

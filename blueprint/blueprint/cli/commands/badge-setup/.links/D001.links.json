@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 23,
+      "lines": 22,
       "name": "setup: setup writes one workflow, for commits to the default branch",
-      "fingerprint": "d5c3-b5f6d8df80df5dea"
+      "fingerprint": "d5c3-09dd5858eed0a05b"
     },
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
