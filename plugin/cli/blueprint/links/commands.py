@@ -1,13 +1,9 @@
-from collections.abc import Callable
-from dataclasses import dataclass
-from functools import cache, partial
 from pathlib import Path
 
 from blueprint.links import history
 from blueprint.links import store as links
-from blueprint.links.impact import HighImpact, impact, level
-from blueprint.links.model import LinksFile, Place
-from blueprint.links.stale import Elsewhere, Kind, PlaceState, Reason, checked
+from blueprint.links.impact import level
+from blueprint.links.report import Report, links_path, report
 from blueprint.record import state as states
 from blueprint.record.faults import damaged_units, refuse_damaged
 from blueprint.shared import repo
@@ -15,192 +11,63 @@ from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.tree import store as tree
-from blueprint.unit import citations
 from blueprint.unit.store import read_units, unit_file, unit_numbers
 
 CHECK = Usage("blueprint links check")
 SHOW = Usage("blueprint links show <file>", positional="file")
 
 
-def the_records(root: Path) -> dict[str, Path]:
-    found = tree.records(root)
-    for short_name, folders in found.items():
-        if len(folders) > 1:
-            # Refused as a command that takes the record refuses it: a unit's name would be ambiguous.
-            tree.find(root, short_name)
-    return {short_name: folders[0] for short_name, folders in found.items()}
-
-
 def check(args: list[str]) -> dict[str, object]:
     parse(args, CHECK)
-    return report(repo.repo_root()).reply()
-
-
-@dataclass(frozen=True)
-class Report:
-    # What the stale check found, for `links check` and for `sync judge`.
-    stale: list[dict[str, object]]
-    moved: list[dict[str, object]]
-    planned: list[str]
-    records: dict[str, object]
-    # Why the impact of a unit is high, from what the stale check found of it and from what depends on it.
-    impact_of: Callable[[str], list[HighImpact]]
-
-    # The links file of every unit that has one that names code.
-    linked: dict[str, LinksFile]
-    # Those of the units that are not stale, with each place at the lines its code is at now.
-    intact: dict[str, LinksFile]
-
-    def never_linked(self, name: str) -> bool:
-        return name not in self.linked
-
-    def reply(self) -> dict[str, object]:
+    root = repo.repo_root()
+    found = report(root)
+    with repo.file_errors_refused():
+        dirty = history.dirty(root) if found.stale else set()
         return {
-            "stale": self.stale,
-            "moved": self.moved,
-            "planned": self.planned,
-            "records": self.records,
+            "stale": [stale_unit(root, found, name, dirty) for name in found.stale],
+            "moved": [
+                {"unit": name, "places": [place.shown() for place in places]} for name, places in found.moved.items()
+            ],
+            "planned": found.planned,
+            "records": {short_name: spread(found, short_name) for short_name in found.records},
         }
 
 
-def report(root: Path) -> Report:
-    wordings: dict[str, str] = {}
-    owners: set[str] = set()
-    linked: dict[str, tuple[LinksFile, str]] = {}
-    cites: dict[str, set[str]] = {}
-    planned: list[str] = []
-    damaged: dict[str, list[Path]] = {}
-    with repo.file_errors_refused():
-        found = the_records(root)
-        for short_name, folder in found.items():
-            numbers = unit_numbers(folder)
-            units = read_units(folder, numbers)
-            wordings |= {f"{short_name}:{number}": unit.wording for number, unit in units.sound.items()}
-            owners |= {f"{short_name}:{unit.of}" for unit in units.sound.values() if unit.of is not None}
-            system = states.is_system(folder)
-            sound, broken = links.of_units(folder, numbers)
-            planned += [f"{short_name}:{number}" for number in links.planned(numbers, sound, system=system)]
-            # Every unit file counts, as any of them may be one a linked unit cites.
-            damaged[short_name] = damaged_units(folder, units) + [links.links_file(folder, of) for of in broken]
-            for number, unit_links in sound.items():
-                path = links.links_file(folder, number).relative_to(root).as_posix()
-                linked[f"{short_name}:{number}"] = (unit_links, path)
-                cites[f"{short_name}:{number}"] = citations.in_file(unit_file(folder, number), short_name)
-        refuse_damaged(root, damaged)
-        changes = cache(lambda base: history.changes(root, base))
-        stale: list[dict[str, object]] = []
-        dirty = cache(lambda: history.dirty(root))
-        moved: list[dict[str, object]] = []
-        intact: dict[str, LinksFile] = {}
-        cited = cache(lambda: citations.citing(root))
-        reasons: dict[str, list[Reason]] = {}
-
-        def impact_of(name: str) -> list[HighImpact]:
-            return impact(name, reasons.get(name, []), cited(), owners)
-
-        for name, (kept, path) in linked.items():
-            shown = checked(Elsewhere(root, *searched(root, path, changes)), name, kept, cites[name], wordings)
-            if shown["reasons"]:
-                reasons[name] = reasons_of(shown)
-                shown |= {"impact": level(impact_of(name))}
-                stale.append(shown | since(root, found, shown, kept, history.last_written(root, path), dirty()))
-                continue
-            intact[name] = at_now(kept, shown["places"])
-            if gone := elsewhere_now(shown["places"]):
-                moved.append({"unit": name, "places": gone})
-        stale_count = dict.fromkeys(found, 0)
-        for shown in stale:
-            stale_count[str(shown["unit"]).partition(":")[0]] += 1
-        spread: dict[str, object] = {short_name: spread_of(folder, stale_count) for short_name, folder in found.items()}
-    kept_links = {name: kept for name, (kept, _) in linked.items()}
-    return Report(
-        stale,
-        moved,
-        sorted(planned),
-        spread,
-        impact_of,
-        kept_links,
-        intact,
+def stale_unit(root: Path, found: Report, name: str, dirty: set[str]) -> dict[str, object]:
+    # What changed (links:D033), and where to look for what made it so (links:D021): the baseline, from which `git log`
+    # names the commits, and those of the unit's files the working tree or the index has otherwise than HEAD, for a
+    # change not committed yet.
+    kept = found.linked[name]
+    unit = found.stale[name]
+    files = {place.file for place in [*kept.anchors, *kept.proofs]}
+    files |= {place.now[0] for place in unit.strayed if place.now is not None}
+    for of in [name, *kept.references]:
+        short_name, _, number = of.partition(":")
+        if short_name in found.records:
+            files.add(unit_file(found.records[short_name], number).relative_to(root).as_posix())
+    short_name, _, number = name.partition(":")
+    cited = [{"unit": of, "gone": gone} for of, gone in unit.cited.items()]
+    return (
+        {"unit": name, "state": kept.state.value}
+        | ({"cited": cited} if cited else {})
+        | {
+            "reasons": [reason.value for reason in unit.reasons],
+            "places": [place.shown() for place in unit.strayed],
+            "impact": level(found.impact_of(name)),
+            "baseline": history.last_written(root, links_path(root, found.records[short_name], number)),
+            "uncommitted": sorted(files & dirty),
+        }
     )
 
 
-def reasons_of(shown: dict[str, object]) -> list[Reason]:
-    reasons = shown["reasons"]
-    return [Reason(reason) for reason in reasons] if isinstance(reasons, list) else []
-
-
-def elsewhere_now(places: object) -> list[object]:
-    # The places of a unit that is not stale whose lines are in another file than its links file says (links:D040).
-    return [place for place in places if place["state"] == PlaceState.MOVED] if isinstance(places, list) else []
-
-
-def at_now(kept: LinksFile, places: object) -> LinksFile:
-    # The links with each place that shifted or moved at the lines it is at now. Two that are now at the same lines are
-    # one place.
-    gone = {
-        (place["kind"], place["file"], place["start"], place["end"]): place["now"]
-        for place in (places if isinstance(places, list) else [])
-        if place["now"] is not None
-    }
-
-    def now(kind: Kind, of: list[Place]) -> list[Place]:
-        found = [place.model_copy(update=gone.get((kind.value, *place.key), {})) for place in of]
-        return list({place.key: place for place in found}.values())
-
-    return kept.model_copy(update={"anchors": now(Kind.ANCHOR, kept.anchors), "proofs": now(Kind.PROOF, kept.proofs)})
-
-
-def since(
-    root: Path,
-    found: dict[str, Path],
-    shown: dict[str, object],
-    kept: LinksFile,
-    baseline: str | None,
-    dirty: set[str],
-) -> dict[str, object]:
-    # Where to look for what made the unit stale (links:D021): its baseline, from which `git log` names the commits,
-    # and those of its files the working tree or the index has otherwise than HEAD, for a change not committed yet.
-    files = {place.file for place in [*kept.anchors, *kept.proofs]}
-    places = shown["places"]
-    if isinstance(places, list):
-        files |= {now["file"] for place in places if isinstance(now := place["now"], dict)}
-    for name in [str(shown["unit"]), *kept.references]:
-        short_name, _, number = name.partition(":")
-        if short_name in found:
-            files.add(unit_file(found[short_name], number).relative_to(root).as_posix())
-    return {"baseline": baseline, "uncommitted": sorted(files & dirty)}
-
-
-def searched(
-    root: Path, links_path: str, changes: Callable[[str], dict[str, str | None]]
-) -> tuple[Callable[[str], str | None], Callable[[], dict[str, Callable[[], list[bytes]]]]]:
-    # From the commit that last wrote the unit's links file (links:D008): the name git gives a file of the unit's now,
-    # None when it was deleted or there is no such commit to tell from; and the files changed since, each with what it
-    # held then.
-    @cache
-    def base() -> str | None:
-        history.check_full_history(root)
-        return history.last_written(root, links_path)
-
-    def renamed(file: str) -> str | None:
-        return None if (since := base()) is None else changes(since).get(file)
-
-    def changed() -> dict[str, Callable[[], list[bytes]]]:
-        if (since := base()) is None:
-            return {}
-        return {now: partial(history.lines_at, root, since, was) for was, now in changes(since).items() if now}
-
-    return renamed, changed
-
-
-def spread_of(folder: Path, stale_count: dict[str, int]) -> dict[str, object]:
-    # Each record's spread of states (links:D020): a system's comes from its components, as its state does, and a
-    # record whose file cannot be read counts as a component.
+def spread(found: Report, short_name: str) -> dict[str, object]:
+    # A record's spread of states (links:D020): a system's comes from its components, as its state does, and a record
+    # whose file cannot be read counts as a component.
+    folder = found.records[short_name]
     system = states.is_system(folder)
-    below = tree.records_under(folder) if system else []
-    return states.state_of(folder, system).fields() | {
-        "stale": stale_count[folder.name] + sum(stale_count[found.name] for found in below)
-    }
+    counted = {short_name, *(below.name for below in tree.records_under(folder))} if system else {short_name}
+    stale = sum(name.partition(":")[0] in counted for name in found.stale)
+    return states.state_of(folder, system).fields() | {"stale": stale}
 
 
 def show(args: list[str]) -> dict[str, object]:
@@ -209,7 +76,7 @@ def show(args: list[str]) -> dict[str, object]:
     shown: list[dict[str, object]] = []
     damaged: dict[str, list[Path]] = {}
     with repo.file_errors_refused():
-        for short_name, folder in the_records(root).items():
+        for short_name, folder in tree.by_name(root).items():
             sound, broken = links.of_units(folder, unit_numbers(folder))
             carried_out = [number for number, kept in sound.items() if any(file == at.file for at in kept.anchors)]
             units = read_units(folder, carried_out)

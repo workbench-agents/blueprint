@@ -3,11 +3,11 @@
   "wording": "0423dc9de385278f",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 137,
-      "end": 150,
+      "file": "plugin/cli/blueprint/links/report.py",
+      "start": 91,
+      "end": 103,
       "name": "two places now at the same lines count as one",
-      "fingerprint": "afa49284b9999dfa"
+      "fingerprint": "f7c6d664f95bc11c"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",

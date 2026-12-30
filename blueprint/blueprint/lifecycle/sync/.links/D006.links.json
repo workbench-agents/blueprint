@@ -14,7 +14,7 @@
       "start": 47,
       "end": 55,
       "name": "only_moved: or when its code only moved",
-      "fingerprint": "f9923e6107f69dbf"
+      "fingerprint": "4b593a7b69b88509"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

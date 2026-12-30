@@ -4,9 +4,9 @@ from pathlib import Path
 
 from blueprint.badge.drawing import Colour, Part, badge
 from blueprint.coverage import settings
-from blueprint.coverage.commands import show as coverage
-from blueprint.links.commands import Report, report
+from blueprint.coverage.commands import measure
 from blueprint.links.model import UnitState
+from blueprint.links.report import Report, report
 from blueprint.repo import pin
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
@@ -38,12 +38,12 @@ def units(found: Report) -> dict[str, object]:
     return counts | {"svg": badge("units", parts)}
 
 
-def spec(root: Path) -> dict[str, object] | None:
+def spec(root: Path, found: Report) -> dict[str, object] | None:
     # None until the repository says which files are its code.
     if not settings.named(root / pin.PIN_FILE):
         return None
-    counted = coverage([])
-    shares = {side: part["share"] for side in ("code", "tests") if isinstance(part := counted[side], dict)}
+    measured = measure(root, found)
+    shares = {"code": measured.code.share} | ({} if measured.tests is None else {"tests": measured.tests.share})
     text = ", ".join(f"{share}% {side}" for side, share in shares.items())
     # Always blue: some code needs no unit, so no share is the goal.
     return shares | {"svg": badge("spec coverage", [Part(text, Colour.BLUE)])}
@@ -53,7 +53,8 @@ def show(args: list[str]) -> dict[str, object]:
     parse(args, SHOW)
     root = repo.repo_root()
     with repo.file_errors_refused():
-        return {"units": units(report(root)), "spec": spec(root)}
+        found = report(root)
+        return {"units": units(found), "spec": spec(root, found)}
 
 
 def on_github(root: Path) -> str:
