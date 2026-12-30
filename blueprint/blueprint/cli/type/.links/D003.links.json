@@ -5,43 +5,49 @@
     {
       "file": "plugin/cli/blueprint/outline/places.py",
       "lines": 4,
-      "name": "Places.order: A record is shown in that order",
+      "name": "Places.order: a record is shown in that order",
       "fingerprint": "e86b-a434925ad146bc18"
     },
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 20,
+      "name": "Coverage.outline: a record is shown in that order",
+      "fingerprint": "a385-ff888eadee733e2b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
       "lines": 6,
-      "name": "cover: A record is shown in that order",
+      "name": "cover: a record is shown in that order",
       "fingerprint": "ae53-7e2f4dac70564515"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 2,
-      "name": "REQUIRED_SECTIONS: The narrower questions are sections that types require",
+      "name": "REQUIRED_SECTIONS: the narrower questions are sections that types require",
       "fingerprint": "2f52-a085d5b43fa9d3e4"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 1,
-      "name": "RecordType.topics: The narrower questions are sections that types require",
+      "name": "RecordType.topics: the narrower questions are sections that types require",
       "fingerprint": "e7c9-e7c9c576fcf3281c"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 9,
-      "name": "Topic: The topics are purpose, scope, components, conventions, interface, flow and data; Topic: A record is shown in that order",
+      "name": "Topic: the topics are purpose, scope, components, conventions, interface, flow and data; Topic: a record is shown in that order",
       "fingerprint": "20e5-1242ce7bab475710"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 5,
-      "name": "required: A record is shown in that order",
+      "name": "required: a record is shown in that order",
       "fingerprint": "7677-faa7fb32b66fde89"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 8,
-      "name": "with_its_topic: A section is part of the answer to a topic and makes no sense without it",
+      "name": "with_its_topic: a section is part of the answer to a topic and makes no sense without it",
       "fingerprint": "1d83-5e820a53cdd55a8f"
     }
   ],
@@ -49,49 +55,49 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 8,
-      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: The narrower questions are sections that types require",
+      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: the narrower questions are sections that types require",
       "fingerprint": "e720-c7f9aa3bf65c87bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 5,
-      "name": "test_a_section_two_types_require_is_one_place: A record is shown in that order",
+      "name": "test_a_section_two_types_require_is_one_place: a record is shown in that order",
       "fingerprint": "a5c8-e19aaef3051a80b5"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 45,
-      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: A record is shown in that order",
+      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: a record is shown in that order",
       "fingerprint": "99c7-f2be2cbcd3b3c37a"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 14,
-      "name": "test_topics_follow_the_reading_order_whatever_order_the_units_were_made_in: A record is shown in that order",
+      "name": "test_topics_follow_the_reading_order_whatever_order_the_units_were_made_in: a record is shown in that order",
       "fingerprint": "5999-f61efe507091e54a"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 3,
-      "name": "test_a_command_beside_an_agent_puts_what_goes_in_and_out_before_the_handoff: The narrower questions are sections that types require",
+      "name": "test_a_command_beside_an_agent_puts_what_goes_in_and_out_before_the_handoff: the narrower questions are sections that types require",
       "fingerprint": "548b-f2e21e6d0f5be40c"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 5,
-      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: The narrower questions are sections that types require",
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: the narrower questions are sections that types require",
       "fingerprint": "7f83-4b15684afb9c2640"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 9,
-      "name": "test_the_topics_are_one_list_in_reading_order_each_described_once: The topics are purpose, scope, components, conventions, interface, flow and data",
+      "name": "test_the_topics_are_one_list_in_reading_order_each_described_once: the topics are purpose, scope, components, conventions, interface, flow and data",
       "fingerprint": "ae91-9f0999d2ec53ba4c"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 4,
-      "name": "test_a_section_without_its_topic_is_refused: A section is part of the answer to a topic and makes no sense without it",
+      "name": "test_a_section_without_its_topic_is_refused: a section is part of the answer to a topic and makes no sense without it",
       "fingerprint": "3528-17aa3317571a8891"
     }
   ],

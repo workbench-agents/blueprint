@@ -4,16 +4,16 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "lines": 9,
-      "name": "Topic",
-      "fingerprint": "20e5-1242ce7bab475710"
+      "lines": 8,
+      "name": "Topic: alternatives and options not chosen, constraints, test plans and open questions are not topics",
+      "fingerprint": "f2d1-14cbc323a3ce0992"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 9,
-      "name": "test_the_topics_are_one_list_in_reading_order_each_described_once",
+      "name": "test_the_topics_are_one_list_in_reading_order_each_described_once: alternatives and options not chosen, constraints, test plans and open questions are not topics",
       "fingerprint": "ae91-9f0999d2ec53ba4c"
     }
   ],
