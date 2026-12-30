@@ -67,5 +67,15 @@
   ],
   "references": {
     "links:D012": "be7932ad211c3ee7"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "a unit that cites a unit missing from another record is refused, with that fix",
+      "note": "No test cites a number that another record lacks and the citing record has, such as [[billing:D002]] in auth. With `folders[0]` made `folder` in citations.py 152, or the check made `cited_number not in record.numbers`, every test stays green, and that citation passes the check, so read_unit opens a file that is not there and the command crashes as `internal`. P3 and P4 have only [[D009]] of the own record and a record that is not there."
+    },
+    {
+      "claim": "the refusal of a shared short name names its fix: rename all but one of the records by hand",
+      "note": "P5 checks only how the hint starts, `Tell the user that a short name is unique`. With the rest of RENAME left out (citations.py 129-130, `all but one of those records have to be renamed by hand`), which is the fix itself, every test stays green. No other test reads this hint of unit link."
+    }
+  ]
 }

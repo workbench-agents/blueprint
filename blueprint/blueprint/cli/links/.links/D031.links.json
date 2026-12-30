@@ -91,5 +91,15 @@
   ],
   "references": {
     "links:D006": "58cd9814622b59c2"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "a place whose path git holds and that is a folder in the working tree, as a submodule is, is refused",
+      "note": "No test has one: `src` in P3 is not held by git, so it stops earlier. With is_file() made exists() in code.py 63, P4 and P6 stay green, and a submodule's path, which git ls-files lists, crashes as `internal` in read_bytes in place of the refusal."
+    },
+    {
+      "claim": "each place is held to this, also one that is not the first of its list",
+      "note": "Every test of a wrong place sends it first in its list (anchors.0, proofs.0). With code.py 146 going through places[:1] only, every test stays green, and a second anchor in a .links folder, in a symbolic link or whose lines stand twice is linked. No test reads anchors.1 or proofs.1, those of sync judge neither."
+    }
+  ]
 }
