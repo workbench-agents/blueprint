@@ -1,13 +1,10 @@
 from pathlib import Path
 
-from pydantic import ValidationError
-
 from blueprint.outline.model import Outline
 from blueprint.outline.places import problems
 from blueprint.shared import repo
-from blueprint.shared.reply import field_errors
+from blueprint.shared.stored import Faulty, as_far_as_read, read
 from blueprint.topics.model import TypeName
-from blueprint.unit.store import Faulty, as_far_as_read
 
 OUTLINE_FILE = "outline.json"
 
@@ -27,16 +24,13 @@ def read_outline(folder: Path, types: list[TypeName]) -> Outline | Faulty:
     path = outline_file(folder)
     if not path.exists():
         return Outline()
-    data = path.read_bytes()
-    try:
-        # Strict, from the text, as for record.json and the units.
-        outline = Outline.model_validate_json(data, strict=True)
-    except ValidationError as error:
-        return Faulty(field_errors(error), as_far_as_read(data))
+    outline = read(Outline, path)
+    if isinstance(outline, Faulty):
+        return outline
     # A file changed by hand is held to the checks of outline revise as well.
     found = problems(types, outline)
     if found:
-        return Faulty("; ".join(found), as_far_as_read(data))
+        return Faulty("; ".join(found), as_far_as_read(path.read_bytes()))
     return outline
 
 

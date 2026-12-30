@@ -3,8 +3,9 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from blueprint.shared.text import TRIMMED
 from blueprint.topics.model import TypeName
-from blueprint.unit.model import TRIMMED, Kind
+from blueprint.unit.model import Kind
 
 SCHEMA_VERSION = 1
 # One pattern for every place a short name is taken, and it bounds the length: the name becomes a folder.

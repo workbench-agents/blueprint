@@ -3,8 +3,9 @@ from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from blueprint.record.model import SHORT_NAME_PATTERN, SHORT_NAME_SHAPE
+from blueprint.shared.text import TRIMMED, within
 from blueprint.topics.model import Topic
-from blueprint.unit.model import TRIMMED, WHY_LIMIT, within
+from blueprint.unit.model import WHY_LIMIT
 
 # A section's description and a mark's reason are held to the limit of a unit's why.
 Line = Annotated[str, TRIMMED, Field(json_schema_extra={"maxLength": WHY_LIMIT}), within(WHY_LIMIT)]

@@ -13,9 +13,10 @@ from blueprint.record.coverage import Coverage, cover, misplaced_fix
 from blueprint.record.model import SHORT_NAME, SHORT_NAME_SHAPE, SYSTEM, RecordFile
 from blueprint.record.state import RecordState, state_of
 from blueprint.record.tree import in_loop
+from blueprint.shared.stored import Faulty
 from blueprint.unit import citations
 from blueprint.unit.model import NUMBER_PATTERN
-from blueprint.unit.store import Faulty, Units, read_units, revise_fix, unit_numbers
+from blueprint.unit.store import Units, read_units, revise_fix, unit_numbers
 
 UNIT_FILE = re.compile(rf"{NUMBER_PATTERN}\.json")
 RECORD_FILES = frozenset({store.RECORD_FILE, outlines.OUTLINE_FILE})

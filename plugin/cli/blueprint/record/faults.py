@@ -5,8 +5,9 @@ from blueprint.links import store as links
 from blueprint.outline.model import Outline
 from blueprint.outline.store import outline_file, read_outline
 from blueprint.shared.reply import ErrorCode, RefusalError
+from blueprint.shared.stored import Faulty
 from blueprint.topics.model import TypeName
-from blueprint.unit.store import Faulty, Units, unit_file
+from blueprint.unit.store import Units, unit_file
 
 # Only `record validate` returns what a damaged file holds. A command that needs one is refused and points there.
 

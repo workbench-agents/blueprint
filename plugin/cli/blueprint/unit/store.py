@@ -1,19 +1,10 @@
-import json
-import math
 from dataclasses import dataclass
 from pathlib import Path
 
-from pydantic import ValidationError
-
 from blueprint.shared import repo
-from blueprint.shared.reply import ErrorCode, RefusalError, field_errors
+from blueprint.shared.reply import ErrorCode, RefusalError
+from blueprint.shared.stored import Faulty, read
 from blueprint.unit.model import UNIT_NUMBER, UNIT_NUMBER_SHAPE, UnitFile, kind_order
-
-
-@dataclass(frozen=True)
-class Faulty:
-    problems: str
-    content: object
 
 
 def revise_fix(short_name: str, number: str, held: Faulty) -> str:
@@ -57,44 +48,18 @@ def check_numbers(numbers: list[str]) -> None:
         )
 
 
-def not_json(constant: str) -> object:
-    raise ValueError(constant)
-
-
-def finite(number: str) -> float:
-    value = float(number)
-    if not math.isfinite(value):
-        raise ValueError(number)
-    return value
-
-
-def as_far_as_read(data: bytes) -> object:
-    # What a damaged file holds, so the agent can correct it: its JSON, or its text when a reply cannot hold it.
-    try:
-        # NaN and Infinity are not JSON, and a number as large as 1e999 reads as infinity;
-        # passed on, either would turn the reply into an internal error.
-        return json.loads(data, parse_constant=not_json, parse_float=finite)
-    except (ValueError, RecursionError):
-        return data.decode(errors="replace")
-
-
 def read_unit(path: Path) -> UnitFile | Faulty:
-    data = path.read_bytes()
-    try:
-        # Strict, from the text, as for record.json: a file is held to the model exactly.
-        unit = UnitFile.model_validate_json(data, strict=True)
-    except ValidationError as error:
-        return Faulty(field_errors(error), as_far_as_read(data))
-    if unit.id != path.stem:
+    unit = read(UnitFile, path)
+    if isinstance(unit, UnitFile) and unit.id != path.stem:
         return Faulty(f"id: {unit.id} is not {path.stem}, the unit its file name says", unit.stored())
     return unit
 
 
 def read_units(folder: Path, numbers: list[str]) -> Units:
-    read = {number: read_unit(unit_file(folder, number)) for number in numbers}
+    found = {number: read_unit(unit_file(folder, number)) for number in numbers}
     return Units(
-        {number: unit for number, unit in read.items() if isinstance(unit, UnitFile)},
-        {number: unit for number, unit in read.items() if isinstance(unit, Faulty)},
+        {number: unit for number, unit in found.items() if isinstance(unit, UnitFile)},
+        {number: unit for number, unit in found.items() if isinstance(unit, Faulty)},
     )
 
 
