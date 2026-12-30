@@ -5,13 +5,13 @@
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 11,
-      "name": "create: a name taken",
+      "name": "create: a name taken: record create refuses a short name that any record in the tree holds",
       "fingerprint": "2516-f4f7be92b6e2284b"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
       "lines": 7,
-      "name": "find: a duplicate name",
+      "name": "find: a duplicate name: a command that names a short name two records hold is refused as conflict, naming every folder, and acts on none",
       "fingerprint": "d245-11f30fe971401f2b"
     }
   ],
@@ -19,13 +19,13 @@
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
       "lines": 9,
-      "name": "test_a_name_two_records_hold_refuses_the_command",
+      "name": "test_a_name_two_records_hold_refuses_the_command: a command that names a short name two records hold is refused as conflict, naming every folder, and acts on none",
       "fingerprint": "bf09-3eb3ade3072d7e05"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
       "lines": 5,
-      "name": "test_create_refuses_a_name_a_nested_record_holds",
+      "name": "test_create_refuses_a_name_a_nested_record_holds: record create refuses a short name that any record in the tree holds",
       "fingerprint": "a495-b96ce32315a0594e"
     }
   ],

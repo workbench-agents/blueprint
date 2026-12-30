@@ -5,7 +5,7 @@
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
       "lines": 17,
-      "name": "repo_root",
+      "name": "repo_root: the repository is the nearest folder, from the current one upwards, that holds .git",
       "fingerprint": "cd46-f8c411b156898cc3"
     }
   ],
@@ -13,13 +13,19 @@
     {
       "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
       "lines": 7,
-      "name": "test_outside_a_git_repository_is_an_environment_error",
+      "name": "test_outside_a_git_repository_is_an_environment_error: the repository is the nearest folder, from the current one upwards, that holds .git",
       "fingerprint": "3618-99ae28250f086614"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 10,
+      "name": "test_the_nearest_repository_is_the_one_also_when_its_git_is_a_file: the repository is the nearest folder, from the current one upwards, that holds .git",
+      "fingerprint": "dec7-9f9fac27ae1fa158"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
       "lines": 7,
-      "name": "test_the_repository_is_found_from_a_folder_inside_it",
+      "name": "test_the_repository_is_found_from_a_folder_inside_it: the repository is the nearest folder, from the current one upwards, that holds .git",
       "fingerprint": "588c-cf10fc3fc4554dcd"
     }
   ],

@@ -5,13 +5,13 @@
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 13,
-      "name": "create: under the lock",
+      "name": "create: under the lock: the place and the new short name are checked under the repository lock",
       "fingerprint": "554c-fb7fad2971fbfc63"
     },
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 9,
-      "name": "under_folder",
+      "name": "under_folder: record create refuses --under naming a record that is not a system, as invalid_input",
       "fingerprint": "99d1-e6b558b935f6624c"
     }
   ],
@@ -19,7 +19,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 8,
-      "name": "test_under_has_to_name_a_system",
+      "name": "test_under_has_to_name_a_system: record create refuses --under naming a record that is not a system, as invalid_input",
       "fingerprint": "8475-7adcf7a3fd155793"
     }
   ],

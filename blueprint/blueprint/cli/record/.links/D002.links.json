@@ -5,27 +5,45 @@
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 2,
-      "name": "create: record.json",
+      "name": "create: record.json: a record is a folder that holds record.json",
       "fingerprint": "99ed-58fe753142f74ad9"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
       "lines": 2,
-      "name": "unit_file",
+      "name": "unit_file: it holds one JSON file for each unit",
       "fingerprint": "ac3d-09ab70c042fa2551"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 3,
+      "name": "unit_numbers: it holds one JSON file for each unit",
+      "fingerprint": "6c41-9597c2ab605fa9e1"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 2,
+      "name": "write_unit: it holds one JSON file for each unit",
+      "fingerprint": "9071-7159014184d8b851"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 19,
+      "name": "test_show_returns_all_units_or_only_the_ones_asked_for: it holds one JSON file for each unit",
+      "fingerprint": "e062-5176038e18c73ae4"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
-      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under",
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: a record is a folder that holds record.json",
       "fingerprint": "e377-b39e58e8e84aa737"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
       "lines": 7,
-      "name": "test_a_unit_file_holds_its_id_and_its_written_fields",
+      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: it holds one JSON file for each unit",
       "fingerprint": "de81-0172a6666f3b1764"
     }
   ],
