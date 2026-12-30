@@ -1,14 +1,22 @@
 {
   "state": "implemented",
-  "wording": "ed9a85f70c639765",
+  "wording": "9123442a2e801350",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "skill: for every, only or never, verify lists what it covers with a search and reads each; skill: one case that breaks it is enough, though every anchor looks right",
+      "name": "lists what the claim covers with a search, and reads each; one case that breaks it is enough, though every anchor looks right",
       "fingerprint": "39ec-39eccdd698375553"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "unless a unit settles it",
+      "fingerprint": "86ee-86ee282a406822b4"
     }
   ],
   "proofs": [],
-  "references": {}
+  "references": {
+    "verify:D012": "7fa6d4e38a604340"
+  }
 }

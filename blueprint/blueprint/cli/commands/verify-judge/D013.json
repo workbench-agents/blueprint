@@ -1,0 +1,8 @@
+{
+  "id": "D013",
+  "title": "A note has at most 500 characters",
+  "statement": "The note of a claim, in what `verify judge` takes, is one line of at most 500 characters.",
+  "why": "It names the tests a claim needs with their files, and at 300 verifiers had to cut the names short. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}

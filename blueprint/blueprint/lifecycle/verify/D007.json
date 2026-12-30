@@ -1,7 +1,7 @@
 {
   "id": "D007",
   "title": "A proof is judged by every plain break, not by one it catches",
-  "statement": "For each claim, verify goes through the code that carries it part by part, and makes up for each the changes that make the claim false. It follows the tests with each change, and tries the cases they leave out. The claim is proven only when an assertion fails for every plain one.",
+  "statement": "For each claim, verify goes through the code that carries it part by part, and makes up for each the changes that make the claim false. It follows the tests with each change, and tries the cases they leave out. The claim is proven only when, for every plain one, a test fails, hangs or crashes.",
   "why": "The first draft took a break the test was sure to catch, and passed a crash \"with no traceback\" as proven (#528). The next took one break a claim, and called three of five units verified that had a gap (#614). Delegated (U4), #615.",
   "topic": "flow"
 }

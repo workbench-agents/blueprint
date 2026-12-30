@@ -1,0 +1,14 @@
+{
+  "state": "implemented",
+  "wording": "de5a54db29f8ed7a",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "a test that compares two copies meant to be kept alike catches a change to one, and is a proof; a change made to both alike is no break to look for",
+      "fingerprint": "9447-9447038e25c4e510"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

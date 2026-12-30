@@ -86,8 +86,17 @@ def test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be
     }
     assert {word for word, about in reply["verdicts"].items() if meant[word] in about} == set(meant)
     claim = reply["schema"]["$defs"]["Claim"]["properties"]
-    assert (claim["claim"]["maxLength"], claim["note"]["anyOf"][0]["maxLength"]) == (160, 300)
+    assert (claim["claim"]["maxLength"], claim["note"]["anyOf"][0]["maxLength"]) == (160, 500)
     assert reply["schema"]["$defs"]["Proof"]["properties"]["breaks"]["maxLength"] == 160
+
+
+def test_a_note_has_at_most_500_characters_in_one_line(linked, cli):
+    for note in ("x" * 501, "one\ntwo"):
+        reply = refused(cli, judged(cli, UNPROVEN | {"note": note}))
+        assert reply["error"] == "invalid_input"
+        assert "one visible line of at most 500 characters" in reply["message"]
+    note = "x" * 500
+    assert judge(cli, judged(cli, UNPROVEN | {"note": note}))["units"][0]["open"][0]["note"] == note
 
 
 def test_show_names_the_units_that_wait_and_no_planned_stale_or_verified_one(linked, cli):

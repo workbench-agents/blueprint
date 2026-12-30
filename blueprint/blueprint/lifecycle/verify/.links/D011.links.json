@@ -5,8 +5,8 @@
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "Down to each item and each joined case",
-      "fingerprint": "4463-4463fbb160d7c05f"
+      "name": "each item of a list is a claim; each case a sentence joins is a claim",
+      "fingerprint": "dd03-dd037114d6b1eeae"
     }
   ],
   "proofs": [],
