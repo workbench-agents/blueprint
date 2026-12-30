@@ -18,8 +18,8 @@
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 100,
-      "end": 106,
+      "start": 102,
+      "end": 108,
       "name": "changed",
       "fingerprint": "17cb876e673ffebf"
     }
@@ -69,6 +69,6 @@
     }
   ],
   "references": {
-    "lifecycle:D010": "187cfa06f4f3d8db"
+    "lifecycle:D010": "9752597511741392"
   }
 }
