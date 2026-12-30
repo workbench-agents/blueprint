@@ -18,17 +18,17 @@
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 88,
-      "end": 94,
+      "start": 102,
+      "end": 110,
       "name": "show: the places in step",
-      "fingerprint": "e623ae01d294dce8"
+      "fingerprint": "8ef05f024372aa01"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 103,
-      "end": 107,
+      "start": 121,
+      "end": 140,
       "name": "show: the reply",
-      "fingerprint": "ff98cf2286a74d32"
+      "fingerprint": "867feb5fdaa930f6"
     }
   ],
   "proofs": [

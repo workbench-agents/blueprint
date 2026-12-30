@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 212,
-      "end": 214,
+      "start": 80,
+      "end": 88,
       "name": "every record, a system too: each unit linked to the file's code: name, title and statement",
-      "fingerprint": "6361dfba60d8b7cb"
+      "fingerprint": "47c081f1d61d8a65"
     },
     {
       "file": "plugin/hooks/hooks.json",
@@ -48,8 +48,8 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 609,
-      "end": 625,
+      "start": 634,
+      "end": 650,
       "name": "test_show_returns_units_of_every_record_a_systems_too_and_of_any_anchor_and_leaves_out_the_rest: each unit linked to the file's code: name, title and statement",
       "fingerprint": "810714f41afd78bd"
     },
@@ -69,29 +69,29 @@
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
-      "start": 125,
-      "end": 129,
+      "start": 135,
+      "end": 139,
       "name": "test_a_file_no_links_file_names_does_not_run_the_command: silent with no answer, or for a file no unit is linked to",
       "fingerprint": "e42ceb6b9329ff86"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
-      "start": 132,
-      "end": 135,
+      "start": 142,
+      "end": 145,
       "name": "test_without_units_in_the_answer_it_says_nothing: silent with no answer, or for a file no unit is linked to",
       "fingerprint": "c7d0a5ba19019596"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
-      "start": 158,
-      "end": 165,
+      "start": 168,
+      "end": 175,
       "name": "test_many_units_stay_within_what_claude_code_passes_on_and_keep_their_titles: past about 8,000 characters the title alone; it blocks nothing",
       "fingerprint": "62527811eda66e78"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
-      "start": 168,
-      "end": 192,
+      "start": 178,
+      "end": 202,
       "name": "test_it_reads_the_reply_of_the_real_command: each unit linked to the file's code: name, title and statement",
       "fingerprint": "d00ccb42df00f1cf"
     }

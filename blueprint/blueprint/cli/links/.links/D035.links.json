@@ -3,13 +3,6 @@
   "wording": "cc03d47e7e7f1f96",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 185,
-      "end": 186,
-      "name": "A file of its that is gone is lost",
-      "fingerprint": "6581ff348d76d399"
-    },
-    {
       "file": "plugin/cli/blueprint/links/history.py",
       "start": 25,
       "end": 30,
@@ -18,8 +11,15 @@
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 77,
-      "end": 83,
+      "start": 61,
+      "end": 63,
+      "name": "A file of its that is gone is lost",
+      "fingerprint": "bb657fa18bf13809"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 92,
+      "end": 98,
       "name": "A file of its that is gone is lost",
       "fingerprint": "862988ada7784362"
     }

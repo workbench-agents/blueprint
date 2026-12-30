@@ -57,3 +57,11 @@ def find(root: Path, short_name: str) -> Path:
             f"be renamed by hand, each with short_name in its {RECORD_FILE}.",
         )
     return folders[0]
+
+
+def by_name(root: Path) -> dict[str, Path]:
+    # Every record, or the refusal of a name two of them share, as a unit's name would then be ambiguous.
+    return {
+        short_name: find(root, short_name) if len(folders) > 1 else folders[0]
+        for short_name, folders in records(root).items()
+    }

@@ -4,45 +4,38 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 57,
-      "end": 63,
-      "name": "beside stale, links check returns moved; a stale unit is its answer, in an ok reply",
-      "fingerprint": "b60e26b13224e855"
+      "start": 26,
+      "end": 33,
+      "name": "Report.reply: beside stale, links check returns moved; a stale unit is its answer, in an ok reply",
+      "fingerprint": "7e705f5386b16ed0"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 82,
-      "end": 82,
-      "name": "every planned unit",
-      "fingerprint": "aa3996e499bade2d"
+      "start": 63,
+      "end": 70,
+      "name": "spread_of: records: each record's state, its units' states and how many are stale",
+      "fingerprint": "636813ab91963662"
     },
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 84,
-      "end": 89,
-      "name": "a damaged file fails it",
-      "fingerprint": "ee183e1345db7962"
+      "file": "plugin/cli/blueprint/links/report.py",
+      "start": 64,
+      "end": 71,
+      "name": "report: a damaged file fails it",
+      "fingerprint": "fcd87b91133dcd9c"
     },
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 108,
-      "end": 110,
-      "name": "beside stale, links check returns moved",
-      "fingerprint": "f012f4553c75428a"
+      "file": "plugin/cli/blueprint/links/report.py",
+      "start": 67,
+      "end": 68,
+      "name": "planned: every planned unit",
+      "fingerprint": "013caea009297b49"
     },
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 111,
-      "end": 114,
-      "name": "each record's state, its units' states and how many are stale",
-      "fingerprint": "8b0c7343069c6f9d"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 196,
-      "end": 203,
-      "name": "each record's state, its units' states and how many are stale",
-      "fingerprint": "083075b1a0de0e99"
+      "file": "plugin/cli/blueprint/links/report.py",
+      "start": 77,
+      "end": 84,
+      "name": "report: moved: beside stale, links check returns moved",
+      "fingerprint": "189bf9a27c0bd11a"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",

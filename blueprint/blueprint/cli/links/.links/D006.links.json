@@ -3,13 +3,6 @@
   "wording": "5cdd82ae5a7cf7c3",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 174,
-      "end": 193,
-      "name": "When the file is gone from its path, git is asked for its new name since the baseline",
-      "fingerprint": "91318297fcbb3667"
-    },
-    {
       "file": "plugin/cli/blueprint/links/history.py",
       "start": 33,
       "end": 47,
@@ -18,22 +11,29 @@
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 69,
-      "end": 83,
+      "start": 54,
+      "end": 63,
+      "name": "When the file is gone from its path, git is asked for its new name since the baseline",
+      "fingerprint": "0f9cbc973e965857"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 84,
+      "end": 98,
       "name": "When the file is gone from its path, git is asked for its new name since the baseline; A place whose lines are where its links file says, as they were, is intact; Any other is looked for by its fingerprint in its file; Then D040 says where else",
       "fingerprint": "9cba01858ff76e53"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 86,
-      "end": 98,
+      "start": 101,
+      "end": 113,
       "name": "Any other is looked for by its fingerprint in its file",
       "fingerprint": "4bbf93baa590e1f4"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 96,
-      "end": 98,
+      "start": 111,
+      "end": 113,
       "name": "Any other is looked for by its fingerprint in its file; taken nearest to where it was",
       "fingerprint": "f115916a3744aef3"
     }

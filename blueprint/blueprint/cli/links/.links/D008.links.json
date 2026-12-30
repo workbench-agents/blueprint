@@ -3,18 +3,18 @@
   "wording": "730029a68bf12a37",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 174,
-      "end": 193,
-      "name": "searched",
-      "fingerprint": "91318297fcbb3667"
-    },
-    {
       "file": "plugin/cli/blueprint/links/history.py",
       "start": 25,
       "end": 30,
       "name": "last_written",
       "fingerprint": "a053bc06f71095ac"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 54,
+      "end": 63,
+      "name": "searched",
+      "fingerprint": "0f9cbc973e965857"
     }
   ],
   "proofs": [
