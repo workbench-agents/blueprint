@@ -1,68 +1,86 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "e74418782137eff3",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 1,
+      "name": "names why a unit is stale",
+      "fingerprint": "7a42-7a42cb95040d143c"
+    },
+    {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "lines": 13,
-      "name": "An anchor changed; an anchor was lost; a proof changed; a proof was lost; the unit was revised; a cited unit was revised",
-      "fingerprint": "89c8-9d78d2f8c9d42a14"
+      "lines": 4,
+      "name": "a cited unit was revised",
+      "fingerprint": "cb5b-5815db1766f49fa7"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "lines": 5,
+      "name": "an anchor or a proof changed or was lost",
+      "fingerprint": "89c8-54bbd047fe06510e"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 8,
-      "name": "An anchor changed; an anchor was lost; a proof changed; a proof was lost; the unit was revised; a cited unit was revised; The list is closed",
+      "name": "from a closed list of six",
       "fingerprint": "7f11-172fe1973b48d379"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "lines": 3,
+      "name": "the unit was revised",
+      "fingerprint": "3276-49285e1b3cae3592"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "test_a_cited_unit_that_is_gone_gives_no_reason_of_its_own: from a closed list of six",
+      "fingerprint": "eeae-f750af232318fb5c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "test_a_deleted_file_loses_the_anchor_and_removed_lines_change_it: an anchor or a proof changed or was lost",
+      "fingerprint": "039b-dacc372f2a6ed556"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "test_a_deleted_test_loses_the_proof: an anchor or a proof changed or was lost",
+      "fingerprint": "6fc8-6552e26627797d47"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 10,
+      "name": "test_a_reworded_cited_unit_makes_the_unit_stale: a cited unit was revised",
+      "fingerprint": "6fe0-046729cf60aa6e49"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: the unit was revised",
+      "fingerprint": "0c1e-4d8113df1eb8d209"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 16,
-      "name": "An anchor changed",
+      "name": "test_an_edited_anchor_makes_its_unit_stale: an anchor or a proof changed or was lost",
       "fingerprint": "334c-47a606dd2b494177"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 10,
-      "name": "Every reason that holds",
+      "name": "test_each_reason_a_unit_is_stale_is_given_when_several_hold: names why a unit is stale",
       "fingerprint": "7f57-b663c87592ad2214"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 5,
-      "name": "The list is closed",
-      "fingerprint": "eeae-f750af232318fb5c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 10,
-      "name": "a cited unit was revised",
-      "fingerprint": "6fe0-046729cf60aa6e49"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 3,
-      "name": "a proof changed",
+      "name": "test_whitespace_and_a_final_newline_count_as_a_change: an anchor or a proof changed or was lost",
       "fingerprint": "e904-964b13c5e39158fb"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 4,
-      "name": "a proof was lost",
-      "fingerprint": "6fc8-6552e26627797d47"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 8,
-      "name": "an anchor was lost",
-      "fingerprint": "039b-dacc372f2a6ed556"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 8,
-      "name": "the unit was revised",
-      "fingerprint": "0c1e-4d8113df1eb8d209"
     }
   ],
   "references": {}

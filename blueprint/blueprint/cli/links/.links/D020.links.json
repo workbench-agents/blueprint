@@ -5,81 +5,117 @@
     {
       "file": ".github/workflows/records.yml",
       "lines": 2,
-      "name": "It is apart from the check of a pull request, which validates the records",
+      "name": "apart from the check of a pull request, which validates the records",
       "fingerprint": "0b1c-04f1e2068d5a25a0"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 16,
-      "name": "It is the stale check, a command called by name",
-      "fingerprint": "977a-d60ec8270aea1137"
+      "lines": 1,
+      "name": "and why",
+      "fingerprint": "7a42-7a42cb95040d143c"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 6,
+      "name": "each record's spread of states",
+      "fingerprint": "d307-84658382189b3d77"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 7,
+      "name": "the stale check is the command links check",
+      "fingerprint": "4dc6-f65bd7d5a025350f"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 11,
-      "name": "check: Links check computes for every unit with a links file whether it is stale and why",
+      "name": "the stale check is the command links check",
       "fingerprint": "df89-1f7b9259c53098cf"
     },
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 4,
-      "name": "spread: It computes each record's spread of states",
-      "fingerprint": "0399-dd73e3a551f9b6e6"
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 1,
+      "name": "for every unit with a links file, whether it is stale",
+      "fingerprint": "0161-0161895bb66aa0bc"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
-      "lines": 6,
-      "name": "report: each linked unit checked: Links check computes for every unit with a links file whether it is stale and why",
-      "fingerprint": "ce54-5069282be3f07168"
+      "lines": 1,
+      "name": "for every unit with a links file, whether it is stale",
+      "fingerprint": "5df3-5df3513c81337475"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 4,
+      "name": "for every unit with a links file, whether it is stale",
+      "fingerprint": "1180-182c0527b52bb58f"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "lines": 2,
+      "name": "each record's spread of states",
+      "fingerprint": "66f2-f6b340d47a2a49e7"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
       "lines": 4,
-      "name": "It computes each record's spread of states",
+      "name": "each record's spread of states",
       "fingerprint": "d7e7-6a9c9f2b5fb590d8"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "lines": 12,
+      "name": "each record's spread of states",
+      "fingerprint": "7c54-4102fb182995e735"
     }
   ],
   "proofs": [
     {
       "file": "tests/github/workflows/test_records.py",
       "lines": 14,
-      "name": "It is apart from the check of a pull request, which validates the records",
+      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: apart from the check of a pull request, which validates the records",
       "fingerprint": "02ee-fcecf97e0dd6de7f"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 8,
-      "name": "It computes each record's spread of states",
-      "fingerprint": "6596-e0262c4ea327a40a"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 13,
-      "name": "It computes each record's spread of states",
-      "fingerprint": "d0b5-60af4be3985ae43f"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 4,
-      "name": "Links check computes for every unit with a links file whether it is stale and why",
-      "fingerprint": "bf49-0fa360c71a444749"
+      "lines": 5,
+      "name": "test_a_links_file_not_committed_is_checked_against_the_working_tree: for every unit with a links file, whether it is stale",
+      "fingerprint": "ab5d-3185511f9947767d"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
-      "name": "Links check computes for every unit with a links file whether it is stale and why",
+      "name": "test_a_stale_verified_unit_keeps_its_state: for every unit with a links file, whether it is stale",
       "fingerprint": "7c67-8372d104b5596a50"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 13,
+      "name": "test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are_checked: for every unit with a links file, whether it is stale; test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are_checked: each record's spread of states",
+      "fingerprint": "d0b5-60af4be3985ae43f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 16,
-      "name": "Links check computes for every unit with a links file whether it is stale and why",
+      "name": "test_an_edited_anchor_makes_its_unit_stale: and why",
       "fingerprint": "334c-47a606dd2b494177"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "test_code_edited_only_below_an_anchor_leaves_its_unit_intact: for every unit with a links file, whether it is stale",
+      "fingerprint": "bf49-0fa360c71a444749"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread: the stale check is the command links check; test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread: each record's spread of states",
+      "fingerprint": "6596-e0262c4ea327a40a"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "lines": 6,
-      "name": "It computes each record's spread of states",
+      "name": "test_a_verified_unit_is_counted_apart_from_an_implemented_one: each record's spread of states",
       "fingerprint": "b07b-f6a878b4db19bd16"
     }
   ],

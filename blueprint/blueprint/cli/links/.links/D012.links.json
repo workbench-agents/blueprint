@@ -5,63 +5,105 @@
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 1,
-      "name": "Keeps the wording each cited unit was checked against",
+      "name": "keeps the wording of each unit its unit cites, as it was checked; until it is linked again",
       "fingerprint": "d8fc-d8fcb98013c3b558"
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 7,
-      "name": "Keeps the wording each cited unit was checked against",
+      "name": "keeps the wording of each unit its unit cites, as it was checked; until it is linked again",
       "fingerprint": "e2a9-e5f10902c88015e8"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 1,
-      "name": "Always with the short name",
+      "name": "always with the short name",
       "fingerprint": "1f06-1f066e8d7a58484c"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 1,
-      "name": "Always with the short name",
+      "name": "always with the short name",
       "fingerprint": "6138-6138f8ac02629b84"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 4,
-      "name": "Another wording of a cited unit makes it stale; Until it is linked again",
+      "name": "another wording of any cited unit makes the unit stale",
       "fingerprint": "cb5b-5815db1766f49fa7"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 1,
+      "name": "always with the short name",
+      "fingerprint": "fc4f-fc4f277383dc8b04"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 11,
+      "name": "keeps the wording of each unit its unit cites, as it was checked",
+      "fingerprint": "ed97-ee1217131ed5d674"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 28,
+      "name": "keeps the wording of each unit its unit cites, as it was checked",
+      "fingerprint": "c932-41b07619a8c094c0"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 6,
-      "name": "test_a_cited_unit_that_is_gone_counts_as_revised: Another wording of a cited unit makes it stale",
+      "name": "test_a_cited_unit_that_is_gone_counts_as_revised: another wording of any cited unit makes the unit stale",
       "fingerprint": "4b64-88290f1e0e3ad16b"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 10,
-      "name": "test_a_reworded_cited_unit_makes_the_unit_stale: Another wording of a cited unit makes it stale",
+      "name": "test_a_reworded_cited_unit_makes_the_unit_stale: another wording of any cited unit makes the unit stale",
       "fingerprint": "6fe0-046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 11,
-      "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised: Another wording of a cited unit makes it stale",
+      "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised: another wording of any cited unit makes the unit stale",
       "fingerprint": "2817-35c46fb62074ffa5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "test_a_why_that_cites_another_unit_than_before_makes_its_unit_stale: keeps the wording of each unit its unit cites, as it was checked",
+      "fingerprint": "5c25-17c63230cd601f12"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "test_every_reworded_cited_unit_is_named_and_the_first_alone_makes_a_unit_stale: another wording of any cited unit makes the unit stale",
+      "fingerprint": "6732-1f2b2eefa9273632"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "test_of_several_cited_units_only_the_reworded_one_is_named: another wording of any cited unit makes the unit stale",
+      "fingerprint": "d6d5-3edc56c7224be585"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_model.py",
+      "lines": 15,
+      "name": "test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites: always with the short name",
+      "fingerprint": "af34-60e678446556caf9"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
-      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: Keeps the wording each cited unit was checked against; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: Always with the short name",
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: keeps the wording of each unit its unit cites, as it was checked; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: always with the short name",
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 18,
-      "name": "test_what_was_seen_changes_with_all_that_was_shown: Until it is linked again",
+      "name": "test_what_was_seen_changes_with_all_that_was_shown: until it is linked again",
       "fingerprint": "2150-529b0b795c7818e3"
     }
   ],

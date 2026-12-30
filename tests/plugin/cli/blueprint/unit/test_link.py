@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -205,6 +206,15 @@ def test_a_proof_is_checked_like_an_anchor(code, cli):
     code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=sent)
     assert code_ == 1
     assert "proofs.0: tests/test_login.py has 2 lines" in reply["message"]
+
+
+def test_every_place_at_fault_is_named_also_after_a_good_one(code, cli):
+    good, far = ANCHORED["anchors"][0], {"file": "src/login.py", "start": 7, "end": 9}
+    sent = {"anchors": [good, far, far | {"end": 8}], "proofs": [good, far]}
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=sent)
+    assert code_ == 1
+    named = re.findall(r"(?:anchors|proofs)\.\d", reply["message"])
+    assert named == ["anchors.1", "anchors.2", "proofs.1"]
 
 
 DECORATED = """\

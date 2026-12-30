@@ -1,68 +1,68 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "0c609a2e326b1260",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 4,
-      "name": "fingerprint",
+      "name": "SHA-256 over the lines, cut to 16 hex characters; before it a mark, the first 4 of the same hash of the first line alone; a change of whitespace counts, a final newline among it",
       "fingerprint": "7928-adc72ded4af132e0"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
-      "lines": 4,
-      "name": "lines_of",
-      "fingerprint": "d030-87fbaf82a648f220"
+      "lines": 2,
+      "name": "before it a mark, the first 4 of the same hash of the first line alone",
+      "fingerprint": "49a6-5c1075d5cc11be80"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 4,
+      "name": "each line with its LF ending, and a CR before it dropped; a last line without an ending as it is; a change of whitespace counts, a final newline among it",
+      "fingerprint": "d030-87fbaf82a648f220"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
       "lines": 2,
-      "name": "the mark, the first 4 of the same hash of the first line alone",
-      "fingerprint": "49a6-5c1075d5cc11be80"
+      "name": "before it a mark, the first 4 of the same hash of the first line alone",
+      "fingerprint": "1ec4-5d246e600920eed7"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 1,
-      "name": "FINGERPRINT_LENGTH",
+      "name": "SHA-256 over the lines, cut to 16 hex characters",
       "fingerprint": "ce05-ce05e3defa953ff4"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 5,
-      "name": "with the mark, a search tries the runs whose first line has it",
-      "fingerprint": "2b47-376fc14b4de130df"
-    },
-    {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 6,
-      "name": "Only a CR before the LF is dropped",
-      "fingerprint": "6530-e83152d2f53d96c7"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 43,
-      "name": "SHA-256 over the lines, its first 16 characters",
-      "fingerprint": "3e3f-521dd846e82690fd"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 6,
-      "name": "test_a_changed_line_gives_another_fingerprint",
+      "name": "test_a_changed_line_gives_another_fingerprint: a change of whitespace counts, a final newline among it",
       "fingerprint": "8253-b8ebc5dda1afd3bd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 6,
-      "name": "test_a_final_newline_added_or_dropped_gives_another_fingerprint",
+      "name": "test_a_cr_with_no_lf_after_it_counts_in_the_fingerprint: each line with its LF ending, and a CR before it dropped; test_a_cr_with_no_lf_after_it_counts_in_the_fingerprint: a last line without an ending as it is",
+      "fingerprint": "6530-e83152d2f53d96c7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 6,
+      "name": "test_a_final_newline_added_or_dropped_gives_another_fingerprint: a change of whitespace counts, a final newline among it",
       "fingerprint": "7eef-573d930ce86c9bae"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 5,
-      "name": "test_a_fingerprint_reads_crlf_line_endings_as_lf",
+      "name": "test_a_fingerprint_reads_crlf_line_endings_as_lf: each line with its LF ending, and a CR before it dropped",
       "fingerprint": "9569-847d846c8026a486"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 43,
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: SHA-256 over the lines, cut to 16 hex characters; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: each line with its LF ending, and a CR before it dropped; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: before it a mark, the first 4 of the same hash of the first line alone",
+      "fingerprint": "3e3f-521dd846e82690fd"
     }
   ],
   "references": {}

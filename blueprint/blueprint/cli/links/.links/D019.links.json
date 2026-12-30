@@ -1,37 +1,49 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "00c0b21c8d7bf77f",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 3,
+      "name": "anchors and proofs are sorted by file, then name",
+      "fingerprint": "9212-2cb56853ee5e4b51"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
       "lines": 9,
-      "name": "LinksFile.stored",
+      "name": "anchors and proofs are sorted by file, then name; keys are in a fixed order; no unit id inside",
       "fingerprint": "f7a8-2f1266feea22b4e5"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 4,
+      "name": "keys are in a fixed order",
+      "fingerprint": "6c5b-ce429497a033ebcf"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
       "lines": 3,
-      "name": "in_order",
-      "fingerprint": "9212-2cb56853ee5e4b51"
+      "name": "the CLI writes it so",
+      "fingerprint": "d622-ae0a1a018ea51f11"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "lines": 5,
-      "name": "Proofs are sorted too",
-      "fingerprint": "a9f3-fc4ffacb7fee9a61"
+      "lines": 14,
+      "name": "test_places_and_references_are_written_sorted_and_keys_in_a_fixed_order: anchors and proofs are sorted by file, then name; test_places_and_references_are_written_sorted_and_keys_in_a_fixed_order: keys are in a fixed order; test_places_and_references_are_written_sorted_and_keys_in_a_fixed_order: no unit id inside",
+      "fingerprint": "a297-dbeae115bcc921b0"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "lines": 14,
-      "name": "test_places_and_references_are_written_sorted_and_keys_in_a_fixed_order",
-      "fingerprint": "a297-dbeae115bcc921b0"
+      "lines": 5,
+      "name": "test_proofs_are_written_sorted_as_anchors_are: anchors and proofs are sorted by file, then name",
+      "fingerprint": "a9f3-fc4ffacb7fee9a61"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
-      "name": "The CLI writes it so",
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: the CLI writes it so",
       "fingerprint": "3e3f-521dd846e82690fd"
     }
   ],
