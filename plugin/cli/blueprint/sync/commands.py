@@ -5,6 +5,7 @@ from blueprint.links.code import content_of, located
 from blueprint.links.impact import HighImpact, level
 from blueprint.links.model import LinksFile, NewLinks, NewPlace, Place
 from blueprint.links.report import Report
+from blueprint.links.stale import Kind
 from blueprint.record.loaded import Loaded
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
@@ -74,10 +75,22 @@ def still_linked(root: Path, was: Place, new: list[NewPlace]) -> bool:
     return not any(content.lines[number - 1].strip() for number in lines)
 
 
+def kept_places(unit: str, found: Report, kind: Kind) -> list[Place]:
+    # The places a linked unit has, each under the file its lines are in now, when they were found.
+    if unit in found.intact:
+        links = found.intact[unit].links
+        return links.anchors if kind is Kind.ANCHOR else links.proofs
+    return [
+        one.place if one.now is None else one.place.model_copy(update={"file": one.now.file})
+        for one in found.stale[unit].places
+        if one.kind is kind
+    ]
+
+
 def changed_places(judged: Judgement, found: Report, new: LinksFile) -> dict[str, object]:
-    # The places a linked unit gains and loses with the link sent, those of an unchanged unit under their file now.
+    # The places a linked unit gains and loses with the link sent.
     unit, root, sent = judged.unit, found.records[judged.record].root, places(judged.claims)
-    kept = found.intact[unit].links if unit in found.intact else found.linked[unit]
+    anchors, proofs = kept_places(unit, found, Kind.ANCHOR), kept_places(unit, found, Kind.PROOF)
 
     def told(kind: str, places: list[Place]) -> list[dict[str, object]]:
         return [{"kind": kind, "file": place.file, "lines": place.lines, "name": place.name} for place in places]
@@ -86,9 +99,9 @@ def changed_places(judged: Judgement, found: Report, new: LinksFile) -> dict[str
         return [place for place in beyond(old, other) if not still_linked(root, place, into)]
 
     return {
-        "gained": told("anchor", beyond(new.anchors, kept.anchors)) + told("proof", beyond(new.proofs, kept.proofs)),
-        "lost": told("anchor", lost(kept.anchors, new.anchors, sent["anchors"]))
-        + told("proof", lost(kept.proofs, new.proofs, sent["proofs"])),
+        "gained": told("anchor", beyond(new.anchors, anchors)) + told("proof", beyond(new.proofs, proofs)),
+        "lost": told("anchor", lost(anchors, new.anchors, sent["anchors"]))
+        + told("proof", lost(proofs, new.proofs, sent["proofs"])),
     }
 
 
@@ -178,7 +191,7 @@ def report_table(judged: list[Judgement], actions: dict[str, Action], found: Rep
 
 
 def to_decide(judged: list[Judgement], actions: dict[str, Action]) -> list[str]:
-    # The units that wait for the user, the most serious verdict first; those only to be linked last.
+    # The units that wait for the user, in the order of the verdicts.
     order = list(Verdict)
     waiting = [one for one in judged if actions[one.unit] is not Action.LINKED]
     return [one.unit for one in sorted(waiting, key=lambda one: order.index(verdict_of(one.claims)))]
