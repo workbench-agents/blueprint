@@ -149,5 +149,19 @@
       "fingerprint": "9b27-5e573a351d0002aa"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "A damaged unit does not stop unit remove when it goes too",
+      "note": "No test removes a damaged unit. `if number not in removed` left out (remove.py:49), or units.sound for units.numbers in the check of missing ones, stays green: unit/test_remove.py test_remove_refuses_units_git_does_not_hold damages R001 but takes the same error and file name."
+    },
+    {
+      "claim": "They are stopped by such a file in any record of the tree",
+      "note": "Every test of these commands has its damage in the only record. `damaged = {short_name: ...}` for `damaged[short_name] = ...` (report.py:77) keeps the last record alone, so damage in an earlier one passes, and every test stays green."
+    },
+    {
+      "claim": "A damaged file a command does not need stops none",
+      "note": "No test: unit create with a damaged links file (create.py:49 + damaged_links), record show of a system with a damaged unit in a component (commands.py:130 + damaged_units). unit remove with a damaged links file: unit/test_remove.py test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal."
+    }
+  ]
 }
