@@ -125,6 +125,12 @@
       "fingerprint": "02ee-fcecf97e0dd6de7f"
     },
     {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 30,
+      "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: The checks of a pull request call the commands through the launcher; test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: Callers act on each reply's status and fields",
+      "fingerprint": "af34-adf3fa08ecde4a04"
+    },
+    {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 4,
       "name": "test_the_command_runs_by_name_from_any_folder: A user at a terminal calls the commands through the launcher",
@@ -151,7 +157,7 @@
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 25,
-      "name": "test_it_reads_the_reply_of_the_real_command: The plugin's hooks call the commands through the launcher; test_it_reads_the_reply_of_the_real_command: Callers act on each reply's status and fields",
+      "name": "test_it_reads_the_reply_of_the_real_command: Callers act on each reply's status and fields; test_it_reads_the_reply_of_the_real_command: The plugin's hooks call the commands through the launcher",
       "fingerprint": "d9fc-d00ccb42df00f1cf"
     },
     {

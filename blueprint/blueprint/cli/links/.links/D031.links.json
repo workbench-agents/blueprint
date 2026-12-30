@@ -17,7 +17,7 @@
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 23,
-      "name": "problem: A place is in a file git holds; problem: unit link refuses a file not in the working tree as a file, a symbolic link included; problem: It refuses a place in a file of a .links folder; problem: It refuses a place whose lines stand more than once in its file",
+      "name": "problem: A place is in a file git holds; problem: It refuses a place whose lines stand more than once in its file; problem: unit link refuses a file not in the working tree as a file, a symbolic link included; problem: It refuses a place in a file of a .links folder",
       "fingerprint": "11a7-b5d3c2595e926e3d"
     },
     {
@@ -84,9 +84,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 6,
-      "name": "test_every_wrong_place_is_named_wherever_it_stands_in_its_list: Each place is held to this, wherever it stands in its list",
-      "fingerprint": "ed23-e555405d475d1d5c"
+      "lines": 7,
+      "name": "test_every_place_at_fault_is_named_also_after_a_good_one: Each place is held to this, wherever it stands in its list",
+      "fingerprint": "b80d-e4b118ea1a04009f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",

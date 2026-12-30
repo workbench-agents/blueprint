@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
-      "lines": 52,
+      "lines": 1,
       "name": "a pin to another release: It runs, with uv, the bundled program or the release the repository pins",
-      "fingerprint": "92f0-ad6872b806330202"
+      "fingerprint": "70a4-70a47b835475043c"
     },
     {
       "file": "plugin/bin/blueprint",
-      "lines": 10,
+      "lines": 4,
       "name": "pinned: uvx: uv fetches what it needs on first run; pinned: uvx: The noun, the verb and the rest of the call reach the program",
-      "fingerprint": "a600-d63bd735242a476d"
+      "fingerprint": "a600-50dc7ef9aec04389"
     },
     {
       "file": "plugin/bin/blueprint",
@@ -25,6 +25,12 @@
       "lines": 11,
       "name": "the launcher finds its plugin: The plugin ships an executable named blueprint in its bin folder",
       "fingerprint": "a807-0624d527876abaad"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 6,
+      "name": "the pinned release: It runs, with uv, the bundled program or the release the repository pins",
+      "fingerprint": "68c0-5a2e7b442e67cbcd"
     },
     {
       "file": "plugin/bin/blueprint",
@@ -168,6 +174,6 @@
     }
   ],
   "references": {
-    "plugin:D008": "80cecf667c13e1c9"
+    "plugin:D008": "a3bd41bbdd7840b4"
   }
 }

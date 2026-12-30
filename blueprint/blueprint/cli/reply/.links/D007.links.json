@@ -96,6 +96,12 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 8,
+      "name": "test_a_pinned_release_that_gives_no_reply_is_answered_for: when the program stops without a reply the launcher answers failed with environment; test_a_pinned_release_that_gives_no_reply_is_answered_for: so it does when the pinned release cannot be run",
+      "fingerprint": "8fbe-e19e76ce83d87fae"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 13,
       "name": "test_a_pinned_release_that_is_not_a_package_is_refused_and_does_not_call_itself: so it does when the pinned release cannot be run",
       "fingerprint": "4c1a-27590c97bf319dcc"

@@ -49,7 +49,7 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 7,
-      "name": "test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_its_fix: A links file that does not fit its model is reported; test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_its_fix: With no code yet a unit needs no file: the fix says so, and has the user remove it",
+      "name": "test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_its_fix: With no code yet a unit needs no file: the fix says so, and has the user remove it; test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_its_fix: A links file that does not fit its model is reported",
       "fingerprint": "79a1-3fc0254fa0cc5c51"
     },
     {
@@ -72,7 +72,7 @@
     }
   ],
   "references": {
-    "links:C001": "a220555253f423f3",
-    "record-validate:D024": "63c33e31038ba4bb"
+    "links:C001": "1539098a6f9f4cd2",
+    "record-validate:D024": "d48bf885f7a51638"
   }
 }

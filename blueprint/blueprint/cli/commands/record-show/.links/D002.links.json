@@ -17,7 +17,7 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 5,
-      "name": "show: --unit: with --unit, only record.json and the files of the units asked for are read; show: --unit: their links files are read only for --links; show: --unit: no outline, missing places or misplaced units are returned; show: --unit: only a damaged record.json or file of a unit asked for stops it",
+      "name": "show: --unit: only a damaged record.json or file of a unit asked for stops it; show: --unit: with --unit, only record.json and the files of the units asked for are read; show: --unit: their links files are read only for --links; show: --unit: no outline, missing places or misplaced units are returned",
       "fingerprint": "1569-0b21a996228dda74"
     },
     {
@@ -47,15 +47,9 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 5,
-      "name": "test_every_damaged_unit_and_links_file_of_the_tree_stops_the_check: only a damaged record.json or file of a unit asked for stops it",
-      "fingerprint": "9bb7-2977d01fd37c9ac9"
-    },
-    {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 12,
-      "name": "test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links: their links files are read only for --links; test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links: only a damaged record.json or file of a unit asked for stops it",
+      "name": "test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links: only a damaged record.json or file of a unit asked for stops it; test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links: their links files are read only for --links",
       "fingerprint": "52ae-cab2fcdf5f4c4027"
     },
     {
@@ -95,6 +89,12 @@
       "fingerprint": "b1e0-a5e1e212a8ee751a"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
+      "lines": 6,
+      "name": "test_show_of_one_unit_reads_no_file_of_another: with --unit, only record.json and the files of the units asked for are read; test_show_of_one_unit_reads_no_file_of_another: their links files are read only for --links",
+      "fingerprint": "ab01-bd5178bc0dd242fd"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "lines": 6,
       "name": "test_show_with_unit_leaves_the_state_out: with --unit, only record.json and the files of the units asked for are read",
@@ -128,11 +128,5 @@
   "references": {
     "record-show:D013": "f927d8729607eddf",
     "record-show:D014": "419ae5b9346e26c9"
-  },
-  "unproven": [
-    {
-      "claim": "With --unit and --links, no links file of a unit not asked for is read",
-      "note": "commands.py:174: `found.links.sound` for `found.links_of(asked).sound` reads every links file of the record. The damaged ones are dropped by .sound and only asked units are shown, so P7 stays green, and no test makes another unit's links file unreadable or counts reads with --unit (test_loaded.py has no --unit case). P7 catches line 154 only."
-    }
-  ]
+  }
 }

@@ -4,6 +4,12 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
+      "lines": 13,
+      "name": "registered at session start: The note tells Claude to link a unit it builds or alters to its code and tests in the same pull request, by starting the skill sync with its name",
+      "fingerprint": "495b-f0d10e71e07ecb5e"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
       "lines": 9,
       "name": "the subagent's hook: Each subagent is told so too",
       "fingerprint": "4620-6880497ebfc6715c"
@@ -29,9 +35,15 @@
       "fingerprint": "02f4-0f34b3fe37180833"
     },
     {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "lines": 3,
+      "name": "test_the_records_note_runs_when_a_session_starts_and_after_a_compaction: The note tells Claude to link a unit it builds or alters to its code and tests in the same pull request, by starting the skill sync with its name",
+      "fingerprint": "abb5-bbb33fe3af963e37"
+    },
+    {
       "file": "tests/plugin/hooks/test_records_note.py",
       "lines": 5,
-      "name": "test_claude_is_told_to_link_what_it_builds: The note tells Claude to link a unit it builds or alters to its code and tests in the same pull request, by starting the skill sync with its name; test_claude_is_told_to_link_what_it_builds: Each subagent is told so too",
+      "name": "test_claude_is_told_to_link_what_it_builds: Each subagent is told so too; test_claude_is_told_to_link_what_it_builds: The note tells Claude to link a unit it builds or alters to its code and tests in the same pull request, by starting the skill sync with its name",
       "fingerprint": "b6fe-3d3d15d0b7a25f94"
     }
   ],

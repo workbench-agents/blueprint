@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "69272f058411fd54",
+  "wording": "2e1dbf399cfbd3fc",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/main.py",
@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 2,
-      "name": "dispatch, help: blueprint alone lists every command with its usage; dispatch, help: --help as the last argument lists those that start with the noun and the verb before it; dispatch, help: in any folder, and it runs nothing",
+      "name": "dispatch, help: blueprint alone lists every command with its usage; dispatch, help: --help as the last argument lists those that start with the noun and the verb before it; dispatch, help: in any folder, and it runs nothing; dispatch: a call that ends with --help is answered first: an unknown flag is refused in any call that does not end with --help",
       "fingerprint": "6c39-959e3d6eaa7443a8"
     },
     {
@@ -59,7 +59,7 @@
     {
       "file": "plugin/cli/blueprint/shared/args.py",
       "lines": 3,
-      "name": "parse: an unknown flag is still refused",
+      "name": "parse: an unknown flag is refused in any call that does not end with --help",
       "fingerprint": "f333-cf180216091e62bc"
     }
   ],
@@ -67,7 +67,7 @@
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 6,
-      "name": "test_every_command_refuses_an_unknown_flag: an unknown flag is still refused",
+      "name": "test_every_command_refuses_an_unknown_flag: an unknown flag is refused in any call that does not end with --help",
       "fingerprint": "f307-aab9896b49956bed"
     },
     {
@@ -97,7 +97,7 @@
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 7,
-      "name": "test_help_and_no_command_list_every_command: blueprint alone lists every command with its usage; test_help_and_no_command_list_every_command: and the release; test_help_and_no_command_list_every_command: --help as the last argument lists those that start with the noun and the verb before it; test_help_and_no_command_list_every_command: both answer ok",
+      "name": "test_help_and_no_command_list_every_command: blueprint alone lists every command with its usage; test_help_and_no_command_list_every_command: --help as the last argument lists those that start with the noun and the verb before it; test_help_and_no_command_list_every_command: and the release; test_help_and_no_command_list_every_command: both answer ok",
       "fingerprint": "e0e7-1786e29ccde5cbb6"
     },
     {

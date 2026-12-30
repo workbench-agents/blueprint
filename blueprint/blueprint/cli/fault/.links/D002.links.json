@@ -101,6 +101,12 @@
       "fingerprint": "3d02-147e3e218094f2a8"
     },
     {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 7,
+      "name": "test_units_are_not_counted_while_the_record_file_of_a_later_record_cannot_be_used: one that counts units needs record.json of every record it counts",
+      "fingerprint": "8394-f8c50cd310cdccce"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 7,
       "name": "record create --under: A command that needs record.json answers failed when it cannot be used",
@@ -151,11 +157,5 @@
   ],
   "references": {
     "links:D042": "4a52de04ee58c07a"
-  },
-  "unproven": [
-    {
-      "claim": "a command that counts units needs the record.json of every record it counts",
-      "note": "report.py:67: when only the first record is looked at, every test stays green. P3 breaks auth, the first by name, and never billing; the other tests of a broken file (sync/test_commands.py:301, links/test_batch.py:33) have one record. links check would then count a broken record's units as planned. Likewise batch.py:41 for the counter of a second record judged. A case of P3 that breaks billing's file would prove it."
-    }
-  ]
+  }
 }

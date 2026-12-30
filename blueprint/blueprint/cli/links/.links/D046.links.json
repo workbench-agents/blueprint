@@ -16,15 +16,15 @@
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 16,
-      "name": "returns each unit with an anchor in it, with title and statement",
-      "fingerprint": "6aca-b7357aab9f116ec7"
+      "lines": 10,
+      "name": "checked_path: takes a file by its path from the repository root",
+      "fingerprint": "3788-969c67ba255c8f17"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 9,
-      "name": "takes a file by its path from the repository root",
-      "fingerprint": "3788-49af9fff08a44fa9"
+      "lines": 16,
+      "name": "returns each unit with an anchor in it, with title and statement",
+      "fingerprint": "6aca-b7357aab9f116ec7"
     }
   ],
   "proofs": [
@@ -36,9 +36,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 4,
+      "lines": 6,
       "name": "test_show_refuses_a_path_a_links_file_would_not_hold: takes a file by its path from the repository root",
-      "fingerprint": "a400-4202743ae2d00948"
+      "fingerprint": "af34-d6c4f87b2d60b932"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",

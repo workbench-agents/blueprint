@@ -54,9 +54,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
-      "lines": 3,
+      "lines": 6,
       "name": "test_every_command_that_changes_a_record_is_in_the_guide_to_records: the names are badges, records, sync and verify",
-      "fingerprint": "626c-1d6d454b018cb38c"
+      "fingerprint": "626c-b6082c08bf0515ed"
     },
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",

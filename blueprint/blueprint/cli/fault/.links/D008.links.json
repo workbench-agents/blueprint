@@ -28,6 +28,12 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 3,
+      "name": "record show of a system: A command is stopped only by a damaged file it reads",
+      "fingerprint": "9146-18f398b57a65ea02"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
       "name": "record show: A damaged unit or links file stops record show",
       "fingerprint": "918f-918f4873f8d6af00"
@@ -115,8 +121,14 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 15,
-      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show: Record show --unit returns a healthy unit; test_only_a_damaged_file_of_the_units_asked_for_stops_show: A damaged unit or links file stops record show",
+      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show: A damaged unit or links file stops record show; test_only_a_damaged_file_of_the_units_asked_for_stops_show: Record show --unit returns a healthy unit",
       "fingerprint": "69ef-17812740c31585fc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 4,
+      "name": "test_a_damaged_links_file_of_a_system_beneath_does_not_stop_a_system_as_its_state_needs_none: A command is stopped only by a damaged file it reads",
+      "fingerprint": "4777-0e1687c3714e7079"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
@@ -179,11 +191,5 @@
       "fingerprint": "9b27-5e573a351d0002aa"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "record show of a system: no damaged links file of a system beneath it stops it",
-      "note": "commands.py:131 `components(record)` turned into `record.beneath`, as in line 129, stays green: a damaged links file of a nested system, from which no state is computed, would then stop it. record/test_state.py:73 damages those of auth and lifecycle/cli, never that of lifecycle, the nested system, and no other test does. The same test showing blueprint with only lifecycle's links file damaged would prove it."
-    }
-  ]
+  "references": {}
 }

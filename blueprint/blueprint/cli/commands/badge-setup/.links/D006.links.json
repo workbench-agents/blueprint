@@ -68,7 +68,7 @@
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 6,
       "name": "test_a_name_with_dots_dashes_and_slashes_is_read_whole: It reads the address of origin from git; test_a_name_with_dots_dashes_and_slashes_is_read_whole: It reads the default branch from git",
-      "fingerprint": "18f9-87d7db678f684844"
+      "fingerprint": "18f9-3145aa732286c8fa"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
@@ -101,11 +101,5 @@
       "fingerprint": "2392-cf5346f1e1f639b7"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "The address of a repository with a dash in its own name, such as acme/my-app, is read",
-      "note": "commands.py:25: take the `-` out of the second class, `[\\w.-]+?`, that of the repository's name: acme/my-app is refused, and every test stays green. The tests' names are billing and bill.ing; the one dash is in the owner, acme-co, which the first class reads. No other test runs badge setup on an address with one."
-    }
-  ]
+  "references": {}
 }
