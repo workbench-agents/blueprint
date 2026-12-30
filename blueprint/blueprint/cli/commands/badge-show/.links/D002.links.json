@@ -65,5 +65,11 @@
       "fingerprint": "4022-2896244e5206dba5"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The shape, font, shade and size are those of shields.io",
+      "note": "No test looks at them. All stay green with height 20 to 28 (drawing.py:57, 67), rx 3 to 0 (:71), the gradient taken out (:69, :72), text #fff to #000 or another font (:73), font-size 110 to 90 (:74), the shadow text left out or other than the text (:61), PADDING 50 to 5 (:29). P1-P3 read texts and fills alone, P4 and P5 only x and widths."
+    }
+  ]
 }
