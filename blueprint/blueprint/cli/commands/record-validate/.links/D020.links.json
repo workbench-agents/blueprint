@@ -4,14 +4,38 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "lines": 29,
-      "name": "structure_issues",
-      "fingerprint": "40e9-6d317e5e59a31580"
+      "lines": 3,
+      "name": "entries: only what a folder holds directly is checked",
+      "fingerprint": "e388-89db97f070013e3d"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 17,
+      "name": "folder_issues: only what a folder holds directly is checked",
+      "fingerprint": "25de-76027ef724030a5d"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 4,
+      "name": "structure_issues: a duplicate name is on each record that holds it",
+      "fingerprint": "c01c-f44bd43103d0a24b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 6,
+      "name": "structure_issues: a fault outside every record's folder is on the top record",
+      "fingerprint": "4b0d-3b13c20cb6fcf558"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 8,
+      "name": "structure_issues: a structure issue is on the record whose folder holds the fault",
+      "fingerprint": "6d49-cd7f5daa7657bf3e"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
       "lines": 5,
-      "name": "tops",
+      "name": "tops: the top record is the record or records nearest to blueprint/",
       "fingerprint": "1e0e-9d7969e4a59842f0"
     }
   ],
@@ -19,26 +43,44 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 6,
-      "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record",
+      "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record: a fault outside every record's folder is on the top record",
       "fingerprint": "d583-9c4e56bf1d429733"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 9,
+      "name": "test_a_folder_without_a_record_file_is_a_structure_issue_and_what_it_holds_is_not: a structure issue is on the record whose folder holds the fault; test_a_folder_without_a_record_file_is_a_structure_issue_and_what_it_holds_is_not: only what a folder holds directly is checked",
+      "fingerprint": "e09d-b5319eae2e94c355"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 8,
-      "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record",
+      "name": "test_a_record_that_holds_records_and_is_no_system_is_a_structure_issue: a structure issue is on the record whose folder holds the fault",
+      "fingerprint": "36dc-d863371e60eb79f0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 8,
+      "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record: a fault outside every record's folder is on the top record",
       "fingerprint": "d6c9-f3b615ac31e17b28"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 10,
-      "name": "test_two_records_with_one_short_name_are_each_reported_and_the_name_is_refused",
+      "name": "test_two_records_with_one_short_name_are_each_reported_and_the_name_is_refused: a duplicate name is on each record that holds it",
       "fingerprint": "c506-fc559bece11229d4"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 6,
-      "name": "test_two_top_records_each_report_the_other",
+      "name": "test_two_top_records_each_report_the_other: the top record is the record or records nearest to blueprint/",
       "fingerprint": "ae4d-4e74ffea6345617a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 12,
+      "name": "test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name: a fault outside every record's folder is on the top record; test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name: the top record is the record or records nearest to blueprint/",
+      "fingerprint": "638c-1b9ed9263d10af76"
     }
   ],
   "references": {}

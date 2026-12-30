@@ -5,21 +5,21 @@
     {
       "file": "plugin/cli/blueprint/record/structure.py",
       "lines": 2,
-      "name": "beside the top record: a dot-name",
-      "fingerprint": "7987-4c08d93ebffa4e5e"
+      "name": "folder_issues: a file or folder whose name starts with a dot is no structure issue",
+      "fingerprint": "b1c7-3a921d505d6bdfa0"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "lines": 2,
-      "name": "folder_issues: a dot-name",
-      "fingerprint": "b1c7-3a921d505d6bdfa0"
+      "lines": 5,
+      "name": "structure_issues: beside the top record: a file or folder whose name starts with a dot is no structure issue",
+      "fingerprint": "cd3d-8d57a34a983018b5"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 8,
-      "name": "test_a_name_that_starts_with_a_dot_is_skipped",
+      "name": "test_a_name_that_starts_with_a_dot_is_skipped: a file or folder whose name starts with a dot is no structure issue",
       "fingerprint": "2966-9e3ae2a3132b6528"
     }
   ],

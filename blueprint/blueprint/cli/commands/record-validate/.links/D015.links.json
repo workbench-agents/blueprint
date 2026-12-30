@@ -3,18 +3,48 @@
   "wording": "861c0c8a0b610fa8",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/tree.py",
+      "lines": 9,
+      "name": "in_loop: of is at fault when it leads back to the unit through other units",
+      "fingerprint": "a9b0-f96c7c739e9cb82f"
+    },
+    {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 24,
-      "name": "of_issues",
-      "fingerprint": "0c76-cad0f76ac39e4242"
+      "lines": 10,
+      "name": "of_issues: all three are of the kind reference",
+      "fingerprint": "d433-54d3e2d8111a6c76"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 2,
+      "name": "of_issues: of is at fault when it leads back to the unit through other units",
+      "fingerprint": "06f7-9c27f4ab13c0932f"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 2,
+      "name": "of_issues: of is at fault when it names no unit of the record",
+      "fingerprint": "3bcb-bd6e5ed8709af2cd"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 2,
+      "name": "of_issues: of is at fault when it names the unit itself",
+      "fingerprint": "7c16-21e4787858c56dad"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 16,
-      "name": "test_of_has_to_name_another_unit_that_is_there_and_not_lead_back",
+      "name": "test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it names no unit of the record; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it names the unit itself; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it leads back to the unit through other units; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: all three are of the kind reference",
       "fingerprint": "c27f-203bcff3e97b8e4f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 5,
+      "name": "test_of_may_name_a_unit_whose_file_is_faulty: of is at fault when it names no unit of the record",
+      "fingerprint": "3a4d-2e3529c21bf8047c"
     }
   ],
   "references": {}

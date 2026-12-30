@@ -3,17 +3,41 @@
   "wording": "2f617b6a6dded93a",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 8,
+      "name": "outline_fields, as JSON: record show still lists what is missing in it",
+      "fingerprint": "03ca-b61568f0922f4881"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 3,
+      "name": "gaps, as text: record show still lists what is missing in it",
+      "fingerprint": "b539-e24fabbba12db6c2"
+    },
+    {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 3,
-      "name": "outline_issues: a planned record",
+      "name": "outline_issues: record validate reports no coverage issue for a planned record",
       "fingerprint": "e1fa-319ab3a9c91b1556"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 8,
+      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: record show still lists what is missing in it",
+      "fingerprint": "e720-c7f9aa3bf65c87bf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 48,
+      "name": "test_units_are_a_tree_ordered_by_kind_then_number: record show still lists what is missing in it",
+      "fingerprint": "653f-0006b40047fcc08f"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 19,
-      "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none",
+      "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none: record validate reports no coverage issue for a planned record",
       "fingerprint": "4d8f-b5dd89c937f8fcb2"
     }
   ],

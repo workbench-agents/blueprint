@@ -5,16 +5,34 @@
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 17,
-      "name": "citation_issues",
+      "name": "citation_issues: a fault in a reference between records is reported on the record that holds the reference",
       "fingerprint": "89eb-b19b97026275b819"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 8,
+      "name": "Lookup.missing: another record: a fault in a reference between records is reported on the record that holds the reference",
+      "fingerprint": "4444-09f80aafce641662"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 17,
-      "name": "test_a_link_that_names_no_unit_is_a_reference_issue",
+      "name": "test_a_link_that_names_no_unit_is_a_reference_issue: a fault in a reference between records is reported on the record that holds the reference",
       "fingerprint": "d8e6-9eb89aeb4905eed0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 7,
+      "name": "test_a_link_to_a_short_name_two_records_share_is_refused: a fault in a reference between records is reported on the record that holds the reference",
+      "fingerprint": "e6bf-e87dc754c6360523"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 26,
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: a fault in a reference between records is reported on the record that holds the reference",
+      "fingerprint": "af34-0bab8ddcf948cc97"
     }
   ],
   "references": {}

@@ -1,43 +1,79 @@
 {
   "state": "implemented",
-  "wording": "63c33e31038ba4bb",
+  "wording": "d48bf885f7a51638",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 22,
-      "name": "the links issues",
-      "fingerprint": "815e-f24392faaf656ebd"
+      "lines": 9,
+      "name": "damaged_links: one that does not fit its model is a links issue",
+      "fingerprint": "9d43-d8713f79ee695c2e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 4,
+      "name": "links_issues: a links file for a rejected approach or with no unit is a links issue",
+      "fingerprint": "64c8-f1e8d326f28f451c"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 7,
+      "name": "links_issues: any other file in .links but a dot-file is a links issue",
+      "fingerprint": "054c-074f7b17887a5f6b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 1,
+      "name": "links_issues: none is checked while the unit's own file is damaged",
+      "fingerprint": "bef1-bef1df3b40ec3c39"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 4,
+      "name": "links_issues: one that does not fit its model is a links issue",
+      "fingerprint": "a97b-0b0c6d76ddaa6a0a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 8,
+      "name": "stray_in_links: any other file in .links but a dot-file is a links issue",
+      "fingerprint": "27e0-f55743c6cc1a6cc6"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 8,
+      "name": "unwanted_links: a links file for a rejected approach or with no unit is a links issue",
+      "fingerprint": "c395-f0ba3a94166959c2"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 10,
-      "name": "test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired",
+      "name": "test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired: none is checked while the unit's own file is damaged",
       "fingerprint": "17d9-76e595957732bbcf"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 9,
-      "name": "test_a_file_in_the_links_folder_that_is_not_a_links_file_is_an_issue_and_a_dot_file_is_not",
+      "name": "test_a_file_in_the_links_folder_that_is_not_a_links_file_is_an_issue_and_a_dot_file_is_not: any other file in .links but a dot-file is a links issue",
       "fingerprint": "e619-be1a02ce1c9f0f67"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 18,
-      "name": "test_a_links_file_that_does_not_fit_its_model_is_an_issue",
+      "name": "test_a_links_file_that_does_not_fit_its_model_is_an_issue: one that does not fit its model is a links issue",
       "fingerprint": "af34-bbbcdc4aeed3395b"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 11,
-      "name": "test_a_links_file_without_its_unit_is_an_issue",
+      "name": "test_a_links_file_without_its_unit_is_an_issue: a links file for a rejected approach or with no unit is a links issue",
       "fingerprint": "af34-f185f1e0fdfb6ecd"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 16,
-      "name": "test_the_links_file_of_a_systems_unit_is_checked_as_any_other",
+      "name": "test_the_links_file_of_a_systems_unit_is_checked_as_any_other: one that does not fit its model is a links issue",
       "fingerprint": "0dd8-3501b571090961bb"
     }
   ],

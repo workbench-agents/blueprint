@@ -4,34 +4,88 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 5,
+      "name": "validate_all: a name two records hold sums their issues",
+      "fingerprint": "8c7b-c1f9dd6e0b874350"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
-      "name": "validate_all: every folder",
+      "name": "validate_all: a record is any folder the walk finds with a record.json, at any depth",
       "fingerprint": "dc57-dc579638c242a366"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 3,
+      "name": "Records.all: a record is any folder the walk finds with a record.json, at any depth",
+      "fingerprint": "c4c6-ed78e3856cfd3c54"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 5,
+      "name": "folder_issues: a folder without record.json is a structure issue",
+      "fingerprint": "97d6-9ac77a355df9eddf"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 8,
+      "name": "no_record_folder: a folder without record.json is a structure issue",
+      "fingerprint": "8239-877058ed3f119e8b"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 9,
-      "name": "issues_of: a name that is no short name",
+      "name": "issues_of: one whose name is not a short name is listed as invalid",
       "fingerprint": "2a96-ea788e474b0c3e9b"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 6,
+      "name": "records: every folder of a name: a name two records hold sums their issues",
+      "fingerprint": "9d9b-443f7176ac64bb5f"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 4,
+      "name": "records_under: a record is any folder the walk finds with a record.json, at any depth; records_under: the walk looks inside a folder without record.json",
+      "fingerprint": "6970-4a378cd141dc08ad"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 7,
+      "name": "test_a_folder_named_like_a_record_file_is_no_record: a record is any folder the walk finds with a record.json, at any depth",
+      "fingerprint": "f8ee-091e1b5a9b34f789"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 6,
+      "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record: the walk looks inside a folder without record.json",
+      "fingerprint": "d583-9c4e56bf1d429733"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 9,
+      "name": "test_a_folder_without_a_record_file_is_a_structure_issue_and_what_it_holds_is_not: a folder without record.json is a structure issue",
+      "fingerprint": "e09d-b5319eae2e94c355"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 7,
-      "name": "test_a_record_folder_whose_name_is_no_short_name_is_invalid_in_the_summary",
+      "name": "test_a_record_folder_whose_name_is_no_short_name_is_invalid_in_the_summary: one whose name is not a short name is listed as invalid",
       "fingerprint": "0c30-0023eb2ef646ed25"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
       "lines": 6,
-      "name": "test_validate_without_a_name_checks_a_nested_record",
+      "name": "test_validate_without_a_name_checks_a_nested_record: a record is any folder the walk finds with a record.json, at any depth",
       "fingerprint": "3e0f-3b53b9e1548ad98a"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
       "lines": 12,
-      "name": "test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name",
+      "name": "test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name: a name two records hold sums their issues",
       "fingerprint": "638c-1b9ed9263d10af76"
     }
   ],

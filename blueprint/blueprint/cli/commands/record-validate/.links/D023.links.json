@@ -3,15 +3,27 @@
   "wording": "ec52f0063da65925",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 2,
+      "name": "validate_all: only records have issues: with no record found, a fault in blueprint/ is not reported",
+      "fingerprint": "8c7b-166bc7b792833fe5"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 2,
+      "name": "create: a folder record create has made and not written into is reported until the write ends",
+      "fingerprint": "99ed-58fe753142f74ad9"
+    },
+    {
       "file": "plugin/cli/blueprint/record/structure.py",
       "lines": 5,
-      "name": "folder_issues: a folder with no record file",
+      "name": "folder_issues: a folder record create has made and not written into is reported until the write ends",
       "fingerprint": "97d6-9ac77a355df9eddf"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
       "lines": 2,
-      "name": "structure_issues: no record",
+      "name": "structure_issues: with no record found, a fault in blueprint/ is not reported",
       "fingerprint": "f424-a3133cb8680ebfc8"
     }
   ],
@@ -19,13 +31,13 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 17,
-      "name": "test_a_folder_record_create_has_not_written_into_yet_is_reported_until_the_write_ends",
+      "name": "test_a_folder_record_create_has_not_written_into_yet_is_reported_until_the_write_ends: a folder record create has made and not written into is reported until the write ends",
       "fingerprint": "acd2-5c38ec690f6f4dda"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 5,
-      "name": "test_with_no_record_a_fault_in_the_records_folder_is_not_reported",
+      "name": "test_with_no_record_a_fault_in_the_records_folder_is_not_reported: with no record found, a fault in blueprint/ is not reported",
       "fingerprint": "3ef7-395ebcf141ee1429"
     }
   ],
