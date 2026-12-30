@@ -1,13 +1,20 @@
 {
   "state": "implemented",
-  "wording": "89edd820acdd90d5",
+  "wording": "b8e95d4052e31022",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "start": 20,
       "end": 20,
-      "name": "skill: verify makes up changes that make the claim false; skill: takes the one the test is likeliest to miss and follows the test with it; skill: the claim is proven only when an assertion fails",
-      "fingerprint": "dbf61d3d343c2cf2"
+      "name": "Part by part, changes that make the claim false; Proven only when an assertion fails for every plain one",
+      "fingerprint": "d87fd81f4061a552"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "start": 26,
+      "end": 26,
+      "name": "Tries the cases the tests leave out",
+      "fingerprint": "882356157692070a"
     }
   ],
   "proofs": [],

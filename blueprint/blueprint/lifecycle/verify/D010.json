@@ -1,0 +1,7 @@
+{
+  "id": "D010",
+  "title": "One judgement names every gap of a unit",
+  "statement": "Verify does not stop at the first gap of a claim or of a unit: it names all it finds, and sees whether each breaks a claim of another unit it was given.",
+  "why": "A gap left out came back only the next time the unit was judged, so each judgement cost a round (#614). Delegated (U4), #615.",
+  "topic": "flow"
+}
