@@ -1,7 +1,7 @@
 {
   "id": "D044",
   "title": "Places whose lines end up together are one place",
-  "statement": "When the lines of two anchors, or of two proofs, of a unit are now at the same place, they count as one, and a links file written then holds it once.",
+  "statement": "When the lines of two anchors, or of two proofs, of a unit are now at the same place, and only then, they count as one, and a links file written then holds it once.",
   "why": "A links file cannot hold the same place twice, as `unit link` refuses it, and the copy says nothing more. Delegated (U4).",
   "topic": "interface"
 }

@@ -1,12 +1,12 @@
 {
   "state": "implemented",
-  "wording": "2fd3060a48547d65",
+  "wording": "5a1f1bd40bca8fc1",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 1,
-      "name": "refuses a shallow clone for lines not found in their file",
-      "fingerprint": "8c50-8c50b28bca8216f8"
+      "name": "refuses a shallow clone for lines not found in their file; refuses a shallow clone for every stale unit",
+      "fingerprint": "0fa2-0fa26e5cad359525"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
@@ -30,28 +30,34 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 11,
-      "name": "test_a_shallow_clone_is_refused_only_when_a_file_must_be_found_in_history: refuses a shallow clone for lines not found in their file; test_a_shallow_clone_is_refused_only_when_a_file_must_be_found_in_history: runs in one when every line is in its file; test_a_shallow_clone_is_refused_only_when_a_file_must_be_found_in_history: says to fetch the whole history",
-      "fingerprint": "9d5f-9ccccad9f57216ec"
+      "lines": 10,
+      "name": "refuses a shallow clone for every stale unit",
+      "fingerprint": "04a5-24b87612a75ebc55"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 10,
-      "name": "test_a_shallow_clone_is_refused_when_lines_must_be_looked_for_in_the_files_that_changed: refuses a shallow clone for lines not found in their file",
-      "fingerprint": "3c49-f730b1b387f2d63d"
+      "lines": 7,
+      "name": "refuses a shallow clone for lines not found in their file",
+      "fingerprint": "aba6-bb8101c4b4e93990"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 9,
-      "name": "test_a_shallow_clone_is_refused_when_one_or_two_lines_are_not_in_their_file: refuses a shallow clone for lines not found in their file",
+      "name": "refuses a shallow clone for lines not found in their file",
       "fingerprint": "c482-e126b7b4c4a2021d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 10,
+      "name": "refuses a shallow clone for lines not found in their file",
+      "fingerprint": "3c49-f730b1b387f2d63d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 11,
+      "name": "refuses a shallow clone for lines not found in their file; says to fetch the whole history; runs in one when every line is in its file",
+      "fingerprint": "9d5f-9ccccad9f57216ec"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Refuses before it looks for the lines elsewhere, so also when the shallow commit would show them moved",
-      "note": "stale.py:52: drop the call and every test stays green. In P1 and P2 the change is in the clone's only commit, so nothing is found and commands.py:77 refuses all the same. A file renamed, or three lines moved, in the clone and not committed would then read as moved, in an ok reply. A test: git mv in the clone right after it is made, then links check."
-    }
-  ]
+  "references": {}
 }

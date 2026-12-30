@@ -49,35 +49,35 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
-      "name": "test_a_stale_unit_has_its_impact_with_why_it_is_high: links check returns the impact of each stale unit; test_a_stale_unit_has_its_impact_with_why_it_is_high: high or low",
+      "name": "links check returns the impact of each stale unit; high or low",
       "fingerprint": "338d-c0570ad7d7f65cf9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "links check returns the impact of each stale unit; why it is high, from the closed list of sync:D007",
+      "fingerprint": "4200-89354653c70b88a2"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_impact.py",
       "lines": 16,
-      "name": "test_the_impact_is_high_for_each_reason_of_the_closed_list: why it is high, from the closed list of sync:D007",
+      "name": "why it is high, from the closed list of sync:D007",
       "fingerprint": "af34-a3c0aa2975e82c95"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 11,
-      "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: links check returns the impact of each stale unit; test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: why it is high, from the closed list of sync:D007",
+      "name": "links check returns the impact of each stale unit; why it is high, from the closed list of sync:D007",
       "fingerprint": "b8be-3c20d94bbc514230"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 13,
-      "name": "test_schema_returns_the_form_and_what_each_word_means: why it is high, from the closed list of sync:D007",
+      "name": "why it is high, from the closed list of sync:D007",
       "fingerprint": "e89e-704e07004a44a183"
     }
   ],
   "references": {
     "sync:D007": "5f1ee54b5dabcead"
-  },
-  "unproven": [
-    {
-      "claim": "that other units belong to it is found for each stale unit, whichever record it is in",
-      "note": "P4, the only test of owns through links check, has one record. With `owners =` for `owners |=` at report.py:72 only the owners of the last record are kept: a stale unit of an earlier one that others belong to reads as low, and every test stays green. P2 gives the owners itself. A test with two records, the stale owner in the first, would catch it."
-    }
-  ]
+  }
 }
