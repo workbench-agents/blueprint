@@ -10,21 +10,33 @@
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 5,
+      "name": "dispatch, an unknown command: each hint says what can be done instead",
+      "fingerprint": "523b-42c31d25b2b745c9"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 8,
-      "name": "internal_error: each hint says what can be done instead",
+      "name": "internal_error, the reply: each hint says what can be done instead; internal_error, the reply: after internal the state is unknown",
       "fingerprint": "24e2-a10d145916860947"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 3,
-      "name": "main: a crash: failed is the reply to a command that did not do what was asked; main: a crash: after internal the state is unknown",
+      "name": "main, a crash: failed is the reply to a command that did not do what was asked",
       "fingerprint": "290a-3ae822a6f5715243"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 3,
-      "name": "main: a refusal: failed is the reply to a command that did not do what was asked",
+      "name": "main, a refusal: failed is the reply to a command that did not do what was asked",
       "fingerprint": "a7a8-e41f64bf9cedebcb"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "lines": 2,
+      "name": "refusal of an argument: each hint says what can be done instead",
+      "fingerprint": "6ce4-9d6996f07b6aa17e"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
@@ -41,15 +53,27 @@
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
       "lines": 8,
-      "name": "to_json: it carries error, message and hint",
+      "name": "to_json, a failure: it carries error, message and hint",
       "fingerprint": "4b18-f7f8cd1226c25f24"
+    },
+    {
+      "file": "plugin/lib/common.sh",
+      "lines": 1,
+      "name": "json, the text in the launcher reply: it carries error, message and hint",
+      "fingerprint": "f21b-f21b92378aa9d974"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_tab_in_a_path_keeps_the_refusal_json: it carries error, message and hint",
+      "fingerprint": "84c6-08192d8343c8997f"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 9,
-      "name": "test_without_uv_the_reply_is_an_environment_error: failed is the reply to a command that did not do what was asked; test_without_uv_the_reply_is_an_environment_error: it carries error, message and hint",
+      "name": "test_without_uv_the_reply_is_an_environment_error: failed is the reply to a command that did not do what was asked; test_without_uv_the_reply_is_an_environment_error: it carries error, message and hint; test_without_uv_the_reply_is_an_environment_error: each hint says what can be done instead",
       "fingerprint": "ebf2-eecae580847a377d"
     },
     {
@@ -59,9 +83,33 @@
       "fingerprint": "1284-2caa01b877aef6de"
     },
     {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 9,
+      "name": "test_after_a_crash_the_user_is_told_and_no_command_is_next: after internal the state is unknown",
+      "fingerprint": "140a-1a77c01a536caf44"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 9,
+      "name": "test_the_hint_of_a_crash_offers_to_file_a_bug_if_the_user_agrees: each hint says what can be done instead",
+      "fingerprint": "3e0d-730b1c8a7efcb436"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 20,
+      "name": "test_unknown_command_says_what_can_be_run: each hint says what can be done instead",
+      "fingerprint": "af34-c56c0505fa44b4a3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_args.py",
+      "lines": 31,
+      "name": "test_arguments_have_one_spelling: each hint says what can be done instead",
+      "fingerprint": "af34-59acd07f571594d0"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "lines": 10,
-      "name": "test_every_refusal_code_uses_the_failure_envelope: it carries error, message and hint",
+      "name": "test_every_refusal_code_uses_the_failure_envelope: it carries error, message and hint; test_every_refusal_code_uses_the_failure_envelope: each hint says what can be done instead",
       "fingerprint": "3aa1-eb17521e544fdfb0"
     },
     {

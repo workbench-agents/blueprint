@@ -3,42 +3,90 @@
   "wording": "5e39ed320ec840a5",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "lines": 3,
+      "name": "crash_dir: the CLI saves a report to a local file",
+      "fingerprint": "1212-db6a43b8315628f7"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "lines": 7,
+      "name": "save, the file: the CLI saves a report to a local file",
+      "fingerprint": "f13d-29db1e420c9ac97a"
+    },
+    {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 1,
-      "name": "BUG_FORM",
+      "name": "BUG_FORM: the hint links to the Bug report form of the Blueprint repo",
       "fingerprint": "ddd9-ddd9e7d794ffc5a8"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "lines": 16,
-      "name": "internal_error",
-      "fingerprint": "c155-05d3a20a759f35fc"
+      "lines": 8,
+      "name": "internal_error, the reply: the hint tells the agent to tell the user and offer to file a bug; internal_error, the reply: the hint links to the Bug report form of the Blueprint repo; internal_error, the reply: the agent does not file it unasked",
+      "fingerprint": "24e2-a10d145916860947"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 7,
+      "name": "internal_error, the report: the CLI saves a report to a local file",
+      "fingerprint": "0c32-e3bd537ae632ece9"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 3,
-      "name": "main: a crash",
+      "name": "main, a crash: after a crash no traceback is printed",
       "fingerprint": "290a-3ae822a6f5715243"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 2,
+      "name": "main, a reply that cannot be written: after a crash no traceback is printed",
+      "fingerprint": "e293-a43f57140752f74c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 22,
-      "name": "test_a_crash_is_an_internal_error_with_the_details_in_a_file",
+      "name": "test_a_crash_is_an_internal_error_with_the_details_in_a_file: after a crash no traceback is printed; test_a_crash_is_an_internal_error_with_the_details_in_a_file: the CLI saves a report to a local file",
       "fingerprint": "1284-2caa01b877aef6de"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 11,
-      "name": "test_a_crash_still_answers_when_the_details_cannot_be_saved",
+      "name": "test_a_crash_still_answers_when_the_details_cannot_be_saved: the CLI saves a report to a local file",
       "fingerprint": "449a-4778b1b6f521d251"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 9,
-      "name": "test_the_hint_of_a_crash_offers_to_file_a_bug_if_the_user_agrees",
+      "name": "test_after_a_crash_the_user_is_told_and_no_command_is_next: the hint tells the agent to tell the user and offer to file a bug",
+      "fingerprint": "140a-1a77c01a536caf44"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 5,
+      "name": "test_the_bug_form_is_one_blueprints_repository_has: the hint links to the Bug report form of the Blueprint repo",
+      "fingerprint": "8024-4385b9fb76c8aaa0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 9,
+      "name": "test_the_hint_of_a_crash_offers_to_file_a_bug_if_the_user_agrees: the hint tells the agent to tell the user and offer to file a bug; test_the_hint_of_a_crash_offers_to_file_a_bug_if_the_user_agrees: the hint links to the Bug report form of the Blueprint repo; test_the_hint_of_a_crash_offers_to_file_a_bug_if_the_user_agrees: the agent does not file it unasked",
       "fingerprint": "3e0d-730b1c8a7efcb436"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 9,
+      "name": "test_the_report_is_saved_in_the_home_folder_when_no_state_folder_is_set: the CLI saves a report to a local file",
+      "fingerprint": "e165-005ee7c05cfebd84"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 10,
+      "name": "test_fields_that_cannot_be_written_as_json_are_an_internal_error: after a crash no traceback is printed",
+      "fingerprint": "030d-edad478fa4d4e9c5"
     }
   ],
   "references": {

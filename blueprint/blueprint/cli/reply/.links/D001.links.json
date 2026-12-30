@@ -3,29 +3,47 @@
   "wording": "ee060d5807f2af53",
   "anchors": [
     {
+      "file": "plugin/bin/blueprint",
+      "lines": 5,
+      "name": "refuse: the first name of every reply is status",
+      "fingerprint": "9a0a-0bb8e233cedfe849"
+    },
+    {
       "file": "plugin/cli/blueprint/shared/reply.py",
       "lines": 3,
-      "name": "Status",
+      "name": "Status: status is a closed list: ok or failed",
       "fingerprint": "7a4d-67e0e96ca4c1264c"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
       "lines": 15,
-      "name": "to_json",
+      "name": "to_json: the first name of every reply is status",
       "fingerprint": "c267-130377d729fa7f42"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_the_launchers_own_reply_starts_with_status_and_names_no_next_command: the first name of every reply is status",
+      "fingerprint": "1f2d-33335ef70dbb6253"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_without_uv_the_reply_is_an_environment_error: status is a closed list: ok or failed",
+      "fingerprint": "ebf2-eecae580847a377d"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "lines": 7,
-      "name": "test_status_is_the_first_name_of_every_reply",
+      "name": "test_status_is_the_first_name_of_every_reply: the first name of every reply is status",
       "fingerprint": "e4db-63223045788da4c2"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "lines": 2,
-      "name": "test_the_statuses_are_the_fixed_list",
+      "name": "test_the_statuses_are_the_fixed_list: status is a closed list: ok or failed",
       "fingerprint": "4af4-051dc61e16e2ca9f"
     }
   ],

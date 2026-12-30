@@ -148,6 +148,16 @@ def test_every_field_of_a_schema_has_a_type_and_a_description(capsys, noun):
     assert [name for name, field in fields if not {"type", "$ref", "anyOf"} & set(field)] == []
 
 
+def test_a_settings_file_that_cannot_be_read_is_named_and_not_a_crash(repo, capsys):
+    settings = repo / ".workbench.toml"
+    settings.mkdir()
+
+    _, reply = run(capsys, "status", "show")
+
+    assert reply["error"] == "environment"
+    assert str(settings) in reply["message"]
+
+
 EVERY_COMMAND = [{"command": c.spelling, "about": c.about} for c in COMMANDS.values()]
 
 

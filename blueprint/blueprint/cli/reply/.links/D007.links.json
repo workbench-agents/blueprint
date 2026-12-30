@@ -5,63 +5,135 @@
     {
       "file": "plugin/bin/blueprint",
       "lines": 3,
-      "name": "no reply from a pinned release",
-      "fingerprint": "def7-b687697c03f78424"
+      "name": "a release that is no package: so it does when the pinned release cannot be run",
+      "fingerprint": "ccf7-ebb66651cd799675"
     },
     {
       "file": "plugin/bin/blueprint",
       "lines": 3,
-      "name": "no reply from the bundled CLI",
-      "fingerprint": "e460-1d1da9fb4621d1e7"
+      "name": "no lock: when the program stops without a reply the launcher answers failed with environment",
+      "fingerprint": "f23a-de583ee61262fd7d"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 7,
+      "name": "no reply from a pinned release: when the program stops without a reply the launcher answers failed with environment; no reply from a pinned release: so it does when the pinned release cannot be run",
+      "fingerprint": "bd85-d8731e20f63590be"
     },
     {
       "file": "plugin/bin/blueprint",
       "lines": 5,
-      "name": "refuse",
+      "name": "no reply from the bundled CLI: when the program stops without a reply the launcher answers failed with environment",
+      "fingerprint": "4b6e-91300dc42a8e546d"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 3,
+      "name": "no uv: when the program stops without a reply the launcher answers failed with environment",
+      "fingerprint": "7d03-fd57f25f9a294cde"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 5,
+      "name": "refuse: when the program stops without a reply the launcher answers failed with environment",
       "fingerprint": "9a0a-0bb8e233cedfe849"
     },
     {
       "file": "plugin/bin/blueprint",
       "lines": 2,
-      "name": "the bundled exit status",
+      "name": "the bundled exit status: otherwise it passes the exit status of the CLI through",
       "fingerprint": "ed33-6cbf9952372729b8"
     },
     {
       "file": "plugin/bin/blueprint",
+      "lines": 1,
+      "name": "the bundled status is kept: otherwise it passes the exit status of the CLI through",
+      "fingerprint": "0aa1-0aa1dc3aa6292e95"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 7,
+      "name": "the pin cannot be read: so it does when the pinned release cannot be read",
+      "fingerprint": "577d-9ac85753bc483f2c"
+    },
+    {
+      "file": "plugin/bin/blueprint",
       "lines": 2,
-      "name": "the pinned exit status",
+      "name": "the pinned exit status: otherwise it passes the exit status of the CLI through",
       "fingerprint": "7877-1624955fad3562a2"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 5,
+      "name": "the pinned release is not found: so it does when the pinned release cannot be found",
+      "fingerprint": "fd0e-359a5702c4027942"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 6,
+      "name": "the pinned status is kept: otherwise it passes the exit status of the CLI through",
+      "fingerprint": "68c0-5a2e7b442e67cbcd"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 13,
-      "name": "test_a_pin_file_that_cannot_be_read_is_named_and_stays_quiet",
+      "name": "test_a_pin_file_that_cannot_be_read_is_named_and_stays_quiet: so it does when the pinned release cannot be read",
       "fingerprint": "00d4-48bb2fd22d17f268"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 7,
-      "name": "test_a_pin_file_that_names_no_release_is_an_environment_error",
+      "name": "test_a_pin_file_that_names_no_release_is_an_environment_error: so it does when the pinned release cannot be read",
       "fingerprint": "cf58-1882b470b564b63a"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 9,
-      "name": "test_a_pin_to_a_release_that_does_not_exist_is_an_environment_error",
+      "name": "test_a_pin_to_a_release_that_does_not_exist_is_an_environment_error: so it does when the pinned release cannot be found",
       "fingerprint": "064e-b4361cab53be2775"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 13,
+      "name": "test_a_pinned_release_that_is_not_a_package_is_refused_and_does_not_call_itself: so it does when the pinned release cannot be run",
+      "fingerprint": "4c1a-27590c97bf319dcc"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_a_refusal_exits_with_1: otherwise it passes the exit status of the CLI through",
+      "fingerprint": "8afd-678abd8b9edc10b1"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 8,
+      "name": "test_an_unreadable_lock_is_an_environment_error: when the program stops without a reply the launcher answers failed with environment",
+      "fingerprint": "475c-85557ddd0df60006"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_the_command_runs_by_name_from_any_folder: otherwise it passes the exit status of the CLI through",
+      "fingerprint": "cbeb-87c51f46ada54e3b"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 12,
+      "name": "test_the_exit_status_of_a_pinned_release_is_passed_through: otherwise it passes the exit status of the CLI through",
+      "fingerprint": "3a7a-50587c18833cef0c"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 11,
-      "name": "test_when_the_cli_gives_no_reply_the_launcher_answers",
+      "name": "test_when_the_cli_gives_no_reply_the_launcher_answers: when the program stops without a reply the launcher answers failed with environment",
       "fingerprint": "5ba0-a91f4f95f9aea4c8"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 9,
-      "name": "test_without_uv_the_reply_is_an_environment_error",
+      "name": "test_without_uv_the_reply_is_an_environment_error: when the program stops without a reply the launcher answers failed with environment",
       "fingerprint": "ebf2-eecae580847a377d"
     }
   ],
