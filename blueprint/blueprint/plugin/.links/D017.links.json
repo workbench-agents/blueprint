@@ -3,18 +3,42 @@
   "wording": "5c01689b3d7e1424",
   "anchors": [
     {
+      "file": "plugin/hooks/hooks.json",
+      "lines": 13,
+      "name": "the note registered at session start: The note also tells Claude to link a unit it builds or alters, in the same pull request, by starting the skill sync with its name",
+      "fingerprint": "495b-f0d10e71e07ecb5e"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "lines": 14,
+      "name": "the note registered at subagent start: and each subagent",
+      "fingerprint": "4620-aafc873aae9be726"
+    },
+    {
       "file": "plugin/hooks/records-note.sh",
       "lines": 1,
-      "name": "the note says it",
+      "name": "the note: The note also tells Claude to link a unit it builds or alters, in the same pull request, by starting the skill sync with its name",
       "fingerprint": "d666-d666d5ed90651490"
     }
   ],
   "proofs": [
     {
-      "file": "plugin/hooks/records-note.sh",
-      "lines": 1,
-      "name": "test_claude_is_told_to_link_what_it_builds",
-      "fingerprint": "d666-d666d5ed90651490"
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "lines": 12,
+      "name": "test_each_subagent_is_told_that_records_change_only_through_the_cli: and each subagent",
+      "fingerprint": "02f4-0f34b3fe37180833"
+    },
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "lines": 3,
+      "name": "test_the_records_note_runs_when_a_session_starts_and_after_a_compaction: The note also tells Claude to link a unit it builds or alters, in the same pull request, by starting the skill sync with its name",
+      "fingerprint": "abb5-bbb33fe3af963e37"
+    },
+    {
+      "file": "tests/plugin/hooks/test_records_note.py",
+      "lines": 5,
+      "name": "test_claude_is_told_to_link_what_it_builds: The note also tells Claude to link a unit it builds or alters, in the same pull request, by starting the skill sync with its name",
+      "fingerprint": "b6fe-3d3d15d0b7a25f94"
     }
   ],
   "references": {
