@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from blueprint.links.model import Batch, NewPlace, OfUnit
 from blueprint.shared.described import DescribedEnum
@@ -67,15 +67,15 @@ def within(limit: int) -> AfterValidator:
     return AfterValidator(check)
 
 
-def named_in_a_line(place: NewPlace) -> NewPlace:
-    if place.name and not fits(place.name, CLAIM_LIMIT):
-        msg = f"the name of a place is one visible line of at most {CLAIM_LIMIT} characters (it has {len(place.name)})"
-        raise ValueError(msg)
-    return place
-
-
-# Checked place by place, so that each name that does not fit is told, beside the other fields.
-ClaimPlace = Annotated[NewPlace, AfterValidator(named_in_a_line)]
+class ClaimPlace(NewPlace):
+    # The name is checked as a field, so that one that does not fit is told beside the other fields of its place.
+    @field_validator("name")
+    @classmethod
+    def named_in_a_line(cls, name: str | None) -> str | None:
+        if name and not fits(name, CLAIM_LIMIT):
+            msg = f"the name of a place is one visible line of at most {CLAIM_LIMIT} characters (it has {len(name)})"
+            raise ValueError(msg)
+        return name
 
 
 class Claim(BaseModel):
