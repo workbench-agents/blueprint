@@ -197,6 +197,11 @@ def test_a_path_with_quotes_backslashes_and_tabs_is_named_as_it_is(hook, tmp_pat
     assert f"stale units in {odd}: " in told
 
 
+def test_each_of_several_stale_units_is_named(hook, repo, tmp_path):
+    answer(tmp_path, [STALE | {"unit": f"auth:D00{number}"} for number in (1, 2, 3)])
+    assert f"stale units in {repo}: auth:D001, auth:D002, auth:D003. " in (note(hook, repo, "git push") or "")
+
+
 def test_many_stale_units_are_named_up_to_twenty(hook, repo, tmp_path):
     answer(tmp_path, [STALE | {"unit": f"auth:D{number:03}"} for number in range(1, 24)])
     told = note(hook, repo, "git push")
