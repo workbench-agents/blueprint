@@ -59,6 +59,12 @@
       "fingerprint": "75a2-c0147495e262ee70"
     },
     {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 4,
+      "name": "test_help_before_another_argument_is_an_unknown_flag: Unless --help ends the call",
+      "fingerprint": "2a9e-9b1850da83611f6d"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/shared/test_args.py",
       "lines": 6,
       "name": "test_a_flag_that_takes_one_value_refuses_a_second: A repeated single-value flag or switch is refused as invalid_input",

@@ -34,15 +34,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 1,
-      "name": "ClaimPlace: When what was sent does not fit its schema, the error lists every failing field at once",
-      "fingerprint": "9e32-9e32453d45a4a78d"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 5,
-      "name": "named_in_a_line: When what was sent does not fit its schema, the error lists every failing field at once; named_in_a_line: A limit of length is told with the actual count",
-      "fingerprint": "1595-4599fb538a480a4b"
+      "lines": 9,
+      "name": "ClaimPlace: When what was sent does not fit its schema, the error lists every failing field at once; ClaimPlace: A limit of length is told with the actual count",
+      "fingerprint": "4f14-05bb72211e6cc746"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
@@ -52,6 +46,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_model.py",
+      "lines": 27,
+      "name": "test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: When what was sent does not fit its schema, the error lists every failing field at once",
+      "fingerprint": "af34-ed8952983e366fd7"
+    },
     {
       "file": "tests/plugin/cli/blueprint/record/test_model.py",
       "lines": 4,
@@ -78,9 +78,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "lines": 6,
+      "lines": 5,
+      "name": "test_a_name_that_is_too_long_is_told_beside_the_other_fields_of_its_place: When what was sent does not fit its schema, the error lists every failing field at once",
+      "fingerprint": "aa3e-bd47a3da485a3a07"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 11,
       "name": "test_each_name_of_a_place_that_is_too_long_is_told_beside_the_other_fields: When what was sent does not fit its schema, the error lists every failing field at once",
-      "fingerprint": "6ddb-b2946c1f337f4356"
+      "fingerprint": "6ddb-1ab74ef4be4354c6"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",

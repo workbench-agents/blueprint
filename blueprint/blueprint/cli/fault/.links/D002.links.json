@@ -126,6 +126,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 5,
+      "name": "test_a_system_has_a_state_while_a_counter_of_a_component_is_too_low: One that counts units does not need its counters",
+      "fingerprint": "79b1-d4f0826252456487"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "lines": 10,
       "name": "test_a_system_has_no_state_while_the_file_of_a_record_beneath_it_cannot_be_used: One that counts units needs record.json of every record it counts",
       "fingerprint": "ddb1-941942b1f6c37f34"
@@ -169,11 +175,5 @@
   ],
   "references": {
     "links:D042": "4a52de04ee58c07a"
-  },
-  "unproven": [
-    {
-      "claim": "record show of a system does not need the counters of the records beneath it",
-      "note": "record/commands.py:130 below.record for below.types: record show of a system is then refused with conflict when a counter of a component is too low. test_state.py breaks the record.json beneath only by \"{\", and test_units_are_counted_while_a_counter_is_too_low runs links check, badge show and verify show alone. No test shows a system with such a counter beneath it."
-    }
-  ]
+  }
 }
