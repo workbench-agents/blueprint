@@ -35,5 +35,15 @@
       "fingerprint": "e267-fdc025302c27ba70"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "It reads the pin in .workbench.toml on each run",
+      "note": "A header pin.py takes is never set up: indented, or with a comment after it. In workflow.yml:32, [ \\t]* left out, or $1 made $0, finds no pin there, and every test stays green."
+    },
+    {
+      "claim": "It draws with that release",
+      "note": "P1 looks for \"blueprint@blueprint--v1.2.3#...\" only. With git+ left out at workflow.yml:35, or source (:34) on another owner, uvx fetches no such release and every test stays green; the test of the own copy skips these lines."
+    }
+  ]
 }

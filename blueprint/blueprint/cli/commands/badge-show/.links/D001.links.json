@@ -53,5 +53,11 @@
       "fingerprint": "4022-2896244e5206dba5"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "It writes nothing",
+      "note": "No test looks at the repository after badge show: one that wrote units.svg or the counts to a file passes all. test_the_check_writes_nothing_of_what_it_found (tests/plugin/cli/blueprint/links/test_commands.py) covers only the report it shares with links check."
+    }
+  ]
 }

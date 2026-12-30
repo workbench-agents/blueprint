@@ -47,5 +47,15 @@
       "fingerprint": "f8dd-81a8f54587b1fb26"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "It writes nothing when the file is so already",
+      "note": "P2 asserts the reply's written, not the file. With \"if written:\" (commands.py:107) made \"if not own:\", the same text is written again, written stays false and every test is green. Compare the file's inode or st_mtime_ns."
+    },
+    {
+      "claim": "A file without the line is the repository's own and is kept",
+      "note": "P3's file holds the mark nowhere and is not empty. At commands.py:105, startswith made \"MARK in held\" overwrites a file with the mark on a later line, and \"held is not None\" made \"held\" an empty one; every test stays green."
+    }
+  ]
 }

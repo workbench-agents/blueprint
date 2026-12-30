@@ -55,5 +55,11 @@
   ],
   "references": {
     "coverage-show:D004": "d40a0996abb435a2"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "The picture is always blue",
+      "note": "The colour is looked at once, with 40% of the code covered and no unit stale. One that turns green at 100%, or red when a unit is stale as the units badge does (commands.py:36), passes every test."
+    }
+  ]
 }

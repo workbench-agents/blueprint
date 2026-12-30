@@ -59,5 +59,11 @@
       "fingerprint": "9bb7-2977d01fd37c9ac9"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "A [blueprint.coverage] table that cannot be used is refused as coverage show refuses it",
+      "note": "An empty table: `is not None` left out of settings.named (coverage/settings.py:24), it is falsy, so badge show gives spec null where coverage show refuses. P3 sends it to coverage show alone, which does not call named, and P1 sends only `code = []`."
+    }
+  ]
 }

@@ -89,5 +89,15 @@
       "fingerprint": "2392-cf5346f1e1f639b7"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "It reads from git the address of the remote origin",
+      "note": "Only acme/billing is set up. In commands.py:24, \".\" or \"-\" left out of either [\\w.-] refuses acme-co/bill.ing, /? left out refuses an address that ends in /, and ^ left out one that starts github.com: ; every test stays green."
+    },
+    {
+      "claim": "It reads from git the default branch of origin",
+      "note": "The one default branch set up is trunk. With . / or - left out of PLAIN_BRANCH (commands.py:23), or :75 keeping only what follows the last /, a default branch such as release/1.0-x is refused or misread and every test stays green."
+    }
+  ]
 }
