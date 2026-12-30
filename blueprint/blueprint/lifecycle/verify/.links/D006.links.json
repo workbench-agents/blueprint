@@ -4,10 +4,24 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 10,
+      "end": 10,
+      "name": "Sync starts verify for the units it linked that were verified before",
+      "fingerprint": "5825aa08cb3a78d6"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
       "start": 41,
       "end": 41,
       "name": "Sync starts verify for the units it linked that were verified before; judges again each one that comes back wrong, once; The others it linked wait until the user asks",
-      "fingerprint": "cc6e94b5234ad927"
+      "fingerprint": "409280356c0602b9"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "start": 64,
+      "end": 64,
+      "name": "Sync starts verify for the units it linked that were verified before",
+      "fingerprint": "d9261439fc1cf2c7"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",

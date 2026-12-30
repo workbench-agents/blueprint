@@ -21,7 +21,7 @@
       "start": 57,
       "end": 57,
       "name": "never breaks code to test a proof, unless in a copy with a throwaway home",
-      "fingerprint": "6ba3597ce7aedd45"
+      "fingerprint": "0aa7e46c4151fc79"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

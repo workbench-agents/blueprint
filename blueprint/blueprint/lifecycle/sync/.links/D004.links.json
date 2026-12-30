@@ -7,7 +7,7 @@
       "start": 29,
       "end": 47,
       "name": "the stale check refuses the merge",
-      "fingerprint": "e3f082649ae35dc2"
+      "fingerprint": "5fd8050aabbc2fe3"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
