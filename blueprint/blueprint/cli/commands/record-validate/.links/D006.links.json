@@ -5,21 +5,21 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
-      "name": "validate: structure",
+      "name": "validate: record validate reports them",
       "fingerprint": "2be4-2be4674cfb2d06a9"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 24,
-      "name": "of_issues",
-      "fingerprint": "0c76-cad0f76ac39e4242"
+      "lines": 22,
+      "name": "of_issues: record validate reports them",
+      "fingerprint": "0c76-7d68cf952a92f6dd"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 17,
-      "name": "test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_when_shown",
+      "name": "test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_when_shown: record show leaves a structure issue and a faulty of unmentioned; test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_when_shown: record validate reports them",
       "fingerprint": "3927-deafdfcfe23ee2e8"
     }
   ],

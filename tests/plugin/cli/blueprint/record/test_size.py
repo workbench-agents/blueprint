@@ -52,7 +52,8 @@ def test_show_of_named_units_leaves_the_size_out(sized, cli):
 
 
 def test_a_unit_whose_of_names_no_unit_is_not_counted(sized, repo, cli):
-    # Only a hand edit makes one; the text shows it at the top, but the rule counts the units without of.
+    # A merge leaves one, when a branch removed the unit it belongs to. The text shows it at the top, but the rule
+    # counts the units without of.
     sized(20)
     add_unit(repo, "D020", of="D099")
     _, reply = cli("record", "show", "auth")

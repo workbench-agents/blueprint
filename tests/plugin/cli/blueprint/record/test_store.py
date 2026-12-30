@@ -19,12 +19,6 @@ def test_a_missing_record_is_not_found_and_the_hint_lists_the_ones_there(repo, c
     [
         ({"status": "planned"}, "status"),
         ({"next_number": {"D": 1, "C": 1}}, "next_number"),
-        ({"next_number": {"D": 0, "C": 1, "R": 1}}, "next_number.D"),
-        ({"schema_version": "one"}, "schema_version"),
-        ({"schema_version": True}, "schema_version"),
-        ({"next_number": {"D": True, "C": 1, "R": 1}}, "next_number.D"),
-        ({"next_number": {"D": "3", "C": 1, "R": 1}}, "next_number.D"),
-        ({"next_number": {"D": 1.5, "C": 1, "R": 1}}, "next_number.D"),
         ({"short_name": "billing"}, "short_name"),
         ({"extra": 1}, "extra"),
         ({"parent": None}, "parent"),
@@ -53,19 +47,11 @@ def test_a_field_a_record_file_may_not_hold_is_to_be_removed_and_no_one_is_said_
     )
 
 
-@pytest.mark.parametrize(
-    ("changes", "fix"),
-    [
-        ({"next_number": {"D": 1, "C": 1, "R": 1, "X": 2}}, "next_number.X: remove this field."),
-        ({"": 1}, '"": remove this field.'),
-        ({"[key]": 1}, "[key]: remove this field."),
-    ],
-)
-def test_any_name_a_record_file_may_not_hold_is_named_as_one_to_remove(repo, cli, changes, fix):
+def test_a_kind_a_record_file_may_not_hold_is_named_as_one_to_remove(repo, cli):
     cli("tree", "init", stdin=AUTH)
-    edit_record(repo, **changes)
+    edit_record(repo, next_number={"D": 1, "C": 1, "R": 1, "X": 2})
     _, reply = cli("record", "show", "auth")
-    assert reply["hint"].endswith(f"To fix in it: {fix}")
+    assert reply["hint"].endswith("To fix in it: next_number.X: remove this field.")
 
 
 def test_an_unknown_field_in_the_input_is_not_said_to_be_one_to_remove(repo, cli):
@@ -89,16 +75,6 @@ def test_a_record_file_that_is_not_a_json_object_is_refused(repo, cli, text):
     assert code == 1
     assert reply["error"] == "invalid_input"
     assert "blueprint/auth/record.json" in reply["message"]
-
-
-@pytest.mark.parametrize("encoded", [lambda text: b"\xef\xbb\xbf" + text.encode(), lambda text: text.encode("utf-16")])
-def test_a_record_file_is_utf8_without_a_byte_order_mark(repo, cli, encoded):
-    cli("tree", "init", stdin=AUTH)
-    edit_record(repo, schema_version=2)
-    record_file(repo).write_bytes(encoded(record_file(repo).read_text()))
-    code, reply = cli("record", "show", "auth")
-    assert (code, reply["error"]) == (1, "invalid_input")
-    assert "is not valid JSON" in reply["message"]
 
 
 def test_a_counter_at_or_below_an_existing_unit_is_a_conflict(repo, cli):

@@ -69,9 +69,7 @@ def of_issues(units: Units, short_name: str) -> list[Issue]:
     for number, unit in units.sound.items():
         if unit.of is None:
             continue
-        if unit.of == number:
-            problem = f"{number} cannot belong to itself"
-        elif unit.of not in units.numbers:
+        if unit.of not in units.numbers:
             problem = f"the record has no unit {unit.of}"
         elif in_loop(number, units.sound):
             problem = f"{unit.of} leads back to {number}, so these units belong to each other in a circle"
