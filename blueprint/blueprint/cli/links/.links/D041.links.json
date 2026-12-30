@@ -3,16 +3,16 @@
   "wording": "c71cd4ed98a57c46",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 6,
+      "name": "the wording is kept",
+      "fingerprint": "e2a9-a5948b23e37159ce"
+    },
+    {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 2,
       "name": "compared with the wording kept",
       "fingerprint": "85a0-3939160540f607bd"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 6,
-      "name": "the wording is kept",
-      "fingerprint": "e2a9-a5948b23e37159ce"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",

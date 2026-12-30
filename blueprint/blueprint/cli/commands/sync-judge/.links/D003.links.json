@@ -3,6 +3,24 @@
   "wording": "83eb14661f104b64",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/batch.py",
+      "lines": 12,
+      "name": "folders_of: when a unit cannot be linked as sent, every fault of every unit is told at once",
+      "fingerprint": "850b-b012065f3455050c"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/batch.py",
+      "lines": 8,
+      "name": "together: when a unit cannot be linked as sent, every fault of every unit is told at once",
+      "fingerprint": "3680-071016680a7efa9f"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/batch.py",
+      "lines": 14,
+      "name": "write: when a write itself fails, the refusal names the units linked before it",
+      "fingerprint": "dbf0-43bdd37c1ba29727"
+    },
+    {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
       "name": "judge reads the judgement: the judgement of one or more units goes in one JSON object",
@@ -25,24 +43,6 @@
       "lines": 7,
       "name": "Judgements: the judgement of one or more units goes in one JSON object",
       "fingerprint": "4be4-613d4ce977f56cfd"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/batch.py",
-      "lines": 12,
-      "name": "folders_of: when a unit cannot be linked as sent, every fault of every unit is told at once",
-      "fingerprint": "850b-b012065f3455050c"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/batch.py",
-      "lines": 8,
-      "name": "together: when a unit cannot be linked as sent, every fault of every unit is told at once",
-      "fingerprint": "3680-071016680a7efa9f"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/batch.py",
-      "lines": 14,
-      "name": "write: when a write itself fails, the refusal names the units linked before it",
-      "fingerprint": "dbf0-43bdd37c1ba29727"
     }
   ],
   "proofs": [

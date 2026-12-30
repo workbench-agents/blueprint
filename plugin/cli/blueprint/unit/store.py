@@ -48,6 +48,16 @@ def check_numbers(numbers: list[str]) -> None:
         )
 
 
+def check_present(folder: Path, units: Units, number: str) -> None:
+    if number not in units.numbers:
+        raise RefusalError(
+            ErrorCode.NOT_FOUND,
+            f"The record in {folder} has no unit {number}.",
+            f"Its units: {', '.join(units.numbers) or 'none yet'}. "
+            f"`blueprint unit create {folder.name} --kind <letter>` adds a new one.",
+        )
+
+
 def read_unit(path: Path) -> UnitFile | Faulty:
     unit = read(UnitFile, path)
     if isinstance(unit, UnitFile) and unit.id != path.stem:

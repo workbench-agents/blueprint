@@ -3,6 +3,12 @@
   "wording": "1118762ee993f4c3",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 8,
+      "name": "linking writes the file",
+      "fingerprint": "fe43-3226872550f7033b"
+    },
+    {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 2,
       "name": "a rejected approach has none",
@@ -25,12 +31,6 @@
       "lines": 23,
       "name": "links_issues",
       "fingerprint": "0323-9cda7512fb7c2b6c"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 8,
-      "name": "linking writes the file",
-      "fingerprint": "fe43-3226872550f7033b"
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",

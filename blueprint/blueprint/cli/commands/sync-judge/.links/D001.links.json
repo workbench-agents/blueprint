@@ -3,6 +3,12 @@
   "wording": "7dc4ad0df41d1703",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/batch.py",
+      "lines": 14,
+      "name": "write: links what may be linked",
+      "fingerprint": "dbf0-43bdd37c1ba29727"
+    },
+    {
       "file": "plugin/cli/blueprint/shared/markdown.py",
       "lines": 8,
       "name": "cell and table: returns the table of the report",
@@ -85,12 +91,6 @@
       "lines": 8,
       "name": "verdict_of: gives each unit its verdict",
       "fingerprint": "5b21-9d500b30e7474029"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/batch.py",
-      "lines": 14,
-      "name": "write: links what may be linked",
-      "fingerprint": "dbf0-43bdd37c1ba29727"
     }
   ],
   "proofs": [

@@ -3,6 +3,12 @@
   "wording": "4a52de04ee58c07a",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 11,
+      "name": "unit link takes a decision or constraint of a system record",
+      "fingerprint": "201a-21e1f8700bd1f10e"
+    },
+    {
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 2,
       "name": "The stale check checks it",
@@ -13,12 +19,6 @@
       "lines": 4,
       "name": "a system's unit with no links file is not counted as planned",
       "fingerprint": "198a-24a447c6cb5af250"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 11,
-      "name": "unit link takes a decision or constraint of a system record",
-      "fingerprint": "201a-21e1f8700bd1f10e"
     }
   ],
   "proofs": [

@@ -3,16 +3,16 @@
   "wording": "cb42dc642a87d99b",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 1,
+      "name": "a proof is anchored by its file, number of lines and fingerprint like the code",
+      "fingerprint": "1e9e-1e9e936961f78c6c"
+    },
+    {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 4,
       "name": "a proof is anchored by its file, number of lines and fingerprint like the code",
       "fingerprint": "91a6-0832d9f6c0b532df"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 1,
-      "name": "a proof is anchored by its file, number of lines and fingerprint like the code",
-      "fingerprint": "1e9e-1e9e936961f78c6c"
     }
   ],
   "proofs": [

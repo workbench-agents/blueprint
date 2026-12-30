@@ -3,7 +3,7 @@
   "wording": "1005e5405131e4c6",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/removal.py",
+      "file": "plugin/cli/blueprint/unit/references.py",
       "lines": 33,
       "name": "references_to",
       "fingerprint": "55d1-8c9597a1b005d460"

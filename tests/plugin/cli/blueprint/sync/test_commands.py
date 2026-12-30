@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from blueprint.links.model import LinksFile
-from blueprint.unit import linking
+from blueprint.links import linking
 from tests.plugin.cli.blueprint.links.support import commit, edit, git, linked_repo
 from tests.plugin.cli.blueprint.support import UNIT, links_file, refused_as_damaged, unit_file
 

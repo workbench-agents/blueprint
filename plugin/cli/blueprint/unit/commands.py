@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from blueprint.links import linking
 from blueprint.links.model import NewLinks
 from blueprint.outline.model import Outline
 from blueprint.outline.places import applied
@@ -12,7 +13,7 @@ from blueprint.shared.command import Command
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.stdin import read_model
 from blueprint.tree import store as tree
-from blueprint.unit import citations, linking, removal, store
+from blueprint.unit import citations, removal, store
 from blueprint.unit.model import Kind, NewUnit, UnitFile
 from blueprint.unit.store import Units
 
@@ -177,7 +178,7 @@ def revise(args: list[str]) -> dict[str, object]:
     with repo.locked(folder):
         record = records.load(folder)
         units = store.read_units(folder, store.unit_numbers(folder))
-        linking.check_present(folder, units, number)
+        store.check_present(folder, units, number)
         # Other damaged units do not stop it: after a limit is lowered several are repaired, one by one.
         outline = sound_outline(root, folder, record.types, {})
         check_of(folder, units.numbers, new, number)

@@ -3,7 +3,7 @@
   "wording": "5b99cce61e806b89",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/unit/linking.py",
+      "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 6,
       "name": "linked anew, a unit waits again",
       "fingerprint": "f176-4be210d656439670"

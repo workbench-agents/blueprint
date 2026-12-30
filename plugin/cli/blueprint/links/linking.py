@@ -8,19 +8,9 @@ from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.unit import citations
 from blueprint.unit.model import UnitFile
-from blueprint.unit.store import Units, read_units, unit_file, unit_numbers
+from blueprint.unit.store import Units, check_present, read_units, unit_file, unit_numbers
 
 # How a unit is linked, for `unit link` and `sync judge`. The caller holds the record's lock.
-
-
-def check_present(folder: Path, units: Units, number: str) -> None:
-    if number not in units.numbers:
-        raise RefusalError(
-            ErrorCode.NOT_FOUND,
-            f"The record in {folder} has no unit {number}.",
-            f"Its units: {', '.join(units.numbers) or 'none yet'}. "
-            f"`blueprint unit create {folder.name} --kind <letter>` adds a new one.",
-        )
 
 
 def linkable(root: Path, folder: Path, units: Units, number: str) -> UnitFile:

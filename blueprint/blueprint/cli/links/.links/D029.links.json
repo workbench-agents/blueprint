@@ -3,6 +3,24 @@
   "wording": "5769ad77ec28083d",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 6,
+      "name": "each refusal names the fix for its cause",
+      "fingerprint": "0a1a-93787d151a87cf2d"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 7,
+      "name": "refuses a unit that cites one missing, faulty, or of a shared short name",
+      "fingerprint": "5aea-11251edce3ecb9e4"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 3,
+      "name": "refuses a unit whose own file is damaged",
+      "fingerprint": "a764-ce444e500e96038b"
+    },
+    {
       "file": "plugin/cli/blueprint/record/faults.py",
       "lines": 10,
       "name": "each refusal names the fix for its cause",
@@ -13,24 +31,6 @@
       "lines": 28,
       "name": "refuses a unit that cites one missing, damaged, or of a shared short name",
       "fingerprint": "aab9-a7ac21159494c537"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 6,
-      "name": "each refusal names the fix for its cause",
-      "fingerprint": "0a1a-93787d151a87cf2d"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 7,
-      "name": "refuses a unit that cites one missing, faulty, or of a shared short name",
-      "fingerprint": "5aea-11251edce3ecb9e4"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 3,
-      "name": "refuses a unit whose own file is damaged",
-      "fingerprint": "a764-ce444e500e96038b"
     }
   ],
   "proofs": [

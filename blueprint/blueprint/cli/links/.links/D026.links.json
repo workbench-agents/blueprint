@@ -3,6 +3,18 @@
   "wording": "15cf26a5be0290ac",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 8,
+      "name": "replaces what its links file held; a call that would write the same file writes nothing",
+      "fingerprint": "fe43-3226872550f7033b"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 7,
+      "name": "replaces what its links file held; marks the unit implemented",
+      "fingerprint": "e2a9-e5f10902c88015e8"
+    },
+    {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 11,
       "name": "unit link takes all of a unit's anchors and proofs as JSON; an anchor at least",
@@ -13,18 +25,6 @@
       "lines": 1,
       "name": "unit link takes all of a unit's anchors and proofs as JSON",
       "fingerprint": "da3c-da3c6fd0a9a4225d"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 8,
-      "name": "replaces what its links file held; a call that would write the same file writes nothing",
-      "fingerprint": "fe43-3226872550f7033b"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 7,
-      "name": "replaces what its links file held; marks the unit implemented",
-      "fingerprint": "e2a9-e5f10902c88015e8"
     }
   ],
   "proofs": [
