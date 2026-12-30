@@ -87,5 +87,5 @@ def lines_at(root: Path, base: str, file: str) -> Content:
 
 def dirty(root: Path) -> set[str]:
     # Every file the working tree or the index has otherwise than HEAD: changed, staged, deleted or untracked, a
-    # renamed one under both its names.
-    return {path for _, paths in changed(root) for path in paths}
+    # renamed one under both its names, as git tells it with no rename looked for.
+    return {path for _, paths in changed(root, "--no-renames") for path in paths}

@@ -1,7 +1,13 @@
 {
   "state": "implemented",
-  "wording": "20313173137bfcd1",
+  "wording": "bd38321d8ef6410d",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 1,
+      "name": "nothing but the CLI writes it",
+      "fingerprint": "97eb-97eb8d0917e4f39f"
+    },
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 2,
@@ -83,12 +89,6 @@
       "fingerprint": "9105-3920b7c86e166dc8"
     },
     {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 4,
-      "name": "test_a_check_writes_no_lines_anew_for_a_unit_that_only_shifted: nothing else writes the file",
-      "fingerprint": "bd66-d4ae2c3e830e6cc1"
-    },
-    {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 5,
       "name": "test_a_proof_is_checked_like_an_anchor: the CLI checks each anchor and each proof, and refuses; test_a_proof_is_checked_like_an_anchor: refuses lines the file does not have",
@@ -99,6 +99,12 @@
       "lines": 18,
       "name": "test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: the CLI checks each anchor and each proof, and refuses; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses a file git does not track; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses lines the file does not have; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses lines that are all empty, and no others for a blank line",
       "fingerprint": "af34-43304c0a9ff6fc7f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 7,
+      "name": "test_every_place_at_fault_is_named_also_after_a_good_one: the CLI checks each anchor and each proof, and refuses",
+      "fingerprint": "b80d-e4b118ea1a04009f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",

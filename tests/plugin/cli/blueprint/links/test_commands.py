@@ -791,6 +791,25 @@ def test_a_stale_unit_names_its_own_file_and_a_staged_one_under_its_new_name(lin
     assert stale(cli)["auth:D001"]["uncommitted"] == ["blueprint/auth/D001.json", "src/auth.py", "src/login.py"]
 
 
+def test_a_file_renamed_in_the_working_tree_alone_is_named_under_both_its_names(linked, cli):
+    revised(linked, "D001")
+    (linked / "src" / "login.py").rename(linked / "src" / "auth.py")
+    git(linked, "add", "--intent-to-add", "src/auth.py")
+    assert stale(cli)["auth:D001"]["uncommitted"] == ["blueprint/auth/D001.json", "src/auth.py", "src/login.py"]
+
+
+def test_a_stale_unit_git_does_not_hold_names_its_file_and_not_the_baseline_of_a_unit_it_cites(linked, cli):
+    record = linked / "blueprint" / "auth" / "record.json"
+    record.write_text(json.dumps(json.loads(record.read_text()) | {"types": ["system", "code"]}))
+    commit(linked, "a system")
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "pay", "short_name": "pay"})
+    cli("unit", "create", "pay", "--kind", "D", stdin=UNIT | {"statement": "As [[auth:D001]] says."})
+    assert cli("unit", "link", "pay", "--unit", "D001", stdin=LINK)[0] == 0
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    unit = stale(cli)["pay:D001"]
+    assert (unit["baseline"], unit["uncommitted"]) == (None, ["blueprint/auth/pay/D001.json", "src/login.py"])
+
+
 def test_a_change_that_is_only_staged_is_named(linked, cli):
     edit(linked, "src/login.py", "return check(user)", "return None")
     git(linked, "add", "src/login.py")

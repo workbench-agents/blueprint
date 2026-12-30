@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "d415cb177a2e815b",
   "anchors": [
     {
@@ -16,9 +16,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 7,
+      "lines": 6,
       "name": "each record's spread of states",
-      "fingerprint": "d307-c5030c5b3c700027"
+      "fingerprint": "d307-84658382189b3d77"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
