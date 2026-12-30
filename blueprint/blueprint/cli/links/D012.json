@@ -1,7 +1,7 @@
 {
   "id": "D012",
   "title": "A links file keeps the wording of each unit its unit cites",
-  "statement": "For each unit its unit cites, the links file keeps the wording it was checked against, always with the short name. Another wording of a cited unit makes the unit stale, and returning it to implemented updates that fingerprint only.",
+  "statement": "For each unit its unit cites, the links file keeps the wording it was checked against, always with the short name. Another wording of a cited unit makes the unit stale, until it is linked again.",
   "why": "A change upstream can break a decision downstream. The unit's own wording is untouched, so the change goes further down only where a unit is revised. Writing the short name always was delegated (U4).",
   "topic": "data"
 }
