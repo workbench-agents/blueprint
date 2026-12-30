@@ -1,0 +1,7 @@
+{
+  "id": "R005",
+  "title": "Guards against a state only a hand edit leaves",
+  "statement": "A command would look for, name or repair a state of a record that neither the CLI, a merge, a changed limit nor another release can leave, such as a unit that belongs to itself.",
+  "why": "Blueprint assumes that only its CLI writes records (the user, #653), so such a guard is code and tests for what does not happen. A guard that keeps a file from being overwritten or lost stays.",
+  "of": "D001"
+}

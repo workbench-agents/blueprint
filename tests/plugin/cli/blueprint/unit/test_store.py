@@ -97,15 +97,6 @@ def test_a_damaged_unit_comes_with_what_its_file_holds_and_how_to_repair_it(repo
     assert unit_file(repo, "D002").read_text() == "<<<<<<< not json"
 
 
-def test_a_hand_written_file_with_explicit_null_of_is_read_as_no_of(repo, cli):
-    cli("tree", "init", stdin=AUTH)
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    add_unit(repo, "D001", of=None)
-    code, reply = cli("record", "show", "auth")
-    assert code == 0, reply
-    assert "of" not in reply["units"]["D001"]
-
-
 @pytest.mark.parametrize(
     "text",
     [

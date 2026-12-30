@@ -13,8 +13,8 @@ def in_loop(number: str, units: dict[str, UnitFile]) -> bool:
 
 
 def top_level(units: dict[str, UnitFile]) -> list[str]:
-    # A unit whose of names no unit here, or whose of leads back to itself, can only be hand-edited into
-    # the record; it is shown at the top with its Of: line, so no unit is ever left out of the text.
+    # A unit whose of names no unit here, as after a merge, or leads back to it, which no write checks, is shown at
+    # the top with its Of: line, so no unit is ever left out of the text.
     return sorted(
         (number for number, unit in units.items() if unit.of not in units or in_loop(number, units)),
         key=kind_order,

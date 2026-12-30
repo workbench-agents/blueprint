@@ -105,17 +105,8 @@ def test_a_unit_only_mentioned_in_the_texts_of_a_links_file_is_removed(three, re
     assert code == 0, reply
 
 
-@pytest.mark.parametrize(
-    "damage",
-    [
-        "{auth:R001",
-        '{"references": ["auth:R001"]}',
-        '{"reference": {"auth:R001": ""}}',
-        '{"references": {"auth:R001 ": ""}}',
-    ],
-)
-def test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal(three, repo, cli, damage):
-    write_links(repo, "D001", damage)
+def test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal(three, repo, cli):
+    write_links(repo, "D001", "<<<<<<< auth:R001")
     commit_all(repo)
     code, reply = cli("unit", "remove", "auth", "--unit", "R001")
     assert (code, reply["error"]) == (1, "not_allowed_now")
