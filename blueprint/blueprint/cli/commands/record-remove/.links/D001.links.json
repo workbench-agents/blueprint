@@ -3,23 +3,41 @@
   "wording": "50fb72c5f76cc16e",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 7,
-      "name": "remove",
-      "fingerprint": "ddbd-a18c335feec3dc08"
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 1,
+      "name": "the guide to records: the reason goes in the commit message",
+      "fingerprint": "2fc5-2fc58d68fda4b6cf"
     },
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "lines": 34,
-      "name": "remove",
-      "fingerprint": "28b9-59fcc00b9934b20f"
+      "lines": 2,
+      "name": "remove, all it writes: nothing in the tree says it existed: no retired or superseded state and no list of removed records",
+      "fingerprint": "d21b-84466c6515b633ec"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "lines": 1,
+      "name": "remove: record remove deletes the record's folder",
+      "fingerprint": "d21b-d21b4cb1c560a830"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "lines": 8,
+      "name": "RecordState: nothing in the tree says it existed: no retired or superseded state and no list of removed records",
+      "fingerprint": "9dfe-441519d9aabdf6dd"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 16,
+      "name": "discard: record remove deletes the record's folder",
+      "fingerprint": "c687-783b39573c60fe0a"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 14,
-      "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing",
+      "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: record remove deletes the record's folder; test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: nothing in the tree says it existed: no retired or superseded state and no list of removed records",
       "fingerprint": "38c5-694558318a0f414d"
     }
   ],

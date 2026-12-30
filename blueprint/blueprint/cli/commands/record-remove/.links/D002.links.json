@@ -3,9 +3,21 @@
   "wording": "e8337d283b09ad36",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 1,
+      "name": "the guide to records: the lesson is written first, as a rejected approach in the record that replaces it",
+      "fingerprint": "2fc5-2fc58d68fda4b6cf"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "lines": 28,
+      "name": "NewRecord: the new record names no record it came from",
+      "fingerprint": "ab1c-dfaa6047bb30b8b2"
+    },
+    {
       "file": "plugin/cli/blueprint/record/removal.py",
       "lines": 4,
-      "name": "referred_to: the hint",
+      "name": "referred_to: the hint: the lesson is written first, as a rejected approach in the record that replaces it",
       "fingerprint": "8fd8-8d8377c328ad71fe"
     }
   ],
@@ -13,13 +25,13 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_a_record_has_no_field_for_a_record_it_came_from",
+      "name": "test_a_record_has_no_field_for_a_record_it_came_from: the new record names no record it came from",
       "fingerprint": "68aa-616deeeec3b7a3be"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 6,
-      "name": "test_the_lesson_of_a_replaced_record_goes_in_a_rejected_approach_of_its_replacement",
+      "name": "test_the_lesson_of_a_replaced_record_goes_in_a_rejected_approach_of_its_replacement: the lesson is written first, as a rejected approach in the record that replaces it",
       "fingerprint": "10d1-50e29b844bc9d349"
     }
   ],

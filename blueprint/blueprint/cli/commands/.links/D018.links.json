@@ -4,20 +4,38 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 8,
+      "name": "dispatch, an unknown command: an unknown command is still refused",
+      "fingerprint": "bba8-5f5ffd717a41879c"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 2,
-      "name": "dispatch takes the first two words: --help last lists those that start with the noun and the verb before it",
+      "name": "dispatch, help: blueprint alone lists every command with its usage; dispatch, help: --help as the last argument lists those that start with the noun and the verb before it; dispatch, help: in any folder, and it runs nothing",
       "fingerprint": "6c39-959e3d6eaa7443a8"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 1,
+      "name": "help_on: --help as the last argument lists those that start with the noun and the verb before it",
+      "fingerprint": "664d-664dc8c031ab4cd6"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 2,
-      "name": "help_on finds no command: an unknown command or flag is still refused",
+      "name": "help_on: an unknown command is still refused",
       "fingerprint": "58e8-50ef0373cc4ec8b6"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 1,
+      "name": "help_on: and the release",
+      "fingerprint": "c60c-c60caec2aca183ef"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 7,
-      "name": "help_on: blueprint alone lists every command with its usage, and the release",
+      "name": "help_on: blueprint alone lists every command with its usage",
       "fingerprint": "281e-5192e3fce5660469"
     },
     {
@@ -29,63 +47,63 @@
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 8,
-      "name": "usage_of: blueprint alone lists every command with its usage, and the release",
+      "name": "usage_of: blueprint alone lists every command with its usage",
       "fingerprint": "a4d4-d8ca2c9cece86ef8"
     },
     {
       "file": "plugin/cli/blueprint/shared/args.py",
       "lines": 2,
-      "name": "UsageAskedError: in any folder, and runs nothing",
-      "fingerprint": "c272-c718c318b20c5355"
+      "name": "parse, before the command does anything: in any folder, and it runs nothing",
+      "fingerprint": "0ba5-93b970113d254546"
     },
     {
       "file": "plugin/cli/blueprint/shared/args.py",
-      "lines": 2,
-      "name": "parse stops the command at --help: in any folder, and runs nothing",
-      "fingerprint": "0ba5-93b970113d254546"
+      "lines": 3,
+      "name": "parse: an unknown flag is still refused",
+      "fingerprint": "f333-cf180216091e62bc"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 6,
-      "name": "test_every_command_refuses_an_unknown_flag: an unknown command or flag is still refused",
+      "name": "test_every_command_refuses_an_unknown_flag: an unknown flag is still refused",
       "fingerprint": "f307-aab9896b49956bed"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 8,
-      "name": "test_help_after_a_command_gives_its_usage_and_does_nothing: in any folder, and runs nothing",
+      "name": "test_help_after_a_command_gives_its_usage_and_does_nothing: --help as the last argument lists those that start with the noun and the verb before it; test_help_after_a_command_gives_its_usage_and_does_nothing: in any folder, and it runs nothing",
       "fingerprint": "f307-b71c4342e8ab2b26"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 4,
-      "name": "test_help_after_a_noun_lists_its_commands: --help last lists those that start with the noun and the verb before it; test_help_after_a_noun_lists_its_commands: both answer ok",
+      "name": "test_help_after_a_noun_lists_its_commands: blueprint alone lists every command with its usage; test_help_after_a_noun_lists_its_commands: --help as the last argument lists those that start with the noun and the verb before it; test_help_after_a_noun_lists_its_commands: both answer ok",
       "fingerprint": "e9a4-7b5bffa6cb4a8fee"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 5,
-      "name": "test_help_after_an_unknown_command_is_refused: an unknown command or flag is still refused",
+      "name": "test_help_after_an_unknown_command_is_refused: an unknown command is still refused",
       "fingerprint": "ca23-bb2e8ebadce03a9e"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 4,
-      "name": "test_help_after_arguments_gives_the_usage_too: --help last lists those that start with the noun and the verb before it",
+      "name": "test_help_after_arguments_gives_the_usage_too: --help as the last argument lists those that start with the noun and the verb before it",
       "fingerprint": "75a2-c0147495e262ee70"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 7,
-      "name": "test_help_and_no_command_list_every_command: blueprint alone lists every command with its usage, and the release; test_help_and_no_command_list_every_command: --help last lists those that start with the noun and the verb before it; test_help_and_no_command_list_every_command: both answer ok",
+      "name": "test_help_and_no_command_list_every_command: blueprint alone lists every command with its usage; test_help_and_no_command_list_every_command: and the release; test_help_and_no_command_list_every_command: --help as the last argument lists those that start with the noun and the verb before it; test_help_and_no_command_list_every_command: both answer ok",
       "fingerprint": "e0e7-1786e29ccde5cbb6"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 20,
-      "name": "test_unknown_command_says_what_can_be_run: an unknown command or flag is still refused",
+      "name": "test_unknown_command_says_what_can_be_run: an unknown command is still refused",
       "fingerprint": "af34-c56c0505fa44b4a3"
     }
   ],

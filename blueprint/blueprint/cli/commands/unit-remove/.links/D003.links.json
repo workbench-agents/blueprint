@@ -5,7 +5,13 @@
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 1,
-      "name": "remove: the reply",
+      "name": "remove, the order: the reply gives removed, the numbers in the order given",
+      "fingerprint": "d62e-d62e66a210dbe459"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 1,
+      "name": "remove: the reply gives removed, the numbers in the order given; remove: it gives folder, the record's full path; remove, which ends with the reply: the CLI does not commit",
       "fingerprint": "629f-629f052bc541c086"
     }
   ],
@@ -13,11 +19,11 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 17,
-      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers",
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: the reply gives removed, the numbers in the order given; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: it gives folder, the record's full path",
       "fingerprint": "2616-f54511bfccbb588e"
     }
   ],
   "references": {
-    "commands:D012": "0da06eb35070d9e8"
+    "commands:D012": "b055ab783f207ccf"
   }
 }

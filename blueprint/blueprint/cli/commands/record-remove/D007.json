@@ -1,7 +1,7 @@
 {
   "id": "D007",
   "title": "record remove holds the repository's lock and the record's own",
-  "statement": "`record remove` holds the repository's lock, as `record create` does, and the record's own lock, as `unit create`, `unit revise`, `unit remove` and `outline revise` do, while it checks and deletes. A reference written into another record meanwhile is not caught.",
+  "statement": "`record remove` holds the repository's lock, as `record create` does, while it checks and deletes, and the record's own lock, as `unit create`, `unit revise`, `unit remove` and `outline revise` do, from its last check on. A reference written into another record meanwhile is not caught.",
   "why": "No record is created beneath it and no unit written into it while it goes. Locking every record for the scan would stop all writes for one removal.",
   "topic": "interface",
   "section": "failure"
