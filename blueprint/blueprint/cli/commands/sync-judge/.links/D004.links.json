@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "wording": "f537e6b101a2cac4",
+  "wording": "ea6bd0791623962c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/impact.py",
       "lines": 3,
-      "name": "each unit's impact",
+      "name": "each unit's impact, null if never linked",
       "fingerprint": "4566-cd5a8fd2c053c18b"
     },
     {
@@ -18,7 +18,7 @@
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 16,
       "name": "changed_places: the places a link sent for a linked unit gains and loses",
-      "fingerprint": "ea74-c947cc118ae6198b"
+      "fingerprint": "ea74-aa5b6bf975e3c630"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -35,7 +35,7 @@
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
-      "name": "each unit's impact",
+      "name": "each unit's impact, null if never linked",
       "fingerprint": "86cf-86cf7652d36f3649"
     },
     {
@@ -43,6 +43,12 @@
       "lines": 1,
       "name": "each unit's verdict",
       "fingerprint": "e9bc-e9bcb6432d9f4ca7"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 10,
+      "name": "kept_places: the places a link sent for a linked unit gains and loses",
+      "fingerprint": "cdd1-a21103805d9ef5cc"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -77,13 +83,13 @@
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
-      "name": "the claims with no proof and those with no anchor",
+      "name": "the claims that hold with no proof or no anchor",
       "fingerprint": "5ab2-5ab2bf92e576f977"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 2,
-      "name": "the claims with no proof and those with no anchor",
+      "name": "the claims that hold with no proof or no anchor",
       "fingerprint": "8f04-403bfb055dd38f4f"
     },
     {
@@ -95,8 +101,8 @@
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 5,
-      "name": "to_decide names the units that wait, the most serious first",
-      "fingerprint": "a13d-ba65db2bf9d52ffb"
+      "name": "to_decide: to_decide names the units that wait, the most serious first",
+      "fingerprint": "a13d-9ead63f110aa95dc"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -133,7 +139,7 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: each unit's impact; test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: whether its links were written",
+      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: each unit's impact, null if never linked; test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: whether its links were written",
       "fingerprint": "d81e-8412752cbc89d918"
     },
     {
@@ -145,13 +151,13 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 11,
-      "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: each unit's impact; test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: whether its links were written",
+      "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: each unit's impact, null if never linked; test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: whether its links were written",
       "fingerprint": "b8be-3c20d94bbc514230"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: each unit's impact",
+      "name": "test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: each unit's impact, null if never linked",
       "fingerprint": "53a8-0ff30a86ea41e26c"
     },
     {
@@ -193,7 +199,7 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "test_each_claim_with_no_proof_or_no_anchor_is_named: the claims with no proof and those with no anchor",
+      "name": "test_each_claim_with_no_proof_or_no_anchor_is_named: the claims that hold with no proof or no anchor",
       "fingerprint": "96d2-bfdb956925ff108e"
     },
     {
@@ -207,6 +213,12 @@
       "lines": 8,
       "name": "test_of_two_places_with_the_same_text_the_one_left_out_is_told: the places a link sent for a linked unit gains and loses",
       "fingerprint": "758f-62e8e16dff0eaec5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 11,
+      "name": "test_the_reply_and_the_table_tell_each_of_several_units_apart: each unit's verdict; test_the_reply_and_the_table_tell_each_of_several_units_apart: each unit's confidence; test_the_reply_and_the_table_tell_each_of_several_units_apart: the claims that are unmet, and the proposal; test_the_reply_and_the_table_tell_each_of_several_units_apart: table is the report's",
+      "fingerprint": "df31-02b89b3c5c3364f2"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",

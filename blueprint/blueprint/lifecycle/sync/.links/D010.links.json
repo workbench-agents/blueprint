@@ -36,18 +36,18 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 11,
+      "name": "test_the_reply_and_the_table_tell_each_of_several_units_apart: it lists each unit sync judged; test_the_reply_and_the_table_tell_each_of_several_units_apart: with its verdict, confidence, impact and a line of reasons",
+      "fingerprint": "df31-02b89b3c5c3364f2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 9,
       "name": "test_the_table_has_a_row_for_each_unit: it lists each unit sync judged; test_the_table_has_a_row_for_each_unit: with its verdict, confidence, impact and a line of reasons",
       "fingerprint": "8e2c-769dea6c6d053acc"
     }
   ],
   "references": {
-    "sync-judge:D004": "f537e6b101a2cac4"
-  },
-  "unproven": [
-    {
-      "claim": "a row says that the impact is high",
-      "note": "P1 judges a stale unit of low impact and one never linked, and no other test reads the table. With `\"high\" if because else \"low\"` at commands.py:174 cut to `\"low\"`, every test stays green and each unit of high impact is shown as low in the pull request."
-    }
-  ]
+    "sync-judge:D004": "ea6bd0791623962c"
+  }
 }

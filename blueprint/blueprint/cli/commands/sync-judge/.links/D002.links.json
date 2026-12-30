@@ -71,19 +71,13 @@
       "fingerprint": "e89e-704e07004a44a183"
     },
     {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 22,
-      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: each word with what it means",
-      "fingerprint": "e1ad-035dc8cf3339de53"
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 38,
+      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_that_one_unit_at_least_is_sent: each word with what it means",
+      "fingerprint": "b46b-2817fb647f618ad8"
     }
   ],
   "references": {
     "commands:D009": "5e39d3543acbe441"
-  },
-  "unproven": [
-    {
-      "claim": "The meaning given with each word of sync is that word's",
-      "note": "P1 compares the words alone, and P2 the meanings of verify's words. Texts swapped between two entries, such as conflict and revise in sync/model.py:43-44, high and low, linked and raise, or cited and owns in links/impact.py:11-12, or DIFFERS_ABOUT put for NOT_CODE_ABOUT, leave every test green. A test as P2 for `sync schema` would close it."
-    }
-  ]
+  }
 }

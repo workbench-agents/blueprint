@@ -113,6 +113,12 @@
       "fingerprint": "b8be-3c20d94bbc514230"
     },
     {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 12,
+      "name": "test_a_unit_not_in_step_is_not_linked: the CLI gives the verdict and the impact",
+      "fingerprint": "af34-839f65dd1e45d9e0"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 16,
       "name": "test_the_verdict_follows_from_the_marks_and_from_what_was_meant: the CLI gives the verdict and the impact",
@@ -122,6 +128,6 @@
   "references": {
     "lifecycle:D002": "d9ff99702eadbcbb",
     "links:D020": "d415cb177a2e815b",
-    "sync-judge:D001": "7dc4ad0df41d1703"
+    "sync-judge:D001": "7546a1292d3cf31f"
   }
 }
