@@ -1,7 +1,7 @@
 {
   "id": "D008",
   "title": "Only a unit with no claim left to prove is recorded as verified",
-  "statement": "A verified unit is recorded so in its links file, each place under the file its lines are in now. Any other verdict leaves the unit implemented, or makes it so again. One judged unproven keeps its unproven claims ([[links:D045]]); a broken unit or a wrong link keeps none.",
+  "statement": "A verified unit is recorded so in its links file, each place under the file its lines are in now; the same finding again writes nothing. Any other verdict leaves or makes it implemented. One judged unproven keeps its unproven claims ([[links:D045]]); a broken unit or a wrong link keeps none.",
   "why": "Verified then means one thing. A broken unit or a wrong link is put right and then judged again, so what was found of it is of no use later. Delegated (U4); that the unproven claims are kept, #552.",
   "topic": "interface",
   "section": "output"

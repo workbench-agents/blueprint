@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "e6ca25059afd2e7c",
   "anchors": [
     {
@@ -36,12 +36,6 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 9,
-      "name": "and those of the units it cites",
-      "fingerprint": "ee48-7c6df2212c167587"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
       "name": "test_show_finds_code_that_shifted_and_code_that_moved_to_another_file: each anchor and proof with its lines now and their text",
       "fingerprint": "b09a-b2247806308e6755"
@@ -49,14 +43,26 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
-      "name": "test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: verify show gives the unit's title and statement; test_show_gives_each_",
+      "name": "test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: verify show gives the unit's title and statement; test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: each anchor and proof with its lines now and their text; test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: leaves out the unit's why; test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: leaves out the name of each place",
       "fingerprint": "e402-1cd55430339a0af6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 9,
+      "name": "test_show_gives_the_wording_of_a_unit_cited_in_another_record: and those of the units it cites",
+      "fingerprint": "ee48-7c6df2212c167587"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 7,
       "name": "test_show_gives_the_wording_of_the_units_it_cites: and those of the units it cites",
       "fingerprint": "bae7-1452bf3d5ab6cf6d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 9,
+      "name": "test_the_ids_follow_the_order_of_the_places_and_a_judgement_of_another_order_is_refused: each anchor and proof with its lines now and their text",
+      "fingerprint": "b104-ec901b20d8c62118"
     }
   ],
   "references": {

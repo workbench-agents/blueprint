@@ -48,14 +48,26 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 9,
+      "name": "test_every_unit_of_a_record_is_named_and_shown_when_several_wait_or_were_judged_unproven: it sees the units, their code and their tests",
+      "fingerprint": "bde8-30dd3f19307d8997"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
-      "name": "test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: it sees the units, their code and their tests; test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: and nothing of the session that linked them",
+      "name": "test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: and nothing of the session that linked them; test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: it sees the units, their code and their tests",
       "fingerprint": "e402-1cd55430339a0af6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 9,
+      "name": "test_the_ids_follow_the_order_of_the_places_and_a_judgement_of_another_order_is_refused: it sees the units, their code and their tests",
+      "fingerprint": "b104-ec901b20d8c62118"
     },
     {
       "file": "tests/plugin/skills/verify/test_skill.py",
       "lines": 8,
-      "name": "test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own: the skill runs in a forked context; test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own: and nothing of the session that linked them; test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own: what it finds comes back to the session that started it",
+      "name": "test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own: and nothing of the session that linked them; test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own: what it finds comes back to the session that started it; test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own: the skill runs in a forked context",
       "fingerprint": "7918-c7bbb8b3fcc5ae9c"
     }
   ],

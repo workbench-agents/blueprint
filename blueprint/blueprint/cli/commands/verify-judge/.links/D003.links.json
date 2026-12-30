@@ -55,6 +55,12 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
+      "name": "test_show_names_each_unit_that_cannot_be_judged_beside_one_that_can: verify show refuses a unit that is not linked or is stale, and says that sync comes first",
+      "fingerprint": "37e7-e87b3a1fb2c74f21"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
       "name": "test_show_names_the_units_that_wait_and_no_planned_stale_or_verified_one: the units that wait are those implemented and not stale",
       "fingerprint": "0dc7-02cf9955108abae7"
     },
@@ -73,11 +79,5 @@
   ],
   "references": {
     "verify-judge:D011": "c254ac65223f7f50"
-  },
-  "unproven": [
-    {
-      "claim": "verify show refuses it too when it is named after another unit",
-      "note": "P3 names one unit in each call, and no test of verify show gives --unit twice. With line 85 of verify/commands.py checking only the first (`for number in named[:1]`), `verify show auth --unit D001 --unit D002`, D002 planned, crashes with a KeyError in brief in place of the refusal, and every test stays green."
-    }
-  ]
+  }
 }
