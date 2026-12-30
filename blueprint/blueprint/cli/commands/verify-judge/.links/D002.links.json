@@ -36,9 +36,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 9,
+      "name": "and those of the units it cites",
+      "fingerprint": "ee48-7c6df2212c167587"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
       "name": "test_show_finds_code_that_shifted_and_code_that_moved_to_another_file: each anchor and proof with its lines now and their text",
-      "fingerprint": "b09a-c50630aa21aee7a9"
+      "fingerprint": "b09a-b2247806308e6755"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
