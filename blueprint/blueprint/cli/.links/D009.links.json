@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 174,
-      "end": 175,
+      "start": 170,
+      "end": 171,
       "name": "show: misplaced units: A rule the record breaks while every file was used sits in an ok reply",
       "fingerprint": "94957fd3baa8d418"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 198,
-      "end": 232,
+      "start": 192,
+      "end": 225,
       "name": "validate_all, validate: All that record validate reports sits in an ok reply",
-      "fingerprint": "5d7f9d67453abd0a"
+      "fingerprint": "345dd3aac4cdccc1"
     }
   ],
   "proofs": [

@@ -47,8 +47,10 @@ def dispatch(argv: list[str]) -> Ok:
             f"There is no command named {given!r}.",
             f"Run one of: {', '.join(command.spelling for command in COMMANDS.values())}.",
         )
-    refuse_bad_settings()
-    return Ok(command.run(argv[2:]), next_actions(command))
+    # Around every command, so none has to turn an error of a file into a refusal itself.
+    with repo.file_errors_refused():
+        refuse_bad_settings()
+        return Ok(command.run(argv[2:]), next_actions(command))
 
 
 def refuse_bad_settings() -> None:
@@ -58,8 +60,7 @@ def refuse_bad_settings() -> None:
         root = repo.repo_root()
     except RefusalError:
         return
-    with repo.file_errors_refused():
-        pin.read(root / pin.PIN_FILE)
+    pin.read(root / pin.PIN_FILE)
 
 
 def internal_error(exc: Exception, argv: list[str]) -> Failure:

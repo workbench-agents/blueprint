@@ -11,10 +11,10 @@
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 31,
-      "end": 39,
+      "start": 56,
+      "end": 63,
       "name": "refuse_bad_settings",
-      "fingerprint": "9645d6240b49fcbb"
+      "fingerprint": "67ec76168f8d8b5e"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",

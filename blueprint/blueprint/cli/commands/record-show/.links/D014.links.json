@@ -25,10 +25,10 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 185,
-      "end": 194,
+      "start": 180,
+      "end": 188,
       "name": "show: --links",
-      "fingerprint": "f4669f64e57bf09c"
+      "fingerprint": "bd422d8f2b392010"
     }
   ],
   "proofs": [
@@ -76,8 +76,8 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 165,
-      "end": 171,
+      "start": 166,
+      "end": 172,
       "name": "a unit judged unproven is named apart, and its claims can be read",
       "fingerprint": "caa75a152e58ea70"
     }

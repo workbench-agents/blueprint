@@ -12,12 +12,11 @@ def setup(args: list[str]) -> dict[str, object]:
     parse(args, SETUP)
     own = version()
     path = repo.repo_root() / pin.PIN_FILE
-    with repo.file_errors_refused():
-        pinned = pin.read(path)
-        if pinned is None:
-            text = pin.with_pin(pin.text_of(path), own)
-            repo.write_text(path.resolve(), text, keep_mode=True)  # resolved: a link stays one
-            return {"file": str(path), "version": own, "written": True}
+    pinned = pin.read(path)
+    if pinned is None:
+        text = pin.with_pin(pin.text_of(path), own)
+        repo.write_text(path.resolve(), text, keep_mode=True)  # resolved: a link stays one
+        return {"file": str(path), "version": own, "written": True}
     if pinned != own:
         raise RefusalError(
             ErrorCode.CONFLICT,

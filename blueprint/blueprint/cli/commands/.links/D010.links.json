@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 170,
-      "end": 172,
+      "start": 167,
+      "end": 168,
       "name": "show: the state into record: A record's computed state sits inside record",
-      "fingerprint": "09ae45931e9f83de"
+      "fingerprint": "d684b35126d5cebc"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",

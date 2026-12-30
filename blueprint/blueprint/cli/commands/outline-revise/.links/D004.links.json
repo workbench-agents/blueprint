@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 77,
-      "end": 84,
+      "start": 76,
+      "end": 83,
       "name": "the new one is checked against the types",
-      "fingerprint": "c289c8586bffe1b6"
+      "fingerprint": "b1201daea1daa990"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 87,
-      "end": 104,
+      "start": 86,
+      "end": 103,
       "name": "no comparison with a damaged outline, no place for a damaged unit",
-      "fingerprint": "90ab886b25db9956"
+      "fingerprint": "09c5a6df49c67335"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
@@ -25,10 +25,10 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 185,
-      "end": 190,
+      "start": 183,
+      "end": 188,
       "name": "the repair of a damaged unit is refused until its place is right",
-      "fingerprint": "5bb418e2f00b67ff"
+      "fingerprint": "2ac9f582fe40d6b6"
     }
   ],
   "proofs": [

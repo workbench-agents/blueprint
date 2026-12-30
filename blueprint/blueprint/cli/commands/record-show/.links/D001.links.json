@@ -11,17 +11,17 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 123,
-      "end": 130,
+      "start": 121,
+      "end": 128,
       "name": "chosen_format",
       "fingerprint": "ddac9933f6e70187"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 165,
-      "end": 179,
+      "start": 162,
+      "end": 175,
       "name": "show: json or text",
-      "fingerprint": "6e6369c1195b3d0c"
+      "fingerprint": "3d5efebb85d6fbe1"
     }
   ],
   "proofs": [

@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 154,
-      "end": 160,
+      "start": 151,
+      "end": 157,
       "name": "show: --unit",
-      "fingerprint": "8016c98144ec79cc"
+      "fingerprint": "2a67cd808eb00125"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 185,
-      "end": 194,
+      "start": 180,
+      "end": 188,
       "name": "show: --links",
-      "fingerprint": "f4669f64e57bf09c"
+      "fingerprint": "bd422d8f2b392010"
     }
   ],
   "proofs": [

@@ -18,15 +18,15 @@
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 50,
-      "end": 51,
+      "start": 52,
+      "end": 53,
       "name": "dispatch: every reply carries next, what can be done now",
-      "fingerprint": "46fd2e53e22f27c6"
+      "fingerprint": "71b3767d12b8116f"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 65,
-      "end": 80,
+      "start": 66,
+      "end": 81,
       "name": "internal_error: the reply to a crash names nothing",
       "fingerprint": "05d3a20a759f35fc"
     },

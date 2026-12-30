@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 143,
-      "end": 195,
+      "start": 141,
+      "end": 189,
       "name": "show",
-      "fingerprint": "118ba34cb7c84a73"
+      "fingerprint": "fd58eaf75b31784b"
     }
   ],
   "proofs": [

@@ -12,9 +12,9 @@
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
       "start": 33,
-      "end": 43,
+      "end": 45,
       "name": "file_errors_refused",
-      "fingerprint": "251eba0e46c2caab"
+      "fingerprint": "14e98ee98782bd65"
     },
     {
       "file": "plugin/cli/blueprint/shared/stored.py",

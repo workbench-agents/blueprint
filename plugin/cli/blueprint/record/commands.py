@@ -81,14 +81,12 @@ def schema(args: list[str]) -> dict[str, object]:
 def created(root: Path, under: str | None) -> dict[str, object]:
     # What record create and tree init share: the record from standard input, written at its place.
     new = read_model(NewRecord, SCHEMA_COMMAND, "The record was not created.")
-    with repo.file_errors_refused():
-        record, folder = store.create(root, new, under)
+    record, folder = store.create(root, new, under)
     return {"record": record.model_dump(mode="json"), "folder": str(folder)}
 
 
 def missing_under(root: Path) -> RefusalError:
-    with repo.file_errors_refused():
-        found = tree.records(root)
+    found = tree.records(root)
     if not found:
         hint = (
             f"There is no tree yet. `{TREE_INIT}` creates its top record, from the same JSON on standard input; "
@@ -147,19 +145,18 @@ def show(args: list[str]) -> dict[str, object]:
     shape = chosen_format(parsed.singles.get("format", Format.JSON))
     flat = bool(parsed.lists["unit"])
     root = repo.repo_root()
-    with repo.file_errors_refused():
-        folder = tree.find(root, short_name)
-        loaded = store.load(folder)
-        present = unit_numbers(folder)
-        asked = wanted_units(parsed.lists["unit"], present, folder)
-        # With --unit the reply is about the units asked for: no other file is read, and a damaged one does not stop it.
-        units = read_units(folder, asked)
-        if flat:
-            unread = damaged_links(folder, asked) if "links" in parsed.switches else []
-            refuse_damaged(root, {short_name: damaged_units(folder, units) + unread})
-            outline = Outline()
-        else:
-            outline = sound_outline(root, folder, loaded.types, damaged_in_view(folder, loaded, units))
+    folder = tree.find(root, short_name)
+    loaded = store.load(folder)
+    present = unit_numbers(folder)
+    asked = wanted_units(parsed.lists["unit"], present, folder)
+    # With --unit the reply is about the units asked for: no other file is read, and a damaged one does not stop it.
+    units = read_units(folder, asked)
+    if flat:
+        unread = damaged_links(folder, asked) if "links" in parsed.switches else []
+        refuse_damaged(root, {short_name: damaged_units(folder, units) + unread})
+        outline = Outline()
+    else:
+        outline = sound_outline(root, folder, loaded.types, damaged_in_view(folder, loaded, units))
     record: dict[str, object] = loaded.model_dump(mode="json")
     shown: dict[str, object] = {"record": record, "folder": str(folder)}
     stored = {"units": {number: unit.stored() for number, unit in units.sound.items()}}
@@ -167,8 +164,7 @@ def show(args: list[str]) -> dict[str, object]:
         shown |= {"text": flat_text(loaded, units.sound)} if shape is Format.TEXT else stored
     else:
         # The state of a system is read from every record beneath it, so a call about some units skips it.
-        with repo.file_errors_refused():
-            state = state_of(folder, SYSTEM in loaded.types)
+        state = state_of(folder, SYSTEM in loaded.types)
         record |= state.fields()
         shown |= size_fields(units.sound)
         coverage = cover(applied(loaded.types, outline), units.sound)
@@ -180,12 +176,10 @@ def show(args: list[str]) -> dict[str, object]:
         )
     if "citations" in parsed.switches:
         # Both directions at once, for every unit shown; what cites a unit is read from the whole tree.
-        with repo.file_errors_refused():
-            shown["citations"] = citations.of_units(root, folder, asked)
+        shown["citations"] = citations.of_units(root, folder, asked)
     if "links" in parsed.switches:
         # Of a system's units, only those that were linked are shown (links:D042).
-        with repo.file_errors_refused():
-            found, _ = links.of_units(folder, asked)
+        found, _ = links.of_units(folder, asked)
         unlinked = links.planned(asked, found, system=SYSTEM in loaded.types)
         shown["links"] = {
             number: found[number].shown() if number in found else NOT_LINKED
@@ -219,12 +213,11 @@ def validate(args: list[str]) -> dict[str, object]:
     if short_name:
         store.check_short_name(short_name)
     root = repo.repo_root()
-    with repo.file_errors_refused():
-        if not short_name:
-            return validate_all(root)
-        folder = tree.find(root, short_name)
-        # The whole tree is looked at: what sits beside the top record is the top record's fault.
-        found = issues_of(root, folder) + structure_issues(root)[folder]
+    if not short_name:
+        return validate_all(root)
+    folder = tree.find(root, short_name)
+    # The whole tree is looked at: what sits beside the top record is the top record's fault.
+    found = issues_of(root, folder) + structure_issues(root)[folder]
     return {
         "folder": str(folder),
         "valid": not found,
@@ -236,7 +229,7 @@ def remove(args: list[str]) -> dict[str, object]:
     short_name = parse(args, REMOVE).positional
     store.check_short_name(short_name)
     root = repo.repo_root()
-    with repo.file_errors_refused(), repo.locked(root):
+    with repo.locked(root):
         folder = removal.remove(root, short_name)
     return {"removed": short_name, "folder": str(folder)}
 

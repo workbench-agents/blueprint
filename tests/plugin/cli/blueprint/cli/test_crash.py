@@ -138,3 +138,21 @@ def test_a_crash_still_answers_when_the_details_cannot_be_saved(capsys, monkeypa
     assert code == 1
     assert reply["error"] == "internal"
     assert "could not be saved" in reply["hint"]
+
+
+@pytest.mark.parametrize(
+    ("error", "code"),
+    [
+        (PermissionError(13, "Permission denied", "/a/file"), "environment"),
+        (OSError(9, "Bad file descriptor"), "internal"),
+    ],
+)
+def test_an_error_of_a_file_is_a_refusal_when_it_names_the_file(capsys, monkeypatch, tmp_path, error, code):
+    def failing(args: list[str]) -> dict[str, object]:
+        raise error
+
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path))
+    register(monkeypatch, Command("test", "read", "reads a file", failing))
+    _, reply = run(capsys, "test", "read")
+    assert reply["error"] == code
+    assert ("/a/file" in reply["message"]) == (code == "environment")
