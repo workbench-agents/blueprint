@@ -4,23 +4,59 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "lines": 3,
-      "name": "and its id",
-      "fingerprint": "bb81-4cd962fbd034beb0"
+      "lines": 1,
+      "name": "NewUnit: no other field: It holds nothing about its past: no commit, revision, earlier text or unit it replaced",
+      "fingerprint": "1c65-1c65a1d154247086"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "lines": 20,
-      "name": "the fields a unit is written with, none about its past",
-      "fingerprint": "466a-b90b90b8a1e870a8"
+      "lines": 1,
+      "name": "UnitFile.id: It holds nothing about its past: no commit, revision, earlier text or unit it replaced",
+      "fingerprint": "e521-e5215aaf7cf1875a"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 1,
+      "name": "stored: A unit's file holds what the unit says now",
+      "fingerprint": "8c70-8c7029c4e7b4a542"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 17,
+      "name": "the written fields: It holds nothing about its past: no commit, revision, earlier text or unit it replaced",
+      "fingerprint": "8e83-00fa054f778d7844"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 2,
+      "name": "revise: A unit's file holds what the unit says now",
+      "fingerprint": "64db-8f9266c68d364ee4"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 12,
-      "name": "the written fields are these",
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: It holds nothing about its past: no commit, revision, earlier text or unit it replaced",
       "fingerprint": "d7ea-20fc979487279bed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 11,
+      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: A unit's file holds what the unit says now",
+      "fingerprint": "9ca7-683ef5745f0d89f6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 7,
+      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: A unit's file holds what the unit says now; test_a_unit_file_holds_its_id_and_its_written_fields: It holds nothing about its past: no commit, revision, earlier text or unit it replaced",
+      "fingerprint": "de81-0172a6666f3b1764"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 28,
+      "name": "test_a_unit_file_that_does_not_fit_the_model_is_returned_as_damaged_by_validate_alone: It holds nothing about its past: no commit, revision, earlier text or unit it replaced",
+      "fingerprint": "af34-45c0a71feedc848f"
     }
   ],
   "references": {

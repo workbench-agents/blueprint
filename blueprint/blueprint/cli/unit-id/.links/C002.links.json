@@ -3,30 +3,48 @@
   "wording": "f46e99c741a4723f",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 1,
+      "name": "create: of names a unit of the same record",
+      "fingerprint": "b955-b955d6d0590f9762"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 5,
-      "name": "NewUnit.of",
+      "name": "NewUnit.of: of takes the kind and the number alone",
       "fingerprint": "4fda-1c1ff41f9e40f5a7"
     },
     {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 1,
+      "name": "revise: of names a unit of the same record",
+      "fingerprint": "471a-471a95c51d4f1900"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/writing.py",
-      "lines": 9,
-      "name": "check_of",
-      "fingerprint": "80c4-51189608f7a3c542"
+      "lines": 8,
+      "name": "check_of: of names a unit of the same record",
+      "fingerprint": "d8ae-2bd9bbb9122f251b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
-      "name": "test_of_names_a_unit_that_is_in_the_record",
+      "name": "test_of_names_a_unit_that_is_in_the_record: of names a unit of the same record",
       "fingerprint": "f582-96d42b539abbdd65"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 21,
-      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused",
+      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: of takes the kind and the number alone",
       "fingerprint": "af34-29ede7efc162737f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 5,
+      "name": "test_revise_checks_of_like_create: of names a unit of the same record",
+      "fingerprint": "2f28-44cb1525c617c452"
     }
   ],
   "references": {}

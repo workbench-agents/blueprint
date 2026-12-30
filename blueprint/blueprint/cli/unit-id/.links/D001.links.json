@@ -3,24 +3,114 @@
   "wording": "b5c1f75202a7be95",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 2,
+      "name": "LINK and TARGET: A reference is a wikilink, [[D003]] inside the record and [[auth:D003]] from another",
+      "fingerprint": "d932-ac33548e84632dbe"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 1,
+      "name": "cited: A reference is a wikilink, [[D003]] inside the record and [[auth:D003]] from another",
+      "fingerprint": "fc4f-fc4f277383dc8b04"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 2,
+      "name": "problems: A reference is a wikilink, [[D003]] inside the record and [[auth:D003]] from another",
+      "fingerprint": "465d-875b38fc0dcb13ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 1,
+      "name": "create: An id is a kind's letter, then the number, as in D003",
+      "fingerprint": "a288-a288f6fa761c7e06"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "lines": 11,
-      "name": "Kind and the pattern of a number",
-      "fingerprint": "61ee-2bd711e77c9ebb40"
+      "lines": 3,
+      "name": "Kind: D is a decision, C a constraint, R a rejected approach",
+      "fingerprint": "06b4-a8204e037a3cc7c9"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 1,
+      "name": "NUMBER_PATTERN: An id is a kind's letter, then the number, as in D003",
+      "fingerprint": "1cff-1cff1f46b854983f"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 2,
+      "name": "read_unit: It is the name of the unit's file",
+      "fingerprint": "1fe9-317365f687d9dff5"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 1,
+      "name": "unit_file: It is the name of the unit's file",
+      "fingerprint": "3f52-3f523e009d2a629d"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/links/test_impact.py",
+      "lines": 16,
+      "name": "test_the_impact_is_high_for_each_reason_of_the_closed_list: D is a decision, C a constraint, R a rejected approach",
+      "fingerprint": "af34-a3c0aa2975e82c95"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: A reference is a wikilink, [[D003]] inside the record and [[auth:D003]] from another",
+      "fingerprint": "5b11-50382924d3aeface"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 5,
+      "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: An id is a kind's letter, then the number, as in D003",
+      "fingerprint": "d1c8-f1c81eb88a6d2f34"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 4,
+      "name": "test_a_rejected_approach_is_not_linked: D is a decision, C a constraint, R a rejected approach",
+      "fingerprint": "a9c7-9ef379ecc9c05872"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 3,
-      "name": "test_a_unit_number_is_a_kind_and_a_padded_number",
+      "name": "test_a_unit_number_is_a_kind_and_a_padded_number: An id is a kind's letter, then the number, as in D003",
       "fingerprint": "c71c-b43d956c13ca21b0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 3,
-      "name": "test_any_other_spelling_is_not_a_unit_number",
+      "name": "test_any_other_spelling_is_not_a_unit_number: An id is a kind's letter, then the number, as in D003",
       "fingerprint": "4351-ed3d45db73a37401"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 6,
+      "name": "test_a_unit_named_in_free_text_and_not_in_a_link_is_removed: A reference is a wikilink, [[D003]] inside the record and [[auth:D003]] from another",
+      "fingerprint": "2d9a-ef1c65ab3e59ae55"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 7,
+      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: It is the name of the unit's file",
+      "fingerprint": "de81-0172a6666f3b1764"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 28,
+      "name": "test_a_unit_file_that_does_not_fit_the_model_is_returned_as_damaged_by_validate_alone: It is the name of the unit's file",
+      "fingerprint": "af34-45c0a71feedc848f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 26,
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: A reference is a wikilink, [[D003]] inside the record and [[auth:D003]] from another",
+      "fingerprint": "af34-0bab8ddcf948cc97"
     }
   ],
   "references": {

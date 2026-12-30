@@ -3,17 +3,41 @@
   "wording": "c4a2129b61bfc632",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 1,
+      "name": "create takes the kind: Such a unit is removed and created again",
+      "fingerprint": "718f-718ff92a3e59b7a0"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 1,
+      "name": "NewUnit: no field for one: unit revise cannot change a unit's kind",
+      "fingerprint": "1c65-1c65a1d154247086"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 1,
+      "name": "remove: Such a unit is removed and created again",
+      "fingerprint": "213e-213e00812fc45e3c"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/revise.py",
-      "lines": 3,
-      "name": "revise: the id is the number named",
-      "fingerprint": "8d7e-c041b75a00dd8b27"
+      "lines": 1,
+      "name": "REVISE: no flag for a kind: unit revise cannot change a unit's kind",
+      "fingerprint": "1cd7-1cd7c70f5e6ccc15"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 2,
+      "name": "revise: the id is the number named: unit revise cannot change a unit's kind",
+      "fingerprint": "64db-8f9266c68d364ee4"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 18,
-      "name": "test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again",
+      "name": "test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again: unit revise cannot change a unit's kind; test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again: Such a unit is removed and created again",
       "fingerprint": "1944-776f1c24b410b384"
     }
   ],
