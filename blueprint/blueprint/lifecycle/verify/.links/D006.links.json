@@ -6,13 +6,7 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "Sync starts verify for the units it linked that were verified before",
-      "fingerprint": "d926-d9261439fc1cf2c7"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/sync.md",
-      "lines": 1,
-      "name": "Sync starts verify for the units it linked that were verified before",
-      "fingerprint": "ef36-ef36a607b01cf98e"
+      "fingerprint": "47f1-47f1a4832bd0b019"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",

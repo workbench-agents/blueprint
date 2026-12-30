@@ -149,9 +149,12 @@ def test_a_linked_unit_that_is_not_stale_is_linked_anew_only_when_the_agent_is_s
     assert (unit["action"], unit["impact"]) == (action, {"level": "low", "because": []})
 
 
-def test_a_linked_constraint_waits_for_the_user_and_one_never_linked_does_not(linked, cli):
+def test_a_constraint_waits_for_the_user_only_when_it_is_stale(linked, cli):
     assert cli("unit", "create", "auth", "--kind", "C", stdin=UNIT | {"title": "Only here"})[0] == 0
     assert judge(cli, judged("auth:C001"))["units"][0]["action"] == "linked"
+    [unit] = judge(cli, judged("auth:C001"))["units"]
+    assert (unit["action"], unit["impact"]["because"]) == ("linked", ["constraint"])
+    make_stale(linked)
     [unit] = judge(cli, judged("auth:C001"))["units"]
     assert (unit["action"], unit["impact"]["because"]) == ("ask", ["constraint"])
 
@@ -166,20 +169,61 @@ def moved(linked, cli) -> Path:
 
 
 THERE = {"claim": "login checks", "mark": "holds", "anchors": [ANCHOR | {"file": "src/signin.py"}], "proofs": [PROOF]}
+OTHER_LINES = {"file": "src/signin.py", "start": 8, "end": 9}
 
 
 @pytest.mark.parametrize(
-    ("claim", "confidence", "action"),
+    ("claim", "gained", "lost"),
     [
-        (THERE, "high", "linked"),
-        (THERE, "medium", "ask"),
-        # Other lines than the ones that moved, or no proof where there was one: another link, not the same one moved.
-        (THERE | {"anchors": [{"file": "src/signin.py", "start": 8, "end": 9}]}, "high", "ask"),
-        (THERE | {"proofs": []}, "high", "ask"),
+        (THERE, [], []),
+        (THERE | {"anchors": [OTHER_LINES]}, [("anchor", "src/signin.py")], [("anchor", "src/signin.py")]),
+        (THERE | {"proofs": []}, [], [("proof", "tests/test_login.py")]),
     ],
 )
-def test_a_unit_is_linked_where_its_code_moved_whatever_depends_on_it(moved, cli, claim, confidence, action):
-    assert judge(cli, judged("auth:D001", claim, confidence=confidence))["units"][0]["action"] == action
+def test_a_unit_that_is_not_stale_is_linked_whatever_depends_on_it_and_what_its_link_gains_and_loses_is_told(
+    moved, cli, claim, gained, lost
+):
+    [unit] = judge(cli, judged("auth:D001", claim))["units"]
+    assert (unit["action"], unit["impact"]["because"]) == ("linked", ["cited"])
+    assert [(place["kind"], place["file"]) for place in unit["gained"]] == gained
+    assert [(place["kind"], place["file"]) for place in unit["lost"]] == lost
+
+
+def test_a_unit_that_is_not_stale_waits_for_the_user_when_the_agent_is_not_sure(moved, cli):
+    [unit] = judge(cli, judged("auth:D001", THERE, confidence="medium"))["units"]
+    assert (unit["action"], unit["written"]) == ("ask", False)
+    assert (unit["gained"], unit["lost"]) == ([], [])
+
+
+def test_edited_lines_are_a_place_gained_and_one_lost(linked, cli):
+    make_stale(linked)
+    [unit] = judge(cli, judged("auth:D001"))["units"]
+    kept = json.loads(git(linked, "show", f"HEAD:{links_file(linked, 'D001').relative_to(linked)}"))["anchors"][0]
+    place = {"kind": "anchor", "file": "src/login.py", "lines": 2}
+    assert unit["gained"] == [place | {"name": "login checks"}]
+    assert unit["lost"] == [place | {"name": kept.get("name")}]
+
+
+def test_of_two_places_with_the_same_text_the_one_left_out_is_told(linked, cli):
+    (linked / "src/copy.py").write_text((linked / "src/login.py").read_text())
+    commit(linked, "copy login")
+    both = {"claim": "x", "mark": "holds", "anchors": [ANCHOR | {"file": "src/copy.py"}, ANCHOR], "proofs": [PROOF]}
+    [unit] = judge(cli, judged("auth:D001", both))["units"]
+    assert [place["file"] for place in unit["gained"]] == ["src/copy.py"]
+    [unit] = judge(cli, judged("auth:D001"))["units"]
+    assert [place["file"] for place in unit["lost"]] == ["src/copy.py"]
+
+
+def test_a_proof_a_link_gains_is_told(linked, cli):
+    without = {"claim": "x", "mark": "holds", "anchors": [ANCHOR]}
+    judge(cli, judged("auth:D001", without))
+    [unit] = judge(cli, judged("auth:D001"))["units"]
+    assert [(place["kind"], place["file"]) for place in unit["gained"]] == [("proof", "tests/test_login.py")]
+
+
+def test_a_unit_never_linked_gains_and_loses_nothing(linked, cli):
+    [unit] = judge(cli, judged())["units"]
+    assert not {"gained", "lost"} & set(unit)
 
 
 def test_nothing_is_judged_while_any_file_of_the_tree_is_damaged(linked, cli):

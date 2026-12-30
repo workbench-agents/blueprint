@@ -16,9 +16,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 14,
+      "lines": 12,
       "name": "only a unit in step is linked",
-      "fingerprint": "1865-a84240810dc900a6"
+      "fingerprint": "e3ea-781986c5a6209871"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",

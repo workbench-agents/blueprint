@@ -1,7 +1,13 @@
 {
   "state": "implemented",
-  "wording": "2f5b681f84342a60",
+  "wording": "15782db498130fd6",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 2,
+      "name": "from whether the unit was ever linked",
+      "fingerprint": "abfd-512bfc120356b804"
+    },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 9,
@@ -10,15 +16,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 14,
+      "lines": 12,
       "name": "read from the confidence, the impact and whether the unit was ever linked",
-      "fingerprint": "1865-a84240810dc900a6"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 9,
-      "name": "the rule of sync:D006 for code that only moved",
-      "fingerprint": "a1b9-4b593a7b69b88509"
+      "fingerprint": "e3ea-781986c5a6209871"
     }
   ],
   "proofs": [
@@ -36,9 +36,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 5,
+      "lines": 8,
+      "name": "from whether the unit is stale",
+      "fingerprint": "8ee9-d4bd1ec1000ca51b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 15,
+      "name": "from whether the unit is stale",
+      "fingerprint": "af34-35e7402781a746e7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 6,
       "name": "from whether the unit was ever linked",
-      "fingerprint": "3b19-7f92f2c1ce1c3aa5"
+      "fingerprint": "e24d-623d76d8f8e04606"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
@@ -48,6 +60,6 @@
     }
   ],
   "references": {
-    "sync:D006": "18230c6d0eaae7c7"
+    "sync:D006": "e76b677ff12af6e7"
   }
 }
