@@ -60,6 +60,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 10,
+      "name": "test_a_fault_in_a_nested_records_folder_is_reported_on_that_record_alone: a folder without record.json is a structure issue",
+      "fingerprint": "ed80-4c8326c24e6e62bf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 6,
       "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record: the walk looks inside a folder without record.json",
       "fingerprint": "d583-9c4e56bf1d429733"
@@ -89,11 +95,5 @@
       "fingerprint": "638c-1b9ed9263d10af76"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "A folder without record.json in any other record's folder is a structure issue",
-      "note": "structure.py:112 loops over every record's folder. When it goes through only the first, or through tree.tops(root) as line 121 does, a stray folder in a nested record is not reported and every test stays green: in each test of a stray folder the record that holds it is the top one, and the nested records of tree/test_store.py hold none. A test with a folder without record.json in a record beneath a system, seen in record validate with no name, would prove it."
-    }
-  ]
+  "references": {}
 }

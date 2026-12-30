@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "13f5364029161618",
+  "wording": "0debf857e47d267d",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
@@ -11,14 +11,8 @@
     {
       "file": "plugin/cli/blueprint/record/structure.py",
       "lines": 8,
-      "name": "beside_top: one beside the top record has no file, and its problem names the path",
+      "name": "beside_top: one for a fault outside every record's folder has no file, and its problem names the path",
       "fingerprint": "617d-c58f870a872439d6"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/structure.py",
-      "lines": 8,
-      "name": "duplicate: one for a duplicate name has no file, and its problem names the path",
-      "fingerprint": "e9bf-cc82e4e48bcc2f7c"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
@@ -41,7 +35,7 @@
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 3,
-      "name": "Issue.stored: one beside the top record has no file, and its problem names the path",
+      "name": "Issue.stored: one for a fault outside every record's folder has no file, and its problem names the path",
       "fingerprint": "f7a8-ff600d409dff4779"
     }
   ],
@@ -55,7 +49,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 6,
-      "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record: one beside the top record has no file, and its problem names the path",
+      "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record: one for a fault outside every record's folder has no file, and its problem names the path",
       "fingerprint": "d583-9c4e56bf1d429733"
     },
     {
@@ -73,7 +67,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 8,
-      "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record: one beside the top record has no file, and its problem names the path",
+      "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record: one for a fault outside every record's folder has no file, and its problem names the path",
       "fingerprint": "d6c9-f3b615ac31e17b28"
     },
     {
@@ -85,11 +79,5 @@
   ],
   "references": {
     "record-validate:D013": "dea4b7a578fecaa4"
-  },
-  "unproven": [
-    {
-      "claim": "An issue for a duplicate name has no `file`, and its problem names the paths",
-      "note": "structure.py:94 given file=RECORD_FILE, or :96 naming folder.name instead of the path, leaves every test green. No command returns this issue in full: `record validate <name>` refuses a duplicate name as `conflict`, and with no name only counts by kind are given (record/test_structure.py:121, tree/test_store.py:70). A test has to call structure_issues itself, or the claim goes from the unit."
-    }
-  ]
+  }
 }

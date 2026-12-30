@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "861c0c8a0b610fa8",
   "anchors": [
     {
@@ -36,8 +36,14 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 6,
+      "name": "test_every_unit_of_a_longer_circle_is_reported: of is at fault when it leads back to the unit through other units",
+      "fingerprint": "6d13-4dc43fbda5e8c726"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 16,
-      "name": "test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it names no unit of the record; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it names the unit itself; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it leads back to the unit through other units; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: all three are of the kind reference",
+      "name": "test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it leads back to the unit through other units; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it names the unit itself; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it names no unit of the record; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: all three are of the kind reference",
       "fingerprint": "c27f-203bcff3e97b8e4f"
     },
     {

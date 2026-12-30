@@ -42,6 +42,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 10,
+      "name": "test_a_fault_in_a_nested_records_folder_is_reported_on_that_record_alone: a structure issue is on the record whose folder holds the fault",
+      "fingerprint": "ed80-4c8326c24e6e62bf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 6,
       "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record: a fault outside every record's folder is on the top record",
       "fingerprint": "d583-9c4e56bf1d429733"
@@ -49,7 +55,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 9,
-      "name": "test_a_folder_without_a_record_file_is_a_structure_issue_and_what_it_holds_is_not: a structure issue is on the record whose folder holds the fault; test_a_folder_without_a_record_file_is_a_structure_issue_and_what_it_holds_is_not: only what a folder holds directly is checked",
+      "name": "test_a_folder_without_a_record_file_is_a_structure_issue_and_what_it_holds_is_not: only what a folder holds directly is checked; test_a_folder_without_a_record_file_is_a_structure_issue_and_what_it_holds_is_not: a structure issue is on the record whose folder holds the fault",
       "fingerprint": "e09d-b5319eae2e94c355"
     },
     {
@@ -83,11 +89,5 @@
       "fingerprint": "638c-1b9ed9263d10af76"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "A structure fault in the folder of a record beneath the top one is reported on that record, not on the top",
-      "note": "No test asserts on a structure fault inside a record beneath the top one. structure.py:112 looping over folders[:1] or tree.tops(root), or :114 and :119 writing to issues[folders[0]], leaves every test green: P1 has one record and P2's fault is the top's own. tree/test_store.py:122 puts a stray link in the nested auth, but asserts only `checked`."
-    }
-  ]
+  "references": {}
 }

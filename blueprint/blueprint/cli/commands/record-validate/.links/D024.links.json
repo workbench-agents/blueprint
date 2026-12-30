@@ -75,15 +75,15 @@
       "lines": 16,
       "name": "test_the_links_file_of_a_systems_unit_is_checked_as_any_other: one that does not fit its model is a links issue",
       "fingerprint": "0dd8-3501b571090961bb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 4,
+      "name": "test_what_a_merge_leaves_beside_a_links_file_is_an_issue: any other file in .links but a dot-file is a links issue",
+      "fingerprint": "7c49-3108cbc0e90465b2"
     }
   ],
   "references": {
     "links:D013": "1118762ee993f4c3"
-  },
-  "unproven": [
-    {
-      "claim": "Any other file in .links whose name holds that of a links file, as D001.links.json.bak, is a links issue",
-      "note": "validation.py:208 with LINKS_FILE.match or .search in place of .fullmatch no longer reports D001.links.json.bak or old-D001.links.json, and every test stays green: P4's only stray is notes.txt, and no other test puts a stray file in .links and validates."
-    }
-  ]
+  }
 }

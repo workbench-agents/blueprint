@@ -23,6 +23,12 @@
       "fingerprint": "d8e6-9eb89aeb4905eed0"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 4,
+      "name": "test_every_unit_with_a_faulty_link_to_another_record_is_reported: a fault in a reference between records is reported on the record that holds the reference",
+      "fingerprint": "65aa-aa6801b69ba93b09"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 7,
       "name": "test_a_link_to_a_short_name_two_records_share_is_refused: a fault in a reference between records is reported on the record that holds the reference",
@@ -35,11 +41,5 @@
       "fingerprint": "af34-0bab8ddcf948cc97"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Such a fault is reported for each unit of the record that holds one",
-      "note": "validation.py:93-109 goes through all units. When it keeps one unit's issue only (found = [Issue(...)] in place of append, or return found inside the if), the fault of another unit is lost and every test stays green: P1 and test_every_fault_the_write_refuses_is_a_reference_issue (record/test_validation.py) each have one unit with a faulty link. A test with two units of a record that each hold a link to a missing record or unit would prove it."
-    }
-  ]
+  "references": {}
 }
