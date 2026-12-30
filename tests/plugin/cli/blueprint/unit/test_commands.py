@@ -603,6 +603,33 @@ def test_remove_refuses_a_unit_named_elsewhere(three, repo, cli, where):
     assert ("blueprint unit link" in reply["hint"]) == where.startswith(".links")
 
 
+def test_a_unit_only_mentioned_in_the_texts_of_a_links_file_is_removed(three, repo, cli):
+    held = json.loads(json.dumps(LINKED_LINKS))
+    held["anchors"][0]["name"] = "as auth:R001, but shorter"
+    held["unproven"] = [{"claim": "not as auth:R001", "note": "auth:R001 has the test"}]
+    write_links(repo, "D001", json.dumps(held))
+    commit_all(repo)
+    code, reply = cli("unit", "remove", "auth", "--unit", "R001")
+    assert code == 0, reply
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "{auth:R001",
+        '{"references": ["auth:R001"]}',
+        '{"reference": {"auth:R001": ""}}',
+        '{"references": {"auth:R001 ": ""}}',
+    ],
+)
+def test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal(three, repo, cli, damage):
+    write_links(repo, "D001", damage)
+    commit_all(repo)
+    code, reply = cli("unit", "remove", "auth", "--unit", "R001")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "auth/.links/D001.links.json names auth:R001" in reply["message"]
+
+
 def test_a_reference_from_a_unit_removed_with_it_does_not_count(three, repo, cli):
     path = three / "D002.json"
     path.write_text(json.dumps(json.loads(path.read_text()) | {"statement": "Unlike [[R001]]."}))
