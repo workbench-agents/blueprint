@@ -1,7 +1,7 @@
 {
   "id": "D002",
-  "title": "Sync judges stale and planned units, and writes through the CLI",
-  "statement": "Finding what changed is the CLI's stale check ([[links:D020]]). Sync judges the units it reports stale, moved or planned, and every change it makes to a unit or a links file goes through the CLI, which also gives the verdict and the impact ([[sync-judge:D001]]).",
+  "title": "Sync judges stale, planned and named units, and writes through the CLI",
+  "statement": "Finding what changed is the CLI's stale check ([[links:D020]]). Sync judges the units it reports stale, moved or planned, or any the user names, and every change it makes to a unit or a links file goes through the CLI, which also gives the verdict and the impact ([[sync-judge:D001]]).",
   "why": "What moved can be computed the same way on every machine; what it means takes judgement, which is the lifecycle's, and keeping the books is the CLI's ([[lifecycle:D002]]).",
   "topic": "scope"
 }

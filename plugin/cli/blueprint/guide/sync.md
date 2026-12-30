@@ -7,9 +7,10 @@ You judge; the `blueprint` command does the rest. It holds the form of a judgeme
 ## 1. Get the form, the units and what changed
 
 1. `blueprint sync schema` returns the form of a judgement and what each word in it means. Judge with those words.
-2. `blueprint links check` lists the `stale` units, with their reasons and their baseline; the `moved` ones, whose code went to another file; and the `planned` ones, never linked. A place that changed has in `was` the lines it had at the baseline: read them there, and never link them as they are. Take the ones the user named; else the stale and the moved ones. Note now which of them are `verified`, as part 3 needs it and linking overwrites it: `links check` gives the state of a stale unit, `record show --links` that of a moved one. Past about eight, work in batches, a record at a time.
+2. `blueprint links check` lists the `stale` units, with their reasons and their baseline; the `moved` ones, whose code went to another file; and the `planned` ones, never linked. A place that changed has in `was` the lines it had at the baseline: read them there, and never link them as they are. Take the ones the user named; else the stale and the moved ones. Note now which of them are `verified`, as part 3 needs it and linking overwrites it: `links check` gives the state of a stale unit, `record show --links` that of any other. Past about eight, work in batches, a record at a time.
 3. For each unit, read its text and its link: `blueprint record show <record> --unit D003 --unit D004 --links`. Read any contract, `CLAUDE.md` or doc that says the same thing: it is the quickest way to tell what was meant.
 
+- **A linked unit that is neither stale nor moved**, named by the user or by a later part: judge it as a planned one. Its link may be older than these instructions, so don't trust it.
 - **A planned unit:** go to the code. When you doubt what was meant, read the commits that wrote the unit, from `git log -- <the unit's file>`.
 - **A stale or a moved unit:** when a unit it cites was reworded, read that one as it is now. For its code, read the whole change since its baseline, not only the lines under its anchors, as what breaks a unit is often beside them. Start with the files its link names, then `git log --stat <baseline>..` for the rest. In a large change, save `git diff -M -C --color=always --color-moved=zebra --color-moved-ws=ignore-all-space <baseline>` to a file: it colours lines that only moved apart from lines that are new. Read every new line that bears on the unit. When one change made many units stale, read it once for all of them. For a moved one, see also what its old place holds now.
 
@@ -20,6 +21,7 @@ Do this for a stale unit as for a planned one. Never just move the old ranges: t
 1. Split the title and the statement into claims: each thing that can be true or false by itself. "Only", "never", "every", "without" and a list that reads as complete are claims too. The why is not a claim.
 2. For each claim, find the code that carries it out, and read it. Follow what happens, not a keyword, from the command the user runs to the end. For a "never" or an "only", look for the code that would break it, in callers and in what is called.
 3. For each claim, find the test that would fail if it stopped being true, and name to yourself the break it would catch. A test that only looks for a word in a file, or replaces the very code with a stand-in, proves nothing. A claim with no such test has no proof: send none.
+   One test seldom proves a claim. Go through the code that carries it: each condition, each value it names, each case. For each, think of the plain break that leaves it out or turns it round, and search the tests for one that catches it, by the command, the function or the message they would name. Look in the tests of every module the claim's code is in, not only beside the first test you found. Send each test that catches a break the others miss, and no second one for the same break.
 4. When a claim differs, look for what says that it was meant. Silence says nothing. When two sources disagree, say so to the user.
 
 **When the code is text**, such as a skill, a prompt or a rule that ships: what an agent does holds only when some text tells it so. The anchor is the whole line or lines that say the claim, or, for a claim about the order of a text and no other, its headings; one line may carry several units. Tests rarely prove such text, so do not hunt for proofs.
@@ -34,7 +36,7 @@ New wording says what was decided, never how the code does it, and changes as li
 
 ## 3. Send the judgement
 
-Write the JSON to a temporary file, one or more units in it, and run `blueprint sync judge --from /full/path/judgement.json`. The reply gives each unit its verdict, its impact and what happens next. Units in step are linked, unless the reply says that the user is asked first.
+Write the JSON to a temporary file, one or more units in it, and run `blueprint sync judge --from /full/path/judgement.json`. The reply gives each unit its verdict, its impact and what happens next. Units in step are linked, unless the reply says that the user is asked first. For a unit that had a link, `gained` and `lost` name the places the new one adds and leaves out: look at each lost one again, and put it back when it still carries or proves a claim. Lines that were edited are in both, and need nothing.
 
 Did what you read break a unit you were not asked about, or settle something that no unit records, such as a new rule? Name it to the user with its lines, and write no unit for it: only the user knows why it was decided.
 
@@ -52,7 +54,7 @@ Imports, signatures and closing brackets need only a glance. Read each other str
 
 ## 5. Report
 
-1. **What the user has to decide**, one item each, in the order of the reply's `to_decide`: a conflict, with what the unit says, what the code does and where, and both ways out; a unit to revise, with its new wording, and any rule or doc that still says the old thing; a unit not built, with what is missing; a unit in step that waits for their word, and why; then the units you propose, ready to be written.
+1. **What the user has to decide**, one item each, in the order of the reply's `to_decide`: a conflict, with what the unit says, what the code does and where, and both ways out; a unit to revise, with its new wording, and any rule or doc that still says the old thing; a unit not built, with what is missing; a unit in step that waits for their word, why, and what its link gains and loses; then the units you propose, ready to be written. A linked unit that was neither stale nor moved is listed nowhere once this report is gone: say so when it is untrue, and offer to file an issue for it.
 2. **The table** of the reply. In a pull request, put it in the description.
 3. **The claims with no proof**, from the verifier's report for the units it judged and from the reply for the others, and any old link that was wrong. Say how many units you linked no verifier has judged. Say whether you ran the proofs. Run them only in an environment that is already set up. Never break code to test a proof, unless in a copy with a throwaway home folder.
 4. **How many stretches of uncovered code held no decision.**

@@ -1,6 +1,6 @@
 from blueprint.links import batch, linking
 from blueprint.links.impact import HighImpact, level
-from blueprint.links.model import LinksFile, NewLinks
+from blueprint.links.model import LinksFile, NewLinks, Place
 from blueprint.links.report import Report
 from blueprint.record.loaded import Loaded
 from blueprint.shared import repo
@@ -42,20 +42,41 @@ def schema(args: list[str]) -> dict[str, object]:
     }
 
 
-def only_moved(unit: str, found: Report, new: LinksFile) -> bool:
-    # Whether the unit's code went to another file and the places sent hold all of what was linked, as it was.
-    if unit not in found.moved:
+def beyond(places: list[Place], others: list[Place]) -> list[Place]:
+    # The places others does not hold. The same text in another file is the same place, moved; two copies are two.
+    left = list(others)
+
+    def held(place: Place, *, in_its_file: bool) -> bool:
+        for other in left:
+            if other.fingerprint == place.fingerprint and (other.file == place.file or not in_its_file):
+                left.remove(other)
+                return True
         return False
-    kept = found.linked[unit]
-    return all(
-        {place.fingerprint for place in was} <= {place.fingerprint for place in now}
-        for was, now in ((kept.anchors, new.anchors), (kept.proofs, new.proofs))
-    )
+
+    elsewhere = [place for place in places if not held(place, in_its_file=True)]
+    return [place for place in elsewhere if not held(place, in_its_file=False)]
+
+
+def changed_places(unit: str, found: Report, new: LinksFile) -> dict[str, object]:
+    # The places a linked unit gains and loses with the link sent, those of an unchanged unit under their file now.
+    kept = found.intact[unit].links if unit in found.intact else found.linked[unit]
+
+    def told(one: LinksFile, other: LinksFile) -> list[dict[str, object]]:
+        return [
+            {"kind": kind, "file": place.file, "lines": place.lines, "name": place.name}
+            for kind, places in (
+                ("anchor", beyond(one.anchors, other.anchors)),
+                ("proof", beyond(one.proofs, other.proofs)),
+            )
+            for place in places
+        ]
+
+    return {"gained": told(new, kept), "lost": told(kept, new)}
 
 
 def action_of(judged: Judgement, found: Report, new: LinksFile | None, approved: bool) -> Action:
     # A unit in step that was never linked is linked when the agent could tell at all; one with a link that a wrong one
-    # would replace, only when it is sure and little depends on the unit, or its code only moved (sync:D006). new is
+    # would replace, only when it is sure and nothing changed since, or little depends on the unit (sync:D006). new is
     # what a unit in step would be linked to.
     if new is None:
         return Action.RAISE
@@ -64,7 +85,7 @@ def action_of(judged: Judgement, found: Report, new: LinksFile | None, approved:
     if found.never_linked(judged.unit):
         sure = judged.confidence is not Confidence.LOW
     else:
-        little = not found.impact_of(judged.unit) or only_moved(judged.unit, found, new)
+        little = judged.unit not in found.stale or not found.impact_of(judged.unit)
         sure = judged.confidence is Confidence.HIGH and little
     return Action.LINKED if sure else Action.ASK
 
@@ -98,7 +119,7 @@ def prepared(records: dict[str, Loaded], judged: list[Judgement]) -> dict[str, L
     return found
 
 
-def shown(judged: Judgement, action: Action, found: Report, written: bool) -> dict[str, object]:
+def shown(judged: Judgement, action: Action, found: Report, new: LinksFile | None, written: bool) -> dict[str, object]:
     held = [claim for claim in judged.claims if claim.mark is Mark.HOLDS]
     fields: dict[str, object] = {
         "unit": judged.unit,
@@ -110,6 +131,8 @@ def shown(judged: Judgement, action: Action, found: Report, written: bool) -> di
         "not_proven": [claim.claim for claim in held if not claim.proofs],
         "not_anchored": [claim.claim for claim in held if not claim.anchors],
     }
+    if new is not None and judged.unit in found.linked:
+        fields |= changed_places(judged.unit, found, new)
     unmet = [
         {"claim": claim.claim, "mark": claim.mark.value} | ({"meant": claim.meant} if claim.meant else {})
         for claim in judged.claims
@@ -155,7 +178,9 @@ def judge(args: list[str]) -> dict[str, object]:
         # Before the write, as what a unit's impact was is told, and a unit just linked was never linked until now.
         lines = report_table(judged, actions, found)
         written = batch.write(found, {name: new for name, new in ready.items() if actions[name] is Action.LINKED})
-        units = [shown(one, actions[one.unit], found, written.get(one.unit, False)) for one in judged]
+        units = [
+            shown(one, actions[one.unit], found, ready.get(one.unit), written.get(one.unit, False)) for one in judged
+        ]
     return {"units": units, "to_decide": to_decide(judged, actions), "table": lines}
 
 
