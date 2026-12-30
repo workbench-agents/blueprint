@@ -39,6 +39,18 @@
       "fingerprint": "ed97-ee1217131ed5d674"
     },
     {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 8,
+      "name": "cited: it refuses, as not_allowed_now, while a unit of another record links to one of its units",
+      "fingerprint": "14ef-4f0f0f8bdfdac6a1"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 11,
+      "name": "in_file: it refuses, as not_allowed_now, while a unit of another record links to one of its units",
+      "fingerprint": "fd3c-57eea2964de021dd"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/references.py",
       "lines": 8,
       "name": "referenced: it refuses while a links file names one in its references",
@@ -46,35 +58,71 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/references.py",
-      "lines": 1,
-      "name": "references_to: it names each file",
-      "fingerprint": "1f30-1f301222e2fa681f"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/references.py",
-      "lines": 25,
-      "name": "references_to: it refuses, as not_allowed_now, while a unit of another record links to one of its units; references_to: it refuses while a links file names one in its references",
-      "fingerprint": "464a-8deef43e07263875"
+      "lines": 19,
+      "name": "references_to: it names each file; references_to: it refuses, as not_allowed_now, while a unit of another record links to one of its units; references_to: it refuses while a links file names one in its references",
+      "fingerprint": "9731-8f0acdf0813a3300"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "test_of_several_cited_units_only_the_reworded_one_is_named: it refuses, as not_allowed_now, while a unit of another record links to one of its units",
+      "fingerprint": "d6d5-3edc56c7224be585"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 5,
+      "name": "test_a_record_whose_own_units_cite_each_other_is_removed: it refuses, as not_allowed_now, while a unit of another record links to one of its units",
+      "fingerprint": "c776-0b8735be3a2ce3c7"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 11,
-      "name": "test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again: it names each file; test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again: for a links file the hint says to link that unit again once it no longer cites them",
+      "name": "test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again: for a links file the hint says to link that unit again once it no longer cites them; test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again: it names each file",
       "fingerprint": "f304-8b692cebb5fdf101"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 6,
+      "name": "test_a_unit_file_a_merge_left_in_conflict_still_stops_the_removal_of_what_it_cites: it refuses, as not_allowed_now, while a unit of another record links to one of its units",
+      "fingerprint": "ea61-067ca723bc94eb74"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 15,
+      "name": "test_every_unit_and_links_file_of_every_other_record_is_searched_for_references: for a links file the hint says to link that unit again once it no longer cites them; test_every_unit_and_links_file_of_every_other_record_is_searched_for_references: it refuses, as not_allowed_now, while a unit of another record links to one of its units; test_every_unit_and_links_file_of_every_other_record_is_searched_for_references: it refuses while a links file names one in its references",
+      "fingerprint": "d20d-ad3de3c468dafe87"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 18,
-      "name": "test_remove_refuses_a_record_another_record_refers_to: it refuses, as not_allowed_now, while a unit of another record links to one of its units; test_remove_refuses_a_record_another_record_refers_to: it refuses while a links file names one in its references; test_remove_refuses_a_record_another_record_refers_to: for a links file the hint says to link that unit again once it no longer cites them",
+      "name": "test_remove_refuses_a_record_another_record_refers_to: for a links file the hint says to link that unit again once it no longer cites them; test_remove_refuses_a_record_another_record_refers_to: it refuses, as not_allowed_now, while a unit of another record links to one of its units; test_remove_refuses_a_record_another_record_refers_to: it refuses while a links file names one in its references",
       "fingerprint": "cf97-d2d6972ce8028e4c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: it refuses, as not_allowed_now, while a unit of another record links to one of its units",
+      "fingerprint": "5b11-50382924d3aeface"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_what_a_damaged_unit_of_another_record_cites_still_counts: it refuses, as not_allowed_now, while a unit of another record links to one of its units",
+      "fingerprint": "a9eb-5b17f12abe4f9414"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 14,
       "name": "test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal: it refuses while a links file names one in its references",
       "fingerprint": "af34-166490aa24a43d00"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 21,
+      "name": "test_a_links_folder_that_cannot_be_read_stops_a_removal: it refuses while a links file names one in its references",
+      "fingerprint": "e9a3-c46b98b967c475e5"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

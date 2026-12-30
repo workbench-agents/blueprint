@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "29383577020153bd",
   "anchors": [
     {
@@ -71,10 +71,22 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 10,
+      "name": "test_a_relative_cache_home_is_ignored: Keeps the files it got an answer for and the units it showed, in the user's cache",
+      "fingerprint": "5540-24e5500bc430767d"
+    },
+    {
       "file": "tests/plugin/hooks/test_hooks.py",
       "lines": 17,
       "name": "test_the_linked_units_are_registered_for_a_file_touched_and_a_context_emptied: A compaction or a clear empties the session's file; test_the_linked_units_are_registered_for_a_file_touched_and_a_context_emptied: A session start deletes files over a week old",
       "fingerprint": "af34-c15eba1d7376dd62"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 9,
+      "name": "test_a_file_is_not_taken_for_one_whose_name_starts_with_its_own: and skips those",
+      "fingerprint": "c26d-074651dcb65c4531"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
@@ -84,9 +96,21 @@
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 4,
+      "name": "test_a_file_whose_units_were_all_shown_brings_no_note: Keeps the files it got an answer for and the units it showed, in the user's cache; test_a_file_whose_units_were_all_shown_brings_no_note: and skips those",
+      "fingerprint": "f0b9-18c806b257f50579"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 8,
+      "name": "test_a_linked_file_with_special_characters_in_its_name_is_found: and skips those",
+      "fingerprint": "bbfc-5c66ab2fabd20dd0"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 9,
       "name": "test_a_session_start_drops_what_sessions_of_over_a_week_ago_were_shown: A session start deletes files over a week old",
-      "fingerprint": "4a3d-9c0a6430c14ed145"
+      "fingerprint": "4a3d-38592cacd62900ef"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
@@ -105,10 +129,16 @@
       "lines": 7,
       "name": "test_another_session_and_each_subagent_are_shown_it_again: in a file for each session and for each subagent",
       "fingerprint": "c291-0767de979540094b"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 4,
+      "name": "test_the_cache_follows_an_absolute_cache_home: Keeps the files it got an answer for and the units it showed, in the user's cache",
+      "fingerprint": "e8ae-04d39d0c52773720"
     }
   ],
   "references": {
     "cli:D007": "3d3d8377349dcc2b",
-    "plugin:D015": "cbe81cb8714c9fc8"
+    "plugin:D015": "dbb1df5f24b2065a"
   }
 }

@@ -1,11 +1,11 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "fa606e2b8d8fd96e",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 1,
-      "name": "folder beneath it: a component's record sits in the system's folder",
+      "name": "create: the folder: a component's record sits in the system's folder",
       "fingerprint": "3185-3185497952fe60fe"
     },
     {
@@ -13,6 +13,18 @@
       "lines": 9,
       "name": "under_folder: a component's record sits in the system's folder",
       "fingerprint": "99d1-e6b558b935f6624c"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 2,
+      "name": "a record that holds others and is no system: a component's record sits in the system's folder",
+      "fingerprint": "7f14-4a96b852895fb46f"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 1,
+      "name": "what a system holds: a decision that binds more than one component is in the system record, any other in the component's",
+      "fingerprint": "62be-62be20e43bc0f2e2"
     }
   ],
   "proofs": [
@@ -27,6 +39,18 @@
       "lines": 8,
       "name": "test_under_has_to_name_a_system: a component's record sits in the system's folder",
       "fingerprint": "8475-7adcf7a3fd155793"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 8,
+      "name": "test_a_record_that_holds_records_and_is_no_system_is_a_structure_issue: a component's record sits in the system's folder",
+      "fingerprint": "36dc-d863371e60eb79f0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 12,
+      "name": "test_each_type_topic_and_section_says_what_was_decided: a decision that binds more than one component is in the system record, any other in the component's",
+      "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
   "references": {}

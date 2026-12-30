@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "fdc3bbaff974f7e3",
   "anchors": [
     {
@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 6,
-      "name": "meant: meant when the commit message, a rule, a doc, another unit or a changed test says so; meant: silence and a comment in the code do not",
+      "name": "Claim.meant: meant when the commit message, a rule, a doc, another unit or a changed test says so; Claim.meant: silence and a comment in the code do not",
       "fingerprint": "7874-536fa1c050e58214"
     },
     {
@@ -25,7 +25,7 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 16,
-      "name": "this tells revise from conflict",
+      "name": "test_the_verdict_follows_from_the_marks_and_from_what_was_meant: this tells revise from conflict",
       "fingerprint": "af34-3e8979691b82a580"
     }
   ],

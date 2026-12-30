@@ -3,9 +3,33 @@
   "wording": "1b59ea1c35b7d19e",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "prepared: the name of an anchor or a proof says the claim it carries",
+      "fingerprint": "9d44-9d4443512eaafe2a"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 4,
+      "name": "Claim.claim: in a few words",
+      "fingerprint": "bfa7-8d3b2bcbba5819ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 7,
+      "name": "in a few words",
+      "fingerprint": "2104-5795880be9206ff7"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 9,
+      "name": "in a few words",
+      "fingerprint": "1595-572bb25b1f617840"
+    },
+    {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 16,
-      "name": "places: the name of each anchor or proof says the claim it carries",
+      "name": "places: the name of an anchor or a proof says the claim it carries",
       "fingerprint": "a9b1-ce5d98bf9bac161c"
     }
   ],
@@ -13,14 +37,26 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "the name of each anchor or proof says the claim it carries",
+      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: the name of an anchor or a proof says the claim it carries",
       "fingerprint": "d81e-8412752cbc89d918"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 20,
+      "name": "test_a_judgement_that_does_not_fit_itself_is_refused: in a few words",
+      "fingerprint": "af34-2d0115b5cabbeeb7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 5,
-      "name": "the name of each anchor or proof says the claim it carries",
+      "name": "test_a_place_is_named_after_every_claim_it_carries: the name of an anchor or a proof says the claim it carries",
       "fingerprint": "5512-af3a6fc2e44853ec"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 6,
+      "name": "test_each_name_of_a_place_that_is_too_long_is_told_beside_the_other_fields: in a few words",
+      "fingerprint": "6ddb-b2946c1f337f4356"
     }
   ],
   "references": {}

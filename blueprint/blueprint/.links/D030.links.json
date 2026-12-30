@@ -1,25 +1,37 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "bd7e09a3fe23543f",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 9,
+      "name": "under_folder: No depth is set for a tree of records",
+      "fingerprint": "99d1-e6b558b935f6624c"
+    },
+    {
       "file": "plugin/cli/blueprint/tree/store.py",
       "lines": 19,
-      "name": "records_under: no depth is set for a tree of records",
+      "name": "records_under: No depth is set for a tree of records",
       "fingerprint": "c295-a3bf8a745b08eede"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "the skill init: A shallow tree is preferred",
+      "fingerprint": "8d83-8d83f2034a9fa6bf"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
-      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: no depth is set for a tree of records",
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: No depth is set for a tree of records",
       "fingerprint": "e377-b39e58e8e84aa737"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "lines": 7,
-      "name": "test_a_system_counts_the_components_beneath_it_at_any_depth_and_none_of_its_systems_units: no depth is set for a tree of records",
+      "name": "test_a_system_counts_the_components_beneath_it_at_any_depth_and_none_of_its_systems_units: No depth is set for a tree of records",
       "fingerprint": "017a-b189d4b6e81bcddb"
     }
   ],

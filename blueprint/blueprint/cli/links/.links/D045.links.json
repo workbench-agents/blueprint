@@ -18,7 +18,7 @@
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 1,
       "name": "the links file keeps each unproven claim with what is missing, as unproven",
-      "fingerprint": "1a55-1a55eb95483acedd"
+      "fingerprint": "9123-912313283b86b118"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
@@ -43,7 +43,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 7,
-      "name": "test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: the links file keeps each unproven claim with what is missing, as unproven; test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: left out when there is none",
+      "name": "test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: left out when there is none; test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: the links file keeps each unproven claim with what is missing, as unproven",
       "fingerprint": "afa5-caa75a152e58ea70"
     },
     {

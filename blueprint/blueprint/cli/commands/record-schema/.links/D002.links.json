@@ -4,14 +4,20 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 10,
-      "name": "schema",
-      "fingerprint": "5099-a314c7ba80d5caf9"
+      "lines": 5,
+      "name": "schema: detail: without --type the reply has detail, naming the call with --type",
+      "fingerprint": "9f89-d250bf2ba0f5983a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 2,
+      "name": "schema: the types and the schema: types maps each type's name to an object that holds its description; schema: the types and the schema: a type named with --type also gets topics there, each with its description and its sections",
+      "fingerprint": "403d-c80b2c4861a4784b"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 11,
-      "name": "RecordType.detail",
+      "name": "RecordType.detail: types maps each type's name to an object that holds its description; RecordType.detail: a type named with --type also gets topics there, each with its description and its sections; RecordType.detail: a topic two named types share is described under each",
       "fingerprint": "d49a-2b1d4f639cd37d74"
     }
   ],
@@ -19,14 +25,38 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 6,
-      "name": "test_the_schema_lists_every_type_with_its_description_alone",
+      "name": "test_a_type_has_the_same_description_named_or_not: types maps each type's name to an object that holds its description",
+      "fingerprint": "006a-c320141de09f8e7b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 6,
+      "name": "test_the_schema_lists_every_type_with_its_description_alone: types maps each type's name to an object that holds its description; test_the_schema_lists_every_type_with_its_description_alone: without --type the reply has detail, naming the call with --type",
       "fingerprint": "2449-b23eb67b99289181"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 9,
-      "name": "test_type_adds_the_topics_and_sections_of_the_types_named_only",
+      "name": "test_type_adds_the_topics_and_sections_of_the_types_named_only: a type named with --type also gets topics there, each with its description and its sections; test_type_adds_the_topics_and_sections_of_the_types_named_only: without --type the reply has detail, naming the call with --type",
       "fingerprint": "4adb-03a6a39bff4c3207"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 6,
+      "name": "test_a_section_two_types_require_is_one_section_with_one_description: a topic two named types share is described under each",
+      "fingerprint": "c880-7569b83a493a4fea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 5,
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: a type named with --type also gets topics there, each with its description and its sections",
+      "fingerprint": "7f83-4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 12,
+      "name": "test_each_type_topic_and_section_says_what_was_decided: types maps each type's name to an object that holds its description; test_each_type_topic_and_section_says_what_was_decided: a type named with --type also gets topics there, each with its description and its sections",
+      "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
   "references": {}

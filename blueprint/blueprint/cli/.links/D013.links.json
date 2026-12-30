@@ -1,35 +1,35 @@
 {
-  "state": "implemented",
-  "wording": "8e017402a3b964c7",
+  "state": "verified",
+  "wording": "a9db39a68b32467e",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/model.py",
       "lines": 1,
-      "name": "NewRecord.name: The edges of a unit's title, statement and why and of a record's name are trimmed before counting, comparing and storing",
+      "name": "NewRecord.name: so are those of a record's name",
       "fingerprint": "1c91-1c919b7cd1a71def"
     },
     {
       "file": "plugin/cli/blueprint/record/model.py",
       "lines": 3,
-      "name": "RecordFile is a NewRecord: A file written by hand is read the same way",
+      "name": "RecordFile is a NewRecord: a file written by hand is read the same way",
       "fingerprint": "2de0-bb396c46b75e2dbd"
     },
     {
       "file": "plugin/cli/blueprint/shared/text.py",
       "lines": 1,
-      "name": "TRIMMED",
+      "name": "TRIMMED: the edges of a unit's title, statement and why are dropped before counting, comparing and storing; TRIMMED: so are those of a record's name",
       "fingerprint": "12c1-12c1c7872eee0c34"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 3,
-      "name": "Title, Statement, Why: The edges of a unit's title, statement and why and of a record's name are trimmed before counting, comparing and storing",
+      "name": "Title, Statement, Why: the edges of a unit's title, statement and why are dropped before counting, comparing and storing",
       "fingerprint": "7c6e-f7a1cbfd371dc89b"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 3,
-      "name": "UnitFile is a NewUnit: A file written by hand is read the same way",
+      "name": "UnitFile is a NewUnit: a file written by hand is read the same way",
       "fingerprint": "bb81-4cd962fbd034beb0"
     }
   ],
@@ -37,19 +37,19 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 5,
-      "name": "test_the_edges_of_a_record_name_are_trimmed: The edges of a unit's title, statement and why and of a record's name are trimmed before counting, comparing and storing",
+      "name": "test_the_edges_of_a_record_name_are_trimmed: so are those of a record's name",
       "fingerprint": "ea30-23be4bf6389a6f81"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
-      "name": "test_the_edges_of_a_text_are_trimmed_before_it_is_counted_compared_and_stored: The edges of a unit's title, statement and why and of a record's name are trimmed before counting, comparing and storing",
+      "name": "test_the_edges_of_a_text_are_trimmed_before_it_is_counted_compared_and_stored: the edges of a unit's title, statement and why are dropped before counting, comparing and storing",
       "fingerprint": "429b-e57c3ed5994efeb4"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_schema.py",
       "lines": 4,
-      "name": "test_the_schema_says_nothing_about_trimming: The schema does not mention it",
+      "name": "test_the_schema_says_nothing_about_trimming: the schema does not mention it",
       "fingerprint": "5cf5-bb8ab676c4d2c4fc"
     }
   ],

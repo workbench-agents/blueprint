@@ -100,6 +100,11 @@ def test_a_line_two_units_are_linked_to_counts_once(linked, cli):
     assert files(show(cli)["code"]) == {"src/login.py": (3, 5)}
 
 
+def test_each_place_in_a_file_covers_its_lines(linked, cli):
+    link(cli, anchors=[("src/login.py", 1, 1), ("src/login.py", 8, 9)])
+    assert files(show(cli)["code"]) == {"src/login.py": (5, 5)}
+
+
 def test_only_text_that_git_holds_counts(linked, cli):
     add(linked, "src/icon.png", b"\x89PNG\n\0\0\nx\n")
     add(linked, "src/__init__.py", "")
@@ -109,6 +114,15 @@ def test_only_text_that_git_holds_counts(linked, cli):
     add(linked, "src/deleted.py", "x = 1\n")
     (linked / "src" / "deleted.py").unlink()
     assert files(show(cli)["code"]) == {"src/login.py": (2, 5)}
+
+
+def test_the_files_of_every_entry_count(linked, cli):
+    add(linked, "lib/salt.py", "s = 1\n")
+    add(linked, "checks/salt.py", "c = 1\n")
+    name(linked, 'code = ["src", "lib"]\ntests = ["tests", "checks"]\n')
+    reply = show(cli)
+    assert files(reply["code"]) == {"src/login.py": (2, 5), "lib/salt.py": (0, 1)}
+    assert files(reply["tests"]) == {"tests/test_login.py": (2, 2), "checks/salt.py": (0, 1)}
 
 
 def test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out(linked, cli):
@@ -146,6 +160,13 @@ def test_a_stale_unit_covers_nothing(linked, cli):
     assert (reply["code"]["covered"], reply["tests"]["covered"]) == (0, 0)
 
 
+def test_a_file_only_a_stale_unit_is_linked_to_is_not_told(linked, cli):
+    name(linked, 'code = ["src"]\n')
+    assert show(cli)["outside"] == ["tests/test_login.py"]
+    edit(linked, "src/login.py", "return check(user)", "return user")
+    assert show(cli)["outside"] == []
+
+
 @pytest.mark.parametrize("text", [None, "", PIN])
 def test_a_repository_that_does_not_name_its_code_is_told_how(linked, cli, text):
     path = linked / ".workbench.toml"
@@ -173,6 +194,12 @@ def test_a_table_that_cannot_be_used_is_refused_with_its_field(linked, cli, tabl
     name(linked, table)
     reply = refused(cli, "environment")
     assert f"[blueprint.coverage] in {linked / '.workbench.toml'} cannot be used: {field}: " in reply["message"]
+
+
+@pytest.mark.parametrize("field", ["tests", "leave_out"])
+def test_an_empty_entry_among_the_tests_or_what_is_left_out_is_refused_with_its_field(linked, cli, field):
+    name(linked, f'code = ["src"]\n{field} = [""]\n')
+    assert f"cannot be used: {field}.0: " in refused(cli, "environment")["message"]
 
 
 def test_an_entry_that_matches_no_file_is_refused_and_named(linked, cli):
@@ -246,6 +273,14 @@ def test_lines_removed_or_moved_with_a_renamed_file_are_no_change(linked, cli):
     assert gaps(cli, "--since", start) == {}
 
 
+def test_every_line_added_to_a_renamed_file_is_a_change_and_none_beside_one_removed(linked, cli):
+    start = commit(linked, "start")
+    git(linked, "mv", "src/login.py", "src/signin.py")
+    edit(linked, "src/signin.py", "    return check(user)\n", "")
+    edit(linked, "src/signin.py", "    return True\n", "    return True\n\n\nx = 1\ny = 2\nz = 3\n")
+    assert gaps(cli, "--since", start) == {"src/signin.py": [(11, 13)]}
+
+
 def test_gaps_since_a_branch_leaves_out_what_the_branch_got_after_this_one_left_it(linked, cli):
     commit(linked, "start")
     main = git(linked, "rev-parse", "--abbrev-ref", "HEAD")
@@ -274,6 +309,12 @@ def test_what_git_is_set_to_print_changes_no_gap(linked, cli):
 def test_gaps_since_what_is_no_commit_is_refused(linked, cli, since):
     commit(linked, "start")
     code, reply = cli("coverage", "gaps", "--since", since)
+    assert (code, reply["error"]) == (1, "not_found")
+
+
+def test_gaps_since_a_commit_of_another_history_is_refused(linked, cli):
+    other = git(linked, "commit-tree", "HEAD^{tree}", "-m", "unrelated")
+    code, reply = cli("coverage", "gaps", "--since", other)
     assert (code, reply["error"]) == (1, "not_found")
 
 

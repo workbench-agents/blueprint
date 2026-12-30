@@ -1,18 +1,24 @@
 {
   "state": "implemented",
-  "wording": "83041929f5316df7",
+  "wording": "42071e7cbb8aef06",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/repo/commands.py",
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 3,
+      "name": "A pin file it cannot read is refused as environment",
+      "fingerprint": "d7bb-ed84fd7998418803"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 1,
-      "name": "setup: A pin file it cannot read is refused as environment, with the form it must have",
-      "fingerprint": "b77e-b77ea2103f40cf02"
+      "name": "refuse_bad_settings: A pin file it cannot read is refused as environment",
+      "fingerprint": "bf56-bf56f5bcd34bc6a8"
     },
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
-      "lines": 8,
+      "lines": 7,
       "name": "setup: A pin to another release is refused as conflict and nothing changes",
-      "fingerprint": "8c31-d71f6d26581e40b8"
+      "fingerprint": "8c31-65edd4fa453c2c15"
     },
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
@@ -22,12 +28,48 @@
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
-      "lines": 8,
-      "name": "read: the form: A pin file it cannot read is refused as environment, with the form it must have",
-      "fingerprint": "7de1-5d77963a957f9524"
+      "lines": 11,
+      "name": "read: not a pin: A pin file it cannot read is refused as environment",
+      "fingerprint": "9738-0152f016936f7d38"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 3,
+      "name": "read: the form: When only [blueprint] is wrong, the hint gives the form it must have",
+      "fingerprint": "6946-d22e6dd901818640"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 6,
+      "name": "section: not TOML: A pin file it cannot read is refused as environment",
+      "fingerprint": "e307-1c2574089bb6abc7"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 6,
+      "name": "text_of: not UTF-8: A pin file it cannot read is refused as environment",
+      "fingerprint": "3fbc-8a249992b19659be"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 13,
+      "name": "file_errors_refused: A pin file it cannot read is refused as environment",
+      "fingerprint": "561f-14e98ee98782bd65"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 20,
+      "name": "test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: A pin file it cannot read is refused as environment",
+      "fingerprint": "af34-d7553b14340b35b6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 8,
+      "name": "test_a_settings_file_that_cannot_be_read_is_named_and_not_a_crash: A pin file it cannot read is refused as environment",
+      "fingerprint": "61c1-54ebfad050b2cd65"
+    },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 11,
@@ -37,8 +79,14 @@
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 27,
-      "name": "test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named: A pin file it cannot read is refused as environment, with the form it must have",
+      "name": "test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named: A pin file it cannot read is refused as environment",
       "fingerprint": "af34-88d8037acdb4a2b6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "lines": 10,
+      "name": "test_the_hint_says_how_a_pin_is_moved_and_which_form_it_must_have: The hint says a move is a change to the version line in a PR of its own; test_the_hint_says_how_a_pin_is_moved_and_which_form_it_must_have: When only [blueprint] is wrong, the hint gives the form it must have",
+      "fingerprint": "af34-ae22354c3233ed88"
     }
   ],
   "references": {

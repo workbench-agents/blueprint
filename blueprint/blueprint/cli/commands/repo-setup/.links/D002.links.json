@@ -4,34 +4,106 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
-      "lines": 17,
-      "name": "setup",
-      "fingerprint": "d5c3-a2f76d84aec9b0ba"
+      "lines": 1,
+      "name": "SETUP: It takes no argument or flag",
+      "fingerprint": "fbb3-fbb3dbbc380f624f"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
+      "lines": 3,
+      "name": "setup: It adds a [blueprint] table with version at the end of .workbench.toml",
+      "fingerprint": "b8de-b4fb2adfdcd6be65"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
+      "lines": 1,
+      "name": "setup: It takes no argument or flag",
+      "fingerprint": "8e3f-8e3ff3a240c41613"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
+      "lines": 1,
+      "name": "setup: It writes that one file",
+      "fingerprint": "a375-a375f60805a18497"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
+      "lines": 1,
+      "name": "setup: a first setup: It replies with file, version and written",
+      "fingerprint": "deb7-deb78b6902637252"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
+      "lines": 1,
+      "name": "setup: a repeat: It replies with file, version and written; setup: a repeat: written is false when the pin already names this release, and nothing was written",
+      "fingerprint": "5530-5530bdfb7526abae"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 1,
+      "name": "text_of: It changes no other byte",
+      "fingerprint": "97eb-97eb5834c271f3f3"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 2,
+      "name": "text_of: The file is made when missing",
+      "fingerprint": "08a3-bf6f323bd412ea2d"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 9,
+      "name": "with_pin: It adds a [blueprint] table with version at the end of .workbench.toml",
+      "fingerprint": "c67d-3f440333135cf2d7"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 1,
+      "name": "with_pin: It changes no other byte",
+      "fingerprint": "ea3b-ea3b1e5562aad834"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "lines": 13,
-      "name": "write_text",
-      "fingerprint": "d311-cece8859ca873899"
+      "lines": 1,
+      "name": "write_text: It changes no other byte",
+      "fingerprint": "6993-699327dba427c51b"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 6,
+      "name": "test_every_command_refuses_an_unknown_flag: It takes no argument or flag",
+      "fingerprint": "f307-aab9896b49956bed"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 12,
-      "name": "test_a_repeat_changes_nothing",
+      "name": "test_a_repeat_changes_nothing: It writes that one file; test_a_repeat_changes_nothing: It replies with file, version and written; test_a_repeat_changes_nothing: written is false when the pin already names this release, and nothing was written",
       "fingerprint": "6656-47a4aa2d92d4b083"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "lines": 3,
+      "name": "test_a_repeat_names_the_file_and_the_version_as_the_first_did: It replies with file, version and written",
+      "fingerprint": "ef19-5ade964d78759289"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 21,
-      "name": "test_setup_adds_its_section_to_a_file_other_tools_share_and_changes_nothing_else",
+      "name": "test_setup_adds_its_section_to_a_file_other_tools_share_and_changes_nothing_else: It adds a [blueprint] table with version at the end of .workbench.toml; test_setup_adds_its_section_to_a_file_other_tools_share_and_changes_nothing_else: It changes no other byte",
       "fingerprint": "121c-e09597b6d47ecafe"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "lines": 9,
+      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it: The file is made when missing; test_setup_pins_the_repository_to_the_release_that_runs_it: It replies with file, version and written",
+      "fingerprint": "7b96-33df907613de5e85"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 6,
-      "name": "test_unexpected_arguments_are_invalid_input",
+      "name": "test_unexpected_arguments_are_invalid_input: It takes no argument or flag",
       "fingerprint": "eec8-a11d1d2179298eac"
     }
   ],

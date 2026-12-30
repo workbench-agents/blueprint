@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "5e6b45636c8be3d0",
   "anchors": [
     {
@@ -23,19 +23,19 @@
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 16,
-      "name": "links COMMANDS: A command reads or writes a unit with its links; links COMMANDS: A command reports where the units stand",
+      "name": "links COMMANDS: A command reports where the units stand; links COMMANDS: A command reads or writes a unit with its links",
       "fingerprint": "977a-d60ec8270aea1137"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
       "lines": 9,
-      "name": "outline COMMANDS: A command reads or writes an outline; outline COMMANDS: A command reports what can be done or sent, and how",
+      "name": "outline COMMANDS: A command reports what can be done or sent, and how; outline COMMANDS: A command reads or writes an outline",
       "fingerprint": "977a-ee6dc01dea488fd7"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 33,
-      "name": "record COMMANDS: A command reads or writes a record; record COMMANDS: A command reports what can be done or sent, and how",
+      "name": "record COMMANDS: A command reports what can be done or sent, and how; record COMMANDS: A command reads or writes a record",
       "fingerprint": "977a-eb3ad804657fc520"
     },
     {
@@ -53,8 +53,14 @@
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 14,
-      "name": "sync COMMANDS: A command reads or writes a unit with its links; sync COMMANDS: A command reports what can be done or sent, and how",
+      "name": "sync COMMANDS: A command reports what can be done or sent, and how; sync COMMANDS: A command reads or writes a unit with its links",
       "fingerprint": "977a-21ec2db57061ff41"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 2,
+      "name": "the type command: A command's record holds what it takes, what it returns and how it fails",
+      "fingerprint": "9453-f6396eb9482ec073"
     },
     {
       "file": "plugin/cli/blueprint/tree/commands.py",
@@ -65,13 +71,13 @@
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
       "lines": 22,
-      "name": "unit COMMANDS: A command reads or writes a unit with its links; unit COMMANDS: A command reports what can be done or sent, and how",
+      "name": "unit COMMANDS: A command reports what can be done or sent, and how; unit COMMANDS: A command reads or writes a unit with its links",
       "fingerprint": "977a-b3885caa62d9d27d"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 21,
-      "name": "verify COMMANDS: A command reads or writes a unit with its links; verify COMMANDS: A command reports what can be done or sent, and how; verify COMMANDS: A command reports where the units stand",
+      "name": "verify COMMANDS: A command reports where the units stand; verify COMMANDS: A command reports what can be done or sent, and how; verify COMMANDS: A command reads or writes a unit with its links",
       "fingerprint": "977a-00ca96ac84f21d9f"
     }
   ],
@@ -153,6 +159,12 @@
       "lines": 7,
       "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: A command reads or writes a unit with its links",
       "fingerprint": "d81e-8412752cbc89d918"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 5,
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: A command's record holds what it takes, what it returns and how it fails",
+      "fingerprint": "7f83-4b15684afb9c2640"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",

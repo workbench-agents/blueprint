@@ -5,37 +5,49 @@
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "kept in the pull request's description",
+      "name": "sync keeps the table in the pull request's description",
       "fingerprint": "b4d2-b4d281cf54449c25"
     },
     {
       "file": "plugin/cli/blueprint/shared/markdown.py",
       "lines": 3,
-      "name": "a table with each unit sync judged",
+      "name": "table: it lists each unit sync judged",
       "fingerprint": "c69f-1ef7a8623605f686"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 9,
-      "name": "a table with each unit sync judged; its verdict, confidence, impact and a line of reasons",
-      "fingerprint": "50d3-e549e5174a436e9e"
+      "lines": 1,
+      "name": "COLUMNS: with its verdict, confidence, impact and a line of reasons",
+      "fingerprint": "20a0-20a0293197d83783"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
-      "name": "its verdict, confidence, impact and a line of reasons",
-      "fingerprint": "20a0-20a0293197d83783"
+      "name": "judge: it lists each unit sync judged",
+      "fingerprint": "1f13-1f13e87970fb5129"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 9,
+      "name": "report_table: it lists each unit sync judged; report_table: with its verdict, confidence, impact and a line of reasons",
+      "fingerprint": "50d3-e549e5174a436e9e"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 11,
+      "name": "test_the_reply_and_the_table_tell_each_of_several_units_apart: it lists each unit sync judged; test_the_reply_and_the_table_tell_each_of_several_units_apart: with its verdict, confidence, impact and a line of reasons",
+      "fingerprint": "df31-02b89b3c5c3364f2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 9,
-      "name": "a table with each unit sync judged; its verdict, confidence, impact and a line of reasons",
+      "name": "test_the_table_has_a_row_for_each_unit: it lists each unit sync judged; test_the_table_has_a_row_for_each_unit: with its verdict, confidence, impact and a line of reasons",
       "fingerprint": "8e2c-769dea6c6d053acc"
     }
   ],
   "references": {
-    "sync-judge:D004": "f537e6b101a2cac4"
+    "sync-judge:D004": "ea6bd0791623962c"
   }
 }

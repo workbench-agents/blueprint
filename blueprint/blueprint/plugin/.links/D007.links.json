@@ -22,9 +22,9 @@
     },
     {
       "file": "plugin/bin/blueprint",
-      "lines": 4,
+      "lines": 5,
       "name": "the release it runs: version in [blueprint] is the release the repository uses",
-      "fingerprint": "a600-50dc7ef9aec04389"
+      "fingerprint": "a600-763fbac5c95c56c8"
     },
     {
       "file": "plugin/bin/blueprint",
@@ -223,5 +223,11 @@
   ],
   "references": {
     "coverage-show:D002": "cc4de20d1c483ddc"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "Also when [blueprint] stands before them with no version of its own",
+      "note": "pin.sh:13 sets inside at [blueprint] and no longer clears it at the next header: [blueprint], then [caliper] with version = \"9.9.9\", pins Blueprint 9.9.9. No test, linked or not, has a [blueprint] without a readable version above another tool's section (searched test_blueprint.py, test_release_note.py, repo/test_commands.py). As it is, the shell reads no pin there and refuses."
+    }
+  ]
 }

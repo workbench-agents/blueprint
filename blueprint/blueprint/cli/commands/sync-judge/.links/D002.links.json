@@ -3,30 +3,78 @@
   "wording": "204523d8e4e27710",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/impact.py",
+      "lines": 8,
+      "name": "each word with what it means",
+      "fingerprint": "acc2-15a109b69d8ef959"
+    },
+    {
       "file": "plugin/cli/blueprint/shared/described.py",
       "lines": 3,
-      "name": "DescribedEnum.table: each word with what it means",
+      "name": "each word with what it means",
       "fingerprint": "820b-e390ff1976494bdb"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 5,
-      "name": "schema: and the closed lists of marks, confidence, verdicts, actions and reasons of high impact",
+      "name": "returns the lists of marks, confidence, verdicts, actions and reasons of high impact",
       "fingerprint": "effd-b1698c1c3ae1c27a"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "returns the schema of what sync judge takes",
+      "fingerprint": "9af1-9af1720bc0d4401a"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "returns the schema of what sync judge takes",
+      "fingerprint": "e560-e560720527f9957f"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 8,
+      "name": "Mark: each word with what it means",
+      "fingerprint": "249f-0ba357da085d0474"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 4,
-      "name": "schema: sync schema returns the schema of what sync judge takes",
-      "fingerprint": "5099-f5e51dc82abcffbd"
+      "name": "each word with what it means",
+      "fingerprint": "1e29-2a32451ffbe0fd9e"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 4,
+      "name": "each word with what it means",
+      "fingerprint": "ce72-40d7b87b6793a8cb"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 7,
+      "name": "each word with what it means",
+      "fingerprint": "62a5-536cbed0553e42c9"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 12,
+      "name": "the longer meanings: each word with what it means",
+      "fingerprint": "fbdc-647e157ac9398a1a"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 13,
-      "name": "test_schema_returns_the_form_and_what_each_word_means: sync schema returns the schema of what sync judge takes; test_schema_returns_the_form_and_what_each_word_means: and the closed lists of marks, confidence, verdicts, actions and reasons of high impact",
+      "name": "test_schema_returns_the_form_and_what_each_word_means: returns the schema of what sync judge takes; test_schema_returns_the_form_and_what_each_word_means: returns the lists of marks, confidence, verdicts, actions and reasons of high impact",
       "fingerprint": "e89e-704e07004a44a183"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 38,
+      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_that_one_unit_at_least_is_sent: each word with what it means",
+      "fingerprint": "b46b-2817fb647f618ad8"
     }
   ],
   "references": {

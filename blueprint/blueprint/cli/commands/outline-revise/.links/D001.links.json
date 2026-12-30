@@ -1,38 +1,68 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "982434ecf9a2d2db",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "lines": 38,
-      "name": "revise",
-      "fingerprint": "6b7a-92b8405a886d7937"
+      "lines": 4,
+      "name": "REVISE: outline revise takes the whole outline as JSON on standard input",
+      "fingerprint": "c584-e85081a35cfdb83a"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "lines": 1,
+      "name": "revise, the input: outline revise takes the whole outline as JSON on standard input",
+      "fingerprint": "e937-e937ed27db8af9e5"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "lines": 1,
+      "name": "revise, the write: a repeated call changes nothing; revise, the write: it replaces the file",
+      "fingerprint": "052a-052a029642afb1a9"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "lines": 3,
+      "name": "schema, detail: the schema reply says in detail that both lists are sent",
+      "fingerprint": "9101-a1fe5c97b87188f5"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
       "lines": 8,
-      "name": "schema",
+      "name": "schema: outline schema returns the schema of the outline",
       "fingerprint": "5099-ae0ab88cc72a001b"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/store.py",
+      "lines": 2,
+      "name": "write_outline: it replaces the file",
+      "fingerprint": "a6c0-bdda1b8915fda7f0"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 5,
-      "name": "test_revise_replaces_the_outline_and_what_is_left_out_is_gone",
+      "name": "test_revise_replaces_the_outline_and_what_is_left_out_is_gone: it replaces the file",
       "fingerprint": "9f15-940305d28bd8c4bb"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 7,
-      "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder",
+      "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder: outline revise takes the whole outline as JSON on standard input; test_revise_writes_the_whole_outline_and_returns_it_with_the_folder: it replaces the file",
       "fingerprint": "ddf8-3a19b3690b71b091"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 8,
-      "name": "test_revising_twice_changes_nothing",
+      "name": "test_revising_twice_changes_nothing: a repeated call changes nothing",
       "fingerprint": "c4bf-6aa3ffefc940f9e2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_model.py",
+      "lines": 10,
+      "name": "test_the_schema_holds_the_sections_and_the_marks_with_their_limits: outline schema returns the schema of the outline",
+      "fingerprint": "162e-e1f121ef100c67c3"
     }
   ],
   "references": {}

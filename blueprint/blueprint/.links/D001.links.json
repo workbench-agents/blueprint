@@ -1,43 +1,61 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "7635fea28c752eeb",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 1,
+      "name": "the skill records: design decisions are kept in records",
+      "fingerprint": "5c39-5c39fa057ac5f863"
+    },
+    {
       "file": "plugin/cli/blueprint/record/model.py",
       "lines": 28,
-      "name": "NewRecord: Blueprint keeps design decisions in records",
+      "name": "NewRecord: one record model serves every kind of thing that is designed",
       "fingerprint": "ab1c-dfaa6047bb30b8b2"
     },
     {
       "file": "plugin/cli/blueprint/record/model.py",
+      "lines": 12,
+      "name": "RecordFile: design decisions are kept in records",
+      "fingerprint": "2de0-b907469cfcbaff3b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
       "lines": 4,
-      "name": "types field: one record model serves every kind of thing designed, its type saying what it covers",
+      "name": "types: a feature and a prompt have no kind of record of their own",
       "fingerprint": "c3c8-fa36f66d4f901a2c"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "lines": 30,
-      "name": "TYPES: one record model serves every kind of thing designed, its type saying what it covers",
-      "fingerprint": "cad5-9bd78ffaced70c88"
+      "lines": 6,
+      "name": "TypeName: one record model serves every kind of thing that is designed",
+      "fingerprint": "bdcb-e9baecba5ceb324c"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_a_record_of_a_command_is_created_alone_or_beside_another_type: a feature and a prompt have no kind of record of their own",
+      "fingerprint": "3f5c-33d03ec23873bd34"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
-      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: Blueprint keeps design decisions in records",
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: design decisions are kept in records; test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: one record model serves every kind of thing that is designed",
       "fingerprint": "e377-b39e58e8e84aa737"
     },
     {
-      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
-      "lines": 4,
-      "name": "test_a_records_required_topics_are_the_union_of_its_types_in_reading_order: one record model serves every kind of thing designed, its type saying what it covers",
-      "fingerprint": "2758-7748886f90fe2fcc"
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "lines": 7,
+      "name": "test_the_schema_holds_only_the_fields_the_caller_writes: one record model serves every kind of thing that is designed",
+      "fingerprint": "2219-0536ad3a96d3e100"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 5,
-      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: one record model serves every kind of thing designed, its type saying what it covers",
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: one record model serves every kind of thing that is designed",
       "fingerprint": "7f83-4b15684afb9c2640"
     }
   ],

@@ -1,4 +1,6 @@
 import json
+import os
+from pathlib import Path
 
 import pytest
 
@@ -54,6 +56,12 @@ def test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbe
     assert again["error"] == "not_found"
     _, valid = cli("record", "validate", "auth")
     assert valid["valid"], valid
+
+
+def test_the_units_removed_are_named_in_the_order_given(three, repo, cli):
+    commit_all(repo)
+    _, reply = cli("unit", "remove", "auth", "--unit", "R001", "--unit", "D002")
+    assert reply["removed"] == ["R001", "D002"]
 
 
 def test_remove_refuses_a_unit_another_belongs_to_unless_both_go(three, cli):
@@ -153,6 +161,29 @@ def test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal(three, r
     assert "auth/.links/D001.links.json names auth:R001" in reply["message"]
 
 
+def test_a_links_folder_that_cannot_be_read_stops_a_removal(three, billing, cli, monkeypatch):
+    # It may hold a reference. The error is raised by the test, as root may read any folder.
+    other = billing / ".links"
+    other.mkdir()
+
+    def refusing(name: str) -> None:
+        listed = getattr(os, name)
+
+        def probed(path: str | Path = ".") -> object:
+            if Path(path) == other:
+                raise PermissionError(13, "Permission denied", str(path))
+            return listed(path)
+
+        monkeypatch.setattr(os, name, probed)
+
+    refusing("listdir")
+    refusing("scandir")
+    code, reply = cli("unit", "remove", "auth", "--unit", "R001")
+    assert (code, reply["error"]) == (1, "environment"), reply
+    assert str(other) in reply["message"]
+    assert (three / "R001.json").is_file()
+
+
 def test_a_reference_from_a_unit_removed_with_it_does_not_count(three, repo, cli):
     path = three / "D002.json"
     path.write_text(json.dumps(json.loads(path.read_text()) | {"statement": "Unlike [[R001]]."}))
@@ -174,6 +205,23 @@ def test_remove_refuses_units_git_does_not_hold(three, repo, cli, change):
     assert reply["error"] == "not_allowed_now"
     assert f"{number}.json" in reply["message"]
     assert (three / f"{number}.json").is_file()
+
+
+@pytest.mark.parametrize("changed", ["D002", "R001"])
+def test_one_unit_git_does_not_hold_keeps_the_others_too(three, cli, changed):
+    path = three / f"{changed}.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"why": "Not committed."}))
+    before = {file: file.read_text() for file in three.glob("*.json")}
+    code, reply = cli("unit", "remove", "auth", "--unit", "D002", "--unit", "R001")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert {file: file.read_text() for file in three.glob("*.json")} == before
+
+
+def test_what_git_holds_is_checked_under_the_records_lock(three, cli, monkeypatch):
+    held = []
+    monkeypatch.setattr("blueprint.shared.repo.uncommitted", lambda _root, _paths: held.append(lock_is_held(three)))
+    assert cli("unit", "remove", "auth", "--unit", "R001")[0] == 0
+    assert held == [True]
 
 
 def test_remove_holds_the_records_lock(three, cli, monkeypatch):
@@ -201,6 +249,14 @@ def test_remove_refuses_a_unit_another_record_names(three, repo, cli):
     assert "billing/D001.json names auth:R001" in reply["message"]
 
 
+def test_a_unit_file_a_merge_left_in_conflict_still_stops_the_removal_of_what_it_links_to(billing, repo, cli):
+    (billing / "D001.json").write_text('<<<<<<< HEAD\n  "statement": "As [[auth:R001]] says.",\n=======\n')
+    commit_all(repo)
+    code, reply = cli("unit", "remove", "auth", "--unit", "R001")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "billing/D001.json names auth:R001" in reply["message"]
+
+
 def test_remove_refuses_a_links_file_git_does_not_hold(three, repo, cli):
     write_links(repo, "D002", "{}")
     code, reply = cli("unit", "remove", "auth", "--unit", "D002")
@@ -225,6 +281,12 @@ def test_one_missing_unit_removes_none(three, cli):
     assert code == 1
     assert reply["error"] == "not_found"
     assert "D009" in reply["message"]
+    assert (three / "R001.json").is_file()
+
+
+def test_a_missing_unit_named_before_one_that_is_there_is_not_found(three, cli):
+    code, reply = cli("unit", "remove", "auth", "--unit", "D009", "--unit", "R001")
+    assert (code, reply["error"]) == (1, "not_found")
     assert (three / "R001.json").is_file()
 
 

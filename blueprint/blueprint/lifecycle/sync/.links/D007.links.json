@@ -1,39 +1,89 @@
 {
   "state": "implemented",
-  "wording": "5f1ee54b5dabcead",
+  "wording": "33e4f5f715f970b2",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/impact.py",
       "lines": 27,
-      "name": "HighImpact and impact: high when a constraint, cited, owning, an anchor or proof lost, or a proof changed",
+      "name": "HighImpact and impact: high when a constraint, cited, owning, an anchor or a proof lost, or a proof changed",
       "fingerprint": "acc2-a44c25e053a9eee3"
     },
     {
       "file": "plugin/cli/blueprint/links/impact.py",
-      "lines": 10,
-      "name": "impact: decided by facts the CLI can count",
-      "fingerprint": "2d0e-0beddb5c567d010a"
+      "lines": 15,
+      "name": "impact and level: low otherwise, decided by facts the CLI can count",
+      "fingerprint": "2d0e-09bf2d18bf02340d"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 4,
+      "name": "Report.impact_of: low otherwise, decided by facts the CLI can count",
+      "fingerprint": "a64a-93bc465b9c390e27"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 2,
+      "name": "high when a constraint, cited, owning, an anchor or a proof lost, or a proof changed",
+      "fingerprint": "127d-1fc1d32e63f86f59"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 2,
+      "name": "high when a constraint, cited, owning, an anchor or a proof lost, or a proof changed",
+      "fingerprint": "d9a3-faf9e960c01c5ddd"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 5,
-      "name": "reasons only from changed or lost places: lines moved to another file unchanged are neither lost nor changed",
+      "name": "checked: reasons: lines moved to another file unchanged are neither lost nor changed",
       "fingerprint": "89c8-54bbd047fe06510e"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "lines": 3,
+      "name": "traced: lines moved to another file unchanged are neither lost nor changed",
+      "fingerprint": "5ead-a40043bf313456d2"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "test_a_stale_unit_has_its_impact_with_why_it_is_high: low otherwise, decided by facts the CLI can count",
+      "fingerprint": "338d-c0570ad7d7f65cf9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 9,
-      "name": "lines moved to another file unchanged are neither lost nor changed",
+      "name": "test_each_stale_unit_has_the_impact_of_its_own_whichever_record_it_is_in: high when a constraint, cited, owning, an anchor or a proof lost, or a proof changed",
+      "fingerprint": "4200-89354653c70b88a2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "test_lines_moved_to_another_file_as_they_were_leave_their_unit_intact_and_are_named: lines moved to another file unchanged are neither lost nor changed",
       "fingerprint": "c982-d03e1bfcc9fb879d"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_impact.py",
       "lines": 16,
-      "name": "high when a constraint, cited, owning, an anchor or proof lost, or a proof changed; decided by facts the CLI can count",
+      "name": "test_the_impact_is_high_for_each_reason_of_the_closed_list: high when a constraint, cited, owning, an anchor or a proof lost, or a proof changed; test_the_impact_is_high_for_each_reason_of_the_closed_list: low otherwise, decided by facts the CLI can count",
       "fingerprint": "af34-a3c0aa2975e82c95"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 11,
+      "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: high when a constraint, cited, owning, an anchor or a proof lost, or a proof changed",
+      "fingerprint": "b8be-3c20d94bbc514230"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 7,
+      "name": "test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: low otherwise, decided by facts the CLI can count",
+      "fingerprint": "53a8-0ff30a86ea41e26c"
     }
   ],
-  "references": {}
+  "references": {
+    "links:D040": "1586a34e8fb56902"
+  }
 }

@@ -43,6 +43,11 @@ def test_a_repeat_changes_nothing(repo, cli):
     assert sorted(p.name for p in repo.iterdir()) == [".git", ".workbench.toml"]
 
 
+def test_a_repeat_names_the_file_and_the_version_as_the_first_did(repo, cli):
+    _, first = cli("repo", "setup")
+    assert cli("repo", "setup") == (0, first | {"written": False})
+
+
 def test_setup_keeps_the_files_link_and_mode(repo, cli):
     real = repo / "settings.toml"
     real.write_text('[level]\nversion = "2.0.0"\n')
@@ -129,6 +134,18 @@ def test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named(re
         assert says in reply["message"]
         assert str(path) in reply["message"]
     assert path.read_bytes() == text
+
+
+@pytest.mark.parametrize(
+    ("version", "says"),
+    [("0.0.1", "in a PR of its own"), ("1.2", 'on a line that starts version = "x.y.z"')],
+)
+def test_the_hint_says_how_a_pin_is_moved_and_which_form_it_must_have(repo, cli, version, says):
+    (repo / ".workbench.toml").write_text(f'[blueprint]\nversion = "{version}"\n')
+
+    _, reply = cli("repo", "setup")
+
+    assert says in reply["hint"]
 
 
 def test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command(repo, cli):

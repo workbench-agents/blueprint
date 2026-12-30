@@ -15,6 +15,13 @@ def test_a_missing_record_is_not_found_and_the_hint_lists_the_ones_there(repo, c
     assert "auth" in reply["hint"]
 
 
+@pytest.mark.parametrize("words", [("record", "remove"), ("unit", "remove", "--unit", "D001")])
+def test_a_removal_refuses_a_malformed_record_name(auth, cli, words):
+    code, reply = cli(*words, "../auth")
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "short name" in reply["hint"]
+
+
 @pytest.mark.parametrize(
     ("changes", "named"),
     [
@@ -132,6 +139,18 @@ def test_a_counter_above_only_some_of_the_units_is_a_conflict_too(repo, cli):
     code, reply = cli("record", "show", "auth")
     assert (code, reply["error"]) == (1, "conflict")
     assert "next_number.D has to be 3" in reply["hint"]
+
+
+@pytest.mark.parametrize("changes", [None, {"short_name": "billing"}, {"types": ["widget"]}, {"next_number": COUNTERS}])
+def test_a_refusal_about_a_record_file_names_it_by_its_full_path(repo, cli, changes):
+    cli("tree", "init", stdin=AUTH)
+    add_unit(repo, "D001")
+    if changes is None:
+        record_file(repo).write_text("<<<<<<< HEAD")
+    else:
+        edit_record(repo, **changes)
+    _, reply = cli("record", "show", "auth")
+    assert reply["message"].startswith(f"{record_file(repo)} ")
 
 
 def test_a_folder_named_like_a_record_file_is_no_record(repo, cli):

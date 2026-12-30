@@ -1,11 +1,11 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "b6372927621dd4c5",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/records.md",
       "lines": 1,
-      "name": "the records guide says it",
+      "name": "records: repairing damaged files: The skill records has the agent keep what the text of a damaged file says; records: repairing damaged files: A text that is too long loses words, not meaning; records: repairing damaged files: When the content does not tell the meaning, the agent looks in git for the file as it was; records: repairing damaged files: It asks the user only if that does not settle it",
       "fingerprint": "048c-048cdef6c290113d"
     }
   ],

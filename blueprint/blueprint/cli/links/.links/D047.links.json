@@ -1,32 +1,56 @@
 {
-  "state": "implemented",
-  "wording": "91f9436edba4d722",
+  "state": "verified",
+  "wording": "4db76deb3bf60ddd",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 1,
-      "name": "an anchor may leave its decorators out",
-      "fingerprint": "b0f0-b0f04ab991ee567a"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/code.py",
-      "lines": 18,
-      "name": "refuses a proof that starts below a decorator, a line that begins with @, right above it",
-      "fingerprint": "17c0-43546308b1594fa9"
+      "name": "an anchor may be a part",
+      "fingerprint": "b4d8-b4d8bc4c17873500"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 7,
-      "name": "refuses a proof that starts below a decorator, a line that begins with @, right above it; names the line to start at",
-      "fingerprint": "cfce-60624bae829487af"
+      "name": "refuses a proof that ends where the next line that is not empty stands deeper than its first one, and names that line",
+      "fingerprint": "3dfe-c6cf2d34272d61d7"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 17,
+      "name": "refuses a proof that starts below a decorator, a line that begins with @, right above it, and names the line to start at",
+      "fingerprint": "17c0-191ccceec952b0fd"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 13,
+      "name": "refuses a proof that starts below a decorator, a line that begins with @, right above it, and names the line to start at; refuses a proof that ends where the next line that is not empty stands deeper than its first one, and names that line",
+      "fingerprint": "9c09-ffdabc5bca7f608a"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 27,
+      "name": "refuses a proof that ends where the next line that is not empty stands deeper than its first one, and names that line; an anchor may be a part",
+      "fingerprint": "af34-f56eeeb413833156"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 17,
-      "name": "refuses a proof that starts below a decorator, a line that begins with @, right above it; names the line to start at; an anchor may leave its decorators out",
+      "name": "refuses a proof that starts below a decorator, a line that begins with @, right above it, and names the line to start at; an anchor may be a part",
       "fingerprint": "af34-4061f46a78089535"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 9,
+      "name": "test_a_decorator_over_several_lines_is_seen_however_it_ends_and_from_an_empty_line_below_it: refuses a proof that starts below a decorator, a line that begins with @, right above it, and names the line to start at",
+      "fingerprint": "a266-896d123692e81898"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 6,
+      "name": "test_a_proof_that_ends_halfway_through_the_body_before_an_empty_line_is_refused: refuses a proof that ends where the next line that is not empty stands deeper than its first one, and names that line",
+      "fingerprint": "04ce-5060c14f3571ac14"
     }
   ],
   "references": {}

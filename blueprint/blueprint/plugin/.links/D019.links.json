@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "b0896425bfe992a9",
   "anchors": [
     {
@@ -18,12 +18,6 @@
     }
   ],
   "references": {
-    "plugin:D015": "cbe81cb8714c9fc8"
-  },
-  "unproven": [
-    {
-      "claim": "One that matters too: a decision whose reason says the user made it",
-      "note": "P1 stops comparing at \"or one whose reason\". Change the rest of line 61, \"says that the user made it\", to say that Claude or nobody made it, or cut it off, and every test stays green."
-    }
-  ]
+    "plugin:D015": "dbb1df5f24b2065a"
+  }
 }

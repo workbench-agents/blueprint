@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "bccadac92eab9eaa",
   "anchors": [
     {
@@ -18,15 +18,27 @@
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
-      "lines": 5,
+      "lines": 9,
+      "name": "test_a_file_is_not_taken_for_one_whose_name_starts_with_its_own: It searches the text of the links files for the path, and runs the command only when one names it",
+      "fingerprint": "c26d-074651dcb65c4531"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 6,
       "name": "test_a_file_no_links_file_names_does_not_run_the_command: It searches the text of the links files for the path, and runs the command only when one names it",
-      "fingerprint": "e6a8-e42ceb6b9329ff86"
+      "fingerprint": "e6a8-4f28811ef23a7d9c"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 2,
       "name": "test_a_file_whose_name_is_not_ascii_is_asked_about: or when the path is not plain ASCII",
       "fingerprint": "f7b7-3f3e5ff12f4846dc"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 8,
+      "name": "test_a_linked_file_with_special_characters_in_its_name_is_found: It searches the text of the links files for the path, and runs the command only when one names it",
+      "fingerprint": "bbfc-5c66ab2fabd20dd0"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
@@ -42,17 +54,7 @@
     }
   ],
   "references": {
-    "plugin:D015": "cbe81cb8714c9fc8",
+    "plugin:D015": "dbb1df5f24b2065a",
     "record:D003": "01f7b804b0fd04d6"
-  },
-  "unproven": [
-    {
-      "claim": "It first searches the text of the links files, and runs the command only when one names the path",
-      "note": "Leave out the closing \\\" of the pattern in line 41 and the command also runs for a path that a named one starts with, such as src/login beside src/login.py. P2 tries only the longer login.pyi; no test tries a shorter one."
-    },
-    {
-      "claim": "That holds too for a named path with a character that grep or JSON treats as special",
-      "note": "Leave out -F in line 41 and src/[id].tsx, named in a links file, is not found; put $path for $(json \"$path\") and a name with a quote is not. The tests name only src/login.py and src/other.py there."
-    }
-  ]
+  }
 }

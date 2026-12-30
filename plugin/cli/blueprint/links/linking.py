@@ -32,8 +32,8 @@ def linkable(record: Loaded, number: str) -> UnitFile:
 
 NO_PLACE = (
     "An anchor or a proof is lines of a file git holds, outside a .links folder, counted from 1, not all empty, and "
-    "found only once in the file, and a proof starts at its test's first decorator. Name the lines the code or the "
-    "test is on, with its path from the repository root, then send it again."
+    "found only once in the file, and a proof starts at its test's first decorator and ends where the test does. Name "
+    "the lines the code or the test is on, with its path from the repository root, then send it again."
 )
 
 

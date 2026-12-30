@@ -5,33 +5,51 @@
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 5,
-      "name": "REMOVE",
+      "name": "REMOVE: It takes the record's short name, and each unit with --unit, the flag repeated",
       "fingerprint": "3747-491bbab1015f0ada"
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 7,
-      "name": "remove: a unit not there",
+      "name": "delete: A unit the record does not have is not_found, and nothing is removed; delete: A repeat removes nothing",
       "fingerprint": "c0fe-88455a4fb9d3e313"
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
-      "lines": 9,
-      "name": "remove: the units named",
-      "fingerprint": "ddbd-42e026f50d972ca9"
+      "lines": 1,
+      "name": "remove: A number given twice counts once",
+      "fingerprint": "d62e-d62e66a210dbe459"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 2,
+      "name": "remove: no unit: It takes the record's short name, and each unit with --unit, the flag repeated",
+      "fingerprint": "57c2-1c7a464f379525b9"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 4,
+      "name": "test_a_missing_unit_named_before_one_that_is_there_is_not_found: A unit the record does not have is not_found, and nothing is removed",
+      "fingerprint": "13f6-feefc7d296282a45"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 6,
-      "name": "test_one_missing_unit_removes_none",
+      "name": "test_one_missing_unit_removes_none: A unit the record does not have is not_found, and nothing is removed",
       "fingerprint": "9a4e-7d04236207021d89"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 17,
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: It takes the record's short name, and each unit with --unit, the flag repeated; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: A repeat removes nothing; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: A number given twice counts once",
+      "fingerprint": "2616-f54511bfccbb588e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 5,
-      "name": "test_remove_needs_a_record_and_well_formed_units",
+      "name": "test_remove_needs_a_record_and_well_formed_units: It takes the record's short name, and each unit with --unit, the flag repeated",
       "fingerprint": "1d31-eb1016b1133ef14a"
     }
   ],

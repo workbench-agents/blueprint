@@ -1,23 +1,23 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "0c3d204c989cc59d",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "finds the code for each",
-      "fingerprint": "6e1e-6e1e7f6d04b53456"
+      "fingerprint": "07eb-07eb2e78d9282e35"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "finds the test for each",
-      "fingerprint": "aea2-aea2ee3bfc6853c3"
+      "fingerprint": "4721-47216db962e77b1c"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "never moves an old link to new lines without that check",
+      "name": "never moves an old link to new lines without that check, a stale unit judged as a planned one",
       "fingerprint": "649b-649be40a94fb1f4d"
     },
     {
@@ -28,8 +28,14 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 4,
+      "name": "Claim.claim: splits the title and the statement into claims, each true or false by itself",
+      "fingerprint": "bfa7-8d3b2bcbba5819ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 3,
-      "name": "splits the title and the statement into claims, each true or false by itself",
+      "name": "Judgement.claims: splits the title and the statement into claims, each true or false by itself",
       "fingerprint": "3040-11845f25c7278a24"
     }
   ],

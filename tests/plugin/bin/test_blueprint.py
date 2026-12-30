@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -165,6 +166,25 @@ def test_a_relative_cache_home_is_ignored(tmp_path):
     assert (home / ".cache" / "blueprint" / "env").is_dir()
 
 
+def test_a_first_run_fetches_what_the_cli_needs(tmp_path):
+    result = launch(copied_plugin(tmp_path), tmp_path, UV_CACHE_DIR=str(tmp_path / "uv"))
+
+    assert json.loads(result.stdout)["status"] == "ok", result.stderr
+
+
+def test_each_lock_has_an_environment_of_its_own(tmp_path):
+    plugin = copied_plugin(tmp_path)
+    lock = plugin / "cli" / "uv.lock"
+    text = lock.read_text()
+    # Two locks of one length, as those of two releases may be.
+    for release in ("1.2.3", "1.2.4"):
+        lock.write_text(f"{text}# {release}\n")
+        result = launch(plugin, tmp_path)
+        assert json.loads(result.stdout)["status"] == "ok", result.stderr
+
+    assert len(list((tmp_path / "cache" / "blueprint" / "env").iterdir())) == 2
+
+
 @pytest.mark.parametrize(
     "setting",
     [{"UV_DEFAULT_INDEX": "https://index.invalid/simple"}, {"UV_NO_SYNC": "1"}, {"UV_NO_PROJECT": "1"}],
@@ -213,7 +233,9 @@ def source(tmp_path: Path) -> Path:
     return folder
 
 
-def pinned(tmp_path: Path, source: Path, text: str | None, *args: str, **env: str) -> subprocess.CompletedProcess[str]:
+def pinned(
+    tmp_path: Path, source: Path, text: str | None, *args: str, stdin: str | None = None, **env: str
+) -> subprocess.CompletedProcess[str]:
     """Runs this plugin's launcher in a repository whose .workbench.toml holds text, with GitHub sent to source."""
     repo = tmp_path / "repo"
     (repo / ".git").mkdir(parents=True, exist_ok=True)
@@ -230,6 +252,7 @@ def pinned(tmp_path: Path, source: Path, text: str | None, *args: str, **env: st
             **env,
         },
         cwd=repo / "sub",
+        input=stdin,
         capture_output=True,
         text=True,
         timeout=300,  # a launcher that called itself would never end
@@ -344,7 +367,9 @@ def test_a_pinned_release_runs_again_offline_without_asking_the_network(tmp_path
     assert log.read_text().splitlines() == ["offline=1"]
 
 
-def with_fake_uvx(tmp_path: Path, script: str, *args: str) -> subprocess.CompletedProcess[str]:
+def with_fake_uvx(
+    tmp_path: Path, script: str, *args: str, stdin: str | None = None
+) -> subprocess.CompletedProcess[str]:
     """Runs the launcher in a repository pinned to 9.9.9, whose commit is known, with a uvx that only runs script."""
     cache = tmp_path / "cache" / "blueprint"
     cache.mkdir(parents=True)
@@ -354,7 +379,7 @@ def with_fake_uvx(tmp_path: Path, script: str, *args: str) -> subprocess.Complet
     fake.write_text(f"#!/bin/sh\n{script}\n")
     fake.chmod(0o755)
     path = f"{fake.parent}:{os.environ['PATH']}"
-    return pinned(tmp_path, tmp_path, '[blueprint]\nversion = "9.9.9"\n', *args, PATH=path)
+    return pinned(tmp_path, tmp_path, '[blueprint]\nversion = "9.9.9"\n', *args, stdin=stdin, PATH=path)
 
 
 def test_a_pinned_release_that_gives_no_reply_is_answered_for(tmp_path):
@@ -374,18 +399,26 @@ def test_a_pinned_release_is_given_the_whole_call_fetched_before_or_not(tmp_path
     assert result.stdout.endswith(" blueprint record show auth --links\n")
 
 
+@pytest.mark.parametrize("answers", ['[ -n "${UV_OFFLINE-}" ]', '[ -z "${UV_OFFLINE-}" ]'], ids=["fetched", "new"])
+def test_standard_input_reaches_a_pinned_release_fetched_before_or_not(tmp_path, answers):
+    result = with_fake_uvx(tmp_path, f"{answers} && cat", "tree", "init", stdin='{"name": "Sign-in"}')
+
+    assert result.stdout == '{"name": "Sign-in"}\n'
+
+
+@pytest.mark.parametrize("status", [0, 1])
 @pytest.mark.parametrize("fetched", [True, False])
-def test_the_exit_status_of_a_pinned_release_is_passed_through(tmp_path, source, fetched):
+def test_the_exit_status_of_a_pinned_release_is_passed_through(tmp_path, source, fetched, status):
     fake = tmp_path / "bin" / "uvx"
     fake.parent.mkdir()
     offline = "" if fetched else '[ -z "${UV_OFFLINE-}" ] || exit 2\n'  # not in uv's cache: no reply while offline
-    fake.write_text(f'#!/bin/sh\n{offline}echo \'{{"status": "failed"}}\'\nexit 1\n')
+    fake.write_text(f'#!/bin/sh\n{offline}echo \'{{"status": "any"}}\'\nexit {status}\n')
     fake.chmod(0o755)
 
     result = pinned(tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', PATH=f"{fake.parent}:{os.environ['PATH']}")
 
-    assert result.returncode == 1
-    assert json.loads(result.stdout) == {"status": "failed"}
+    assert result.returncode == status
+    assert json.loads(result.stdout) == {"status": "any"}
 
 
 def test_the_text_of_a_skill_is_the_pinned_releases(tmp_path, source):
@@ -423,6 +456,26 @@ def test_an_index_the_user_added_is_not_asked_for_a_pinned_releases_packages(tmp
     assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
 
 
+def test_the_users_uv_settings_choose_the_version_of_a_package_but_never_its_index(tmp_path, source):
+    config = tmp_path / "config" / "uv" / "uv.toml"
+    config.parent.mkdir(parents=True)
+    # With this strategy uv asks every index it knows, not only the first that has the package.
+    config.write_text(
+        'resolution = "lowest"\nindex-strategy = "unsafe-best-match"\n[[index]]\nurl = "https://index.invalid/simple"\n'
+    )
+    uv_cache = tmp_path / "uv-cache"
+
+    result = pinned(
+        tmp_path, source, '[blueprint]\nversion = "9.9.9"\n',
+        UV_CACHE_DIR=str(uv_cache), XDG_CONFIG_HOME=str(tmp_path / "config"),
+    )  # fmt: skip
+
+    assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
+    lowest = re.search(r"pydantic>=([\d.]+)", (BIN.parent / "cli" / "pyproject.toml").read_text())
+    assert lowest
+    assert list(uv_cache.rglob(f"pydantic-{lowest[1]}.0.dist-info"))
+
+
 def test_a_pinned_release_that_is_not_a_package_is_refused_and_does_not_call_itself(tmp_path, source):
     project = source / "plugin" / "cli" / "pyproject.toml"
     text = project.read_text()
@@ -440,13 +493,17 @@ def test_a_pinned_release_that_is_not_a_package_is_refused_and_does_not_call_its
 
 def test_from_a_git_hook_git_is_never_pointed_at_the_users_repository(tmp_path, source):
     # A git hook runs with git's variables naming the repository it runs for; a fetch must not inherit them.
-    spy = spy_on(tmp_path, "git", 'echo "${GIT_DIR-}|${GIT_INDEX_FILE-}"')
+    names = (
+        "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+        "GIT_COMMON_DIR", "GIT_PREFIX", "GIT_NAMESPACE", "GIT_SHALLOW_FILE", "GIT_GRAFT_FILE",
+        "GIT_IMPLICIT_WORK_TREE", "GIT_NO_REPLACE_OBJECTS", "GIT_REPLACE_REF_BASE",
+    )  # fmt: skip
+    spy = spy_on(tmp_path, "git", f'echo "{"".join(f"${{{name}-}}" for name in names)}|"')
     log = tmp_path / "git.log"
 
     result = pinned(
         tmp_path, source, '[blueprint]\nversion = "9.9.9"\n',
-        GIT_DIR=str(tmp_path / "repo" / ".git"), GIT_INDEX_FILE=str(tmp_path / "index"),
-        PATH=f"{spy}:{os.environ['PATH']}", SPY_LOG=str(log),
+        **dict.fromkeys(names, str(tmp_path / "repo" / ".git")), PATH=f"{spy}:{os.environ['PATH']}", SPY_LOG=str(log),
     )  # fmt: skip
 
     assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr

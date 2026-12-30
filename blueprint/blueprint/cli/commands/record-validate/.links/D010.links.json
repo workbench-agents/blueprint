@@ -7,9 +7,21 @@
       "lines": 16,
       "name": "validate: A repeated call is harmless, as it only reads",
       "fingerprint": "584c-ccf24eea0b9e4fed"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 18,
+      "name": "validate_all: A repeated call is harmless, as it only reads",
+      "fingerprint": "5a0c-62011b4ca2936755"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 5,
+      "name": "test_validating_every_record_writes_nothing: A repeated call is harmless, as it only reads",
+      "fingerprint": "a78b-f7f244f55744285a"
+    },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 6,
@@ -23,11 +35,5 @@
       "fingerprint": "157a-68f45148895db165"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "A repeated call without a name, or anywhere outside the record's folder, writes nothing",
-      "note": "P1 calls record validate auth alone and compares only the files of blueprint/auth. A validate_all that writes, such as a summary kept in a file or a record.json brought up to date, and a named call that writes at the root of the repository or beside the record, leave every test green. No test that is not linked looks at it. P1 with argv [] and [auth], as P2 has it, comparing every file of repo, would prove it."
-    }
-  ]
+  "references": {}
 }

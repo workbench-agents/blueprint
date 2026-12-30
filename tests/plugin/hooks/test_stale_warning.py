@@ -72,6 +72,8 @@ def note(hook: Path, cwd: Path, command: str, env: dict[str, str] | None = None)
         "git add -A && git commit -m x",
         "git add -A\ngit push -u origin x",
         "git -c user.name=x commit",
+        "git -c user.name=\"A B\" -c 'user.email=a b' commit -m x",
+        "git --git-dir=.git commit",
         "GIT_TRACE=1 git push",
         "git --no-pager commit -m x",
         "git\tcommit -m x",
@@ -134,10 +136,45 @@ def test_the_repository_the_command_worked_in_is_the_one_checked(hook, repo, tmp
     assert (tmp_path / "ran").read_text().splitlines() == [str(other.resolve())]
 
 
-@pytest.mark.parametrize("command", ['cd "$THERE" && git push', "cd gone && git push", "git -C $THERE push"])
+@pytest.mark.parametrize(
+    "command",
+    ['cd "$THERE" && git push', "cd gone && git push", "git -C $THERE push", 'cd "$THERE" && git -C ../other push'],
+)
 def test_a_folder_it_cannot_enter_is_not_guessed_at(hook, repo, tmp_path, command):
+    repository(tmp_path / "other")
     assert note(hook, repo, command) is None
     assert not (tmp_path / "ran").exists()
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "cd ../other && git -C . push",
+        "git -C ../other -C blueprint push",
+        "cd ../other || exit 1; git push",
+        "cd ../other 2>/dev/null && git push",
+        'cd "$THERE" && git -C {other} push',
+    ],
+)
+def test_the_leading_cd_and_each_git_c_are_followed_in_turn(hook, repo, tmp_path, command):
+    other = repository(tmp_path / "other")
+    assert f"stale units in {other}: " in (note(hook, repo, command.format(other=other)) or "")
+
+
+def test_a_cd_that_does_not_lead_the_command_is_not_followed(hook, repo, tmp_path):
+    repository(tmp_path / "other")
+    assert f"stale units in {repo}: " in (note(hook, repo, "git add -A && cd ../other && git push") or "")
+
+
+def test_after_a_failed_command_the_note_answers_that_event(hook, repo):
+    event = {"tool_name": "Bash", "tool_input": {"command": "git commit -m x && false"}}
+    result = subprocess.run(
+        [hook, "PostToolUseFailure"], check=True, cwd=repo, env={"PATH": SYSTEM_PATH}, input=json.dumps(event),
+        capture_output=True, text=True, timeout=30,
+    )  # fmt: skip
+    output = json.loads(result.stdout)["hookSpecificOutput"]
+    assert output["hookEventName"] == "PostToolUseFailure"
+    assert "auth:D001. " in output["additionalContext"]
 
 
 def test_a_cd_claude_code_has_already_followed_is_not_followed_again(hook, repo):
@@ -158,6 +195,11 @@ def test_a_path_with_quotes_backslashes_and_tabs_is_named_as_it_is(hook, tmp_pat
     told = note(hook, odd, "git push")
     assert told is not None
     assert f"stale units in {odd}: " in told
+
+
+def test_each_of_several_stale_units_is_named(hook, repo, tmp_path):
+    answer(tmp_path, [STALE | {"unit": f"auth:D00{number}"} for number in (1, 2, 3)])
+    assert f"stale units in {repo}: auth:D001, auth:D002, auth:D003. " in (note(hook, repo, "git push") or "")
 
 
 def test_many_stale_units_are_named_up_to_twenty(hook, repo, tmp_path):

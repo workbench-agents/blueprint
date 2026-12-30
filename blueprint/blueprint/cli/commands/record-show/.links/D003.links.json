@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "efa99cca1e4c9c06",
   "anchors": [
     {
@@ -95,11 +95,5 @@
       "fingerprint": "793a-f77268eed1cd11fd"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "No command is added to read how the units cover the outline",
-      "note": "Nothing was added: the index holds no such command. No test would fail if one were: test_help_and_no_command_list_every_command compares the index with itself."
-    }
-  ]
+  "references": {}
 }

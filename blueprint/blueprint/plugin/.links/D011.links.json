@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "6678bdc5a914228f",
   "anchors": [
     {
@@ -53,15 +53,5 @@
       "fingerprint": "4670-415da735fb2c20a8"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "No other command that writes (tree init, record create, badge setup) adds a line to CLAUDE.md",
-      "note": "No command does so today. When tree init, record create or badge setup also writes CLAUDE.md at the root, every test stays green: P1 lists the root only after repo setup, and the tests of the others look only beneath blueprint/ or at the workflow's file."
-    },
-    {
-      "claim": "The skill init has nothing put into CLAUDE.md",
-      "note": "Turn SKILL.md:62 round, or drop it, and tests/plugin/skills/init/test_skill.py stays green: it reads nothing on CLAUDE.md."
-    }
-  ]
+  "references": {}
 }

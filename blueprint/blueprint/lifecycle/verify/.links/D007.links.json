@@ -1,18 +1,24 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "01b73864551abc39",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "part by part, makes up the changes that make the claim false; follows the tests with each change; proven only when, for every plain one, a test fails, hangs or crashes",
-      "fingerprint": "7e6f-7e6f8e6ff8888a10"
+      "name": "proven only when, for every plain one, a test fails, hangs or crashes; goes through the code that carries each claim part by part, and makes up the changes that make it false; follows the tests with each change",
+      "fingerprint": "b573-b573e83b452e284a"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "tries the cases they leave out",
-      "fingerprint": "ecc7-ecc75230397e3410"
+      "fingerprint": "b837-b837b54f228f07e5"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 4,
+      "name": "proven only when, for every plain one, a test fails, hangs or crashes",
+      "fingerprint": "57a9-825bedb4f70333f9"
     }
   ],
   "proofs": [],

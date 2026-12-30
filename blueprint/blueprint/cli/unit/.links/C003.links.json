@@ -3,60 +3,126 @@
   "wording": "1005e5405131e4c6",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 11,
+      "name": "by_unit: a unit anywhere in the tree that links to it stops the removal",
+      "fingerprint": "ed97-ee1217131ed5d674"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 11,
+      "name": "in_file: a damaged unit file: a unit anywhere in the tree that links to it stops the removal",
+      "fingerprint": "fd3c-57eea2964de021dd"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/references.py",
-      "lines": 38,
-      "name": "references_to",
-      "fingerprint": "55d1-8f9c23c81caf2b14"
+      "lines": 11,
+      "name": "referenced: a links file that names it in its references stops the removal",
+      "fingerprint": "55d1-7086687386a773f8"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/references.py",
+      "lines": 19,
+      "name": "references_to: a unit anywhere in the tree that links to it stops the removal; references_to: a links file that names it in its references stops the removal; references_to: a unit removed in the same call does not count",
+      "fingerprint": "9731-8f0acdf0813a3300"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 5,
+      "name": "delete: the refusal: a unit left behind that names it in of stops the removal",
+      "fingerprint": "523b-98644e6ea1f925cc"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 8,
+      "name": "delete: what still refers to them: a unit removed in the same call does not count; delete: what still refers to them: a unit left behind that names it in of stops the removal",
+      "fingerprint": "495d-6f0832e47c41b7d5"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 8,
+      "name": "files_of: the links file goes too: a unit removed in the same call does not count",
+      "fingerprint": "4b72-a9fb57d18669dd58"
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 3,
-      "name": "owners",
+      "name": "owners: a unit removed in the same call does not count; owners: a unit left behind that names it in of stops the removal",
       "fingerprint": "037b-4ea3c72f8bd7f4ad"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/remove.py",
-      "lines": 19,
-      "name": "remove: what refers to the units",
-      "fingerprint": "cbfb-aa40a726a9299777"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 5,
-      "name": "a damaged unit left behind stops it",
-      "fingerprint": "4259-57ff5d2b76253a2a"
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: a unit anywhere in the tree that links to it stops the removal",
+      "fingerprint": "5b11-50382924d3aeface"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 8,
-      "name": "only its references count",
-      "fingerprint": "0af1-f0913be8584f7313"
+      "lines": 14,
+      "name": "test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal: a links file that names it in its references stops the removal",
+      "fingerprint": "af34-166490aa24a43d00"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 9,
+      "name": "test_a_links_file_without_its_unit_that_stops_a_removal_is_left_to_the_user: a links file that names it in its references stops the removal",
+      "fingerprint": "807d-21b14bfb2e16a2e9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 21,
+      "name": "test_a_links_folder_that_cannot_be_read_stops_a_removal: a links file that names it in its references stops the removal",
+      "fingerprint": "e9a3-c46b98b967c475e5"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 6,
-      "name": "test_a_reference_from_a_unit_removed_with_it_does_not_count",
+      "name": "test_a_reference_from_a_unit_removed_with_it_does_not_count: a unit removed in the same call does not count",
       "fingerprint": "d9c4-01d25f8470a7f20a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 6,
+      "name": "test_a_unit_file_a_merge_left_in_conflict_still_stops_the_removal_of_what_it_links_to: a unit anywhere in the tree that links to it stops the removal",
+      "fingerprint": "0d28-575e7a528b271578"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 8,
+      "name": "test_a_unit_only_mentioned_in_the_texts_of_a_links_file_is_removed: a links file that names it in its references stops the removal",
+      "fingerprint": "0af1-f0913be8584f7313"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 17,
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: a unit removed in the same call does not count",
+      "fingerprint": "2616-f54511bfccbb588e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 11,
-      "name": "test_remove_refuses_a_unit_another_belongs_to_unless_both_go",
+      "name": "test_remove_refuses_a_unit_another_belongs_to_unless_both_go: a unit removed in the same call does not count; test_remove_refuses_a_unit_another_belongs_to_unless_both_go: a unit left behind that names it in of stops the removal",
       "fingerprint": "3fee-303ffc7a19dfe939"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 9,
-      "name": "test_remove_refuses_a_unit_another_record_names",
+      "name": "test_remove_refuses_a_unit_another_record_names: a unit anywhere in the tree that links to it stops the removal",
       "fingerprint": "042e-6c47170610987a81"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 17,
-      "name": "test_remove_refuses_a_unit_named_elsewhere",
+      "name": "test_remove_refuses_a_unit_named_elsewhere: a unit anywhere in the tree that links to it stops the removal; test_remove_refuses_a_unit_named_elsewhere: a links file that names it in its references stops the removal",
       "fingerprint": "cf97-42febee87ca5caee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 5,
+      "name": "test_remove_waits_while_a_unit_left_behind_is_damaged: a unit left behind that names it in of stops the removal",
+      "fingerprint": "4259-57ff5d2b76253a2a"
     }
   ],
   "references": {}

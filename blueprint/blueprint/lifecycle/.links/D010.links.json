@@ -5,58 +5,76 @@
     {
       "file": "plugin/hooks/hooks.json",
       "lines": 32,
-      "name": "PostToolUse and PostToolUseFailure: A hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "name": "PostToolUse and PostToolUseFailure: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes",
       "fingerprint": "cf16-0a7d68a4b99418b7"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "lines": 4,
-      "name": "It names the stale units and sends the agent to sync, not to link them by hand",
-      "fingerprint": "a408-60faa0ff31682f0d"
+      "lines": 3,
+      "name": "a note, and exit 0: it only warns",
+      "fingerprint": "f07b-6efd2cb3c2bd2e6b"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "lines": 4,
-      "name": "a note, and exit 0: It only warns",
-      "fingerprint": "b295-897a91d44324efb0"
-    },
-    {
-      "file": "plugin/hooks/stale-warning.sh",
-      "lines": 6,
-      "name": "only after a commit or a push: A hook in the plugin runs the stale check after the agent commits and after it pushes",
-      "fingerprint": "58bf-36a355b88ae8e041"
+      "lines": 8,
+      "name": "only after a commit or a push: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "fingerprint": "58bf-fc8edbc164308ae0"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 2,
-      "name": "runs blueprint links check: A hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "name": "runs links check: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes; runs links check: it names the stale units",
       "fingerprint": "7461-e6af4861cb634710"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "lines": 4,
+      "name": "the names and the text: it names the stale units",
+      "fingerprint": "a408-60faa0ff31682f0d"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "lines": 1,
+      "name": "the text: it sends the agent to sync, not to link them by hand",
+      "fingerprint": "b295-b295bea7a4681a81"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_hooks.py",
       "lines": 8,
-      "name": "test_the_stale_warning_is_registered_for_git_commands_that_worked_and_that_failed: A hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "name": "test_the_stale_warning_is_registered_for_git_commands_that_worked_and_that_failed: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes",
       "fingerprint": "5c5a-87f3a081a7eb2feb"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
-      "lines": 22,
-      "name": "It names the stale units and sends the agent to sync, not to link them by hand",
-      "fingerprint": "af34-f3d1259974634af7"
-    },
-    {
-      "file": "tests/plugin/hooks/test_stale_warning.py",
-      "lines": 19,
-      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: A hook in the plugin runs the stale check after the agent commits and after it pushes; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: It only warns",
-      "fingerprint": "af34-96974167e88088cb"
+      "lines": 24,
+      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it names the stale units; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it sends the agent to sync, not to link them by hand; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it only warns",
+      "fingerprint": "af34-a0911c0e6819455a"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 4,
-      "name": "test_after_any_other_command_nothing_is_checked: A hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "name": "test_after_any_other_command_nothing_is_checked: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes",
       "fingerprint": "77a6-3c1c55c2a0c9b06f"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 3,
+      "name": "test_each_of_several_stale_units_is_named: it names the stale units",
+      "fingerprint": "8c68-003ce7609f01c98e"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 29,
+      "name": "test_it_reads_the_reply_of_the_real_command: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes; test_it_reads_the_reply_of_the_real_command: it names the stale units",
+      "fingerprint": "d9fc-3a88d2b399279bfc"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 5,
+      "name": "test_many_stale_units_are_named_up_to_twenty: it names the stale units",
+      "fingerprint": "2c13-23a8ca4552a2fe71"
     }
   ],
   "references": {}

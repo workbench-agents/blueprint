@@ -110,33 +110,51 @@ def problem(root: Path, place: NewPlace, held: set[str]) -> str | None:
     return None
 
 
+def depth(line: bytes) -> int:
+    return len(line) - len(line.lstrip())
+
+
 def left_out(content: Content, start: int) -> int | None:
     # The line of the first decorator right above the place, or None when there is none. One that runs over several
-    # lines ends at a closing bracket, and its other lines stand deeper. A } ends other code, such as the test before.
-    def depth(line: bytes) -> int:
-        return len(line) - len(line.lstrip())
-
+    # lines ends at a closing bracket, and its other lines stand deeper. A } alone ends other code, such as the test
+    # before.
     first = None
+    level = depth(next(line for line in content.lines[start - 1 :] if line.strip()))
     for number in range(start - 1, 0, -1):
         line = content.lines[number - 1]
-        if not line.strip() or depth(line) < depth(content.lines[start - 1]):
+        if not line.strip() or depth(line) < level:
             break
-        if depth(line) > depth(content.lines[start - 1]):
+        if depth(line) > level:
             continue
         if line.lstrip().startswith(b"@"):
             first = number
-        elif not line.lstrip().startswith(b")"):
+        elif not line.lstrip().startswith((b")", b"]", b"})", b"},")):
             break
     return first
 
 
-def undecorated(root: Path, place: NewPlace) -> str | None:
-    # A test's decorators hold its cases and what skips it, so a proof without them would not see one change.
+def cut_off(content: Content, place: NewPlace) -> int | None:
+    # The first line below the place that is still part of its test, as it stands deeper than the place's first line.
+    first = next(line for line in content.cut(place.start, place.end) if line.strip())
+    for number, line in enumerate(content.lines[place.end :], place.end + 1):
+        if line.strip():
+            return number if depth(line) > depth(first) else None
+    return None
+
+
+def not_whole(root: Path, place: NewPlace) -> list[str]:
+    # A test's decorators hold its cases and what skips it, and its last lines may hold its assertion, so a proof
+    # without them would not see one change (links:D047).
     content = content_of(root, place.file)
-    first = None if content is None else left_out(content, place.start)
-    if first is None:
-        return None
-    return f"{place.file} lines {place.start} to {place.end} leave out the decorators above them: start at line {first}"
+    if content is None:
+        return []
+    at = f"{place.file} lines {place.start} to {place.end}"
+    wrong = []
+    if (first := left_out(content, place.start)) is not None:
+        wrong.append(f"{at} leave out the decorators above them: start at line {first}")
+    if (more := cut_off(content, place)) is not None:
+        wrong.append(f"{at} end before the test does: line {more} is still part of it")
+    return wrong
 
 
 def problems(root: Path, kinds: dict[str, list[NewPlace]]) -> list[str]:
@@ -144,9 +162,9 @@ def problems(root: Path, kinds: dict[str, list[NewPlace]]) -> list[str]:
     found = []
     for kind, places in kinds.items():
         for index, place in enumerate(places):
-            wrong = problem(root, place, held) or (undecorated(root, place) if kind == "proofs" else None)
-            if wrong is not None:
-                found.append(f"{kind}.{index}: {wrong}")
+            fault = problem(root, place, held)
+            wrong = [fault] if fault else not_whole(root, place) if kind == "proofs" else []
+            found += [f"{kind}.{index}: {one}" for one in wrong]
     return found
 
 

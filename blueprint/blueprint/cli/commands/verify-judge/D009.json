@@ -1,7 +1,7 @@
 {
   "id": "D009",
   "title": "A judgement of what is no longer there is refused",
-  "statement": "`verify show` gives each unit a token, `seen`, made from its wording, that of the units it cites, and its code and tests; `verify judge` refuses the unit when it differs. Once every file can be read, the faults of all units are told at once, of a changed unit only that, and nothing is recorded.",
+  "statement": "`verify show` gives each unit a token, `seen`, made from its wording, that of the units it cites, and its code and tests; `verify judge` refuses the unit when it differs. Once every record is there and every file can be read, the faults of all units are told at once, of a changed unit only that, and nothing is recorded.",
   "why": "The code can change while the verifier reads. Code that only shifted keeps its token. Delegated (U4).",
   "topic": "interface",
   "section": "failure"

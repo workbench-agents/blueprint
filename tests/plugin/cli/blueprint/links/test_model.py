@@ -62,7 +62,6 @@ def linked(state: str, **fields: object) -> dict[str, object]:
         (linked("implemented", wording=None), "should be a valid string"),
         (linked("implemented", anchors=[]), "has at least one anchor"),
         (linked("verified", anchors=[]), "has at least one anchor"),
-        (linked("verified", proofs=[]), "a verified unit has at least one proof"),
         (linked("verified", unproven=[{"claim": "x", "note": "n"}]), "a verified unit has no unproven claim"),
         (linked("implemented", references={"auth:D003": "D003"}), "should match pattern"),
     ],
@@ -82,6 +81,14 @@ def test_a_place_keeps_no_line_numbers():
         Place.model_validate(place("a.py", 2).model_dump() | {"start": 1})
 
 
-def test_an_implemented_unit_may_lack_a_proof_and_a_verified_one_has_one():
+def test_a_unit_may_lack_a_proof_implemented_or_verified():
     assert LinksFile.model_validate(linked("implemented", proofs=[])).state is UnitState.IMPLEMENTED
-    assert LinksFile.model_validate(linked("verified", references={"auth:D003": FINGERPRINT})).proofs
+    assert LinksFile.model_validate(linked("verified", proofs=[])).state is UnitState.VERIFIED
+
+
+@pytest.mark.parametrize("unit", ["../auth:D001", "auth:D001/x"])
+@pytest.mark.parametrize("noun", ["sync", "verify"])
+def test_a_judgement_of_a_malformed_unit_is_refused(auth, cli, noun, unit):
+    code, reply = cli(noun, "judge", stdin={"units": [{"unit": unit}]})
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "units.0.unit: " in reply["message"]

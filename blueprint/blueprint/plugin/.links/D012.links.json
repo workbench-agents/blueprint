@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "26f7bd70c8bbaed9",
+  "wording": "a684cdc577e7b27c",
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "lines": 4,
-      "name": "a folder it cannot enter: It is silent when it cannot enter that folder or the check gives no answer",
-      "fingerprint": "d818-a6a87fad465dab8f"
+      "lines": 10,
+      "name": "a folder it cannot enter: It is silent when there is no such folder or no answer",
+      "fingerprint": "3ce4-bd345134ecdcee68"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
@@ -29,20 +29,26 @@
     {
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 3,
-      "name": "no answer: It is silent when it cannot enter that folder or the check gives no answer; links check run: a hook runs links check and tells Claude the stale units",
+      "name": "no answer: It is silent when there is no such folder or no answer; links check run: a hook runs links check and tells Claude the stale units",
       "fingerprint": "7461-5b95f457a66999ca"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "lines": 6,
-      "name": "the command read: with git commit or git push",
-      "fingerprint": "58bf-36a355b88ae8e041"
+      "lines": 8,
+      "name": "the command read: with git commit or git push, and only -C, -c or --name options between",
+      "fingerprint": "58bf-fc8edbc164308ae0"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "lines": 7,
+      "lines": 2,
+      "name": "the event named in the reply: After a command of the agent's, a failed one too",
+      "fingerprint": "f07b-f605eeb049934618"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "lines": 15,
       "name": "the folder found: and the folder checked: the one git -C or a leading cd names, else the session's",
-      "fingerprint": "4a25-d5db06844297e72b"
+      "fingerprint": "9c95-64fee0b966461978"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
@@ -96,9 +102,15 @@
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
-      "lines": 4,
-      "name": "test_a_folder_it_cannot_enter_is_not_guessed_at: It is silent when it cannot enter that folder or the check gives no answer",
-      "fingerprint": "810d-f43a553c2bf1f573"
+      "lines": 3,
+      "name": "test_a_cd_that_does_not_lead_the_command_is_not_followed: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "fingerprint": "a7f2-e45575b596343dc5"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 8,
+      "name": "test_a_folder_it_cannot_enter_is_not_guessed_at: It is silent when there is no such folder or no answer",
+      "fingerprint": "af34-ecfde257aacd877b"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
@@ -114,14 +126,20 @@
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
-      "lines": 22,
-      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: with git commit or git push; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: and the folder checked: the one git -C or a leading cd names, else the session's; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a hook runs links check and tells Claude the stale units; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: It blocks nothing",
-      "fingerprint": "af34-f3d1259974634af7"
+      "lines": 24,
+      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: with git commit or git push, and only -C, -c or --name options between; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: and the folder checked: the one git -C or a leading cd names, else the session's; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a hook runs links check and tells Claude the stale units; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: It blocks nothing",
+      "fingerprint": "af34-a0911c0e6819455a"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 9,
+      "name": "test_after_a_failed_command_the_note_answers_that_event: After a command of the agent's, a failed one too",
+      "fingerprint": "2946-7a82c4702466d5e9"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 4,
-      "name": "test_after_any_other_command_nothing_is_checked: with git commit or git push",
+      "name": "test_after_any_other_command_nothing_is_checked: with git commit or git push, and only -C, -c or --name options between",
       "fingerprint": "77a6-3c1c55c2a0c9b06f"
     },
     {
@@ -144,6 +162,12 @@
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 13,
+      "name": "test_the_leading_cd_and_each_git_c_are_followed_in_turn: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "fingerprint": "af34-f5db7eac6a5ff198"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 20,
       "name": "test_the_repository_the_command_worked_in_is_the_one_checked: and the folder checked: the one git -C or a leading cd names, else the session's",
       "fingerprint": "af34-4db7528b6c552109"
@@ -157,12 +181,18 @@
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 4,
-      "name": "test_without_an_answer_from_the_check_it_says_nothing: It is silent when it cannot enter that folder or the check gives no answer",
+      "name": "test_without_an_answer_from_the_check_it_says_nothing: It is silent when there is no such folder or no answer",
       "fingerprint": "682c-9a592f140c9198b3"
     }
   ],
   "references": {
     "lifecycle:D010": "9752597511741392",
     "plugin:D005": "652d64e8649915eb"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "It sees git with no other option",
+      "note": "stale-warning.sh:19: with --[a-z-]+ loosened to --?[a-zA-Z-]+, git -P push is seen, and every test stays green. test_after_any_other_command_nothing_is_checked (tests/plugin/hooks/test_stale_warning.py:93) tries other commands, none with commit or push behind another option. No other test does. A case \"git -P push\" there would prove it."
+    }
+  ]
 }

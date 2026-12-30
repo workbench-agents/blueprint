@@ -1,61 +1,103 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "be1db3b5ea42ffbb",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "one agent marks each claim",
-      "fingerprint": "f585-f58550ed7291cf35"
+      "name": "one agent marks each claim of a unit",
+      "fingerprint": "2fff-2fffe1744a068336"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "the agent judges, the CLI gives the verdict",
+      "name": "one agent marks each claim of a unit",
       "fingerprint": "3a0d-3a0ddb4dcc2fa391"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 12,
-      "name": "only a unit in step is linked",
-      "fingerprint": "e3ea-781986c5a6209871"
+      "lines": 2,
+      "name": "action_of: a unit not in step: only a unit in step is linked",
+      "fingerprint": "67f9-d97116522b626392"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "judge: only what is linked is written: only a unit in step is linked",
+      "fingerprint": "137e-137ee3e28e5eeb86"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 4,
+      "name": "prepared: a unit in step alone: only a unit in step is linked",
+      "fingerprint": "afe8-3546d143e6b64f63"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 1,
+      "name": "Claim.mark: one agent marks each claim of a unit",
+      "fingerprint": "9330-93301f137dc6923b"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 4,
-      "name": "high, medium or low",
+      "name": "Confidence: it says how sure it is: high, medium or low",
       "fingerprint": "ce72-40d7b87b6793a8cb"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 8,
-      "name": "marks each claim",
-      "fingerprint": "249f-3c8bcd2643f6130f"
+      "lines": 1,
+      "name": "Judgement.confidence: it says how sure it is: high, medium or low",
+      "fingerprint": "2144-21447dbe02d65f15"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 8,
-      "name": "the verdict follows from the marks",
-      "fingerprint": "5b21-9d500b30e7474029"
+      "name": "Mark: one agent marks each claim of a unit",
+      "fingerprint": "249f-0ba357da085d0474"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 7,
-      "name": "the verdicts",
+      "name": "Verdict: the verdicts are in step, revise, conflict, not built and not code",
       "fingerprint": "62a5-536cbed0553e42c9"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 8,
+      "name": "verdict_of: the verdict follows from the marks",
+      "fingerprint": "5b21-9d500b30e7474029"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 12,
-      "name": "only a unit in step is linked",
+      "name": "test_a_unit_not_in_step_is_not_linked: only a unit in step is linked",
       "fingerprint": "af34-839f65dd1e45d9e0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 13,
+      "name": "test_schema_returns_the_form_and_what_each_word_means: one agent marks each claim of a unit; test_schema_returns_the_form_and_what_each_word_means: it says how sure it is: high, medium or low; test_schema_returns_the_form_and_what_each_word_means: the verdicts are in step, revise, conflict, not built and not code",
+      "fingerprint": "e89e-704e07004a44a183"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 13,
+      "name": "test_the_units_that_wait_are_named_with_the_most_serious_first: only a unit in step is linked",
+      "fingerprint": "b7e7-63a0d4eaf5aff6b8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 20,
+      "name": "test_a_judgement_that_does_not_fit_itself_is_refused: it says how sure it is: high, medium or low",
+      "fingerprint": "af34-2d0115b5cabbeeb7"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 16,
-      "name": "the verdict follows from the marks",
+      "name": "test_the_verdict_follows_from_the_marks_and_from_what_was_meant: the verdict follows from the marks; test_the_verdict_follows_from_the_marks_and_from_what_was_meant: the verdicts are in step, revise, conflict, not built and not code",
       "fingerprint": "af34-3e8979691b82a580"
     }
   ],

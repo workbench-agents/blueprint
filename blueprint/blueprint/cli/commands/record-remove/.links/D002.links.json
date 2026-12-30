@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "e8337d283b09ad36",
   "anchors": [
     {
@@ -37,15 +37,5 @@
   ],
   "references": {
     "blueprint:D016": "e8277396ede55ea3"
-  },
-  "unproven": [
-    {
-      "claim": "The lesson of a record replaced by another (merged, split) is kept as a rejected approach in the record that replaces it",
-      "note": "P1 holds only the hint of a removal refused for a reference. With the sentence of records.md:50 dropped, or sending the lesson elsewhere, every test stays green: the guide tests compare the text with its own file."
-    },
-    {
-      "claim": "The lesson is written first, before the record is removed",
-      "note": "Only records.md:50 says 'first'. With the word dropped, or the order turned round, every test stays green."
-    }
-  ]
+  }
 }

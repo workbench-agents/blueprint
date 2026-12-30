@@ -5,105 +5,123 @@
     {
       "file": "plugin/cli/blueprint/outline/model.py",
       "lines": 1,
-      "name": "Line: A description or a reason in an outline may be up to 10% over its limit",
+      "name": "Line: a description or a reason in an outline may be up to 10% over its limit; Line: the schema's limit: the agent is only ever told the stated limit",
       "fingerprint": "775b-775b294e33701716"
     },
     {
       "file": "plugin/cli/blueprint/record/model.py",
       "lines": 1,
-      "name": "a record's name: No other field has the tolerance",
+      "name": "a record's name: no other field has the tolerance",
       "fingerprint": "1c91-1c919b7cd1a71def"
     },
     {
       "file": "plugin/cli/blueprint/shared/text.py",
       "lines": 1,
-      "name": "TOLERANCE_PERCENT: A unit's title, statement and why may be up to 10% over their limit",
+      "name": "TOLERANCE_PERCENT: a unit's title, statement and why may be up to 10% over their limit",
       "fingerprint": "3214-32144b8795f2160d"
     },
     {
       "file": "plugin/cli/blueprint/shared/text.py",
       "lines": 1,
-      "name": "within: A unit's title, statement and why may be up to 10% over their limit",
+      "name": "within: a unit's title, statement and why may be up to 10% over their limit",
       "fingerprint": "fa64-fa64ee3598bdeb0f"
     },
     {
       "file": "plugin/cli/blueprint/shared/text.py",
       "lines": 5,
-      "name": "within: the error: The agent is only ever told the stated limit",
+      "name": "within: the count and the error: the agent is only ever told the stated limit",
       "fingerprint": "fa64-1e1304cf8cf638fe"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 2,
-      "name": "the texts of sync and verify: No other field has the tolerance",
+      "name": "the texts of sync and verify: no other field has the tolerance",
       "fingerprint": "0939-2e1496a4ecc4ba05"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 3,
-      "name": "Title, Statement, Why: A unit's title, statement and why may be up to 10% over their limit",
+      "name": "Title, Statement, Why: a unit's title, statement and why may be up to 10% over their limit; the schema's limits: the agent is only ever told the stated limit",
       "fingerprint": "7c6e-f7a1cbfd371dc89b"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/model.py",
-      "lines": 4,
-      "name": "the schema's limits: The agent is only ever told the stated limit",
-      "fingerprint": "6cfc-879072af7b32c7fb"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
       "lines": 7,
-      "name": "test_a_text_a_little_over_its_limit_is_accepted_and_trimmed: A description or a reason in an outline may be up to 10% over its limit",
+      "name": "test_a_text_a_little_over_its_limit_is_accepted_and_trimmed: a description or a reason in an outline may be up to 10% over its limit",
       "fingerprint": "f627-a7c67eb55a4af337"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
       "lines": 27,
-      "name": "test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: A description or a reason in an outline may be up to 10% over its limit",
+      "name": "test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: a description or a reason in an outline may be up to 10% over its limit",
       "fingerprint": "af34-ed8952983e366fd7"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
       "lines": 10,
-      "name": "test_the_schema_holds_the_sections_and_the_marks_with_their_limits: The agent is only ever told the stated limit",
+      "name": "test_the_schema_holds_the_sections_and_the_marks_with_their_limits: the agent is only ever told the stated limit",
       "fingerprint": "162e-e1f121ef100c67c3"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_model.py",
       "lines": 7,
-      "name": "test_every_failing_field_is_named_at_once_and_nothing_is_written: No other field has the tolerance",
+      "name": "test_every_failing_field_is_named_at_once_and_nothing_is_written: no other field has the tolerance",
       "fingerprint": "d225-70caebf4b95385a2"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 20,
-      "name": "test_a_judgement_that_does_not_fit_itself_is_refused: No other field has the tolerance",
+      "name": "test_a_judgement_that_does_not_fit_itself_is_refused: no other field has the tolerance",
       "fingerprint": "af34-2d0115b5cabbeeb7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 6,
+      "name": "test_every_text_over_its_limit_is_told_with_the_limit_and_its_length: no other field has the tolerance",
+      "fingerprint": "6ef5-1eaf18670317ee24"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 3,
+      "name": "test_what_shows_that_a_difference_was_meant_is_refused_right_over_its_limit: no other field has the tolerance",
+      "fingerprint": "074e-1e07f4119eebd8dc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 4,
+      "name": "test_a_statement_further_over_its_limit_is_refused: a unit's title, statement and why may be up to 10% over their limit",
+      "fingerprint": "2474-d56fdf5dc5bfcd13"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 5,
-      "name": "test_a_text_a_little_over_its_limit_is_accepted: A unit's title, statement and why may be up to 10% over their limit",
+      "name": "test_a_text_a_little_over_its_limit_is_accepted: a unit's title, statement and why may be up to 10% over their limit",
       "fingerprint": "5cd5-d5d40cf5f882c8dc"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 10,
-      "name": "test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else: A unit's title, statement and why may be up to 10% over their limit; test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else: The agent is only ever told the stated limit",
+      "name": "test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else: a unit's title, statement and why may be up to 10% over their limit; test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else: the agent is only ever told the stated limit",
       "fingerprint": "4f14-c2a1ce0d62b6dc4e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 12,
-      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: The agent is only ever told the stated limit",
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: the agent is only ever told the stated limit",
       "fingerprint": "d7ea-20fc979487279bed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 7,
+      "name": "test_a_note_has_at_most_500_characters_in_one_line: no other field has the tolerance",
+      "fingerprint": "525f-692b10f0f87b2801"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
       "lines": 22,
-      "name": "test_a_judgement_that_contradicts_itself_is_refused: No other field has the tolerance",
+      "name": "test_a_judgement_that_contradicts_itself_is_refused: no other field has the tolerance",
       "fingerprint": "af34-6c0d2f53aadb6f1c"
     }
   ],

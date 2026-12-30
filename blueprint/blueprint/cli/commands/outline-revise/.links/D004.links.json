@@ -1,50 +1,104 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "3145174b953eb034",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "lines": 18,
-      "name": "no comparison with a damaged outline, no place for a damaged unit",
-      "fingerprint": "06db-bbe20064ea5a2517"
+      "lines": 6,
+      "name": "revise, no comparison with a damaged outline: while the old outline.json is damaged, the new one is checked against the types alone",
+      "fingerprint": "8a9e-4f17c5c602c07aa3"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "lines": 8,
-      "name": "the new one is checked against the types",
-      "fingerprint": "1075-7f1472c94bc29de6"
+      "lines": 9,
+      "name": "revise, the check against the types: while the old outline.json is damaged, the new one is checked against the types alone",
+      "fingerprint": "1075-3ea576ba30179490"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "lines": 1,
+      "name": "revise, the units that hold a place: a damaged unit holds no place",
+      "fingerprint": "8688-8688ad75b8ff6355"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 11,
-      "name": "record validate reports each sound unit whose place is gone",
+      "name": "place_issues: record validate then reports each sound unit whose place is gone",
       "fingerprint": "e3c5-bc43982510649966"
     },
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
-      "lines": 6,
-      "name": "the repair of a damaged unit is refused until its place is right",
-      "fingerprint": "471a-2ac9f582fe40d6b6"
+      "lines": 1,
+      "name": "revise: the repair of a damaged one is refused until its place is right",
+      "fingerprint": "41c5-41c533b165aef16f"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/writing.py",
+      "lines": 13,
+      "name": "check_place: the repair of a damaged one is refused until its place is right",
+      "fingerprint": "cb91-9d942848c764c901"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "lines": 21,
-      "name": "a damaged unit holds no place",
-      "fingerprint": "af34-b911de3209381207"
+      "lines": 9,
+      "name": "test_a_damaged_outline_is_replaced_whatever_sits_in_it_and_validate_reports_what_lost_its_place: while the old outline.json is damaged, the new one is checked against the types alone; test_a_damaged_outline_is_replaced_whatever_sits_in_it_and_validate_reports_what_lost_its_place: record validate then reports each sound unit whose place is gone",
+      "fingerprint": "c23c-29e79b110ba49613"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 9,
-      "name": "no comparison, and validate reports what lost its place",
-      "fingerprint": "c23c-29e79b110ba49613"
+      "name": "test_a_mark_that_replaces_a_damaged_outline_is_not_held_to_units_and_validate_reports_each: while the old outline.json is damaged, the new one is checked against the types alone; test_a_mark_that_replaces_a_damaged_outline_is_not_held_to_units_and_validate_reports_each: record validate then reports each sound unit whose place is gone",
+      "fingerprint": "6e5c-014868ab24e5ca1a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 21,
+      "name": "test_a_unit_whose_place_is_not_in_the_outline_does_not_block_it: a damaged unit holds no place",
+      "fingerprint": "af34-b911de3209381207"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 31,
+      "name": "test_what_the_types_do_not_require_is_refused_and_nothing_is_written: while the old outline.json is damaged, the new one is checked against the types alone",
+      "fingerprint": "af34-ef218b296918470a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 18,
+      "name": "test_a_misplaced_units_fix_names_the_outline_change_that_works: record validate then reports each sound unit whose place is gone",
+      "fingerprint": "af34-81dd05d71811bf02"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 6,
+      "name": "test_a_unit_in_a_marked_section_is_told_to_remove_the_mark_on_the_section: record validate then reports each sound unit whose place is gone",
+      "fingerprint": "1492-0071f698874368a9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 11,
+      "name": "test_a_misplaced_unit_is_an_issue_with_the_problem_and_fix_of_record_show: record validate then reports each sound unit whose place is gone",
+      "fingerprint": "1433-87d05365d47ac21c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 20,
+      "name": "test_a_place_marked_not_applicable_takes_no_unit: the repair of a damaged one is refused until its place is right",
+      "fingerprint": "af34-d4d34b302f9d72ef"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 7,
-      "name": "the repair of a damaged unit is refused until its place is right",
+      "name": "test_the_repair_of_a_damaged_unit_is_refused_until_its_place_is_right: the repair of a damaged one is refused until its place is right",
       "fingerprint": "05c0-45fe2ed3f3fe47fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 21,
+      "name": "test_a_place_the_record_does_not_allow_is_refused_with_the_places_it_allows: the repair of a damaged one is refused until its place is right",
+      "fingerprint": "af34-884c5df939d070fe"
     }
   ],
   "references": {}

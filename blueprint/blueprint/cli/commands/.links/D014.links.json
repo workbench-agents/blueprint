@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "262240844834b9b1",
   "anchors": [
     {
@@ -42,6 +42,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 2,
+      "name": "test_a_shortened_verb_is_an_unknown_command: it is matched exactly, with no abbreviation",
+      "fingerprint": "de6b-91a4b2e407e41ce0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 20,
       "name": "test_unknown_command_says_what_can_be_run: it is matched exactly, with no abbreviation; test_unknown_command_says_what_can_be_run: there is no default subcommand",
       "fingerprint": "af34-c56c0505fa44b4a3"
@@ -53,15 +59,5 @@
       "fingerprint": "a47e-50013ef6c18455b8"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "No abbreviation of the verb",
-      "note": "command_of (cli/main.py:17) taking a verb that starts with argv[1] makes `record sho` run, and every test stays green: P3 has `rec show` for the noun, but for the verb only `nope` and `show auth`, which begin no verb. No other test sends a shortened verb. A case [\"record\", \"sho\"] in P3 would prove it."
-    },
-    {
-      "claim": "No two verbs mean nearly the same",
-      "note": "P2 watches one word. A `record update` beside `unit revise`, or a `record delete` beside `record remove`, with its usage, leaves every test green: no test holds the list of verbs."
-    }
-  ]
+  "references": {}
 }

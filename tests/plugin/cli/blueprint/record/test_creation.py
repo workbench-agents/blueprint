@@ -1,6 +1,9 @@
+from pathlib import Path
+
 import pytest
 
-from tests.plugin.cli.blueprint.support import AUTH, SYSTEM, record_file
+from blueprint.tree import store as tree
+from tests.plugin.cli.blueprint.support import AUTH, SYSTEM, lock_is_held, record_file
 
 UNDER = ("record", "create", "--under", "blueprint")
 CLI_RECORD = {"name": "The CLI", "short_name": "cli", "types": ["code"]}
@@ -16,6 +19,30 @@ def test_creating_the_same_record_twice_is_a_conflict(repo, cli):
     assert reply["error"] == "conflict"
     assert "record show auth" in reply["hint"]
     assert path.read_text() == before
+
+
+def test_a_name_a_record_elsewhere_in_the_tree_holds_is_refused(repo, cli):
+    cli("tree", "init", stdin=SYSTEM)
+    cli(*UNDER, stdin=AUTH)
+    cli(*UNDER, stdin=SYSTEM | {"short_name": "lifecycle"})
+    code, reply = cli("record", "create", "--under", "lifecycle", stdin=AUTH)
+    assert (code, reply["error"]) == (1, "conflict"), reply
+    assert not (repo / "blueprint" / "blueprint" / "lifecycle" / "auth").exists()
+
+
+def test_the_place_and_the_name_of_a_new_record_are_checked_under_the_lock_of_the_repository(repo, cli, monkeypatch):
+    cli("tree", "init", stdin=SYSTEM)
+    held = []
+    walk = tree.records_under
+
+    def probed(top: Path) -> list[Path]:
+        held.append(lock_is_held(repo))
+        return walk(top)
+
+    monkeypatch.setattr(tree, "records_under", probed)
+    code, reply = cli(*UNDER, stdin=AUTH)
+    assert code == 0, reply
+    assert held == [True, True]
 
 
 def test_a_record_is_created_in_the_folder_of_the_record_it_goes_under(repo, cli):

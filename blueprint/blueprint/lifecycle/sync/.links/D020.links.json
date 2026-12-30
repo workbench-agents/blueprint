@@ -18,15 +18,63 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "what follows from them comes from the reply of sync judge",
-      "fingerprint": "4ea9-4ea9793918e0c744"
+      "fingerprint": "8aba-8aba0ee546e168f0"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "judge: what follows from them comes from the reply of sync judge",
+      "fingerprint": "0615-061533fddbc7f7e2"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 10,
+      "name": "schema: the words of a judgement and what each means come from sync schema",
+      "fingerprint": "5099-4ea7d9b8df72f5ec"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 12,
+      "name": "shown: what follows from them comes from the reply of sync judge",
+      "fingerprint": "1582-28a361113d19cbde"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
       "lines": 12,
-      "name": "the words of a judgement and what each means come from sync schema",
+      "name": "test_a_guide_repeats_no_list_the_cli_holds: the skill names no list the CLI holds",
       "fingerprint": "af34-91fea67e91f7781b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "lines": 7,
+      "name": "test_the_guides_to_sync_and_verify_name_the_commands_they_run_on: the words of a judgement and what each means come from sync schema",
+      "fingerprint": "fef8-c357042f3859945f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 7,
+      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: what follows from them comes from the reply of sync judge",
+      "fingerprint": "d81e-8412752cbc89d918"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 13,
+      "name": "test_schema_returns_the_form_and_what_each_word_means: the words of a judgement and what each means come from sync schema",
+      "fingerprint": "e89e-704e07004a44a183"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 38,
+      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_that_one_unit_at_least_is_sent: the words of a judgement and what each means come from sync schema",
+      "fingerprint": "b46b-2817fb647f618ad8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 13,
+      "name": "test_the_units_that_wait_are_named_with_the_most_serious_first: what follows from them comes from the reply of sync judge",
+      "fingerprint": "b7e7-63a0d4eaf5aff6b8"
     }
   ],
   "references": {}

@@ -1,11 +1,23 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "3f7531334b15ae7c",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 3,
+      "name": "create: write and reply: unit create returns the unit it wrote",
+      "fingerprint": "64db-58bb5c2f6c3c8b9b"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 3,
+      "name": "revise: write and reply: unit revise returns the unit it wrote",
+      "fingerprint": "64db-58bb5c2f6c3c8b9b"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/writing.py",
       "lines": 2,
-      "name": "reply",
+      "name": "reply: unit create returns the unit it wrote; reply: unit revise returns the unit it wrote",
       "fingerprint": "6a6f-015934a386ec96fc"
     }
   ],
@@ -13,8 +25,14 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 8,
-      "name": "test_a_created_unit_is_returned_with_its_id_and_the_records_folder",
+      "name": "test_a_created_unit_is_returned_with_its_id_and_the_records_folder: unit create returns the unit it wrote",
       "fingerprint": "87f9-ded22e29f1ee4e2e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 11,
+      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: unit revise returns the unit it wrote",
+      "fingerprint": "9ca7-683ef5745f0d89f6"
     }
   ],
   "references": {}

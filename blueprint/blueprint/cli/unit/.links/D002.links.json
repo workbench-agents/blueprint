@@ -1,20 +1,26 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "bb7643711fcd68e0",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/store.py",
-      "lines": 7,
-      "name": "unit_file, unit_numbers",
-      "fingerprint": "ac3d-820e56cdc125f1c0"
+      "lines": 2,
+      "name": "unit_file: the file is named by its number and nothing else; unit_file: the title is not put in the name",
+      "fingerprint": "ac3d-09ab70c042fa2551"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 3,
+      "name": "unit_numbers: the file is named by its number and nothing else",
+      "fingerprint": "6c41-9597c2ab605fa9e1"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
-      "lines": 6,
-      "name": "test_a_folder_named_like_a_unit_is_not_a_unit",
-      "fingerprint": "d1ac-3dd4760664263070"
+      "lines": 7,
+      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: the file is named by its number and nothing else; test_a_unit_file_holds_its_id_and_its_written_fields: the title is not put in the name",
+      "fingerprint": "de81-0172a6666f3b1764"
     }
   ],
   "references": {}

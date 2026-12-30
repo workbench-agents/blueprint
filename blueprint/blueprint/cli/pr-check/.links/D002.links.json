@@ -1,11 +1,11 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "19884b71d60c29bd",
   "anchors": [
     {
       "file": ".github/workflows/records.yml",
       "lines": 2,
-      "name": "reads valid",
+      "name": "the test of the reply: the check reads valid in the reply of record validate, never the exit status",
       "fingerprint": "0b1c-04f1e2068d5a25a0"
     }
   ],
@@ -13,7 +13,7 @@
     {
       "file": "tests/github/workflows/test_records.py",
       "lines": 14,
-      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status",
+      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: the check reads valid in the reply of record validate, never the exit status",
       "fingerprint": "02ee-fcecf97e0dd6de7f"
     }
   ],

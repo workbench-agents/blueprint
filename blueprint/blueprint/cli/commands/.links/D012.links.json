@@ -1,6 +1,6 @@
 {
-  "state": "implemented",
-  "wording": "b055ab783f207ccf",
+  "state": "verified",
+  "wording": "1f8cddd740fec7a6",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
@@ -43,9 +43,21 @@
       "lines": 17,
       "name": "repo_root: a reply that returns a record names the record's folder by its full path",
       "fingerprint": "cd46-f8c411b156898cc3"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 3,
+      "name": "wordings: one to link a unit that cites a damaged unit gives that unit's name",
+      "fingerprint": "04e5-9aebb1e6ea844e94"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "test_the_damaged_files_of_every_record_are_named_with_the_command_for_each: a refusal that names other damaged files gives each by its path from the repository's root",
+      "fingerprint": "d116-74a154b512719d3f"
+    },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 12,
@@ -69,6 +81,18 @@
       "lines": 9,
       "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: a reply that returns a record names the record's folder by its full path",
       "fingerprint": "e377-b39e58e8e84aa737"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 10,
+      "name": "test_a_refusal_about_a_record_file_names_it_by_its_full_path: a refusal about its record.json names the folder by its full path",
+      "fingerprint": "5b3e-1d0acaea2f965625"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 8,
+      "name": "test_a_damaged_cited_unit_is_repaired_first: one to link a unit that cites a damaged unit gives that unit's name",
+      "fingerprint": "a386-1f205fc84c0afdf0"
     }
   ],
   "references": {}

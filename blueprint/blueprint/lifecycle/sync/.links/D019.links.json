@@ -1,29 +1,29 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "4a061e5a1ef1574c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "names to the user a decision no unit holds, with its lines",
-      "fingerprint": "e3b0-e3b04da630f330fc"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/sync.md",
-      "lines": 1,
-      "name": "names to the user a decision no unit holds, with its lines; writes no unit for it",
-      "fingerprint": "87bd-87bd43b0109d4938"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/sync.md",
-      "lines": 1,
-      "name": "proposed, and written only once the user agrees",
+      "name": "a decision no unit records that its reading settles is named to the user, with its lines; no unit is written for it until they agree",
       "fingerprint": "662e-662e123e7f2c8445"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "written once the user agrees",
+      "name": "a decision no unit records that its reading settles is named to the user, with its lines; no unit is written for it until they agree",
+      "fingerprint": "87bd-87bd43b0109d4938"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "it searches for such decisions only in the code D021 names",
+      "fingerprint": "bdcc-bdccb85c6b9f218f"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "no unit is written for it until they agree",
       "fingerprint": "a19e-a19e206ead917322"
     }
   ],

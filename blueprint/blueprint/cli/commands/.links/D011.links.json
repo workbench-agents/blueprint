@@ -10,15 +10,15 @@
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
-      "lines": 13,
-      "name": "field_errors: When what was sent does not fit its schema, the error lists every failing field at once; field_errors: A short name is told with its pattern",
-      "fingerprint": "f7c8-c98cb3ebfbec2154"
+      "lines": 3,
+      "name": "field_errors: A limit of length is told with the actual count",
+      "fingerprint": "072e-183bfa13f6f5c0f9"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
-      "lines": 3,
-      "name": "field_errors: the count: A limit of length is told with the actual count",
-      "fingerprint": "481f-9de38a8e0052902c"
+      "lines": 16,
+      "name": "field_errors: A short name is told with its pattern; field_errors: When what was sent does not fit its schema, the error lists every failing field at once",
+      "fingerprint": "f7c8-3921606e7c545b0e"
     },
     {
       "file": "plugin/cli/blueprint/shared/stdin.py",
@@ -55,7 +55,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_model.py",
       "lines": 4,
-      "name": "test_an_empty_text_and_a_short_name_that_is_too_long_are_told_what_they_have_to_be: A limit of length is told with the actual count; test_an_empty_text_and_a_short_name_that_is_too_long_are_told_what_they_have_to_be: A short name is told with its pattern",
+      "name": "test_an_empty_text_and_a_short_name_that_is_too_long_are_told_what_they_have_to_be: A short name is told with its pattern; test_an_empty_text_and_a_short_name_that_is_too_long_are_told_what_they_have_to_be: A limit of length is told with the actual count",
       "fingerprint": "f68f-1c08746e772c845e"
     },
     {
@@ -63,6 +63,18 @@
       "lines": 7,
       "name": "test_every_failing_field_is_named_at_once_and_nothing_is_written: When what was sent does not fit its schema, the error lists every failing field at once; test_every_failing_field_is_named_at_once_and_nothing_is_written: A limit of length is told with the actual count",
       "fingerprint": "d225-70caebf4b95385a2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "lines": 4,
+      "name": "test_the_spaces_at_the_edges_of_a_text_are_not_counted: A limit of length is told with the actual count",
+      "fingerprint": "3f4b-13b6ce4ff81134be"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 4,
+      "name": "test_an_unknown_field_in_the_input_is_not_said_to_be_one_to_remove: When what was sent does not fit its schema, the error lists every failing field at once",
+      "fingerprint": "8c26-a592b7281ef64703"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",

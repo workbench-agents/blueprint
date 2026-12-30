@@ -12,21 +12,32 @@
 # The command, from the JSON on standard input: its first "command", which is the tool's input.
 command=$(grep -oE '"command": *"([^"\\]|\\.)*"' | head -n 1 |
   sed -E 's/^"command": *"//; s/"$//; s/\\n/;/g; s/\\t/ /g; s/\\(.)/\1/g')
-folder="('[^']*'|\"[^\"]*\"|[^ ;&|]+)"
+# Only the plain forms are read, as no pattern can read all of the shell: git, then -C or -c with a value, --name or
+# --name=value, then commit or push. A value may be quoted, whole or in part. Any other form is passed over.
+folder="(('[^']*'|\"[^\"]*\"|[^ ;&|'\"])+)"
 git=$(printf '%s\n' "$command" |
   grep -oE "(^|[^[:alnum:]_.-])git( +(-[cC] +$folder|--[a-z-]+(=$folder)?))* +(commit|push)([^[:alnum:]_-]|\$)" | head -n 1)
 [ -n "$git" ] || exit 0
 
-# The folder the command worked in: the one git -C names, else the one it began by entering, else the session's. A
-# worktree is often reached that way, and its units are the ones that count. Claude Code may have followed the cd
-# already; a folder that cannot be entered otherwise, such as one named by a variable, is not guessed at.
-there=$(printf '%s\n' "$git" | sed -nE "s/.* -C +$folder.*/\1/p")
-[ -n "$there" ] || there=$(printf '%s\n' "$command" | sed -nE "s/^ *cd +$folder *(;|&&).*/\1/p" | head -n 1)
-there=$(printf '%s\n' "$there" | sed -E "s/^(['\"])(.*)['\"]\$/\2/")
-case $there in "~/"*) there=$HOME/${there#"~/"} ;; esac
-if [ -n "$there" ] && ! CDPATH= cd -- "$there" >/dev/null 2>&1; then
-  case $(pwd 2>/dev/null)/ in */"${there%/}"/) ;; *) exit 0 ;; esac
-fi
+# The folder the command worked in: the one it began by entering, else the session's, and from there the one each git -C
+# names in turn. A worktree is often reached that way, and its units are the ones that count. Claude Code may have
+# followed the cd already; a folder that cannot be entered otherwise, such as one named by a variable, is not guessed
+# at, unless a full path comes after it.
+lost=
+while IFS= read -r there; do
+  there=$(printf '%s\n' "$there" | sed -E "s/^(['\"])(.*)['\"]\$/\2/")
+  case $there in "~/"*) there=$HOME/${there#"~/"} ;; esac
+  [ -n "$there" ] || continue
+  if CDPATH= cd -- "$there" >/dev/null 2>&1; then
+    case $there in /*) lost= ;; esac
+  else
+    case $(pwd 2>/dev/null)/ in */"${there%/}"/) ;; *) lost=yes ;; esac
+  fi
+done <<EOF
+$(printf '%s\n' "$command" | sed -nE "s/^ *cd +$folder.*/\1/p" | head -n 1)
+$(printf '%s\n' "$git" | grep -oE " -C +$folder" | sed 's/^ -C *//')
+EOF
+[ -z "$lost" ] || exit 0
 
 root=$(repo_root) && holds_records "$root" || exit 0
 

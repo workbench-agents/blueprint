@@ -1,4 +1,7 @@
 import json
+import os
+import shlex
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -175,6 +178,14 @@ def test_type_adds_the_topics_and_sections_of_the_types_named_only(cli):
     interface = reply["types"]["agent"]["topics"]["interface"]
     assert interface["description"]
     assert interface["sections"]["handoff"].startswith("What it leaves when it ends")
+
+
+def test_a_type_has_the_same_description_named_or_not(cli):
+    bare = cli("record", "schema")[1]["types"]
+    named = cli("record", "schema", *(word for name in bare for word in ("--type", name)))[1]["types"]
+    assert {name: detail["description"] for name, detail in bare.items()} == {
+        name: detail["description"] for name, detail in named.items()
+    }
 
 
 @pytest.mark.parametrize("name", ["widget", "System", "", "types"])
@@ -479,6 +490,38 @@ def test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again(t
     assert "blueprint unit link" in reply["hint"]
 
 
+def test_every_unit_and_links_file_of_every_other_record_is_searched_for_references(two_records, repo, cli):
+    cli("record", "create", "--under", "blueprint", stdin=AUTH | {"name": "Payments", "short_name": "payments"})
+    folder = two_records / "payments"
+    cli("unit", "create", "payments", "--kind", "D", stdin=UNIT)
+    citing = {"title": "Sign in to pay", "statement": "Signs in as [[auth:D001]] says."}
+    cli("unit", "create", "payments", "--kind", "D", stdin=UNIT | citing)
+    (folder / ".links").mkdir()
+    for number, cited in (("D001", {}), ("D002", {"auth:D001": "0" * 16})):
+        links = LINKED_LINKS | {"references": cited}
+        (folder / ".links" / f"{number}.links.json").write_text(json.dumps(links))
+    code, reply = cli("record", "remove", "auth")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "payments/D002.json names auth:D001" in reply["message"]
+    assert "payments/.links/D002.links.json names auth:D001" in reply["message"]
+    assert "once that unit no longer cites them, `blueprint unit link" in reply["hint"]
+
+
+def test_a_unit_file_a_merge_left_in_conflict_still_stops_the_removal_of_what_it_cites(two_records, cli):
+    path = two_records / "billing" / "D001.json"
+    path.write_text(path.read_text().replace(UNIT["why"], "<<<<<<< HEAD\nAs [[auth:D001]] says.\n======="))
+    code, reply = cli("record", "remove", "auth")
+    assert (code, reply["error"]) == (1, "not_allowed_now"), reply
+    assert "billing/D001.json names auth:D001" in reply["message"]
+
+
+def test_a_record_whose_own_units_cite_each_other_is_removed(two_records, repo, cli):
+    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Reset", "why": "As [[D001]] says."})
+    commit_all(repo)
+    code, reply = cli("record", "remove", "auth")
+    assert code == 0, reply
+
+
 def test_the_lesson_of_a_replaced_record_goes_in_a_rejected_approach_of_its_replacement(two_records, cli):
     citing = UNIT | {"statement": "Billing signs in as [[auth:D001]] says."}
     cli("unit", "revise", "billing", "--unit", "D001", stdin=citing)
@@ -608,11 +651,47 @@ def test_remove_refuses_a_record_that_holds_a_file_git_ignores(two_records, repo
     assert cli("record", "remove", "auth")[0] == 0
 
 
-def test_remove_waits_for_the_records_lock(two_records, cli, monkeypatch):
-    held = []
-    monkeypatch.setattr("blueprint.shared.repo.discard", lambda paths: held.append(lock_is_held(paths[0])))
-    assert cli("record", "remove", "auth")[0] == 0
-    assert held == [True]
+def test_remove_checks_and_deletes_under_the_repositorys_lock_and_checks_git_under_the_records_too(
+    two_records, repo, cli, monkeypatch
+):
+    held = {}
+
+    def probe(name: str) -> None:
+        called = getattr(repository, name)
+
+        def probed(*args: object) -> object:
+            held[name] = (lock_is_held(repo), lock_is_held(two_records / "auth"))
+            return called(*args)
+
+        monkeypatch.setattr(repository, name, probed)
+
+    probe("uncommitted")
+    probe("discard")
+    code, reply = cli("record", "remove", "auth")
+    assert code == 0, reply
+    assert held == {"uncommitted": (True, True), "discard": (True, True)}
+
+
+def test_a_removal_that_fails_halfway_is_refused_with_the_command_that_brings_the_files_back(
+    two_records, repo, cli, monkeypatch
+):
+    unlink = os.unlink
+
+    def one_file_stays(path: str, *, dir_fd: int | None = None) -> None:
+        if str(path).endswith("record.json"):
+            raise PermissionError(1, "Operation not permitted", path)
+        unlink(path, dir_fd=dir_fd)
+
+    folder = two_records / "auth"
+    before = {path: path.read_bytes() for path in folder.rglob("*.json")}
+    with monkeypatch.context() as patched:
+        patched.setattr(os, "unlink", one_file_stays)
+        code, reply = cli("record", "remove", "auth")
+    assert (code, reply["error"]) == (1, "environment")
+    (folder / "D001.json").unlink(missing_ok=True)
+    restore = reply["hint"].partition("`")[2].partition("`")[0]
+    subprocess.run(shlex.split(restore), cwd=repo, check=True)
+    assert {path: path.read_bytes() for path in folder.rglob("*.json")} == before
 
 
 def test_remove_reads_no_standard_input(two_records, monkeypatch, capsys):

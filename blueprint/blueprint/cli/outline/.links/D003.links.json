@@ -1,26 +1,74 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "02fc843be4171f5a",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "lines": 5,
+      "name": "held_marks, the units under a mark: a mark on a topic covers the sections of that topic too",
+      "fingerprint": "dc56-9bfe40b9e69a4471"
+    },
+    {
       "file": "plugin/cli/blueprint/outline/places.py",
       "lines": 3,
-      "name": "Places.marked",
+      "name": "Places.marked: a mark on a topic covers the sections of that topic too",
       "fingerprint": "7e0b-30b067f7b630c9dd"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 6,
+      "name": "problems, a mark: a mark points at a required topic or at a required section",
+      "fingerprint": "d778-13679dbba0bfa4e2"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 20,
+      "name": "test_a_mark_on_a_place_that_has_units_is_a_conflict: a mark on a topic covers the sections of that topic too",
+      "fingerprint": "af34-0f0c1995f39b3691"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 13,
+      "name": "test_a_required_topic_or_section_may_be_marked_and_a_section_declared_under_a_required_topic: a mark points at a required topic or at a required section",
+      "fingerprint": "0468-2809be666e3729d0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 9,
+      "name": "test_a_wrong_entry_is_found_between_right_ones: a mark points at a required topic or at a required section",
+      "fingerprint": "0aa4-50b44b4a2f01ca72"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/outline/test_places.py",
       "lines": 21,
-      "name": "test_applied_adds_the_declared_sections_and_a_mark_on_a_topic_covers_its_sections",
+      "name": "test_applied_adds_the_declared_sections_and_a_mark_on_a_topic_covers_its_sections: a mark on a topic covers the sections of that topic too",
       "fingerprint": "1fb5-54acf688dcb7f632"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 31,
+      "name": "test_what_the_types_do_not_require_is_refused_and_nothing_is_written: a mark points at a required topic or at a required section",
+      "fingerprint": "af34-ef218b296918470a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_store.py",
+      "lines": 7,
+      "name": "test_an_outline_file_that_fits_the_model_but_not_the_types_is_faulty: a mark points at a required topic or at a required section",
+      "fingerprint": "b431-d2d7bf2b4d1674f6"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 8,
-      "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections",
+      "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections: a mark on a topic covers the sections of that topic too",
       "fingerprint": "5cd6-11fca999261098a7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 20,
+      "name": "test_a_place_marked_not_applicable_takes_no_unit: a mark on a topic covers the sections of that topic too",
+      "fingerprint": "af34-d4d34b302f9d72ef"
     }
   ],
   "references": {}

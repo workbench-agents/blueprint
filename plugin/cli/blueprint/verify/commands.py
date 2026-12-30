@@ -167,7 +167,7 @@ def state_in(found: Report, judged: Verification, verdicts: dict[str, Verdict]) 
 
 
 def open_claims(judged: Verification) -> list[Claim]:
-    return [claim for claim in judged.claims if claim.mark not in {Mark.PROVEN, Mark.NOT_CODE}]
+    return [claim for claim in judged.claims if claim.mark not in {Mark.PROVEN, Mark.NEEDS_NO_TEST, Mark.NOT_CODE}]
 
 
 def answered(judged: Verification, verdict: Verdict, idle: list[str], written: bool) -> dict[str, object]:

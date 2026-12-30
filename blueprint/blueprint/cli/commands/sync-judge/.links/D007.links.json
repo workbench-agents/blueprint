@@ -1,11 +1,17 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "7a1ab1dad03ed0cb",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 1,
+      "name": "each anchor and proof is named after the claim it was sent under",
+      "fingerprint": "9ab9-9ab95c69b294564c"
+    },
+    {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 16,
-      "name": "places: each anchor and proof is named after the claim it was sent under; places: after both when two claims share it",
+      "name": "each anchor and proof is named after the claim it was sent under; after both when two claims share it",
       "fingerprint": "a9b1-ce5d98bf9bac161c"
     }
   ],
@@ -13,13 +19,13 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "each anchor and proof is named after the claim it was sent under",
+      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: each anchor and proof is named after the claim it was sent under",
       "fingerprint": "d81e-8412752cbc89d918"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 5,
-      "name": "each anchor and proof is named after the claim it was sent under; after both when two claims share it",
+      "name": "test_a_place_is_named_after_every_claim_it_carries: each anchor and proof is named after the claim it was sent under; test_a_place_is_named_after_every_claim_it_carries: after both when two claims share it",
       "fingerprint": "5512-af3a6fc2e44853ec"
     }
   ],

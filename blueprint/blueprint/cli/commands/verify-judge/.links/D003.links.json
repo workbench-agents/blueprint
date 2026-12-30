@@ -4,77 +4,77 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "lines": 4,
-      "name": "the refusal says that sync comes first",
-      "fingerprint": "ca09-e8ae40abcc325768"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 7,
-      "name": "the units that wait are those implemented and not stale",
+      "name": "the units that wait are those implemented and not stale; but for one judged unproven",
       "fingerprint": "46a5-566561660c2e3f91"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 3,
-      "name": "verify judge refuses a unit that is not linked or is stale",
+      "name": "verify judge refuses a unit that is not linked or is stale, and says that sync comes first",
       "fingerprint": "57df-82cd1a35bc4863cd"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 7,
-      "name": "verify show refuses a unit that is not linked or is stale",
-      "fingerprint": "053c-c5b97720ebafb627"
+      "name": "verify show refuses a unit that is not linked or is stale, and says that sync comes first",
+      "fingerprint": "fd61-c0d02cb511543f2c"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 7,
-      "name": "verify show refuses a unit that is not linked or is stale",
-      "fingerprint": "fd61-c0d02cb511543f2c"
+      "name": "verify show refuses a unit that is not linked or is stale, and says that sync comes first; verify judge refuses a unit that is not linked or is stale, and says that sync comes first",
+      "fingerprint": "053c-c5b97720ebafb627"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 9,
-      "name": "Every unit that waits",
-      "fingerprint": "bde8-30dd3f19307d8997"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 7,
-      "name": "a unit judged unproven is named apart, and its claims can be read",
+      "name": "test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: but for one judged unproven",
       "fingerprint": "afa5-caa75a152e58ea70"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 3,
-      "name": "test_an_implemented_unit_that_went_stale_does_not_wait",
+      "name": "test_an_implemented_unit_that_went_stale_does_not_wait: the units that wait are those implemented and not stale",
       "fingerprint": "862a-a741712892e48699"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 6,
-      "name": "the units that wait are those implemented and not stale",
-      "fingerprint": "0dc7-02cf9955108abae7"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 8,
-      "name": "verify judge refuses a unit that is not linked or is stale",
+      "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: verify judge refuses a unit that is not linked or is stale, and says that sync comes first",
       "fingerprint": "d88c-0ba93cd24471e405"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 18,
-      "name": "verify judge refuses a unit that is not linked or is stale",
-      "fingerprint": "2150-529b0b795c7818e3"
+      "lines": 9,
+      "name": "test_every_unit_of_a_record_is_named_and_shown_when_several_wait_or_were_judged_unproven: the units that wait are those implemented and not stale",
+      "fingerprint": "bde8-30dd3f19307d8997"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "test_show_names_each_unit_that_cannot_be_judged_beside_one_that_can: verify show refuses a unit that is not linked or is stale, and says that sync comes first",
+      "fingerprint": "37e7-e87b3a1fb2c74f21"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "test_show_names_the_units_that_wait_and_no_planned_stale_or_verified_one: the units that wait are those implemented and not stale",
+      "fingerprint": "0dc7-02cf9955108abae7"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 12,
-      "name": "verify show refuses a unit that is not linked or is stale",
+      "name": "test_show_refuses_a_unit_that_is_not_linked_or_is_stale: verify show refuses a unit that is not linked or is stale, and says that sync comes first",
       "fingerprint": "af34-95975f8c25b61923"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 18,
+      "name": "test_what_was_seen_changes_with_all_that_was_shown: verify judge refuses a unit that is not linked or is stale, and says that sync comes first",
+      "fingerprint": "2150-529b0b795c7818e3"
     }
   ],
   "references": {

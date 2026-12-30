@@ -1,12 +1,12 @@
 {
-  "state": "implemented",
-  "wording": "031d60f7124e5243",
+  "state": "verified",
+  "wording": "953888cce6831dc7",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "reads the units of the record that narrow the one it judges, rejected ones too; a claim one of them contradicts differs, and a citation or a few words put it right",
-      "fingerprint": "6e1e-6e1e7f6d04b53456"
+      "name": "reads the units of the record that narrow the one it judges, rejected ones too; reads those a comment in the code names; a claim one of them contradicts differs; a citation or a few words put it right",
+      "fingerprint": "07eb-07eb2e78d9282e35"
     }
   ],
   "proofs": [],

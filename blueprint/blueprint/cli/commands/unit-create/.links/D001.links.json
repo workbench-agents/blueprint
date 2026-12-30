@@ -1,26 +1,86 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "59e3c7cf29d4a119",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/shared/described.py",
+      "lines": 3,
+      "name": "described: a missing or unknown kind is refused, with the three letters and what each means",
+      "fingerprint": "820b-7e8ec6813c9b5073"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 5,
-      "name": "chosen_kind",
+      "name": "CREATE: the record is the one positional argument",
+      "fingerprint": "1f33-33a879c16f6a8c50"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 5,
+      "name": "chosen_kind: a missing or unknown kind is refused, with the three letters and what each means",
       "fingerprint": "1f04-4ebec32005e2bf95"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 1,
-      "name": "create: --kind",
+      "name": "create: --kind: unit create auth --kind D adds a unit of that kind",
       "fingerprint": "718f-718ff92a3e59b7a0"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 3,
+      "name": "create: the unit written: unit create auth --kind D adds a unit of that kind",
+      "fingerprint": "a288-bc76b3fc267c9662"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 4,
+      "name": "Kind: a missing or unknown kind is refused, with the three letters and what each means",
+      "fingerprint": "61ee-9b033122716ee37f"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/schema.py",
+      "lines": 1,
+      "name": "schema: kinds: the schema reply lists them too",
+      "fingerprint": "b2bf-b2bfccaedd0a5a8e"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/shared/test_described.py",
+      "lines": 2,
+      "name": "test_the_description_of_the_set_names_each_member_with_its_own: a missing or unknown kind is refused, with the three letters and what each means",
+      "fingerprint": "8fc3-78439738333e07be"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 14,
+      "name": "test_an_extra_argument_is_refused: the record is the one positional argument",
+      "fingerprint": "af34-e51d1fbd2f3fdf72"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 8,
+      "name": "test_a_created_unit_is_returned_with_its_id_and_the_records_folder: unit create auth --kind D adds a unit of that kind",
+      "fingerprint": "87f9-ded22e29f1ee4e2e"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 6,
-      "name": "test_a_missing_or_unknown_kind_is_refused_with_the_three_letters_and_their_meaning",
+      "name": "test_a_missing_or_unknown_kind_is_refused_with_the_three_letters_and_their_meaning: a missing or unknown kind is refused, with the three letters and what each means",
       "fingerprint": "049a-148d28732c75f614"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 5,
+      "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: unit create auth --kind D adds a unit of that kind",
+      "fingerprint": "d1c8-f1c81eb88a6d2f34"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 12,
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: the schema reply lists them too",
+      "fingerprint": "d7ea-20fc979487279bed"
     }
   ],
   "references": {}

@@ -187,6 +187,16 @@ def test_a_crash_still_answers_when_the_details_cannot_be_saved(capsys, monkeypa
     assert "could not be saved" in reply["hint"]
 
 
+def test_a_crash_whose_details_cannot_be_saved_prints_no_traceback(capsys, monkeypatch, tmp_path):
+    (tmp_path / "file").write_text("")
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "file"))
+    register(monkeypatch, Command("test", "crash", "crashes", crashing))
+    assert main(["test", "crash"]) == 1
+    captured = capsys.readouterr()
+    assert "could not be saved" in captured.out
+    assert not captured.err
+
+
 @pytest.mark.parametrize(
     ("error", "code"),
     [

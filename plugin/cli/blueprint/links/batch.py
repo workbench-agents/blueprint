@@ -14,10 +14,12 @@ from blueprint.shared.reply import ErrorCode, RefusalError
 
 
 def together(refused: str, found: list[RefusalError]) -> RefusalError:
-    # Every fault of every unit is told at once, and then nothing is written.
+    # Every fault of every unit is told at once, and then nothing is written. A conflict keeps its code among others,
+    # as only the user can settle it.
     codes = {refusal.code for refusal in found}
+    mixed = ErrorCode.CONFLICT if ErrorCode.CONFLICT in codes else ErrorCode.INVALID_INPUT
     return RefusalError(
-        codes.pop() if len(codes) == 1 else ErrorCode.INVALID_INPUT,
+        codes.pop() if len(codes) == 1 else mixed,
         f"{refused} {' '.join(refusal.message for refusal in found)}",
         " ".join(dict.fromkeys(refusal.hint for refusal in found)),
     )

@@ -5,31 +5,25 @@
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 13,
-      "name": "OfUnit forbids extra fields",
+      "name": "the agent sends no verdict, and names no unused place",
       "fingerprint": "bbdc-1fbaa9359b4d98ba"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 3,
-      "name": "the CLI finds them",
+      "name": "the CLI finds the unused places",
       "fingerprint": "bb24-cafefab911ddcaa6"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 2,
-      "name": "Broken when a claim is",
+      "name": "broken when a claim is, before any other verdict",
       "fingerprint": "9439-b64f32533fce0c53"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 3,
-      "name": "The agent sends no verdict",
-      "fingerprint": "dfd3-f26d3907ba1bcf81"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 2,
-      "name": "else a wrong link when a claim's anchor is there and not linked; or its test is there and not linked; or a place serves no claim",
+      "name": "else a wrong link when a claim's anchor is there and not linked; or a claim's test is there and not linked; or a place serves no claim",
       "fingerprint": "1f1e-5f3a6e9300e7567a"
     },
     {
@@ -41,63 +35,81 @@
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 3,
-      "name": "the CLI finds them",
-      "fingerprint": "88bd-b8161a2c68c8fb90"
+      "name": "the CLI finds the unused places",
+      "fingerprint": "f3d0-bec9f61319389b60"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 3,
+      "name": "the agent sends no verdict, and names no unused place",
+      "fingerprint": "dfd3-f26d3907ba1bcf81"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 4,
-      "name": "Broken when a claim is",
-      "fingerprint": "baad-3c82693360f5a5bd"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 16,
-      "name": "The CLI finds the places no claim uses",
-      "fingerprint": "430b-f70464bbc49efe17"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 4,
-      "name": "else a wrong link when a claim's anchor is there and not linked",
-      "fingerprint": "bc31-3d1ee96d591461e5"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 3,
-      "name": "else unproven when a claim is, else verified",
+      "name": "test_a_claim_no_code_could_carry_does_not_hold_a_unit_back: else unproven when a claim is, else verified",
       "fingerprint": "eb9c-82688722745d4c97"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
-      "name": "else unproven when a claim is, else verified",
-      "fingerprint": "f3eb-f3faf13ebe50de7e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 8,
-      "name": "else unproven when a claim is, else verified",
-      "fingerprint": "79a7-424c29a027167975"
+      "name": "test_a_claim_that_needs_no_test_does_not_hold_a_unit_back: else unproven when a claim is, else verified",
+      "fingerprint": "c419-3b05ef5d11b4be4f"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 13,
-      "name": "or its test is there and not linked",
+      "name": "test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: or a claim's test is there and not linked",
       "fingerprint": "4b92-5635ea59173dbd8d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 4,
+      "name": "test_a_claim_with_no_anchor_makes_the_link_wrong_though_every_place_is_used: else a wrong link when a claim's anchor is there and not linked",
+      "fingerprint": "bc31-3d1ee96d591461e5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 16,
+      "name": "test_a_place_any_claim_uses_is_not_idle: the CLI finds the unused places",
+      "fingerprint": "430b-0b00aeb155ec2bde"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing: else unproven when a claim is, else verified",
+      "fingerprint": "f3eb-f3faf13ebe50de7e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 14,
-      "name": "the CLI finds them; Broken when a claim is; or a place serves no claim",
+      "name": "test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: the CLI finds the unused places; test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: broken when a claim is, before any other verdict; test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: or a place serves no claim",
       "fingerprint": "af34-62d153db2bdc756d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
+      "name": "test_a_unit_with_a_claim_no_test_proves_stays_implemented: else unproven when a claim is, else verified",
+      "fingerprint": "79a7-424c29a027167975"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 15,
+      "name": "test_a_verified_unit_stays_so_in_whatever_order_its_places_are_sent: the CLI finds the unused places",
+      "fingerprint": "ef56-12d66988e12efb50"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 4,
+      "name": "test_one_broken_claim_makes_a_unit_broken_though_another_is_proven: broken when a claim is, before any other verdict",
+      "fingerprint": "baad-3c82693360f5a5bd"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
       "lines": 22,
-      "name": "The agent sends no verdict",
+      "name": "test_a_judgement_that_contradicts_itself_is_refused: the agent sends no verdict, and names no unused place",
       "fingerprint": "af34-6c0d2f53aadb6f1c"
     }
   ],

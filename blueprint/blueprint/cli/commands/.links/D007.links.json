@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "de7271348b1c9ae6",
   "anchors": [
     {
@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/bin/blueprint",
-      "lines": 4,
+      "lines": 5,
       "name": "pinned: uvx: uv fetches what it needs on first run; pinned: uvx: The noun, the verb and the rest of the call reach the program",
-      "fingerprint": "a600-50dc7ef9aec04389"
+      "fingerprint": "a600-763fbac5c95c56c8"
     },
     {
       "file": "plugin/bin/blueprint",
@@ -88,6 +88,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_a_first_run_fetches_what_the_cli_needs: uv fetches what it needs on first run",
+      "fingerprint": "d281-93dc4cbb0ede6492"
+    },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 7,

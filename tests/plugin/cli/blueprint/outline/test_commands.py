@@ -123,6 +123,17 @@ def test_a_damaged_outline_is_replaced_whatever_sits_in_it_and_validate_reports_
     assert cli("record", "validate", "auth")[1]["valid"]
 
 
+def test_a_mark_that_replaces_a_damaged_outline_is_not_held_to_units_and_validate_reports_each(repo, auth, cli):
+    cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
+    placed(cli, "one", topic="interface", section="retries")
+    placed(cli, "two", topic="data")
+    outline_file(repo).write_text("{")
+    code, reply = cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})
+    assert code == 0, reply
+    issues = cli("record", "validate", "auth")[1]["issues"]
+    assert [issue["unit"] for issue in issues if issue["kind"] == "place"] == ["D001", "D002"]
+
+
 def test_a_unit_already_out_of_place_does_not_block_the_outline(repo, auth, cli):
     edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
     add_unit(repo, "D001", topic="interface", section="nowhere")

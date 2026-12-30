@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "a31efe6ff1b305a0",
   "anchors": [
     {
@@ -7,6 +7,12 @@
       "lines": 7,
       "name": "prepared: the links file: unit link takes all of a unit's anchors and proofs as JSON, an anchor at least; prepared: the links file: It replaces what the links file held; prepared: the links file: It marks the unit implemented (links:D030)",
       "fingerprint": "e2a9-e5f10902c88015e8"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 5,
+      "name": "prepared: the same link sent again: It replaces what the links file held",
+      "fingerprint": "db3f-38c1fd4bd9d6725a"
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
@@ -28,6 +34,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 16,
+      "name": "test_lines_moved_to_another_file_on_a_branch_after_linking_are_lost_after_a_squash_merge: It replaces what the links file held",
+      "fingerprint": "843b-eccbd46ed267ea67"
+    },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 7,

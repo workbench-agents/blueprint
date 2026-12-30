@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "cc03d47e7e7f1f96",
   "anchors": [
     {
@@ -36,33 +36,45 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 13,
-      "name": "test_a_links_file_git_never_held_has_no_baseline: one that no commit holds has none; test_a_links_file_git_never_held_has_no_baseline: with no baseline, a file that is gone is lost",
-      "fingerprint": "aef2-42c0887b21cfd49e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 6,
-      "name": "test_a_links_file_that_is_staged_keeps_the_baseline_of_the_commit_that_last_wrote_it: a changed, staged or new links file takes the commit that last wrote it",
-      "fingerprint": "8f8a-543d3e55fec4199a"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 12,
-      "name": "test_a_repository_with_no_commit_checks_against_the_working_tree: one that no commit holds has none",
-      "fingerprint": "4100-27ed97c111b80e10"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 4,
-      "name": "test_a_staged_rename_is_found_from_a_links_file_not_committed: a changed, staged or new links file takes the commit that last wrote it",
+      "name": "a changed, staged or new links file takes the commit that last wrote it",
       "fingerprint": "91ec-46cf197348d7094e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "a changed, staged or new links file takes the commit that last wrote it",
+      "fingerprint": "8f8a-543d3e55fec4199a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 7,
-      "name": "test_a_unit_linked_again_but_not_committed_names_the_commit_that_last_wrote_its_file: a changed, staged or new links file takes the commit that last wrote it",
+      "name": "a changed, staged or new links file takes the commit that last wrote it",
       "fingerprint": "a67f-66565aa221e17e18"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 10,
+      "name": "a changed, staged or new links file takes the commit that last wrote it",
+      "fingerprint": "cae1-692b9f1cc7488933"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 12,
+      "name": "one that no commit holds has none",
+      "fingerprint": "4100-27ed97c111b80e10"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 13,
+      "name": "one that no commit holds has none; with no baseline, a file that is gone is lost",
+      "fingerprint": "aef2-42c0887b21cfd49e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "with no baseline, a file that is gone is lost",
+      "fingerprint": "0c51-2894535cdc2625ef"
     }
   ],
   "references": {}

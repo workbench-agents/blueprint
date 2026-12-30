@@ -44,6 +44,12 @@ def test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else(rep
     assert not unit_file(repo, "D001").exists()
 
 
+def test_a_statement_further_over_its_limit_is_refused(repo, cli):
+    code, reply = create(cli, UNIT | {"statement": "x" * 331})
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "statement: String should have at most 300 characters (it has 331)" in reply["message"]
+
+
 def test_every_failing_field_is_named_at_once(repo, cli):
     code, reply = create(cli, {"title": "x" * 200, "statement": "", "of": "D1", "topic": "auth"})
     assert code == 1

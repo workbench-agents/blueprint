@@ -1,31 +1,55 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "7bf3ad93da6c7f5e",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "sync looks for what says it was meant: judgement says whether drift is a bug or an intended change",
+      "name": "the skill sync: it takes judgement to say whether it is a bug or an intended change",
       "fingerprint": "51d9-51d9ab855ea0103b"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 7,
-      "name": "Verdict: judgement says whether drift is a bug or an intended change",
-      "fingerprint": "62a5-536cbed0553e42c9"
+      "lines": 4,
+      "name": "DIFFERS_ABOUT: a unit the code does not match is a difference to be judged",
+      "fingerprint": "fbdc-19cdaa0188bf0b68"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 8,
-      "name": "verdict_of: judgement says whether drift is a bug or an intended change",
-      "fingerprint": "5b21-9d500b30e7474029"
+      "lines": 2,
+      "name": "conflict and revise: it takes judgement to say whether it is a bug or an intended change",
+      "fingerprint": "8f69-6cf133e392b87879"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 1,
+      "name": "the mark differs: a unit the code does not match is a difference to be judged",
+      "fingerprint": "caef-caef00a52bf46e78"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 3,
+      "name": "verdict_of: it takes judgement to say whether it is a bug or an intended change",
+      "fingerprint": "190f-939f9a08f7c2723e"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 12,
+      "name": "test_a_unit_not_in_step_is_not_linked: a unit the code does not match is a difference to be judged",
+      "fingerprint": "af34-839f65dd1e45d9e0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 8,
+      "name": "test_a_unit_to_revise_keeps_its_proposal_and_what_showed_it_was_meant: it takes judgement to say whether it is a bug or an intended change",
+      "fingerprint": "1544-ec663133b4d0d86c"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 16,
-      "name": "test_the_verdict_follows_from_the_marks_and_from_what_was_meant: judgement says whether drift is a bug or an intended change",
+      "name": "test_the_verdict_follows_from_the_marks_and_from_what_was_meant: a unit the code does not match is a difference to be judged; test_the_verdict_follows_from_the_marks_and_from_what_was_meant: it takes judgement to say whether it is a bug or an intended change",
       "fingerprint": "af34-3e8979691b82a580"
     }
   ],

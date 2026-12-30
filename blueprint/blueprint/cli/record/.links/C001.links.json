@@ -1,17 +1,29 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "28301e87abf43f4a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/model.py",
-      "lines": 7,
-      "name": "SHORT_NAME_PATTERN",
-      "fingerprint": "dfb9-999930fa3040a7fb"
+      "lines": 4,
+      "name": "NewRecord.short_name: a short name is at most 40 lowercase letters, digits and hyphens, and starts with a letter",
+      "fingerprint": "d186-c53e9a101b7638bc"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "lines": 3,
+      "name": "SHORT_NAME_PATTERN, SHORT_NAME: a short name is at most 40 lowercase letters, digits and hyphens, and starts with a letter",
+      "fingerprint": "ac0c-600b303e1eed2d6d"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "lines": 1,
+      "name": "ShortName: a short name is at most 40 lowercase letters, digits and hyphens, and starts with a letter",
+      "fingerprint": "24e7-24e7ffc252e1872c"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 7,
-      "name": "check_short_name",
+      "name": "check_short_name: a short name is at most 40 lowercase letters, digits and hyphens, and starts with a letter",
       "fingerprint": "f159-fc044f20cc35993f"
     }
   ],
@@ -19,14 +31,26 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 5,
-      "name": "test_a_name_that_could_leave_the_records_folder_is_refused",
+      "name": "test_a_name_that_could_leave_the_records_folder_is_refused: a short name is at most 40 lowercase letters, digits and hyphens, and starts with a letter",
       "fingerprint": "947d-49cfcfe3db278dea"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 6,
-      "name": "test_under_has_to_be_a_short_name",
+      "name": "test_under_has_to_be_a_short_name: a short name is at most 40 lowercase letters, digits and hyphens, and starts with a letter",
       "fingerprint": "639d-b9199c28a6a80eea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "lines": 20,
+      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: a short name is at most 40 lowercase letters, digits and hyphens, and starts with a letter",
+      "fingerprint": "af34-cb1d87b61a1d49e7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "lines": 4,
+      "name": "test_an_empty_text_and_a_short_name_that_is_too_long_are_told_what_they_have_to_be: a short name is at most 40 lowercase letters, digits and hyphens, and starts with a letter",
+      "fingerprint": "f68f-1c08746e772c845e"
     }
   ],
   "references": {}

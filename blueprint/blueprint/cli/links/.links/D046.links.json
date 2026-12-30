@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "deaf54580b12a1e9",
   "anchors": [
     {
@@ -16,15 +16,15 @@
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 10,
-      "name": "checked_path: takes a file by its path from the repository root",
-      "fingerprint": "3788-969c67ba255c8f17"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 16,
       "name": "returns each unit with an anchor in it, with title and statement",
       "fingerprint": "6aca-b7357aab9f116ec7"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 10,
+      "name": "takes a file by its path from the repository root",
+      "fingerprint": "3788-969c67ba255c8f17"
     }
   ],
   "proofs": [
@@ -39,6 +39,12 @@
       "lines": 6,
       "name": "test_show_refuses_a_path_a_links_file_would_not_hold: takes a file by its path from the repository root",
       "fingerprint": "af34-d6c4f87b2d60b932"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 7,
+      "name": "test_show_returns_a_unit_whichever_of_its_anchors_is_in_the_file: returns each unit with an anchor in it, with title and statement",
+      "fingerprint": "54e7-02f7b926722aa400"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
@@ -66,12 +72,6 @@
     }
   ],
   "references": {
-    "plugin:D015": "cbe81cb8714c9fc8"
-  },
-  "unproven": [
-    {
-      "claim": "a unit is returned whichever of its anchors is in the file",
-      "note": "P2 links two anchors, a.py and b.py, and asks only for b.py, the last one; every other test has one anchor. Looking at the last anchor alone, kept.anchors[-1], at commands.py:98 leaves out a unit whose first anchor is in the file, and every test stays green. P2 asking for a.py too would catch it."
-    }
-  ]
+    "plugin:D015": "dbb1df5f24b2065a"
+  }
 }

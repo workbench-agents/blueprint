@@ -1,32 +1,116 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "396f2fa8082e82af",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 1,
+      "name": "the guide to records: only the CLI writes it",
+      "fingerprint": "97eb-97eb8d0917e4f39f"
+    },
+    {
       "file": "plugin/cli/blueprint/record/creation.py",
-      "lines": 23,
-      "name": "create",
-      "fingerprint": "31a5-560956066ffa1699"
+      "lines": 2,
+      "name": "create: record.json: a record is stored as JSON",
+      "fingerprint": "99ed-58fe753142f74ad9"
     },
     {
       "file": "plugin/cli/blueprint/record/model.py",
-      "lines": 42,
-      "name": "NewRecord, RecordFile",
-      "fingerprint": "ab1c-da2454ca0c428e68"
+      "lines": 12,
+      "name": "NewRecord: it has a schema",
+      "fingerprint": "ab1c-d5018ec75becd192"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "lines": 3,
+      "name": "RecordFile: it has a schema",
+      "fingerprint": "2de0-bb396c46b75e2dbd"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 10,
+      "name": "read_record: the file is held to the model: it has a schema",
+      "fingerprint": "ada5-cfdb0b7f3eb03ef5"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 6,
+      "name": "json_text, write_json: a record is stored as JSON",
+      "fingerprint": "546e-57cdc53d0a45eb6a"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 20,
+      "name": "NewUnit: it has a schema",
+      "fingerprint": "466a-b90b90b8a1e870a8"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 3,
+      "name": "UnitFile: it has a schema",
+      "fingerprint": "bb81-4cd962fbd034beb0"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 5,
+      "name": "read_unit: it has a schema",
+      "fingerprint": "05e8-f91544c27494a2d7"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 2,
+      "name": "write_unit: a record is stored as JSON",
+      "fingerprint": "9071-7159014184d8b851"
+    },
+    {
+      "file": "plugin/hooks/records-note.sh",
+      "lines": 1,
+      "name": "the note at a session start: only the CLI writes it",
+      "fingerprint": "d666-d666d5ed90651490"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "the skill init: only the CLI writes it",
+      "fingerprint": "2378-23783ca986bc6d4f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 17,
-      "name": "test_a_created_record_is_returned_by_show",
+      "name": "test_a_created_record_is_returned_by_show: a record is stored as JSON",
       "fingerprint": "d1a2-b72aa4cb8f49e452"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_model.py",
       "lines": 7,
-      "name": "test_the_schema_holds_only_the_fields_the_caller_writes",
+      "name": "test_the_schema_holds_only_the_fields_the_caller_writes: it has a schema",
       "fingerprint": "2219-0536ad3a96d3e100"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 20,
+      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: it has a schema",
+      "fingerprint": "af34-c0bccd58a239af29"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 12,
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: it has a schema",
+      "fingerprint": "d7ea-20fc979487279bed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 7,
+      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: a record is stored as JSON",
+      "fingerprint": "de81-0172a6666f3b1764"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 28,
+      "name": "test_a_unit_file_that_does_not_fit_the_model_is_returned_as_damaged_by_validate_alone: it has a schema",
+      "fingerprint": "af34-45c0a71feedc848f"
     }
   ],
   "references": {}

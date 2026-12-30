@@ -1,11 +1,17 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "8211961fb000d491",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 10,
+      "name": "files_of: an entry of code or tests that matches no file git holds is not_found and named",
+      "fingerprint": "9e40-0ac95bc348a40af2"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 6,
-      "name": "show: an entry with no file: an entry of code or tests with no file is not_found and named; leave_out may match nothing",
+      "name": "read, an entry with no file: an entry of code or tests that matches no file git holds is not_found and named; read, an entry with no file: one of leave_out may match nothing",
       "fingerprint": "2545-38c8b17e139ab7b9"
     }
   ],
@@ -13,7 +19,7 @@
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 3,
-      "name": "test_an_entry_that_matches_no_file_is_refused_and_named: an entry of code or tests with no file is not_found and named; leave_out may match nothing",
+      "name": "test_an_entry_that_matches_no_file_is_refused_and_named: an entry of code or tests that matches no file git holds is not_found and named; test_an_entry_that_matches_no_file_is_refused_and_named: one of leave_out may match nothing",
       "fingerprint": "3a6e-20932b6dbd3802f1"
     }
   ],

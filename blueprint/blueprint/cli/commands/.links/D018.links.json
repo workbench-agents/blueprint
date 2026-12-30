@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "2e1dbf399cfbd3fc",
   "anchors": [
     {
@@ -99,6 +99,12 @@
       "lines": 7,
       "name": "test_help_and_no_command_list_every_command: blueprint alone lists every command with its usage; test_help_and_no_command_list_every_command: --help as the last argument lists those that start with the noun and the verb before it; test_help_and_no_command_list_every_command: and the release; test_help_and_no_command_list_every_command: both answer ok",
       "fingerprint": "e0e7-1786e29ccde5cbb6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 4,
+      "name": "test_help_before_another_argument_is_an_unknown_flag: --help as the last argument lists those that start with the noun and the verb before it; test_help_before_another_argument_is_an_unknown_flag: an unknown flag is refused in any call that does not end with --help",
+      "fingerprint": "2a9e-9b1850da83611f6d"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",

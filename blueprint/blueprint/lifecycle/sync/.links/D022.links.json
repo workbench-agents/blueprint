@@ -1,36 +1,42 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "4be15cdfdeaa4535",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "linked through sync judge",
-      "fingerprint": "8225-822503b2f09dc771"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/sync.md",
-      "lines": 1,
-      "name": "only counted",
-      "fingerprint": "86c8-86c882d17a508a06"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/sync.md",
-      "lines": 1,
-      "name": "proposed, written once the user agrees",
+      "name": "a decision no unit holds is proposed to the user as a unit, and written only once they agree",
       "fingerprint": "662e-662e123e7f2c8445"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "the report",
+      "name": "a decision no unit holds is proposed to the user as a unit, and written only once they agree",
+      "fingerprint": "a19e-a19e206ead917322"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "a decision no unit holds is proposed to the user as a unit, and written only once they agree",
       "fingerprint": "e3b0-e3b04da630f330fc"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "written once the user agrees",
-      "fingerprint": "a19e-a19e206ead917322"
+      "name": "a stretch that decided nothing is only counted in the report, never kept nor linked",
+      "fingerprint": "86c8-86c882d17a508a06"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "a stretch that decided nothing is only counted in the report, never kept nor linked",
+      "fingerprint": "a7c9-a7c9bf12adb7bf6e"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "code that carries a claim its unit's link misses is linked to that unit through sync judge",
+      "fingerprint": "8225-822503b2f09dc771"
     }
   ],
   "proofs": [],

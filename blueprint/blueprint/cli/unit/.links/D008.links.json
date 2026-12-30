@@ -1,26 +1,50 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "ef8d3d2da651145f",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 1,
+      "name": "the guide to records: the agent writes the reason in its commit message; the guide to records: when it was replaced, its lesson is written first as a rejected approach",
+      "fingerprint": "d605-d60518118e987823"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/remove.py",
-      "lines": 8,
-      "name": "files_of",
-      "fingerprint": "4b72-a9fb57d18669dd58"
+      "lines": 7,
+      "name": "delete: any unit the record has: any kind of unit can be removed",
+      "fingerprint": "c0fe-88455a4fb9d3e313"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 1,
+      "name": "delete: the files: it is deleted with its links file and leaves no trace in the record",
+      "fingerprint": "213e-213e00812fc45e3c"
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 4,
-      "name": "remove: the hint",
+      "name": "delete: the hint: when it was replaced, its lesson is written first as a rejected approach",
       "fingerprint": "9e36-c8fe34ea08de16bf"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 8,
+      "name": "files_of: it is deleted with its links file and leaves no trace in the record",
+      "fingerprint": "4b72-a9fb57d18669dd58"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 17,
-      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers",
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: any kind of unit can be removed; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: it is deleted with its links file and leaves no trace in the record",
       "fingerprint": "2616-f54511bfccbb588e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 18,
+      "name": "test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again: any kind of unit can be removed",
+      "fingerprint": "1944-776f1c24b410b384"
     }
   ],
   "references": {

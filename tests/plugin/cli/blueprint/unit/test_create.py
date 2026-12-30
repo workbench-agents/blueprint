@@ -74,6 +74,23 @@ def test_a_repeated_create_returns_the_unit_and_writes_nothing(repo, auth, cli):
     assert {path: path.read_bytes() for path in auth.rglob("*") if path.is_file()} == before
 
 
+@pytest.mark.parametrize(
+    ("place", "other"),
+    [
+        ({"topic": "data"}, {"topic": "purpose"}),
+        ({"topic": "interface", "section": "failure"}, {"topic": "interface"}),
+        ({}, {"of": "D001"}),
+    ],
+)
+def test_any_unit_can_be_repeated_and_one_placed_elsewhere_is_a_conflict(auth, cli, place, other):
+    cli("unit", "create", "auth", "--kind", "D", stdin=titled("one"))
+    _, second = cli("unit", "create", "auth", "--kind", "D", stdin=titled("two", **place))
+    assert cli("unit", "create", "auth", "--kind", "D", stdin=titled("two", **place)) == (0, second)
+    code, reply = cli("unit", "create", "auth", "--kind", "D", stdin=titled("two", **other))
+    assert (code, reply["error"]) == (1, "conflict")
+    assert "D002" in reply["message"]
+
+
 def test_a_unit_of_another_kind_with_the_same_fields_is_no_repeat(repo, auth, cli):
     cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
     code, reply = cli("unit", "create", "auth", "--kind", "C", stdin=UNIT)
@@ -271,6 +288,22 @@ def test_a_place_marked_not_applicable_takes_no_unit(repo, auth, cli, mark, plac
     assert "purpose" in allowed
 
 
+@pytest.mark.parametrize("section", ["retries", "timeouts"])
+def test_each_of_several_declared_sections_is_a_place(repo, auth, cli, section):
+    declared = [RETRIES, RETRIES | {"section": "timeouts"}]
+    cli("outline", "revise", "auth", stdin={"declared_sections": declared})
+    place = {"topic": "interface", "section": section}
+    code, reply = cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | place)
+    assert code == 0, reply
+
+
+def test_the_places_allowed_leave_out_every_marked_topic_with_its_sections(repo, auth, cli):
+    marks = [{"topic": "interface", "reason": "No caller."}, NO_DATA]
+    cli("outline", "revise", "auth", stdin={"not_applicable": marks})
+    _, reply = cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"topic": "data"})
+    assert "The places auth allows: purpose, scope. " in reply["hint"]
+
+
 def test_a_unit_moved_away_lets_the_outline_mark_its_old_place(repo, auth, cli):
     cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"topic": "data"})
     code, reply = cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})
@@ -315,6 +348,16 @@ def test_a_link_in_backticks_is_an_example_that_is_not_checked_and_cites_nothing
     commit_all(repo)
     assert cli("record", "show", "auth", "--unit", "C001", "--citations")[1]["citations"]["C001"]["cites"] == []
     assert cli("unit", "remove", "auth", "--unit", "R001")[0] == 0
+
+
+def test_each_link_between_two_pieces_of_code_is_checked_and_read(three, cli):
+    create = ("unit", "create", "auth", "--kind", "C")
+    code, reply = cli(*create, stdin=titled("Linked", statement="`x`, as [[D001]] and [[D009]] say, is `y`."))
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "[[D009]] names no unit" in reply["message"]
+    assert cli(*create, stdin=titled("Linked", statement="`x`, as [[D001]] and [[R001]] say, is `y`."))[0] == 0
+    _, shown = cli("record", "show", "auth", "--unit", "C001", "--citations")
+    assert shown["citations"]["C001"]["cites"] == ["auth:D001", "auth:R001"]
 
 
 def test_a_backtick_in_one_field_never_pairs_with_one_in_another(three, repo, cli):

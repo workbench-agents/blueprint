@@ -1,11 +1,11 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "4281a6965b215424",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/commands.py",
       "lines": 1,
-      "name": "show: the reply holds the whole text in text, as Markdown",
+      "name": "show: The reply holds the whole text in text, as Markdown; show: and nothing else of its own",
       "fingerprint": "7093-709305ad21293f0b"
     }
   ],
@@ -13,15 +13,15 @@
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
       "lines": 4,
-      "name": "test_a_guide_is_shown_and_every_command_it_names_exists: the reply holds the whole text in text, as Markdown",
+      "name": "test_a_guide_is_shown_and_every_command_it_names_exists: The reply holds the whole text in text, as Markdown",
       "fingerprint": "b1f3-d2f0f951a8498575"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "lines": 2,
+      "name": "test_the_reply_holds_the_text_and_nothing_else_of_its_own: and nothing else of its own",
+      "fingerprint": "dc1d-53d9f8f99c75107b"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "The reply holds nothing else of its own",
-      "note": "commands.py:26: a field added beside text, such as \"name\": name, leaves every test green. P1 reads only reply['text'], test_the_text_of_a_skill_is_the_pinned_releases (tests/plugin/bin/test_blueprint.py) only ['text'], and no test compares the names of this reply's fields."
-    }
-  ]
+  "references": {}
 }

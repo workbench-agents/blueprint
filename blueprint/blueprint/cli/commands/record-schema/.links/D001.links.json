@@ -1,32 +1,74 @@
 {
   "state": "implemented",
-  "wording": "4c040cc9e18358a7",
+  "wording": "142cfe53629e4b7b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 21,
-      "name": "chosen_types, schema",
-      "fingerprint": "1a55-725dea625a28ad8a"
+      "lines": 1,
+      "name": "SCHEMA: --type, repeatable, adds for the types named their topics and required sections, all described",
+      "fingerprint": "9446-94463841ae6c3eaf"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 9,
+      "name": "chosen_types: --type, repeatable, adds for the types named their topics and required sections, all described",
+      "fingerprint": "1a55-50db15aed58fe43b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 2,
+      "name": "schema: the types and the schema: --type, repeatable, adds for the types named their topics and required sections, all described; schema: the types and the schema: record schema returns the schema of a record and every type with its one-line description",
+      "fingerprint": "403d-c80b2c4861a4784b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "schema: the types named: --type, repeatable, adds for the types named their topics and required sections, all described",
+      "fingerprint": "3338-33388b9bfab52343"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 11,
+      "name": "RecordType.detail: --type, repeatable, adds for the types named their topics and required sections, all described",
+      "fingerprint": "d49a-2b1d4f639cd37d74"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 7,
-      "name": "test_an_unknown_type_is_refused_with_the_types",
-      "fingerprint": "6561-74428e71e231bd46"
+      "lines": 6,
+      "name": "test_a_type_has_the_same_description_named_or_not: record schema returns the schema of a record and every type with its one-line description",
+      "fingerprint": "006a-c320141de09f8e7b"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 6,
-      "name": "test_the_schema_lists_every_type_with_its_description_alone",
+      "name": "test_the_schema_lists_every_type_with_its_description_alone: record schema returns the schema of a record and every type with its one-line description",
       "fingerprint": "2449-b23eb67b99289181"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 9,
-      "name": "test_type_adds_the_topics_and_sections_of_the_types_named_only",
+      "name": "test_type_adds_the_topics_and_sections_of_the_types_named_only: --type, repeatable, adds for the types named their topics and required sections, all described",
       "fingerprint": "4adb-03a6a39bff4c3207"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "lines": 7,
+      "name": "test_the_schema_holds_only_the_fields_the_caller_writes: record schema returns the schema of a record and every type with its one-line description",
+      "fingerprint": "2219-0536ad3a96d3e100"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 5,
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: --type, repeatable, adds for the types named their topics and required sections, all described",
+      "fingerprint": "7f83-4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 12,
+      "name": "test_each_type_topic_and_section_says_what_was_decided: --type, repeatable, adds for the types named their topics and required sections, all described; test_each_type_topic_and_section_says_what_was_decided: record schema returns the schema of a record and every type with its one-line description",
+      "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
   "references": {}

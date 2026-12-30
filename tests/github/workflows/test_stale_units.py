@@ -7,7 +7,15 @@ from pathlib import Path
 
 import pytest
 
-from tests.plugin.cli.blueprint.support import AUTH, CLI, LINKED_LINKS, add_unit, commit_all, write_links
+from tests.plugin.cli.blueprint.support import (
+    AUTH,
+    CLI,
+    LINKED_LINKS,
+    add_unit,
+    code_fingerprint,
+    commit_all,
+    write_links,
+)
 
 WORKFLOW = Path(__file__).parents[3] / ".github" / "workflows" / "stale-units.yml"
 STEP = "      - name: Refuse stale units\n        run: |\n"
@@ -51,3 +59,33 @@ def test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read(tmp_path, 
 
     assert result.returncode == exit_status, result.stdout + result.stderr
     assert said in result.stdout
+
+
+def test_every_stale_unit_is_printed_with_its_reasons_and_the_lines_that_changed(tmp_path):
+    folder = tmp_path / "blueprint" / "auth"
+    folder.mkdir(parents=True)
+    record = AUTH | {"schema_version": 1, "next_number": {"D": 3, "C": 1, "R": 1}}
+    (folder / "record.json").write_text(json.dumps(record))
+    code = "def login(user):\n    return check(user)\n"
+    (tmp_path / "a.py").write_text(code)
+    anchor = {"file": "a.py", "lines": 2, "fingerprint": code_fingerprint(code), "name": "login"}
+    for number in ("D001", "D002"):
+        add_unit(tmp_path, number)
+        write_links(tmp_path, number, json.dumps(LINKED_LINKS | {"anchors": [anchor], "proofs": []}))
+    commit_all(tmp_path)
+    (tmp_path / "a.py").write_text(code.replace("check", "find"))
+    launcher = tmp_path / "plugin" / "bin" / "blueprint"
+    launcher.parent.mkdir(parents=True)
+    launcher.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{CLI / "run.py"}" "$@"\n')
+    launcher.chmod(0o755)
+
+    result = subprocess.run(["bash", "-e", "-c", script()], cwd=tmp_path, capture_output=True, text=True, check=False)
+
+    assert result.returncode == 1, result.stdout + result.stderr
+    for unit in ("auth:D001", "auth:D002"):
+        assert f"::error::{unit} is stale: anchor_changed, unit_revised\n" in result.stdout
+        assert f"::error file=a.py,line=1,endLine=2::{unit}: anchor changed (login)\n" in result.stdout
+
+
+def test_the_check_runs_on_every_pull_request_and_on_each_push_to_main():
+    assert "\non:\n  pull_request:\n  push:\n    branches: [main]\n\n" in WORKFLOW.read_text(encoding="utf-8")

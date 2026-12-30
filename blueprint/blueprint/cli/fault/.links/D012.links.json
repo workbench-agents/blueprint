@@ -22,9 +22,9 @@
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
-      "lines": 13,
+      "lines": 16,
       "name": "field_errors: A file that does not fit gets each field at fault, and that it is repaired by hand; field_errors: A name it may not hold is one to remove",
-      "fingerprint": "f7c8-c98cb3ebfbec2154"
+      "fingerprint": "f7c8-3921606e7c545b0e"
     }
   ],
   "proofs": [

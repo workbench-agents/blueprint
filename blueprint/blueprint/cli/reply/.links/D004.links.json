@@ -125,5 +125,11 @@
       "fingerprint": "e4db-63223045788da4c2"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Each other hint says what can be done instead",
+      "note": "Read all the hints: each does. But those of shared/repo.py:21, :29 (no repository) and :44 (an error of a file), and shared/stdin.py:18 have no test: with another refusal's hint in their place, or message and hint swapped at repo.py:20-21 or :28-29, all stay green, as test_repo.py:31 and :57 read only the error code, test_repo.py:40 and test_crash.py:190 only code and message, and test_stdin.py:43 and :52 the same. P10 has a hint of its own."
+    }
+  ]
 }

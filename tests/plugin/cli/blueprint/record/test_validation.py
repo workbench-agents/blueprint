@@ -8,6 +8,7 @@ from blueprint.record.validation import IssueKind
 from tests.plugin.cli.blueprint.record.support import issues, kinds, validated
 from tests.plugin.cli.blueprint.support import (
     AUTH,
+    LINKED_LINKS,
     NO_DATA,
     SYSTEM,
     add_unit,
@@ -162,6 +163,18 @@ def test_a_unit_file_that_does_not_fit_the_model_is_an_issue_with_its_repair(rep
     assert fix in issue["fix"]
 
 
+def test_an_unknown_field_of_a_unit_an_outline_or_a_links_file_is_not_said_to_be_one_to_remove(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    add_unit(repo, "D001", extra=1)
+    add_unit(repo, "D002")
+    outline_file(repo).write_text('{"extra": 1}')
+    write_links(repo, "D002", json.dumps(LINKED_LINKS | {"extra": 1}))
+    problems = {issue["kind"]: issue["problem"] for issue in issues(cli) if issue.get("damaged")}
+    assert set(problems) == {"unit_file", "outline", "links"}
+    for problem in problems.values():
+        assert "extra: Extra inputs are not permitted" in problem
+
+
 def test_a_unit_file_that_is_not_json_is_an_issue(repo, auth, cli):
     edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
     # A faulty unit with no links file is repaired first: its unit_file issue is its only one.
@@ -246,6 +259,18 @@ def test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_w
     assert (code, shown["status"]) == (0, "ok")
     # The unit is returned with its of as it stands; nothing else in the reply differs from a sound record's.
     assert (shown["units"]["D001"].pop("of"), sound["units"]["D001"].pop("of")) == ("D009", "D002")
+    assert shown == sound
+
+
+def test_a_unit_shown_alone_comes_without_the_structure_issues_and_its_faulty_of(repo, auth, cli):
+    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
+    add_unit(repo, "D001")
+    _, sound = cli("record", "show", "auth", "--unit", "D001")
+    add_unit(repo, "D001", of="D009")
+    (repo / "blueprint" / "auth" / "notes.md").write_text("")
+    code, shown = cli("record", "show", "auth", "--unit", "D001")
+    assert code == 0, shown
+    assert shown["units"]["D001"].pop("of") == "D009"
     assert shown == sound
 
 
@@ -348,6 +373,13 @@ def test_validating_writes_nothing_and_a_repeat_answers_the_same(repo, auth, cli
     before = {path: path.read_bytes() for path in folder.rglob("*") if path.is_file()}
     assert validated(cli, "auth") == validated(cli, "auth")
     assert {path: path.read_bytes() for path in folder.rglob("*") if path.is_file()} == before
+
+
+def test_validating_every_record_writes_nothing(repo, auth, cli):
+    add_unit(repo, "D001")  # at its counter, which a validate must not put right
+    before = {path: path.read_bytes() for path in repo.rglob("*") if path.is_file()}
+    assert validated(cli)["invalid"]
+    assert {path: path.read_bytes() for path in repo.rglob("*") if path.is_file()} == before
 
 
 @pytest.mark.parametrize("argv", [[], ["auth"]])

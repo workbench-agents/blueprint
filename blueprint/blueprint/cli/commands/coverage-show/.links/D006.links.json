@@ -1,38 +1,68 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "782537d948941936",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
       "lines": 9,
-      "name": "show: the reply",
+      "name": "show: Outside lists the linked files that are neither named nor left out",
       "fingerprint": "6aca-ad390f055da1c23a"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 16,
-      "name": "measure: what the reply holds",
-      "fingerprint": "f69a-c17216c638c2743d"
+      "name": "Measured: Each share has its files that have a line that counts, one with no covered line too; Measured: They are sorted by how many of their lines are not covered, most first",
+      "fingerprint": "f69a-87ed6632f56a1080"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
-      "lines": 23,
-      "name": "measured",
-      "fingerprint": "f69a-5f485152dd95a443"
+      "lines": 8,
+      "name": "measure: Outside lists the linked files that are neither named nor left out",
+      "fingerprint": "26c9-835f95607f307d3e"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 5,
+      "name": "measured: Each share has its files that have a line that counts, one with no covered line too",
+      "fingerprint": "420b-31d8de718e5a94e6"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 8,
+      "name": "read, the lines covered: Outside counts only the links of units that are not stale",
+      "fingerprint": "0a20-540f22b20e9c6947"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 13,
-      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first",
+      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first: Each share has its files that have a line that counts, one with no covered line too; test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first: They are sorted by how many of their lines are not covered, most first",
       "fingerprint": "2e9b-77dc13b515c6f88f"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 5,
+      "name": "test_a_file_only_a_stale_unit_is_linked_to_is_not_told: Outside counts only the links of units that are not stale",
+      "fingerprint": "a040-93e369a66166df84"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 9,
-      "name": "test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not",
+      "name": "test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not: Outside lists the linked files that are neither named nor left out",
       "fingerprint": "8454-119626961c77f19f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 17,
+      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: Outside lists the linked files that are neither named nor left out",
+      "fingerprint": "bd04-b367d4cd5622b7a0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 9,
+      "name": "test_only_text_that_git_holds_counts: Each share has its files that have a line that counts, one with no covered line too",
+      "fingerprint": "c6b7-751c179dd59c9237"
     }
   ],
   "references": {}

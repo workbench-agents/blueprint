@@ -1,17 +1,17 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "77dec1bb51af0fe4",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 7,
-      "name": "counted",
+      "name": "counted: every line that is not blank counts, a comment or an import too; counted: a binary file and a symbolic link have no line that counts",
       "fingerprint": "ea72-0c11afeafd07342f"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 3,
-      "name": "content_of",
+      "name": "content_of: a binary file and a symbolic link have no line that counts",
       "fingerprint": "2499-8ffae86efc3975ea"
     }
   ],
@@ -19,19 +19,19 @@
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 13,
-      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first",
+      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first: every line that is not blank counts, a comment or an import too",
       "fingerprint": "2e9b-77dc13b515c6f88f"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 17,
-      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file",
+      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: every line that is not blank counts, a comment or an import too",
       "fingerprint": "bd04-b367d4cd5622b7a0"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 9,
-      "name": "test_only_text_that_git_holds_counts",
+      "name": "test_only_text_that_git_holds_counts: a binary file and a symbolic link have no line that counts",
       "fingerprint": "c6b7-751c179dd59c9237"
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "28b4e63ddfcfe469",
   "anchors": [
     {
@@ -7,6 +7,12 @@
       "lines": 4,
       "name": "a pinned release that gives no reply: The reply is always one JSON envelope",
       "fingerprint": "def7-4f18451e3d91ef38"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 4,
+      "name": "a pinned release: Content goes in as JSON on standard input",
+      "fingerprint": "68c0-ba2cae135cf902e7"
     },
     {
       "file": "plugin/bin/blueprint",
@@ -108,6 +114,12 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 5,
+      "name": "test_standard_input_reaches_a_pinned_release_fetched_before_or_not: Content goes in as JSON on standard input",
+      "fingerprint": "12b7-e4f973c6d75fa2ea"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 6,
       "name": "test_standard_input_reaches_the_command: Content goes in as JSON on standard input",
       "fingerprint": "0a28-4272a2fea479fab3"
@@ -174,15 +186,33 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 7,
+      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: Content goes in as JSON on standard input",
+      "fingerprint": "d81e-8412752cbc89d918"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 5,
       "name": "test_the_judgement_can_be_in_a_file: Or, for sync judge and verify judge, in a file named with --from",
       "fingerprint": "86f2-7ef351920fb64464"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing: Content goes in as JSON on standard input",
+      "fingerprint": "f3eb-f3faf13ebe50de7e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 5,
       "name": "test_the_judgement_can_be_in_a_file: Or, for sync judge and verify judge, in a file named with --from",
       "fingerprint": "86f2-79e2896913a9c96b"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 5,
+      "name": "test_a_path_with_quotes_backslashes_and_tabs_is_named_as_it_is: The reply is always one JSON envelope",
+      "fingerprint": "573c-78f957d743fc81d1"
     }
   ],
   "references": {}

@@ -1,0 +1,7 @@
+{
+  "id": "D024",
+  "title": "A verified unit whose link holds every claim is left as it is",
+  "statement": "When the user names a unit that is verified and not stale, and its link still holds every claim, sync sends no new link for it.",
+  "why": "Another link makes the unit implemented ([[links:D030]]), and a verifier round costs far more than a tidier link is worth. Delegated (U4).",
+  "of": "D002"
+}

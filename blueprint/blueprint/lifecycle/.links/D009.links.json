@@ -1,21 +1,58 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "66c4ff4d42353e8e",
   "anchors": [
     {
       "file": ".github/workflows/stale-units.yml",
-      "lines": 19,
-      "name": "Refuse stale units: It fails while an implemented or verified unit is stale",
-      "fingerprint": "6bed-b04baccd9d7b16c9"
+      "lines": 1,
+      "name": "a workflow of its own: the stale check runs on every push to a pull request, as a check of its own",
+      "fingerprint": "223d-223d4f19ae347b9a"
     },
     {
       "file": ".github/workflows/stale-units.yml",
-      "lines": 6,
-      "name": "name and triggers: The stale check runs on every push to a pull request, as a check of its own beside the records check",
-      "fingerprint": "223d-818693ff3d3426cb"
+      "lines": 1,
+      "name": "else it fails: it fails while an implemented or verified unit is stale",
+      "fingerprint": "2187-2187ce4f02ab4fcf"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "lines": 1,
+      "name": "the job, whose name protect-main requires: the stale check runs on every push to a pull request, as a check of its own",
+      "fingerprint": "4a4e-4a4e8cf796f9bb6b"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "lines": 5,
+      "name": "the test of the reply: it fails while an implemented or verified unit is stale",
+      "fingerprint": "21be-5214e4fad40f50f6"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "lines": 4,
+      "name": "triggers: the stale check runs on every push to a pull request, as a check of its own",
+      "fingerprint": "e96d-2c0e0549d6301cba"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 30,
+      "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: it fails while an implemented or verified unit is stale",
+      "fingerprint": "af34-adf3fa08ecde4a04"
+    },
+    {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 2,
+      "name": "test_the_check_runs_on_every_pull_request_and_on_each_push_to_main: the stale check runs on every push to a pull request, as a check of its own",
+      "fingerprint": "5bf0-5089bb6cb3bedda3"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 24,
+      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it blocks nothing before the merge",
+      "fingerprint": "af34-a0911c0e6819455a"
+    }
+  ],
   "references": {
     "links:D020": "d415cb177a2e815b"
   }

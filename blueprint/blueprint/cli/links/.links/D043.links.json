@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "6dc87d48aef1412d",
   "anchors": [
     {
@@ -53,6 +53,12 @@
       "fingerprint": "338d-c0570ad7d7f65cf9"
     },
     {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "test_each_stale_unit_has_the_impact_of_its_own_whichever_record_it_is_in: links check returns the impact of each stale unit; test_each_stale_unit_has_the_impact_of_its_own_whichever_record_it_is_in: why it is high, from the closed list of sync:D007",
+      "fingerprint": "4200-89354653c70b88a2"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/links/test_impact.py",
       "lines": 16,
       "name": "test_the_impact_is_high_for_each_reason_of_the_closed_list: why it is high, from the closed list of sync:D007",
@@ -72,12 +78,6 @@
     }
   ],
   "references": {
-    "sync:D007": "5f1ee54b5dabcead"
-  },
-  "unproven": [
-    {
-      "claim": "that other units belong to it is found for each stale unit, whichever record it is in",
-      "note": "P4, the only test of owns through links check, has one record. With `owners =` for `owners |=` at report.py:72 only the owners of the last record are kept: a stale unit of an earlier one that others belong to reads as low, and every test stays green. P2 gives the owners itself. A test with two records, the stale owner in the first, would catch it."
-    }
-  ]
+    "sync:D007": "33e4f5f715f970b2"
+  }
 }

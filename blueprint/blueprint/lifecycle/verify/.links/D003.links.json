@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "509d0da3fa704b7d",
   "anchors": [
     {
@@ -11,10 +11,23 @@
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "names the change that would break a claim, and follows the test with it by reading",
-      "fingerprint": "7e6f-7e6f8e6ff8888a10"
+      "name": "names the change that would break a claim; follows the test with it by reading",
+      "fingerprint": "b573-b573e83b452e284a"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 3,
+      "name": "names the change that would break a claim",
+      "fingerprint": "2923-67cd26033c7ea6c6"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_model.py",
+      "lines": 22,
+      "name": "test_a_judgement_that_contradicts_itself_is_refused: names the change that would break a claim",
+      "fingerprint": "af34-6c0d2f53aadb6f1c"
+    }
+  ],
   "references": {}
 }

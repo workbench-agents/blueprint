@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "41d09d9fec8a2b4a",
   "anchors": [
     {
@@ -12,13 +12,13 @@
       "file": "plugin/bin/blueprint",
       "lines": 2,
       "name": "pinned: the indexes: No index but PyPI is asked",
-      "fingerprint": "091e-df7e3627b5c45d34"
+      "fingerprint": "091e-99af418a505bce42"
     },
     {
       "file": "plugin/bin/blueprint",
-      "lines": 4,
+      "lines": 5,
       "name": "pinned: uvx, with no lock: A pinned run takes the newest pydantic within pyproject's range, unless the user's uv settings say otherwise",
-      "fingerprint": "a600-50dc7ef9aec04389"
+      "fingerprint": "a600-763fbac5c95c56c8"
     },
     {
       "file": "plugin/bin/blueprint",
@@ -37,13 +37,13 @@
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 7,
-      "name": "test_a_pin_to_another_release_runs_that_release: Once uv has the release cached and Blueprint its tag's commit, it runs offline; the network is asked only when one is missing",
+      "name": "test_a_pin_to_another_release_runs_that_release: Once uv has the release cached and Blueprint its tag's commit, it runs offline; test_a_pin_to_another_release_runs_that_release: the network is asked only when one is missing",
       "fingerprint": "abe0-7f8b99e6fe9c97f9"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 12,
-      "name": "test_a_pinned_release_runs_again_offline_without_asking_the_network: Once uv has the release cached and Blueprint its tag's commit, it runs offline; the network is asked only when one is missing",
+      "name": "test_a_pinned_release_runs_again_offline_without_asking_the_network: Once uv has the release cached and Blueprint its tag's commit, it runs offline; test_a_pinned_release_runs_again_offline_without_asking_the_network: the network is asked only when one is missing",
       "fingerprint": "44ba-1d4b0f00932baa09"
     },
     {
@@ -57,9 +57,15 @@
       "lines": 6,
       "name": "test_the_users_index_does_not_stop_a_pinned_release: No index but PyPI is asked",
       "fingerprint": "b944-33f949403d37288c"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 18,
+      "name": "test_the_users_uv_settings_choose_the_version_of_a_package_but_never_its_index: A pinned run takes the newest pydantic within pyproject's range, unless the user's uv settings say otherwise; test_the_users_uv_settings_choose_the_version_of_a_package_but_never_its_index: No index but PyPI is asked",
+      "fingerprint": "e1ee-eda2b22e4e36b7ec"
     }
   ],
   "references": {
-    "commands:D013": "92a423ca60574436"
+    "commands:D013": "443233294dd23050"
   }
 }

@@ -4,8 +4,14 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 2,
+      "name": "create: record.json: one folder per record, named by its short name",
+      "fingerprint": "99ed-58fe753142f74ad9"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 1,
-      "name": "create: one folder per record, named by its short name",
+      "name": "create: the folder: one folder per record, named by its short name",
       "fingerprint": "3185-3185497952fe60fe"
     },
     {
@@ -23,7 +29,7 @@
     {
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 6,
-      "name": "read_record: one folder per record, named by its short name",
+      "name": "read_record: another name is refused: one folder per record, named by its short name",
       "fingerprint": "c454-90956ec4cb788e6e"
     },
     {
@@ -47,7 +53,7 @@
     {
       "file": "plugin/cli/blueprint/tree/store.py",
       "lines": 6,
-      "name": "records: records live in blueprint/ at the root of the repository",
+      "name": "records: records live in blueprint/ at the root of the repository; records: a record is found by its short name wherever it sits",
       "fingerprint": "9d9b-443f7176ac64bb5f"
     },
     {
@@ -59,9 +65,15 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: a record's folder may hold the folders of other records; test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: a record is found by its short name wherever it sits",
+      "fingerprint": "5b11-50382924d3aeface"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
-      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: one folder per record, named by its short name; test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: a record's folder may hold the folders of other records",
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: a record's folder may hold the folders of other records; test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: one folder per record, named by its short name",
       "fingerprint": "e377-b39e58e8e84aa737"
     },
     {
@@ -87,6 +99,12 @@
       "lines": 7,
       "name": "test_the_repository_is_found_from_a_folder_inside_it: records live in blueprint/ at the root of the repository",
       "fingerprint": "588c-cf10fc3fc4554dcd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 8,
+      "name": "test_init_creates_the_top_record_and_replies_as_record_create: records live in blueprint/ at the root of the repository",
+      "fingerprint": "3a9d-d9ef0d9ee1906e71"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",

@@ -1,12 +1,12 @@
 {
   "state": "implemented",
-  "wording": "cbe81cb8714c9fc8",
+  "wording": "dbb1df5f24b2065a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 9,
-      "name": "show: the units: It gives each unit linked to that file's code: name, title and statement; show: the units: those of system records too; units above that are not linked to the file are left out",
-      "fingerprint": "115a-db41914fb113d0e0"
+      "name": "units above that are not linked to the file are left out; show: the units: It gives, once, each unit linked to that file's code: name, title and statement; show: the units: those of system records too",
+      "fingerprint": "4552-24daae813c36d09b"
     },
     {
       "file": "plugin/hooks/hooks.json",
@@ -16,14 +16,26 @@
     },
     {
       "file": "plugin/hooks/linked-units.sh",
+      "lines": 5,
+      "name": "a file asked about before or not named: It blocks nothing; a file asked about before or not named: It gives, once, each unit linked to that file's code: name, title and statement",
+      "fingerprint": "930a-5916ced63caef78b"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
       "lines": 3,
       "name": "a note only, and exit 0: It blocks nothing",
       "fingerprint": "bac3-3d62e94636afdfe3"
     },
     {
       "file": "plugin/hooks/linked-units.sh",
+      "lines": 4,
+      "name": "an odd session or subagent: It blocks nothing",
+      "fingerprint": "a373-f2bc6328ed9dc9c1"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
       "lines": 1,
-      "name": "links show asked: It gives each unit linked to that file's code: name, title and statement",
+      "name": "links show asked: It gives, once, each unit linked to that file's code: name, title and statement",
       "fingerprint": "7c6a-7c6ad9de7e51c7a9"
     },
     {
@@ -34,20 +46,26 @@
     },
     {
       "file": "plugin/hooks/linked-units.sh",
+      "lines": 2,
+      "name": "nothing new to show: It blocks nothing; the units not shown yet: It gives, once, each unit linked to that file's code: name, title and statement",
+      "fingerprint": "b9b7-3904936a9ea5996c"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
       "lines": 6,
-      "name": "the file: It gives each unit linked to that file's code: name, title and statement",
+      "name": "the file: It gives, once, each unit linked to that file's code: name, title and statement",
       "fingerprint": "7dbc-e69f60d77abe87f8"
     },
     {
       "file": "plugin/hooks/linked-units.sh",
       "lines": 2,
-      "name": "the note: It gives each unit linked to that file's code: name, title and statement; the note: Past about 8,000 characters the title alone",
+      "name": "the note: It gives, once, each unit linked to that file's code: name, title and statement; the note: Past about 8,000 characters the title alone",
       "fingerprint": "bac3-cbf91c15cd12f230"
     },
     {
       "file": "plugin/hooks/linked-units.sh",
       "lines": 5,
-      "name": "the units of the reply: It gives each unit linked to that file's code: name, title and statement; the units of the reply: It is silent with no answer",
+      "name": "the units of the reply: It gives, once, each unit linked to that file's code: name, title and statement; the units of the reply: It is silent with no answer",
       "fingerprint": "db37-203c355d2880983b"
     }
   ],
@@ -55,19 +73,25 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 4,
-      "name": "test_show_finds_no_unit_for_a_file_that_holds_only_its_tests_or_that_none_names: It gives each unit linked to that file's code: name, title and statement",
+      "name": "test_show_finds_no_unit_for_a_file_that_holds_only_its_tests_or_that_none_names: It gives, once, each unit linked to that file's code: name, title and statement",
       "fingerprint": "f8e4-98f20ea720882d89"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 7,
+      "name": "test_show_returns_a_unit_whichever_of_its_anchors_is_in_the_file: It gives, once, each unit linked to that file's code: name, title and statement",
+      "fingerprint": "54e7-02f7b926722aa400"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 4,
-      "name": "test_show_returns_the_units_linked_to_code_in_the_file_with_title_and_statement: It gives each unit linked to that file's code: name, title and statement",
+      "name": "test_show_returns_the_units_linked_to_code_in_the_file_with_title_and_statement: It gives, once, each unit linked to that file's code: name, title and statement",
       "fingerprint": "c068-224c205a6d440c62"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 17,
-      "name": "test_show_returns_units_of_every_record_a_systems_too_and_of_any_anchor_and_leaves_out_the_rest: those of system records too; units above that are not linked to the file are left out",
+      "name": "test_show_returns_units_of_every_record_a_systems_too_and_of_any_anchor_and_leaves_out_the_rest: units above that are not linked to the file are left out; test_show_returns_units_of_every_record_a_systems_too_and_of_any_anchor_and_leaves_out_the_rest: those of system records too",
       "fingerprint": "62c1-810714f41afd78bd"
     },
     {
@@ -78,14 +102,68 @@
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 6,
+      "name": "test_a_file_elsewhere_never_gets_the_units_of_the_sessions_repository: It gives, once, each unit linked to that file's code: name, title and statement",
+      "fingerprint": "59da-6f595eab93c0c8f4"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 9,
+      "name": "test_a_file_is_not_taken_for_one_whose_name_starts_with_its_own: It gives, once, each unit linked to that file's code: name, title and statement",
+      "fingerprint": "c26d-074651dcb65c4531"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 6,
+      "name": "test_a_file_no_links_file_names_does_not_run_the_command: It blocks nothing",
+      "fingerprint": "e6a8-4f28811ef23a7d9c"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 9,
+      "name": "test_a_file_the_command_answered_for_is_not_asked_about_again_and_one_it_did_not_is: It blocks nothing",
+      "fingerprint": "f43a-82b8b1ddada2f307"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 2,
+      "name": "test_a_file_whose_name_is_not_ascii_is_asked_about: It gives, once, each unit linked to that file's code: name, title and statement",
+      "fingerprint": "f7b7-3f3e5ff12f4846dc"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 4,
+      "name": "test_a_file_whose_units_were_all_shown_brings_no_note: It blocks nothing",
+      "fingerprint": "f0b9-18c806b257f50579"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 8,
+      "name": "test_a_linked_file_with_special_characters_in_its_name_is_found: It gives, once, each unit linked to that file's code: name, title and statement",
+      "fingerprint": "bbfc-5c66ab2fabd20dd0"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 10,
+      "name": "test_a_unit_is_shown_once_in_a_session_whatever_file_brings_it: It blocks nothing; test_a_unit_is_shown_once_in_a_session_whatever_file_brings_it: It gives, once, each unit linked to that file's code: name, title and statement",
+      "fingerprint": "6361-2d09a04c1079dafb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 3,
+      "name": "test_an_id_that_could_name_another_file_is_not_used: It blocks nothing",
+      "fingerprint": "59d7-a5482d8b767e71df"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 7,
-      "name": "test_claude_is_shown_the_units_of_the_file_it_is_about_to_touch: It gives each unit linked to that file's code: name, title and statement; test_claude_is_shown_the_units_of_the_file_it_is_about_to_touch: It blocks nothing",
+      "name": "test_claude_is_shown_the_units_of_the_file_it_is_about_to_touch: It blocks nothing; test_claude_is_shown_the_units_of_the_file_it_is_about_to_touch: It gives, once, each unit linked to that file's code: name, title and statement",
       "fingerprint": "e855-9d4a8f87c4a72acf"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 25,
-      "name": "test_it_reads_the_reply_of_the_real_command: It gives each unit linked to that file's code: name, title and statement",
+      "name": "test_it_reads_the_reply_of_the_real_command: It gives, once, each unit linked to that file's code: name, title and statement",
       "fingerprint": "d9fc-d00ccb42df00f1cf"
     },
     {
@@ -101,5 +179,7 @@
       "fingerprint": "8dd2-c7d0a5ba19019596"
     }
   ],
-  "references": {}
+  "references": {
+    "plugin:D016": "29383577020153bd"
+  }
 }

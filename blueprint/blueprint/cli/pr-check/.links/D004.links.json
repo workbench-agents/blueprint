@@ -4,19 +4,72 @@
   "anchors": [
     {
       "file": ".github/workflows/stale-units.yml",
-      "lines": 19,
-      "name": "refuse stale units",
-      "fingerprint": "6bed-b04baccd9d7b16c9"
+      "lines": 1,
+      "name": "a workflow of its own: a check apart from the one of the records runs links check on every pull request",
+      "fingerprint": "223d-223d4f19ae347b9a"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "lines": 1,
+      "name": "else it fails: it passes only when the reply is ok and names no stale unit",
+      "fingerprint": "2187-2187ce4f02ab4fcf"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "lines": 1,
+      "name": "the job, whose name protect-main requires: a check apart from the one of the records runs links check on every pull request",
+      "fingerprint": "4a4e-4a4e8cf796f9bb6b"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "lines": 5,
+      "name": "the test of the reply: a check apart from the one of the records runs links check on every pull request; the test of the reply: it passes only when the reply is ok and names no stale unit",
+      "fingerprint": "21be-5214e4fad40f50f6"
     },
     {
       "file": ".github/workflows/stale-units.yml",
       "lines": 4,
-      "name": "runs on every PR and on main",
+      "name": "triggers: a check apart from the one of the records runs links check on every pull request; triggers: it also runs on each commit to main",
       "fingerprint": "e96d-2c0e0549d6301cba"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "lines": 6,
+      "name": "what it prints: it prints each stale unit with its reasons and lines",
+      "fingerprint": "805e-55fdfbdebfae8add"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 24,
+      "name": "test_every_stale_unit_is_printed_with_its_reasons_and_the_lines_that_changed: it prints each stale unit with its reasons and lines",
+      "fingerprint": "55ac-9d6fbfda8aca42cf"
+    },
+    {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 30,
+      "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: it passes only when the reply is ok and names no stale unit; test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: it prints each stale unit with its reasons and lines",
+      "fingerprint": "af34-adf3fa08ecde4a04"
+    },
+    {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 2,
+      "name": "test_the_check_runs_on_every_pull_request_and_on_each_push_to_main: a check apart from the one of the records runs links check on every pull request; test_the_check_runs_on_every_pull_request_and_on_each_push_to_main: it also runs on each commit to main",
+      "fingerprint": "5bf0-5089bb6cb3bedda3"
+    }
+  ],
   "references": {
     "lifecycle:D009": "66c4ff4d42353e8e"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "It prints the lines of a place that was lost",
+      "note": "In both tests a.py stands, so its place is changed, never lost. With `or .state == \"lost\"` dropped at stale-units.yml:39, a unit whose file was deleted is printed without its lines and every test stays green."
+    },
+    {
+      "claim": "It prints the lines of every changed place of a unit",
+      "note": "Each unit of the tests has one anchor and no proof. .places[] made .places[0] at stale-units.yml:39 prints the first alone and leaves every test green."
+    }
+  ]
 }

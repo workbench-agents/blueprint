@@ -15,6 +15,12 @@
       "fingerprint": "b770-b7709e23cd419287"
     },
     {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 1,
+      "name": "the unit of a judgement: it is matched against a pattern with no path separator, no leading dot and no control character",
+      "fingerprint": "1f06-1f066e8d7a58484c"
+    },
+    {
       "file": "plugin/cli/blueprint/outline/commands.py",
       "lines": 1,
       "name": "outline revise: every value that becomes a file or folder name is matched before use",
@@ -143,6 +149,12 @@
       "fingerprint": "12cb-6079c6fee094299d"
     },
     {
+      "file": "tests/plugin/cli/blueprint/links/test_model.py",
+      "lines": 6,
+      "name": "test_a_judgement_of_a_malformed_unit_is_refused: every value that becomes a file or folder name is matched before use; test_a_judgement_of_a_malformed_unit_is_refused: it is matched against a pattern with no path separator, no leading dot and no control character",
+      "fingerprint": "2420-13fbff822adacc72"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 5,
       "name": "test_a_malformed_record_name_is_refused: every value that becomes a file or folder name is matched before use",
@@ -151,13 +163,13 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_a_malformed_unit_number_is_refused: it is matched against a pattern with no path separator, no leading dot and no control character; test_a_malformed_unit_number_is_refused: every value that becomes a file or folder name is matched before use; test_a_malformed_unit_number_is_refused: otherwise it is refused as invalid_input",
+      "name": "test_a_malformed_unit_number_is_refused: every value that becomes a file or folder name is matched before use; test_a_malformed_unit_number_is_refused: it is matched against a pattern with no path separator, no leading dot and no control character; test_a_malformed_unit_number_is_refused: otherwise it is refused as invalid_input",
       "fingerprint": "0743-d402de0c8acaaa0f"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 5,
-      "name": "test_a_name_that_could_leave_the_records_folder_is_refused: it is matched against a pattern with no path separator, no leading dot and no control character; test_a_name_that_could_leave_the_records_folder_is_refused: every value that becomes a file or folder name is matched before use; test_a_name_that_could_leave_the_records_folder_is_refused: otherwise it is refused as invalid_input",
+      "name": "test_a_name_that_could_leave_the_records_folder_is_refused: every value that becomes a file or folder name is matched before use; test_a_name_that_could_leave_the_records_folder_is_refused: it is matched against a pattern with no path separator, no leading dot and no control character; test_a_name_that_could_leave_the_records_folder_is_refused: otherwise it is refused as invalid_input",
       "fingerprint": "947d-49cfcfe3db278dea"
     },
     {
@@ -168,9 +180,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "lines": 20,
+      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: it is matched against a pattern with no path separator, no leading dot and no control character",
+      "fingerprint": "af34-cb1d87b61a1d49e7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
       "lines": 7,
       "name": "test_every_failing_field_is_named_at_once_and_nothing_is_written: every value that becomes a file or folder name is matched before use",
       "fingerprint": "d225-70caebf4b95385a2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 5,
+      "name": "test_a_removal_refuses_a_malformed_record_name: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "d8cb-ff840d47499ec260"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
@@ -201,21 +225,19 @@
       "lines": 5,
       "name": "test_show_refuses_a_malformed_record_name: every value that becomes a file or folder name is matched before use",
       "fingerprint": "b547-c6b232dc3bbaea27"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 3,
+      "name": "test_show_refuses_a_malformed_unit_number: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "42ac-a3719517a570a64d"
     }
   ],
   "references": {},
   "unproven": [
     {
-      "claim": "the short name record remove and unit remove take is matched, else invalid_input",
-      "note": "With check_short_name dropped from record/commands.py:224 or unit/remove.py:81, `../auth` is answered not_found in place of invalid_input, and every test stays green: P10 sends a missing name and malformed units alone, P3 and P9 call other commands, and no test calls record remove or unit remove with a malformed name."
-    },
-    {
-      "claim": "the unit number verify show takes is matched, else invalid_input",
-      "note": "With check_numbers dropped from verify/commands.py:80, `--unit ../record` is answered not_found by check_present, and every test stays green: P11 sends malformed record names alone, and the tests of verify show --unit send well-formed numbers."
-    },
-    {
-      "claim": "the unit named in a judgement of sync judge and verify judge is matched, else invalid_input",
-      "note": "With the pattern dropped from OfUnit.unit, links/model.py:174, `../auth:D001` is answered not_found, and every test stays green: no test of sync judge or verify judge sends a malformed unit; links/test_model.py tries the pattern on the references of a links file alone."
+      "claim": "Of several unit numbers in one call, each is matched",
+      "note": "Every test of a malformed number gives one --unit. check_numbers (unit/store.py:43) made to look at numbers[:1] leaves all green: record show auth --unit D001 --unit ../record is then not_found, and so with unit remove and verify show."
     }
   ]
 }

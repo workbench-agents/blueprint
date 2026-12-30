@@ -50,6 +50,13 @@ def test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_writte
     assert not outline_file(repo).exists()
 
 
+@pytest.mark.parametrize(("name", "entry"), [("declared_sections", RETRIES), ("not_applicable", NO_DATA)])
+def test_an_entry_without_its_topic_is_refused(repo, auth, cli, name, entry):
+    code, reply = revised(cli, {name: [{key: value for key, value in entry.items() if key != "topic"}]})
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert f"{name}.0.topic:" in reply["message"]
+
+
 def test_a_mark_under_a_marked_topic_is_refused_since_the_topic_mark_covers_it(repo, auth, cli):
     marks = [{"topic": "interface", "reason": "It has no caller."}, {"topic": "interface", "section": "failure"}]
     code, reply = revised(cli, {"not_applicable": [marks[0], marks[1] | {"reason": "Nothing fails."}]})

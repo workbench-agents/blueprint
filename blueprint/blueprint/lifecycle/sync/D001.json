@@ -1,7 +1,7 @@
 {
   "id": "D001",
   "title": "Sync keeps the records in step with the code",
-  "statement": "Sync links each planned unit to the code and tests that carry it out. After the code changes, it takes each unit the stale check reports, and links it again, has its wording revised, or raises it with the user. A pull request then lands its code and the decisions it changes together.",
+  "statement": "Sync links each planned unit it is given to the code and tests that carry it out. After the code changes, it takes each unit the stale check reports, and links it again, has its wording revised, or raises it with the user. A pull request then lands its code and the decisions it changes together.",
   "why": "A record that no one brings up to date stops describing the system, and a difference found long after the change is costly to judge.",
   "topic": "purpose"
 }

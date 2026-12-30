@@ -1,12 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "cd6f5efb176b7823",
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
-      "lines": 4,
+      "lines": 5,
       "name": "pinned: the run through uvx: A release with no entry point is refused, never run; pinned: the run through uvx: Run as a package it has no manifest beside it, so the launcher names the release in BLUEPRINT_VERSION",
-      "fingerprint": "a600-50dc7ef9aec04389"
+      "fingerprint": "a600-763fbac5c95c56c8"
     },
     {
       "file": "plugin/bin/blueprint",

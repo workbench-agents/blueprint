@@ -60,9 +60,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "lines": 15,
+      "lines": 14,
       "name": "It holds the state, implemented or verified",
-      "fingerprint": "af34-60e678446556caf9"
+      "fingerprint": "af34-4ec2d6b838314b01"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",

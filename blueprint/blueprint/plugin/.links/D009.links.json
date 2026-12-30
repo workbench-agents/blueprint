@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "f8d35c5e25a6fbaf",
   "anchors": [
     {
@@ -113,6 +113,12 @@
       "fingerprint": "1b65-fbdde68fa9e6e8fa"
     },
     {
+      "file": "tests/plugin/hooks/test_records_note.py",
+      "lines": 5,
+      "name": "test_a_worktree_whose_git_is_a_file_counts_as_a_repository: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "a7b6-0ac2ef49fd2d40dd"
+    },
+    {
       "file": "tests/plugin/hooks/test_release_note.py",
       "lines": 8,
       "name": "test_a_cache_that_cannot_be_written_is_never_asked_from: It is silent with no answer cached, as offline or with no writable cache",
@@ -129,6 +135,12 @@
       "lines": 5,
       "name": "test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only: It asks within 5 s",
       "fingerprint": "fc3f-2e33fe7cab2a0700"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 5,
+      "name": "test_a_new_answer_takes_the_place_of_the_one_before_it: Its last answer is cached",
+      "fingerprint": "1b6d-b5a8bf04853894ab"
     },
     {
       "file": "tests/plugin/hooks/test_release_note.py",

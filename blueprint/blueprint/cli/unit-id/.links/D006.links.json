@@ -1,32 +1,92 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "33fd39c6a4b83321",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 5,
+      "name": "tree: the children: Several units may name the same unit",
+      "fingerprint": "0d03-3f27c9d356ac66f7"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 5,
+      "name": "tree: the walk: A unit with an of may itself be named, so units form a tree of any depth",
+      "fingerprint": "5438-7f01ea93929e8f86"
+    },
+    {
       "file": "plugin/cli/blueprint/record/tree.py",
-      "lines": 13,
-      "name": "trees",
-      "fingerprint": "5e2a-3233b9ba8b00c44c"
+      "lines": 11,
+      "name": "trees: A unit with an of may itself be named, so units form a tree of any depth",
+      "fingerprint": "ade6-dd9b4d18c864464b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 2,
+      "name": "of_issues: a circle is a fault: A unit with an of may itself be named, so units form a tree of any depth",
+      "fingerprint": "06f7-9c27f4ab13c0932f"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 1,
+      "name": "NUMBER_PATTERN: The relation is never part of the id",
+      "fingerprint": "1cff-1cff1f46b854983f"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 5,
-      "name": "NewUnit.of",
+      "name": "NewUnit.of: A unit names the unit it belongs to in the field of",
       "fingerprint": "4fda-1c1ff41f9e40f5a7"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 1,
+      "name": "what the schema says of it: of means belongs to, not depends on",
+      "fingerprint": "23e8-23e8fe3a31425503"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 1,
+      "name": "revise keeps the id: The relation is never part of the id",
+      "fingerprint": "64db-64db7393eac5bb4b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 10,
+      "name": "test_a_chain_of_units_deeper_than_calls_may_nest_is_shown: A unit with an of may itself be named, so units form a tree of any depth",
+      "fingerprint": "93e6-a1d0cb8e616272ce"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 48,
-      "name": "test_units_are_a_tree_ordered_by_kind_then_number",
+      "name": "test_units_are_a_tree_ordered_by_kind_then_number: Several units may name the same unit; test_units_are_a_tree_ordered_by_kind_then_number: A unit with an of may itself be named, so units form a tree of any depth",
       "fingerprint": "653f-0006b40047fcc08f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 16,
+      "name": "test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: A unit with an of may itself be named, so units form a tree of any depth",
+      "fingerprint": "c27f-203bcff3e97b8e4f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
-      "name": "test_of_names_a_unit_that_is_in_the_record",
+      "name": "test_of_names_a_unit_that_is_in_the_record: A unit names the unit it belongs to in the field of",
       "fingerprint": "f582-96d42b539abbdd65"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 11,
+      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: The relation is never part of the id",
+      "fingerprint": "9ca7-683ef5745f0d89f6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 28,
+      "name": "test_a_unit_file_that_does_not_fit_the_model_is_returned_as_damaged_by_validate_alone: The relation is never part of the id",
+      "fingerprint": "af34-45c0a71feedc848f"
     }
   ],
   "references": {}

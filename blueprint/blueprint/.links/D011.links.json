@@ -1,12 +1,18 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "30f4e8a3d9684f53",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/guide/records.md",
-      "lines": 1,
-      "name": "records skill: a unit is a decision, a constraint or a rejected approach",
-      "fingerprint": "5c39-5c39fa057ac5f863"
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 5,
+      "name": "chosen_kind: a unit is a decision, a constraint or a rejected approach",
+      "fingerprint": "1f04-4ebec32005e2bf95"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 2,
+      "name": "the next number: each unit is numbered",
+      "fingerprint": "a288-52d5fe4ebfa12486"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
@@ -16,18 +22,54 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "lines": 3,
+      "lines": 2,
       "name": "NUMBER_PATTERN: each unit is numbered",
-      "fingerprint": "aee2-50fde06770c479c3"
+      "fingerprint": "1cff-3bdabd157ef2eca6"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 1,
+      "name": "id: each unit is numbered",
+      "fingerprint": "e521-e5215aaf7cf1875a"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 1,
       "name": "why: each unit carries its justification",
       "fingerprint": "906e-906efca616335491"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 2,
+      "name": "unit_file: each unit is standalone: read, cited and revised without the rest",
+      "fingerprint": "ac3d-09ab70c042fa2551"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 13,
+      "name": "test_with_unit_no_file_but_those_of_the_units_asked_for_is_read: each unit is standalone: read, cited and revised without the rest",
+      "fingerprint": "69ef-b59ad47d29cc18e4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 6,
+      "name": "test_a_missing_or_unknown_kind_is_refused_with_the_three_letters_and_their_meaning: a unit is a decision, a constraint or a rejected approach",
+      "fingerprint": "049a-148d28732c75f614"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 5,
+      "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: a unit is a decision, a constraint or a rejected approach; test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: each unit is numbered",
+      "fingerprint": "d1c8-f1c81eb88a6d2f34"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 21,
+      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: each unit carries its justification",
+      "fingerprint": "af34-29ede7efc162737f"
+    },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 3,
@@ -42,9 +84,27 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 5,
+      "name": "test_every_failing_field_is_named_at_once: each unit carries its justification",
+      "fingerprint": "384f-023000864c286d48"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 12,
-      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: a unit is a decision, a constraint or a rejected approach; test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: each unit carries its justification",
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: each unit carries its justification",
       "fingerprint": "d7ea-20fc979487279bed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 11,
+      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: each unit is standalone: read, cited and revised without the rest",
+      "fingerprint": "9ca7-683ef5745f0d89f6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 7,
+      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: each unit is standalone: read, cited and revised without the rest; test_a_unit_file_holds_its_id_and_its_written_fields: each unit carries its justification",
+      "fingerprint": "de81-0172a6666f3b1764"
     }
   ],
   "references": {}

@@ -1,0 +1,7 @@
+{
+  "id": "D025",
+  "title": "A claim about everything of a kind is linked where all of it goes through",
+  "statement": "For a claim such as \"every command\", sync links the place they all go through and the test that goes through them all; when there is none, the few that differ, and not each of them.",
+  "why": "A link to each command grew to 24 anchors and 29 proofs, which goes stale at almost every change and tells a reader nothing more. Delegated (U4).",
+  "of": "D013"
+}

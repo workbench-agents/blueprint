@@ -101,6 +101,23 @@ def test_a_unit_is_shown_once_in_a_session_whatever_file_brings_it(hook, repo, t
     assert "- auth:D001 " not in told
 
 
+def test_a_file_whose_units_were_all_shown_brings_no_note(hook, repo, tmp_path):
+    answer(tmp_path, [UNIT, UNIT | {"unit": "auth:D002"}])
+    assert note(hook, tmp_path, repo / "src" / "login.py")
+    assert note(hook, tmp_path, repo / "src" / "other.py") is None
+
+
+def test_a_file_is_not_taken_for_one_whose_name_starts_with_its_own(hook, repo, tmp_path):
+    links = repo / "blueprint" / "auth" / ".links" / "D002.links.json"
+    links.write_text(json.dumps({"anchors": [{"file": "src/App.tsx"}]}, indent=2))
+    assert note(hook, tmp_path, repo / "src" / "App.ts") is None
+    assert not (tmp_path / "ran").exists()
+    assert note(hook, tmp_path, repo / "src" / "App.tsx")
+    links.write_text(json.dumps({"anchors": [{"file": "src/App.ts"}]}, indent=2))
+    answer(tmp_path, [UNIT | {"unit": "auth:D002"}])
+    assert note(hook, tmp_path, repo / "src" / "App.ts")
+
+
 def test_another_session_and_each_subagent_are_shown_it_again(hook, repo, tmp_path):
     file = repo / "src" / "login.py"
     assert note(hook, tmp_path, file)
@@ -122,11 +139,11 @@ def test_after_a_compaction_the_session_is_shown_it_again_and_its_subagents_are_
 
 
 def test_a_session_start_drops_what_sessions_of_over_a_week_ago_were_shown(hook, repo, tmp_path):
-    for session in ("old", "new"):
+    for session in ("new", "old", "older"):
         note(hook, tmp_path, repo / "src" / "login.py", session_id=session)
-    [new, old] = shown_files(tmp_path)
-    for file, days in ((new, 6), (old, 9)):
-        past = time.time() - days * 24 * 3600
+    [new, old, older] = shown_files(tmp_path)
+    for file, days in ((new, 6), (old, 8), (older, 30)):
+        past = time.time() - days * 24 * 3600 - 60
         os.utime(file, (past, past))
     run(hook, tmp_path, "SessionStart", source="startup")
     assert shown_files(tmp_path) == [new]
@@ -134,9 +151,28 @@ def test_a_session_start_drops_what_sessions_of_over_a_week_ago_were_shown(hook,
 
 def test_a_file_no_links_file_names_does_not_run_the_command(hook, repo, tmp_path):
     (repo / "src" / "login.pyi").write_text("")
-    for file in (repo / "src" / "login.pyi", repo / "gone" / "x.py", tmp_path / "outside.py"):
+    # The root's login.py is not src/login.py, which a links file names.
+    for file in (repo / "src" / "login.pyi", repo / "login.py", repo / "gone" / "x.py", tmp_path / "outside.py"):
         assert note(hook, tmp_path, file) is None
     assert not (tmp_path / "ran").exists()
+
+
+def test_a_file_elsewhere_never_gets_the_units_of_the_sessions_repository(hook, repo, tmp_path):
+    (tmp_path / "plain").mkdir()
+    for file in (tmp_path / "plain" / "login.py", tmp_path / "gone" / "login.py"):
+        # The hook's folder is the session's, and holds a linked file of the same name.
+        assert note(hook, repo / "src", file) is None
+    assert not (tmp_path / "ran").exists()
+
+
+@pytest.mark.parametrize("name", ["[id].tsx", 'a "b".py'])
+def test_a_linked_file_with_special_characters_in_its_name_is_found(hook, repo, tmp_path, name):
+    links = repo / "blueprint" / "auth" / ".links" / "D002.links.json"
+    links.write_text(json.dumps({"anchors": [{"file": f"src/{name}"}]}, indent=2))
+    assert note(hook, tmp_path, repo / "src" / name)
+    # Nor is it asked about again.
+    assert note(hook, tmp_path, repo / "src" / name) is None
+    assert len((tmp_path / "ran").read_text().splitlines()) == 1
 
 
 @pytest.mark.parametrize("reply", ["", '{"status": "failed", "error": "unknown_command"}', '{"units": []}'])

@@ -1,18 +1,36 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "bda8d9366270858d",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "for a pull request, or older code when asked",
+      "name": "a unit already describes it",
+      "fingerprint": "8225-822503b2f09dc771"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "for a pull request, sync looks at the code the change added or edited that no unit covers, as coverage gaps lists it",
       "fingerprint": "bdcc-bdccb85c6b9f218f"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "three answers",
-      "fingerprint": "0f0b-0f0b3decfc0937d5"
+      "name": "it is a decision no unit holds",
+      "fingerprint": "662e-662e123e7f2c8445"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "it reads each stretch and gives one of three answers",
+      "fingerprint": "8e3e-8e3e9472ca64a425"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "nothing was decided there",
+      "fingerprint": "86c8-86c882d17a508a06"
     }
   ],
   "proofs": [],

@@ -33,6 +33,10 @@ def test_unknown_command_says_what_can_be_run(capsys, argv):
     assert reply["next"]
 
 
+def test_a_shortened_verb_is_an_unknown_command(capsys):
+    assert run(capsys, "record", "sho", "auth")[1]["error"] == "unknown_command"
+
+
 def test_an_empty_command_is_named_as_given(capsys):
     _, reply = run(capsys, "")
     assert reply["message"] == "There is no command named ''."
@@ -74,6 +78,12 @@ def test_help_after_arguments_gives_the_usage_too(capsys):
     code, reply = run(capsys, "record", "remove", "auth", "--help")
     assert code == 0
     assert reply["commands"] == ["blueprint record remove <short_name>"]
+
+
+def test_help_before_another_argument_is_an_unknown_flag(capsys):
+    code, reply = run(capsys, "record", "show", "--help", "auth")
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "--help" in reply["message"]
 
 
 def test_a_bad_pin_at_the_root_stops_a_command_run_in_a_folder_below_it(repo, cli, monkeypatch):

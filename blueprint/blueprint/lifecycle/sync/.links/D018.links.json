@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "e06da5bbfaf53952",
   "anchors": [
     {
@@ -23,15 +23,21 @@
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 2,
-      "name": "a conflict is raised, not fixed",
+      "name": "action_of: a unit not in step: a conflict is raised, not fixed",
       "fingerprint": "67f9-d97116522b626392"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "judge: only what is linked is written: changes no code and no test",
+      "fingerprint": "137e-137ee3e28e5eeb86"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 12,
-      "name": "a conflict is raised, not fixed",
+      "name": "test_a_unit_not_in_step_is_not_linked: a conflict is raised, not fixed",
       "fingerprint": "af34-839f65dd1e45d9e0"
     }
   ],

@@ -53,6 +53,17 @@ def test_every_problem_is_named_at_once(repo, auth, cli):
     assert "not_applicable.1:" not in reply["message"]
 
 
+def test_a_wrong_entry_is_found_between_right_ones(repo, auth, cli):
+    outline = {
+        "declared_sections": [RETRIES, RETRIES | {"section": "failure"}, RETRIES | {"section": "timeouts"}],
+        "not_applicable": [NO_DATA, NO_DATA | {"topic": "flow"}, NO_DATA | {"topic": "scope"}],
+    }
+    code, reply = cli("outline", "revise", "auth", stdin=outline)
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "declared_sections.1: interface / failure is required" in reply["message"]
+    assert "not_applicable.1: flow is not required" in reply["message"]
+
+
 def test_a_required_topic_or_section_may_be_marked_and_a_section_declared_under_a_required_topic(repo, cli):
     cli("tree", "init", stdin=AUTH | {"types": ["system", "agent"]})
     outline = {

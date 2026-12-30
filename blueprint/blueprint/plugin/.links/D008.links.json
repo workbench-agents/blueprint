@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "a3bd41bbdd7840b4",
   "anchors": [
     {
@@ -30,7 +30,7 @@
       "file": "plugin/bin/blueprint",
       "lines": 16,
       "name": "pinned: A pin other than its own release runs as a package, which uvx installs",
-      "fingerprint": "a600-06b8d4208c4a0134"
+      "fingerprint": "a600-41fc5f24b242d8a5"
     },
     {
       "file": "plugin/bin/blueprint",
@@ -102,9 +102,9 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 15,
+      "lines": 19,
       "name": "test_from_a_git_hook_git_is_never_pointed_at_the_users_repository: Git's repository variables are cleared for it",
-      "fingerprint": "1ba3-43c5847ceccd80c9"
+      "fingerprint": "1ba3-cbc0140a24da3af7"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
@@ -117,6 +117,12 @@
       "lines": 15,
       "name": "test_the_bundled_cli_runs_with_no_lookup: With no pin, its own release, its own checkout or BLUEPRINT_RELEASE=bundled, its own CLI runs",
       "fingerprint": "af34-5d76c06b89fb25b9"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_the_command_runs_by_name_from_any_folder: With no pin, its own release, its own checkout or BLUEPRINT_RELEASE=bundled, its own CLI runs",
+      "fingerprint": "cbeb-87c51f46ada54e3b"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
@@ -135,6 +141,12 @@
       "lines": 9,
       "name": "test_the_text_of_a_skill_is_the_pinned_releases: A pin other than its own release runs as a package, which uvx installs",
       "fingerprint": "0f03-e6360f9d9f583958"
+    },
+    {
+      "file": "tests/plugin/hooks/test_records_note.py",
+      "lines": 5,
+      "name": "test_a_worktree_whose_git_is_a_file_counts_as_a_repository: bin/blueprint reads [blueprint] in .workbench.toml at the git root",
+      "fingerprint": "a7b6-0ac2ef49fd2d40dd"
     }
   ],
   "references": {}

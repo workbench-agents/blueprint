@@ -148,6 +148,17 @@ def test_a_stale_unit_has_its_impact_with_why_it_is_high(linked, cli):
     assert stale(cli)["auth:D001"]["impact"] == {"level": "high", "because": ["proof_changed"]}
 
 
+def test_each_stale_unit_has_the_impact_of_its_own_whichever_record_it_is_in(linked, cli):
+    edit_record(linked, types=["system", "code"])
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    assert cli("unit", "create", "billing", "--kind", "D", stdin=UNIT)[0] == 0
+    assert cli("unit", "link", "billing", "--unit", "D001", stdin=LINK)[0] == 0
+    assert cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Salt them", "of": "D001"})[0] == 0
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    impact = {name: unit["impact"]["because"] for name, unit in stale(cli).items()}
+    assert impact == {"auth:D001": ["owns"], "billing:D001": []}
+
+
 @pytest.mark.parametrize("field", ["title", "statement"])
 def test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time(linked, cli, field):
     # The second time too, with no commit between: the wording is compared, not a revision.
@@ -250,7 +261,7 @@ def test_a_damaged_file_a_command_does_not_read_does_not_stop_it(linked, cli):
     outline_file(linked).write_text("{")
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
     assert cli("unit", "remove", "auth", "--unit", "R001")[0] == 0
-    for command in (("links", "check"), ("verify", "show"), ("badge", "show")):
+    for command in (("links", "check"), ("links", "show", "src/login.py"), ("verify", "show"), ("badge", "show")):
         assert cli(*command)[0] == 0
     assert cli("outline", "revise", "auth", stdin={})[0] == 0
     write_links(linked, "D001", "{")
@@ -336,6 +347,13 @@ def test_units_are_counted_only_once_every_record_file_can_be_used(linked, cli, 
     code, reply = cli(*command)
     assert (code, reply["error"]) == (1, "invalid_input"), reply
     assert "blueprint/auth/record.json" in reply["message"]
+
+
+@pytest.mark.parametrize("command", [("links", "check"), ("badge", "show"), ("verify", "show")])
+def test_units_are_counted_while_a_counter_is_too_low(linked, cli, command):
+    edit_record(linked, next_number={"D": 1, "C": 1, "R": 1})
+    code, reply = cli(*command)
+    assert code == 0, reply
 
 
 def test_units_are_not_counted_while_the_record_file_of_a_later_record_cannot_be_used(linked, cli):
@@ -491,6 +509,19 @@ def test_lines_moved_to_a_file_that_was_there_before_are_found_in_it(long, cli):
     assert unit["places"][0]["now"] == {"file": "src/enter.py", "start": 4, "end": 6}
 
 
+def test_lines_moved_into_a_file_renamed_since_are_found_under_the_name_and_suffix_it_has_now(long, cli):
+    rest = "".join(f"x{n} = {n}\n" for n in range(20))
+    (long / "src" / "enter.txt").write_text(rest)
+    commit(long, "enter")
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LONG_LINK | {"proofs": []})[0] == 0
+    commit(long, "link again")
+    git(long, "mv", "src/enter.txt", "src/enter.py")
+    (long / "src" / "enter.py").write_text(rest + LONG)
+    edit(long, "src/login.py", LONG, "")
+    [unit] = check(cli)["moved"]
+    assert unit["places"][0]["now"] == {"file": "src/enter.py", "start": 21, "end": 23}
+
+
 def test_lines_that_shifted_in_their_file_are_found_there_though_another_file_has_a_new_copy(long, cli):
     (long / "src" / "login.py").write_text(f"import os\n\n\n{LONG}\n\n{CHECK}")
     (long / "src" / "enter.py").write_text(LONG)
@@ -504,6 +535,14 @@ def test_a_renamed_file_is_named_among_the_moved_ones(linked, cli):
     reply = check(cli)
     assert reply["stale"] == []
     assert [unit["unit"] for unit in reply["moved"]] == ["auth:D001"]
+
+
+def test_every_moved_place_of_every_unit_is_named_a_proof_too(linked, cli):
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
+    commit(linked, "link D002")
+    rename_both(linked)
+    moved = {unit["unit"]: [place["kind"] for place in unit["places"]] for unit in check(cli)["moved"]}
+    assert moved == {"auth:D001": ["anchor", "proof"], "auth:D002": ["anchor", "proof"]}
 
 
 def test_a_renamed_file_is_looked_in_before_the_others(long, cli):
@@ -749,6 +788,27 @@ def test_a_shallow_clone_is_refused_when_one_or_two_lines_are_not_in_their_file(
     assert (code, reply["error"]) == (1, "environment")
 
 
+def test_a_shallow_clone_is_refused_when_a_unit_is_stale_only_by_its_wording(linked, tmp_path, cli, monkeypatch):
+    # Every line is in its file, but the baseline named would be the clone's own first commit.
+    commit(linked, "later")
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{linked}", str(clone)], check=True)
+    monkeypatch.chdir(clone)
+    assert check(cli)["stale"] == []
+    revised(clone, "D001")
+    code, reply = cli("links", "check")
+    assert (code, reply["error"]) == (1, "environment")
+
+
+def test_a_shallow_clone_is_refused_though_its_own_commit_shows_where_a_file_went(linked, tmp_path, cli, monkeypatch):
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{linked}", str(clone)], check=True)
+    monkeypatch.chdir(clone)
+    git(clone, "mv", "src/login.py", "src/signin.py")
+    code, reply = cli("links", "check")
+    assert (code, reply["error"]) == (1, "environment")
+
+
 def test_a_repository_with_no_commit_checks_against_the_working_tree(repo, cli):
     git(repo, "init", "-q")
     cli("tree", "init", stdin=AUTH)
@@ -776,6 +836,13 @@ def test_a_links_file_git_never_held_has_no_baseline(repo, cli):
     )
     git(repo, "mv", "a.py", "b.py")
     assert stale(cli)["auth:D001"]["reasons"] == ["anchor_lost"]
+
+
+def test_lines_enough_to_look_for_are_lost_with_their_file_when_no_commit_holds_the_links_file(long, cli):
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LONG_LINK)[0] == 0
+    git(long, "mv", "src/login.py", "src/signin.py")
+    unit = stale(cli)["auth:D002"]
+    assert (unit["reasons"], unit["baseline"]) == (["anchor_lost"], None)
 
 
 def test_a_staged_rename_is_found_from_a_links_file_not_committed(linked, cli):
@@ -871,6 +938,22 @@ def test_a_cited_unit_revised_but_not_committed_is_named_by_its_file(linked, cli
     assert stale(cli)["auth:D001"]["uncommitted"] == ["blueprint/auth/D002.json"]
 
 
+def test_the_files_of_units_cited_in_other_records_are_named_also_when_their_record_is_gone(linked, cli):
+    edit_record(linked, types=["system", "code"])
+    for short_name in ("billing", "card", "pay"):
+        cli("record", "create", "--under", "auth", stdin=AUTH | {"name": short_name, "short_name": short_name})
+    for short_name in ("card", "pay"):
+        cli("unit", "create", short_name, "--kind", "D", stdin=UNIT)
+    cites = UNIT | {"statement": "As [[card:D001]] and [[pay:D001]] say."}
+    cli("unit", "create", "billing", "--kind", "D", stdin=cites)
+    assert cli("unit", "link", "billing", "--unit", "D001", stdin=LINK)[0] == 0
+    commit(linked, "cite two records")
+    assert cli("unit", "revise", "card", "--unit", "D001", stdin=UNIT | {"title": "Reworded"})[0] == 0
+    shutil.rmtree(linked / "blueprint" / "auth" / "pay")
+    named = ["blueprint/auth/card/D001.json", "blueprint/auth/pay/D001.json"]
+    assert stale(cli)["billing:D001"]["uncommitted"] == named
+
+
 def test_show_returns_the_units_linked_to_code_in_the_file_with_title_and_statement(linked, cli):
     code, reply = cli("links", "show", "src/login.py")
     assert (code, reply["status"], reply["file"]) == (0, "ok", "src/login.py")
@@ -894,6 +977,15 @@ def test_show_returns_units_of_every_record_a_systems_too_and_of_any_anchor_and_
     code, reply = cli("links", "show", "b.py")
     assert code == 0, reply
     assert [unit["unit"] for unit in reply["units"]] == ["auth:D001", "auth:D003", "blueprint:D001", "blueprint:D003"]
+
+
+@pytest.mark.parametrize("file", ["src/login.py", "src/enter.py"])
+def test_show_returns_a_unit_whichever_of_its_anchors_is_in_the_file(linked, cli, file):
+    (linked / "src" / "enter.py").write_text("x = 1\n")
+    git(linked, "add", "-A")
+    two = {"anchors": [*LINK["anchors"], {"file": "src/enter.py", "start": 1, "end": 1}]}
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=two)[0] == 0
+    assert "auth:D002" in [unit["unit"] for unit in cli("links", "show", file)[1]["units"]]
 
 
 @pytest.mark.parametrize("file", ["tests/test_login.py", "src/new.py"])

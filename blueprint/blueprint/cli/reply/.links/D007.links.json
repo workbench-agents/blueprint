@@ -126,9 +126,9 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 12,
+      "lines": 13,
       "name": "test_the_exit_status_of_a_pinned_release_is_passed_through: otherwise it passes the exit status of the CLI through",
-      "fingerprint": "3a7a-50587c18833cef0c"
+      "fingerprint": "9675-6339933c7178b56a"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",

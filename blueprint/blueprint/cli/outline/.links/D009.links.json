@@ -1,20 +1,50 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "9286cc9d44b42070",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 12,
+      "name": "Coverage.misplaced_fields: a misplaced unit carries its own fix",
+      "fingerprint": "b59a-219ca8e1eb2c4545"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
       "lines": 8,
-      "name": "misplaced_fix",
+      "name": "misplaced_fix: a misplaced unit carries its own fix",
       "fingerprint": "9a1d-b85d57ad650f6232"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 11,
+      "name": "place_issues: a misplaced unit carries its own fix",
+      "fingerprint": "e3c5-bc43982510649966"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 18,
-      "name": "test_a_misplaced_units_fix_names_the_outline_change_that_works",
+      "name": "test_a_misplaced_units_fix_names_the_outline_change_that_works: a misplaced unit carries its own fix",
       "fingerprint": "af34-81dd05d71811bf02"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 6,
+      "name": "test_a_unit_in_a_marked_section_is_told_to_remove_the_mark_on_the_section: a misplaced unit carries its own fix",
+      "fingerprint": "1492-0071f698874368a9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 31,
+      "name": "test_a_unit_whose_place_the_record_does_not_allow_is_returned_as_misplaced_and_covers_nothing: a misplaced unit carries its own fix",
+      "fingerprint": "af34-8ef784edb92dc52b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 11,
+      "name": "test_a_misplaced_unit_is_an_issue_with_the_problem_and_fix_of_record_show: a misplaced unit carries its own fix",
+      "fingerprint": "1433-87d05365d47ac21c"
     }
   ],
   "references": {}

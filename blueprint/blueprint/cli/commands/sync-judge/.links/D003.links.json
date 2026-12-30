@@ -1,47 +1,59 @@
 {
   "state": "implemented",
-  "wording": "83eb14661f104b64",
+  "wording": "49840fd7ad6be45c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/batch.py",
       "lines": 23,
-      "name": "judging: a record that cannot be used is told with every other one",
+      "name": "first the records that cannot be used are told at once",
       "fingerprint": "561f-328a572792ed65e5"
     },
     {
       "file": "plugin/cli/blueprint/links/batch.py",
-      "lines": 8,
-      "name": "together: when a unit cannot be linked as sent, every fault of every unit is told at once",
-      "fingerprint": "3680-071016680a7efa9f"
+      "lines": 10,
+      "name": "together: first the records that cannot be used are told at once; together: then all the units at fault are told at once",
+      "fingerprint": "3680-a79c7c030fd8add2"
     },
     {
       "file": "plugin/cli/blueprint/links/batch.py",
       "lines": 14,
-      "name": "write: when a write itself fails, the refusal names the units linked before it",
+      "name": "when a write fails, the refusal names the units linked before it",
       "fingerprint": "be20-93959b7b781abd27"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 6,
+      "name": "the judgement of one or more units goes in one JSON object",
+      "fingerprint": "c544-e7f104a91e6bde13"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
-      "name": "judge reads the judgement: the judgement of one or more units goes in one JSON object",
+      "name": "the judgement of one or more units goes in one JSON object",
       "fingerprint": "9af1-9af1720bc0d4401a"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 6,
-      "name": "judge: prepared before the write: and nothing is written",
-      "fingerprint": "fd07-9e1696533f82a7b2"
+      "lines": 16,
+      "name": "then all the units at fault are told at once",
+      "fingerprint": "2d0c-3b54335014638df2"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 16,
-      "name": "prepared: when a unit cannot be linked as sent, every fault of every unit is told at once",
-      "fingerprint": "2d0c-3b54335014638df2"
+      "lines": 1,
+      "name": "when a unit cannot be linked as sent, nothing is written",
+      "fingerprint": "5bf3-5bf3c8d086931efc"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 2,
+      "name": "when a unit cannot be linked as sent, nothing is written",
+      "fingerprint": "a9e5-19cb262c80a538ff"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 3,
-      "name": "Judgements: the judgement of one or more units goes in one JSON object",
+      "name": "the judgement of one or more units goes in one JSON object",
       "fingerprint": "229c-045e6ace55a24d48"
     }
   ],
@@ -49,26 +61,44 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_batch.py",
       "lines": 9,
-      "name": "test_every_record_that_cannot_be_used_is_named_at_once",
+      "name": "test_every_record_that_cannot_be_used_is_named_at_once: first the records that cannot be used are told at once",
       "fingerprint": "bef6-3287c1be13d24ecd"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 3,
+      "name": "test_a_unit_that_is_not_there_is_refused_whatever_its_verdict: when a unit cannot be linked as sent, nothing is written",
+      "fingerprint": "0baa-d53fb4840ce5b5f8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 14,
-      "name": "test_a_write_that_fails_names_the_units_linked_before_it: when a write itself fails, the refusal names the units linked before it",
+      "name": "test_a_write_that_fails_names_the_units_linked_before_it: when a write fails, the refusal names the units linked before it",
       "fingerprint": "cddd-dc5f3f6520b3a18b"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 9,
-      "name": "test_every_faulty_judgement_is_told_at_once_and_nothing_is_written: the judgement of one or more units goes in one JSON object; test_every_faulty_judgement_is_t",
+      "name": "test_every_faulty_judgement_is_told_at_once_and_nothing_is_written: then all the units at fault are told at once; test_every_faulty_judgement_is_told_at_once_and_nothing_is_written: when a unit cannot be linked as sent, nothing is written",
       "fingerprint": "9ccc-303fba056c6318de"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 5,
-      "name": "test_every_record_that_is_not_there_is_named_at_once: when a unit cannot be linked as sent, every fault of every unit is told at once",
+      "name": "test_every_record_that_is_not_there_is_named_at_once: first the records that cannot be used are told at once",
       "fingerprint": "b20b-2389bf0725ee9aca"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 38,
+      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_that_one_unit_at_least_is_sent: the judgement of one or more units goes in one JSON object",
+      "fingerprint": "b46b-2817fb647f618ad8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 13,
+      "name": "test_the_units_that_wait_are_named_with_the_most_serious_first: the judgement of one or more units goes in one JSON object",
+      "fingerprint": "b7e7-63a0d4eaf5aff6b8"
     }
   ],
   "references": {}
