@@ -12,9 +12,16 @@
     {
       "file": "plugin/cli/blueprint/links/history.py",
       "start": 88,
-      "end": 101,
+      "end": 91,
       "name": "dirty",
-      "fingerprint": "ae4040b2067991e9"
+      "fingerprint": "457ca37a58886454"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "start": 100,
+      "end": 106,
+      "name": "changed",
+      "fingerprint": "17cb876e673ffebf"
     }
   ],
   "proofs": [

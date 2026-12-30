@@ -99,26 +99,26 @@ COMMIT_FIRST = (
 )
 
 
+def changed(root: Path, *args: str, failed: str = "") -> list[tuple[str, list[str]]]:
+    # Each file the working tree or the index has otherwise than HEAD: git's two status letters, and its path from the
+    # root, with the old one after it when it was renamed. args narrows or widens what git lists.
+    answer = git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all", *args, failed=failed)
+    # Each entry is the letters, a space and the path; a rename carries its old path as the next entry.
+    entries = iter(answer.decode(errors="surrogateescape").split("\0"))
+    return [(entry[:2], [entry[3:], next(entries)] if entry[0] in "RC" else [entry[3:]]) for entry in entries if entry]
+
+
 def uncommitted(root: Path, paths: list[Path]) -> list[str]:
     # What git does not hold in the files and folders, by path from the root: changed, staged, untracked and ignored
     # files. Two do not count: a file only deleted, as git holds what it was, and an ignored .DS_Store, which macOS
     # leaves in any folder.
     named = [str(path) for path in paths]
     failed = f"git could not tell what is committed in {', '.join(named)}"
-    answer = git(root, "status", "--porcelain", "-z", "--untracked-files=all", "--ignored", "--", *named, failed=failed)
-    # Each entry is two status letters, a space and the path; a rename carries its old path as the next entry.
-    entries = answer.decode(errors="replace").split("\0")
-    found: list[str] = []
-    skip = False
-    for entry in entries:
-        if skip or not entry:
-            skip = False
-            continue
-        left_by_the_system = entry[:2] == "!!" and Path(entry[3:]).name == ".DS_Store"
-        if set(entry[:2]) - {"D", " "} and not left_by_the_system:
-            found.append(entry[3:])
-        skip = entry[0] in "RC"
-    return found
+    return [
+        path
+        for letters, (path, *_) in changed(root, "--ignored", "--", *named, failed=failed)
+        if set(letters) - {"D", " "} and not (letters == "!!" and Path(path).name == ".DS_Store")
+    ]
 
 
 def discard(paths: list[Path]) -> None:
