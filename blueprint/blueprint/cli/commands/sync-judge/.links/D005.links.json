@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 27,
-      "name": "Judgement forbids extra fields: the agent sends no verdict",
-      "fingerprint": "6290-e090695ce3050180"
+      "lines": 1,
+      "name": "Judgement takes that from OfUnit: the agent sends no verdict",
+      "fingerprint": "6290-6290e9143d79e736"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
