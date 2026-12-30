@@ -1,12 +1,12 @@
 {
   "state": "implemented",
-  "wording": "76fee46db9e630a2",
+  "wording": "55f485c6e239ee34",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/batch.py",
-      "lines": 14,
-      "name": "The faults of all units whose record can be read are told at once",
-      "fingerprint": "833f-d8427dd4dd5e79f0"
+      "lines": 15,
+      "name": "Once every file can be read",
+      "fingerprint": "833f-2d619c8602b34b99"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
@@ -17,13 +17,13 @@
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 3,
-      "name": "Of a unit that changed, only that",
+      "name": "Of a changed unit only that",
       "fingerprint": "2bf4-6734a999555a0525"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 3,
-      "name": "Of a unit that changed, only that",
+      "name": "Of a changed unit only that",
       "fingerprint": "57df-82cd1a35bc4863cd"
     },
     {
@@ -35,7 +35,7 @@
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 21,
-      "name": "The faults of all units whose record can be read are told at once",
+      "name": "The faults of all units are told at once",
       "fingerprint": "9ffb-7b479ae4a27efd80"
     },
     {
@@ -55,7 +55,7 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_batch.py",
       "lines": 9,
-      "name": "test_every_record_that_cannot_be_used_is_named_at_once: The faults of all units whose record can be read are told at once",
+      "name": "test_every_record_that_cannot_be_used_is_named_at_once: Once every file can be read",
       "fingerprint": "bef6-3287c1be13d24ecd"
     },
     {
@@ -73,8 +73,14 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 8,
-      "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: The faults of all units whose record can be read are told at once",
+      "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: The faults of all units are told at once",
       "fingerprint": "d88c-0ba93cd24471e405"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 5,
+      "name": "test_nothing_is_recorded_while_any_file_of_the_tree_is_damaged: Once every file can be read",
+      "fingerprint": "fe9f-388f62b0cab064b2"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
@@ -85,7 +91,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 10,
-      "name": "test_the_faults_of_the_units_after_one_that_is_refused_are_told_too: The faults of all units whose record can be read are told at once; test_the_faults_of_the_units_after_one_that_is_refused_are_told_too: Of a unit that changed, only that",
+      "name": "test_the_faults_of_the_units_after_one_that_is_refused_are_told_too: The faults of all units are told at once; test_the_faults_of_the_units_after_one_that_is_refused_are_told_too: Of a changed unit only that",
       "fingerprint": "82bd-1e311fbcd28cbcd5"
     },
     {

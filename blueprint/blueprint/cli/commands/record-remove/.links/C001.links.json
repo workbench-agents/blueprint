@@ -5,19 +5,19 @@
     {
       "file": "plugin/cli/blueprint/record/removal.py",
       "lines": 11,
-      "name": "referred_to",
+      "name": "Names each file, and for a links file says to link again",
       "fingerprint": "2a57-dfea661345242902"
     },
     {
       "file": "plugin/cli/blueprint/record/removal.py",
       "lines": 4,
-      "name": "remove: references",
+      "name": "Refuses while another record or a links file refers to its units",
       "fingerprint": "15bd-24c986bb3b66abe7"
     },
     {
       "file": "plugin/cli/blueprint/unit/references.py",
       "lines": 38,
-      "name": "references_to",
+      "name": "Refuses while another record or a links file refers to its units",
       "fingerprint": "55d1-8f9c23c81caf2b14"
     }
   ],
@@ -25,18 +25,18 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 18,
-      "name": "test_remove_refuses_a_record_another_record_refers_to",
+      "name": "Refuses while another record or a links file refers to its units; Names each file, and for a links file says to link again",
       "fingerprint": "cf97-d2d6972ce8028e4c"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 8,
-      "name": "only its references count",
+      "name": "Refuses while another record or a links file refers to its units",
       "fingerprint": "0af1-f0913be8584f7313"
     }
   ],
   "references": {
-    "links:D012": "0a4f5a5b17fddbe7",
+    "links:D012": "be7932ad211c3ee7",
     "unit:C003": "1005e5405131e4c6"
   }
 }
