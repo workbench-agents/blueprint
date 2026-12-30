@@ -17,5 +17,11 @@
       "fingerprint": "b1f3-d2f0f951a8498575"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The reply holds nothing else of its own",
+      "note": "commands.py:26: a field added beside text, such as \"name\": name, leaves every test green. P1 reads only reply['text'], test_the_text_of_a_skill_is_the_pinned_releases (tests/plugin/bin/test_blueprint.py) only ['text'], and no test compares the names of this reply's fields."
+    }
+  ]
 }
