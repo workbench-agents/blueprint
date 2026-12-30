@@ -116,17 +116,19 @@ def depth(line: bytes) -> int:
 
 def left_out(content: Content, start: int) -> int | None:
     # The line of the first decorator right above the place, or None when there is none. One that runs over several
-    # lines ends at a closing bracket, and its other lines stand deeper. A } ends other code, such as the test before.
+    # lines ends at a closing bracket, and its other lines stand deeper. A } alone ends other code, such as the test
+    # before.
     first = None
+    level = depth(next(line for line in content.lines[start - 1 :] if line.strip()))
     for number in range(start - 1, 0, -1):
         line = content.lines[number - 1]
-        if not line.strip() or depth(line) < depth(content.lines[start - 1]):
+        if not line.strip() or depth(line) < level:
             break
-        if depth(line) > depth(content.lines[start - 1]):
+        if depth(line) > level:
             continue
         if line.lstrip().startswith(b"@"):
             first = number
-        elif not line.lstrip().startswith(b")"):
+        elif not line.lstrip().startswith((b")", b"]", b"})", b"},")):
             break
     return first
 

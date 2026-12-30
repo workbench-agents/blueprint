@@ -42,6 +42,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
+      "lines": 5,
+      "name": "test_an_entry_without_its_topic_is_refused: declared_sections lists the record's own sections, each with topic, section and description; test_an_entry_without_its_topic_is_refused: not_applicable lists the marks, each with topic, an optional section and reason",
+      "fingerprint": "2499-8d4ea35b696267b9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_model.py",
       "lines": 27,
       "name": "test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: declared_sections lists the record's own sections, each with topic, section and description; test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: not_applicable lists the marks, each with topic, an optional section and reason",
       "fingerprint": "af34-ed8952983e366fd7"
@@ -60,6 +66,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 9,
+      "name": "test_a_wrong_entry_is_found_between_right_ones: never one the types require",
+      "fingerprint": "0aa4-50b44b4a2f01ca72"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
       "lines": 21,
       "name": "test_applied_adds_the_declared_sections_and_a_mark_on_a_topic_covers_its_sections: a mark without a section is on the topic",
       "fingerprint": "1fb5-54acf688dcb7f632"
@@ -75,6 +87,12 @@
       "lines": 7,
       "name": "test_an_outline_file_that_does_not_fit_the_model_is_faulty: declared_sections lists the record's own sections, each with topic, section and description",
       "fingerprint": "877b-981c7e788829cf84"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_store.py",
+      "lines": 7,
+      "name": "test_an_outline_file_that_fits_the_model_but_not_the_types_is_faulty: never one the types require",
+      "fingerprint": "b431-d2d7bf2b4d1674f6"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",

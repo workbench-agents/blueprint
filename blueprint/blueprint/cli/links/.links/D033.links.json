@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 31,
+      "lines": 34,
       "name": "Each stale unit is named as auth:D003, with its state; each place not intact with its state and where it is now; each cited unit that was reworded or is gone; its baseline; files not committed",
-      "fingerprint": "b748-43a9e4aeed226378"
+      "fingerprint": "b748-dfedab20295e15d3"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
@@ -189,6 +189,12 @@
       "lines": 5,
       "name": "test_only_the_places_that_changed_or_moved_are_listed_for_a_stale_unit: each place not intact with its state and where it is now",
       "fingerprint": "98e5-8d9e1ec977190caf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 14,
+      "name": "test_the_files_of_units_cited_in_other_records_are_named_also_when_their_record_is_gone: files not committed",
+      "fingerprint": "f5da-beb6feff5aac769f"
     }
   ],
   "references": {

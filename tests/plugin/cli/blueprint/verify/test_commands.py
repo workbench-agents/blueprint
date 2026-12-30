@@ -624,6 +624,13 @@ def test_places_that_end_up_at_the_same_lines_are_one(linked, cli, kind):
     assert [place["file"] for place in json.loads(links_file(linked, "D001").read_text())[kind]] == ["src/d.py"]
 
 
+def test_places_that_start_at_one_line_and_end_at_others_stay_apart(linked, cli):
+    places = [{"file": "src/login.py", "start": 4, "end": end} for end in (5, 9)]
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": places})[0] == 0
+    [unit] = show(cli, "auth")["units"]
+    assert {place["at"] for place in unit["anchors"].values()} == {"src/login.py:4-5", "src/login.py:4-9"}
+
+
 def test_a_rejected_approach_is_neither_shown_nor_judged(linked, cli):
     code, reply = cli("verify", "show", "auth", "--unit", "R001")
     assert (code, reply["error"]) == (1, "not_allowed_now")

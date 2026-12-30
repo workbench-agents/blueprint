@@ -47,6 +47,12 @@
       "fingerprint": "99c7-f2be2cbcd3b3c37a"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 48,
+      "name": "test_units_are_a_tree_ordered_by_kind_then_number: it is shown apart from the outline",
+      "fingerprint": "653f-0006b40047fcc08f"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 12,
       "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: a unit may have neither a topic nor of",

@@ -30,6 +30,24 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 16,
+      "name": "test_a_place_any_claim_uses_is_not_idle: and only then: places at other lines stay apart",
+      "fingerprint": "430b-0b00aeb155ec2bde"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 9,
+      "name": "test_a_verified_unit_that_loses_one_of_two_places_with_the_same_text_is_implemented_again: and only then: places at other lines stay apart",
+      "fingerprint": "7161-48fc147cde39e732"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 5,
+      "name": "test_places_that_start_at_one_line_and_end_at_others_stay_apart: and only then: places at other lines stay apart",
+      "fingerprint": "79a5-768fc6ab1458d68b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 18,
       "name": "two anchors, or two proofs, whose lines are at the same place count as one; a links file written then holds it once",
       "fingerprint": "ef56-b981694e2864e288"

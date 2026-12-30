@@ -66,15 +66,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 4,
-      "name": "names its code, tests and unit files, and no others; those the working tree or the index has otherwise than HEAD",
-      "fingerprint": "433a-a5a39683667d61a0"
+      "lines": 7,
+      "name": "names its code, tests and unit files, and no others; names the baseline of each stale unit, from which git log names the commits",
+      "fingerprint": "a67f-66565aa221e17e18"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 7,
-      "name": "names the baseline of each stale unit, from which git log names the commits; names its code, tests and unit files, and no others",
-      "fingerprint": "a67f-66565aa221e17e18"
+      "lines": 4,
+      "name": "names its code, tests and unit files, and no others; those the working tree or the index has otherwise than HEAD",
+      "fingerprint": "433a-a5a39683667d61a0"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
@@ -87,6 +87,12 @@
       "lines": 10,
       "name": "names the baseline of each stale unit, from which git log names the commits; those the working tree or the index has otherwise than HEAD",
       "fingerprint": "3504-9c0c68f5cd71e95f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 14,
+      "name": "test_the_files_of_units_cited_in_other_records_are_named_also_when_their_record_is_gone: names its code, tests and unit files, and no others",
+      "fingerprint": "f5da-beb6feff5aac769f"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",

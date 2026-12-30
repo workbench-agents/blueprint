@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/outline/model.py",
       "lines": 11,
-      "name": "Outline, its fields: a record declares sections of its own; Outline, its fields: it marks a required topic or section not applicable, with a reason",
+      "name": "Outline, its fields: it marks a required topic or section not applicable, with a reason; Outline, its fields: a record declares sections of its own",
       "fingerprint": "4959-4bef91f924c82029"
     },
     {
@@ -67,7 +67,7 @@
     {
       "file": "tests/plugin/cli/blueprint/outline/test_places.py",
       "lines": 13,
-      "name": "test_a_required_topic_or_section_may_be_marked_and_a_section_declared_under_a_required_topic: a record declares sections of its own; test_a_required_topic_or_section_may_be_marked_and_a_section_declared_under_a_required_topic: it marks a required topic or section not applicable, with a reason",
+      "name": "test_a_required_topic_or_section_may_be_marked_and_a_section_declared_under_a_required_topic: it marks a required topic or section not applicable, with a reason; test_a_required_topic_or_section_may_be_marked_and_a_section_declared_under_a_required_topic: a record declares sections of its own",
       "fingerprint": "0468-2809be666e3729d0"
     },
     {
@@ -99,6 +99,12 @@
       "lines": 7,
       "name": "test_a_mark_on_a_section_is_carried_by_the_section: it marks a required topic or section not applicable, with a reason",
       "fingerprint": "a9af-36d208a9ff3830ad"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 7,
+      "name": "test_each_of_several_declared_sections_is_a_place: a record declares sections of its own",
+      "fingerprint": "de20-39abe96909cf52fe"
     }
   ],
   "references": {}
