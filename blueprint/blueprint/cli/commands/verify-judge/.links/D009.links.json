@@ -1,61 +1,97 @@
 {
   "state": "implemented",
-  "wording": "82a47853f5ccf438",
+  "wording": "76fee46db9e630a2",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "lines": 1,
-      "name": "brief: seen: verify show gives each unit a token seen",
-      "fingerprint": "bd89-bd892f90087f0b79"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "lines": 22,
-      "name": "check: every fault of every unit is told at once",
-      "fingerprint": "9ffb-f5f3e9e45219a104"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "lines": 4,
-      "name": "check: seen: verify judge refuses the unit when seen differs",
-      "fingerprint": "0e92-c55db5f9e05b393a"
+      "file": "plugin/cli/blueprint/links/batch.py",
+      "lines": 14,
+      "name": "The faults of all units whose record can be read are told at once",
+      "fingerprint": "833f-d8427dd4dd5e79f0"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 5,
-      "name": "judge: check before writing: and then nothing is recorded",
+      "name": "Nothing is recorded",
       "fingerprint": "beff-3a6f940b1ccea020"
     },
     {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 3,
+      "name": "Of a unit that changed, only that",
+      "fingerprint": "2bf4-6734a999555a0525"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 3,
+      "name": "Of a unit that changed, only that",
+      "fingerprint": "57df-82cd1a35bc4863cd"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 4,
+      "name": "Refused when seen differs",
+      "fingerprint": "0e92-c55db5f9e05b393a"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 21,
+      "name": "The faults of all units whose record can be read are told at once",
+      "fingerprint": "9ffb-7b479ae4a27efd80"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 1,
+      "name": "verify show gives each unit a token, seen",
+      "fingerprint": "bd89-bd892f90087f0b79"
+    },
+    {
       "file": "plugin/cli/blueprint/verify/seen.py",
-      "lines": 10,
-      "name": "Linked.seen: made from its wording, the cited units' and its code and tests",
-      "fingerprint": "f3d0-f53269ed2bc1622f"
+      "lines": 9,
+      "name": "Made from its wording, the cited units' and its code and tests",
+      "fingerprint": "25ee-a088974e94de537b"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 8,
-      "name": "test_a_judgement_of_what_stood_there_before_is_refused: verify show gives each unit a token seen; test_a_judgement_of_what_stood_there_before_is_refused: verify",
-      "fingerprint": "ac9b-b8196cd50dffa0bc"
+      "file": "tests/plugin/cli/blueprint/links/test_batch.py",
+      "lines": 9,
+      "name": "test_every_record_that_cannot_be_used_is_named_at_once: The faults of all units whose record can be read are told at once",
+      "fingerprint": "bef6-3287c1be13d24ecd"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 8,
-      "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: every fault of every unit is told at once",
+      "name": "test_a_judgement_of_what_stood_there_before_is_refused: verify show gives each unit a token, seen; test_a_judgement_of_what_stood_there_before_is_refused: Refused when seen differs",
+      "fingerprint": "ac9b-b8196cd50dffa0bc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 4,
+      "name": "test_a_judgement_still_holds_when_the_code_only_shifted_since_it_was_shown: Made from its wording, the cited units' and its code and tests",
+      "fingerprint": "dc93-411b4df8f3fe9e01"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
+      "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: The faults of all units whose record can be read are told at once",
       "fingerprint": "d88c-0ba93cd24471e405"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 3,
-      "name": "test_one_refused_unit_keeps_a_proven_one_from_being_recorded: and then nothing is recorded",
+      "name": "test_one_refused_unit_keeps_a_proven_one_from_being_recorded: Nothing is recorded",
       "fingerprint": "d93e-84038b31532d13f7"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 10,
+      "name": "test_the_faults_of_the_units_after_one_that_is_refused_are_told_too: The faults of all units whose record can be read are told at once; test_the_faults_of_the_units_after_one_that_is_refused_are_told_too: Of a unit that changed, only that",
+      "fingerprint": "82bd-1e311fbcd28cbcd5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 18,
-      "name": "test_what_was_seen_changes_with_all_that_was_shown: made from its wording, the cited units' and its code and tests",
+      "name": "test_what_was_seen_changes_with_all_that_was_shown: Made from its wording, the cited units' and its code and tests",
       "fingerprint": "2150-529b0b795c7818e3"
     }
   ],
