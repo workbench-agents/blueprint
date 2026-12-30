@@ -73,5 +73,11 @@
   ],
   "references": {
     "sync:D007": "5f1ee54b5dabcead"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "that other units belong to it is found for each stale unit, whichever record it is in",
+      "note": "P4, the only test of owns through links check, has one record. With `owners =` for `owners |=` at report.py:72 only the owners of the last record are kept: a stale unit of an earlier one that others belong to reads as low, and every test stays green. P2 gives the owners itself. A test with two records, the stale owner in the first, would catch it."
+    }
+  ]
 }

@@ -47,5 +47,11 @@
       "fingerprint": "c482-e126b7b4c4a2021d"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Refuses before it looks for the lines elsewhere, so also when the shallow commit would show them moved",
+      "note": "stale.py:52: drop the call and every test stays green. In P1 and P2 the change is in the clone's only commit, so nothing is found and commands.py:77 refuses all the same. A file renamed, or three lines moved, in the clone and not committed would then read as moved, in an ok reply. A test: git mv in the clone right after it is made, then links check."
+    }
+  ]
 }
