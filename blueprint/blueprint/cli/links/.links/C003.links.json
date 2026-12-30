@@ -3,16 +3,16 @@
   "wording": "af8d32cd3503a15a",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 174,
-      "end": 193,
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 44,
+      "end": 81,
       "name": "searched",
-      "fingerprint": "91318297fcbb3667"
+      "fingerprint": "cd8eac8ac001c1d5"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 77,
-      "end": 83,
+      "start": 92,
+      "end": 98,
       "name": "Reads as stale on the squash commit",
       "fingerprint": "862988ada7784362"
     }

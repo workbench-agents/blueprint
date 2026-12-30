@@ -5,16 +5,16 @@
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
       "start": 54,
-      "end": 61,
+      "end": 76,
       "name": "measured",
-      "fingerprint": "5aa6ae98f2e6b96b"
+      "fingerprint": "5f485152dd95a443"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 103,
-      "end": 107,
+      "start": 121,
+      "end": 140,
       "name": "show: the reply",
-      "fingerprint": "ff98cf2286a74d32"
+      "fingerprint": "867feb5fdaa930f6"
     }
   ],
   "proofs": [

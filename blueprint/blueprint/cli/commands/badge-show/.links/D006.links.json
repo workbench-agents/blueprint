@@ -11,17 +11,17 @@
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "start": 40,
-      "end": 48,
+      "start": 41,
+      "end": 49,
       "name": "spec: it reads the records, their code and the coverage table",
-      "fingerprint": "5ea23a1c4d7c2920"
+      "fingerprint": "92347997675353a9"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "start": 51,
-      "end": 55,
+      "start": 52,
+      "end": 57,
       "name": "show: no argument and no flag; show: it reads the records, their code and the coverage table",
-      "fingerprint": "23e3f96c27fbc6a6"
+      "fingerprint": "b02902986d7a66a3"
     }
   ],
   "proofs": [

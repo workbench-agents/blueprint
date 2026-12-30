@@ -11,17 +11,17 @@
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 111,
-      "end": 123,
+      "start": 143,
+      "end": 155,
       "name": "stretches",
       "fingerprint": "11db29da34043e31"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 126,
-      "end": 142,
+      "start": 158,
+      "end": 174,
       "name": "gaps",
-      "fingerprint": "991439c83d2a7de1"
+      "fingerprint": "4db6195d15bf393e"
     }
   ],
   "proofs": [

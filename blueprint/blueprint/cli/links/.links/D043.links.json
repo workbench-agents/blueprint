@@ -4,24 +4,10 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 79,
-      "end": 79,
-      "name": "cited or owns",
-      "fingerprint": "ff82cc602f9570d0"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 95,
-      "end": 95,
-      "name": "cited or owns",
-      "fingerprint": "1fb50c11700b1d76"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 104,
-      "end": 105,
+      "start": 36,
+      "end": 60,
       "name": "links check returns the impact of each stale unit, high or low",
-      "fingerprint": "2e598fa82c0e544c"
+      "fingerprint": "00b28e6ede583299"
     },
     {
       "file": "plugin/cli/blueprint/links/impact.py",
@@ -64,6 +50,20 @@
       "end": 39,
       "name": "High or low",
       "fingerprint": "cd5a8fd2c053c18b"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "start": 38,
+      "end": 41,
+      "name": "why high: cited or owns",
+      "fingerprint": "93bc465b9c390e27"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "start": 62,
+      "end": 63,
+      "name": "why high: cited or owns",
+      "fingerprint": "c007e18dd9191057"
     }
   ],
   "proofs": [

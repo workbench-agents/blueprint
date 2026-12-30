@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 23,
-      "end": 30,
+      "start": 25,
+      "end": 32,
       "name": "An anchor changed; an anchor was lost; a proof changed; a proof was lost; the unit was revised; a cited unit was revised; The list is closed",
       "fingerprint": "172fe1973b48d379"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 146,
-      "end": 164,
+      "start": 180,
+      "end": 192,
       "name": "An anchor changed; an anchor was lost; a proof changed; a proof was lost; the unit was revised; a cited unit was revised",
-      "fingerprint": "f56e44a5f9a32538"
+      "fingerprint": "0d94934bc56e4302"
     }
   ],
   "proofs": [
