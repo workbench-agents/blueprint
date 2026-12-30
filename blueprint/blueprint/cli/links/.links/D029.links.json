@@ -5,31 +5,31 @@
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 6,
-      "name": "each refusal names the fix for its cause",
+      "name": "Each refusal names the fix for its cause",
       "fingerprint": "0a1a-93787d151a87cf2d"
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 7,
-      "name": "refuses a unit that cites one missing, faulty, or of a shared short name",
+      "name": "Refuses a unit that cites one it cannot read",
       "fingerprint": "d8fc-41065f6a841f4346"
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 3,
-      "name": "refuses a unit whose own file is damaged",
+      "name": "Refuses a unit whose own file is damaged",
       "fingerprint": "288a-3b3f3e8b70041ff5"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
       "lines": 10,
-      "name": "each refusal names the fix for its cause",
+      "name": "Each refusal names the fix for its cause",
       "fingerprint": "e8aa-a47e64331a53d5b4"
     },
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
       "lines": 28,
-      "name": "refuses a unit that cites one missing, damaged, or of a shared short name",
+      "name": "Refuses a unit that cites one it cannot read",
       "fingerprint": "c932-41b07619a8c094c0"
     }
   ],
@@ -42,30 +42,30 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 3,
-      "name": "each refusal names the fix for its cause; refuses a unit whose own file is damaged",
-      "fingerprint": "fc5b-fc0f241b29657a73"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 8,
-      "name": "refuses a unit that cites one missing, damaged, or of a shared short name",
+      "name": "Refuses a unit that cites one it cannot read",
       "fingerprint": "a386-1f205fc84c0afdf0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 10,
-      "name": "refuses a unit that cites one missing, faulty, or of a shared short name",
+      "name": "Refuses a unit that cites one it cannot read",
       "fingerprint": "b052-24081327d218c71e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 16,
-      "name": "refuses a unit that cites one missing, faulty, or of a shared short name",
+      "name": "Refuses a unit that cites one it cannot read",
       "fingerprint": "af34-4b5682953b3a6a77"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 3,
+      "name": "Refuses a unit whose own file is damaged; Each refusal names the fix for its cause",
+      "fingerprint": "fc5b-fc0f241b29657a73"
     }
   ],
   "references": {
-    "links:D012": "0a4f5a5b17fddbe7"
+    "links:D012": "be7932ad211c3ee7"
   }
 }
