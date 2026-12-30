@@ -6,7 +6,7 @@
       "file": ".github/workflows/stale-units.yml",
       "lines": 19,
       "name": "refuse stale units",
-      "fingerprint": "6bed-50965a6b6395be8c"
+      "fingerprint": "6bed-b04baccd9d7b16c9"
     },
     {
       "file": ".github/workflows/stale-units.yml",

@@ -42,9 +42,9 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 2,
+      "lines": 12,
       "name": "test_a_judgement_with_wrong_ids_alone_is_invalid: a judgement names places by those ids, never by lines",
-      "fingerprint": "953e-f918e6d6491c4ade"
+      "fingerprint": "af34-559e26f37e3b1b82"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",

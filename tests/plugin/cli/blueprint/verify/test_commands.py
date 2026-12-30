@@ -120,12 +120,23 @@ def test_show_gives_the_wording_of_the_units_it_cites(linked, cli):
     assert unit["cites"] == {"auth:D001": {"title": UNIT["title"], "statement": UNIT["statement"]}}
 
 
+def test_show_gives_the_wording_of_a_unit_cited_in_another_record(linked, cli):
+    record = linked / "blueprint" / "auth" / "record.json"
+    record.write_text(json.dumps(json.loads(record.read_text()) | {"types": ["system", "code"]}))
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    fields = UNIT | {"title": "Paid", "statement": "As [[auth:D001]]."}
+    assert cli("unit", "create", "billing", "--kind", "D", stdin=fields)[0] == 0
+    assert cli("unit", "link", "billing", "--unit", "D001", stdin=LINK)[0] == 0
+    [unit] = show(cli, "billing")["units"]
+    assert unit["cites"] == {"auth:D001": {"title": UNIT["title"], "statement": UNIT["statement"]}}
+
+
 def test_show_finds_code_that_shifted_and_code_that_moved_to_another_file(linked, cli):
     (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
     git(linked, "mv", "tests/test_login.py", "tests/test_signin.py")
     [unit] = show(cli, "auth")["units"]
     assert unit["anchors"]["A1"] == {"at": "src/login.py:5-6", "text": "def login(user):\n    return check(user)\n"}
-    assert unit["proofs"]["P1"]["at"] == "tests/test_signin.py:1-2"
+    assert unit["proofs"]["P1"] == {"at": "tests/test_signin.py:1-2", "text": TEST}
 
 
 @pytest.mark.parametrize(
@@ -528,8 +539,18 @@ def test_a_rejected_approach_is_neither_shown_nor_judged(linked, cli):
     assert "auth:R001 is not linked" in reply["message"]
 
 
-def test_a_judgement_with_wrong_ids_alone_is_invalid(linked, cli):
-    assert refused(cli, judged(cli, PROVEN | {"anchors": ["A7"]}))["error"] == "invalid_input"
+@pytest.mark.parametrize(
+    ("wrong", "told"),
+    [
+        ({"anchors": ["A7"]}, "auth:D001 has no A7"),
+        ({"proofs": [{"proof": "P9", "breaks": "return None in login"}]}, "auth:D001 has no P9"),
+        ({"proofs": [{"proof": "A1", "breaks": "return None in login"}]}, "proof"),
+    ],
+)
+def test_a_judgement_with_wrong_ids_alone_is_invalid(linked, cli, wrong, told):
+    reply = refused(cli, judged(cli, PROVEN | wrong))
+    assert reply["error"] == "invalid_input"
+    assert told in reply["message"]
 
 
 def test_the_units_to_fix_are_named_with_the_most_serious_first(linked, cli):
