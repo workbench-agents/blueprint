@@ -5,76 +5,76 @@
     {
       "file": "plugin/skills/init/SKILL.md",
       "lines": 1,
-      "name": "a step at a time, with the user",
-      "fingerprint": "2378-23783ca986bc6d4f"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "lines": 3,
-      "name": "checks uv and the git repository",
-      "fingerprint": "1e96-37fc8c1c8b90af4e"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "lines": 26,
-      "name": "creates the top record and the ones beneath",
-      "fingerprint": "58ec-62f81914a0ff3f8a"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "lines": 1,
-      "name": "says what Blueprint cannot do yet",
-      "fingerprint": "bec0-bec078c346060fe3"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "lines": 1,
-      "name": "stops where records exist",
+      "name": "checked: It stops where records exist",
       "fingerprint": "f1b3-f1b364b39d02539a"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "in order, one at a time: It walks the user through, a step at a time",
+      "fingerprint": "2378-23783ca986bc6d4f"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
       "lines": 2,
-      "name": "the plugin ships the skill init",
+      "name": "its name and when to use it: The plugin ships the skill init",
       "fingerprint": "31ed-0ebd583ee11b4ec7"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "lines": 1,
-      "name": "validates them",
-      "fingerprint": "aa93-aa939999522c0946"
+      "name": "nothing goes into CLAUDE.md: It writes no CLAUDE.md line",
+      "fingerprint": "c30c-c30c9196e09a5b24"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "lines": 1,
-      "name": "writes no CLAUDE.md line",
-      "fingerprint": "c30c-c30c9196e09a5b24"
+      "name": "record validate: It validates them",
+      "fingerprint": "aa93-aa939999522c0946"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 26,
+      "name": "the top record and the first beneath it: It creates the top record and the ones beneath it",
+      "fingerprint": "58ec-62f81914a0ff3f8a"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 3,
+      "name": "what Blueprint needs: It checks uv and the git repository",
+      "fingerprint": "1e96-37fc8c1c8b90af4e"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "what does not exist yet: It says what Blueprint cannot do yet",
+      "fingerprint": "bec0-bec078c346060fe3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/skills/init/test_skill.py",
       "lines": 7,
-      "name": "checked 0 tells a repository without records",
+      "name": "test_an_empty_repository_has_no_records_to_check: It stops where records exist",
       "fingerprint": "a0dc-56a97f4cce7b3132"
     },
     {
       "file": "tests/plugin/skills/init/test_skill.py",
       "lines": 4,
-      "name": "every command it names exists",
+      "name": "test_every_command_the_skill_names_exists: It creates the top record and the ones beneath it; test_every_command_the_skill_names_exists: It validates them",
       "fingerprint": "3352-0e72d52a0247d48f"
     },
     {
       "file": "tests/plugin/skills/init/test_skill.py",
-      "lines": 13,
-      "name": "its examples create a valid tree",
-      "fingerprint": "622d-e3756647bbc5c57e"
+      "lines": 5,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: The plugin ships the skill init",
+      "fingerprint": "bd5a-dd78929736de26f2"
     },
     {
       "file": "tests/plugin/skills/init/test_skill.py",
-      "lines": 5,
-      "name": "the skill is named init and says when to use it",
-      "fingerprint": "bd5a-dd78929736de26f2"
+      "lines": 13,
+      "name": "test_the_skills_examples_set_up_a_valid_tree_in_an_empty_repository: It creates the top record and the ones beneath it; test_the_skills_examples_set_up_a_valid_tree_in_an_empty_repository: It validates them",
+      "fingerprint": "622d-e3756647bbc5c57e"
     }
   ],
   "references": {}

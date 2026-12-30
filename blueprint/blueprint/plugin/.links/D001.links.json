@@ -5,28 +5,124 @@
     {
       "file": "plugin/.claude-plugin/plugin.json",
       "lines": 2,
-      "name": "the manifest, but its version",
+      "name": "the name: The manifest names the plugin",
       "fingerprint": "a6fb-35b5066111ed710f"
     },
     {
-      "file": "plugin/.claude-plugin/plugin.json",
+      "file": "plugin/bin/blueprint",
+      "lines": 1,
+      "name": "the bundled CLI: It carries the CLI",
+      "fingerprint": "4b6e-4b6e92dea7225740"
+    },
+    {
+      "file": "plugin/cli/blueprint/status/release.py",
+      "lines": 1,
+      "name": "the manifest is where the CLI's version is: The manifest holds the plugin's one version",
+      "fingerprint": "0fc9-0fc9c09745f3fbe2"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "lines": 2,
+      "name": "the hooks: The plugin holds the hooks Claude Code runs",
+      "fingerprint": "da2b-a6a08f3a1a71085a"
+    },
+    {
+      "file": "plugin/lib/common.sh",
       "lines": 3,
-      "name": "the manifest, but its version",
-      "fingerprint": "cc65-088eeab03bf1852f"
+      "name": "own_version: the shell's: The manifest holds the plugin's one version",
+      "fingerprint": "52ab-ad8d9fb52aa7e96c"
+    },
+    {
+      "file": "plugin/skills/badges/SKILL.md",
+      "lines": 1,
+      "name": "badges: It carries the skills",
+      "fingerprint": "fe3c-fe3c26756d7627db"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "init: It carries the skills",
+      "fingerprint": "31ed-31eddd80f91b74bf"
+    },
+    {
+      "file": "plugin/skills/records/SKILL.md",
+      "lines": 1,
+      "name": "records: It carries the skills",
+      "fingerprint": "60ec-60ec2bebd9c7dff9"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "lines": 1,
+      "name": "sync: It carries the skills",
+      "fingerprint": "1cad-1cadae6cfbe6a932"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "lines": 1,
+      "name": "verify: It carries the skills",
+      "fingerprint": "8bdb-8bdbb591a8d566a0"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_the_command_runs_by_name_from_any_folder: It carries the CLI",
+      "fingerprint": "cbeb-87c51f46ada54e3b"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/status/test_commands.py",
       "lines": 4,
-      "name": "test_status_show_returns_the_plugin_version",
+      "name": "test_status_show_returns_the_plugin_version: The manifest holds the plugin's one version",
       "fingerprint": "35d3-fecb6f58d716059d"
     },
     {
       "file": "tests/plugin/cli/blueprint/status/test_commands.py",
       "lines": 2,
-      "name": "test_the_plugin_manifest_names_the_plugin",
+      "name": "test_the_plugin_manifest_names_the_plugin: The manifest names the plugin",
       "fingerprint": "160c-90a8c3986197e24c"
+    },
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "lines": 15,
+      "name": "test_the_plugin_registers_its_hooks: The plugin holds the hooks Claude Code runs",
+      "fingerprint": "1edb-75525939d2a0fa0d"
+    },
+    {
+      "file": "tests/plugin/hooks/test_session_start.py",
+      "lines": 4,
+      "name": "test_the_version_is_read_from_the_manifest_when_the_hook_runs: The manifest holds the plugin's one version",
+      "fingerprint": "926a-84574ae53395bc96"
+    },
+    {
+      "file": "tests/plugin/skills/badges/test_skill.py",
+      "lines": 6,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: It carries the skills",
+      "fingerprint": "bd5a-ce535521229ebc7e"
+    },
+    {
+      "file": "tests/plugin/skills/init/test_skill.py",
+      "lines": 5,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: It carries the skills",
+      "fingerprint": "bd5a-dd78929736de26f2"
+    },
+    {
+      "file": "tests/plugin/skills/records/test_skill.py",
+      "lines": 6,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: It carries the skills",
+      "fingerprint": "bd5a-e9d9bea398542a24"
+    },
+    {
+      "file": "tests/plugin/skills/sync/test_skill.py",
+      "lines": 6,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: It carries the skills",
+      "fingerprint": "bd5a-6559f5a987d42d2d"
+    },
+    {
+      "file": "tests/plugin/skills/verify/test_skill.py",
+      "lines": 8,
+      "name": "test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own: It carries the skills",
+      "fingerprint": "7918-c7bbb8b3fcc5ae9c"
     }
   ],
   "references": {

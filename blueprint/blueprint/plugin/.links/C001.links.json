@@ -3,30 +3,156 @@
   "wording": "d168032587bc8364",
   "anchors": [
     {
-      "file": "plugin/bin/blueprint",
-      "lines": 15,
-      "name": "the CLI reads the pin and compares it: hooks, init and the descriptions of the skills are the installed plugin's",
-      "fingerprint": "2ad2-ef07cc7f7d74fc3b"
+      "file": "plugin/hooks/hooks.json",
+      "lines": 3,
+      "name": "linked-units, a file: What a hook says is the installed plugin's",
+      "fingerprint": "fbe3-d38a64391bb4ed84"
     },
     {
-      "file": "plugin/bin/blueprint",
-      "lines": 4,
-      "name": "the CLI runs the pinned release: hooks, init and the descriptions of the skills are the installed plugin's",
-      "fingerprint": "a600-12d7e13ab8e88242"
+      "file": "plugin/hooks/hooks.json",
+      "lines": 3,
+      "name": "linked-units, a session: What a hook says is the installed plugin's",
+      "fingerprint": "fbe3-ea9e4e19458af436"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "lines": 3,
+      "name": "records-note, a session: What a hook says is the installed plugin's",
+      "fingerprint": "3298-aaa1acab165de154"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "lines": 3,
+      "name": "records-note, a subagent: What a hook says is the installed plugin's",
+      "fingerprint": "3298-ed094c10f41b0bc7"
     },
     {
       "file": "plugin/hooks/hooks.json",
       "lines": 1,
-      "name": "a hook runs from the installed plugin's folder: hooks, init and the descriptions of the skills are the installed plugin's",
+      "name": "release-note: What a hook says is the installed plugin's",
+      "fingerprint": "c12a-c12a18f25167f2ce"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "lines": 1,
+      "name": "requirements: What a hook says is the installed plugin's",
+      "fingerprint": "e351-e351d1093a279f71"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "lines": 1,
+      "name": "session-start: What a hook says is the installed plugin's",
       "fingerprint": "95d6-95d6fcc6dd4f9c8a"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "lines": 3,
+      "name": "stale-warning, a failure: What a hook says is the installed plugin's",
+      "fingerprint": "275b-5c550ae152753e4d"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "lines": 3,
+      "name": "stale-warning: What a hook says is the installed plugin's",
+      "fingerprint": "275b-af343f49b4cd1381"
+    },
+    {
+      "file": "plugin/skills/badges/SKILL.md",
+      "lines": 1,
+      "name": "badges: The description that tells Claude when to use a skill is the installed plugin's",
+      "fingerprint": "f06b-f06bf68ea76a206d"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "init: The description that tells Claude when to use a skill is the installed plugin's",
+      "fingerprint": "0494-0494ff0e7acb3960"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "the text, in the skill's file: The skill init is the installed plugin's: its file holds its text itself",
+      "fingerprint": "2378-23783ca986bc6d4f"
+    },
+    {
+      "file": "plugin/skills/records/SKILL.md",
+      "lines": 1,
+      "name": "records: The description that tells Claude when to use a skill is the installed plugin's",
+      "fingerprint": "fc4f-fc4f647c514e84f7"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "lines": 1,
+      "name": "sync: The description that tells Claude when to use a skill is the installed plugin's",
+      "fingerprint": "c609-c60961eb691237a5"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "lines": 1,
+      "name": "verify: The description that tells Claude when to use a skill is the installed plugin's",
+      "fingerprint": "453f-453f69bcae805b86"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 7,
-      "name": "test_a_pin_to_another_release_runs_that_release: hooks, init and the descriptions of the skills are the installed plugin's",
-      "fingerprint": "abe0-7f8b99e6fe9c97f9"
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "lines": 12,
+      "name": "test_each_subagent_is_told_that_records_change_only_through_the_cli: What a hook says is the installed plugin's",
+      "fingerprint": "02f4-0f34b3fe37180833"
+    },
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "lines": 17,
+      "name": "test_the_linked_units_are_registered_for_a_file_touched_and_a_context_emptied: What a hook says is the installed plugin's",
+      "fingerprint": "af34-c15eba1d7376dd62"
+    },
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "lines": 15,
+      "name": "test_the_plugin_registers_its_hooks: What a hook says is the installed plugin's",
+      "fingerprint": "1edb-75525939d2a0fa0d"
+    },
+    {
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "lines": 8,
+      "name": "test_the_stale_warning_is_registered_for_git_commands_that_worked_and_that_failed: What a hook says is the installed plugin's",
+      "fingerprint": "5c5a-87f3a081a7eb2feb"
+    },
+    {
+      "file": "tests/plugin/skills/badges/test_skill.py",
+      "lines": 6,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: The description that tells Claude when to use a skill is the installed plugin's",
+      "fingerprint": "bd5a-ce535521229ebc7e"
+    },
+    {
+      "file": "tests/plugin/skills/init/test_skill.py",
+      "lines": 4,
+      "name": "test_every_command_the_skill_names_exists: The skill init is the installed plugin's: its file holds its text itself",
+      "fingerprint": "3352-0e72d52a0247d48f"
+    },
+    {
+      "file": "tests/plugin/skills/init/test_skill.py",
+      "lines": 5,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: The description that tells Claude when to use a skill is the installed plugin's",
+      "fingerprint": "bd5a-dd78929736de26f2"
+    },
+    {
+      "file": "tests/plugin/skills/records/test_skill.py",
+      "lines": 6,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: The description that tells Claude when to use a skill is the installed plugin's",
+      "fingerprint": "bd5a-e9d9bea398542a24"
+    },
+    {
+      "file": "tests/plugin/skills/sync/test_skill.py",
+      "lines": 6,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: The description that tells Claude when to use a skill is the installed plugin's",
+      "fingerprint": "bd5a-6559f5a987d42d2d"
+    },
+    {
+      "file": "tests/plugin/skills/verify/test_skill.py",
+      "lines": 8,
+      "name": "test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own: The description that tells Claude when to use a skill is the installed plugin's",
+      "fingerprint": "7918-c7bbb8b3fcc5ae9c"
     }
   ],
   "references": {

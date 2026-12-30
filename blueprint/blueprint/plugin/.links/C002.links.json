@@ -4,22 +4,58 @@
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
-      "lines": 15,
-      "name": "pinned: offline first",
-      "fingerprint": "694d-8ca419a4d590eb5f"
+      "lines": 6,
+      "name": "offline first: Once a release is in uv's cache it runs offline; the network is asked only when it is not",
+      "fingerprint": "68c0-5a2e7b442e67cbcd"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 2,
+      "name": "pinned: the indexes: The dependencies come from PyPI only",
+      "fingerprint": "091e-df7e3627b5c45d34"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 4,
+      "name": "pinned: uvx, with no lock: A pinned run takes the newest pydantic within pyproject's range",
+      "fingerprint": "a600-50dc7ef9aec04389"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 11,
+      "name": "the commit of the tag, kept: Once a release is in uv's cache it runs offline; the network is asked only when it is not",
+      "fingerprint": "eed6-bd3dd72dd400704c"
+    },
+    {
+      "file": "plugin/cli/pyproject.toml",
+      "lines": 1,
+      "name": "the range: A pinned run takes the newest pydantic within pyproject's range",
+      "fingerprint": "fce4-fce46e056bf7ed7f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_pin_to_another_release_runs_that_release: Once a release is in uv's cache it runs offline; the network is asked only when it is not",
+      "fingerprint": "abe0-7f8b99e6fe9c97f9"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 12,
-      "name": "test_a_pinned_release_runs_again_offline_without_asking_the_network",
+      "name": "test_a_pinned_release_runs_again_offline_without_asking_the_network: Once a release is in uv's cache it runs offline; the network is asked only when it is not",
       "fingerprint": "44ba-1d4b0f00932baa09"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 14,
+      "name": "test_an_index_the_user_added_is_not_asked_for_a_pinned_releases_packages: The dependencies come from PyPI only",
+      "fingerprint": "9162-9432384754dbd59e"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 6,
-      "name": "test_the_users_index_does_not_stop_a_pinned_release",
+      "name": "test_the_users_index_does_not_stop_a_pinned_release: The dependencies come from PyPI only",
       "fingerprint": "b944-33f949403d37288c"
     }
   ],
