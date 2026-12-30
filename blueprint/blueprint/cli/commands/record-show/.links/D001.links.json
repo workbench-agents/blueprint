@@ -5,40 +5,82 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 3,
-      "name": "Format",
+      "name": "Format: the formats are a closed list, and an unknown one is refused with the list",
       "fingerprint": "7cdf-394cfa3339d706f6"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 8,
-      "name": "chosen_format",
+      "name": "chosen_format: the formats are a closed list, and an unknown one is refused with the list",
       "fingerprint": "117e-ddac9933f6e70187"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 17,
-      "name": "show: json or text",
-      "fingerprint": "82a5-25842b419234df25"
+      "lines": 1,
+      "name": "show: the default format: json is the default and may be named",
+      "fingerprint": "269b-269b49f3b44cab22"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "show: the units as stored: record show returns units as JSON",
+      "fingerprint": "82a5-82a59c50384b007b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "show: units asked for, as text or JSON: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "90cd-90cd64c6478a6b8d"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 5,
+      "name": "show: whole record, as text or JSON: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "6229-77f7a7a837ece1e3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 6,
-      "name": "test_an_unknown_format_is_refused_with_the_list",
+      "name": "test_an_unknown_format_is_refused_with_the_list: the formats are a closed list, and an unknown one is refused with the list",
       "fingerprint": "ecd5-0b80f5a687958349"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 9,
-      "name": "test_json_is_the_format_when_none_is_named_and_may_be_named",
+      "name": "test_json_is_the_format_when_none_is_named_and_may_be_named: record show returns units as JSON; test_json_is_the_format_when_none_is_named_and_may_be_named: json is the default and may be named",
       "fingerprint": "6049-ac5aa8d09a62f349"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 15,
+      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "69ef-17812740c31585fc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 6,
-      "name": "test_the_text_format_replaces_the_units_with_text",
+      "name": "test_the_text_format_replaces_the_units_with_text: --format text returns the same units as plain text, in one field, in place of the JSON",
       "fingerprint": "f7a4-0e1a56e9c3fad7c7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 10,
+      "name": "test_every_misplaced_unit_is_returned_and_listed: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "829a-7c9190af5606a6ff"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 45,
+      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "99c7-f2be2cbcd3b3c37a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 15,
+      "name": "test_units_named_with_unit_are_flat_in_the_order_asked_and_carry_their_of: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "b26a-ef017ebc48e9856d"
     }
   ],
   "references": {}

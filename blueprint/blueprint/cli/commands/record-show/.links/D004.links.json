@@ -4,29 +4,83 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 6,
+      "name": "cover: places in the order of the outline: a record is shown by its outline",
+      "fingerprint": "ae53-7e2f4dac70564515"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
       "lines": 2,
-      "name": "in_order",
+      "name": "in_order: inside each place: decisions, constraints, rejected approaches, each by number",
       "fingerprint": "6c81-830c671d3382afc9"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "lines": 23,
-      "name": "gaps, outline_blocks",
-      "fingerprint": "2a06-77599cacde686345"
+      "lines": 10,
+      "name": "gaps: the gaps, what is missing and what is marked not applicable, come before the units",
+      "fingerprint": "2a06-46150903ec381f3f"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 11,
+      "name": "outline_blocks: a record is shown by its outline",
+      "fingerprint": "5417-4e881743ff755e71"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 3,
+      "name": "outline_text: the gaps, what is missing and what is marked not applicable, come before the units",
+      "fingerprint": "915a-dfb5226efe7cf120"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 15,
+      "name": "tree: inside each place: decisions, constraints, rejected approaches, each by number",
+      "fingerprint": "8c22-b001ca44890adff0"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/tree.py",
+      "lines": 7,
+      "name": "top_level: inside each place: decisions, constraints, rejected approaches, each by number",
+      "fingerprint": "0a2f-4e52e78a1ac67f62"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 4,
+      "name": "Kind: inside each place: decisions, constraints, rejected approaches, each by number",
+      "fingerprint": "61ee-9b033122716ee37f"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 2,
+      "name": "kind_order: inside each place: decisions, constraints, rejected approaches, each by number",
+      "fingerprint": "d2ef-b36f7f1497bab444"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 7,
-      "name": "test_the_units_of_one_place_are_listed_by_kind_and_number",
+      "name": "test_the_units_of_one_place_are_listed_by_kind_and_number: inside each place: decisions, constraints, rejected approaches, each by number",
       "fingerprint": "793a-f77268eed1cd11fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 45,
-      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last",
+      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: a record is shown by its outline; test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: the gaps, what is missing and what is marked not applicable, come before the units",
       "fingerprint": "99c7-f2be2cbcd3b3c37a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 14,
+      "name": "test_topics_follow_the_reading_order_whatever_order_the_units_were_made_in: a record is shown by its outline",
+      "fingerprint": "5999-f61efe507091e54a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 48,
+      "name": "test_units_are_a_tree_ordered_by_kind_then_number: inside each place: decisions, constraints, rejected approaches, each by number",
+      "fingerprint": "653f-0006b40047fcc08f"
     }
   ],
   "references": {}

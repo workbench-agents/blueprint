@@ -4,17 +4,77 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
-      "lines": 21,
-      "name": "outline_fields, misplaced_fields",
-      "fingerprint": "03ca-2af382be5794960b"
+      "lines": 14,
+      "name": "Coverage.missing: missing lists the empty required topics and sections",
+      "fingerprint": "244f-76190013cc9b77a7"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 10,
+      "name": "cover: a unit and its tree: misplaced maps a misplaced unit at the top of its tree to its problem and fix",
+      "fingerprint": "34b1-05df67d609b06e54"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 12,
+      "name": "misplaced_fields: misplaced maps a misplaced unit at the top of its tree to its problem and fix; misplaced_fields: misplaced is there only when there is one",
+      "fingerprint": "b59a-219ca8e1eb2c4545"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 8,
+      "name": "misplaced_fix: misplaced maps a misplaced unit at the top of its tree to its problem and fix",
+      "fingerprint": "9a1d-b85d57ad650f6232"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 8,
+      "name": "outline_fields: missing lists the empty required topics and sections; outline_fields: missing is always there",
+      "fingerprint": "03ca-b61568f0922f4881"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
+      "name": "test_json_is_the_format_when_none_is_named_and_may_be_named: misplaced is there only when there is one",
+      "fingerprint": "6049-ac5aa8d09a62f349"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 6,
+      "name": "test_a_declared_section_is_in_the_outline_and_never_missing: missing lists the empty required topics and sections",
+      "fingerprint": "448e-0aa03b8556a9ed6f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 8,
+      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: missing lists the empty required topics and sections",
+      "fingerprint": "e720-c7f9aa3bf65c87bf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 4,
+      "name": "test_a_unit_in_a_section_covers_its_topic_but_not_the_other_sections: missing lists the empty required topics and sections",
+      "fingerprint": "a824-10f0add03fd20281"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 31,
-      "name": "test_a_unit_whose_place_the_record_does_not_allow_is_returned_as_misplaced_and_covers_nothing",
+      "name": "test_a_unit_whose_place_the_record_does_not_allow_is_returned_as_misplaced_and_covers_nothing: misplaced maps a misplaced unit at the top of its tree to its problem and fix",
       "fingerprint": "af34-8ef784edb92dc52b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 11,
+      "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent: missing lists the empty required topics and sections",
+      "fingerprint": "b845-6d6d95c360d063b7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 10,
+      "name": "test_every_misplaced_unit_is_returned_and_listed: misplaced maps a misplaced unit at the top of its tree to its problem and fix",
+      "fingerprint": "829a-7c9190af5606a6ff"
     }
   ],
   "references": {}

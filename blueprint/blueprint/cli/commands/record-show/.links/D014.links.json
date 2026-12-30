@@ -4,76 +4,106 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 4,
+      "name": "located: and anchors and proofs at their lines now",
+      "fingerprint": "ad01-1d294b3d6779f062"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
       "lines": 19,
-      "name": "shown: its state, any unproven claims, its places at their lines now, or null",
+      "name": "shown: it holds each decision's and constraint's state; shown: and anchors and proofs at their lines now; shown: as unit link takes them; shown: or null when gone from their file",
       "fingerprint": "a3f4-a1b1d8f0d9762b06"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 3,
+      "name": "found_unproven: and any unproven claims",
+      "fingerprint": "76fb-213677144c6865b5"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "lines": 2,
+      "name": "is_linked: it holds each decision's and constraint's state",
+      "fingerprint": "9f42-f80a492e29f8bbe1"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "lines": 4,
+      "name": "planned: a component's unit never linked is planned; planned: a system's unit never linked is left out",
+      "fingerprint": "198a-24a447c6cb5af250"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "NOT_LINKED: a component's unit never linked is planned",
+      "fingerprint": "3465-3465eda578eed377"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 9,
-      "name": "show: --links",
+      "name": "show: --links: record show returns links with --links and only then",
       "fingerprint": "35e0-957f18cbabda5302"
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
       "lines": 7,
-      "name": "links_of",
+      "name": "links_of: it holds each decision's and constraint's state",
       "fingerprint": "948e-1a6494455ddbc564"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 7,
-      "name": "at their lines now",
-      "fingerprint": "9d2e-cbb19e022a8ba97a"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 9,
-      "name": "null when their file lacks them",
+      "name": "test_a_place_whose_file_does_not_hold_its_lines_is_shown_with_none: or null when gone from their file",
       "fingerprint": "5273-f58fbce8e0f53d10"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 14,
-      "name": "test_a_system_shows_the_links_of_the_units_that_have_them",
+      "name": "test_a_system_shows_the_links_of_the_units_that_have_them: a system's unit never linked is left out",
       "fingerprint": "8874-75c8ed958be94672"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 5,
-      "name": "test_a_unit_with_no_links_file_is_shown_as_planned",
+      "name": "test_a_unit_with_no_links_file_is_shown_as_planned: a component's unit never linked is planned",
       "fingerprint": "03c4-a5427fd9c2e39524"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for",
+      "name": "test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for: record show returns links with --links and only then",
       "fingerprint": "3bc9-ba0bdfa3d9d1871c"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_show_with_links_returns_the_state_code_and_tests_of_each_unit_that_has_links",
+      "name": "test_show_with_links_returns_the_state_code_and_tests_of_each_unit_that_has_links: record show returns links with --links and only then; test_show_with_links_returns_the_state_code_and_tests_of_each_unit_that_has_links: it holds each decision's and constraint's state; test_show_with_links_returns_the_state_code_and_tests_of_each_unit_that_has_links: and anchors and proofs at their lines now",
       "fingerprint": "ee2c-e87e22d120e2be26"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_the_places_show_with_links_returns_are_taken_by_unit_link_as_they_are",
+      "name": "test_the_places_show_with_links_returns_are_at_the_lines_their_code_is_at_now: and anchors and proofs at their lines now",
+      "fingerprint": "9d2e-cbb19e022a8ba97a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_the_places_show_with_links_returns_are_taken_by_unit_link_as_they_are: as unit link takes them",
       "fingerprint": "2f48-56791c86da664417"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
-      "name": "a constraint is shown too",
+      "name": "test_a_new_unit_has_no_links_file_and_is_planned: it holds each decision's and constraint's state",
       "fingerprint": "c683-7b074f5b9b3067a8"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 7,
-      "name": "a unit judged unproven is named apart, and its claims can be read",
+      "name": "test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: and any unproven claims",
       "fingerprint": "afa5-caa75a152e58ea70"
     }
   ],
