@@ -5,67 +5,67 @@
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 10,
-      "name": "links show: a command is stopped only by a damaged file it reads",
+      "name": "links show: A command is stopped only by a damaged file it reads",
       "fingerprint": "115a-77def5c2331a4701"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 12,
-      "name": "every record: any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "every record: Any damaged unit or links file of the tree stops links check, sync judge and verify",
       "fingerprint": "3746-0d50c35349ea9e82"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 8,
-      "name": "damaged_in_view: a damaged unit or links file stops record show",
-      "fingerprint": "96a2-a7453740ad324dce"
+      "lines": 9,
+      "name": "damaged_in_view: A damaged unit or links file stops record show",
+      "fingerprint": "0788-80d814537261a3a1"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 5,
-      "name": "record show --unit: record show --unit returns a healthy unit",
+      "name": "record show --unit: Record show --unit returns a healthy unit",
       "fingerprint": "1569-0b21a996228dda74"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
-      "name": "record show: a damaged unit or links file stops record show",
+      "name": "record show: A damaged unit or links file stops record show",
       "fingerprint": "918f-918f4873f8d6af00"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
-      "name": "the units asked for: record show --unit returns a healthy unit",
+      "name": "the units asked for: Record show --unit returns a healthy unit",
       "fingerprint": "9b68-9b68059c14d01eef"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 2,
-      "name": "record validate: of may name a damaged unit",
+      "name": "record validate: Of may name a damaged unit",
       "fingerprint": "3bcb-bd6e5ed8709af2cd"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 1,
-      "name": "unit create: a damaged unit stops unit create",
+      "name": "unit create: A damaged unit stops unit create",
       "fingerprint": "16e3-16e30808dc289ab1"
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 3,
-      "name": "unit remove: a damaged unit stops unit remove unless it goes too",
+      "name": "unit remove: A damaged unit stops unit remove unless it goes too",
       "fingerprint": "cbfb-2baa300d5990dcf2"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
       "lines": 3,
-      "name": "the damaged units are among the numbers: of may name a damaged unit",
+      "name": "the damaged units are among the numbers: Of may name a damaged unit",
       "fingerprint": "f3d0-4fee5909555f3556"
     },
     {
       "file": "plugin/cli/blueprint/unit/writing.py",
       "lines": 9,
-      "name": "unit create, unit revise: of may name a damaged unit",
+      "name": "unit create, unit revise: Of may name a damaged unit",
       "fingerprint": "80c4-51189608f7a3c542"
     }
   ],
@@ -73,111 +73,111 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
-      "name": "a system's links file: any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "a system's links file: Any damaged unit or links file of the tree stops links check, sync judge and verify",
       "fingerprint": "86a6-18fd8d0e0e17d1c6"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
-      "name": "links check: any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "links check: Any damaged unit or links file of the tree stops links check, sync judge and verify",
       "fingerprint": "9bb7-2977d01fd37c9ac9"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 7,
-      "name": "links show: a command is stopped only by a damaged file it reads",
+      "name": "links show: A command is stopped only by a damaged file it reads",
       "fingerprint": "03eb-ac8b304a94a85833"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 6,
-      "name": "of any record: any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "of any record: Any damaged unit or links file of the tree stops links check, sync judge and verify",
       "fingerprint": "d116-74a154b512719d3f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 10,
+      "name": "test_a_damaged_file_a_command_does_not_read_does_not_stop_it: A command is stopped only by a damaged file it reads",
+      "fingerprint": "0d67-ec64b69ac1aa13cd"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 12,
-      "name": "its links files: a damaged unit or links file stops record show",
+      "name": "its links files: A damaged unit or links file stops record show",
       "fingerprint": "52ae-cab2fcdf5f4c4027"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 17,
-      "name": "record show of a system, a unit beneath it: a command is stopped only by a damaged file it reads",
+      "name": "record show of a system, a unit beneath it: A command is stopped only by a damaged file it reads",
       "fingerprint": "dad3-9597e5c233610588"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 15,
-      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show: record show --unit returns a healthy unit; test_only_a_damaged_file_of_the_units_asked_for_stops_show: a damaged unit or links file stops record show",
+      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show: Record show --unit returns a healthy unit; test_only_a_damaged_file_of_the_units_asked_for_stops_show: A damaged unit or links file stops record show",
       "fingerprint": "69ef-17812740c31585fc"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "lines": 13,
-      "name": "those of a component: a damaged unit or links file stops record show",
+      "name": "those of a component: A damaged unit or links file stops record show",
       "fingerprint": "68ef-8cd7685e2dcc1c08"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 5,
-      "name": "test_of_may_name_a_unit_whose_file_is_faulty: of may name a damaged unit",
+      "name": "test_of_may_name_a_unit_whose_file_is_faulty: Of may name a damaged unit",
       "fingerprint": "3a4d-2e3529c21bf8047c"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 10,
-      "name": "sync judge: any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "sync judge: Any damaged unit or links file of the tree stops links check, sync judge and verify",
       "fingerprint": "29e0-29d025179fc9acbb"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 6,
-      "name": "test_a_unit_may_belong_to_a_damaged_one: of may name a damaged unit",
+      "name": "test_a_unit_may_belong_to_a_damaged_one: Of may name a damaged unit",
       "fingerprint": "2f43-39414879b2add06a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 12,
-      "name": "test_create_waits_until_the_damaged_units_and_outline_are_repaired: a damaged unit stops unit create",
+      "name": "test_create_waits_until_the_damaged_units_and_outline_are_repaired: A damaged unit stops unit create",
       "fingerprint": "2a4e-174578bd7e6c7e3b"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 5,
-      "name": "unit create, a links file: a command is stopped only by a damaged file it reads",
+      "name": "unit create, a links file: A command is stopped only by a damaged file it reads",
       "fingerprint": "d124-beaf2f32de956737"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 6,
-      "name": "one that goes too: a damaged unit stops unit remove unless it goes too",
+      "name": "one that goes too: A damaged unit stops unit remove unless it goes too",
       "fingerprint": "db38-e68305fd3b2453e8"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 5,
-      "name": "test_remove_waits_while_a_unit_left_behind_is_damaged: a damaged unit stops unit remove unless it goes too",
+      "name": "test_remove_waits_while_a_unit_left_behind_is_damaged: A damaged unit stops unit remove unless it goes too",
       "fingerprint": "4259-57ff5d2b76253a2a"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 5,
-      "name": "verify judge: any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "verify judge: Any damaged unit or links file of the tree stops links check, sync judge and verify",
       "fingerprint": "fe9f-388f62b0cab064b2"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 4,
-      "name": "verify show: any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "verify show: Any damaged unit or links file of the tree stops links check, sync judge and verify",
       "fingerprint": "9b27-5e573a351d0002aa"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "A damaged outline or links file does not stop the other commands, which do not read it",
-      "note": "No test, linked or not, has a damaged outline.json with unit remove, unit link, links check, sync judge or verify, nor a damaged links file with unit revise or outline revise. remove.py:50 turned into record.sound_outline({...}), as create.py:49 has it, or damaged_links(found.links) passed at revise.py:32, stops the command for a file it has no use for, and every test stays green."
-    }
-  ]
+  "references": {}
 }
