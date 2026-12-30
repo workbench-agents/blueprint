@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "80cecf667c13e1c9",
+  "wording": "a3bd41bbdd7840b4",
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
@@ -13,12 +13,6 @@
       "lines": 2,
       "name": "bundled and its own checkout: With no pin, its own release, its own checkout or BLUEPRINT_RELEASE=bundled, its own CLI runs",
       "fingerprint": "92f0-411533f75f863beb"
-    },
-    {
-      "file": "plugin/bin/blueprint",
-      "lines": 3,
-      "name": "git's variables: It is installed from the tag's commit, looked up once",
-      "fingerprint": "af39-3a6152930104cf28"
     },
     {
       "file": "plugin/bin/blueprint",
@@ -51,6 +45,12 @@
       "fingerprint": "6200-f40e19da1738fdc3"
     },
     {
+      "file": "plugin/bin/blueprint",
+      "lines": 3,
+      "name": "unset: Git's repository variables are cleared for it",
+      "fingerprint": "af39-3a6152930104cf28"
+    },
+    {
       "file": "plugin/lib/common.sh",
       "lines": 3,
       "name": "own_version: A pin other than its own release runs as a package, which uvx installs",
@@ -78,6 +78,12 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_a_pin_to_a_release_that_does_not_exist_is_an_environment_error: It is installed from the tag's commit, looked up once",
+      "fingerprint": "064e-b4361cab53be2775"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 7,
       "name": "test_a_pin_to_another_release_runs_that_release: A pin other than its own release runs as a package, which uvx installs; test_a_pin_to_another_release_runs_that_release: It is installed from the tag's commit, looked up once",
       "fingerprint": "abe0-7f8b99e6fe9c97f9"
@@ -90,8 +96,14 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 13,
+      "name": "test_a_pinned_release_that_is_not_a_package_is_refused_and_does_not_call_itself: A pin other than its own release runs as a package, which uvx installs",
+      "fingerprint": "4c1a-27590c97bf319dcc"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 15,
-      "name": "test_from_a_git_hook_git_is_never_pointed_at_the_users_repository: It is installed from the tag's commit, looked up once",
+      "name": "test_from_a_git_hook_git_is_never_pointed_at_the_users_repository: Git's repository variables are cleared for it",
       "fingerprint": "1ba3-43c5847ceccd80c9"
     },
     {
@@ -117,6 +129,12 @@
       "lines": 17,
       "name": "test_the_shell_and_the_python_read_the_same_pin: bin/blueprint reads [blueprint] in .workbench.toml at the git root",
       "fingerprint": "af34-fba212ead3d6bf7d"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_the_text_of_a_skill_is_the_pinned_releases: A pin other than its own release runs as a package, which uvx installs",
+      "fingerprint": "0f03-e6360f9d9f583958"
     }
   ],
   "references": {}

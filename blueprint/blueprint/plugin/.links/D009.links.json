@@ -35,8 +35,14 @@
     {
       "file": "plugin/hooks/release-note.sh",
       "lines": 1,
+      "name": "no pin: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "2268-226889ddf760b6b1"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 2,
       "name": "once a day: git ls-remote asks at most once a day; no writable cache: never asked: It is silent with no answer cached, as offline or with no writable cache",
-      "fingerprint": "0b08-0b081008b02cc83f"
+      "fingerprint": "cb89-0c4294f3b68baa45"
     },
     {
       "file": "plugin/hooks/release-note.sh",
@@ -126,6 +132,18 @@
     },
     {
       "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 5,
+      "name": "test_a_newer_major_or_patch_release_is_told: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "556e-208a5cac6c4d3c84"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 5,
+      "name": "test_a_pin_file_that_names_no_release_is_not_asked_about: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
+      "fingerprint": "15f1-25053ff0f6a18816"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
       "lines": 3,
       "name": "test_a_repo_at_or_ahead_of_the_newest_release_is_not_told: It is silent when current",
       "fingerprint": "7e2b-43eab5ea5ce8b007"
@@ -135,6 +153,18 @@
       "lines": 15,
       "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: In a repository pinned behind the newest blueprint--v* tag, the user sees one line; test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: Claude gets the steps to move it in a PR of its own, never unasked",
       "fingerprint": "b18c-b4c54e2f852dbc46"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 7,
+      "name": "test_an_answer_some_hours_old_is_not_asked_for_again: git ls-remote asks at most once a day",
+      "fingerprint": "36be-2d5dcefb455cb2e1"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 9,
+      "name": "test_an_old_answer_that_cannot_be_written_is_told_and_not_asked_for_again: git ls-remote asks at most once a day",
+      "fingerprint": "d5bc-27fd69afa6507617"
     },
     {
       "file": "tests/plugin/hooks/test_release_note.py",

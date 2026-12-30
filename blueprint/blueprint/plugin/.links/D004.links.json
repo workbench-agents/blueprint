@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "074a59650ce3c69b",
+  "wording": "d1be825846c38b31",
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
@@ -17,7 +17,7 @@
     {
       "file": "plugin/hooks/records-note.sh",
       "lines": 1,
-      "name": "the condition: It says this only when a folder beneath blueprint/ of the repository holds a record.json",
+      "name": "the condition: It says this only when there is a record.json beneath the repository's blueprint/",
       "fingerprint": "3b24-3b24f3785a26daaf"
     },
     {
@@ -35,13 +35,13 @@
     {
       "file": "plugin/lib/common.sh",
       "lines": 1,
-      "name": "holds_records: It says this only when a folder beneath blueprint/ of the repository holds a record.json",
+      "name": "holds_records: It says this only when there is a record.json beneath the repository's blueprint/",
       "fingerprint": "1986-1986ecfb846e9319"
     },
     {
       "file": "plugin/lib/common.sh",
       "lines": 8,
-      "name": "repo_root: It says this only when a folder beneath blueprint/ of the repository holds a record.json",
+      "name": "repo_root: It says this only when there is a record.json beneath the repository's blueprint/",
       "fingerprint": "9d03-53698e73faf7167d"
     }
   ],
@@ -67,7 +67,7 @@
     {
       "file": "tests/plugin/hooks/test_records_note.py",
       "lines": 5,
-      "name": "test_a_repository_without_records_gets_no_note: It says this only when a folder beneath blueprint/ of the repository holds a record.json",
+      "name": "test_a_repository_without_records_gets_no_note: It says this only when there is a record.json beneath the repository's blueprint/",
       "fingerprint": "2217-26667d069d060e09"
     },
     {
@@ -79,7 +79,7 @@
     {
       "file": "tests/plugin/hooks/test_records_note.py",
       "lines": 5,
-      "name": "test_a_worktree_whose_git_is_a_file_counts_as_a_repository: It says this only when a folder beneath blueprint/ of the repository holds a record.json",
+      "name": "test_a_worktree_whose_git_is_a_file_counts_as_a_repository: It says this only when there is a record.json beneath the repository's blueprint/",
       "fingerprint": "a7b6-0ac2ef49fd2d40dd"
     },
     {
@@ -90,14 +90,20 @@
     },
     {
       "file": "tests/plugin/hooks/test_records_note.py",
+      "lines": 6,
+      "name": "test_only_a_record_json_beneath_the_blueprint_folder_brings_the_note: It says this only when there is a record.json beneath the repository's blueprint/",
+      "fingerprint": "1413-8e34ded7d23dbad7"
+    },
+    {
+      "file": "tests/plugin/hooks/test_records_note.py",
       "lines": 4,
-      "name": "test_records_of_an_enclosing_repository_do_not_count_for_a_nested_one: It says this only when a folder beneath blueprint/ of the repository holds a record.json",
+      "name": "test_records_of_an_enclosing_repository_do_not_count_for_a_nested_one: It says this only when there is a record.json beneath the repository's blueprint/",
       "fingerprint": "86de-0e2bf4951ed9725d"
     },
     {
       "file": "tests/plugin/hooks/test_records_note.py",
       "lines": 4,
-      "name": "test_the_note_is_given_in_a_folder_below_the_root: It says this only when a folder beneath blueprint/ of the repository holds a record.json",
+      "name": "test_the_note_is_given_in_a_folder_below_the_root: It says this only when there is a record.json beneath the repository's blueprint/",
       "fingerprint": "7658-e80dec03284782d1"
     }
   ],

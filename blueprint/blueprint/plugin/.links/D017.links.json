@@ -3,21 +3,39 @@
   "wording": "5c01689b3d7e1424",
   "anchors": [
     {
+      "file": "plugin/hooks/hooks.json",
+      "lines": 9,
+      "name": "the subagent's hook: Each subagent is told so too",
+      "fingerprint": "4620-6880497ebfc6715c"
+    },
+    {
+      "file": "plugin/hooks/records-note.sh",
+      "lines": 2,
+      "name": "the event: Each subagent is told so too",
+      "fingerprint": "08ad-3d9a76cdd134950b"
+    },
+    {
       "file": "plugin/hooks/records-note.sh",
       "lines": 1,
-      "name": "the note says it",
+      "name": "the text: The note tells Claude to link a unit it builds or alters to its code and tests in the same pull request, by starting the skill sync with its name",
       "fingerprint": "d666-d666d5ed90651490"
     }
   ],
   "proofs": [
     {
-      "file": "plugin/hooks/records-note.sh",
-      "lines": 1,
-      "name": "test_claude_is_told_to_link_what_it_builds",
-      "fingerprint": "d666-d666d5ed90651490"
+      "file": "tests/plugin/hooks/test_hooks.py",
+      "lines": 12,
+      "name": "test_each_subagent_is_told_that_records_change_only_through_the_cli: Each subagent is told so too",
+      "fingerprint": "02f4-0f34b3fe37180833"
+    },
+    {
+      "file": "tests/plugin/hooks/test_records_note.py",
+      "lines": 5,
+      "name": "test_claude_is_told_to_link_what_it_builds: The note tells Claude to link a unit it builds or alters to its code and tests in the same pull request, by starting the skill sync with its name; test_claude_is_told_to_link_what_it_builds: Each subagent is told so too",
+      "fingerprint": "b6fe-3d3d15d0b7a25f94"
     }
   ],
   "references": {
-    "plugin:D004": "074a59650ce3c69b"
+    "plugin:D004": "d1be825846c38b31"
   }
 }

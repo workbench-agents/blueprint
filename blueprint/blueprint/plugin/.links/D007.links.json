@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "wording": "0ad294aba34a153e",
+  "wording": "1b4c89eee59fd28b",
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
       "lines": 4,
-      "name": "the launcher: A [blueprint] it cannot read as a pin stops every command",
+      "name": "the launcher: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
       "fingerprint": "498c-02b26c24462dd45d"
     },
     {
@@ -35,7 +35,7 @@
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 4,
-      "name": "dispatch: A file it cannot read stops every command; dispatch: A [blueprint] it cannot read as a pin stops every command",
+      "name": "dispatch: A file it cannot read stops every command; dispatch: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
       "fingerprint": "31f6-1228ca62e61a4526"
     },
     {
@@ -47,7 +47,7 @@
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",
       "lines": 1,
-      "name": "read: [blueprint] also keeps the table coverage",
+      "name": "read: [blueprint] also holds the table coverage",
       "fingerprint": "3c14-3c14ed9cff58bdf9"
     },
     {
@@ -59,7 +59,7 @@
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
       "lines": 2,
-      "name": "COVERAGE: [blueprint] also keeps the table coverage",
+      "name": "COVERAGE: [blueprint] also holds the table coverage",
       "fingerprint": "b739-d09fc86c4fa36186"
     },
     {
@@ -71,14 +71,14 @@
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
       "lines": 6,
-      "name": "WRITTEN: A [blueprint] it cannot read as a pin stops every command",
+      "name": "WRITTEN: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
       "fingerprint": "4ab9-69055919ab7abbc0"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
       "lines": 19,
-      "name": "read: A [blueprint] it cannot read as a pin stops every command",
-      "fingerprint": "b350-7f3330ead3afb403"
+      "name": "read: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
+      "fingerprint": "b350-45b104792b75914b"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
@@ -151,14 +151,14 @@
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 7,
-      "name": "test_a_pin_file_that_names_no_release_is_an_environment_error: A [blueprint] it cannot read as a pin stops every command",
+      "name": "test_a_pin_file_that_names_no_release_is_an_environment_error: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
       "fingerprint": "cf58-1882b470b564b63a"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 19,
-      "name": "test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: A [blueprint] it cannot read as a pin stops every command",
-      "fingerprint": "af34-78452aab8d09427d"
+      "lines": 20,
+      "name": "test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
+      "fingerprint": "af34-d7553b14340b35b6"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
@@ -187,13 +187,13 @@
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 8,
-      "name": "test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out: [blueprint] also keeps the table coverage",
+      "name": "test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out: [blueprint] also holds the table coverage",
       "fingerprint": "b359-14654df75b6f54c7"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 27,
-      "name": "test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named: A file it cannot read stops every command; test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named: A [blueprint] it cannot read as a pin stops every command",
+      "name": "test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named: A file it cannot read stops every command; test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
       "fingerprint": "af34-88d8037acdb4a2b6"
     },
     {
@@ -217,7 +217,7 @@
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 8,
-      "name": "test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command: [blueprint] also keeps the table coverage",
+      "name": "test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command: [blueprint] also holds the table coverage",
       "fingerprint": "d207-f0334bfd354fd6a6"
     }
   ],
