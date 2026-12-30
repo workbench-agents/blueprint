@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/batch.py",
-      "lines": 8,
-      "name": "first the records that cannot be used are told at once; then all the units at fault are told at once",
-      "fingerprint": "3680-071016680a7efa9f"
+      "lines": 10,
+      "name": "together: first the records that cannot be used are told at once; together: then all the units at fault are told at once",
+      "fingerprint": "3680-a79c7c030fd8add2"
     },
     {
       "file": "plugin/cli/blueprint/links/batch.py",

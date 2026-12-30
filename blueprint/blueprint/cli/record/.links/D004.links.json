@@ -65,9 +65,15 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: a record's folder may hold the folders of other records; test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: a record is found by its short name wherever it sits",
+      "fingerprint": "5b11-50382924d3aeface"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
-      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: one folder per record, named by its short name; test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: a record's folder may hold the folders of other records",
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: a record's folder may hold the folders of other records; test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: one folder per record, named by its short name",
       "fingerprint": "e377-b39e58e8e84aa737"
     },
     {

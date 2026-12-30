@@ -17,7 +17,7 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 2,
-      "name": "schema: the types and the schema: record schema returns the schema of a record and every type with its one-line description; schema: the types and the schema: --type, repeatable, adds for the types named their topics and required sections, all described",
+      "name": "schema: the types and the schema: --type, repeatable, adds for the types named their topics and required sections, all described; schema: the types and the schema: record schema returns the schema of a record and every type with its one-line description",
       "fingerprint": "403d-c80b2c4861a4784b"
     },
     {
@@ -34,6 +34,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 6,
+      "name": "test_a_type_has_the_same_description_named_or_not: record schema returns the schema of a record and every type with its one-line description",
+      "fingerprint": "006a-c320141de09f8e7b"
+    },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 6,
@@ -61,15 +67,9 @@
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 12,
-      "name": "test_each_type_topic_and_section_says_what_was_decided: record schema returns the schema of a record and every type with its one-line description; test_each_type_topic_and_section_says_what_was_decided: --type, repeatable, adds for the types named their topics and required sections, all described",
+      "name": "test_each_type_topic_and_section_says_what_was_decided: --type, repeatable, adds for the types named their topics and required sections, all described; test_each_type_topic_and_section_says_what_was_decided: record schema returns the schema of a record and every type with its one-line description",
       "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "A type not named comes with its own one-line description",
-      "note": "P1 asks only that the description is not empty: {\"description\": name.value} in commands.py:71 passes it. P5 compares the texts, but names every type, so it reads detail() and never this branch. No other test reads it. Missing: compare the bare reply with TYPE_TEXTS."
-    }
-  ]
+  "references": {}
 }

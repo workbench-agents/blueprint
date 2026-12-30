@@ -406,18 +406,19 @@ def test_standard_input_reaches_a_pinned_release_fetched_before_or_not(tmp_path,
     assert result.stdout == '{"name": "Sign-in"}\n'
 
 
+@pytest.mark.parametrize("status", [0, 1])
 @pytest.mark.parametrize("fetched", [True, False])
-def test_the_exit_status_of_a_pinned_release_is_passed_through(tmp_path, source, fetched):
+def test_the_exit_status_of_a_pinned_release_is_passed_through(tmp_path, source, fetched, status):
     fake = tmp_path / "bin" / "uvx"
     fake.parent.mkdir()
     offline = "" if fetched else '[ -z "${UV_OFFLINE-}" ] || exit 2\n'  # not in uv's cache: no reply while offline
-    fake.write_text(f'#!/bin/sh\n{offline}echo \'{{"status": "failed"}}\'\nexit 1\n')
+    fake.write_text(f'#!/bin/sh\n{offline}echo \'{{"status": "any"}}\'\nexit {status}\n')
     fake.chmod(0o755)
 
     result = pinned(tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', PATH=f"{fake.parent}:{os.environ['PATH']}")
 
-    assert result.returncode == 1
-    assert json.loads(result.stdout) == {"status": "failed"}
+    assert result.returncode == status
+    assert json.loads(result.stdout) == {"status": "any"}
 
 
 def test_the_text_of_a_skill_is_the_pinned_releases(tmp_path, source):

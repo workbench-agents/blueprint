@@ -31,13 +31,19 @@
       "lines": 9,
       "name": "read_text, the file of --from: a file named with --from that cannot be read is invalid_input",
       "fingerprint": "f499-ae9dfe58e1167552"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/references.py",
+      "lines": 19,
+      "name": "references_to, a links folder that cannot be read: a file or a folder a command cannot read or write is answered failed with environment, and named",
+      "fingerprint": "9731-8f0acdf0813a3300"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 16,
-      "name": "test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: a file or a folder a command cannot read or write is answered failed with environment, and named; test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: this is done once, around every command; test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: an error that names no file is a crash",
+      "name": "test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: this is done once, around every command; test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: a file or a folder a command cannot read or write is answered failed with environment, and named; test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: an error that names no file is a crash",
       "fingerprint": "af34-93077e7163a15484"
     },
     {
@@ -69,6 +75,12 @@
       "lines": 4,
       "name": "test_a_folder_given_as_the_file_is_invalid_input: a file named with --from that cannot be read is invalid_input",
       "fingerprint": "1dab-ec25779b6c961c33"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 21,
+      "name": "test_a_links_folder_that_cannot_be_read_stops_a_removal: a file or a folder a command cannot read or write is answered failed with environment, and named",
+      "fingerprint": "e9a3-c46b98b967c475e5"
     }
   ],
   "references": {

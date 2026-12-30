@@ -1,4 +1,6 @@
+import shlex
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -63,19 +65,29 @@ def test_a_current_folder_that_was_deleted_is_an_environment_error(tmp_path, mon
     assert reply["error"] == "environment"
 
 
-def test_a_delete_that_fails_says_how_the_files_already_gone_come_back(repo):
-    folder = repo / "blueprint" / "auth"
+def test_a_delete_that_fails_says_how_the_files_already_gone_come_back(repo, monkeypatch):
+    folder = repo / "the records" / "auth"
     folder.mkdir(parents=True)
-    (folder / "D001.json").write_text("{}")
+    paths = [folder / f"{number}.json" for number in ("D001", "D002", "D003")]
+    for path in paths:
+        path.write_text("{}")
     commit_all(repo)
+    unlink = Path.unlink
+
+    def the_last_stays(path: Path) -> None:
+        if path == paths[2]:
+            raise PermissionError(1, "Operation not permitted", str(path))
+        unlink(path)
+
+    monkeypatch.setattr(Path, "unlink", the_last_stays)
     with pytest.raises(RefusalError, match="stopped halfway") as refused:
-        discard([folder / "D001.json", folder / "D002.json"])
-    assert not (folder / "D001.json").exists()
+        discard(paths)
+    assert [path.exists() for path in paths] == [False, False, True]
     assert refused.value.code is ErrorCode.ENVIRONMENT
     command = refused.value.hint.partition("`")[2].partition("`")[0]
     assert command.startswith("git restore ")
-    subprocess.run(["git", "restore", str(folder / "D001.json")], cwd=repo, check=True)
-    assert (folder / "D001.json").is_file()
+    subprocess.run(shlex.split(command), cwd=repo, check=True)
+    assert all(path.is_file() for path in paths)
 
 
 def test_a_staged_rename_counts_once_by_its_new_path(repo):

@@ -25,6 +25,12 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 6,
+      "name": "test_a_type_has_the_same_description_named_or_not: types maps each type's name to an object that holds its description",
+      "fingerprint": "006a-c320141de09f8e7b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 6,
       "name": "test_the_schema_lists_every_type_with_its_description_alone: types maps each type's name to an object that holds its description; test_the_schema_lists_every_type_with_its_description_alone: without --type the reply has detail, naming the call with --type",
       "fingerprint": "2449-b23eb67b99289181"
     },
@@ -53,11 +59,5 @@
       "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "The description of a type not named is its own",
-      "note": "{\"description\": name.value} in commands.py:71 passes P1, which asks only that it is not empty; P5 names every type, so it never reads this branch. The same gap as in record-schema:D001."
-    }
-  ]
+  "references": {}
 }

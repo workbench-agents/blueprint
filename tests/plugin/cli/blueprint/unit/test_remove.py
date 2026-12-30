@@ -1,4 +1,6 @@
 import json
+import os
+from pathlib import Path
 
 import pytest
 
@@ -157,6 +159,29 @@ def test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal(three, r
     code, reply = cli("unit", "remove", "auth", "--unit", "R001")
     assert (code, reply["error"]) == (1, "not_allowed_now")
     assert "auth/.links/D001.links.json names auth:R001" in reply["message"]
+
+
+def test_a_links_folder_that_cannot_be_read_stops_a_removal(three, billing, cli, monkeypatch):
+    # It may hold a reference. The error is raised by the test, as root may read any folder.
+    other = billing / ".links"
+    other.mkdir()
+
+    def refusing(name: str) -> None:
+        listed = getattr(os, name)
+
+        def probed(path: str | Path = ".") -> object:
+            if Path(path) == other:
+                raise PermissionError(13, "Permission denied", str(path))
+            return listed(path)
+
+        monkeypatch.setattr(os, name, probed)
+
+    refusing("listdir")
+    refusing("scandir")
+    code, reply = cli("unit", "remove", "auth", "--unit", "R001")
+    assert (code, reply["error"]) == (1, "environment"), reply
+    assert str(other) in reply["message"]
+    assert (three / "R001.json").is_file()
 
 
 def test_a_reference_from_a_unit_removed_with_it_does_not_count(three, repo, cli):

@@ -180,6 +180,14 @@ def test_type_adds_the_topics_and_sections_of_the_types_named_only(cli):
     assert interface["sections"]["handoff"].startswith("What it leaves when it ends")
 
 
+def test_a_type_has_the_same_description_named_or_not(cli):
+    bare = cli("record", "schema")[1]["types"]
+    named = cli("record", "schema", *(word for name in bare for word in ("--type", name)))[1]["types"]
+    assert {name: detail["description"] for name, detail in bare.items()} == {
+        name: detail["description"] for name, detail in named.items()
+    }
+
+
 @pytest.mark.parametrize("name", ["widget", "System", "", "types"])
 def test_an_unknown_type_is_refused_with_the_types(cli, name):
     code, reply = cli("record", "schema", "--type", "agent", "--type", name)
@@ -497,6 +505,21 @@ def test_every_unit_and_links_file_of_every_other_record_is_searched_for_referen
     assert "payments/D002.json names auth:D001" in reply["message"]
     assert "payments/.links/D002.links.json names auth:D001" in reply["message"]
     assert "once that unit no longer cites them, `blueprint unit link" in reply["hint"]
+
+
+def test_a_unit_file_a_merge_left_in_conflict_still_stops_the_removal_of_what_it_cites(two_records, cli):
+    path = two_records / "billing" / "D001.json"
+    path.write_text(path.read_text().replace(UNIT["why"], "<<<<<<< HEAD\nAs [[auth:D001]] says.\n======="))
+    code, reply = cli("record", "remove", "auth")
+    assert (code, reply["error"]) == (1, "not_allowed_now"), reply
+    assert "billing/D001.json names auth:D001" in reply["message"]
+
+
+def test_a_record_whose_own_units_cite_each_other_is_removed(two_records, repo, cli):
+    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Reset", "why": "As [[D001]] says."})
+    commit_all(repo)
+    code, reply = cli("record", "remove", "auth")
+    assert code == 0, reply
 
 
 def test_the_lesson_of_a_replaced_record_goes_in_a_rejected_approach_of_its_replacement(two_records, cli):
