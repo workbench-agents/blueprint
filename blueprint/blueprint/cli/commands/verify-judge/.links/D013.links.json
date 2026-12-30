@@ -25,8 +25,14 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 7,
-      "name": "the note of a claim is at most 500 characters; it is one line",
+      "name": "test_a_note_has_at_most_500_characters_in_one_line: the note of a claim is at most 500 characters; test_a_note_has_at_most_500_characters_in_one_line: it is one line",
       "fingerprint": "525f-692b10f0f87b2801"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 21,
+      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: the note of a claim is at most 500 characters",
+      "fingerprint": "e1ad-1cdef8989dd6d43b"
     }
   ],
   "references": {}
