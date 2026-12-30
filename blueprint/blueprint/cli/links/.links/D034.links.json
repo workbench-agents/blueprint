@@ -17,8 +17,14 @@
     {
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 2,
-      "name": "planned: every planned unit; report: a damaged file fails it",
+      "name": "planned: every planned unit",
       "fingerprint": "8d7b-a1740cb877c14ef0"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 2,
+      "name": "report: a damaged file fails it",
+      "fingerprint": "5128-e3fb4c0414d5c997"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",

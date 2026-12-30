@@ -8,7 +8,6 @@ from blueprint.record.loaded import Loaded, Records
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.reply import ErrorCode, RefusalError
-from blueprint.tree import store as tree
 from blueprint.unit import store
 from blueprint.unit.references import references_to
 from blueprint.unit.store import Units
@@ -51,8 +50,7 @@ def delete(record: Loaded, numbers: list[str]) -> None:
     refuse_damaged(root, {short_name: record.damaged_units(left)})
     belonging = owners(units, removed)
     files = files_of(folder, numbers)
-    others = [found for named in tree.records(root).values() for found in named]
-    referring = references_to(short_name, others, removed, frozenset(files))
+    referring = references_to(short_name, record.records.all(), removed, frozenset(files))
     if belonging or referring:
         listed = [f"{number} belongs to {of}" for number, of in sorted(belonging.items())]
         listed += [f"{path} names {', '.join(named)}" for path, named in referring.items()]

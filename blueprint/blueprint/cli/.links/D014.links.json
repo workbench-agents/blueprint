@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "f02939a8b4731671",
+  "wording": "3ebb30a94ad51503",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
@@ -18,15 +18,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 16,
+      "lines": 18,
       "name": "test_a_command_reads_each_file_of_a_record_once",
-      "fingerprint": "af34-5f18b721fe45b83b"
+      "fingerprint": "af34-dd1b98d196b666a7"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 7,
+      "lines": 8,
       "name": "test_a_system_and_the_records_beneath_it_are_each_read_once",
-      "fingerprint": "f029-e774f90b9f0130fd"
+      "fingerprint": "d943-b098af288b1c4b33"
     }
   ],
   "references": {}

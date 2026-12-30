@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "lines": 28,
+      "lines": 29,
       "name": "structure_issues",
-      "fingerprint": "ef6c-4c8d0bbf65a1c9f3"
+      "fingerprint": "40e9-6d317e5e59a31580"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",

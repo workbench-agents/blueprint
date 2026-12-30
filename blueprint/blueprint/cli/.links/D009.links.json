@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 35,
+      "lines": 36,
       "name": "validate_all, validate: All that record validate reports sits in an ok reply",
-      "fingerprint": "5a0c-b173a86501c29a29"
+      "fingerprint": "5a0c-72753ff8a3533654"
     }
   ],
   "proofs": [

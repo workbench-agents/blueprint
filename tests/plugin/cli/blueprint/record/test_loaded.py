@@ -29,6 +29,8 @@ def reads(monkeypatch) -> Counter[str]:
     [
         ["record", "show", "auth", "--links", "--citations"],
         ["record", "validate", "auth"],
+        ["record", "validate"],
+        ["unit", "remove", "auth", "--unit", "R001"],
         ["links", "check"],
         ["verify", "show", "auth"],
     ],
@@ -42,10 +44,11 @@ def test_a_command_reads_each_file_of_a_record_once(repo, cli, reads, argv):
     assert max(reads.values()) == 1, reads
 
 
-def test_a_system_and_the_records_beneath_it_are_each_read_once(repo, cli, reads):
+@pytest.mark.parametrize("argv", [["show", "blueprint"], ["validate", "blueprint"], ["validate"]])
+def test_a_system_and_the_records_beneath_it_are_each_read_once(repo, cli, reads, argv):
     cli("tree", "init", stdin=SYSTEM)
     cli("record", "create", "--under", "blueprint", stdin=AUTH)
     reads.clear()
-    code, reply = cli("record", "show", "blueprint")
+    code, reply = cli("record", *argv)
     assert code == 0, reply
     assert reads == {"blueprint/record.json": 1, "auth/record.json": 1}
