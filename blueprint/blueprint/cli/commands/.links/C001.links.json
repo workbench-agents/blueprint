@@ -47,5 +47,11 @@
       "fingerprint": "af34-59acd07f571594d0"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "a short flag is refused where a positional or a flag's value could stand",
+      "note": "args.py:43 `startswith(\"-\")` made \"--\": -u becomes the positional, so `links show -x` answers ok. P2's only short flag comes after `auth`, so it is still refused as an extra argument. args.py:54 made the same: `coverage gaps --since -x` takes -x as the value; P2 tries only --long names there. No other test passes a short flag."
+    }
+  ]
 }

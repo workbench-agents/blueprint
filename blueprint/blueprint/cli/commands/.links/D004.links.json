@@ -101,5 +101,11 @@
       "fingerprint": "3352-0e72d52a0247d48f"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "no other command is built",
+      "note": "The list reads as complete, and it is now: the 27 commands of the index. A command added to a COMMANDS list leaves every test green: P1 and P3 ask only that what is named exists, and the tests that go over every command take the list from the index itself. Only a second command of coverage would fail one (cli/test_main.py, help after a noun)."
+    }
+  ]
 }
