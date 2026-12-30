@@ -110,12 +110,41 @@ def problem(root: Path, place: NewPlace, held: set[str]) -> str | None:
     return None
 
 
+def left_out(content: Content, start: int) -> int | None:
+    # The line of the first decorator right above the place, or None when there is none. One that runs over several
+    # lines ends at a closing bracket, and its other lines stand deeper. A } ends other code, such as the test before.
+    def depth(line: bytes) -> int:
+        return len(line) - len(line.lstrip())
+
+    first = None
+    for number in range(start - 1, 0, -1):
+        line = content.lines[number - 1]
+        if not line.strip() or depth(line) < depth(content.lines[start - 1]):
+            break
+        if depth(line) > depth(content.lines[start - 1]):
+            continue
+        if line.lstrip().startswith(b"@"):
+            first = number
+        elif not line.lstrip().startswith(b")"):
+            break
+    return first
+
+
+def undecorated(root: Path, place: NewPlace) -> str | None:
+    # A test's decorators hold its cases and what skips it, so a proof without them would not see one change.
+    content = content_of(root, place.file)
+    first = None if content is None else left_out(content, place.start)
+    if first is None:
+        return None
+    return f"{place.file} lines {place.start} to {place.end} leave out the decorators above them: start at line {first}"
+
+
 def problems(root: Path, kinds: dict[str, list[NewPlace]]) -> list[str]:
     held = tracked(root, sorted({place.file for places in kinds.values() for place in places}))
     found = []
     for kind, places in kinds.items():
         for index, place in enumerate(places):
-            wrong = problem(root, place, held)
+            wrong = problem(root, place, held) or (undecorated(root, place) if kind == "proofs" else None)
             if wrong is not None:
                 found.append(f"{kind}.{index}: {wrong}")
     return found
