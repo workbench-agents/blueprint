@@ -18,19 +18,19 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 3,
       "name": "until the unit is revised or the code fixed, and it is returned to implemented",
-      "fingerprint": "080d-cbc4b2cd816f6b21"
+      "fingerprint": "335d-638b4aab55537829"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "a raised unit is not linked, so it stays stale",
+      "fingerprint": "137e-137ee3e28e5eeb86"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 2,
       "name": "a raised unit is not linked, so it stays stale",
       "fingerprint": "67f9-d97116522b626392"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 1,
-      "name": "only linked units are written: a raised unit is not linked, so it stays stale",
-      "fingerprint": "137e-137ee3e28e5eeb86"
     }
   ],
   "proofs": [

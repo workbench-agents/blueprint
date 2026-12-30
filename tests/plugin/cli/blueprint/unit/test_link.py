@@ -207,6 +207,50 @@ def test_a_proof_is_checked_like_an_anchor(code, cli):
     assert "proofs.0: tests/test_login.py has 2 lines" in reply["message"]
 
 
+DECORATED = """\
+@pytest.mark.slow
+@pytest.mark.parametrize(
+    "user",
+    ["ann", "bob"],
+)
+def test_login(user):
+    assert login(user)
+@pytest.mark.slow
+def test_logout():
+    assert logout()
+def test_check():
+    assert check()
+
+@pytest.mark.slow
+
+def test_late():
+    assert late()
+class TestLogin:
+    @pytest.mark.slow
+    def test_again(self):
+        assert login("ann")
+"""
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "first"),
+    [(6, 7, 1), (2, 7, 1), (9, 10, 8), (20, 21, 19), (1, 7, None), (8, 10, None), (11, 12, None), (16, 17, None)],
+)
+def test_a_proof_that_leaves_out_its_decorators_is_refused_with_the_line_it_starts_at(code, cli, start, end, first):
+    (code / "tests" / "test_login.py").write_text(DECORATED)
+    place = {"file": "tests/test_login.py", "start": start, "end": end}
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [place]})
+    if first is None:
+        assert code_ == 0, reply
+    else:
+        assert (code_, reply["error"]) == (1, "invalid_input")
+        told = f"lines {start} to {end} leave out the decorators above them: start at line {first}"
+        assert f"proofs.0: tests/test_login.py {told}" in reply["message"]
+        assert "a proof starts at its test's first decorator" in reply["hint"]
+    # An anchor may be the function alone.
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": [place]})[0] == 0
+
+
 def test_a_tracked_file_deleted_from_the_working_tree_is_refused(code, cli):
     (code / "src" / "login.py").unlink()
     code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)

@@ -1,18 +1,18 @@
 {
   "state": "implemented",
-  "wording": "b8e95d4052e31022",
+  "wording": "01b73864551abc39",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "Part by part, changes that make the claim false; Proven only when an assertion fails for every plain one",
-      "fingerprint": "d87f-d87fd81f4061a552"
+      "name": "part by part, makes up the changes that make the claim false; follows the tests with each change; proven only when, for every plain one, a test fails, hangs or crashes",
+      "fingerprint": "7e6f-7e6f8e6ff8888a10"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "Tries the cases the tests leave out",
-      "fingerprint": "8823-882356157692070a"
+      "name": "tries the cases they leave out",
+      "fingerprint": "ecc7-ecc75230397e3410"
     }
   ],
   "proofs": [],
