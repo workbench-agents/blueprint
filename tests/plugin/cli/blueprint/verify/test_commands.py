@@ -171,6 +171,15 @@ def test_show_refuses_a_unit_that_is_not_linked_or_is_stale(linked, cli, unit, w
     assert why in reply["message"]
 
 
+def test_show_names_each_unit_that_cannot_be_judged_beside_one_that_can(linked, cli):
+    assert cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Three"})[0] == 0
+    code, reply = cli("verify", "show", "auth", "--unit", "D001", "--unit", "D002", "--unit", "D003")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "auth:D002 is not linked" in reply["message"]
+    assert "auth:D003 is not linked" in reply["message"]
+
+
+
 def test_show_needs_a_record_for_a_unit(linked, cli):
     code, reply = cli("verify", "show", "--unit", "D001")
     assert (code, reply["error"]) == (1, "invalid_input")
@@ -441,6 +450,12 @@ def test_a_claim_that_needs_no_test_does_not_hold_a_unit_back(linked, cli, claim
     assert (unit["verdict"], [one["claim"] for one in unit["open"]]) == ("unproven", ["login checks"])
 
 
+def test_a_claim_that_needs_no_test_can_name_a_proof(linked, cli):
+    [unit] = judge(cli, judged(cli, TOLD | {"proofs": PROVEN["proofs"]}))["units"]
+    assert (unit["verdict"], unit["idle"]) == ("verified", [])
+
+
+
 def test_a_unit_whose_claims_all_need_no_test_is_verified_with_no_proof(linked, cli):
     assert cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": LINK["anchors"]})[0] == 0
     [unit] = judge(cli, judged(cli, TOLD))["units"]
@@ -577,6 +592,19 @@ def test_what_was_seen_changes_with_all_that_was_shown(linked, cli, change):
     assert "auth:D002 is stale" in refused(cli, sent)["message"]
     assert cli("unit", "link", "auth", "--unit", "D002", stdin=link)[0] == 0
     assert "auth:D002 is not as `verify show` gave it" in refused(cli, sent)["message"]
+
+
+@pytest.mark.parametrize("reworded", ["D002", "D003"])
+def test_what_was_seen_changes_with_each_unit_cited(linked, cli, reworded):
+    assert cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Three"})[0] == 0
+    cites = UNIT | {"statement": "As [[D002]] and [[D003]]."}
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=cites)[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    sent = judged(cli)
+    assert cli("unit", "revise", "auth", "--unit", reworded, stdin=UNIT | {"title": "Reworded"})[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    assert "auth:D001 is not as `verify show` gave it" in refused(cli, sent)["message"]
+
 
 
 def test_a_judgement_still_holds_when_the_code_only_shifted_since_it_was_shown(linked, cli):

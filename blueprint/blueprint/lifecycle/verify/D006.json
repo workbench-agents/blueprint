@@ -1,7 +1,7 @@
 {
   "id": "D006",
   "title": "Sync starts it for units verified before, and the user for any",
-  "statement": "Sync starts verify for the units it linked that were verified before and no longer are, and judges again each one that comes back wrong, once. The others it linked wait until the user asks. The user can start it for any unit, record or the whole tree.",
+  "statement": "Sync starts verify for the units it linked that were verified before and no longer are, and judges again each one that comes back wrong, once. The others it linked wait until the user asks. The user can start it for any unit that can be judged ([[verify-judge:D003]]), a record or the whole tree.",
   "why": "A change must not quietly cost a unit its state, but a round costs 13,000 to 20,000 tokens a unit, too much for all that a refactoring touches. One round keeps two agents that disagree from going back and forth: what is still wrong goes to the user. The user's decision (#642).",
   "topic": "interface",
   "section": "trigger"
