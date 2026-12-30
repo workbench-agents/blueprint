@@ -271,6 +271,22 @@ def test_a_place_marked_not_applicable_takes_no_unit(repo, auth, cli, mark, plac
     assert "purpose" in allowed
 
 
+@pytest.mark.parametrize("section", ["retries", "timeouts"])
+def test_each_of_several_declared_sections_is_a_place(repo, auth, cli, section):
+    declared = [RETRIES, RETRIES | {"section": "timeouts"}]
+    cli("outline", "revise", "auth", stdin={"declared_sections": declared})
+    place = {"topic": "interface", "section": section}
+    code, reply = cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | place)
+    assert code == 0, reply
+
+
+def test_the_places_allowed_leave_out_every_marked_topic_with_its_sections(repo, auth, cli):
+    marks = [{"topic": "interface", "reason": "No caller."}, NO_DATA]
+    cli("outline", "revise", "auth", stdin={"not_applicable": marks})
+    _, reply = cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"topic": "data"})
+    assert "The places auth allows: purpose, scope. " in reply["hint"]
+
+
 def test_a_unit_moved_away_lets_the_outline_mark_its_old_place(repo, auth, cli):
     cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"topic": "data"})
     code, reply = cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})
