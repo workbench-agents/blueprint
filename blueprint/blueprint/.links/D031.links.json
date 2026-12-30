@@ -29,7 +29,7 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 8,
       "name": "test_under_has_to_name_a_system: the top record of a branch is of type system",
       "fingerprint": "8475-7adcf7a3fd155793"

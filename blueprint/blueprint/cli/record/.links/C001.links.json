@@ -23,7 +23,7 @@
       "fingerprint": "947d-49cfcfe3db278dea"
     },
     {
-      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 6,
       "name": "test_under_has_to_be_a_short_name",
       "fingerprint": "639d-b9199c28a6a80eea"

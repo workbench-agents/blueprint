@@ -35,16 +35,16 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 10,
+      "name": "test_creating_the_same_record_twice_is_a_conflict: Run again, it is harmless or refused with a code, and never does the work again",
+      "fingerprint": "af20-792ad9a9cb3cf9fd"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_model.py",
       "lines": 7,
       "name": "test_every_failing_field_is_named_at_once_and_nothing_is_written: A command validates everything before it writes",
       "fingerprint": "d225-70caebf4b95385a2"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "lines": 10,
-      "name": "test_creating_the_same_record_twice_is_a_conflict: Run again, it is harmless or refused with a code, and never does the work again",
-      "fingerprint": "af20-792ad9a9cb3cf9fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",

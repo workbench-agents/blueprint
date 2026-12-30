@@ -77,15 +77,15 @@ def test_shared_imports_no_other_package_and_no_other_package_imports_the_entry_
 
 
 def test_only_the_entry_point_imports_commands():
-    users = {name for name in MODULES if "commands" in map(last, IMPORTS[name])}
-    assert users == {"blueprint.cli.index"}
+    users = {package_of(name) for name in MODULES if "commands" in map(last, IMPORTS[name])}
+    assert users == {"cli"}
 
 
 def test_a_module_about_files_imports_only_such_modules():
     above = {
         f"{name} imports {of}"
         for name in MODULES
-        if last(name) in FILES
+        if last(name) in FILES or package_of(name) == "topics"
         for of in IMPORTS[name]
         if last(of) not in FILES and package_of(of) not in {"shared", "topics"}
     }

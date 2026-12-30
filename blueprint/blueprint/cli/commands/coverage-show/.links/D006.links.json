@@ -3,16 +3,22 @@
   "wording": "782537d948941936",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/coverage/measure.py",
-      "lines": 23,
-      "name": "measured",
-      "fingerprint": "f69a-5f485152dd95a443"
+      "file": "plugin/cli/blueprint/coverage/commands.py",
+      "lines": 10,
+      "name": "show: the reply",
+      "fingerprint": "6aca-a578653b90946596"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 16,
-      "name": "show: the reply",
+      "name": "measure: what the reply holds",
       "fingerprint": "f69a-c17216c638c2743d"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 23,
+      "name": "measured",
+      "fingerprint": "f69a-5f485152dd95a443"
     }
   ],
   "proofs": [

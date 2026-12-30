@@ -29,7 +29,7 @@
       "fingerprint": "4c1a-27590c97bf319dcc"
     },
     {
-      "file": "tests/plugin/cli/blueprint/status/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/status/test_release.py",
       "lines": 8,
       "name": "test_a_release_run_as_a_package_takes_its_version_from_the_launcher",
       "fingerprint": "7731-30b09f9a6063b99a"
