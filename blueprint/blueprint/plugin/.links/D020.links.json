@@ -49,5 +49,11 @@
   ],
   "references": {
     "plugin:D015": "cbe81cb8714c9fc8"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "Nor from the session's repository when the file's folder does not exist yet",
+      "note": "linked-units.sh:32: with ; for the && after the cd, a Write into a new folder leaves the hook in the session's folder, and it shows the units of that repository's file of the same name. No test has a session folder inside a repository; gone/x.py in tests/plugin/hooks/test_linked_units.py:137 runs from one outside any, so stays silent."
+    }
+  ]
 }

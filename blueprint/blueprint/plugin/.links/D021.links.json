@@ -44,5 +44,15 @@
   "references": {
     "plugin:D015": "cbe81cb8714c9fc8",
     "record:D003": "01f7b804b0fd04d6"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "It first searches the text of the links files, and runs the command only when one names the path",
+      "note": "Leave out the closing \\\" of the pattern in line 41 and the command also runs for a path that a named one starts with, such as src/login beside src/login.py. P2 tries only the longer login.pyi; no test tries a shorter one."
+    },
+    {
+      "claim": "That holds too for a named path with a character that grep or JSON treats as special",
+      "note": "Leave out -F in line 41 and src/[id].tsx, named in a links file, is not found; put $path for $(json \"$path\") and a name with a quote is not. The tests name only src/login.py and src/other.py there."
+    }
+  ]
 }

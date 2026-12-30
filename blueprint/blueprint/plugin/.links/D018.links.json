@@ -67,5 +67,23 @@
   ],
   "references": {
     "badge-setup:D001": "34e06d02f2b93c3b"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "It settles with the user which files are the code",
+      "note": "Leave out step 1 (badges.md:17), or \"The user decides.\", and every test stays green: P1 reads only the example table."
+    },
+    {
+      "claim": "It also brings badges that are there up to date",
+      "note": "Leave out \"Run it again at any time: it brings its own file up to date\" (badges.md:31) or \"asks to update or fix them\" (SKILL.md:3): no test reads either."
+    },
+    {
+      "claim": "It puts the badges on a line of their own in the README, apart from those of tests and coverage",
+      "note": "No test reads badges.md:36: say \"on the line that holds badges for tests\" and all stay green."
+    },
+    {
+      "claim": "What that note offers is the skill badges",
+      "note": "Leave out \"on a yes, do what the skill blueprint:badges says\" (release-note.sh:60), or name another skill there: P2 asserts the question and `badge setup`, not the skill, and no other test does."
+    }
+  ]
 }
