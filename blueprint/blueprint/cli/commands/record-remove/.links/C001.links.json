@@ -3,35 +3,83 @@
   "wording": "50aaef8f79de21ca",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "lines": 6,
+      "name": "RELINK: for a links file the hint says to link that unit again once it no longer cites them",
+      "fingerprint": "0677-a41d79cf02d64d4a"
+    },
+    {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "lines": 11,
-      "name": "Names each file, and for a links file says to link again",
-      "fingerprint": "2a57-dfea661345242902"
+      "lines": 2,
+      "name": "referred_to: for a links file the hint says to link that unit again once it no longer cites them",
+      "fingerprint": "d68e-6ec87780952e6d6b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "lines": 1,
+      "name": "referred_to: it names each file",
+      "fingerprint": "2426-2426b5d7d4205b50"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "lines": 3,
+      "name": "referred_to: it refuses, as not_allowed_now, while a unit of another record links to one of its units",
+      "fingerprint": "5a5f-7efe2ddde5e093c3"
     },
     {
       "file": "plugin/cli/blueprint/record/removal.py",
       "lines": 4,
-      "name": "Refuses while another record or a links file refers to its units",
+      "name": "remove: it refuses, as not_allowed_now, while a unit of another record links to one of its units",
       "fingerprint": "15bd-24c986bb3b66abe7"
     },
     {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 11,
+      "name": "by_unit: it refuses, as not_allowed_now, while a unit of another record links to one of its units",
+      "fingerprint": "ed97-ee1217131ed5d674"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/references.py",
-      "lines": 38,
-      "name": "Refuses while another record or a links file refers to its units",
-      "fingerprint": "55d1-8f9c23c81caf2b14"
+      "lines": 8,
+      "name": "referenced: it refuses while a links file names one in its references",
+      "fingerprint": "564d-3e7f0a865110f9ec"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/references.py",
+      "lines": 1,
+      "name": "references_to: it names each file",
+      "fingerprint": "1f30-1f301222e2fa681f"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/references.py",
+      "lines": 25,
+      "name": "references_to: it refuses, as not_allowed_now, while a unit of another record links to one of its units; references_to: it refuses while a links file names one in its references",
+      "fingerprint": "464a-8deef43e07263875"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again: it names each file; test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again: for a links file the hint says to link that unit again once it no longer cites them",
+      "fingerprint": "f304-8b692cebb5fdf101"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 18,
-      "name": "Refuses while another record or a links file refers to its units; Names each file, and for a links file says to link again",
+      "name": "test_remove_refuses_a_record_another_record_refers_to: it refuses, as not_allowed_now, while a unit of another record links to one of its units; test_remove_refuses_a_record_another_record_refers_to: it refuses while a links file names one in its references; test_remove_refuses_a_record_another_record_refers_to: for a links file the hint says to link that unit again once it no longer cites them",
       "fingerprint": "cf97-d2d6972ce8028e4c"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 14,
+      "name": "test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal: it refuses while a links file names one in its references",
+      "fingerprint": "af34-166490aa24a43d00"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 8,
-      "name": "Refuses while another record or a links file refers to its units",
+      "name": "test_a_unit_only_mentioned_in_the_texts_of_a_links_file_is_removed: it refuses while a links file names one in its references",
       "fingerprint": "0af1-f0913be8584f7313"
     }
   ],
