@@ -90,9 +90,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 7,
+      "lines": 18,
       "name": "recorded in its links file each place under the file its lines are in now",
-      "fingerprint": "9a48-d7775c94fa8d9cdb"
+      "fingerprint": "ef56-b981694e2864e288"
     }
   ],
   "references": {

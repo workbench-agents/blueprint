@@ -29,7 +29,7 @@
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 11,
-      "name": "place_state",
+      "name": "traced",
       "fingerprint": "8f8f-a08e72d6e9a6a856"
     }
   ],

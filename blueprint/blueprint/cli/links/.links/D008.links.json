@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 8,
-      "name": "searched",
+      "name": "baseline: asked of git only then",
       "fingerprint": "e05e-c65a731329d465d4"
     }
   ],

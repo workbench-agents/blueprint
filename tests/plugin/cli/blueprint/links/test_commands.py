@@ -582,6 +582,7 @@ def test_a_moved_place_of_a_stale_unit_is_listed_under_its_new_name(linked, cli)
     edit(linked, "tests/test_login.py", "'ann'", "'bob'")
     anchor = stale(cli)["auth:D001"]["places"][0]
     assert (anchor["state"], anchor["now"]) == ("moved", {"file": "src/signin.py", "start": 4, "end": 5})
+    assert "was" not in anchor
 
 
 def test_a_file_renamed_after_its_links_file_was_merged_in_is_found(linked, cli):

@@ -24,7 +24,7 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "finding what changed is the CLI's stale check, links check; sync judges the units it reports stale, moved or planned",
-      "fingerprint": "dab6-dab655c6d382f347"
+      "fingerprint": "0aec-0aecdf38fdf23801"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",

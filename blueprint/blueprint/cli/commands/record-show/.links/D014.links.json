@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/code.py",
-      "lines": 17,
+      "lines": 19,
       "name": "shown: its state, any unproven claims, its places at their lines now, or null",
-      "fingerprint": "a3f4-c5c1bd5850ac18ad"
+      "fingerprint": "a3f4-a1b1d8f0d9762b06"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",

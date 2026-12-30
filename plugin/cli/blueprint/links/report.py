@@ -101,7 +101,7 @@ def at_now(kept: LinksFile, places: list[Traced]) -> InStep:
     # Two places whose lines are now the same are one.
     def of(kind: Kind) -> list[Located]:
         found = [one.now for one in places if one.kind is kind and one.now is not None]
-        return list({(now.file, now.start, now.end): now for now in reversed(found)}.values())
+        return list({(now.file, now.start, now.end): now for now in found}.values())
 
     def stored(found: list[Located]) -> list[Place]:
         return [now.place.model_copy(update={"file": now.file}) for now in found]

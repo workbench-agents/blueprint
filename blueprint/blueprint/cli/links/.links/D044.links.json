@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 12,
       "name": "two places now at the same lines count as one",
-      "fingerprint": "ff22-6431e170f09146c1"
+      "fingerprint": "ff22-84b3724ede9079de"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
@@ -16,12 +16,6 @@
     }
   ],
   "proofs": [
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 7,
-      "name": "A links file written then holds it once",
-      "fingerprint": "9a48-d7775c94fa8d9cdb"
-    },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 18,

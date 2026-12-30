@@ -36,18 +36,6 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 12,
-      "name": "A place whose lines are where its links file says, as they were, is intact; Any other is looked for by its fingerprint in its file",
-      "fingerprint": "af34-c0d899cfa204b32c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 12,
-      "name": "Any other is looked for by its fingerprint in its file",
-      "fingerprint": "8c2a-af79817388a70579"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 6,
       "name": "The file git names is looked in first",
       "fingerprint": "5134-0d6d3c40d5488848"
@@ -85,8 +73,20 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 6,
-      "name": "intact when its lines are in its file; Any other is looked for by its fingerprint in its file",
+      "name": "intact when its lines are in its file; looked for by its fingerprint in its file",
       "fingerprint": "23bf-c64b4aabb9a357de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 12,
+      "name": "intact when its lines are in its file; looked for by its fingerprint in its file",
+      "fingerprint": "af34-c0d899cfa204b32c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 12,
+      "name": "looked for by its fingerprint in its file",
+      "fingerprint": "8c2a-af79817388a70579"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",

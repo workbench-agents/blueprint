@@ -2,6 +2,6 @@
   "id": "D017",
   "title": "A fingerprint is a mark of the first line and SHA-256 over all of them",
   "statement": "A fingerprint is SHA-256 over the lines, each with its LF ending and a CR before it dropped, and a last line without one as it is, cut to 16 hex characters. Before it stands a mark, the first 4 of the same hash of the first line alone. A change of whitespace counts, a final newline added or dropped among it.",
-  "why": "SHA-256 gives the same answer on every machine, and 16 characters are plenty to tell versions apart. With the mark, a search hashes each line of a file once, then only the runs whose first line has it: 5 ms in this repository, where hashing every run took 146 (#628). Delegated (U4).",
+  "why": "SHA-256 gives the same answer on every machine, and 16 characters are plenty to tell versions apart. With the mark, a search hashes each line of a file once, then only the runs whose first line has it: 15 ms in this repository, where hashing every run took 146 (#628). Delegated (U4).",
   "topic": "data"
 }

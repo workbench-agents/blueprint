@@ -224,10 +224,12 @@ def test_a_record_named_is_shown_with_the_units_that_wait_in_it_and_no_other(lin
     assert [unit["unit"] for unit in show(cli, "billing")["units"]] == ["billing:D002"]
 
 
-def test_the_same_finding_again_writes_nothing_though_the_code_shifted(linked, cli):
+def test_the_same_finding_again_writes_nothing_though_the_code_moved(linked, cli):
+    # Else its baseline moves though nothing new was found.
     found_unproven(cli)
+    commit(linked, "verify")
     before = links_file(linked, "D001").read_bytes()
-    (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
+    git(linked, "mv", "src/login.py", "src/signin.py")
     found_unproven(cli)
     assert links_file(linked, "D001").read_bytes() == before
 
@@ -495,7 +497,7 @@ def test_the_ids_follow_the_order_of_the_places_and_a_judgement_of_another_order
 def test_a_unit_whose_link_is_wrong_keeps_its_links_file_as_it_was(linked, cli):
     # Else its baseline moves though nothing was confirmed.
     before = links_file(linked, "D001").read_bytes()
-    (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
+    git(linked, "mv", "src/login.py", "src/signin.py")
     judge(cli, judged(cli, UNPROVEN))
     assert links_file(linked, "D001").read_bytes() == before
 

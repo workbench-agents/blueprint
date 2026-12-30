@@ -1,7 +1,7 @@
 import hashlib
 import io
 from dataclasses import dataclass
-from functools import cached_property
+from functools import cache, cached_property, partial
 from pathlib import Path
 
 from blueprint.links.model import LINKS_FOLDER, MARK_LENGTH, LinksFile, NewPlace, Place
@@ -134,8 +134,10 @@ def shown(root: Path, links: LinksFile) -> dict[str, object]:
     # What `record show --links` returns: where the unit is carried out, with no fingerprint, wording or reference,
     # which only the stale check reads (record-show:D014). A place is as `unit link` takes it, but one whose file does
     # not hold its lines has none: `links check` says what became of it.
+    content = cache(partial(content_of, root))
+
     def told(places: list[Place]) -> list[dict[str, object]]:
-        found = [(place, located(content_of(root, place.file), place, place.file)) for place in places]
+        found = [(place, located(content(place.file), place, place.file)) for place in places]
         return [
             ({"file": place.file, "start": None, "end": None} if at is None else at.at)
             | ({} if place.name is None else {"name": place.name})

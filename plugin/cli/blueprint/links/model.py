@@ -82,9 +82,9 @@ def distinct(places: list[NewPlace]) -> list[NewPlace]:
     return places
 
 
-def in_order(places: list[Place], without: set[str] | None = None) -> list[dict[str, object]]:
+def in_order(places: list[Place]) -> list[dict[str, object]]:
     ordered = sorted(places, key=lambda place: (place.file, place.name or "", place.lines, place.fingerprint))
-    return [place.model_dump(exclude=without, exclude_none=True) for place in ordered]
+    return [place.model_dump(exclude_none=True) for place in ordered]
 
 
 class NewLinks(BaseModel):
