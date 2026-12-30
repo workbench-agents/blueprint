@@ -220,3 +220,20 @@ def test_the_units_of_one_place_are_listed_by_kind_and_number(auth, cli):
     made(cli, "C", "under one", of="D001")
     # Not in the order the files were read: decisions first, then constraints, each by number.
     assert places(shown(cli))["purpose"] == ["D001", "D002", "C001", "C002"]
+
+
+def test_a_place_holds_its_own_units_only_and_with_one_in_each_nothing_is_missing(auth, cli):
+    made(cli, "D", "one", topic="purpose")
+    made(cli, "D", "two", topic="scope")
+    made(cli, "D", "three", topic="interface")
+    made(cli, "D", "four", topic="interface", section="failure")
+    made(cli, "D", "five", topic="data")
+    reply = shown(cli)
+    assert places(reply) == {
+        "purpose": ["D001"],
+        "scope": ["D002"],
+        "interface": ["D003"],
+        "interface / failure": ["D004"],
+        "data": ["D005"],
+    }
+    assert reply["missing"] == []

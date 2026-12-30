@@ -1,33 +1,120 @@
 {
-  "state": "implemented",
-  "wording": "7e074a8534fec38f",
+  "state": "verified",
+  "wording": "5ee99dc872c6ec51",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 8,
+      "name": "read_record: not JSON: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "ada5-cb14905de299dbb1"
+    },
+    {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 19,
-      "name": "issues_of",
-      "fingerprint": "d7c6-cf62991963c861a6"
+      "lines": 9,
+      "name": "damaged_links: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "9d43-d8713f79ee695c2e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 7,
+      "name": "issues_of: The rest of the record is still checked as far as it can be",
+      "fingerprint": "0474-b05888b2e105891e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 3,
+      "name": "links_issues: a damaged links file: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "0565-c352d9767902228b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 1,
+      "name": "links_issues: whose unit is not damaged: Only a links file is passed over while its unit's own file is damaged",
+      "fingerprint": "bef1-bef1df3b40ec3c39"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 11,
+      "name": "outline_issues: a damaged outline: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "54dd-d4574e603db0f39e"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 12,
-      "name": "unit_file_issues",
+      "name": "record_issues: a faulty record file: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "7f31-9304b770dce2c207"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 12,
+      "name": "unit_file_issues: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
       "fingerprint": "fac5-369dc02515c4a7ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/stored.py",
+      "lines": 7,
+      "name": "read: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "14e3-1f9f4b6131549c5f"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 4,
+      "name": "test_structure_issues_come_last_in_a_records_list: The rest of the record is still checked as far as it can be",
+      "fingerprint": "5cab-f39750f81f4c0ea3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 18,
+      "name": "test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer: A record file, outline, unit file or links file that cannot be parsed is an issue of that file; test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer: The rest of the record is still checked as far as it can be",
+      "fingerprint": "e98a-ac4f01f8003efb53"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 23,
-      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked",
+      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: A record file, outline, unit file or links file that cannot be parsed is an issue of that file; test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: The rest of the record is still checked as far as it can be",
       "fingerprint": "af34-273cfb19c96733e8"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 10,
+      "name": "test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired: Only a links file is passed over while its unit's own file is damaged",
+      "fingerprint": "17d9-76e595957732bbcf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 17,
+      "name": "test_a_link_that_names_no_unit_is_a_reference_issue: The rest of the record is still checked as far as it can be",
+      "fingerprint": "d8e6-9eb89aeb4905eed0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 15,
+      "name": "test_every_fault_in_the_links_folder_is_an_issue_that_names_its_file: The rest of the record is still checked as far as it can be",
+      "fingerprint": "30e7-70fa5ef95a815773"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 15,
+      "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order: The rest of the record is still checked as far as it can be",
+      "fingerprint": "7fd6-2f3673331ea2df7b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 7,
-      "name": "test_a_unit_file_that_is_not_json_is_an_issue",
-      "fingerprint": "1589-6d8d35256c19e006"
+      "name": "test_the_links_files_are_checked_while_the_record_file_is_faulty: The rest of the record is still checked as far as it can be",
+      "fingerprint": "493a-0110533dd889a2ee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 16,
+      "name": "test_every_damaged_unit_is_named_at_once_and_a_healthy_one_can_still_be_read: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "1147-a0ff8a7cf3892a84"
     }
   ],
-  "references": {}
+  "references": {
+    "record-validate:D004": "4afca0d12af39d2b",
+    "record-validate:D024": "63c33e31038ba4bb"
+  }
 }

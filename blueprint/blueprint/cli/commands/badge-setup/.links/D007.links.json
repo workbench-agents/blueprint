@@ -1,38 +1,62 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "22c9849f8ecff710",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 17,
-      "name": "default_branch: no pin, no origin on GitHub or no default branch it can take is refused with what to run, and nothing is written",
-      "fingerprint": "231a-654f7b90e7960556"
+      "lines": 1,
+      "name": "ON_GITHUB: No origin on github.com is refused, with what to do first",
+      "fingerprint": "3267-3267b448c8f4f6af"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 12,
-      "name": "on_github: no pin, no origin on GitHub or no default branch it can take is refused with what to run, and nothing is written",
-      "fingerprint": "b5e7-d7682fd0d2323d0f"
+      "lines": 1,
+      "name": "PLAIN_BRANCH: A default branch not known or not plainly named is refused, with what to do first",
+      "fingerprint": "d345-d345d5d30ce0a48e"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 22,
-      "name": "setup: no pin, no origin on GitHub or no default branch it can take is refused with what to run, and nothing is written",
-      "fingerprint": "d5c3-09dd5858eed0a05b"
+      "lines": 13,
+      "name": "default_branch: A default branch not known or not plainly named is refused, with what to do first",
+      "fingerprint": "fd04-bae8d5bd75d5b076"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 10,
+      "name": "on_github: No origin on github.com is refused, with what to do first",
+      "fingerprint": "bb40-5be9d58936aa3c14"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 6,
+      "name": "setup, no pin: No pin is refused, with what to do first",
+      "fingerprint": "2e76-3fe59c1a162e3f43"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 15,
+      "name": "setup, refusals before the write: Nothing is written then",
+      "fingerprint": "2e76-51ca45d527c68a7b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 6,
-      "name": "test_a_repository_that_pins_no_release_is_refused: no pin, no origin on GitHub or no default branch it can take is refused with what to run, and nothing is written",
+      "name": "test_a_repository_that_pins_no_release_is_refused: No pin is refused, with what to do first; test_a_repository_that_pins_no_release_is_refused: Nothing is written then",
       "fingerprint": "0b49-207665f4461fa10d"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "lines": 6,
-      "name": "test_a_repository_whose_place_on_github_is_not_known_is_refused: no pin, no origin on GitHub or no default branch it can take is refused with what to run, and nothing is written",
-      "fingerprint": "feb5-da0d9c5c88c6bc6c"
+      "lines": 17,
+      "name": "test_a_repository_whose_place_on_github_is_not_known_is_refused: A default branch not known or not plainly named is refused, with what to do first; test_a_repository_whose_place_on_github_is_not_known_is_refused: No origin on github.com is refused, with what to do first; test_a_repository_whose_place_on_github_is_not_known_is_refused: Nothing is written then",
+      "fingerprint": "af34-65e0604bce1cebc0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 13,
+      "name": "test_an_address_with_github_com_in_its_path_alone_is_refused: No origin on github.com is refused, with what to do first",
+      "fingerprint": "af34-6e123afa0bbce648"
     }
   ],
   "references": {}

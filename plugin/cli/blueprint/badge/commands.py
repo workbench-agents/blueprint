@@ -21,7 +21,8 @@ TEMPLATE = Path(__file__).with_name("workflow.yml")
 # The start of the template's first line. Without it, the file is the repository's own.
 MARK = "# Blueprint wrote this file"
 PLAIN_BRANCH = re.compile(r"[\w./-]+", re.ASCII)
-ON_GITHUB = re.compile(r"(?:^|[/@])github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?/?$")
+# From the start of the address: another host, or a folder of this machine, can have github.com in its path.
+ON_GITHUB = re.compile(r"(?:[\w+]+://)?(?:[^/@]+@)?github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?/?$")
 
 
 def units(found: Report) -> dict[str, object]:
@@ -58,7 +59,7 @@ def show(args: list[str]) -> dict[str, object]:
 
 def on_github(root: Path) -> str:
     url = repo.git(root, "remote", "get-url", "origin", allowed=(0, 2)).decode().strip()
-    found = ON_GITHUB.search(url)
+    found = ON_GITHUB.match(url)
     if found is None:
         raise RefusalError(
             ErrorCode.NOT_ALLOWED_NOW,
@@ -71,8 +72,9 @@ def on_github(root: Path) -> str:
 
 
 def default_branch(root: Path) -> str:
-    answer = repo.git(root, "symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD", allowed=(0, 1))
-    head = answer.decode().strip().removeprefix("origin/")
+    # Not --short: that keeps remotes/ in front when a local branch or a tag is named origin/<the branch> too.
+    answer = repo.git(root, "symbolic-ref", "--quiet", "refs/remotes/origin/HEAD", allowed=(0, 1))
+    head = answer.decode().strip().removeprefix("refs/remotes/origin/")
     if not head:
         raise RefusalError(
             ErrorCode.NOT_ALLOWED_NOW,

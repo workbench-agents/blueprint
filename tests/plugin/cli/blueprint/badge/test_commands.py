@@ -5,8 +5,8 @@ from xml.etree import ElementTree as ET
 import pytest
 
 from blueprint.badge.drawing import Colour, Part, badge
-from tests.plugin.cli.blueprint.links.support import edit, git, linked_repo
-from tests.plugin.cli.blueprint.support import links_file, refused_as_damaged, write_links
+from tests.plugin.cli.blueprint.links.support import LINK, edit, git, linked_repo
+from tests.plugin.cli.blueprint.support import AUTH, UNIT, edit_record, links_file, refused_as_damaged, write_links
 
 PIN = '[blueprint]\nversion = "0.1.0"\n\n'
 WORKFLOW = ".github/workflows/blueprint-badges.yml"
@@ -95,6 +95,30 @@ def test_a_coverage_table_that_cannot_be_used_is_refused(linked, cli):
     assert (code, reply["error"]) == (1, "environment")
 
 
+def test_a_coverage_table_with_nothing_in_it_is_refused_too(linked, cli):
+    (linked / ".workbench.toml").write_text(f"{PIN}[blueprint.coverage]\n")
+    code, reply = cli("badge", "show")
+    assert (code, reply["error"]) == (1, "environment")
+
+
+def test_the_spec_badge_is_blue_when_all_is_covered_and_when_a_unit_is_stale(linked, cli):
+    (linked / ".workbench.toml").write_text(f'{PIN}[blueprint.coverage]\ncode = ["src"]\n')
+    whole = LINK | {"anchors": [{"file": "src/login.py", "start": 1, "end": 9, "name": "login"}]}
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=whole)[0] == 0
+    assert drawn(show(cli)["spec"])[1][-1] == ("100% code", BLUE)
+    edit(linked, "src/login.py", "return check(user)", "return user")
+    reply = show(cli)
+    assert reply["units"]["stale"] == 1
+    assert drawn(reply["spec"])[1][-1][1] == BLUE
+
+
+def test_showing_the_badges_writes_nothing(linked, cli):
+    (linked / ".workbench.toml").write_text(f'{PIN}[blueprint.coverage]\ncode = ["src"]\n')
+    before = git(linked, "status", "--short", "--untracked-files=all")
+    show(cli)
+    assert git(linked, "status", "--short", "--untracked-files=all") == before
+
+
 def test_the_parts_of_a_badge_lie_side_by_side_and_fill_it(linked, cli):
     root = ET.fromstring(show(cli)["units"]["svg"])
     boxes = [(int(box.attrib["x"]), int(box.attrib["width"])) for box in root.iter(f"{SVG}rect") if "x" in box.attrib]
@@ -120,6 +144,16 @@ def test_a_badge_needs_nothing_outside_its_file(linked, cli):
     assert svg.count("//") == 1  # the name of the format, which no viewer fetches
     assert svg.count("url(") == svg.count("url(#")
     assert not [element.tag for element in ET.fromstring(svg).iter() if "href" in " ".join(element.attrib)]
+
+
+def test_the_units_of_every_record_are_counted_each_one(linked, cli):
+    edit_record(linked, types=["system", "code"])
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    for number, title in (("D001", "Pay by card"), ("D002", "Pay by bank"), ("D003", "Pay later")):
+        cli("unit", "create", "billing", "--kind", "D", stdin=UNIT | {"title": title})
+        if number != "D003":
+            assert cli("unit", "link", "billing", "--unit", number, stdin=LINK)[0] == 0
+    assert counts(show(cli)["units"]) == {"planned": 1, "implemented": 3, "verified": 0, "stale": 0}
 
 
 def test_a_unit_of_a_system_counts_once_it_is_linked(repo, cli):
@@ -176,6 +210,13 @@ def test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_l
     ]
 
 
+@pytest.mark.parametrize("ref", ["refs/heads/origin/trunk", "refs/tags/origin/trunk"])
+def test_a_branch_or_tag_named_like_the_default_branch_of_origin_does_not_change_its_name(hosted, cli, ref):
+    git(hosted, "update-ref", ref, "HEAD")
+    setup(cli)
+    assert "branches: ['trunk']" in (hosted / WORKFLOW).read_text()
+
+
 def test_the_spec_line_is_given_once_the_repository_names_its_code(hosted, cli):
     with (hosted / ".workbench.toml").open("a") as settings:
         settings.write('\n[blueprint.coverage]\ncode = ["src"]\n')
@@ -201,6 +242,16 @@ def test_a_workflow_without_the_mark_is_the_repositorys_own_and_kept(hosted, cli
     assert path.read_bytes() == b"name: \xe9\n"
 
 
+def test_a_workflow_that_names_the_mark_further_down_is_kept_too(hosted, cli):
+    setup(cli)
+    path = hosted / WORKFLOW
+    text = f"# Our own copy\n{path.read_text()}"
+    path.write_text(text)
+    reply = setup(cli)
+    assert (reply["written"], reply["own"]) == (False, True)
+    assert path.read_text() == text
+
+
 @pytest.mark.parametrize(
     "url",
     ["https://github.com/acme/billing", "https://github.com/acme/billing.git", "ssh://git@github.com/acme/billing"],
@@ -208,6 +259,29 @@ def test_a_workflow_without_the_mark_is_the_repositorys_own_and_kept(hosted, cli
 def test_any_address_of_a_repository_on_github_is_read(hosted, cli, url):
     git(hosted, "remote", "set-url", "origin", url)
     assert setup(cli)["readme"] == [UNITS_LINE]
+
+
+def test_a_name_with_dots_dashes_and_slashes_is_read_whole(hosted, cli):
+    git(hosted, "remote", "set-url", "origin", "github.com:acme-co/bill.ing/")
+    git(hosted, "update-ref", "refs/remotes/origin/release/1.0-x", "HEAD")
+    git(hosted, "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/release/1.0-x")
+    assert setup(cli)["readme"] == [UNITS_LINE.replace("acme/billing", "acme-co/bill.ing")]
+    assert "branches: ['release/1.0-x']" in (hosted / WORKFLOW).read_text()
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://gitlab.com/github.com/acme/billing",
+        "git@gitlab.com:mirrors/github.com/acme/billing.git",
+        "/home/me/ghq/github.com/acme/billing",
+    ],
+)
+def test_an_address_with_github_com_in_its_path_alone_is_refused(hosted, cli, url):
+    git(hosted, "remote", "set-url", "origin", url)
+    code, reply = cli("badge", "setup")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert not (hosted / WORKFLOW).exists()
 
 
 @pytest.mark.parametrize(

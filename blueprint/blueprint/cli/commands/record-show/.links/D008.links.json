@@ -1,32 +1,68 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "68b2960e6d33055d",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 3,
+      "name": "cover: loose: then the units with no topic",
+      "fingerprint": "a879-2190c1b9cfd9a12c"
+    },
+    {
       "file": "plugin/cli/blueprint/record/text.py",
-      "lines": 23,
-      "name": "gaps, outline_blocks",
-      "fingerprint": "2a06-77599cacde686345"
+      "lines": 10,
+      "name": "gaps: after the heading come Missing: and Not applicable:",
+      "fingerprint": "2a06-46150903ec381f3f"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 3,
-      "name": "outline_text",
+      "name": "joined: after the heading come Missing: and Not applicable:",
+      "fingerprint": "2a40-2660b215b954ea10"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 11,
+      "name": "outline_blocks: then a block per place that holds units, headed Topic: or Section:; outline_blocks: then the units with no topic; outline_blocks: last the misplaced units with their children",
+      "fingerprint": "5417-4e881743ff755e71"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 3,
+      "name": "outline_text: after the heading come Missing: and Not applicable:",
       "fingerprint": "915a-dfb5226efe7cf120"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 10,
+      "name": "test_every_misplaced_unit_is_returned_and_listed: last the misplaced units with their children",
+      "fingerprint": "829a-7c9190af5606a6ff"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 8,
-      "name": "test_misplaced_units_follow_those_with_no_topic",
+      "name": "test_a_misplaced_units_children_are_shown_with_it: last the misplaced units with their children",
+      "fingerprint": "5972-8e031b1c2912d66c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 8,
+      "name": "test_misplaced_units_follow_those_with_no_topic: last the misplaced units with their children",
       "fingerprint": "9d3b-2912425624a2cc7e"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 45,
-      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last",
+      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: after the heading come Missing: and Not applicable:; test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: then a block per place that holds units, headed Topic: or Section:; test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: then the units with no topic",
       "fingerprint": "99c7-f2be2cbcd3b3c37a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 48,
+      "name": "test_units_are_a_tree_ordered_by_kind_then_number: then the units with no topic",
+      "fingerprint": "653f-0006b40047fcc08f"
     }
   ],
   "references": {}
