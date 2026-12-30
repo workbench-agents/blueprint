@@ -17,6 +17,18 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 15,
+      "name": "test_a_record_is_created_under_the_lock_of_the_repository: the place and the new short name are checked under the repository lock",
+      "fingerprint": "da11-a0e9b601d0ef6e81"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 13,
+      "name": "test_the_place_and_the_name_of_a_new_record_are_checked_under_the_lock_of_the_repository: the place and the new short name are checked under the repository lock",
+      "fingerprint": "41c3-2d6af3dc097dfcbf"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 8,
       "name": "test_under_has_to_name_a_system: record create refuses --under naming a record that is not a system, as invalid_input",

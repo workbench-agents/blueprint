@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/batch.py",
-      "lines": 8,
-      "name": "first the records that cannot be used are told at once; then all the units at fault are told at once",
-      "fingerprint": "3680-071016680a7efa9f"
+      "lines": 10,
+      "name": "together: first the records that cannot be used are told at once; together: then all the units at fault are told at once",
+      "fingerprint": "3680-a79c7c030fd8add2"
     },
     {
       "file": "plugin/cli/blueprint/links/batch.py",
@@ -73,7 +73,7 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 9,
-      "name": "test_every_faulty_judgement_is_told_at_once_and_nothing_is_written: when a unit cannot be linked as sent, nothing is written; test_every_faulty_judgement_is_told_at_once_and_nothing_is_written: then all the units at fault are told at once",
+      "name": "test_every_faulty_judgement_is_told_at_once_and_nothing_is_written: then all the units at fault are told at once; test_every_faulty_judgement_is_told_at_once_and_nothing_is_written: when a unit cannot be linked as sent, nothing is written",
       "fingerprint": "9ccc-303fba056c6318de"
     },
     {

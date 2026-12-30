@@ -7,9 +7,21 @@
       "lines": 16,
       "name": "validate: A repeated call is harmless, as it only reads",
       "fingerprint": "584c-ccf24eea0b9e4fed"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 18,
+      "name": "validate_all: A repeated call is harmless, as it only reads",
+      "fingerprint": "5a0c-62011b4ca2936755"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 5,
+      "name": "test_validating_every_record_writes_nothing: A repeated call is harmless, as it only reads",
+      "fingerprint": "a78b-f7f244f55744285a"
+    },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 6,
@@ -23,11 +35,5 @@
       "fingerprint": "157a-68f45148895db165"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "A repeated `record validate` without a name is harmless",
-      "note": "Holds: validate_all only reads. No test compares the files before and after a call without a name, or two such calls: a write in validate_all, such as a counter put right or a dot-file left behind, leaves every test green. P1 calls it with a name only; P2 sees a lock, not a write. Giving P1 the two argv of P2, and comparing all of blueprint/, would prove it."
-    }
-  ]
+  "references": {}
 }
