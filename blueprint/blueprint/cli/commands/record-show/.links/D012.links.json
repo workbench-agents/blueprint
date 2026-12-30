@@ -139,5 +139,11 @@
   ],
   "references": {
     "blueprint:D023": "9924630a66d32848"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "`--unit` leaves `unit_states` out",
+      "note": "P7 asserts only that `state` is not in `record`. Giving `unit_states` in the `if flat` branch fails no test, linked or not. P7 asserting that neither is in `record` would close it."
+    }
+  ]
 }

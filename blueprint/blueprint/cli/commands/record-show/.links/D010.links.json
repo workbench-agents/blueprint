@@ -10,5 +10,11 @@
     }
   ],
   "proofs": [],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "in a pull request description the text goes inside a code fence",
+      "note": "The guide tells the agent so; no test looks for the sentence. Dropping it leaves every test green, as is usual for a line an agent follows."
+    }
+  ]
 }

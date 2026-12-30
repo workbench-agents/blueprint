@@ -83,5 +83,19 @@
       "fingerprint": "793a-f77268eed1cd11fd"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "units of a section holds only the units placed in it, not those of its topic",
+      "note": "coverage.py:43 adding the topic's own units to each section stays green: no test of the JSON places a unit directly in a topic that has sections. One in interface, with failure asserted empty, would close it."
+    },
+    {
+      "claim": "units of a topic holds only the units placed directly there, not those of its sections",
+      "note": "coverage.py:26 or 37 giving a topic the units of its sections as well stays green: P2 places D002 in interface / failure and never looks at places(reply)[\"interface\"]. Asserting it is [] in P2 would close it."
+    },
+    {
+      "claim": "units of one kind are by number",
+      "note": "unit/model.py:33: without int() the numbers are compared as text and D1000 comes before D999. No test orders units on both sides of 999."
+    }
+  ]
 }

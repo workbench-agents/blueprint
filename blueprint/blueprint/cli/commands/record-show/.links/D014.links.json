@@ -110,5 +110,11 @@
   "references": {
     "links:D020": "d415cb177a2e815b",
     "links:D042": "4a52de04ee58c07a"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "a linked unit's `state` is the one it has: implemented or verified",
+      "note": "No test, linked or not, reads a verified unit with --links: `\"state\": \"implemented\"` as a constant in shown() (links/code.py) stays green. P1 with a unit whose links file says verified would close it."
+    }
+  ]
 }
