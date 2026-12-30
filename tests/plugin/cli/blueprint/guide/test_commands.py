@@ -34,6 +34,10 @@ def test_a_guide_is_shown_and_every_command_it_names_exists(text, name):
     assert commands_named(text(name)) <= set(COMMANDS)
 
 
+def test_the_reply_holds_the_text_and_nothing_else_of_its_own(cli):
+    assert set(cli("guide", "show", "records")[1]) == {"status", "text", "next"}
+
+
 @pytest.mark.parametrize("argv", [["init"], ["../records"], []])
 def test_a_name_that_is_no_guide_is_refused(cli, argv):
     code, reply = cli("guide", "show", *argv)

@@ -140,6 +140,32 @@ def test_a_folder_it_cannot_enter_is_not_guessed_at(hook, repo, tmp_path, comman
     assert not (tmp_path / "ran").exists()
 
 
+@pytest.mark.parametrize(
+    "command",
+    [
+        "cd ../other && git -C . push",
+        "git -C ../other -C blueprint push",
+        "cd ../other || exit 1; git push",
+        "cd ../other 2>/dev/null && git push",
+        'cd "$THERE" && git -C {other} push',
+    ],
+)
+def test_the_leading_cd_and_each_git_c_are_followed_in_turn(hook, repo, tmp_path, command):
+    other = repository(tmp_path / "other")
+    assert f"stale units in {other}: " in (note(hook, repo, command.format(other=other)) or "")
+
+
+def test_after_a_failed_command_the_note_answers_that_event(hook, repo):
+    event = {"tool_name": "Bash", "tool_input": {"command": "git commit -m x && false"}}
+    result = subprocess.run(
+        [hook, "PostToolUseFailure"], check=True, cwd=repo, env={"PATH": SYSTEM_PATH}, input=json.dumps(event),
+        capture_output=True, text=True, timeout=30,
+    )  # fmt: skip
+    output = json.loads(result.stdout)["hookSpecificOutput"]
+    assert output["hookEventName"] == "PostToolUseFailure"
+    assert "auth:D001. " in output["additionalContext"]
+
+
 def test_a_cd_claude_code_has_already_followed_is_not_followed_again(hook, repo):
     told = note(hook, repo / "blueprint", "cd blueprint && git push")
     assert told is not None

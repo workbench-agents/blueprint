@@ -11,26 +11,50 @@
     {
       "file": "plugin/skills/badges/SKILL.md",
       "lines": 3,
-      "name": "badges: The four files hold their description and one step: run blueprint guide show and do what its text says; badges: When the release does not know the command or the text, the skill tells the user to move to a newer one",
+      "name": "badges: Beside it they hold one step: run blueprint guide show and do what its text says; badges: When the release does not know the command or the text, the skill tells the user to move to a newer one",
       "fingerprint": "617b-83ce5f828a0abc02"
+    },
+    {
+      "file": "plugin/skills/badges/SKILL.md",
+      "lines": 1,
+      "name": "badges: its description: The files of the skills hold their description",
+      "fingerprint": "f06b-f06bf68ea76a206d"
     },
     {
       "file": "plugin/skills/records/SKILL.md",
       "lines": 3,
-      "name": "records: The four files hold their description and one step: run blueprint guide show and do what its text says; records: When the release does not know the command or the text, the skill tells the user to move to a newer one",
+      "name": "records: Beside it they hold one step: run blueprint guide show and do what its text says; records: When the release does not know the command or the text, the skill tells the user to move to a newer one",
       "fingerprint": "1278-c63391a15791a854"
+    },
+    {
+      "file": "plugin/skills/records/SKILL.md",
+      "lines": 1,
+      "name": "records: its description: The files of the skills hold their description",
+      "fingerprint": "fc4f-fc4f647c514e84f7"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
       "lines": 3,
-      "name": "sync: The four files hold their description and one step: run blueprint guide show and do what its text says; sync: When the release does not know the command or the text, the skill tells the user to move to a newer one",
+      "name": "sync: Beside it they hold one step: run blueprint guide show and do what its text says; sync: When the release does not know the command or the text, the skill tells the user to move to a newer one",
       "fingerprint": "84fe-b81d5d1c7418070b"
+    },
+    {
+      "file": "plugin/skills/sync/SKILL.md",
+      "lines": 1,
+      "name": "sync: its description: The files of the skills hold their description",
+      "fingerprint": "c609-c60961eb691237a5"
     },
     {
       "file": "plugin/skills/verify/SKILL.md",
       "lines": 3,
-      "name": "verify: The four files hold their description and one step: run blueprint guide show and do what its text says; verify: When the release does not know the command or the text, the skill tells the user to move to a newer one",
+      "name": "verify: Beside it they hold one step: run blueprint guide show and do what its text says; verify: When the release does not know the command or the text, the skill tells the user to move to a newer one",
       "fingerprint": "2720-94040b47dc7662ab"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "lines": 1,
+      "name": "verify: its description: The files of the skills hold their description",
+      "fingerprint": "453f-453f69bcae805b86"
     }
   ],
   "proofs": [
@@ -43,26 +67,50 @@
     {
       "file": "tests/plugin/skills/badges/test_skill.py",
       "lines": 2,
-      "name": "test_its_text_is_the_pinned_releases: The four files hold their description and one step: run blueprint guide show and do what its text says",
+      "name": "test_its_text_is_the_pinned_releases: Beside it they hold one step: run blueprint guide show and do what its text says",
       "fingerprint": "fde9-246a39b2e8d1665b"
+    },
+    {
+      "file": "tests/plugin/skills/badges/test_skill.py",
+      "lines": 6,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: The files of the skills hold their description",
+      "fingerprint": "bd5a-ce535521229ebc7e"
     },
     {
       "file": "tests/plugin/skills/records/test_skill.py",
       "lines": 2,
-      "name": "test_its_text_is_the_pinned_releases: The four files hold their description and one step: run blueprint guide show and do what its text says",
+      "name": "test_its_text_is_the_pinned_releases: Beside it they hold one step: run blueprint guide show and do what its text says",
       "fingerprint": "fde9-246a39b2e8d1665b"
+    },
+    {
+      "file": "tests/plugin/skills/records/test_skill.py",
+      "lines": 6,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: The files of the skills hold their description",
+      "fingerprint": "bd5a-e9d9bea398542a24"
     },
     {
       "file": "tests/plugin/skills/sync/test_skill.py",
       "lines": 2,
-      "name": "test_its_text_is_the_pinned_releases: The four files hold their description and one step: run blueprint guide show and do what its text says",
+      "name": "test_its_text_is_the_pinned_releases: Beside it they hold one step: run blueprint guide show and do what its text says",
       "fingerprint": "fde9-246a39b2e8d1665b"
+    },
+    {
+      "file": "tests/plugin/skills/sync/test_skill.py",
+      "lines": 6,
+      "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: The files of the skills hold their description",
+      "fingerprint": "bd5a-6559f5a987d42d2d"
     },
     {
       "file": "tests/plugin/skills/verify/test_skill.py",
       "lines": 4,
-      "name": "test_its_text_is_the_pinned_releases: The four files hold their description and one step: run blueprint guide show and do what its text says",
+      "name": "test_its_text_is_the_pinned_releases: Beside it they hold one step: run blueprint guide show and do what its text says",
       "fingerprint": "fde9-e87d10fe5dd932d4"
+    },
+    {
+      "file": "tests/plugin/skills/verify/test_skill.py",
+      "lines": 8,
+      "name": "test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own: The files of the skills hold their description",
+      "fingerprint": "7918-c7bbb8b3fcc5ae9c"
     }
   ],
   "references": {}

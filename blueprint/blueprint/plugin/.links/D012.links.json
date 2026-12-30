@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "lines": 4,
+      "lines": 10,
       "name": "a folder it cannot enter: It is silent when it cannot enter that folder or the check gives no answer",
-      "fingerprint": "d818-a6a87fad465dab8f"
+      "fingerprint": "3ce4-bd345134ecdcee68"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
@@ -29,7 +29,7 @@
     {
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 3,
-      "name": "no answer: It is silent when it cannot enter that folder or the check gives no answer; links check run: a hook runs links check and tells Claude the stale units",
+      "name": "links check run: a hook runs links check and tells Claude the stale units; no answer: It is silent when it cannot enter that folder or the check gives no answer",
       "fingerprint": "7461-5b95f457a66999ca"
     },
     {
@@ -40,9 +40,15 @@
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "lines": 7,
+      "lines": 2,
+      "name": "the event named in the reply: After a command of the agent's, a failed one too",
+      "fingerprint": "f07b-f605eeb049934618"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "lines": 15,
       "name": "the folder found: and the folder checked: the one git -C or a leading cd names, else the session's",
-      "fingerprint": "4a25-d5db06844297e72b"
+      "fingerprint": "9c95-64fee0b966461978"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
@@ -115,8 +121,14 @@
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 22,
-      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: with git commit or git push; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: and the folder checked: the one git -C or a leading cd names, else the session's; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a hook runs links check and tells Claude the stale units; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: It blocks nothing",
+      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: with git commit or git push; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a hook runs links check and tells Claude the stale units; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: and the folder checked: the one git -C or a leading cd names, else the session's; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: It blocks nothing",
       "fingerprint": "af34-f3d1259974634af7"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 9,
+      "name": "test_after_a_failed_command_the_note_answers_that_event: After a command of the agent's, a failed one too",
+      "fingerprint": "2946-7a82c4702466d5e9"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
@@ -141,6 +153,12 @@
       "lines": 5,
       "name": "test_many_stale_units_are_named_up_to_twenty: a hook runs links check and tells Claude the stale units",
       "fingerprint": "2c13-23a8ca4552a2fe71"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 13,
+      "name": "test_the_leading_cd_and_each_git_c_are_followed_in_turn: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "fingerprint": "af34-f5db7eac6a5ff198"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",

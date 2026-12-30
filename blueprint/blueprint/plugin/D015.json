@@ -1,7 +1,7 @@
 {
   "id": "D015",
   "title": "Before Claude touches a file, it is shown the units linked to its code",
-  "statement": "Before Claude reads, edits or writes a file, a hook gives it each unit linked to that file's code, those of system records too: name, title and statement, past about 8,000 characters the title alone. The units above that are not linked to the file are left out. It blocks nothing, and is silent with no answer.",
+  "statement": "Before Claude reads, edits or writes a file, a hook gives it, once ([[D016]]), each unit linked to that file's code, those of system records too: name, title and statement, past about 8,000 characters the title alone. Units above that are not linked to it are left out. It blocks nothing, and is silent with no answer.",
   "why": "An agent then edits code knowing what binds it, without loading every record. Claude Code gives a hook's text with the tool's result, so the read brings it before the edit. Only linked units, to start simple: the user's decision, #404. The rest was delegated (U4).",
   "topic": "interface"
 }
