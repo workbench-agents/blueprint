@@ -5,45 +5,45 @@
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 7,
-      "name": "once: a unit judged twice is refused",
+      "name": "a unit judged twice is refused",
       "fingerprint": "a21a-0d033e3252d93cea"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 3,
-      "name": "fits_its_mark: places for a claim that does not hold are refused",
-      "fingerprint": "d020-12b977043ae761a0"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 3,
-      "name": "fits_its_verdict: a meant difference with no new wording is refused",
+      "name": "a meant difference with no new wording is refused",
       "fingerprint": "8180-8d3e18bd8b79cd51"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 3,
-      "name": "fits_its_verdict: a unit in step with no anchor is refused",
+      "name": "a unit in step with no anchor is refused",
       "fingerprint": "77f4-533e16296f0d572b"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 3,
-      "name": "fits_its_verdict: new wording with no difference is refused",
+      "name": "new wording with no difference is refused",
       "fingerprint": "d5ea-0af66b30afa169aa"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 3,
+      "name": "places for a claim that does not hold are refused",
+      "fingerprint": "d020-12b977043ae761a0"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 4,
-      "name": "a unit judged twice is refused",
+      "name": "test_a_unit_judged_twice_is_refused: a unit judged twice is refused",
       "fingerprint": "25cc-332e9cea42d36f75"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 20,
-      "name": "a meant difference with no new wording is refused; new wording with no difference is refused; a unit in step with no anchor is refused; places for a claim that does not hold are refused",
+      "name": "test_a_judgement_that_does_not_fit_itself_is_refused: a meant difference with no new wording is refused; test_a_judgement_that_does_not_fit_itself_is_refused: new wording with no difference is refused; test_a_judgement_that_does_not_fit_itself_is_refused: a unit in step with no anchor is refused; test_a_judgement_that_does_not_fit_itself_is_refused: places for a claim that does not hold are refused",
       "fingerprint": "af34-2d0115b5cabbeeb7"
     }
   ],

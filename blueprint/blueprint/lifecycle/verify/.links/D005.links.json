@@ -21,6 +21,18 @@
       "fingerprint": "115f-115f34ec96dc4842"
     },
     {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 10,
+      "name": "it sees the units, their code and their tests",
+      "fingerprint": "10cb-7921a3d4c322c9c1"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/seen.py",
+      "lines": 9,
+      "name": "and nothing of the session that linked them",
+      "fingerprint": "76c7-328ead42a1942636"
+    },
+    {
       "file": "plugin/skills/verify/SKILL.md",
       "lines": 1,
       "name": "the skill runs in a forked context; and nothing of the session that linked them",
@@ -35,9 +47,15 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: it sees the units, their code and their tests; test_show_gives_each_unit_with_the_text_of_its_places_and_not_what_they_were_linked_for: and nothing of the session that linked them",
+      "fingerprint": "e402-1cd55430339a0af6"
+    },
+    {
       "file": "tests/plugin/skills/verify/test_skill.py",
       "lines": 8,
-      "name": "the skill runs in a forked context",
+      "name": "test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own: the skill runs in a forked context; test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own: and nothing of the session that linked them; test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own: what it finds comes back to the session that started it",
       "fingerprint": "7918-c7bbb8b3fcc5ae9c"
     }
   ],

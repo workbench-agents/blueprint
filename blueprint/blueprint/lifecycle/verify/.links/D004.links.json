@@ -37,8 +37,14 @@
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
       "lines": 12,
-      "name": "the words and what each means come from verify schema",
+      "name": "test_a_guide_repeats_no_list_the_cli_holds: the words and what each means come from verify schema",
       "fingerprint": "af34-91fea67e91f7781b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "lines": 7,
+      "name": "test_the_guides_to_sync_and_verify_name_the_commands_they_run_on: the words and what each means come from verify schema; test_the_guides_to_sync_and_verify_name_the_commands_they_run_on: what follows comes from the reply of verify judge",
+      "fingerprint": "fef8-c357042f3859945f"
     }
   ],
   "references": {
