@@ -28,9 +28,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 23,
+      "lines": 22,
       "name": "links_issues",
-      "fingerprint": "0323-9cda7512fb7c2b6c"
+      "fingerprint": "815e-f24392faaf656ebd"
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",

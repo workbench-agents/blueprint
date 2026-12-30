@@ -10,21 +10,21 @@
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 8,
+      "lines": 7,
       "name": "spread_of: records: each record's state, its units' states and how many are stale",
-      "fingerprint": "d307-636813ab91963662"
+      "fingerprint": "d307-c5030c5b3c700027"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 2,
       "name": "planned: every planned unit",
-      "fingerprint": "cc9c-013caea009297b49"
+      "fingerprint": "03e2-39ea6ed2b2dfb202"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
-      "lines": 8,
+      "lines": 5,
       "name": "report: a damaged file fails it",
-      "fingerprint": "52ca-fcd87b91133dcd9c"
+      "fingerprint": "03e2-e25cc05fe890f288"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
@@ -34,15 +34,15 @@
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "lines": 5,
+      "lines": 4,
       "name": "Its units' states",
-      "fingerprint": "6f09-3c154214f32536bd"
+      "fingerprint": "d7e7-6a9c9f2b5fb590d8"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
       "lines": 12,
       "name": "each record's state, its units' states and how many are stale",
-      "fingerprint": "6dc7-f6ba718cec18e0d5"
+      "fingerprint": "7c54-4102fb182995e735"
     }
   ],
   "proofs": [

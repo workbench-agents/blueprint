@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/linking.py",
-      "lines": 6,
+      "lines": 5,
       "name": "linked anew, a unit waits again",
-      "fingerprint": "f176-4be210d656439670"
+      "fingerprint": "db3f-38c1fd4bd9d6725a"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "lines": 11,
+      "lines": 10,
       "name": "a unit named, without what was found before",
-      "fingerprint": "5f2a-a1f54d22f2f49eab"
+      "fingerprint": "10cb-7921a3d4c322c9c1"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",

@@ -3,7 +3,8 @@ from pathlib import Path
 from blueprint.links import store as links
 from blueprint.links.model import LINKS_FOLDER
 from blueprint.record import store as records
-from blueprint.record.faults import damaged_units, refuse_damaged
+from blueprint.record.faults import refuse_damaged
+from blueprint.record.loaded import Loaded, Records
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.reply import ErrorCode, RefusalError
@@ -34,10 +35,9 @@ def files_of(folder: Path, numbers: list[str]) -> list[Path]:
     return found
 
 
-def delete(root: Path, folder: Path, numbers: list[str]) -> None:
+def delete(record: Loaded, numbers: list[str]) -> None:
     # The caller holds the record's lock.
-    short_name = folder.name
-    units = store.read_units(folder, store.unit_numbers(folder))
+    root, folder, short_name, units = record.root, record.folder, record.short_name, record.units
     missing = [number for number in numbers if number not in units.numbers]
     if missing:
         raise RefusalError(
@@ -48,7 +48,7 @@ def delete(root: Path, folder: Path, numbers: list[str]) -> None:
     removed = frozenset(numbers)
     # A damaged unit left behind may belong to one of them; one that goes is not needed.
     left = Units(units.sound, {number: unit for number, unit in units.faulty.items() if number not in removed})
-    refuse_damaged(root, {short_name: damaged_units(folder, left)})
+    refuse_damaged(root, {short_name: record.damaged_units(left)})
     belonging = owners(units, removed)
     files = files_of(folder, numbers)
     others = [found for named in tree.records(root).values() for found in named]
@@ -86,7 +86,7 @@ def remove(args: list[str]) -> dict[str, object]:
         raise RefusalError(ErrorCode.INVALID_INPUT, "No unit was given.", f"Run it as: {REMOVE.text}")
     store.check_numbers(numbers)
     root = repo.repo_root()
-    folder = tree.find(root, short_name)
-    with repo.locked(folder):
-        delete(root, folder, numbers)
-    return {"removed": numbers, "folder": str(folder)}
+    found = Records(root).find(short_name)
+    with repo.locked(found.folder):
+        delete(found, numbers)
+    return {"removed": numbers, "folder": str(found.folder)}

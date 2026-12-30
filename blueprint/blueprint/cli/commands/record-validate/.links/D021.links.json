@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
       "name": "validate: structure issues last",
-      "fingerprint": "8692-869271d178cb27d9"
+      "fingerprint": "1387-1387731cbdd6074f"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",

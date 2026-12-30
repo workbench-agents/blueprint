@@ -1,9 +1,8 @@
 from blueprint.record import store as records
-from blueprint.record.faults import sound_outline
+from blueprint.record.loaded import Records
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.stdin import read_model
-from blueprint.tree import store as tree
 from blueprint.unit import store
 from blueprint.unit.model import Kind, NewUnit, UnitFile
 from blueprint.unit.schema import SCHEMA
@@ -24,13 +23,13 @@ def revise(args: list[str]) -> dict[str, object]:
     number = chosen_unit(parsed.singles.get("unit"), REVISE)
     new = read_model(NewUnit, SCHEMA.text, "The unit was not revised.")
     root = repo.repo_root()
-    folder = tree.find(root, short_name)
+    found = Records(root).find(short_name)
+    folder = found.folder
     with repo.locked(folder):
-        record = records.load(folder)
-        units = store.read_units(folder, store.unit_numbers(folder))
-        store.check_present(folder, units, number)
+        record, units = found.record, found.units
+        store.check_present(folder, found.numbers, number)
         # Other damaged units do not stop it: after a limit is lowered several are repaired, one by one.
-        outline = sound_outline(root, folder, record.types, {})
+        outline = found.sound_outline({})
         check_of(folder, units.numbers, new, number)
         check_links(root, folder, units.numbers, new, number)
         check_place(folder, record, outline, new, number)

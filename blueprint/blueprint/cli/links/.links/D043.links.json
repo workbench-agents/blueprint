@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 30,
       "name": "links check returns the impact of each stale unit, high or low",
-      "fingerprint": "b748-e86c7d0dc2f5368a"
+      "fingerprint": "b748-d4427dddc49f4706"
     },
     {
       "file": "plugin/cli/blueprint/links/impact.py",
@@ -48,7 +48,7 @@
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 2,
       "name": "why high: cited or owns",
-      "fingerprint": "ff82-c007e18dd9191057"
+      "fingerprint": "fcb7-a6c6bae514079f1f"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",

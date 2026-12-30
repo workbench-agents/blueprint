@@ -56,12 +56,12 @@ def chosen_unit(given: str | None, usage: Usage) -> str:
     return given
 
 
-def check_present(folder: Path, units: Units, number: str) -> None:
-    if number not in units.numbers:
+def check_present(folder: Path, numbers: list[str], number: str) -> None:
+    if number not in numbers:
         raise RefusalError(
             ErrorCode.NOT_FOUND,
             f"The record in {folder} has no unit {number}.",
-            f"Its units: {', '.join(units.numbers) or 'none yet'}. "
+            f"Its units: {', '.join(numbers) or 'none yet'}. "
             f"`blueprint unit create {folder.name} --kind <letter>` adds a new one.",
         )
 
@@ -71,14 +71,6 @@ def read_unit(path: Path) -> UnitFile | Faulty:
     if isinstance(unit, UnitFile) and unit.id != path.stem:
         return Faulty(f"id: {unit.id} is not {path.stem}, the unit its file name says", unit.stored())
     return unit
-
-
-def read_units(folder: Path, numbers: list[str]) -> Units:
-    found = {number: read_unit(unit_file(folder, number)) for number in numbers}
-    return Units(
-        {number: unit for number, unit in found.items() if isinstance(unit, UnitFile)},
-        {number: unit for number, unit in found.items() if isinstance(unit, Faulty)},
-    )
 
 
 def write_unit(folder: Path, unit: UnitFile) -> None:

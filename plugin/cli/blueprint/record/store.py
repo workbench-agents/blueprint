@@ -9,7 +9,6 @@ from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError, field_errors
 from blueprint.tree.store import RECORD_FILE
 from blueprint.unit.model import Kind
-from blueprint.unit.store import unit_numbers
 
 
 def check_short_name(short_name: str) -> None:
@@ -78,18 +77,6 @@ def read_record(folder: Path) -> RecordFile | Fault:
             f"{path} names the record {record.short_name!r}, but its folder is {folder.name!r}.",
             f"Tell the user that short_name in {path} has to be {folder.name!r}, the folder's name.",
         )
-    return record
-
-
-def load(folder: Path) -> RecordFile:
-    # The folder is one the tree found. Listed before the record file is read: a unit's counter is saved before
-    # its file is written, so a unit created meanwhile can never be seen with the counter from before it.
-    present = unit_numbers(folder)
-    record = read_record(folder)
-    if isinstance(record, Fault):
-        raise record.refusal()
-    for fault in counter_faults(record, present, folder / RECORD_FILE):
-        raise fault.refusal()
     return record
 
 

@@ -6,13 +6,13 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 9,
       "name": "show: --links",
-      "fingerprint": "35e0-e496e123d9965481"
+      "fingerprint": "35e0-957f18cbabda5302"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 7,
+      "lines": 11,
       "name": "show: --unit",
-      "fingerprint": "97ee-2a67cd808eb00125"
+      "fingerprint": "fa44-a81897aeb8ca815b"
     }
   ],
   "proofs": [

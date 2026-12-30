@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 1,
       "name": "brief: and those of the units it cites",
-      "fingerprint": "5741-57410a68bc484bfe"
+      "fingerprint": "7d24-7d24f51bda409bf3"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
@@ -18,19 +18,13 @@
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 1,
       "name": "brief: verify show gives the unit's title and statement",
-      "fingerprint": "b129-b129494129dd44f0"
+      "fingerprint": "449e-449ec111f9c99a00"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "lines": 2,
-      "name": "split: and those of the units it cites",
-      "fingerprint": "286d-6fc57d6770771091"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "lines": 4,
+      "lines": 5,
       "name": "wording: verify show gives the unit's title and statement; wording: leaves out the unit's why",
-      "fingerprint": "dd3a-c222bba33a751722"
+      "fingerprint": "85fb-e452b255b659ac3b"
     },
     {
       "file": "plugin/cli/blueprint/verify/seen.py",

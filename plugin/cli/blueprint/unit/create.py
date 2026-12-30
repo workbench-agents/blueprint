@@ -1,10 +1,9 @@
 from blueprint.record import store as records
-from blueprint.record.faults import damaged_units, sound_outline
+from blueprint.record.loaded import Records
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.stdin import read_model
-from blueprint.tree import store as tree
 from blueprint.unit import store
 from blueprint.unit.model import Kind, NewUnit, UnitFile
 from blueprint.unit.schema import SCHEMA
@@ -42,12 +41,12 @@ def create(args: list[str]) -> dict[str, object]:
     kind = chosen_kind(parsed.singles.get("kind"))
     new = read_model(NewUnit, SCHEMA.text, "The unit was not created.")
     root = repo.repo_root()
-    folder = tree.find(root, short_name)
+    found = Records(root).find(short_name)
+    folder = found.folder
     # One lock over the checks and the writes: two calls cannot both pass the title check or take one number.
     with repo.locked(folder):
-        record = records.load(folder)
-        units = store.read_units(folder, store.unit_numbers(folder))
-        outline = sound_outline(root, folder, record.types, {short_name: damaged_units(folder, units)})
+        record, units = found.record, found.units
+        outline = found.sound_outline({short_name: found.damaged_units(units)})
         same = repeated(units, new, kind)
         if same is not None:
             return reply(folder, same)

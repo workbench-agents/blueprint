@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
-      "lines": 41,
+      "lines": 40,
       "name": "delete",
-      "fingerprint": "5774-f7debe5888a9f9dc"
+      "fingerprint": "6778-c378e705ef07663f"
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 13,
       "name": "remove: the record's lock",
-      "fingerprint": "ddbd-ea97aa635182c0fc"
+      "fingerprint": "ddbd-7bdd5232197ecff7"
     }
   ],
   "proofs": [

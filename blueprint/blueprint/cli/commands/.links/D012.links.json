@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 2,
       "name": "show: record and folder: A reply that returns a record names its folder by full path",
-      "fingerprint": "9836-073136f194bd98c3"
+      "fingerprint": "adc5-edef6e8acdbeea7f"
     },
     {
       "file": "plugin/cli/blueprint/record/creation.py",

@@ -12,7 +12,7 @@
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 30,
       "name": "its baseline and files not committed",
-      "fingerprint": "b748-e86c7d0dc2f5368a"
+      "fingerprint": "b748-d4427dddc49f4706"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",

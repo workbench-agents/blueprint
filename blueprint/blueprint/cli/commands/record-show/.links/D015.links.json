@@ -6,31 +6,31 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 8,
       "name": "its record, and a system above it",
-      "fingerprint": "c419-72e5cf85faacf41a"
+      "fingerprint": "96a2-a7453740ad324dce"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 4,
       "name": "with --unit only --links of its own unit",
-      "fingerprint": "1569-c696b6ea5449dbe1"
+      "fingerprint": "1569-33d23cce53da7551"
     },
     {
-      "file": "plugin/cli/blueprint/record/faults.py",
-      "lines": 3,
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 2,
       "name": "damaged_links",
-      "fingerprint": "ab93-61226ad6d96c2390"
+      "fingerprint": "5c08-3534419b0b9a3ea2"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
       "lines": 12,
       "name": "state_of: the state is computed from the links files",
-      "fingerprint": "6dc7-f6ba718cec18e0d5"
+      "fingerprint": "7c54-4102fb182995e735"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "lines": 5,
+      "lines": 4,
       "name": "unit_states: the state is computed from the links files",
-      "fingerprint": "6f09-3c154214f32536bd"
+      "fingerprint": "d7e7-6a9c9f2b5fb590d8"
     }
   ],
   "proofs": [

@@ -78,9 +78,8 @@ def show(args: list[str]) -> dict[str, object]:
     with repo.file_errors_refused():
         folder = tree.find(root, parsed.positional)
         store.check_numbers(numbers)
-        units = store.read_units(folder, store.unit_numbers(folder))
         for number in numbers:
-            store.check_present(folder, units, number)
+            store.check_present(folder, store.unit_numbers(folder), number)
         found = report(root)
         named = numbers or waiting(found).get(folder.name, [])
         wrong = [why for number in named if (why := why_not(found, f"{folder.name}:{number}"))]
@@ -90,29 +89,25 @@ def show(args: list[str]) -> dict[str, object]:
                 f"{'; '.join(wrong)}.",
                 "Leave them out, or put right what is said of each first.",
             )
-        return {"units": [brief(root, found, folder, number) for number in dict.fromkeys(named)]}
+        return {"units": [brief(root, found, f"{folder.name}:{number}") for number in dict.fromkeys(named)]}
 
 
-def brief(root: Path, found: Report, folder: Path, number: str) -> dict[str, object]:
-    name = f"{folder.name}:{number}"
+def brief(root: Path, found: Report, name: str) -> dict[str, object]:
     linked = Linked(found.intact[name])
     return {
         "unit": name,
         "seen": linked.seen,
-        **wording(folder, number),
-        "cites": {cited: wording(tree.find(root, short), of) for cited, short, of in split(linked.links)},
+        **wording(found, name),
+        "cites": {cited: wording(found, cited) for cited in sorted(linked.links.references)},
         "anchors": shown(root, linked.anchors),
         "proofs": shown(root, linked.proofs),
     }
 
 
-def split(links: LinksFile) -> list[tuple[str, str, str]]:
-    return [(name, name.partition(":")[0], name.partition(":")[2]) for name in sorted(links.references)]
-
-
-def wording(folder: Path, number: str) -> dict[str, str]:
+def wording(found: Report, name: str) -> dict[str, str]:
     # The why is left out: it claims nothing (links:D041).
-    unit = store.read_units(folder, [number]).sound[number]
+    short_name, _, number = name.partition(":")
+    unit = found.records[short_name].units.sound[number]
     return {"title": unit.title, "statement": unit.statement}
 
 

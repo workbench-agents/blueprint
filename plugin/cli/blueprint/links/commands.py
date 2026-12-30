@@ -1,19 +1,18 @@
 from pathlib import Path
 
 from blueprint.links import history
-from blueprint.links import store as links
 from blueprint.links.code import located
 from blueprint.links.impact import level
 from blueprint.links.report import Report, links_path, report
 from blueprint.links.stale import PlaceState, Traced
 from blueprint.record import state as states
-from blueprint.record.faults import damaged_units, refuse_damaged
+from blueprint.record.faults import refuse_damaged
+from blueprint.record.loaded import Records
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
 from blueprint.shared.reply import ErrorCode, RefusalError
-from blueprint.tree import store as tree
-from blueprint.unit.store import read_units, unit_file, unit_numbers
+from blueprint.unit.store import unit_file
 
 CHECK = Usage("blueprint links check")
 SHOW = Usage("blueprint links show <file>", positional="file")
@@ -46,9 +45,9 @@ def stale_unit(root: Path, found: Report, name: str, dirty: set[str]) -> dict[st
     for of in [name, *kept.references]:
         short_name, _, number = of.partition(":")
         if short_name in found.records:
-            files.add(unit_file(found.records[short_name], number).relative_to(root).as_posix())
+            files.add(unit_file(found.records[short_name].folder, number).relative_to(root).as_posix())
     short_name, _, number = name.partition(":")
-    baseline = history.last_written(root, links_path(root, found.records[short_name], number))
+    baseline = history.last_written(root, links_path(root, found.records[short_name].folder, number))
     cited = [{"unit": of, "gone": gone} for of, gone in unit.cited.items()]
     return (
         {"unit": name, "state": kept.state.value}
@@ -86,11 +85,10 @@ def where_it_was(root: Path, baseline: str | None, found: Traced) -> dict[str, o
 def spread(found: Report, short_name: str) -> dict[str, object]:
     # A record's spread of states (links:D020): a system's comes from its components, as its state does, and a record
     # whose file cannot be read counts as a component.
-    folder = found.records[short_name]
-    system = states.is_system(folder)
-    counted = {short_name, *(below.name for below in tree.records_under(folder))} if system else {short_name}
+    record = found.records[short_name]
+    counted = {short_name, *(below.short_name for below in record.beneath)} if record.is_system else {short_name}
     stale = sum(name.partition(":")[0] in counted for name in found.stale)
-    return states.state_of(folder, system).fields() | {"stale": stale}
+    return states.state_of(record).fields() | {"stale": stale}
 
 
 def show(args: list[str]) -> dict[str, object]:
@@ -99,11 +97,11 @@ def show(args: list[str]) -> dict[str, object]:
     shown: list[dict[str, object]] = []
     damaged: dict[str, list[Path]] = {}
     with repo.file_errors_refused():
-        for short_name, folder in tree.by_name(root).items():
-            sound, broken = links.of_units(folder, unit_numbers(folder))
-            carried_out = [number for number, kept in sound.items() if any(file == at.file for at in kept.anchors)]
-            units = read_units(folder, carried_out)
-            damaged[short_name] = damaged_units(folder, units) + [links.links_file(folder, of) for of in broken]
+        for short_name, record in Records(root).by_name().items():
+            held = record.links
+            carried_out = [number for number, kept in held.sound.items() if any(file == at.file for at in kept.anchors)]
+            units = record.units_of(carried_out)
+            damaged[short_name] = record.damaged_units(units) + record.damaged_links(held)
             shown += [
                 {"unit": f"{short_name}:{number}", "title": unit.title, "statement": unit.statement}
                 for number, unit in units.sound.items()

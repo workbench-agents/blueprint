@@ -4,9 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/faults.py",
-      "lines": 26,
-      "name": "every other command: refuse_damaged, sound_outline, refusal",
-      "fingerprint": "e31b-0251b861f937d123"
+      "lines": 16,
+      "name": "every other command: refuse_damaged, refusal",
+      "fingerprint": "e31b-35aa65c36475bd8f"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 8,
+      "name": "sound_outline",
+      "fingerprint": "70ee-dc304d3626105e40"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",

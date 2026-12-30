@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
-      "lines": 51,
+      "lines": 50,
       "name": "files_of, delete",
-      "fingerprint": "4b72-84e5df335a359d7b"
+      "fingerprint": "4b72-1f8a8052a5dd704b"
     }
   ],
   "proofs": [

@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/batch.py",
-      "lines": 12,
+      "lines": 13,
       "name": "folders_of: when a unit cannot be linked as sent, every fault of every unit is told at once",
-      "fingerprint": "850b-b012065f3455050c"
+      "fingerprint": "850b-f79868fe56011c37"
     },
     {
       "file": "plugin/cli/blueprint/links/batch.py",
@@ -30,13 +30,13 @@
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 7,
       "name": "judge: prepared before the write: and nothing is written",
-      "fingerprint": "184e-0e86c7b2b442e5cb"
+      "fingerprint": "184e-5c357e77d4027b00"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 17,
+      "lines": 16,
       "name": "prepared: when a unit cannot be linked as sent, every fault of every unit is told at once",
-      "fingerprint": "ea93-454f8e21390d5341"
+      "fingerprint": "2d0c-3b54335014638df2"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",

@@ -16,9 +16,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 14,
+      "lines": 17,
       "name": "show: json or text",
-      "fingerprint": "82a5-3d5efebb85d6fbe1"
+      "fingerprint": "82a5-25842b419234df25"
     }
   ],
   "proofs": [

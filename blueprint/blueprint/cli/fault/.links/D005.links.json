@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 17,
       "name": "validate_all: with no name only the count",
-      "fingerprint": "5a0c-9213c64a3c7a4529"
+      "fingerprint": "5a0c-976481e4eac1b9dd"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",

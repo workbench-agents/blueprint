@@ -6,13 +6,13 @@
       "file": "plugin/cli/blueprint/outline/commands.py",
       "lines": 18,
       "name": "no comparison with a damaged outline, no place for a damaged unit",
-      "fingerprint": "06db-09c5a6df49c67335"
+      "fingerprint": "06db-bbe20064ea5a2517"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
       "lines": 8,
       "name": "the new one is checked against the types",
-      "fingerprint": "b2c5-b1201daea1daa990"
+      "fingerprint": "1075-7f1472c94bc29de6"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",

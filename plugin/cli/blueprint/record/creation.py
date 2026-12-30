@@ -1,7 +1,7 @@
 from pathlib import Path
 
+from blueprint.record.loaded import Records
 from blueprint.record.model import SCHEMA_VERSION, SYSTEM, NewRecord, RecordFile
-from blueprint.record.store import load
 from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.stdin import read_model
@@ -26,14 +26,14 @@ def top_folder(root: Path) -> Path:
 
 
 def under_folder(root: Path, under: str) -> Path:
-    folder = tree.find(root, under)
-    if SYSTEM not in load(folder).types:
+    record = Records(root).find(under)
+    if SYSTEM not in record.record.types:
         raise RefusalError(
             ErrorCode.INVALID_INPUT,
             f"The record was not created. --under: {under!r} is not a record with the type {SYSTEM}.",
             f"Only a {SYSTEM} record holds other records. Name a {SYSTEM} record with --under.",
         )
-    return folder
+    return record.folder
 
 
 def create(root: Path, new: NewRecord, under: str | None) -> tuple[RecordFile, Path]:

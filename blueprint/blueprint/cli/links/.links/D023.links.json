@@ -12,7 +12,7 @@
       "file": "plugin/cli/blueprint/unit/citations.py",
       "lines": 28,
       "name": "references maps each unit the unit cites to the wording it was checked against",
-      "fingerprint": "aab9-a7ac21159494c537"
+      "fingerprint": "c932-41b07619a8c094c0"
     }
   ],
   "proofs": [

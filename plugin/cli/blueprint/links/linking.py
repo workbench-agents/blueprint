@@ -3,27 +3,31 @@ from pathlib import Path
 from blueprint.links import code
 from blueprint.links import store as links
 from blueprint.links.model import LINKED_KINDS, LinksFile, NewLinks, UnitState
-from blueprint.record.faults import refuse_damaged
+from blueprint.record.faults import refusal
+from blueprint.record.loaded import Loaded
 from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError
+from blueprint.shared.stored import Faulty
 from blueprint.unit import citations
 from blueprint.unit.model import UnitFile
-from blueprint.unit.store import Units, check_present, read_units, unit_file, unit_numbers
+from blueprint.unit.store import check_present, unit_file
 
 # How a unit is linked, for `unit link` and `sync judge`. The caller holds the record's lock.
 
 
-def linkable(root: Path, folder: Path, units: Units, number: str) -> UnitFile:
-    check_present(folder, units, number)
+def linkable(record: Loaded, number: str) -> UnitFile:
+    check_present(record.folder, record.numbers, number)
     if number[0] not in LINKED_KINDS:
         raise RefusalError(
             ErrorCode.INVALID_INPUT,
-            f"The unit was not linked. {number} of {folder.name} is a rejected approach, which no code carries out.",
+            f"The unit was not linked. {number} of {record.short_name} is a rejected approach, which no code carries "
+            "out.",
             "Link a decision or a constraint instead.",
         )
-    if number in units.faulty:
-        refuse_damaged(root, {folder.name: [unit_file(folder, number)]})
-    return units.sound[number]
+    unit = record.unit(number)
+    if isinstance(unit, Faulty):
+        raise refusal(record.root, {record.short_name: [unit_file(record.folder, number)]})
+    return unit
 
 
 NO_PLACE = (
@@ -40,11 +44,12 @@ def check_places(root: Path, new: NewLinks) -> None:
         raise RefusalError(ErrorCode.INVALID_INPUT, f"The unit was not linked. {'; '.join(wrong)}.", NO_PLACE)
 
 
-def prepared(root: Path, folder: Path, number: str, new: NewLinks) -> LinksFile:
+def prepared(record: Loaded, number: str, new: NewLinks) -> LinksFile:
     # What the unit's links file will hold, or the refusal that says why it cannot. Nothing is written.
-    unit = linkable(root, folder, read_units(folder, unit_numbers(folder)), number)
+    root = record.root
+    unit = linkable(record, number)
     check_places(root, new)
-    references, unread = citations.wordings(root, folder, number)
+    references, unread = citations.wordings(record, number)
     if unread:
         raise RefusalError(
             ErrorCode.NOT_ALLOWED_NOW,
@@ -58,10 +63,9 @@ def prepared(root: Path, folder: Path, number: str, new: NewLinks) -> LinksFile:
         proofs=code.taken(root, new.proofs),
         references=references,
     )
-    path = links.links_file(folder, number)
-    kept = links.read_links(path) if path.is_file() else None
+    kept = record.links_of([number]).sound.get(number)
     # What a verifier found still holds when the same link is sent again (links:D030).
-    if isinstance(kept, LinksFile) and kept.same_link(linked):
+    if kept is not None and kept.same_link(linked):
         return linked.model_copy(update={"state": kept.state, "unproven": kept.unproven})
     return linked
 

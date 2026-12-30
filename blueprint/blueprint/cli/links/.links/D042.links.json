@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/linking.py",
-      "lines": 11,
+      "lines": 13,
       "name": "unit link takes a decision or constraint of a system record",
-      "fingerprint": "201a-21e1f8700bd1f10e"
+      "fingerprint": "f022-7c221941b52ccb64"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
-      "lines": 2,
+      "lines": 6,
       "name": "The stale check checks it",
-      "fingerprint": "52ca-11e04a1f996ffcef"
+      "fingerprint": "62fc-028f119c3690aa0c"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
