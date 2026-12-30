@@ -74,6 +74,14 @@ def test_a_repository_without_records_gets_no_note(tmp_path):
     assert not note(repo)
 
 
+def test_only_a_record_json_beneath_the_blueprint_folder_brings_the_note(tmp_path):
+    repo = tmp_path / "repo"
+    for path in (".git/HEAD", "blueprint/notes/plan.json", "music/record.json"):
+        (repo / path).parent.mkdir(parents=True)
+        (repo / path).write_text("{}", encoding="utf-8")
+    assert not note(repo)
+
+
 def test_a_folder_outside_any_repository_gets_no_note(tmp_path):
     (tmp_path / "blueprint" / "top").mkdir(parents=True)
     (tmp_path / "blueprint" / "top" / "record.json").write_text("{}", encoding="utf-8")

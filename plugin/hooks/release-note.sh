@@ -26,7 +26,8 @@ tell() {
 # Asked at most once a day, failed or not, and given 5 seconds, so a slow or missing network never holds the
 # session; a failed ask keeps the version cached before it. The ask is a file in the cache, so a killed git leaves
 # no pipe open.
-if [ -z "$(find "$cache/latest" -mtime -1 2>/dev/null)" ] && mkdir -p "$cache" 2>/dev/null && [ -w "$cache" ]; then
+if [ -z "$(find "$cache/latest" -mtime -1 2>/dev/null)" ] && mkdir -p "$cache" 2>/dev/null && [ -w "$cache" ] &&
+  { [ ! -e "$cache/latest" ] || [ -w "$cache/latest" ]; }; then
   asked=$cache/latest.$$
   newest=
   {  # 2>/dev/null: a shell reports the timer it killed
@@ -40,8 +41,8 @@ if [ -z "$(find "$cache/latest" -mtime -1 2>/dev/null)" ] && mkdir -p "$cache" 2
     wait "$timer"
   } 2>/dev/null
   rm -f "$asked"
-  # A write that fails is let be (a file the user cannot write): touch, not a redirection on ':', whose failure
-  # would end the shell. A folder that cannot be written is never asked from, so it cannot ask every session.
+  # A write that fails is let be (a full disk): touch, not a redirection on ':', whose failure would end the shell.
+  # A folder or an answer that cannot be written is never asked from, so it cannot ask every session.
   if [ -n "$newest" ]; then
     { printf '%s\n' "$newest" >"$cache/latest"; } 2>/dev/null
   else

@@ -301,6 +301,7 @@ def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str) -
         ('[blueprint]\n  version = "9.9.9"\n', None),
         ('[blueprint]# ours\nversion = "9.9.9"\n', None),
         ('[other]\nx = """\n[blueprint]\nversion = "8.8.8"\n"""\n[blueprint]\nversion = "9.9.9"\n', "8.8.8"),
+        ('[other]\nx = """\n[blueprint]\nversion = "8.8.8"\n"""\n', "8.8.8"),
     ],
 )
 def test_a_pin_in_a_form_the_shell_does_not_follow_is_refused(tmp_path: Path, text: str, shell: str | None) -> None:
@@ -401,6 +402,22 @@ def test_the_text_of_a_skill_is_the_pinned_releases(tmp_path, source):
 def test_the_users_index_does_not_stop_a_pinned_release(tmp_path, source):
     result = pinned(
         tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', UV_DEFAULT_INDEX="https://index.invalid/simple"
+    )
+
+    assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("setting", ["UV_INDEX", "uv.toml"])
+def test_an_index_the_user_added_is_not_asked_for_a_pinned_releases_packages(tmp_path, source, setting):
+    index = "https://index.invalid/simple"
+    config = tmp_path / "config" / "uv" / "uv.toml"
+    config.parent.mkdir(parents=True)
+    config.write_text(f'[[index]]\nurl = "{index}"\n')
+    env = {"XDG_CONFIG_HOME": str(tmp_path / "config")} if setting == "uv.toml" else {setting: index}
+
+    # A cache of its own: with the packages in it already, uv would ask no index.
+    result = pinned(
+        tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', UV_CACHE_DIR=str(tmp_path / "uv-cache"), **env
     )
 
     assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr

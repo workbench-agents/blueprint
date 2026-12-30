@@ -4,20 +4,20 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "lines": 11,
-      "name": "the requirements hook: It runs at the start of every session, a resumed, cleared or forked one included",
-      "fingerprint": "495b-e61b4757a779dcb7"
+      "lines": 5,
+      "name": "the hook: It runs at the start of every session, a resumed, cleared or forked one included",
+      "fingerprint": "6fc1-42d567d36d993782"
     },
     {
       "file": "plugin/hooks/requirements.sh",
       "lines": 3,
-      "name": "add: When one is not, it shows the user one note with a fix for each",
+      "name": "add: The user is shown one note for all of them, and Claude is told the same",
       "fingerprint": "34a7-baa618a5ad5319a3"
     },
     {
       "file": "plugin/hooks/requirements.sh",
       "lines": 2,
-      "name": "git: It checks that git is installed; git: When one is not, it shows the user one note with a fix for each",
+      "name": "git: It checks that git is installed, with a fix",
       "fingerprint": "c64b-432dc3094acc7d74"
     },
     {
@@ -35,19 +35,19 @@
     {
       "file": "plugin/hooks/requirements.sh",
       "lines": 3,
-      "name": "the note: When one is not, it shows the user one note with a fix for each; the note: It tells Claude the same",
+      "name": "the note: The user is shown one note for all of them, and Claude is told the same",
       "fingerprint": "5f36-e2020e7011cf62a5"
     },
     {
       "file": "plugin/hooks/requirements.sh",
       "lines": 4,
-      "name": "the system: It checks that the system is macOS or Linux; the system: When one is not, it shows the user one note with a fix for each",
+      "name": "the system: It checks that the system is macOS or Linux, and names those",
       "fingerprint": "aed8-4507e71a02da1cd1"
     },
     {
       "file": "plugin/hooks/requirements.sh",
       "lines": 2,
-      "name": "uv: It checks that uv is installed; uv: When one is not, it shows the user one note with a fix for each",
+      "name": "uv: It checks that uv is installed, with a fix",
       "fingerprint": "7d03-95502ab34e339d06"
     }
   ],
@@ -67,29 +67,29 @@
     {
       "file": "tests/plugin/hooks/test_requirements.py",
       "lines": 7,
-      "name": "test_on_another_system_it_says_so_and_names_both_problems_in_one_note: It checks that the system is macOS or Linux; test_on_another_system_it_says_so_and_names_both_problems_in_one_note: When one is not, it shows the user one note with a fix for each; test_on_another_system_it_says_so_and_names_both_problems_in_one_note: The check never fails the session",
+      "name": "test_on_another_system_it_says_so_and_names_both_problems_in_one_note: It checks that the system is macOS or Linux, and names those; test_on_another_system_it_says_so_and_names_both_problems_in_one_note: The user is shown one note for all of them, and Claude is told the same",
       "fingerprint": "8054-49554ff8f3cb1c9d"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
       "lines": 5,
-      "name": "test_with_uv_on_a_supported_system_it_says_nothing: It checks that uv is installed; test_with_uv_on_a_supported_system_it_says_nothing: It checks that the system is macOS or Linux; test_with_uv_on_a_supported_system_it_says_nothing: When all hold, it says nothing; test_with_uv_on_a_supported_system_it_says_nothing: The check never fails the session",
+      "name": "test_with_uv_on_a_supported_system_it_says_nothing: It checks that the system is macOS or Linux, and names those; test_with_uv_on_a_supported_system_it_says_nothing: When all hold, it says nothing",
       "fingerprint": "39b2-f821f8297eb263a8"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
       "lines": 10,
-      "name": "test_without_git_it_says_how_to_get_it: It checks that git is installed; test_without_git_it_says_how_to_get_it: When one is not, it shows the user one note with a fix for each; test_without_git_it_says_how_to_get_it: The check never fails the session",
+      "name": "test_without_git_it_says_how_to_get_it: It checks that git is installed, with a fix",
       "fingerprint": "d4b0-af39a12318480a30"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
       "lines": 8,
-      "name": "test_without_uv_it_says_how_to_install_it: It checks that uv is installed; test_without_uv_it_says_how_to_install_it: When one is not, it shows the user one note with a fix for each; test_without_uv_it_says_how_to_install_it: It tells Claude the same; test_without_uv_it_says_how_to_install_it: The check never fails the session",
+      "name": "test_without_uv_it_says_how_to_install_it: It checks that uv is installed, with a fix; test_without_uv_it_says_how_to_install_it: The user is shown one note for all of them, and Claude is told the same; test_without_uv_it_says_how_to_install_it: The check never fails the session",
       "fingerprint": "f84b-12df94d32df47836"
     }
   ],
   "references": {
-    "plugin:D008": "80cecf667c13e1c9"
+    "plugin:D008": "a3bd41bbdd7840b4"
   }
 }
