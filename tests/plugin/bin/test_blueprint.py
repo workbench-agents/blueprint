@@ -356,6 +356,22 @@ def test_the_users_index_does_not_stop_a_pinned_release(tmp_path, source):
     assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
 
 
+@pytest.mark.parametrize("setting", ["UV_INDEX", "uv.toml"])
+def test_an_index_the_user_added_is_not_asked_for_a_pinned_releases_packages(tmp_path, source, setting):
+    index = "https://index.invalid/simple"
+    config = tmp_path / "config" / "uv" / "uv.toml"
+    config.parent.mkdir(parents=True)
+    config.write_text(f'[[index]]\nurl = "{index}"\n')
+    env = {"XDG_CONFIG_HOME": str(tmp_path / "config")} if setting == "uv.toml" else {setting: index}
+
+    # A cache of its own: with the packages in it already, uv would ask no index.
+    result = pinned(
+        tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', UV_CACHE_DIR=str(tmp_path / "uv-cache"), **env
+    )
+
+    assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
+
+
 def test_a_pinned_release_that_is_not_a_package_is_refused_and_does_not_call_itself(tmp_path, source):
     project = source / "plugin" / "cli" / "pyproject.toml"
     text = project.read_text()
