@@ -5,14 +5,14 @@
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "it sees the units, their code and tests, and nothing of the session that linked them",
+      "name": "and nothing of the session that linked them",
       "fingerprint": "4092-409280356c0602b9"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "It sees the units, their code and their tests",
-      "fingerprint": "afca-afcae30ea7af6ab6"
+      "name": "it sees the units, their code and their tests",
+      "fingerprint": "0e33-0e33b8d8c1756f96"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -23,7 +23,7 @@
     {
       "file": "plugin/skills/verify/SKILL.md",
       "lines": 1,
-      "name": "it sees the units, their code and tests, and nothing of the session that linked them; the skill runs in a forked context",
+      "name": "the skill runs in a forked context; and nothing of the session that linked them",
       "fingerprint": "0835-08358f85e785d762"
     },
     {

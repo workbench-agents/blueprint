@@ -4,10 +4,11 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from blueprint.links.model import Batch, OfUnit
 from blueprint.shared.described import DescribedEnum
-from blueprint.sync.model import CLAIM_LIMIT, REASON_LIMIT, within
+from blueprint.sync.model import CLAIM_LIMIT, within
 from blueprint.sync.model import Mark as SyncMark
 
-
+# Room for the full names of the tests a claim needs, with their files.
+NOTE_LIMIT = 500
 PROVEN_ABOUT = (
     "A proof would fail if the claim stopped being true, in any plain way, and an anchor carries the claim, unless it "
     "is of something absent."
@@ -19,8 +20,8 @@ UNLINKED_ABOUT = (
 )
 UNPROVEN_ABOUT = (
     "The linked code does what the claim says, and there is a plain way for it to stop that no test would catch, "
-    "linked or not; when a test that is not linked closes part of the gap, the note names it. Also the mark when you "
-    "cannot tell."
+    "linked or not. What a test that is not linked would catch is a claim of its own, and unlinked. Also the mark when "
+    "you cannot tell."
 )
 WRONG_LINK_ABOUT = (
     "A claim has no anchor though code could carry it, or its test is not linked, or a linked place serves no claim. "
@@ -72,7 +73,7 @@ class Claim(BaseModel):
         description=f"Each proof that tests the claim. One at least when it is {Mark.PROVEN}; otherwise those that "
         "would catch it breaking in some way, or would once the link or the code is put right.",
     )
-    note: Annotated[str, Field(json_schema_extra={"maxLength": REASON_LIMIT}), within(REASON_LIMIT)] | None = Field(
+    note: Annotated[str, Field(json_schema_extra={"maxLength": NOTE_LIMIT}), within(NOTE_LIMIT)] | None = Field(
         default=None, description=f"What is missing or wrong, for any claim that is not {Mark.PROVEN}."
     )
 

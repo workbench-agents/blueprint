@@ -1,0 +1,14 @@
+{
+  "state": "implemented",
+  "wording": "29e82dc7afa11e64",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "a title is a summary of its statement, judged for what it adds; broken only when the statement does not narrow it",
+      "fingerprint": "dd03-dd037114d6b1eeae"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}
