@@ -207,6 +207,17 @@ def test_of_several_cited_units_only_the_reworded_one_is_named(linked, cli):
     assert unit["cited"] == [{"unit": "auth:D003", "gone": False}]
 
 
+def test_every_reworded_cited_unit_is_named_and_the_first_alone_makes_a_unit_stale(linked, cli):
+    assert cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Salt them"})[0] == 0
+    cites = UNIT | {"statement": "As [[D002]] and [[D003]] say."}
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=cites)[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    revised(linked, "D002")
+    assert stale(cli)["auth:D001"]["cited"] == [{"unit": "auth:D002", "gone": False}]
+    revised(linked, "D003")
+    assert [unit["unit"] for unit in stale(cli)["auth:D001"]["cited"]] == ["auth:D002", "auth:D003"]
+
+
 def test_the_planned_units_of_every_record_are_listed(linked, cli):
     edit_record(linked, types=["system", "code"])
     for name in ("billing", "mail"):

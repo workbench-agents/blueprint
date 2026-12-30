@@ -47,6 +47,12 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "test_every_damaged_unit_and_links_file_of_the_tree_stops_the_check: only a damaged record.json or file of a unit asked for stops it",
+      "fingerprint": "9bb7-2977d01fd37c9ac9"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 12,
       "name": "test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links: their links files are read only for --links; test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links: only a damaged record.json or file of a unit asked for stops it",
@@ -73,7 +79,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_what_a_damaged_unit_of_another_record_cites_still_counts: the tree is read only for --citations; test_what_a_damaged_unit_of_another_record_cites_still_counts: only a damaged record.json or file of a unit asked for stops it",
+      "name": "test_what_a_damaged_unit_of_another_record_cites_still_counts: only a damaged record.json or file of a unit asked for stops it; test_what_a_damaged_unit_of_another_record_cites_still_counts: the tree is read only for --citations",
       "fingerprint": "a9eb-5b17f12abe4f9414"
     },
     {
@@ -93,6 +99,18 @@
       "lines": 6,
       "name": "test_show_with_unit_leaves_the_state_out: with --unit, only record.json and the files of the units asked for are read",
       "fingerprint": "83b7-eadcd98c74f123ee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 7,
+      "name": "test_a_counter_at_or_below_an_existing_unit_is_a_conflict: only a damaged record.json or file of a unit asked for stops it",
+      "fingerprint": "91c9-cad919c7fbdc474a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 20,
+      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: only a damaged record.json or file of a unit asked for stops it",
+      "fingerprint": "af34-c0bccd58a239af29"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
