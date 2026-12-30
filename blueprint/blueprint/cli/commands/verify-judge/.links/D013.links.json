@@ -10,22 +10,22 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 1,
-      "name": "the note of a claim is at most 500 characters",
-      "fingerprint": "415e-415e1057a108ab09"
+      "lines": 5,
+      "name": "it is one line; the note of a claim is at most 500 characters",
+      "fingerprint": "7f86-613c17bf6e0002c4"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 3,
-      "name": "the note of a claim is at most 500 characters; it is one line",
-      "fingerprint": "7f86-0a16b6ad3dd674b1"
+      "lines": 1,
+      "name": "the note of a claim is at most 500 characters",
+      "fingerprint": "415e-415e1057a108ab09"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 7,
-      "name": "the note of a claim is at most 500 characters; it is one line",
+      "name": "it is one line; the note of a claim is at most 500 characters",
       "fingerprint": "525f-692b10f0f87b2801"
     }
   ],

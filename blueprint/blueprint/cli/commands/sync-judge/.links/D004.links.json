@@ -30,7 +30,7 @@
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 2,
       "name": "the places a link gains and loses",
-      "fingerprint": "efb5-ce8b93984da09b57"
+      "fingerprint": "efb5-937728ea486468bc"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -40,9 +40,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 15,
+      "lines": 16,
       "name": "the places a link gains and loses",
-      "fingerprint": "b00b-e57387cfef98a268"
+      "fingerprint": "ea74-c947cc118ae6198b"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

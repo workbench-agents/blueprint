@@ -56,7 +56,7 @@
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 16,
       "name": "The CLI finds the places no claim uses",
-      "fingerprint": "430b-f70464bbc49efe17"
+      "fingerprint": "430b-0b00aeb155ec2bde"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",

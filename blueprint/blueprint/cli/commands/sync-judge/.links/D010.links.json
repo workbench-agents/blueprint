@@ -1,0 +1,20 @@
+{
+  "state": "implemented",
+  "wording": "546d76b30597de44",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 1,
+      "name": "what a part not built yet will do with this one is marked as what no code could carry",
+      "fingerprint": "0f81-0f8147581dcbb261"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 4,
+      "name": "what a part not built yet will do with this one is marked as what no code could carry",
+      "fingerprint": "fc2b-7f9089507e6ead9c"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

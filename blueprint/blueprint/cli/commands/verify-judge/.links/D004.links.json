@@ -16,23 +16,23 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 18,
+      "lines": 22,
       "name": "and the closed lists of marks and verdicts, each word with what it means",
-      "fingerprint": "249f-ce0c5da626f44455"
+      "fingerprint": "249f-56131e5b3e04cdec"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 21,
+      "lines": 22,
       "name": "and the closed lists of marks and verdicts, each word with what it means",
-      "fingerprint": "e1ad-1cdef8989dd6d43b"
+      "fingerprint": "e1ad-035dc8cf3339de53"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 7,
-      "name": "verify schema returns the schema of what verify judge takes; and the closed lists of marks and verdicts, each word with what it means",
-      "fingerprint": "e89e-9f5301b0e3a8302c"
+      "lines": 15,
+      "name": "and the closed lists of marks and verdicts, each word with what it means; verify schema returns the schema of what verify judge takes",
+      "fingerprint": "e89e-b92de4757f8b3e86"
     }
   ],
   "references": {

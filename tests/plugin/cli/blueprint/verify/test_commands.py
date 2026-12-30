@@ -62,7 +62,15 @@ def test_schema_returns_the_form_and_what_each_word_means(cli):
     code, reply = cli("verify", "schema")
     assert code == 0
     assert "seen" in reply["schema"]["$defs"]["Verification"]["properties"]
-    assert list(reply["marks"]) == ["proven", "unlinked", "unproven", "unanchored", "broken", "not_code"]
+    assert list(reply["marks"]) == [
+        "proven",
+        "unlinked",
+        "unproven",
+        "needs_no_test",
+        "unanchored",
+        "broken",
+        "not_code",
+    ]
     assert list(reply["verdicts"]) == ["broken", "wrong_link", "unproven", "verified"]
     assert all([*reply["marks"].values(), *reply["verdicts"].values()])
 
@@ -73,6 +81,7 @@ def test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be
         "proven": "A proof would fail if the claim stopped being true",
         "unlinked": "tests that are not linked would together catch every one",
         "unproven": "no test would catch, linked or not",
+        "needs_no_test": "no test is worth asking for",
         "unanchored": "none of the anchors does",
         "broken": "does something else than the claim says",
         "not_code": "No code could",
@@ -82,7 +91,7 @@ def test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be
         "broken": "not what the linked code does",
         "wrong_link": "its test is not linked",
         "unproven": "a claim has no proof",
-        "verified": "Every claim that code could carry is proven",
+        "verified": "Every claim that code could carry is proven, or needs no test",
     }
     assert {word for word, about in reply["verdicts"].items() if meant[word] in about} == set(meant)
     claim = reply["schema"]["$defs"]["Claim"]["properties"]
@@ -396,7 +405,7 @@ def test_a_place_any_claim_uses_is_not_idle(linked, cli):
     login = {"file": "src/login.py", "start": 4, "end": 5}
     link = {
         "anchors": [login, {"file": "src/login.py", "start": 8, "end": 9}],
-        "proofs": [LINK["proofs"][0], {"file": "tests/test_login.py", "start": 1, "end": 1}],
+        "proofs": [LINK["proofs"][0], {"file": "tests/test_login.py", "start": 2, "end": 2}],
     }
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=link)[0] == 0
     [unit] = judge(cli, judged(cli, PROVEN, PROVEN | {"claim": "check passes", "anchors": ["A2"]}))["units"]
@@ -413,6 +422,30 @@ def test_a_place_any_claim_uses_is_not_idle(linked, cli):
 def test_a_claim_no_code_could_carry_does_not_hold_a_unit_back(linked, cli):
     [unit] = judge(cli, judged(cli, PROVEN, {"claim": "who may ask", "mark": "not_code", "note": "People."}))["units"]
     assert (unit["verdict"], unit["open"]) == ("verified", [])
+
+
+ABSENT = {"claim": "no command signs up", "mark": "needs_no_test", "note": "Searched the commands: none."}
+TOLD = {"claim": "the agent asks first", "mark": "needs_no_test", "anchors": ["A1"], "note": "Read A1."}
+
+
+@pytest.mark.parametrize("claim", [ABSENT, TOLD])
+def test_a_claim_that_needs_no_test_does_not_hold_a_unit_back(linked, cli, claim):
+    [unit] = judge(cli, judged(cli, PROVEN, claim))["units"]
+    assert (unit["verdict"], unit["open"], unit["idle"]) == ("verified", [], [])
+    [unit] = judge(cli, judged(cli, UNPROVEN | {"proofs": PROVEN["proofs"]}, claim))["units"]
+    assert (unit["verdict"], [one["claim"] for one in unit["open"]]) == ("unproven", ["login checks"])
+
+
+def test_a_unit_whose_claims_all_need_no_test_is_verified_with_no_proof(linked, cli):
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": LINK["anchors"]})[0] == 0
+    [unit] = judge(cli, judged(cli, TOLD))["units"]
+    assert (unit["verdict"], unit["written"], state(linked)) == ("verified", True, "verified")
+    assert show(cli) | {"next": []} == {"status": "ok", "waiting": {}, "unproven": {}, "next": []}
+
+
+def test_a_claim_that_needs_no_test_says_what_was_read_or_searched(linked, cli):
+    reply = refused(cli, judged(cli, PROVEN, {"claim": "no command signs up", "mark": "needs_no_test"}))
+    assert "a claim that is needs_no_test needs a note" in reply["message"]
 
 
 def test_a_verified_unit_judged_otherwise_is_implemented_again(linked, cli):

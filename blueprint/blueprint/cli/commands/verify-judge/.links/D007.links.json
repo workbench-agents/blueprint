@@ -22,9 +22,9 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 3,
+      "lines": 5,
       "name": "with a note on the way they miss",
-      "fingerprint": "7f86-0a16b6ad3dd674b1"
+      "fingerprint": "7f86-613c17bf6e0002c4"
     }
   ],
   "proofs": [
@@ -44,7 +44,7 @@
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 16,
       "name": "such a proof serves the claim",
-      "fingerprint": "430b-f70464bbc49efe17"
+      "fingerprint": "430b-0b00aeb155ec2bde"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",

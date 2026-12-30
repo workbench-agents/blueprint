@@ -1,7 +1,13 @@
 {
   "state": "implemented",
-  "wording": "dd51f954e0da4c04",
+  "wording": "9a3f74db812dc690",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 1,
+      "name": "a claim that needs no test is not left to prove",
+      "fingerprint": "9123-912313283b86b118"
+    },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 1,
@@ -17,7 +23,7 @@
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 10,
-      "name": "only a unit whose every claim code could carry is proven is recorded as verified",
+      "name": "only a unit with no claim left to prove is recorded as verified",
       "fingerprint": "52aa-669d04e251f318f6"
     },
     {
@@ -29,7 +35,7 @@
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 1,
-      "name": "only a unit whose every claim code could carry is proven is recorded as verified",
+      "name": "only a unit with no claim left to prove is recorded as verified",
       "fingerprint": "7705-7705aa6828a12274"
     }
   ],
@@ -45,6 +51,12 @@
       "lines": 13,
       "name": "Only when every claim is proven",
       "fingerprint": "4b92-5635ea59173dbd8d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "a claim that needs no test is not left to prove",
+      "fingerprint": "c419-3b05ef5d11b4be4f"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
@@ -66,6 +78,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
+      "name": "any other verdict leaves it implemented, or makes it implemented again; only a unit with no claim left to prove is recorded as verified",
+      "fingerprint": "79a7-424c29a027167975"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 14,
       "name": "judged otherwise, the unproven claims are dropped",
       "fingerprint": "af34-8452e8852e82738c"
@@ -73,20 +91,14 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 3,
-      "name": "only a unit whose every claim code could carry is proven is recorded as verified",
+      "name": "only a unit with no claim left to prove is recorded as verified",
       "fingerprint": "eb9c-82688722745d4c97"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
-      "name": "only a unit whose every claim code could carry is proven is recorded as verified",
+      "name": "only a unit with no claim left to prove is recorded as verified",
       "fingerprint": "f3eb-f3faf13ebe50de7e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 8,
-      "name": "only a unit whose every claim code could carry is proven is recorded as verified; any other verdict leaves it implemented, or makes it implemented again",
-      "fingerprint": "79a7-424c29a027167975"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",

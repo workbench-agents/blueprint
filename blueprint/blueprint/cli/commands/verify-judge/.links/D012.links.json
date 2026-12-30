@@ -1,13 +1,7 @@
 {
   "state": "implemented",
-  "wording": "20d655c5a989048b",
+  "wording": "bbfaf4ee2c308f10",
   "anchors": [
-    {
-      "file": "plugin/cli/blueprint/guide/sync.md",
-      "lines": 1,
-      "name": "which sync links again",
-      "fingerprint": "4092-409280356c0602b9"
-    },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
@@ -19,6 +13,12 @@
       "lines": 2,
       "name": "none of its claims is kept as unproven",
       "fingerprint": "6946-8e314a66e1df66d0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 1,
+      "name": "a claim that needs no test is neither",
+      "fingerprint": "4c89-4c893b5e50ed8556"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
@@ -35,7 +35,7 @@
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 5,
-      "name": "else unproven; one they close in part is split in two",
+      "name": "one they close in part is split in two; else unproven",
       "fingerprint": "84e7-f3d0da3d35924e0e"
     },
     {
@@ -46,35 +46,41 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 1,
-      "name": "unlinked when tests that are not linked would close the gap",
-      "fingerprint": "c490-c490cf104794dbf6"
+      "lines": 5,
+      "name": "the note names the tests; unlinked when tests that are not linked would close the gap",
+      "fingerprint": "283b-ca17ae10cd8054f2"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 5,
-      "name": "unlinked when tests that are not linked would close the gap; the note names the tests",
-      "fingerprint": "283b-ca17ae10cd8054f2"
+      "lines": 1,
+      "name": "unlinked when tests that are not linked would close the gap",
+      "fingerprint": "c490-c490cf104794dbf6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "a claim that needs no test is neither",
+      "fingerprint": "c419-3b05ef5d11b4be4f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 22,
+      "name": "else unproven; unlinked when tests that are not linked would close the gap",
+      "fingerprint": "e1ad-035dc8cf3339de53"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 13,
-      "name": "a unit with an unlinked claim is a wrong link; none of its claims is kept as unproven",
+      "name": "none of its claims is kept as unproven; a unit with an unlinked claim is a wrong link",
       "fingerprint": "4b92-5635ea59173dbd8d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 7,
+      "lines": 15,
       "name": "unlinked when tests that are not linked would close the gap",
-      "fingerprint": "e89e-9f5301b0e3a8302c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 21,
-      "name": "unlinked when tests that are not linked would close the gap; else unproven",
-      "fingerprint": "e1ad-1cdef8989dd6d43b"
+      "fingerprint": "e89e-b92de4757f8b3e86"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
@@ -83,5 +89,7 @@
       "fingerprint": "a16c-2b8bf8b2d57bc10d"
     }
   ],
-  "references": {}
+  "references": {
+    "verify-judge:D014": "5bd229a829036a65"
+  }
 }

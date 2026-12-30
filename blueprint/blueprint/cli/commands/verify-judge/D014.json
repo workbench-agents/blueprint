@@ -1,0 +1,8 @@
+{
+  "id": "D014",
+  "title": "A claim that needs no test has a mark of its own",
+  "statement": "A claim that holds and needs no test ([[verify:D015]]) is marked `needs_no_test`. Its note says which line was read, or what was searched and not found. It can name anchors and proofs, and does not keep its unit from verified.",
+  "why": "Not code is for what no code could carry, so it takes no places, while a line of a text is an anchor that has to be right and is watched. The note shows that someone looked. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}
