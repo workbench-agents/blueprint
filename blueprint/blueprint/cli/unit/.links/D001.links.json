@@ -3,23 +3,65 @@
   "wording": "3caf500a741e7d20",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 5,
+      "name": "create: the version written: the schema version in record.json covers the folder",
+      "fingerprint": "44e0-4874162c114355eb"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "lines": 1,
+      "name": "RecordFile: schema_version: the schema version in record.json covers the folder",
+      "fingerprint": "f34d-f34d86aa4696cc43"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "lines": 16,
-      "name": "UnitFile",
-      "fingerprint": "bb81-e767efb7af155012"
+      "lines": 14,
+      "name": "NewUnit: of, topic, section: it holds of, topic and section when the unit has them",
+      "fingerprint": "4fda-9a78222de7184169"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 3,
+      "name": "NewUnit: title, statement, why: the file holds id, title, statement and why",
+      "fingerprint": "8e83-5e5ac6276e66e653"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 3,
+      "name": "UnitFile: id: the file holds id, title, statement and why",
+      "fingerprint": "bb81-4cd962fbd034beb0"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 2,
+      "name": "stored: the file holds id, title, statement and why; stored: it holds of, topic and section when the unit has them",
+      "fingerprint": "f7a8-34d07189131ded62"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
       "lines": 2,
-      "name": "write_unit",
+      "name": "write_unit: the file holds id, title, statement and why",
       "fingerprint": "9071-7159014184d8b851"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 8,
+      "name": "test_init_creates_the_top_record_and_replies_as_record_create: the schema version in record.json covers the folder",
+      "fingerprint": "3a9d-d9ef0d9ee1906e71"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 9,
+      "name": "test_a_unit_is_placed_under_a_topic_and_a_section_and_the_place_is_stored: it holds of, topic and section when the unit has them",
+      "fingerprint": "12c5-9207f72a1e6c54e2"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
       "lines": 7,
-      "name": "test_a_unit_file_holds_its_id_and_its_written_fields",
+      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: the file holds id, title, statement and why; test_a_unit_file_holds_its_id_and_its_written_fields: it holds of, topic and section when the unit has them; test_a_unit_file_holds_its_id_and_its_written_fields: the schema version in record.json covers the folder",
       "fingerprint": "de81-0172a6666f3b1764"
     }
   ],

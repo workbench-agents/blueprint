@@ -4,14 +4,32 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 3,
+      "name": "create: a repeat: a create that repeats the unit in every field returns it",
+      "fingerprint": "e5fb-fc8b93241cc722e9"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 1,
+      "name": "create: the call: a create with a title a unit of that kind has is a conflict that names that unit",
+      "fingerprint": "3116-31167fd2a215a2f9"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 8,
-      "name": "repeated",
+      "name": "repeated: a create that repeats the unit in every field returns it",
       "fingerprint": "49ed-5c487e18ec0a817b"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 1,
+      "name": "revise: the call: so is a revise",
+      "fingerprint": "8d7e-8d7ebbe299a22344"
     },
     {
       "file": "plugin/cli/blueprint/unit/writing.py",
       "lines": 15,
-      "name": "check_title",
+      "name": "check_title: a create with a title a unit of that kind has is a conflict that names that unit; check_title: so is a revise",
       "fingerprint": "60da-2b0b528ae68130b1"
     }
   ],
@@ -19,26 +37,38 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 7,
-      "name": "test_a_repeated_create_returns_the_unit_and_writes_nothing",
+      "name": "test_a_repeated_create_returns_the_unit_and_writes_nothing: a create that repeats the unit in every field returns it",
       "fingerprint": "f6f0-1f0d467ce1fa2d59"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 5,
-      "name": "test_another_unit_with_the_same_title_is_a_conflict_even_if_the_rest_differs",
+      "name": "test_another_unit_with_the_same_title_is_a_conflict_even_if_the_rest_differs: a create with a title a unit of that kind has is a conflict that names that unit",
       "fingerprint": "e79a-117ad520b2145bc0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 9,
-      "name": "test_the_same_title_with_another_text_is_a_conflict_that_names_the_unit",
+      "name": "test_the_same_title_with_another_text_is_a_conflict_that_names_the_unit: a create with a title a unit of that kind has is a conflict that names that unit",
       "fingerprint": "580d-45f941da6daaa55a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 4,
-      "name": "test_units_of_different_kinds_may_share_a_title",
+      "name": "test_units_of_different_kinds_may_share_a_title: a create with a title a unit of that kind has is a conflict that names that unit",
       "fingerprint": "ff05-a8e6d4384feb017f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 8,
+      "name": "test_revise_refuses_a_title_another_unit_of_its_kind_has: so is a revise",
+      "fingerprint": "f47e-9d2209f7a5746d23"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 9,
+      "name": "test_revising_twice_changes_nothing: so is a revise",
+      "fingerprint": "c4bf-0cae3f380742e419"
     }
   ],
   "references": {}

@@ -1,33 +1,53 @@
 {
   "state": "implemented",
-  "wording": "ccc14bbabd5f68f7",
+  "wording": "f0b169c66c4a479f",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/unit/model.py",
-      "lines": 4,
-      "name": "Title, Statement, Why",
-      "fingerprint": "6cfc-879072af7b32c7fb"
+      "file": "plugin/cli/blueprint/shared/text.py",
+      "lines": 1,
+      "name": "TOLERANCE_PERCENT: a small tolerance applies",
+      "fingerprint": "3214-32144b8795f2160d"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/text.py",
+      "lines": 5,
+      "name": "within: the count and the error: the limits count characters, not words; within: the count and the error: a small tolerance applies",
+      "fingerprint": "fa64-1e1304cf8cf638fe"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 3,
-      "name": "the limits",
+      "name": "Title, Statement, Why: a title is at most 80 characters, a statement 300 and a why 300",
+      "fingerprint": "7c6e-f7a1cbfd371dc89b"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 3,
+      "name": "the limits: a title is at most 80 characters, a statement 300 and a why 300",
       "fingerprint": "7e5a-385f4c30492ba11f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 5,
+      "name": "test_a_text_a_little_over_its_limit_is_accepted: a small tolerance applies",
+      "fingerprint": "5cd5-d5d40cf5f882c8dc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 10,
-      "name": "test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else",
+      "name": "test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else: a title is at most 80 characters, a statement 300 and a why 300; test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else: the limits count characters, not words",
       "fingerprint": "4f14-c2a1ce0d62b6dc4e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 12,
-      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds",
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: a title is at most 80 characters, a statement 300 and a why 300",
       "fingerprint": "d7ea-20fc979487279bed"
     }
   ],
-  "references": {}
+  "references": {
+    "unit:D005": "0d3ea3b143cfa4b0"
+  }
 }

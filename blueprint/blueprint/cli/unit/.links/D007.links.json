@@ -3,9 +3,21 @@
   "wording": "65c5a61be27a1a08",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 1,
+      "name": "create: the call: creating or revising is refused when the record has no unit that of names",
+      "fingerprint": "b955-b955d6d0590f9762"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 1,
+      "name": "revise: the call: creating or revising is refused when the record has no unit that of names",
+      "fingerprint": "471a-471a95c51d4f1900"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/writing.py",
       "lines": 9,
-      "name": "check_of",
+      "name": "check_of: creating or revising is refused when the record has no unit that of names; check_of: it is refused when a unit names itself",
       "fingerprint": "80c4-51189608f7a3c542"
     }
   ],
@@ -13,19 +25,19 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
-      "name": "test_of_names_a_unit_that_is_in_the_record",
+      "name": "test_of_names_a_unit_that_is_in_the_record: creating or revising is refused when the record has no unit that of names",
       "fingerprint": "f582-96d42b539abbdd65"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 6,
-      "name": "test_a_unit_cannot_belong_to_itself",
+      "name": "test_a_unit_cannot_belong_to_itself: it is refused when a unit names itself",
       "fingerprint": "1480-778c6a5ec7afa6c9"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 5,
-      "name": "test_revise_checks_of_like_create",
+      "name": "test_revise_checks_of_like_create: creating or revising is refused when the record has no unit that of names",
       "fingerprint": "2f28-44cb1525c617c452"
     }
   ],
