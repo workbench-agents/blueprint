@@ -1,35 +1,59 @@
 {
-  "state": "implemented",
-  "wording": "aced8e292743d29e",
+  "state": "verified",
+  "wording": "34631c7921ad262f",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 5,
+      "name": "a damaged one keeps nothing: unit link replaces a damaged links file whatever it holds, while others are damaged",
+      "fingerprint": "db3f-38c1fd4bd9d6725a"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 13,
-      "name": "unit link: only its own unit stops it",
+      "name": "only its own unit stops it: unit link replaces a damaged links file whatever it holds, while others are damaged",
       "fingerprint": "f022-7c221941b52ccb64"
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 7,
+      "name": "prepared: a damaged unit that the linked one cites stops unit link",
+      "fingerprint": "d8fc-41065f6a841f4346"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 8,
-      "name": "unit link: write",
+      "name": "write: unit link replaces a damaged links file whatever it holds, while others are damaged",
       "fingerprint": "fe43-3226872550f7033b"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
       "lines": 18,
-      "name": "outline revise",
+      "name": "outline revise: outline revise replaces a damaged outline whatever it holds, while units are damaged",
       "fingerprint": "06db-bbe20064ea5a2517"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 4,
+      "name": "wordings: a damaged unit that the linked one cites stops unit link",
+      "fingerprint": "83a3-a2b8a28489d4651e"
     },
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 9,
-      "name": "unit revise: whatever the file holds, while others are damaged",
+      "name": "unit revise: unit revise replaces a damaged unit whatever it holds, while others are damaged",
       "fingerprint": "3cff-c357b49e53517cb1"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 5,
+      "name": "read_unit: a unit's id is the name of its file",
+      "fingerprint": "05e8-f91544c27494a2d7"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
       "lines": 10,
-      "name": "revise_fix: a file that holds another unit",
+      "name": "revise_fix: the fix of a file that holds another unit says to take the text from git",
       "fingerprint": "305f-14c4c14e5a03d06b"
     }
   ],
@@ -37,33 +61,65 @@
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 8,
-      "name": "the outline, while units are damaged",
+      "name": "test_revise_repairs_a_damaged_outline_while_units_are_damaged: outline revise replaces a damaged outline whatever it holds, while units are damaged",
       "fingerprint": "349f-bd1506d061118bbb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 6,
+      "name": "a damaged unit it belongs to: unit revise replaces a damaged unit whatever it holds, while others are damaged",
+      "fingerprint": "2f43-39414879b2add06a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 7,
+      "name": "a unit of another record: a damaged unit that the linked one cites stops unit link",
+      "fingerprint": "1168-53f22a41768d5419"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 8,
-      "name": "a links file, while a unit is damaged",
+      "name": "test_a_damaged_cited_unit_is_repaired_first: a damaged unit that the linked one cites stops unit link",
+      "fingerprint": "a386-1f205fc84c0afdf0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 8,
+      "name": "test_link_writes_a_links_file_that_is_missing_or_damaged_while_another_unit_is_damaged: unit link replaces a damaged links file whatever it holds, while others are damaged",
       "fingerprint": "0291-2e2771056d7b78c0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 6,
+      "name": "a damaged unit it cites: unit revise replaces a damaged unit whatever it holds, while others are damaged",
+      "fingerprint": "7d21-0a8cc65d0fe6223d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 10,
-      "name": "several units",
+      "name": "several units: unit revise replaces a damaged unit whatever it holds, while others are damaged",
       "fingerprint": "bc45-ee9d6426facccf21"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 9,
-      "name": "whatever it holds; the id is the name of its file",
+      "name": "whatever it holds: unit revise replaces a damaged unit whatever it holds, while others are damaged",
       "fingerprint": "af34-796f289feb493fee"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 28,
+      "name": "test_a_unit_file_that_does_not_fit_the_model_is_returned_as_damaged_by_validate_alone: a unit's id is the name of its file",
+      "fingerprint": "af34-45c0a71feedc848f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
       "lines": 8,
-      "name": "a file that holds another unit",
+      "name": "test_a_unit_whose_file_holds_another_unit_is_repaired_from_git_and_not_from_its_content: the fix of a file that holds another unit says to take the text from git",
       "fingerprint": "94bf-12bb175e469ba75d"
     }
   ],
-  "references": {}
+  "references": {
+    "fault:R005": "88a5b8175da6f866"
+  }
 }

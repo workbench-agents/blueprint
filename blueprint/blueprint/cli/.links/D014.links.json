@@ -4,29 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
-      "lines": 126,
-      "name": "Records, Loaded: each file is kept once read",
-      "fingerprint": "f940-d09136d7d1985e90"
+      "lines": 110,
+      "name": "Records, Loaded: Each file of a record is read at most once, when first needed",
+      "fingerprint": "ebee-937b2ad8decc1f58"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_batch.py",
       "lines": 13,
-      "name": "test_a_record_is_read_only_once_it_is_locked",
+      "name": "A command that locks a record reads it only once it holds the lock",
       "fingerprint": "bef6-868bc93eabdbd458"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 18,
-      "name": "test_a_command_reads_each_file_of_a_record_once",
-      "fingerprint": "af34-dd1b98d196b666a7"
+      "lines": 8,
+      "name": "Each file of a record is read at most once, when first needed",
+      "fingerprint": "d943-b098af288b1c4b33"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 8,
-      "name": "test_a_system_and_the_records_beneath_it_are_each_read_once",
-      "fingerprint": "d943-b098af288b1c4b33"
+      "lines": 18,
+      "name": "Each file of a record is read at most once, when first needed",
+      "fingerprint": "af34-dd1b98d196b666a7"
     }
   ],
   "references": {}

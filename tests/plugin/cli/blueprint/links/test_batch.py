@@ -6,7 +6,7 @@ from blueprint.record import loaded
 from blueprint.record.model import RecordFile
 from blueprint.record.store import Fault
 from tests.plugin.cli.blueprint.links.support import linked_repo
-from tests.plugin.cli.blueprint.support import lock_is_held, record_file
+from tests.plugin.cli.blueprint.support import COUNTERS, edit_record, lock_is_held, record_file
 
 CLAIM = {"claim": "login checks"}
 # What each command that judges many units takes for one unit.
@@ -38,3 +38,11 @@ def test_every_record_that_cannot_be_used_is_named_at_once(repo, cli, noun, judg
     assert (code, reply["error"]) == (1, "invalid_input"), reply
     told = [reply["message"].index(name) for name in ("'absent'", "auth/record.json", "'nobody'")]
     assert told == sorted(told)
+
+
+@pytest.mark.parametrize(("noun", "judged"), [("sync", SYNC), ("verify", VERIFY)])
+def test_a_record_with_a_counter_too_low_is_not_judged(repo, cli, noun, judged):
+    linked_repo(repo, cli)
+    edit_record(repo, next_number=COUNTERS)
+    code, reply = cli(noun, "judge", stdin={"units": [{"unit": "auth:D001"} | judged]})
+    assert (code, reply["error"]) == (1, "conflict"), reply
