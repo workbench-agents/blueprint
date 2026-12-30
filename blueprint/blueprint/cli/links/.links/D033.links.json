@@ -5,190 +5,184 @@
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 8,
-      "name": "check: Each stale unit is named as auth:D003, with its state",
+      "name": "Each stale unit is named as auth:D003, with its state",
       "fingerprint": "9720-59ccdcfb7f407cab"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 30,
-      "name": "stale_unit: Each stale unit is named as auth:D003, with its state; stale_unit: each place not intact with its state and where it is now; stale_unit: each cited unit that was reworded or is gone; stale_unit: its baseline; stale_unit: files not committed",
-      "fingerprint": "b748-d4427dddc49f4706"
+      "lines": 31,
+      "name": "Each stale unit is named as auth:D003, with its state; each place not intact with its state and where it is now; each cited unit that was reworded or is gone; its baseline; files not committed",
+      "fingerprint": "b748-43a9e4aeed226378"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 4,
-      "name": "told: each place not intact with its state and where it is now",
+      "name": "each place not intact with its state and where it is now",
       "fingerprint": "6b43-a4728e8fd17d58a0"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 9,
-      "name": "where_it_was: when not found, the lines it had at the baseline, if it was there",
-      "fingerprint": "5329-6d5d922eaa13a947"
+      "lines": 8,
+      "name": "when not found, the lines it had at the baseline, if it was there",
+      "fingerprint": "5329-a0e614ba09326eb5"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
       "lines": 4,
-      "name": "dirty: files not committed",
+      "name": "files not committed",
       "fingerprint": "166e-79ac5594daec8773"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
       "lines": 6,
-      "name": "last_written: its baseline",
+      "name": "its baseline",
       "fingerprint": "7516-a053bc06f71095ac"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
       "lines": 3,
-      "name": "lines_at: when not found, the lines it had at the baseline, if it was there",
+      "name": "when not found, the lines it had at the baseline, if it was there",
       "fingerprint": "2b45-0d5ec6873351d00c"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 20,
-      "name": "checked: each cited unit that was reworded or is gone; checked: its reasons",
+      "name": "each cited unit that was reworded or is gone; its reasons",
       "fingerprint": "96ad-34a8e49e415ed5a4"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 11,
-      "name": "traced: each place not intact with its state and where it is now",
+      "name": "each place not intact with its state and where it is now",
       "fingerprint": "8f8f-a08e72d6e9a6a856"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 4,
-      "name": "test_a_change_that_is_only_staged_is_named: files not committed",
-      "fingerprint": "c896-d5e931c319172d8c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 6,
-      "name": "test_a_cited_unit_revised_but_not_committed_is_named_by_its_file: files not committed",
-      "fingerprint": "2dbf-d8636db6c5dde7e8"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 6,
-      "name": "test_a_cited_unit_that_is_gone_counts_as_revised: each cited unit that was reworded or is gone",
-      "fingerprint": "4b64-88290f1e0e3ad16b"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 8,
-      "name": "test_a_deleted_file_loses_the_anchor_and_removed_lines_change_it: when not found, the lines it had at the baseline, if it was there; test_a_deleted_file_loses_the_anchor_and_removed_lines_change_it: each place not intact with its state and where it is now",
-      "fingerprint": "039b-dacc372f2a6ed556"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
-      "name": "test_a_file_renamed_in_the_working_tree_alone_is_named_under_both_its_names: files not committed",
-      "fingerprint": "606a-8245d72544795a8a"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 6,
-      "name": "test_a_moved_place_of_a_stale_unit_is_listed_under_its_new_name: each place not intact with its state and where it is now",
-      "fingerprint": "93da-170cbd43632147f1"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 9,
-      "name": "test_a_place_changed_since_a_commit_that_never_held_it_has_no_lines: when not found, the lines it had at the baseline, if it was there",
-      "fingerprint": "44d1-bab5595dc4ff7974"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 10,
-      "name": "test_a_reworded_cited_unit_makes_the_unit_stale: each cited unit that was reworded or is gone",
-      "fingerprint": "6fe0-046729cf60aa6e49"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 9,
-      "name": "test_a_shallow_clone_is_refused_when_one_or_two_lines_are_not_in_their_file: when not found, the lines it had at the baseline, if it was there",
-      "fingerprint": "c482-e126b7b4c4a2021d"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 8,
-      "name": "test_a_stale_unit_names_its_baseline_and_none_of_its_files_when_the_change_is_committed: its baseline; test_a_stale_unit_names_its_baseline_and_none_of_its_files_when_the_change_is_committed: files not committed",
-      "fingerprint": "afee-92a61fb3a71df05c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 4,
-      "name": "test_a_stale_unit_names_its_files_with_a_change_not_committed_yet: files not committed",
-      "fingerprint": "433a-a5a39683667d61a0"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 4,
-      "name": "test_a_stale_unit_names_its_own_file_and_a_staged_one_under_its_new_name: files not committed",
-      "fingerprint": "9a8f-2ca33e989229bb29"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 5,
-      "name": "test_a_stale_verified_unit_keeps_its_state: Each stale unit is named as auth:D003, with its state",
+      "name": "Each stale unit is named as auth:D003, with its state",
       "fingerprint": "7c67-8372d104b5596a50"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 13,
-      "name": "test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are_checked: Each stale unit is named as auth:D003, with its state",
+      "name": "Each stale unit is named as auth:D003, with its state",
       "fingerprint": "d0b5-60af4be3985ae43f"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 11,
-      "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised: each cited unit that was reworded or is gone",
-      "fingerprint": "2817-35c46fb62074ffa5"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 20,
-      "name": "test_an_anchor_edited_after_it_moved_makes_its_unit_stale: when not found, the lines it had at the baseline, if it was there",
-      "fingerprint": "9bec-73bf865a4cf9e653"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 16,
-      "name": "test_an_edited_anchor_makes_its_unit_stale: when not found, the lines it had at the baseline, if it was there; test_an_edited_anchor_makes_its_unit_stale: Each stale unit is named as auth:D003, with its state; test_an_edited_anchor_makes_its_unit_stale: each place not intact with its state and where it is now; test_an_edited_anchor_makes_its_unit_stale: its reasons",
+      "name": "Each stale unit is named as auth:D003, with its state; each place not intact with its state and where it is now; when not found, the lines it had at the baseline, if it was there; its reasons",
       "fingerprint": "334c-47a606dd2b494177"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 10,
-      "name": "test_each_reason_a_unit_is_stale_is_given_when_several_hold: its reasons",
-      "fingerprint": "7f57-b663c87592ad2214"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 8,
-      "name": "test_every_place_that_changed_is_listed_with_the_lines_it_had: when not found, the lines it had at the baseline, if it was there; test_every_place_that_changed_is_listed_with_the_lines_it_had: each place not intact with its state and where it is now",
-      "fingerprint": "61ea-4a4d428fca108110"
+      "lines": 6,
+      "name": "each cited unit that was reworded or is gone",
+      "fingerprint": "4b64-88290f1e0e3ad16b"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 9,
-      "name": "test_every_reworded_cited_unit_is_named_and_the_first_alone_makes_a_unit_stale: each cited unit that was reworded or is gone",
+      "name": "each cited unit that was reworded or is gone",
       "fingerprint": "6732-1f2b2eefa9273632"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 10,
+      "name": "each cited unit that was reworded or is gone",
+      "fingerprint": "6fe0-046729cf60aa6e49"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 11,
-      "name": "test_lines_moved_to_another_file_are_listed_there_when_their_unit_is_stale: each place not intact with its state and where it is now",
-      "fingerprint": "21cc-4dfe284f1e08cecc"
+      "name": "each cited unit that was reworded or is gone",
+      "fingerprint": "2817-35c46fb62074ffa5"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
-      "name": "test_only_the_places_that_changed_or_moved_are_listed_for_a_stale_unit: each place not intact with its state and where it is now",
+      "name": "each place not intact with its state and where it is now",
       "fingerprint": "98e5-8d9e1ec977190caf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "each place not intact with its state and where it is now",
+      "fingerprint": "93da-170cbd43632147f1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 11,
+      "name": "each place not intact with its state and where it is now",
+      "fingerprint": "21cc-4dfe284f1e08cecc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "each place not intact with its state and where it is now; when not found, the lines it had at the baseline, if it was there",
+      "fingerprint": "039b-dacc372f2a6ed556"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "each place not intact with its state and where it is now; when not found, the lines it had at the baseline, if it was there",
+      "fingerprint": "61ea-4a4d428fca108110"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "files not committed",
+      "fingerprint": "433a-a5a39683667d61a0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "files not committed",
+      "fingerprint": "9a8f-2ca33e989229bb29"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "files not committed",
+      "fingerprint": "c896-d5e931c319172d8c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "files not committed",
+      "fingerprint": "606a-8245d72544795a8a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "files not committed",
+      "fingerprint": "2dbf-d8636db6c5dde7e8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "its baseline; files not committed",
+      "fingerprint": "afee-92a61fb3a71df05c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 10,
+      "name": "its reasons",
+      "fingerprint": "7f57-b663c87592ad2214"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "when not found, the lines it had at the baseline, if it was there",
+      "fingerprint": "44d1-bab5595dc4ff7974"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 20,
+      "name": "when not found, the lines it had at the baseline, if it was there",
+      "fingerprint": "9bec-73bf865a4cf9e653"
     }
   ],
   "references": {

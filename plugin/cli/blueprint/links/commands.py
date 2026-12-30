@@ -45,6 +45,7 @@ def stale_unit(root: Path, found: Report, name: str, dirty: set[str]) -> dict[st
         if short_name in found.records:
             files.add(unit_file(found.records[short_name].folder, number).relative_to(root).as_posix())
     short_name, _, number = name.partition(":")
+    history.check_full_history(root)  # a unit stale by its wording alone was not checked for it yet
     baseline = history.last_written(root, links_path(root, found.records[short_name].folder, number))
     cited = [{"unit": of, "gone": gone} for of, gone in unit.cited.items()]
     return (
@@ -75,7 +76,6 @@ def where_it_was(root: Path, baseline: str | None, found: Traced) -> dict[str, o
     # the file did not hold them there either, as after a squash merge.
     if found.now is not None:
         return {}
-    history.check_full_history(root)  # fewer lines than are looked for elsewhere were not checked for it yet
     held = None if baseline is None else history.lines_at(root, baseline, found.place.file)
     was = located(held, found.place, found.place.file)
     return {"was": None if was is None else {"start": was.start, "end": was.end}}

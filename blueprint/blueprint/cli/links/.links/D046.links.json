@@ -16,62 +16,62 @@
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 10,
-      "name": "checked_path: takes a file by its path from the repository root",
-      "fingerprint": "3788-969c67ba255c8f17"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 16,
       "name": "returns each unit with an anchor in it, with title and statement",
       "fingerprint": "6aca-b7357aab9f116ec7"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 10,
+      "name": "takes a file by its path from the repository root",
+      "fingerprint": "3788-969c67ba255c8f17"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 4,
-      "name": "test_show_finds_no_unit_for_a_file_that_holds_only_its_tests_or_that_none_names: a unit with only a proof there is left out, and a file with no anchor returns none",
-      "fingerprint": "f8e4-98f20ea720882d89"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 6,
-      "name": "test_show_refuses_a_path_a_links_file_would_not_hold: takes a file by its path from the repository root",
-      "fingerprint": "af34-d6c4f87b2d60b932"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 4,
-      "name": "test_show_returns_the_units_linked_to_code_in_the_file_with_title_and_statement: returns each unit with an anchor in it, with title and statement",
-      "fingerprint": "c068-224c205a6d440c62"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 17,
-      "name": "test_show_returns_units_of_every_record_a_systems_too_and_of_any_anchor_and_leaves_out_the_rest: returns each unit with an anchor in it, with title and statement",
-      "fingerprint": "62c1-810714f41afd78bd"
+      "lines": 5,
+      "name": "a damaged links file fails it",
+      "fingerprint": "839d-e66d06a1656dbb64"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 7,
-      "name": "test_show_stops_at_a_damaged_links_file_and_at_a_damaged_unit_of_the_file: a damaged links file fails it",
+      "name": "a damaged links file fails it",
       "fingerprint": "03eb-ac8b304a94a85833"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 5,
-      "name": "test_show_stops_at_a_damaged_links_file_of_any_record: a damaged links file fails it",
-      "fingerprint": "839d-e66d06a1656dbb64"
+      "lines": 4,
+      "name": "a unit with only a proof there is left out, and a file with no anchor returns none",
+      "fingerprint": "f8e4-98f20ea720882d89"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "returns each unit with an anchor in it, with title and statement",
+      "fingerprint": "c068-224c205a6d440c62"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 7,
+      "name": "returns each unit with an anchor in it, with title and statement",
+      "fingerprint": "54e7-02f7b926722aa400"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 17,
+      "name": "returns each unit with an anchor in it, with title and statement",
+      "fingerprint": "62c1-810714f41afd78bd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "takes a file by its path from the repository root",
+      "fingerprint": "af34-d6c4f87b2d60b932"
     }
   ],
   "references": {
     "plugin:D015": "cbe81cb8714c9fc8"
-  },
-  "unproven": [
-    {
-      "claim": "a unit is returned whichever of its anchors is in the file",
-      "note": "P2 links two anchors, a.py and b.py, and asks only for b.py, the last one; every other test has one anchor. Looking at the last anchor alone, kept.anchors[-1], at commands.py:98 leaves out a unit whose first anchor is in the file, and every test stays green. P2 asking for a.py too would catch it."
-    }
-  ]
+  }
 }
