@@ -98,6 +98,14 @@ def test_a_damaged_unit_is_revised_whatever_its_file_holds(repo, auth, cli, text
     assert json.loads(unit_file(repo, "D001").read_text()) == {"id": "D001"} | UNIT
 
 
+def test_a_unit_that_cites_a_damaged_one_is_revised(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    unit_file(repo, "D001").write_text("{")
+    add_unit(repo, "D002")
+    code, reply = cli("unit", "revise", "auth", "--unit", "D002", stdin=UNIT | {"why": "As [[D001]] says."})
+    assert code == 0, reply
+
+
 def test_the_repair_of_a_damaged_unit_is_refused_until_its_place_is_right(repo, auth, cli):
     edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
     add_unit(repo, "D001", title="", topic="interface", section="gone")

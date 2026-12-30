@@ -1,7 +1,7 @@
 {
   "id": "C003",
   "title": "Code moved on a branch after linking is lost after a squash merge",
-  "statement": "A unit whose code moved to another file on a branch, or whose file was renamed, after its links file was written reads as stale on the branch's squash commit, until it is linked again.",
+  "statement": "A unit whose code moved to another file on a branch, or whose file was renamed, after its links file was written on that branch, reads as stale on the branch's squash commit, until it is linked again.",
   "why": "The squash commit is the baseline ([[D008]]), and in it the code is already where it went, so git sees no move. links check names a moved unit, and linking it again before the merge avoids this. A known limit, from the second review of #447.",
   "topic": "data"
 }

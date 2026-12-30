@@ -64,6 +64,8 @@ def report_of(tree: Records) -> Report:
     planned: list[str] = []
     damaged: dict[str, list[Path]] = {}
     records = tree.by_name()
+    for record in records.values():
+        _ = record.types  # refused when record.json cannot be used: it says which units are counted (fault:D002)
     for short_name, record in records.items():
         folder, numbers, units, held = record.folder, record.numbers, record.units, record.links
         wordings |= {f"{short_name}:{number}": unit.wording for number, unit in units.sound.items()}

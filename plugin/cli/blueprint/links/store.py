@@ -10,7 +10,8 @@ from blueprint.unit.model import Kind
 RELINK = (
     f" A file in {LINKS_FOLDER} keeps the units its unit cited when it was linked: once that unit no longer cites "
     "them, `blueprint unit link <short_name> --unit <number>`, sent the anchors and proofs its links file holds, at "
-    "the lines they are at now, writes its references anew."
+    "the lines they are at now, writes its references anew. When it has no unit, tell the user to remove the file "
+    "with `git rm`."
 )
 
 
