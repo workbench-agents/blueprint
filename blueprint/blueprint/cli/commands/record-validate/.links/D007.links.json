@@ -4,17 +4,47 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 2,
+      "name": "validate: no name: With no name every record is checked",
+      "fingerprint": "c950-75fb26a607241064"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 18,
-      "name": "validate_all",
+      "name": "validate_all: It answers valid, checked, and for each invalid record only its number of issues and the count by kind",
       "fingerprint": "5a0c-62011b4ca2936755"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "validate_all: detail: detail names the call that returns one record's issues",
+      "fingerprint": "9508-95084f3d94584461"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 6,
+      "name": "test_two_top_records_each_report_the_other: It answers valid, checked, and for each invalid record only its number of issues and the count by kind",
+      "fingerprint": "ae4d-4e74ffea6345617a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 18,
+      "name": "test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer: No problem or fix text is in it",
+      "fingerprint": "e98a-ac4f01f8003efb53"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 17,
-      "name": "test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised",
+      "name": "test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised: With no name every record is checked; test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised: It answers valid, checked, and for each invalid record only its number of issues and the count by kind; test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised: detail names the call that returns one record's issues",
       "fingerprint": "31a3-555e126e145b5a0d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 6,
+      "name": "test_validate_without_a_name_checks_a_nested_record: With no name every record is checked",
+      "fingerprint": "3e0f-3b53b9e1548ad98a"
     }
   ],
   "references": {}

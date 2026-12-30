@@ -5,15 +5,21 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 16,
-      "name": "validate",
+      "name": "validate: A repeated call is harmless, as it only reads",
       "fingerprint": "584c-ccf24eea0b9e4fed"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 17,
+      "name": "test_a_folder_record_create_has_not_written_into_yet_is_reported_until_the_write_ends: It takes no lock",
+      "fingerprint": "acd2-5c38ec690f6f4dda"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 6,
-      "name": "test_validating_writes_nothing_and_a_repeat_answers_the_same",
+      "name": "test_validating_writes_nothing_and_a_repeat_answers_the_same: A repeated call is harmless, as it only reads",
       "fingerprint": "157a-68f45148895db165"
     }
   ],

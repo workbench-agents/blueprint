@@ -3,18 +3,30 @@
   "wording": "b917d32e397807f8",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 7,
+      "name": "the command links check: check is kept for the stale check and the check of a pull request; no other command is named so",
+      "fingerprint": "4dc6-f65bd7d5a025350f"
+    },
+    {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 6,
-      "name": "the command record validate",
+      "name": "the command record validate: The command is record validate",
       "fingerprint": "4dc6-8885ab388c449bb9"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread: check is kept for the stale check and the check of a pull request; no other command is named so",
+      "fingerprint": "6596-e0262c4ea327a40a"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 4,
-      "name": "test_an_extra_or_malformed_argument_is_refused",
-      "fingerprint": "9314-e1c4e116c68fed2d"
+      "name": "test_a_new_planned_record_is_valid: The command is record validate",
+      "fingerprint": "9736-278ace507e3b4e38"
     }
   ],
   "references": {

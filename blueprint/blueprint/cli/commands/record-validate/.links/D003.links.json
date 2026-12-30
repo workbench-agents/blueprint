@@ -3,18 +3,48 @@
   "wording": "6f615137195785a2",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 5,
+      "name": "main: a crash: A crash answers failed",
+      "fingerprint": "290a-9576b0e1ab13e660"
+    },
+    {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 10,
-      "name": "validate: the record found",
+      "name": "validate: the record found: No such record answers failed",
       "fingerprint": "584c-51a440e33332974d"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 5,
+      "name": "repo_root: no repository: No repository answers failed",
+      "fingerprint": "aa40-858748173f250001"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 11,
+      "name": "find: no such record: No such record answers failed",
+      "fingerprint": "f2dd-fcfaacd4e54f7888"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 22,
+      "name": "test_a_crash_is_an_internal_error_with_the_details_in_a_file: A crash answers failed",
+      "fingerprint": "1284-2caa01b877aef6de"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 4,
-      "name": "test_a_record_that_is_not_there_is_not_found",
+      "name": "test_a_record_that_is_not_there_is_not_found: No such record answers failed",
       "fingerprint": "fbd1-696ec3e5162d6f5c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 7,
+      "name": "test_outside_a_git_repository_is_an_environment_error: No repository answers failed",
+      "fingerprint": "3618-99ae28250f086614"
     }
   ],
   "references": {}

@@ -5,15 +5,27 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 6,
-      "name": "validate: one list",
+      "name": "validate: one list: The issues are one list, not grouped",
       "fingerprint": "2be4-221d39a8687d75fb"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 7,
+      "name": "issues_of: The issues are one list, not grouped",
+      "fingerprint": "0474-b05888b2e105891e"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 4,
+      "name": "test_structure_issues_come_last_in_a_records_list: The issues are one list, not grouped",
+      "fingerprint": "5cab-f39750f81f4c0ea3"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 15,
-      "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order",
+      "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order: The issues are one list, not grouped",
       "fingerprint": "7fd6-2f3673331ea2df7b"
     }
   ],

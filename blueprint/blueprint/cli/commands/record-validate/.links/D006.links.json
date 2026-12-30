@@ -5,13 +5,19 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
-      "name": "validate: structure",
+      "name": "validate: structure: record validate reports a structure issue",
       "fingerprint": "2be4-2be4674cfb2d06a9"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 1,
+      "name": "issues_of: of: record validate reports a faulty of",
+      "fingerprint": "4368-43681f2822136b28"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 24,
-      "name": "of_issues",
+      "name": "of_issues: record validate reports a faulty of",
       "fingerprint": "0c76-cad0f76ac39e4242"
     }
   ],
@@ -19,8 +25,14 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 17,
-      "name": "test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_when_shown",
+      "name": "test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_when_shown: record validate reports a structure issue; test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_when_shown: record show mentions neither",
       "fingerprint": "3927-deafdfcfe23ee2e8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 16,
+      "name": "test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: record validate reports a faulty of",
+      "fingerprint": "c27f-203bcff3e97b8e4f"
     }
   ],
   "references": {}

@@ -3,30 +3,78 @@
   "wording": "7e074a8534fec38f",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 8,
+      "name": "read_record: not JSON: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "ada5-cb14905de299dbb1"
+    },
+    {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 19,
-      "name": "issues_of",
-      "fingerprint": "d7c6-cf62991963c861a6"
+      "lines": 9,
+      "name": "damaged_links: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "9d43-d8713f79ee695c2e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 7,
+      "name": "issues_of: The rest of the record is still checked as far as it can be",
+      "fingerprint": "0474-b05888b2e105891e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 3,
+      "name": "links_issues: a damaged links file: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "0565-c352d9767902228b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 11,
+      "name": "outline_issues: a damaged outline: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "54dd-d4574e603db0f39e"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 12,
-      "name": "unit_file_issues",
+      "name": "record_issues: a faulty record file: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "7f31-9304b770dce2c207"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 12,
+      "name": "unit_file_issues: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
       "fingerprint": "fac5-369dc02515c4a7ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/stored.py",
+      "lines": 7,
+      "name": "read: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "14e3-1f9f4b6131549c5f"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 4,
+      "name": "test_structure_issues_come_last_in_a_records_list: The rest of the record is still checked as far as it can be",
+      "fingerprint": "5cab-f39750f81f4c0ea3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 18,
+      "name": "test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer: A record file, outline, unit file or links file that cannot be parsed is an issue of that file; test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer: The rest of the record is still checked as far as it can be",
+      "fingerprint": "e98a-ac4f01f8003efb53"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 23,
-      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked",
+      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: A record file, outline, unit file or links file that cannot be parsed is an issue of that file; test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: The rest of the record is still checked as far as it can be",
       "fingerprint": "af34-273cfb19c96733e8"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 7,
-      "name": "test_a_unit_file_that_is_not_json_is_an_issue",
-      "fingerprint": "1589-6d8d35256c19e006"
+      "name": "test_the_links_files_are_checked_while_the_record_file_is_faulty: The rest of the record is still checked as far as it can be",
+      "fingerprint": "493a-0110533dd889a2ee"
     }
   ],
   "references": {}

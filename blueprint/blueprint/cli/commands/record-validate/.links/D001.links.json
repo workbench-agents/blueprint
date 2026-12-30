@@ -5,22 +5,88 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 16,
-      "name": "validate",
+      "name": "validate: Validating a broken record answers ok, with valid and issues",
       "fingerprint": "584c-ccf24eea0b9e4fed"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 8,
+      "name": "misplaced_fix: Its words are those of record show where show has them",
+      "fingerprint": "9a1d-b85d57ad650f6232"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 13,
-      "name": "Issue",
+      "name": "Issue: An issue names its file and its unit when it has one, a kind, the problem and the fix",
       "fingerprint": "bd18-c546c76aabc98d94"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 10,
+      "name": "IssueKind: The kind is from a closed set",
+      "fingerprint": "27ca-6c4e9a19b40d865a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 11,
+      "name": "place_issues: Its words are those of record show where show has them",
+      "fingerprint": "e3c5-bc43982510649966"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 4,
+      "name": "record_issues: the counters: Its words are those of record show where show has them",
+      "fingerprint": "bdea-c9629e3c30c6fcae"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 2,
+      "name": "record_issues: the fault of the record file: Its words are those of record show where show has them",
+      "fingerprint": "aa64-cbabc2cad222dba3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 18,
-      "name": "test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer",
+      "name": "test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer: Validating a broken record answers ok, with valid and issues",
       "fingerprint": "e98a-ac4f01f8003efb53"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 19,
+      "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none: An issue names its file and its unit when it has one, a kind, the problem and the fix",
+      "fingerprint": "4d8f-b5dd89c937f8fcb2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 9,
+      "name": "test_a_file_in_the_links_folder_that_is_not_a_links_file_is_an_issue_and_a_dot_file_is_not: An issue names its file and its unit when it has one, a kind, the problem and the fix",
+      "fingerprint": "e619-be1a02ce1c9f0f67"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 11,
+      "name": "test_a_misplaced_unit_is_an_issue_with_the_problem_and_fix_of_record_show: Its words are those of record show where show has them",
+      "fingerprint": "1433-87d05365d47ac21c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 4,
+      "name": "test_a_new_planned_record_is_valid: Validating a broken record answers ok, with valid and issues",
+      "fingerprint": "9736-278ace507e3b4e38"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 15,
+      "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order: An issue names its file and its unit when it has one, a kind, the problem and the fix",
+      "fingerprint": "7fd6-2f3673331ea2df7b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 12,
+      "name": "test_the_kinds_of_issue_are_the_fixed_list: The kind is from a closed set",
+      "fingerprint": "99e5-7ba83e8e32c0ab81"
     }
   ],
   "references": {}
