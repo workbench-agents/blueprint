@@ -1,6 +1,6 @@
 {
   "state": "verified",
-  "wording": "ac599e43582220b3",
+  "wording": "53d0a6cf33110ff0",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/linking.py",
@@ -11,14 +11,14 @@
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 5,
-      "name": "prepared: what a verifier confirmed still holds: a verified unit stays so only when the very same link is sent: same text, same files, same wording",
+      "name": "prepared: what a verifier confirmed still holds: a verified unit stays so only when the very same link is sent: same text, whichever file it is in, same wording",
       "fingerprint": "db3f-38c1fd4bd9d6725a"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 8,
-      "name": "same_link: a verified unit stays so only when the very same link is sent: same text, same files, same wording",
-      "fingerprint": "4791-b96948bbba41c805"
+      "name": "same_link: a verified unit stays so only when the very same link is sent: same text, whichever file it is in, same wording",
+      "fingerprint": "4791-4f404ad6084aea39"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
@@ -54,9 +54,27 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "it keeps its unproven claims, whichever file the same text is in now",
+      "fingerprint": "4ae7-9097ce6645dd384d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 15,
-      "name": "linked where its code went, a unit waits again",
-      "fingerprint": "c9ea-a87a75764a889a80"
+      "name": "it stays verified in whatever order its places are sent",
+      "fingerprint": "ef56-12d66988e12efb50"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 9,
+      "name": "it stays verified only when no place was dropped",
+      "fingerprint": "7161-48fc147cde39e732"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "it stays verified, whichever file the same text is in now",
+      "fingerprint": "4ae7-47a6550ad40fc2f4"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
@@ -73,19 +91,19 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 11,
-      "name": "test_a_verified_unit_linked_again_after_a_rewording_is_implemented_again: a verified unit stays so only when the very same link is sent: same text, same files, same wording",
+      "name": "test_a_verified_unit_linked_again_after_a_rewording_is_implemented_again: a verified unit stays so only when the very same link is sent: same text, whichever file it is in, same wording",
       "fingerprint": "d97d-ece678f076d1e29b"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 16,
-      "name": "test_a_verified_unit_linked_to_anything_else_is_implemented_again: a verified unit stays so only when the very same link is sent: same text, same files, same wording",
-      "fingerprint": "af34-87c6645b1fd81967"
+      "lines": 12,
+      "name": "test_a_verified_unit_linked_to_anything_else_is_implemented_again: a verified unit stays so only when the very same link is sent: same text, whichever file it is in, same wording",
+      "fingerprint": "af34-02d13a401e87dfc9"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 5,
-      "name": "test_sending_the_same_link_again_keeps_a_unit_verified_whatever_its_places_are_named: a verified unit stays so only when the very same link is sent: same text, same files, same wording",
+      "name": "test_sending_the_same_link_again_keeps_a_unit_verified_whatever_its_places_are_named: a verified unit stays so only when the very same link is sent: same text, whichever file it is in, same wording",
       "fingerprint": "dd39-ebfaf25d7750a800"
     },
     {

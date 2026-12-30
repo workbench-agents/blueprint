@@ -24,7 +24,7 @@
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 57,
       "name": "the links file, owned and written by the CLI, holds all of the implementation",
-      "fingerprint": "a453-d53f200ac18f3411"
+      "fingerprint": "a453-3563026b1c63c9cc"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",

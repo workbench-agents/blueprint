@@ -144,10 +144,10 @@ class LinksFile(BaseModel):
         return self
 
     def same_link(self, other: "LinksFile") -> bool:
-        # Whether both tie the same wording, and that of the same cited units, to the same code of the same files,
-        # whatever the places are named.
+        # Whether both tie the same wording, and that of the same cited units, to the same code, whichever file it is in
+        # and whatever the places are named.
         def told(links: "LinksFile") -> tuple[object, ...]:
-            places = ({(place.file, place.fingerprint) for place in of} for of in (links.anchors, links.proofs))
+            places = (sorted(place.fingerprint for place in of) for of in (links.anchors, links.proofs))
             return links.wording, links.references, *places
 
         return told(self) == told(other)

@@ -280,21 +280,26 @@ def test_an_unproven_unit_waits_again_once_it_is_linked_after_a_change(linked, c
     assert (again["waiting"], again["unproven"], kept(cli)) == ({"auth": ["D001"]}, {}, None)
 
 
-@pytest.mark.parametrize(("file", "again"), [("src/login.py", False), ("src/signin.py", True)])
-def test_an_unproven_unit_waits_again_once_it_is_linked_in_another_file(linked, cli, file, again):
-    # The text is the same, and what stands around it in another file may not be. Shifted in its own, it is the same
-    # link.
+@pytest.mark.parametrize("folder", [".", "app"])
+def test_what_was_found_unproven_is_kept_when_the_code_only_moved(linked, cli, folder):
     found_unproven(cli)
     commit(linked, "verify")
-    if again:
-        git(linked, "mv", "src/login.py", file)
-    else:
-        (linked / file).write_text("# new\n" + (linked / file).read_text())
-    [unit] = show(cli, "auth", "--unit", "D001")["units"]
-    start, end = unit["anchors"]["A1"]["at"].partition(":")[2].split("-")
-    link = LINK | {"anchors": [{"file": file, "start": int(start), "end": int(end)}]}
+    link_where_it_moved(linked, cli, folder)
+    assert (show(cli)["waiting"], kept(cli)) == ({}, KEPT)
+
+
+def link_where_it_moved(repo: Path, cli, folder: str) -> None:
+    # The code and the test of auth:D001 move down in their files, or into those of the folder, and the unit is linked
+    # there.
+    link = {}
+    for kind, was, start, end in (("anchors", "src/login.py", 4, 5), ("proofs", "tests/test_login.py", 1, 2)):
+        now = (Path(folder) / was).as_posix()
+        text = (repo / was).read_text()
+        (repo / now).parent.mkdir(parents=True, exist_ok=True)
+        git(repo, "mv", "-k", was, now)
+        (repo / now).write_text("# new\n" + text)
+        link[kind] = [{"file": now, "start": start + 1, "end": end + 1}]
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=link)[0] == 0
-    assert (show(cli)["waiting"], kept(cli)) == (({"auth": ["D001"]}, None) if again else ({}, KEPT))
 
 
 def test_sending_the_same_link_again_keeps_what_was_found_unproven(linked, cli):
@@ -427,19 +432,51 @@ def test_sending_the_same_link_again_keeps_a_unit_verified_whatever_its_places_a
     assert state(linked) == "verified"
 
 
+@pytest.mark.parametrize("folder", [".", "app"])
+def test_a_verified_unit_stays_so_when_its_code_only_moved(linked, cli, folder):
+    judge(cli, judged(cli))
+    commit(linked, "verify")
+    link_where_it_moved(linked, cli, folder)
+    assert state(linked) == "verified"
+
+
+@pytest.mark.parametrize("kind", ["anchors", "proofs"])
+def test_a_verified_unit_stays_so_in_whatever_order_its_places_are_sent(linked, cli, kind):
+    other = {
+        "anchors": {"file": "src/login.py", "start": 8, "end": 9},
+        "proofs": {"file": "tests/test_login.py", "start": 2, "end": 2},
+    }[kind]
+    places = [*LINK[kind], other]
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK | {kind: places})[0] == 0
+    seen = {"anchors": ["A1", "A2"], "proofs": [{"proof": proof, "breaks": "return None"} for proof in ("P1", "P2")]}
+    judge(cli, judged(cli, PROVEN | {kind: seen[kind]}))
+    assert state(linked) == "verified"
+    # One of the two orders is not the one the links file holds.
+    for sent in (places, places[::-1]):
+        assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK | {kind: sent})[0] == 0
+        assert state(linked) == "verified"
+
+
+def test_a_verified_unit_that_loses_one_of_two_places_with_the_same_text_is_implemented_again(linked, cli):
+    (linked / "src" / "copy.py").write_text((linked / "src" / "login.py").read_text())
+    git(linked, "add", "-A")
+    twice = LINK | {"anchors": [*LINK["anchors"], LINK["anchors"][0] | {"file": "src/copy.py"}]}
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=twice)[0] == 0
+    judge(cli, judged(cli, PROVEN | {"anchors": ["A1", "A2"]}))
+    assert state(linked) == "verified"
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    assert state(linked) == "implemented"
+
+
 @pytest.mark.parametrize(
     "link",
     [
         LINK | {"anchors": [{"file": "src/login.py", "start": 8, "end": 9}]},
         LINK | {"proofs": [{"file": "tests/test_login.py", "start": 2, "end": 2}]},
         LINK | {"anchors": LINK["proofs"], "proofs": LINK["anchors"]},
-        # The same text in another file is other code: what it calls may differ.
-        LINK | {"anchors": [{"file": "src/other.py", "start": 1, "end": 2}]},
     ],
 )
 def test_a_verified_unit_linked_to_anything_else_is_implemented_again(linked, cli, link):
-    (linked / "src" / "other.py").write_text("def login(user):\n    return check(user)\n")
-    git(linked, "add", "-A")
     judge(cli, judged(cli))
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=link)[0] == 0
     assert state(linked) == "implemented"
