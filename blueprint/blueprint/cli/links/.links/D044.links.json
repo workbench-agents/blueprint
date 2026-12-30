@@ -4,19 +4,33 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 174,
-      "end": 187,
+      "start": 137,
+      "end": 150,
       "name": "two places now at the same lines count as one",
       "fingerprint": "afa49284b9999dfa"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "start": 169,
+      "end": 172,
+      "name": "A links file written then holds it once",
+      "fingerprint": "d70d20e7375b1354"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 277,
-      "end": 291,
-      "name": "two anchors now at the same lines count as one",
-      "fingerprint": "f47bb1d14b30c25d"
+      "start": 390,
+      "end": 396,
+      "name": "A links file written then holds it once",
+      "fingerprint": "6c89be4712afd513"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 502,
+      "end": 519,
+      "name": "two anchors now at the same lines count as one; A links file written then holds it once",
+      "fingerprint": "b981694e2864e288"
     }
   ],
   "references": {}

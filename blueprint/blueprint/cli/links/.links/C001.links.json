@@ -18,45 +18,87 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 157,
+      "end": 164,
+      "name": "A fault that no command can repair is left to the user",
+      "fingerprint": "f0ba3a94166959c2"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
       "start": 167,
       "end": 175,
       "name": "damaged_links",
       "fingerprint": "d8713f79ee695c2e"
     },
     {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "start": 178,
+      "end": 185,
+      "name": "A fault that no command can repair is left to the user",
+      "fingerprint": "f55743c6cc1a6cc6"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/citations.py",
       "start": 120,
       "end": 147,
-      "name": "wordings: each fix",
+      "name": "each fix",
       "fingerprint": "a7ac21159494c537"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "start": 382,
+      "end": 399,
+      "name": "Linked again before another unit is removed",
+      "fingerprint": "d2d6972ce8028e4c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "start": 482,
+      "end": 486,
+      "name": "A fault that no command can repair is left to the user",
+      "fingerprint": "0a799233b246fbff"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1139,
-      "end": 1154,
+      "start": 1147,
+      "end": 1149,
+      "name": "A unit is revised or repaired before it is linked",
+      "fingerprint": "fc0f241b29657a73"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1158,
+      "end": 1165,
+      "name": "A unit is revised or repaired before it is linked",
+      "fingerprint": "1f205fc84c0afdf0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1177,
+      "end": 1192,
       "name": "test_a_citation_of_no_unit_is_fixed_by_revising_the_unit_and_then_it_links",
       "fingerprint": "4b5682953b3a6a77"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1157,
-      "end": 1166,
+      "start": 1195,
+      "end": 1204,
       "name": "test_a_citation_of_a_short_name_two_records_share_is_left_to_the_user",
       "fingerprint": "24081327d218c71e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1186,
-      "end": 1198,
+      "start": 1224,
+      "end": 1236,
       "name": "test_a_unit_removed_from_a_links_file_by_linking_again_after_its_citation_is_revised",
       "fingerprint": "9d204dfdd74a64d5"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1211,
-      "end": 1217,
+      "start": 1249,
+      "end": 1255,
       "name": "test_a_damaged_links_file_is_reported_with_what_it_holds_and_unit_link_as_its_fix",
       "fingerprint": "3fc0254fa0cc5c51"
     }

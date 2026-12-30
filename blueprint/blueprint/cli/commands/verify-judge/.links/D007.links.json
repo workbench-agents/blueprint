@@ -27,17 +27,24 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 145,
-      "end": 147,
+      "start": 175,
+      "end": 177,
       "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss; Such a proof serves the claim",
       "fingerprint": "f30df1d4a5547c8d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 297,
-      "end": 299,
+      "start": 349,
+      "end": 351,
       "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss; Such a proof serves the claim",
       "fingerprint": "3b18a0f73f334708"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 360,
+      "end": 375,
+      "name": "Each proof named serves the claim",
+      "fingerprint": "f70464bbc49efe17"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
