@@ -261,7 +261,7 @@ def test_a_damaged_file_a_command_does_not_read_does_not_stop_it(linked, cli):
     outline_file(linked).write_text("{")
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
     assert cli("unit", "remove", "auth", "--unit", "R001")[0] == 0
-    for command in (("links", "check"), ("verify", "show"), ("badge", "show")):
+    for command in (("links", "check"), ("links", "show", "src/login.py"), ("verify", "show"), ("badge", "show")):
         assert cli(*command)[0] == 0
     assert cli("outline", "revise", "auth", stdin={})[0] == 0
     write_links(linked, "D001", "{")
@@ -347,6 +347,13 @@ def test_units_are_counted_only_once_every_record_file_can_be_used(linked, cli, 
     code, reply = cli(*command)
     assert (code, reply["error"]) == (1, "invalid_input"), reply
     assert "blueprint/auth/record.json" in reply["message"]
+
+
+@pytest.mark.parametrize("command", [("links", "check"), ("badge", "show"), ("verify", "show")])
+def test_units_are_counted_while_a_counter_is_too_low(linked, cli, command):
+    edit_record(linked, next_number={"D": 1, "C": 1, "R": 1})
+    code, reply = cli(*command)
+    assert code == 0, reply
 
 
 def test_units_are_not_counted_while_the_record_file_of_a_later_record_cannot_be_used(linked, cli):

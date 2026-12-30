@@ -42,7 +42,7 @@ EOF
 
 ## 4. The first records beneath it
 
-Ask what the system is made of: each part someone would change on its own, such as a service, a library, a command-line tool, a skill or an agent, gets a record beneath the top one. Its types come from what it is (`code`, `command`, `skill`, `agent`, or `system` for a part that has parts of its own). Create them one by one, with the user:
+Ask what the system is made of: each part that a caller or a reader addresses, such as a service, a library, a command-line tool, a skill or an agent, gets a record beneath the top one. A shallow tree is preferred: a part gets records of its own beneath it only when it has parts that are addressed by themselves. Its types come from what it is (`code`, `command`, `skill`, `agent`, or `system` for a part that has parts of its own). Create them one by one, with the user:
 
 ```bash
 blueprint record create --under billing <<'EOF'

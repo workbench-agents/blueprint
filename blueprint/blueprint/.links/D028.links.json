@@ -5,93 +5,93 @@
     {
       "file": "plugin/cli/blueprint/guide/records.md",
       "lines": 1,
-      "name": "the skill records: a new noun is a new child",
+      "name": "the skill records: A new noun is a new child",
       "fingerprint": "1b4c-1b4cf79d8c3de543"
     },
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 1,
-      "name": "create: the folder: each record sits in the folder of the system it is part of",
+      "name": "create: the folder: Each record sits in the folder of the system it is part of",
       "fingerprint": "3185-3185497952fe60fe"
     },
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 2,
-      "name": "create: the write: a new noun is a new child",
+      "name": "create: the write: A new noun is a new child",
       "fingerprint": "99ed-58fe753142f74ad9"
     },
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 11,
-      "name": "top_folder: records form a tree, under one top record",
+      "name": "top_folder: Records form a tree, under one top record",
       "fingerprint": "d246-cd540b1a7e307332"
     },
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 9,
-      "name": "under_folder: each record sits in the folder of the system it is part of",
+      "name": "under_folder: Each record sits in the folder of the system it is part of",
       "fingerprint": "99d1-e6b558b935f6624c"
     },
     {
       "file": "plugin/cli/blueprint/record/size.py",
       "lines": 3,
-      "name": "the hint of the size: records are cut by noun",
+      "name": "the hint of the size: Records are cut by noun",
       "fingerprint": "c641-55ac8518fc3abb16"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
       "lines": 2,
-      "name": "a record that holds others and is no system: each record sits in the folder of the system it is part of",
+      "name": "a record that holds others and is no system: Each record sits in the folder of the system it is part of",
       "fingerprint": "7f14-4a96b852895fb46f"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
       "lines": 8,
-      "name": "beside_top: records form a tree, under one top record",
+      "name": "beside_top: Records form a tree, under one top record",
       "fingerprint": "617d-c58f870a872439d6"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "lines": 1,
-      "name": "the skill init: records are cut by noun",
-      "fingerprint": "51d6-51d693f3df22ae85"
+      "name": "the skill init: Records are cut by noun; the skill init: A noun is what a caller or a reader addresses",
+      "fingerprint": "8d83-8d83f2034a9fa6bf"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
-      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: each record sits in the folder of the system it is part of; test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: a new noun is a new child",
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: A new noun is a new child; test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: Each record sits in the folder of the system it is part of",
       "fingerprint": "e377-b39e58e8e84aa737"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 8,
-      "name": "test_under_has_to_name_a_system: each record sits in the folder of the system it is part of",
+      "name": "test_under_has_to_name_a_system: Each record sits in the folder of the system it is part of",
       "fingerprint": "8475-7adcf7a3fd155793"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 15,
-      "name": "test_under_is_required_and_its_hint_names_tree_init_when_there_is_no_tree: records form a tree, under one top record",
+      "name": "test_under_is_required_and_its_hint_names_tree_init_when_there_is_no_tree: Records form a tree, under one top record",
       "fingerprint": "5a4d-46aee2770a63b493"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 8,
-      "name": "test_a_record_that_holds_records_and_is_no_system_is_a_structure_issue: each record sits in the folder of the system it is part of",
+      "name": "test_a_record_that_holds_records_and_is_no_system_is_a_structure_issue: Each record sits in the folder of the system it is part of",
       "fingerprint": "36dc-d863371e60eb79f0"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 6,
-      "name": "test_two_top_records_each_report_the_other: records form a tree, under one top record",
+      "name": "test_two_top_records_each_report_the_other: Records form a tree, under one top record",
       "fingerprint": "ae4d-4e74ffea6345617a"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 10,
-      "name": "test_a_second_init_is_a_conflict_that_names_the_top_record: records form a tree, under one top record",
+      "name": "test_a_second_init_is_a_conflict_that_names_the_top_record: Records form a tree, under one top record",
       "fingerprint": "6c2f-4bd652d4f65590f4"
     }
   ],

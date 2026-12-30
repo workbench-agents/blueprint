@@ -5,71 +5,71 @@
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 2,
-      "name": "units, the parts: a label, then each part on its own colour",
+      "name": "units, the parts: A label, then each part on its own colour",
       "fingerprint": "aecb-01ff4eb86de075ca"
     },
     {
       "file": "plugin/cli/blueprint/badge/drawing.py",
       "lines": 7,
-      "name": "Colour: in the look of the badges of shields.io",
+      "name": "Colour: In the look of the badges of shields.io",
       "fingerprint": "41d2-3fa39a7a4304cb06"
     },
     {
       "file": "plugin/cli/blueprint/badge/drawing.py",
       "lines": 12,
-      "name": "badge, the parts: a label, then each part on its own colour",
+      "name": "badge, the parts: A label, then each part on its own colour",
       "fingerprint": "af48-ee7d279646cdb4ef"
     },
     {
       "file": "plugin/cli/blueprint/badge/drawing.py",
       "lines": 10,
-      "name": "badge, the picture: in the look of the badges of shields.io; badge, the picture: showing it needs no service outside the repository",
+      "name": "badge, the picture: In the look of the badges of shields.io; badge, the picture: Showing it needs no service outside the repository",
       "fingerprint": "7376-ade64dfbb5c76a23"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 18,
+      "name": "test_a_badge_has_the_look_of_those_of_shields_io: In the look of the badges of shields.io",
+      "fingerprint": "a346-88712b403dc0656b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 5,
-      "name": "test_a_badge_needs_nothing_outside_its_file: showing it needs no service outside the repository",
+      "name": "test_a_badge_needs_nothing_outside_its_file: Showing it needs no service outside the repository",
       "fingerprint": "1d46-0af9cff762295f86"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 8,
-      "name": "test_a_stale_unit_counts_as_stale_alone_and_in_red: in the look of the badges of shields.io",
+      "name": "test_a_stale_unit_counts_as_stale_alone_and_in_red: In the look of the badges of shields.io",
       "fingerprint": "6757-17a15e481e05cae3"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 7,
-      "name": "test_each_text_is_in_the_middle_of_its_box_and_no_wider: a label, then each part on its own colour",
+      "name": "test_each_text_is_in_the_middle_of_its_box_and_no_wider: A label, then each part on its own colour",
       "fingerprint": "4279-34758991cea59f8f"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 5,
-      "name": "test_the_parts_of_a_badge_lie_side_by_side_and_fill_it: a label, then each part on its own colour",
+      "name": "test_the_parts_of_a_badge_lie_side_by_side_and_fill_it: A label, then each part on its own colour",
       "fingerprint": "0fb8-e12f5f6d366daeb1"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 14,
-      "name": "test_the_spec_badge_is_there_once_the_repository_names_its_code: a label, then each part on its own colour",
+      "name": "test_the_spec_badge_is_there_once_the_repository_names_its_code: A label, then each part on its own colour",
       "fingerprint": "0ad5-1d2b64b639484840"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 13,
-      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: a label, then each part on its own colour; test_the_units_badge_counts_each_state_on_a_colour_of_its_own: in the look of the badges of shields.io",
+      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: A label, then each part on its own colour; test_the_units_badge_counts_each_state_on_a_colour_of_its_own: In the look of the badges of shields.io",
       "fingerprint": "4022-2896244e5206dba5"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Its shape is that of shields.io's badges: height, round corners, shading, white Verdana text with a shadow",
-      "note": "No test reads these. All stay green when drawing.py:71 loses rx=\"3\" (square corners), :69-70 and :72 the gradient (flat), :61 the shadow, :73 fill=\"#fff\" (black text) or the font, or :67 and :71-72 get another height. A search of tests/ for height, rx and gradient finds nothing. A test that compares one whole badge with a kept SVG would catch each."
-    }
-  ]
+  "references": {}
 }
