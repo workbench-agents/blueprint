@@ -4,16 +4,46 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 12,
-      "name": "units: the counts of planned, implemented, verified and stale as links check finds them, and the picture; units: a stale unit counts in no other state, and stale is red unless it is 0; units: a system's own unit counts once it is linked",
-      "fingerprint": "16e0-99c889bfd71a3ba1"
+      "lines": 2,
+      "name": "show: units holds the counts of the four states as links check finds them, and the picture",
+      "fingerprint": "9720-290834ef22662a31"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 1,
+      "name": "units, the colours: stale is red unless it is 0",
+      "fingerprint": "aecb-aecbbdf4c6359079"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 8,
+      "name": "units, the counts: a stale unit counts in no other state",
+      "fingerprint": "7ca8-f7d5a1799cf16c15"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 10,
+      "name": "units: units holds the counts of the four states as links check finds them, and the picture",
+      "fingerprint": "21f3-d5a75a35f97688f3"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 2,
+      "name": "report_of, stale or intact: a stale unit counts in no other state",
+      "fingerprint": "0161-4036467c481110f4"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "lines": 4,
+      "name": "planned: a system's own unit counts once it is linked",
+      "fingerprint": "198a-24a447c6cb5af250"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 8,
-      "name": "test_a_stale_unit_counts_as_stale_alone_and_in_red: a stale unit counts in no other state, and stale is red unless it is 0",
+      "name": "test_a_stale_unit_counts_as_stale_alone_and_in_red: a stale unit counts in no other state; test_a_stale_unit_counts_as_stale_alone_and_in_red: stale is red unless it is 0",
       "fingerprint": "6757-17a15e481e05cae3"
     },
     {
@@ -25,13 +55,13 @@
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 3,
-      "name": "test_a_verified_unit_counts_as_verified_alone: the counts of planned, implemented, verified and stale as links check finds them, and the picture",
+      "name": "test_a_verified_unit_counts_as_verified_alone: units holds the counts of the four states as links check finds them, and the picture",
       "fingerprint": "c2a2-12682b5bbdd8af9e"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 13,
-      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: the counts of planned, implemented, verified and stale as links check finds them, and the picture; test_the_units_badge_counts_each_state_on_a_colour_of_its_own: a stale unit counts in no other state, and stale is red unless it is 0",
+      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: units holds the counts of the four states as links check finds them, and the picture; test_the_units_badge_counts_each_state_on_a_colour_of_its_own: stale is red unless it is 0",
       "fingerprint": "4022-2896244e5206dba5"
     }
   ],

@@ -17,13 +17,13 @@
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
       "lines": 1,
-      "name": "stop at a refusal: a count that is refused or gives no units badge leaves the pictures",
+      "name": "stop at a refusal: a count that is refused leaves the pictures as they were",
       "fingerprint": "5b3c-5b3cdfe191045ed4"
     },
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
       "lines": 1,
-      "name": "stop with no units badge: a count that is refused or gives no units badge leaves the pictures",
+      "name": "stop with no units badge: one that gives no units badge leaves the pictures as they were",
       "fingerprint": "5e51-5e51e92864d8d41c"
     },
     {
@@ -43,7 +43,7 @@
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
       "lines": 3,
-      "name": "test_a_count_that_is_refused_hands_over_no_badge: a count that is refused or gives no units badge leaves the pictures",
+      "name": "test_a_count_that_is_refused_hands_over_no_badge: a count that is refused leaves the pictures as they were",
       "fingerprint": "6927-19d983e3adb40102"
     },
     {
@@ -55,7 +55,7 @@
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
       "lines": 4,
-      "name": "test_with_no_units_badge_the_ones_there_stay: a count that is refused or gives no units badge leaves the pictures",
+      "name": "test_with_no_units_badge_the_ones_there_stay: one that gives no units badge leaves the pictures as they were",
       "fingerprint": "a785-7ba37af00bfb4f81"
     }
   ],

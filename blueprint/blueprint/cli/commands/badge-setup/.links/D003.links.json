@@ -4,23 +4,53 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
+      "lines": 3,
+      "name": "the checkout keeps no token: one job draws with no token that can write",
+      "fingerprint": "65de-dc2743636d58c900"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/workflow.yml",
       "lines": 6,
-      "name": "the job that writes: one job draws with no token that can write; the other checks nothing out and runs no code",
+      "name": "the job that writes: another, which may write, takes the pictures as text",
       "fingerprint": "02ed-a09e225ac39fda21"
     },
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
+      "lines": 1,
+      "name": "the pictures it takes: another, which may write, takes the pictures as text",
+      "fingerprint": "a28e-a28ea7200e86022f"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/workflow.yml",
       "lines": 2,
-      "name": "the workflow's permissions: one job draws with no token that can write; the other checks nothing out and runs no code",
+      "name": "the workflow's permissions: one job draws with no token that can write",
       "fingerprint": "3526-e8f2263b0413f251"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/workflow.yml",
+      "lines": 2,
+      "name": "what draw hands over: another, which may write, takes the pictures as text",
+      "fingerprint": "fc4d-af92360524cf8528"
     }
   ],
   "proofs": [
     {
+      "file": "tests/github/workflows/test_blueprint_badges.py",
+      "lines": 3,
+      "name": "test_blueprints_own_workflow_is_the_one_it_ships_but_for_the_cli_it_runs: that job runs neither Blueprint nor code of the repository",
+      "fingerprint": "2e08-6fd77dd7a5baa8f3"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
       "lines": 6,
-      "name": "test_only_the_job_that_runs_no_code_of_the_repository_can_write: one job draws with no token that can write; the other checks nothing out and runs no code",
+      "name": "test_only_the_job_that_runs_no_code_of_the_repository_can_write: one job draws with no token that can write; test_only_the_job_that_runs_no_code_of_the_repository_can_write: another, which may write, takes the pictures as text; test_only_the_job_that_runs_no_code_of_the_repository_can_write: that job checks nothing out",
       "fingerprint": "fec5-534c0cc0a63567c1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "lines": 5,
+      "name": "test_the_badges_are_written_to_their_branch_and_the_rest_of_it_is_kept: another, which may write, takes the pictures as text",
+      "fingerprint": "fa56-fa0f63acaf2ac538"
     }
   ],
   "references": {}

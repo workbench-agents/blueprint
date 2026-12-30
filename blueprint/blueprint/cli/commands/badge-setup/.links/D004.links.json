@@ -4,29 +4,47 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 1,
-      "name": "MARK: a file with the mark is put as this release writes it; one that is so already is not written",
-      "fingerprint": "55f7-55f7530861629c52"
+      "lines": 2,
+      "name": "MARK: the workflow's first line says Blueprint wrote it",
+      "fingerprint": "b51e-9318a94f7bfb737f"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 22,
-      "name": "setup: a file with the mark is put as this release writes it; one that is so already is not written; setup: a file without the mark is kept, and own is true",
-      "fingerprint": "d5c3-09dd5858eed0a05b"
+      "lines": 7,
+      "name": "setup, the file: a file with that line is put as this release writes it, and not written when it is so; setup, the file: a file without it is kept, and own is true",
+      "fingerprint": "7b74-6d6711e78818ec10"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 1,
+      "name": "setup, the reply: a file without it is kept, and own is true",
+      "fingerprint": "75d7-75d7c6de3690e03b"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/workflow.yml",
+      "lines": 1,
+      "name": "the first line: the workflow's first line says Blueprint wrote it",
+      "fingerprint": "1a34-1a34aed674b6347f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 8,
-      "name": "test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back: a file with the mark is put as this release writes it; one that is so already is not written",
+      "name": "test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back: a file with that line is put as this release writes it, and not written when it is so",
       "fingerprint": "e15c-e7e4a91ff314831c"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 7,
-      "name": "test_a_workflow_without_the_mark_is_the_repositorys_own_and_kept: a file without the mark is kept, and own is true",
+      "name": "test_a_workflow_without_the_mark_is_the_repositorys_own_and_kept: a file without it is kept, and own is true",
       "fingerprint": "fb5b-b78b0ea07703b9ce"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 11,
+      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: the workflow's first line says Blueprint wrote it",
+      "fingerprint": "f8dd-81a8f54587b1fb26"
     }
   ],
   "references": {}

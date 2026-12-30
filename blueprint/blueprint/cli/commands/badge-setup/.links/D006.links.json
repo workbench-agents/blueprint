@@ -5,34 +5,70 @@
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 1,
+      "name": "ON_GITHUB: it reads the address of origin from git",
+      "fingerprint": "99aa-99aa6ee5652268a6"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 1,
       "name": "SETUP: it takes no argument",
       "fingerprint": "3b13-3b13f7bfae901b5e"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 17,
-      "name": "default_branch: it reads the pin, the coverage table, the address of origin and its default branch",
-      "fingerprint": "231a-654f7b90e7960556"
+      "lines": 2,
+      "name": "default_branch: it reads the default branch from git",
+      "fingerprint": "9126-c6555fe50badf3ac"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 12,
-      "name": "on_github: it reads the pin, the coverage table, the address of origin and its default branch",
-      "fingerprint": "b5e7-d7682fd0d2323d0f"
+      "lines": 1,
+      "name": "on_github, the name: it reads the address of origin from git",
+      "fingerprint": "e386-e3868c7c8ddabe03"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 22,
-      "name": "setup: it reads the pin, the coverage table, the address of origin and its default branch",
-      "fingerprint": "d5c3-09dd5858eed0a05b"
+      "lines": 2,
+      "name": "on_github: it reads the address of origin from git",
+      "fingerprint": "bb40-9fdd2c88ee30e6ce"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 1,
+      "name": "setup, no argument: it takes no argument",
+      "fingerprint": "8e3f-8e3ff3a240c41613"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 1,
+      "name": "setup, the branch: it reads the default branch from git",
+      "fingerprint": "0a5f-0a5feebf22df5769"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 2,
+      "name": "setup, the coverage table: it reads the pin and the coverage table",
+      "fingerprint": "33df-1663b96150e5d6c6"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 1,
+      "name": "setup, the pin: it reads the pin and the coverage table",
+      "fingerprint": "2e76-2e76895d0cae7deb"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "lines": 3,
-      "name": "test_any_address_of_a_repository_on_github_is_read: it reads the pin, the coverage table, the address of origin and its default branch",
-      "fingerprint": "7dfe-b296ab24dc8de348"
+      "lines": 6,
+      "name": "test_a_repository_that_pins_no_release_is_refused: it reads the pin and the coverage table",
+      "fingerprint": "0b49-207665f4461fa10d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 7,
+      "name": "test_any_address_of_a_repository_on_github_is_read: it reads the address of origin from git",
+      "fingerprint": "af34-896d24a06f48be31"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
@@ -43,8 +79,14 @@
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 11,
-      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: it reads the pin, the coverage table, the address of origin and its default branch",
+      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: it reads the address of origin from git; test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: it reads the default branch from git",
       "fingerprint": "f8dd-81a8f54587b1fb26"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 4,
+      "name": "test_the_spec_line_is_given_once_the_repository_names_its_code: it reads the pin and the coverage table",
+      "fingerprint": "2392-cf5346f1e1f639b7"
     }
   ],
   "references": {}
