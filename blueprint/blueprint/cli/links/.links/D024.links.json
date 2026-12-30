@@ -1,35 +1,47 @@
 {
-  "state": "verified",
-  "wording": "f34b3a24c5f4b069",
+  "state": "implemented",
+  "wording": "af7634b39db136f8",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 11,
+      "name": "it has at least one anchor; a verified one has no unproven claim; a verified one may lack a proof",
+      "fingerprint": "1ef1-f0368fb103cbb670"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
       "lines": 2,
-      "name": "LinksFile.wording: the wording",
+      "name": "it has the wording",
       "fingerprint": "6675-4516ca86c50dcdb3"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "lines": 20,
-      "name": "of_a_linked_unit, fits_its_state: what each state needs",
-      "fingerprint": "b8b0-2636267ed05de352"
+      "lines": 8,
+      "name": "it says implemented or verified, never planned",
+      "fingerprint": "4398-6314c585c14253e4"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "lines": 15,
-      "name": "test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites: the wording; test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites: what each state needs",
-      "fingerprint": "af34-60e678446556caf9"
+      "lines": 3,
+      "name": "a verified one may lack a proof",
+      "fingerprint": "5281-7f67edac93308991"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "lines": 3,
-      "name": "test_an_implemented_unit_may_lack_a_proof_and_a_verified_one_has_one: what each state needs",
-      "fingerprint": "0304-561a9b63e42ccd6d"
+      "lines": 14,
+      "name": "it has the wording; it says implemented or verified, never planned; it has at least one anchor; a verified one has no unproven claim",
+      "fingerprint": "af34-4ec2d6b838314b01"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 5,
+      "name": "a verified one may lack a proof",
+      "fingerprint": "1e38-ae8006116c79659d"
     }
   ],
   "references": {
-    "blueprint:D026": "9ae1964b1a89404d"
+    "blueprint:D026": "f3b1ef072468f1a4"
   }
 }

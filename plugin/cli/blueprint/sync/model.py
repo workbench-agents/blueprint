@@ -12,6 +12,10 @@ DIFFERS_ABOUT = (
     "Someone who relied on the claim would do the wrong thing, or be wrong about what the code does. A detail or "
     "an exception the unit leaves out is no difference, while what it says stays true."
 )
+NOT_CODE_ABOUT = (
+    "No code could: a rule for people, a setting outside the repository, another system's work, or what a part that is "
+    "not built yet will do with this one."
+)
 ASK_ABOUT = (
     "The unit is in step and not linked yet: ask the user, and send the same judgement again with --approved and "
     "the unit's name once they agree."
@@ -24,7 +28,7 @@ class Mark(DescribedEnum):
     NOT_BUILT = "not_built", "No code carries the claim out yet."
     NOT_CODE = (
         "not_code",
-        "No code could: a rule for people, a setting outside the repository, or another system's work.",
+        NOT_CODE_ABOUT,
     )
 
 

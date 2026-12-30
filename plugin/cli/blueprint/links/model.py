@@ -131,12 +131,10 @@ class LinksFile(BaseModel):
 
     @model_validator(mode="after")
     def fits_its_state(self) -> "LinksFile":
-        # A linked unit has at least one anchor (links:D014), and a verified one also a proof the verifier confirmed.
+        # A linked unit has at least one anchor (links:D014). A verified one may lack a proof, as some claims need none
+        # (verify:D015).
         if not self.anchors:
             msg = f"a unit that is {self.state} has at least one anchor"
-            raise ValueError(msg)
-        if self.state is UnitState.VERIFIED and not self.proofs:
-            msg = "a verified unit has at least one proof"
             raise ValueError(msg)
         if self.state is UnitState.VERIFIED and self.unproven:
             msg = "a verified unit has no unproven claim"

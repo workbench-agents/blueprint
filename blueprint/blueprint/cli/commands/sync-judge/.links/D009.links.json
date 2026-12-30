@@ -1,0 +1,51 @@
+{
+  "state": "implemented",
+  "wording": "270acfae78870dff",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 12,
+      "name": "lost leaves out a place whose every line, but for empty ones, is in places of the same kind sent: split, widened or inside another; a place with a line that no place sent holds is lost",
+      "fingerprint": "b644-646541ba0b3bfbd4"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 16,
+      "name": "lost leaves out a place whose every line, but for empty ones, is in places of the same kind sent: split, widened or inside another; a place with a line that no place sent holds is lost",
+      "fingerprint": "ea74-c947cc118ae6198b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 7,
+      "name": "a place with a line that no place sent holds is lost",
+      "fingerprint": "6e06-d98cdca7d3820779"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 8,
+      "name": "a place with a line that no place sent holds is lost",
+      "fingerprint": "758f-62e8e16dff0eaec5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "lost leaves out a place whose every line, but for empty ones, is in places of the same kind sent: split, widened or inside another",
+      "fingerprint": "f66a-985f3c6b5e80d8f8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 6,
+      "name": "lost leaves out a place whose every line, but for empty ones, is in places of the same kind sent: split, widened or inside another",
+      "fingerprint": "6774-37ce76e3760085a3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 12,
+      "name": "lost leaves out a place whose every line, but for empty ones, is in places of the same kind sent: split, widened or inside another; a place with a line that no place sent holds is lost",
+      "fingerprint": "af34-39d224463a84fbab"
+    }
+  ],
+  "references": {}
+}

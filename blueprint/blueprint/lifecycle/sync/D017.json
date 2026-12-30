@@ -1,7 +1,7 @@
 {
   "id": "D017",
   "title": "The text of a skill, a prompt or a rule that ships counts as code",
-  "statement": "Sync links a unit about what an agent does to the lines of text that tell it so, as whole lines, and does not hunt for proofs of them.",
+  "statement": "Sync links a unit about what an agent does to the lines of text that tell it so, as whole lines, and does not hunt for proofs of them. A workflow or another file of settings is code like any other, and may have tests.",
   "why": "In a plugin, such text is what carries out most of the decisions: 49 of level's 55 linked units have no other code (#321). Tests of its words prove little. Delegated (U4).",
   "topic": "scope"
 }

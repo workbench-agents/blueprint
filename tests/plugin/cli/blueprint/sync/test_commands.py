@@ -214,6 +214,35 @@ def test_of_two_places_with_the_same_text_the_one_left_out_is_told(linked, cli):
     assert [place["file"] for place in unit["lost"]] == ["src/copy.py"]
 
 
+@pytest.mark.parametrize(
+    ("lines", "lost"),
+    [([(4, 5), (8, 9)], 0), ([(1, 9)], 0), ([(4, 8), (8, 9)], 0), ([(4, 5)], 1), ([(4, 5), (9, 9)], 1)],
+)
+def test_a_place_whose_every_line_is_still_linked_is_not_lost(linked, cli, lines, lost):
+    def anchored(*ranges: tuple[int, int]) -> dict:
+        anchors = [{"file": "src/login.py", "start": start, "end": end} for start, end in ranges]
+        return judged("auth:D001", {"claim": "x", "mark": "holds", "anchors": anchors, "proofs": [PROOF]})
+
+    judge(cli, anchored((4, 9)))
+    [unit] = judge(cli, anchored(*lines))["units"]
+    assert [(place["kind"], place["lines"]) for place in unit["lost"]] == [("anchor", 6)] * lost
+
+
+def test_a_proof_whose_every_line_is_in_a_wider_one_is_not_lost(linked, cli):
+    file = linked / PROOF["file"]
+    file.write_text(file.read_text() + "def test_logout():\n    assert not login('')\n")
+    wider = {"claim": "x", "mark": "holds", "anchors": [ANCHOR], "proofs": [PROOF | {"end": 4}]}
+    [unit] = judge(cli, judged("auth:D001", wider))["units"]
+    assert ([place["lines"] for place in unit["gained"]], unit["lost"]) == ([4], [])
+
+
+def test_an_anchor_that_is_only_a_proof_now_is_lost(linked, cli):
+    test = {"claim": "x", "mark": "holds", "anchors": [ANCHOR, PROOF], "proofs": [PROOF]}
+    judge(cli, judged("auth:D001", test))
+    [unit] = judge(cli, judged("auth:D001"))["units"]
+    assert [(place["kind"], place["file"]) for place in unit["lost"]] == [("anchor", "tests/test_login.py")]
+
+
 def test_a_proof_a_link_gains_is_told(linked, cli):
     without = {"claim": "x", "mark": "holds", "anchors": [ANCHOR]}
     judge(cli, judged("auth:D001", without))

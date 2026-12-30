@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "and nothing of the session that linked them",
-      "fingerprint": "4092-409280356c0602b9"
+      "fingerprint": "9f61-9f6123d993993ded"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -35,7 +35,7 @@
     {
       "file": "plugin/skills/verify/SKILL.md",
       "lines": 1,
-      "name": "the skill runs in a forked context; and nothing of the session that linked them",
+      "name": "and nothing of the session that linked them; the skill runs in a forked context",
       "fingerprint": "0835-08358f85e785d762"
     },
     {

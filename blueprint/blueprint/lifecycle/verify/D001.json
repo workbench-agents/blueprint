@@ -1,7 +1,7 @@
 {
   "id": "D001",
   "title": "Verify judges the link of a unit, and nothing else",
-  "statement": "The skill verify judges whether a unit's anchors carry each of its claims, and whether its proofs would fail if a claim stopped being true. A unit whose link is right, with every claim proven, is then verified.",
+  "statement": "The skill verify judges whether a unit's anchors carry each of its claims, and whether its proofs would fail if a claim stopped being true. A unit whose every claim is proven, or needs no test ([[D015]]), is then verified.",
   "why": "Linking says where the code is, not that a test holds it to the unit ([[blueprint:D026]]). In the trials of sync, reviewers found links that looked right and proved nothing (#321). The user's decision, #528.",
   "topic": "purpose"
 }

@@ -261,6 +261,35 @@ def test_a_proof_that_leaves_out_its_decorators_is_refused_with_the_line_it_star
     assert cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": [place]})[0] == 0
 
 
+@pytest.mark.parametrize(
+    ("start", "end", "more"),
+    [
+        (1, 6, 7),
+        (6, 6, 7),
+        (8, 9, 10),
+        (18, 20, 21),
+        (19, 20, 21),
+        (1, 7, None),
+        (11, 12, None),
+        (19, 21, None),
+    ],
+)
+def test_a_proof_that_ends_before_its_test_is_refused_with_a_line_it_leaves_out(code, cli, start, end, more):
+    next_method = "    def test_third(self):\n        assert login('cid')\n"
+    (code / "tests" / "test_login.py").write_text(DECORATED + next_method)
+    place = {"file": "tests/test_login.py", "start": start, "end": end}
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [place]})
+    if more is None:
+        assert code_ == 0, reply
+    else:
+        assert (code_, reply["error"]) == (1, "invalid_input")
+        told = f"lines {start} to {end} end before the test does: line {more} is still part of it"
+        assert f"proofs.0: tests/test_login.py {told}" in reply["message"]
+        assert "ends where the test does" in reply["hint"]
+    # An anchor may be a part of a function.
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": [place]})[0] == 0
+
+
 def test_a_tracked_file_deleted_from_the_working_tree_is_refused(code, cli):
     (code / "src" / "login.py").unlink()
     code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)

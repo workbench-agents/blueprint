@@ -1,0 +1,14 @@
+{
+  "state": "implemented",
+  "wording": "707d2fe969b54108",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "links the place they all go through and the test that goes through them all; when there is none, the few that differ, and not each of them",
+      "fingerprint": "38f3-38f39910cbce6253"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

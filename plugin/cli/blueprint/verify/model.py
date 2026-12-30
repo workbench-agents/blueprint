@@ -23,6 +23,13 @@ UNPROVEN_ABOUT = (
     "linked or not. What a test that is not linked would catch is a claim of its own, and unlinked. Also the mark when "
     "you cannot tell."
 )
+NEEDS_NO_TEST_ABOUT = (
+    "The claim holds, and no test is worth asking for: only a text for an agent carries it, and an anchor is the line "
+    "that says it; or it says that something does not exist, such as a command, a flag or a call to a model, and only "
+    "a deliberate addition would end that. The note says which line was read, or what was searched and not found. A "
+    "claim that code carries and a slip could break is none, also when it says what code never does on a path it has, "
+    "such as 'a refusal writes nothing'."
+)
 WRONG_LINK_ABOUT = (
     "A claim has no anchor though code could carry it, or its test is not linked, or a linked place serves no claim. "
     "Sync links the unit again."
@@ -33,6 +40,7 @@ class Mark(DescribedEnum):
     PROVEN = "proven", PROVEN_ABOUT
     UNLINKED = "unlinked", UNLINKED_ABOUT
     UNPROVEN = "unproven", UNPROVEN_ABOUT
+    NEEDS_NO_TEST = "needs_no_test", NEEDS_NO_TEST_ABOUT
     UNANCHORED = "unanchored", "Code could carry the claim, and none of the anchors does."
     BROKEN = "broken", "The linked code does something else than the claim says."
     NOT_CODE = "not_code", SyncMark.NOT_CODE.about
@@ -46,7 +54,10 @@ class Verdict(DescribedEnum):
         "unproven",
         "The link is right, and a claim has no proof. The unit stays implemented, and the claim is kept with it.",
     )
-    VERIFIED = "verified", "Every claim that code could carry is proven. The unit is recorded as verified."
+    VERIFIED = (
+        "verified",
+        "Every claim that code could carry is proven, or needs no test. The unit is recorded as verified.",
+    )
 
 
 class Proof(BaseModel):
@@ -74,7 +85,9 @@ class Claim(BaseModel):
         "would catch it breaking in some way, or would once the link or the code is put right.",
     )
     note: Annotated[str, Field(json_schema_extra={"maxLength": NOTE_LIMIT}), within(NOTE_LIMIT)] | None = Field(
-        default=None, description=f"What is missing or wrong, for any claim that is not {Mark.PROVEN}."
+        default=None,
+        description=f"What is missing or wrong, for any claim that is not {Mark.PROVEN}; for one that is "
+        f"{Mark.NEEDS_NO_TEST}, what was read or searched.",
     )
 
     @model_validator(mode="after")
