@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Check that the links of a repository's Blueprint units are right - that the linked code carries each claim and that the linked tests would fail if it broke - and record the proven units as verified. It judges in a fresh context, apart from the session that made the links. Use it after units were linked, when the user asks to verify units or links, or to find decisions no test holds.
+description: Check that the links of a repository's Blueprint units are right - that the linked code carries each claim and that the linked tests would fail if it broke - and record the proven units as verified. It judges in a fresh context, apart from the session that made the links. Use it after units that were verified before were linked again, when the user asks to verify units or links, or to find decisions no test holds.
 allowed-tools: Bash(blueprint *) Read Grep Glob Write
 context: fork
 background: false
