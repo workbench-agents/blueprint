@@ -4,8 +4,14 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 1,
+      "name": "Issue.kind: An issue's kind is one of the nine named, and no other",
+      "fingerprint": "daf1-daf17ad7524b35cd"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 10,
-      "name": "IssueKind",
+      "name": "IssueKind: An issue's kind is one of the nine named, and no other",
       "fingerprint": "27ca-6c4e9a19b40d865a"
     }
   ],
@@ -13,7 +19,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 12,
-      "name": "test_the_kinds_of_issue_are_the_fixed_list",
+      "name": "test_the_kinds_of_issue_are_the_fixed_list: An issue's kind is one of the nine named, and no other",
       "fingerprint": "99e5-7ba83e8e32c0ab81"
     }
   ],

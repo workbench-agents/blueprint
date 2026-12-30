@@ -3,24 +3,108 @@
   "wording": "7a099c64d874f6b8",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 15,
+      "name": "Places.problem: It is listed as misplaced, with what repairs it",
+      "fingerprint": "d9d0-6a5af93a7ae43c16"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "show: It is listed as misplaced, with what repairs it",
+      "fingerprint": "0d05-0d055b0a6b15d747"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "show: the units as JSON: A unit in a place its record does not allow is still returned",
+      "fingerprint": "82a5-82a59c50384b007b"
+    },
+    {
       "file": "plugin/cli/blueprint/record/coverage.py",
-      "lines": 20,
-      "name": "cover",
-      "fingerprint": "5782-bc76e4d61377300b"
+      "lines": 5,
+      "name": "cover: It is listed as misplaced, with what repairs it; cover: It covers nothing",
+      "fingerprint": "14b4-ae86d67f9270c9cc"
     },
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
       "lines": 12,
-      "name": "misplaced_fields",
+      "name": "misplaced_fields: It is listed as misplaced, with what repairs it",
       "fingerprint": "b59a-219ca8e1eb2c4545"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 8,
+      "name": "misplaced_fix: It is listed as misplaced, with what repairs it",
+      "fingerprint": "9a1d-b85d57ad650f6232"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 3,
+      "name": "outline_blocks: the units as text: A unit in a place its record does not allow is still returned",
+      "fingerprint": "57fd-3ae8cdb9e9659f98"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/stored.py",
+      "lines": 5,
+      "name": "read: A file whose topic is none of the topics is damaged",
+      "fingerprint": "ada5-ec3871af796b03cc"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 5,
+      "name": "NewUnit.topic: A file whose topic is none of the topics is damaged",
+      "fingerprint": "69ad-f42fddc93150290f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 18,
+      "name": "test_a_misplaced_units_fix_names_the_outline_change_that_works: It is listed as misplaced, with what repairs it",
+      "fingerprint": "af34-81dd05d71811bf02"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 6,
+      "name": "test_a_unit_in_a_marked_section_is_told_to_remove_the_mark_on_the_section: It is listed as misplaced, with what repairs it",
+      "fingerprint": "1492-0071f698874368a9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 31,
-      "name": "test_a_unit_whose_place_the_record_does_not_allow_is_returned_as_misplaced_and_covers_nothing",
+      "name": "test_a_unit_whose_place_the_record_does_not_allow_is_returned_as_misplaced_and_covers_nothing: A unit in a place its record does not allow is still returned; test_a_unit_whose_place_the_record_does_not_allow_is_returned_as_misplaced_and_covers_nothing: It is listed as misplaced, with what repairs it; test_a_unit_whose_place_the_record_does_not_allow_is_returned_as_misplaced_and_covers_nothing: It covers nothing",
       "fingerprint": "af34-8ef784edb92dc52b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 10,
+      "name": "test_every_misplaced_unit_is_returned_and_listed: A unit in a place its record does not allow is still returned; test_every_misplaced_unit_is_returned_and_listed: It is listed as misplaced, with what repairs it",
+      "fingerprint": "829a-7c9190af5606a6ff"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 8,
+      "name": "test_misplaced_units_follow_those_with_no_topic: A unit in a place its record does not allow is still returned",
+      "fingerprint": "9d3b-2912425624a2cc7e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 11,
+      "name": "test_a_misplaced_unit_is_an_issue_with_the_problem_and_fix_of_record_show: It is listed as misplaced, with what repairs it",
+      "fingerprint": "1433-87d05365d47ac21c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 20,
+      "name": "test_a_place_marked_not_applicable_takes_no_unit: It is listed as misplaced, with what repairs it",
+      "fingerprint": "af34-d4d34b302f9d72ef"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 28,
+      "name": "test_a_unit_file_that_does_not_fit_the_model_is_returned_as_damaged_by_validate_alone: A file whose topic is none of the topics is damaged",
+      "fingerprint": "af34-45c0a71feedc848f"
     }
   ],
   "references": {}

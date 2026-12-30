@@ -193,6 +193,26 @@ def test_a_misplaced_units_fix_names_the_outline_change_that_works(repo, auth, c
     assert fix in shown(cli)["misplaced"]["D001"]["fix"]
 
 
+def test_a_unit_in_a_marked_section_is_told_to_remove_the_mark_on_the_section(repo, auth, cli):
+    mark = {"topic": "interface", "section": "failure", "reason": "It cannot fail."}
+    cli("outline", "revise", "auth", stdin={"not_applicable": [mark]})
+    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
+    add_unit(repo, "D001", topic="interface", section="failure")
+    assert "remove the mark on interface / failure with" in shown(cli)["misplaced"]["D001"]["fix"]
+
+
+def test_every_misplaced_unit_is_returned_and_listed(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    add_unit(repo, "D001", topic="flow")
+    add_unit(repo, "D002", topic="interface", section="retries")
+    reply = shown(cli)
+    assert list(reply["units"]) == ["D001", "D002"]
+    assert list(reply["misplaced"]) == ["D001", "D002"]
+    _, text = cli("record", "show", "auth", "--format", "text")
+    assert "D001" in text["text"]
+    assert "D002" in text["text"]
+
+
 def test_the_units_of_one_place_are_listed_by_kind_and_number(auth, cli):
     made(cli, "D", "one", topic="purpose")
     made(cli, "D", "two", topic="purpose")

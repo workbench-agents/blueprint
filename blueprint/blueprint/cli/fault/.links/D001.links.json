@@ -3,113 +3,263 @@
   "wording": "d1460e6895dd3194",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 6,
+      "name": "links show: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "5128-64affefb75686608"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 3,
+      "name": "unit link: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "0a66-722b021a661ef1db"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 2,
+      "name": "links check, sync, verify, coverage, badge: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "5128-e3fb4c0414d5c997"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 8,
+      "name": "damaged_in_view: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "96a2-a7453740ad324dce"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 2,
+      "name": "record show --unit: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "4a2e-3630e75331aba83f"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "record show: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "918f-918f4873f8d6af00"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 6,
+      "name": "validate: record validate with a name returns a damaged unit, outline or links file as an issue marked damaged, with content",
+      "fingerprint": "2be4-221d39a8687d75fb"
+    },
+    {
       "file": "plugin/cli/blueprint/record/faults.py",
       "lines": 16,
-      "name": "every other command: refuse_damaged, refusal",
+      "name": "refuse_damaged, refusal: Every other command that needs it answers failed, names it and points to record validate",
       "fingerprint": "e31b-35aa65c36475bd8f"
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 5,
+      "name": "damaged_units, damaged_links: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "a675-3604ab9dd9a2395f"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/loaded.py",
       "lines": 8,
-      "name": "sound_outline",
+      "name": "sound_outline: Every other command that needs it answers failed, names it and points to record validate",
       "fingerprint": "70ee-dc304d3626105e40"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 3,
+      "name": "Issue.stored: record validate with a name returns a damaged unit, outline or links file as an issue marked damaged, with content",
+      "fingerprint": "f7a8-ff600d409dff4779"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 9,
-      "name": "a links file",
+      "name": "damaged_links: record validate with a name returns a damaged unit, outline or links file as an issue marked damaged, with content",
       "fingerprint": "9d43-d8713f79ee695c2e"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 9,
-      "name": "an outline",
-      "fingerprint": "54dd-598999df0a7cbb91"
+      "name": "issues_of: the folder's name: Another fault may hide it",
+      "fingerprint": "2a96-ea788e474b0c3e9b"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 13,
-      "name": "unit, outline and links file as an issue marked damaged, with content",
-      "fingerprint": "bd18-c546c76aabc98d94"
+      "lines": 1,
+      "name": "links_issues: a damaged unit: Another fault may hide it",
+      "fingerprint": "bef1-bef1df3b40ec3c39"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 3,
+      "name": "links_issues: record validate with a name returns a damaged unit, outline or links file as an issue marked damaged, with content",
+      "fingerprint": "0565-c352d9767902228b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 11,
+      "name": "outline_issues: record validate with a name returns a damaged unit, outline or links file as an issue marked damaged, with content",
+      "fingerprint": "54dd-d4574e603db0f39e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 10,
+      "name": "record_issues: record.json: Another fault may hide it",
+      "fingerprint": "2c82-3f73338b8771ec0d"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 12,
-      "name": "unit_file_issues",
+      "name": "unit_file_issues: record validate with a name returns a damaged unit, outline or links file as an issue marked damaged, with content",
       "fingerprint": "fac5-369dc02515c4a7ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 4,
+      "name": "unit link, a cited unit: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "83a3-a2b8a28489d4651e"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 1,
+      "name": "unit create: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "16e3-16e30808dc289ab1"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 2,
+      "name": "unit remove: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "fd81-4a799647809cd4a8"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 1,
+      "name": "unit revise: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "3479-3479bb5ca6b3f701"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 3,
+      "name": "badge show: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "b65d-e506a2b6334908be"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 3,
+      "name": "coverage gaps: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "c4d5-a1ddc8c3a4522f5e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 4,
+      "name": "coverage show: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "b65d-0198ee0813f55133"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
-      "name": "links check",
+      "name": "links check: Every other command that needs it answers failed, names it and points to record validate",
       "fingerprint": "9bb7-2977d01fd37c9ac9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 7,
+      "name": "links show: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "03eb-ac8b304a94a85833"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 12,
+      "name": "record show, a links file: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "52ae-cab2fcdf5f4c4027"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 15,
-      "name": "record show",
+      "name": "record show: Every other command that needs it answers failed, names it and points to record validate",
       "fingerprint": "69ef-17812740c31585fc"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 16,
-      "name": "an outline",
+      "name": "an outline: record validate with a name returns a damaged unit, outline or links file as an issue marked damaged, with content",
       "fingerprint": "af34-5378311a06e4e2ea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 18,
+      "name": "all three, and none without a name: record validate with a name returns a damaged unit, outline or links file as an issue marked damaged, with content",
+      "fingerprint": "e98a-ac4f01f8003efb53"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 10,
+      "name": "test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired: Another fault may hide it",
+      "fingerprint": "17d9-76e595957732bbcf"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 10,
-      "name": "sync judge",
+      "name": "sync judge: Every other command that needs it answers failed, names it and points to record validate",
       "fingerprint": "29e0-29d025179fc9acbb"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 12,
-      "name": "unit create",
+      "name": "unit create: Every other command that needs it answers failed, names it and points to record validate",
       "fingerprint": "2a4e-174578bd7e6c7e3b"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 7,
-      "name": "a links file",
+      "name": "a links file: record validate with a name returns a damaged unit, outline or links file as an issue marked damaged, with content",
       "fingerprint": "79a1-3fc0254fa0cc5c51"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 8,
+      "name": "unit link, a cited unit: Every other command that needs it answers failed, names it and points to record validate",
+      "fingerprint": "a386-1f205fc84c0afdf0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 3,
-      "name": "unit link",
+      "name": "unit link: Every other command that needs it answers failed, names it and points to record validate",
       "fingerprint": "fc5b-fc0f241b29657a73"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 5,
-      "name": "unit remove",
+      "name": "unit remove: Every other command that needs it answers failed, names it and points to record validate",
       "fingerprint": "4259-57ff5d2b76253a2a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 9,
-      "name": "unit revise",
+      "name": "unit revise: Every other command that needs it answers failed, names it and points to record validate",
       "fingerprint": "bbef-6bca341dbffea40a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
       "lines": 14,
-      "name": "a unit",
+      "name": "a unit: record validate with a name returns a damaged unit, outline or links file as an issue marked damaged, with content",
       "fingerprint": "2289-c20fc30fe0d9506b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 28,
+      "name": "test_a_unit_file_that_does_not_fit_the_model_is_returned_as_damaged_by_validate_alone: No command but record validate returns what a damaged file holds",
+      "fingerprint": "af34-45c0a71feedc848f"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 5,
-      "name": "verify judge",
+      "name": "verify judge: Every other command that needs it answers failed, names it and points to record validate",
       "fingerprint": "fe9f-388f62b0cab064b2"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 4,
-      "name": "verify show",
+      "name": "verify show: Every other command that needs it answers failed, names it and points to record validate",
       "fingerprint": "9b27-5e573a351d0002aa"
     }
   ],

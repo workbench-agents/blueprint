@@ -5,7 +5,7 @@
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
       "lines": 8,
-      "name": "ErrorCode",
+      "name": "ErrorCode: The error codes are the seven named, and no other",
       "fingerprint": "24a2-84dab219d01607e3"
     }
   ],
@@ -13,7 +13,7 @@
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "lines": 10,
-      "name": "test_the_error_codes_are_the_fixed_list",
+      "name": "test_the_error_codes_are_the_fixed_list: The error codes are the seven named, and no other",
       "fingerprint": "faab-a679e576df0da192"
     }
   ],

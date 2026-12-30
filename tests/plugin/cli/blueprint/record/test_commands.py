@@ -19,6 +19,7 @@ from tests.plugin.cli.blueprint.support import (
     outline_file,
     record_file,
     refused_as_damaged,
+    run,
     unit_file,
     write_links,
 )
@@ -529,6 +530,12 @@ def test_remove_waits_for_the_records_lock(two_records, cli, monkeypatch):
     monkeypatch.setattr("blueprint.shared.repo.discard", lambda paths: held.append(lock_is_held(paths[0])))
     assert cli("record", "remove", "auth")[0] == 0
     assert held == [True]
+
+
+def test_remove_reads_no_standard_input(two_records, monkeypatch, capsys):
+    monkeypatch.setattr("sys.stdin", None)
+    code, reply = run(capsys, "record", "remove", "auth")
+    assert code == 0, reply
 
 
 def test_remove_takes_one_record_and_nothing_else(repo, cli):

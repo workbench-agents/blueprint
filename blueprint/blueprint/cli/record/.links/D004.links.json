@@ -3,30 +3,96 @@
   "wording": "0179180ec8691cc4",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 1,
+      "name": "create: the folder: There is one folder per record, named by its short name",
+      "fingerprint": "3185-3185497952fe60fe"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 1,
+      "name": "top_folder: Records live in blueprint/ at the root of the repository of the code they describe",
+      "fingerprint": "e3bd-e3bd2aedee3a1c2f"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 9,
+      "name": "under_folder: A record's folder may hold the folders of other records",
+      "fingerprint": "99d1-e6b558b935f6624c"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 6,
+      "name": "read_record: another name is refused: There is one folder per record, named by its short name",
+      "fingerprint": "c454-90956ec4cb788e6e"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 17,
+      "name": "repo_root: Records live in blueprint/ at the root of the repository of the code they describe",
+      "fingerprint": "cd46-f8c411b156898cc3"
+    },
+    {
       "file": "plugin/cli/blueprint/tree/store.py",
-      "lines": 12,
-      "name": "RECORDS_FOLDER, records",
-      "fingerprint": "cf0a-30c4f7c8ecf60281"
+      "lines": 1,
+      "name": "RECORDS_FOLDER: Records live in blueprint/ at the root of the repository of the code they describe",
+      "fingerprint": "cf0a-cf0abaeddcf6920a"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
       "lines": 19,
-      "name": "find",
+      "name": "find: A record is found by its short name wherever it sits",
       "fingerprint": "f2dd-54caf710d3105d5d"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 6,
+      "name": "records: Records live in blueprint/ at the root of the repository of the code they describe",
+      "fingerprint": "9d9b-443f7176ac64bb5f"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 19,
+      "name": "records_under: A record's folder may hold the folders of other records; records_under: A record is found by its short name wherever it sits",
+      "fingerprint": "c295-a3bf8a745b08eede"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
-      "lines": 8,
-      "name": "test_a_command_finds_a_record_nested_in_another_records_folder",
-      "fingerprint": "bf09-68049be0f08d6b91"
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 9,
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: There is one folder per record, named by its short name; test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: A record's folder may hold the folders of other records",
+      "fingerprint": "e377-b39e58e8e84aa737"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 26,
+      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: There is one folder per record, named by its short name",
+      "fingerprint": "af34-11d9e35efaa16dc4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 6,
+      "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record: A record is found by its short name wherever it sits",
+      "fingerprint": "d583-9c4e56bf1d429733"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 10,
+      "name": "test_the_nearest_repository_is_the_one_also_when_its_git_is_a_file: Records live in blueprint/ at the root of the repository of the code they describe",
+      "fingerprint": "dec7-9f9fac27ae1fa158"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 7,
+      "name": "test_the_repository_is_found_from_a_folder_inside_it: Records live in blueprint/ at the root of the repository of the code they describe",
+      "fingerprint": "588c-cf10fc3fc4554dcd"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
-      "lines": 5,
-      "name": "test_an_unknown_name_lists_the_records_of_the_whole_tree",
-      "fingerprint": "57bd-d06259d810b553f6"
+      "lines": 8,
+      "name": "test_a_command_finds_a_record_nested_in_another_records_folder: A record's folder may hold the folders of other records; test_a_command_finds_a_record_nested_in_another_records_folder: A record is found by its short name wherever it sits",
+      "fingerprint": "bf09-68049be0f08d6b91"
     }
   ],
   "references": {}
