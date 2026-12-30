@@ -5,22 +5,40 @@
     {
       "file": "plugin/hooks/linked-units.sh",
       "lines": 3,
-      "name": "only for a file a links file names, or whose path is not ASCII",
+      "name": "the search: It searches the text of the links files for the path, and runs the command only when one names it; the search: or when the path is not plain ASCII",
       "fingerprint": "2fff-90525901d347fac3"
+    },
+    {
+      "file": "plugin/lib/common.sh",
+      "lines": 1,
+      "name": "json: It searches the text of the links files for the path, and runs the command only when one names it",
+      "fingerprint": "f21b-f21b92378aa9d974"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 5,
-      "name": "test_a_file_no_links_file_names_does_not_run_the_command",
+      "name": "test_a_file_no_links_file_names_does_not_run_the_command: It searches the text of the links files for the path, and runs the command only when one names it",
       "fingerprint": "e6a8-e42ceb6b9329ff86"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 2,
-      "name": "test_a_file_whose_name_is_not_ascii_is_asked_about",
+      "name": "test_a_file_whose_name_is_not_ascii_is_asked_about: or when the path is not plain ASCII",
       "fingerprint": "f7b7-3f3e5ff12f4846dc"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 7,
+      "name": "test_claude_is_shown_the_units_of_the_file_it_is_about_to_touch: It searches the text of the links files for the path, and runs the command only when one names it",
+      "fingerprint": "e855-9d4a8f87c4a72acf"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 25,
+      "name": "test_it_reads_the_reply_of_the_real_command: It searches the text of the links files for the path, and runs the command only when one names it",
+      "fingerprint": "d9fc-d00ccb42df00f1cf"
     }
   ],
   "references": {

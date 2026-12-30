@@ -5,7 +5,7 @@
     {
       "file": "plugin/hooks/linked-units.sh",
       "lines": 1,
-      "name": "the note says it",
+      "name": "the note: The note has Claude change a small decision itself, with its unit, in the same pull request, and name it in its report; the note: It asks the user first, or a subagent reports up, about one that matters, of the kinds named",
       "fingerprint": "5159-5159a88921f3583f"
     }
   ],
@@ -13,7 +13,7 @@
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 8,
-      "name": "test_claude_is_told_to_change_small_decisions_itself_and_ask_about_those_that_matter",
+      "name": "test_claude_is_told_to_change_small_decisions_itself_and_ask_about_those_that_matter: The note has Claude change a small decision itself, with its unit, in the same pull request, and name it in its report; test_claude_is_told_to_change_small_decisions_itself_and_ask_about_those_that_matter: It asks the user first, or a subagent reports up, about one that matters, of the kinds named",
       "fingerprint": "1226-01811682cfd9e0f6"
     }
   ],
