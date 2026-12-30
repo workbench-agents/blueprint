@@ -47,6 +47,12 @@
       "fingerprint": "4c1a-27590c97bf319dcc"
     },
     {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_the_text_of_a_skill_is_the_pinned_releases: plugin/cli builds with uv_build into a package with a blueprint entry point",
+      "fingerprint": "0f03-e6360f9d9f583958"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/status/test_release.py",
       "lines": 8,
       "name": "test_a_release_run_as_a_package_takes_its_version_from_the_launcher: Run as a package it has no manifest beside it, so the launcher names the release in BLUEPRINT_VERSION",
