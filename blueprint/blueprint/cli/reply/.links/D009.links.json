@@ -61,5 +61,15 @@
   ],
   "references": {
     "reply:D006": "5e39ed320ec840a5"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "The settings file, which every command reads, is answered the same way",
+      "note": "With refuse_bad_settings() moved above the with on line 51 of main.py, a .workbench.toml that is a folder or not readable is a crash, and every test stays green: those of tests/plugin/cli/blueprint/repo/test_commands.py and cli/test_main.py have a readable file with wrong content, which pin.py refuses itself. P9 of reply:D007 stops in the launcher's shell."
+    },
+    {
+      "claim": "A file named with --from that cannot be read is invalid_input",
+      "note": "P4 has only a file that is not there. With OSError on line 14 of stdin.py made FileNotFoundError, as repo.py has it, a folder or a file without permission is answered environment, and every test stays green."
+    }
+  ]
 }

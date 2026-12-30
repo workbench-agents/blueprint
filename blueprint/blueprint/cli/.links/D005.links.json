@@ -35,5 +35,15 @@
       "fingerprint": "d9fc-3a88d2b399279bfc"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The check for stale units of a pull request is a command of the CLI",
+      "note": "No test runs .github/workflows/stale-units.yml: with line 31 made another command, or a check of its own, every test stays green. Its neighbour records.yml has such a test, tests/github/workflows/test_records.py."
+    },
+    {
+      "claim": "Every other check that is needed is a command of the CLI too",
+      "note": "A search of the hooks, the workflows and the launcher found none but those plugin:D005 and plugin:D009 settle. Nothing would catch a new check of records written in a hook or a workflow."
+    }
+  ]
 }

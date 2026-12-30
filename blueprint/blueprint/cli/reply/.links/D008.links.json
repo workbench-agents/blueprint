@@ -107,5 +107,19 @@
       "fingerprint": "105e-615402dc0c3b12b5"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The report holds the time",
+      "note": "No test reads the value: with %M and %m swapped, or the hours left out, on line 60 of crash.py every test stays green. P1 sees only that a line stands before the release's."
+    },
+    {
+      "claim": "The report holds the Python and the system",
+      "note": "No test reads this line: with line 63 of crash.py dropped, or either half of it, every test stays green."
+    },
+    {
+      "claim": "Each traceback holds all its frames, down to the line that failed",
+      "note": "P2 looks only for main.py, the outermost frame. With extract_tb(...)[:1] on line 40 of crash.py, the report names main.py alone and not where it failed, and every test stays green."
+    }
+  ]
 }

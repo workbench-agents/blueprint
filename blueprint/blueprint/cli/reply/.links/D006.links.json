@@ -73,5 +73,23 @@
   ],
   "references": {
     "reply:D008": "b2617810ee33d2fd"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "After a crash no traceback is printed, when the report cannot be saved",
+      "note": "traceback.print_exc() in the `except Exception` of save (crash.py:72) prints one to standard error, and P3 stays green: its helper `run` reads only standard output. No other test makes the save fail. `assert not captured.err` in P3 would prove it."
+    },
+    {
+      "claim": "The CLI saves the report when XDG_STATE_HOME is not set",
+      "note": "Every test of a crash sets XDG_STATE_HOME. Without `or Path.home() / \".local\" / \"state\"` (crash.py:13), Path(None) raises inside save, which returns None: no report is saved for most users, and every test is green. A test that unsets it, with HOME in tmp_path, would prove it."
+    },
+    {
+      "claim": "The hint tells the agent to tell the user",
+      "note": "P2 looks for \"offer to file it\" and \"only if they agree\". With \"Tell the user that\" taken out of main.py:77 (\"Blueprint hit a bug; offer to file it...\") every test stays green; no other test reads this hint for it."
+    },
+    {
+      "claim": "That link is to the Bug report form of the Blueprint repo",
+      "note": "P2 compares the hint with BUG_FORM itself, imported from main.py. Another repository or template=proposal.yml in main.py:12 leaves every test green, and none checks that .github/ISSUE_TEMPLATE/bug.yml is there. It is right today."
+    }
+  ]
 }

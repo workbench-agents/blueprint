@@ -125,5 +125,15 @@
       "fingerprint": "ebf2-eecae580847a377d"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "When the pinned release stops without a reply, the launcher answers failed with environment",
+      "note": "No test runs a pinned release that prints nothing: P4 has a fake uv for the bundled CLI only, and in P6 the inner launcher gives a reply. With lines 87-89 of plugin/bin/blueprint dropped, an empty line is printed and every test stays green."
+    },
+    {
+      "claim": "The exit status of a pinned release's CLI is passed through",
+      "note": "Every test that runs a pinned release reads only its output. With line 91 of plugin/bin/blueprint made exit 0, or status=$? of line 82 dropped, a pinned release's refusal exits otherwise and every test stays green."
+    }
+  ]
 }

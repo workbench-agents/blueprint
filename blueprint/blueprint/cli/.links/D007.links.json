@@ -53,5 +53,11 @@
       "fingerprint": "157a-68f45148895db165"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The CLI remembers nothing between calls",
+      "note": "Only links check and record validate are tested to write nothing, and only in the repository or the record. A file one of them keeps in the user's cache, or that record show, links show or verify show keeps anywhere, leaves every test green."
+    }
+  ]
 }
