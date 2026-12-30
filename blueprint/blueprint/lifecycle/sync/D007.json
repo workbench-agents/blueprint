@@ -1,7 +1,7 @@
 {
   "id": "D007",
   "title": "High impact is decided by facts the CLI can count",
-  "statement": "A unit's impact is high when it is a constraint, when other units cite it or belong to it, when an anchor or a proof was lost, or when a proof changed. Lines that moved to another file unchanged are neither lost nor changed.",
+  "statement": "A unit's impact is high when it is a constraint, when other units cite it or belong to it, when an anchor or a proof was lost, or when a proof changed. Lines that moved to another file unchanged ([[links:D040]]) are neither lost nor changed.",
   "why": "These are the cases where a wrong verdict costs most or spreads to other units, and none rests on the agent's own sense of what matters. A file split otherwise makes every unit in it high (#321); that exception was delegated (U4).",
   "topic": "flow"
 }

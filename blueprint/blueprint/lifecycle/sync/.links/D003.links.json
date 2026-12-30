@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "wording": "12acbcb023aa1d33",
+  "wording": "4284260ff7a85772",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "reads everything that changed since the baseline and judges what bears on the unit; reads the units it cites",
+      "name": "reads everything that changed since the baseline, not only the lines under the anchors; reads each cited unit that was reworded; judges what bears on the unit",
       "fingerprint": "7340-73402d4257d1f585"
     }
   ],
