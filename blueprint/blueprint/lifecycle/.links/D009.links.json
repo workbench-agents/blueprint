@@ -41,6 +41,12 @@
       "fingerprint": "af34-adf3fa08ecde4a04"
     },
     {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 2,
+      "name": "test_the_check_runs_on_every_pull_request_and_on_each_push_to_main: the stale check runs on every push to a pull request, as a check of its own",
+      "fingerprint": "5bf0-5089bb6cb3bedda3"
+    },
+    {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 22,
       "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it blocks nothing before the merge",
@@ -49,11 +55,5 @@
   ],
   "references": {
     "links:D020": "d415cb177a2e815b"
-  },
-  "unproven": [
-    {
-      "claim": "The stale check runs on every push to a pull request",
-      "note": "stale-units.yml:8-11 carries it, but no test reads `on:`: drop `pull_request:`, or limit it to some branches or paths, and every test stays green. test_stale_units.py runs only the script of the step."
-    }
-  ]
+  }
 }

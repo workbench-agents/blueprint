@@ -102,16 +102,16 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 4,
+      "name": "test_help_before_another_argument_is_an_unknown_flag: --help as the last argument lists those that start with the noun and the verb before it; test_help_before_another_argument_is_an_unknown_flag: an unknown flag is refused in any call that does not end with --help",
+      "fingerprint": "2a9e-9b1850da83611f6d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 20,
       "name": "test_unknown_command_says_what_can_be_run: an unknown command is still refused",
       "fingerprint": "af34-c56c0505fa44b4a3"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "--help asks for help only as the last argument; before another it is refused as an unknown flag",
-      "note": "With main.py:40 `\"--help\" in argv` in place of `argv[-1] == \"--help\"`, or args.py:35 `\"--help\" in args`, every test is green: no test has --help before another argument. Today `record show --help auth` is refused as invalid_input (run to see it); then it would list the usage, or crash. Put right by a test in cli/test_main.py of that call."
-    }
-  ]
+  "references": {}
 }

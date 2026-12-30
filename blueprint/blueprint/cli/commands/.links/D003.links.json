@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "f899523f56996350",
+  "wording": "55d274fef7547317",
   "anchors": [
     {
       "file": ".github/workflows/records.yml",
@@ -17,7 +17,7 @@
     {
       "file": ".github/workflows/records.yml",
       "lines": 1,
-      "name": "records: the status and valid: Callers act on each reply's status and fields",
+      "name": "records: the status and valid: Callers act on a reply's status, its fields or both",
       "fingerprint": "350e-350ee50c5b42b467"
     },
     {
@@ -29,7 +29,7 @@
     {
       "file": ".github/workflows/stale-units.yml",
       "lines": 1,
-      "name": "stale units: the status and stale: Callers act on each reply's status and fields",
+      "name": "stale units: the status and stale: Callers act on a reply's status, its fields or both",
       "fingerprint": "ec0a-ec0aaab0613ab5c3"
     },
     {
@@ -41,13 +41,13 @@
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
       "lines": 2,
-      "name": "the badges workflow: blueprint badge show: The workflow of the badges calls the commands through uvx",
+      "name": "the badges workflow: blueprint badge show: The workflow badge setup writes calls the commands through uvx",
       "fingerprint": "fdf1-3aabf291e9208846"
     },
     {
       "file": "plugin/cli/blueprint/guide/records.md",
       "lines": 4,
-      "name": "records: reading a reply: Callers act on each reply's status and fields",
+      "name": "records: reading a reply: Callers act on a reply's status, its fields or both",
       "fingerprint": "7e0a-ba6d1a5e7d5c550d"
     },
     {
@@ -59,13 +59,13 @@
     {
       "file": "plugin/hooks/linked-units.sh",
       "lines": 1,
-      "name": "linked units: the status: Callers act on each reply's status and fields",
+      "name": "linked units: the status: Callers act on a reply's status, its fields or both",
       "fingerprint": "41e5-41e50e372ceef18e"
     },
     {
       "file": "plugin/hooks/linked-units.sh",
       "lines": 4,
-      "name": "linked units: the units: Callers act on each reply's status and fields",
+      "name": "linked units: the units: Callers act on a reply's status, its fields or both",
       "fingerprint": "db37-38f3c7af3237a7ae"
     },
     {
@@ -121,13 +121,13 @@
     {
       "file": "tests/github/workflows/test_records.py",
       "lines": 14,
-      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: The checks of a pull request call the commands through the launcher; test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: Callers act on each reply's status and fields",
+      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: The checks of a pull request call the commands through the launcher; test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: Callers act on a reply's status, its fields or both",
       "fingerprint": "02ee-fcecf97e0dd6de7f"
     },
     {
       "file": "tests/github/workflows/test_stale_units.py",
       "lines": 30,
-      "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: The checks of a pull request call the commands through the launcher; test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: Callers act on each reply's status and fields",
+      "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: The checks of a pull request call the commands through the launcher; test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: Callers act on a reply's status, its fields or both",
       "fingerprint": "af34-adf3fa08ecde4a04"
     },
     {
@@ -145,19 +145,19 @@
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
       "lines": 6,
-      "name": "test_the_badges_are_drawn_by_the_release_the_repository_pins: The workflow of the badges calls the commands through uvx",
+      "name": "test_the_badges_are_drawn_by_the_release_the_repository_pins: The workflow badge setup writes calls the commands through uvx",
       "fingerprint": "11e9-f124d3535917264a"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 9,
-      "name": "test_a_file_the_command_answered_for_is_not_asked_about_again_and_one_it_did_not_is: Callers act on each reply's status and fields",
+      "name": "test_a_file_the_command_answered_for_is_not_asked_about_again_and_one_it_did_not_is: Callers act on a reply's status, its fields or both",
       "fingerprint": "f43a-82b8b1ddada2f307"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 25,
-      "name": "test_it_reads_the_reply_of_the_real_command: Callers act on each reply's status and fields; test_it_reads_the_reply_of_the_real_command: The plugin's hooks call the commands through the launcher",
+      "name": "test_it_reads_the_reply_of_the_real_command: Callers act on a reply's status, its fields or both; test_it_reads_the_reply_of_the_real_command: The plugin's hooks call the commands through the launcher",
       "fingerprint": "d9fc-d00ccb42df00f1cf"
     },
     {

@@ -41,7 +41,7 @@
     {
       "file": "plugin/cli/uv.lock",
       "lines": 2,
-      "name": "pydantic's entry; its version, just below, changes at each update: plugin/cli is a uv project whose pyproject.toml lists pydantic, and uv.lock pins it",
+      "name": "pydantic's entry, its version, just below, changes at each update: plugin/cli is a uv project whose pyproject.toml lists pydantic, and uv.lock pins it",
       "fingerprint": "b153-0649a33a2fb57265"
     },
     {
@@ -66,9 +66,9 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 10,
+      "lines": 11,
       "name": "test_each_lock_has_an_environment_of_its_own: there is one environment per lock",
-      "fingerprint": "0528-d7f648de3b013217"
+      "fingerprint": "0528-bbe3a2bc5e152fd3"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
@@ -91,11 +91,5 @@
   ],
   "references": {
     "plugin:C002": "41d09d9fec8a2b4a"
-  },
-  "unproven": [
-    {
-      "claim": "There is one environment per lock",
-      "note": "bin/blueprint:98 takes the first field of cksum, the checksum. Its neighbour, the size (${lock##* }), leaves every test green, as the test adds a line to the lock, so its size changes too. Two locks that differ in one version of the same length would then share an environment. Put right by a test in bin/test_blueprint.py that changes a character of a comment in the lock and keeps its length."
-    }
-  ]
+  }
 }

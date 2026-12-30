@@ -189,6 +189,12 @@
       "lines": 6,
       "name": "test_input_that_is_not_json_is_refused: What a command takes beyond its arguments goes in as JSON",
       "fingerprint": "8571-737c08b68fe74086"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 5,
+      "name": "test_a_path_with_quotes_backslashes_and_tabs_is_named_as_it_is: Every call gets one JSON reply",
+      "fingerprint": "573c-78f957d743fc81d1"
     }
   ],
   "references": {

@@ -1,12 +1,18 @@
 {
   "state": "implemented",
-  "wording": "76481ee82a0233e0",
+  "wording": "ccb34edf1cc2f1ff",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/batch.py",
       "lines": 5,
       "name": "sync judge, verify judge: A command that locks a record reads it only once it holds the lock",
       "fingerprint": "6014-cf45b45e2a424b5c"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 3,
+      "name": "content_of: A file a unit is linked to may be read again, as code",
+      "fingerprint": "2499-8ffae86efc3975ea"
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
@@ -23,8 +29,14 @@
     {
       "file": "plugin/cli/blueprint/outline/store.py",
       "lines": 1,
-      "name": "what a damaged outline holds: Only a damaged file may be read again, as text",
+      "name": "what a damaged outline holds: A damaged file may be read again, as text",
       "fingerprint": "1e5f-1e5f08c40fbb632d"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 4,
+      "name": "show of some units: A file is read when it is first needed, and one not needed is not",
+      "fingerprint": "1569-33d23cce53da7551"
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
@@ -45,9 +57,15 @@
       "fingerprint": "ec4d-cd4cd5bb705652c4"
     },
     {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 4,
+      "name": "one Loaded for each folder: No other file of a record is read again",
+      "fingerprint": "272f-ba38dfe34512e92b"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/citations.py",
       "lines": 5,
-      "name": "what a damaged unit cites: Only a damaged file may be read again, as text",
+      "name": "what a damaged unit cites: A damaged file may be read again, as text",
       "fingerprint": "ed97-11880f6bfee901b3"
     },
     {
@@ -65,7 +83,7 @@
     {
       "file": "plugin/cli/blueprint/unit/references.py",
       "lines": 1,
-      "name": "what a damaged links file refers to: Only a damaged file may be read again, as text",
+      "name": "what a damaged links file refers to: A damaged file may be read again, as text",
       "fingerprint": "b72b-b72bbef5bc048683"
     },
     {
@@ -91,20 +109,32 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_what_a_damaged_unit_of_another_record_cites_still_counts: Only a damaged file may be read again, as text",
+      "name": "test_what_a_damaged_unit_of_another_record_cites_still_counts: A damaged file may be read again, as text",
       "fingerprint": "a9eb-5b17f12abe4f9414"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 13,
+      "name": "test_with_unit_no_file_but_those_of_the_units_asked_for_is_read: A file is read when it is first needed, and one not needed is not",
+      "fingerprint": "69ef-b59ad47d29cc18e4"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
       "lines": 18,
-      "name": "test_a_command_reads_each_file_of_a_record_once: Each file of a record is read at most once, when first needed",
+      "name": "test_a_command_reads_each_file_of_a_record_once: Each file of a record is read at most once, when first needed; test_a_command_reads_each_file_of_a_record_once: No other file of a record is read again",
       "fingerprint": "af34-dd1b98d196b666a7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
+      "lines": 17,
+      "name": "test_a_command_that_writes_reads_each_file_of_a_record_once: Each file of a record is read at most once, when first needed; test_a_command_that_writes_reads_each_file_of_a_record_once: No other file of a record is read again",
+      "fingerprint": "af34-de8ca507befb3740"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
       "lines": 26,
       "name": "test_a_record_a_command_writes_to_is_read_only_once_it_is_locked: A command that locks a record reads it only once it holds the lock",
-      "fingerprint": "af34-4549abe5a0f3e30d"
+      "fingerprint": "af34-16615fa724292c73"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
