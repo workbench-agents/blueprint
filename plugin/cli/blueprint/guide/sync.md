@@ -38,7 +38,7 @@ Write the JSON to a temporary file, one or more units in it, and run `blueprint 
 
 Did what you read break a unit you were not asked about, or settle something that no unit records, such as a new rule? Name it to the user with its lines, and write no unit for it: only the user knows why it was decided.
 
-**Then have the links verified.** When units were linked, start the skill `blueprint:verify` with their names. It judges the links in a context of its own, without what you know of them: don't tell it what you think. Judge each unit in its `to_fix` again, with what it found, and send that. Do this once: what is still wrong after it goes in the report.
+**Then have the units verified that were so before.** Linking a changed unit again makes it `implemented`. When some of those you linked were `verified` before, as the reply of `links check` says of a stale unit and that of `record show --links` of a moved one, start the skill `blueprint:verify` with the names of those, and no others: it costs far more than sync. For the other units you linked, start it only when the user asks, and say in the report how many they are. It judges the links in a context of its own, without what you know of them: don't tell it what you think. Judge each unit in its `to_fix` again, with what it found, and send that. Do this once: what is still wrong after it goes in the report.
 
 ## 4. Look at the changed code no unit covers
 

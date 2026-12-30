@@ -7,7 +7,7 @@
       "start": 29,
       "end": 47,
       "name": "the merge gate: a pull request lands its code and the decisions it changes together",
-      "fingerprint": "73ea9a8129151dc9"
+      "fingerprint": "e3f082649ae35dc2"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",

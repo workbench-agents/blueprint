@@ -1,13 +1,13 @@
 {
   "state": "implemented",
-  "wording": "fbfb4b64c0569a2e",
+  "wording": "b9f26205ec92e941",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "start": 41,
       "end": 41,
-      "name": "sync starts verify once it has linked units; and judges again each one that comes back wrong, once",
-      "fingerprint": "2cc48a706a4b353c"
+      "name": "Sync starts verify for the units it linked that were verified before; judges again each one that comes back wrong, once; The others it linked wait until the user asks",
+      "fingerprint": "cc6e94b5234ad927"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -25,13 +25,6 @@
     }
   ],
   "proofs": [
-    {
-      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
-      "start": 53,
-      "end": 59,
-      "name": "sync starts verify by its name once it has linked units",
-      "fingerprint": "c357042f3859945f"
-    },
     {
       "file": "tests/plugin/skills/verify/test_skill.py",
       "start": 19,
