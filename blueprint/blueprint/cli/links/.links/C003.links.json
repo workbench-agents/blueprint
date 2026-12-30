@@ -4,17 +4,31 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 115,
-      "end": 134,
+      "start": 174,
+      "end": 193,
       "name": "searched",
       "fingerprint": "91318297fcbb3667"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "start": 77,
+      "end": 83,
+      "name": "Reads as stale on the squash commit",
+      "fingerprint": "862988ada7784362"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 603,
-      "end": 615,
+      "start": 445,
+      "end": 460,
+      "name": "Code moved to another file is lost after a squash merge; Until it is linked again",
+      "fingerprint": "eccbd46ed267ea67"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 695,
+      "end": 707,
       "name": "test_a_file_renamed_on_a_branch_after_linking_is_lost_after_a_squash_merge",
       "fingerprint": "b29f6d6e484f68bf"
     }

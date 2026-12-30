@@ -10,6 +10,8 @@ def test_the_skill_is_named_after_its_folder_and_runs_in_a_context_of_its_own():
     fields = frontmatter(SKILL)
     assert fields["name"] == SKILL.parent.name
     assert fields["context"] == "fork"
+    # What it finds comes back to the session that started it, which waits for it.
+    assert str(fields["background"]).lower() == "false"
     # Claude Code cuts a skill's description in its listing past this length.
     assert len(fields["description"]) <= 1536
 

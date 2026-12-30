@@ -20,8 +20,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1201,
-      "end": 1208,
+      "start": 799,
+      "end": 844,
+      "name": "In the folder .links of its record, named after the unit",
+      "fingerprint": "63b119c6cf1b2332"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 1239,
+      "end": 1246,
       "name": "test_link_writes_a_links_file_that_is_missing_or_damaged_while_another_unit_is_damaged",
       "fingerprint": "2e2771056d7b78c0"
     }

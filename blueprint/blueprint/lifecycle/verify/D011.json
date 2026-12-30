@@ -1,0 +1,7 @@
+{
+  "id": "D011",
+  "title": "Each item of a list and each case a sentence joins is a claim",
+  "statement": "Verify splits a unit into claims down to each item of a list and each case a sentence joins: \"an anchor or a proof changed or was lost\" is four.",
+  "why": "A claim that joins cases reads as proven once a test holds one of them. Sync splits less finely, as it looks for the place of each claim, and one place often carries all the cases. Delegated (U4), #615.",
+  "topic": "flow"
+}

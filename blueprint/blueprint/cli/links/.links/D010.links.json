@@ -20,10 +20,24 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1059,
-      "end": 1064,
+      "start": 799,
+      "end": 844,
+      "name": "A hash of the lines a place covers",
+      "fingerprint": "63b119c6cf1b2332"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 997,
+      "end": 1002,
       "name": "test_a_changed_line_gives_another_fingerprint",
       "fingerprint": "b8ebc5dda1afd3bd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 248,
+      "end": 267,
+      "name": "Taken when the unit is linked",
+      "fingerprint": "7a8caec7f96d20a4"
     }
   ],
   "references": {}

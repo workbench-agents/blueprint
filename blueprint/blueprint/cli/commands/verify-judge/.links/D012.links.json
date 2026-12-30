@@ -27,7 +27,7 @@
       "file": "plugin/cli/blueprint/verify/model.py",
       "start": 15,
       "end": 19,
-      "name": "A claim its proofs do not hold is unlinked when tests that are not linked would close the gap; The note names the tests",
+      "name": "The note names the tests; A claim its proofs do not hold is unlinked when tests that are not linked would close the gap",
       "fingerprint": "ca17ae10cd8054f2"
     },
     {
@@ -69,36 +69,32 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 60,
-      "end": 66,
+      "start": 61,
+      "end": 67,
       "name": "A claim its proofs do not hold is unlinked when tests that are not linked would close the gap",
       "fingerprint": "9f5301b0e3a8302c"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 282,
-      "end": 294,
-      "name": "Its unit is a wrong link; and the claim is not kept as unproven",
+      "start": 70,
+      "end": 90,
+      "name": "When unlinked and when unproven",
+      "fingerprint": "2c28a1c76d2e9952"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 334,
+      "end": 346,
+      "name": "and the claim is not kept as unproven; Its unit is a wrong link",
       "fingerprint": "5635ea59173dbd8d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_model.py",
+      "start": 38,
+      "end": 42,
+      "name": "The note names the tests",
+      "fingerprint": "2b8bf8b2d57bc10d"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "It is unlinked when tests that are not linked would close the gap",
-      "note": "The meaning is text, and no test reads it: UNLINKED_ABOUT could say something else, or the line in verify.md go, with every test green."
-    },
-    {
-      "claim": "It is unproven when a way to break it is left",
-      "note": "The meaning is text, and no test reads it: UNPROVEN_ABOUT swapped with UNLINKED_ABOUT, or the line in verify.md gone, passes every test."
-    },
-    {
-      "claim": "The note names the tests",
-      "note": "No test reads the text that asks for the tests' names. That an unlinked claim needs a note at all is held by a test that is not linked: test_a_claim_whose_test_is_not_linked_needs_a_note in tests/plugin/cli/blueprint/verify/test_model.py."
-    },
-    {
-      "claim": "Sync links that unit again",
-      "note": "P2 holds that the unit is in to_fix and still waits. The sentence in sync.md that has sync judge each unit of to_fix again can go with every test green."
-    }
-  ]
+  "references": {}
 }

@@ -1,0 +1,15 @@
+{
+  "state": "implemented",
+  "wording": "632686b5c69d6f45",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "start": 30,
+      "end": 30,
+      "name": "Names every gap, and sees whether it breaks another unit's claim",
+      "fingerprint": "f0180c5689231bdf"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

@@ -7,6 +7,7 @@ from blueprint.links.model import LinksFile
 from blueprint.unit import linking
 from tests.plugin.cli.blueprint.links.support import LINK, TEST, commit, edit, git, linked_repo
 from tests.plugin.cli.blueprint.support import (
+    AUTH,
     UNIT,
     links_file,
     lock_is_held,
@@ -66,6 +67,29 @@ def test_schema_returns_the_form_and_what_each_word_means(cli):
     assert all([*reply["marks"].values(), *reply["verdicts"].values()])
 
 
+def test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be(cli):
+    _, reply = cli("verify", "schema")
+    meant = {
+        "proven": "A proof would fail if the claim stopped being true",
+        "unlinked": "tests that are not linked would together catch every one",
+        "unproven": "no test would catch, linked or not",
+        "unanchored": "none of the anchors does",
+        "broken": "does something else than the claim says",
+        "not_code": "No code could",
+    }
+    assert {word for word, about in reply["marks"].items() if meant[word] in about} == set(meant)
+    meant = {
+        "broken": "not what the linked code does",
+        "wrong_link": "its test is not linked",
+        "unproven": "a claim has no proof",
+        "verified": "Every claim that code could carry is proven",
+    }
+    assert {word for word, about in reply["verdicts"].items() if meant[word] in about} == set(meant)
+    claim = reply["schema"]["$defs"]["Claim"]["properties"]
+    assert (claim["claim"]["maxLength"], claim["note"]["anyOf"][0]["maxLength"]) == (160, 300)
+    assert reply["schema"]["$defs"]["Proof"]["properties"]["breaks"]["maxLength"] == 160
+
+
 def test_show_names_the_units_that_wait_and_no_planned_stale_or_verified_one(linked, cli):
     assert show(cli)["waiting"] == {"auth": ["D001"]}
     judge(cli, judged(cli))
@@ -104,7 +128,13 @@ def test_show_finds_code_that_shifted_and_code_that_moved_to_another_file(linked
     assert unit["proofs"]["P1"]["at"] == "tests/test_signin.py:1-2"
 
 
-@pytest.mark.parametrize(("unit", "why"), [("D002", "auth:D002 is not linked"), ("D001", "auth:D001 is stale")])
+@pytest.mark.parametrize(
+    ("unit", "why"),
+    [
+        ("D002", "auth:D002 is not linked: sync links a decision or a constraint first"),
+        ("D001", "auth:D001 is stale: sync links it again first"),
+    ],
+)
 def test_show_refuses_a_unit_that_is_not_linked_or_is_stale(linked, cli, unit, why):
     edit(linked, "src/login.py", "return check(user)", "return None")
     code, reply = cli("verify", "show", "auth", "--unit", unit)
@@ -181,6 +211,17 @@ def test_every_unit_of_a_record_is_named_and_shown_when_several_wait_or_were_jud
     judge(cli, *(judged(cli, partial, unit=unit) for unit in both))
     listed = show(cli)
     assert (listed["waiting"], listed["unproven"]) == ({}, {"auth": both})
+
+
+def test_a_record_named_is_shown_with_the_units_that_wait_in_it_and_no_other(linked, cli):
+    record = linked / "blueprint" / "auth" / "record.json"
+    record.write_text(json.dumps(json.loads(record.read_text()) | {"types": ["system", "code"]}))
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    for title in ("Bill them", "Pay them"):
+        assert cli("unit", "create", "billing", "--kind", "D", stdin=UNIT | {"title": title})[0] == 0
+    assert cli("unit", "link", "billing", "--unit", "D002", stdin=LINK)[0] == 0
+    assert [unit["unit"] for unit in show(cli, "auth")["units"]] == ["auth:D001"]
+    assert [unit["unit"] for unit in show(cli, "billing")["units"]] == ["billing:D002"]
 
 
 def test_the_same_finding_again_writes_nothing_though_the_code_shifted(linked, cli):
@@ -310,6 +351,30 @@ def test_a_proof_that_catches_part_of_a_claim_whose_other_test_is_not_linked_ser
     assert (unit["verdict"], unit["idle"]) == ("wrong_link", [])
 
 
+def test_one_broken_claim_makes_a_unit_broken_though_another_is_proven(linked, cli):
+    broken = {"claim": "never logs", "mark": "broken", "anchors": ["A1"], "note": "It logs."}
+    assert judge(cli, judged(cli, PROVEN, broken))["units"][0]["verdict"] == "broken"
+    assert state(linked) == "implemented"
+
+
+def test_a_place_any_claim_uses_is_not_idle(linked, cli):
+    login = {"file": "src/login.py", "start": 4, "end": 5}
+    link = {
+        "anchors": [login, {"file": "src/login.py", "start": 8, "end": 9}],
+        "proofs": [LINK["proofs"][0], {"file": "tests/test_login.py", "start": 1, "end": 1}],
+    }
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=link)[0] == 0
+    [unit] = judge(cli, judged(cli, PROVEN, PROVEN | {"claim": "check passes", "anchors": ["A2"]}))["units"]
+    assert (unit["verdict"], unit["idle"]) == ("wrong_link", ["P2"])
+    both = UNPROVEN | {
+        "claim": "check passes",
+        "anchors": ["A2"],
+        "proofs": [{"proof": p, "breaks": "x"} for p in ("P1", "P2")],
+    }
+    [unit] = judge(cli, judged(cli, PROVEN, both))["units"]
+    assert (unit["verdict"], unit["idle"]) == ("unproven", [])
+
+
 def test_a_claim_no_code_could_carry_does_not_hold_a_unit_back(linked, cli):
     [unit] = judge(cli, judged(cli, PROVEN, {"claim": "who may ask", "mark": "not_code", "note": "People."}))["units"]
     assert (unit["verdict"], unit["open"]) == ("verified", [])
@@ -434,13 +499,14 @@ def test_a_unit_whose_link_is_wrong_keeps_the_lines_it_was_linked_at(linked, cli
     assert links_file(linked, "D001").read_bytes() == before
 
 
-def test_places_that_end_up_at_the_same_lines_are_one(linked, cli):
+@pytest.mark.parametrize("kind", ["anchors", "proofs"])
+def test_places_that_end_up_at_the_same_lines_are_one(linked, cli, kind):
     lines = "one\ntwo\nthree\n"
     for name in ("a", "b"):
         (linked / "src" / f"{name}.py").write_text(lines)
     git(linked, "add", "-A")
     places = [{"file": f"src/{name}.py", "start": 1, "end": 3} for name in ("a", "b")]
-    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK | {"anchors": places})[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK | {kind: places})[0] == 0
     commit(linked, "link")
     for name in ("a", "b"):
         (linked / "src" / f"{name}.py").unlink()
@@ -448,7 +514,9 @@ def test_places_that_end_up_at_the_same_lines_are_one(linked, cli):
     (linked / "src" / "d.py").write_text("# new\n" + lines + "".join(f"other {n}\n" for n in range(40)))
     git(linked, "add", "-A")
     [unit] = show(cli, "auth")["units"]
-    assert [place["at"] for place in unit["anchors"].values()] == ["src/d.py:2-4"]
+    assert [place["at"] for place in unit[kind].values()] == ["src/d.py:2-4"]
+    assert judge(cli, judged(cli))["units"][0]["written"] is True
+    assert [place["file"] for place in json.loads(links_file(linked, "D001").read_text())[kind]] == ["src/d.py"]
 
 
 def test_a_rejected_approach_is_neither_shown_nor_judged(linked, cli):
@@ -502,6 +570,22 @@ def test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded(linke
     assert state(linked) == "implemented"
 
 
+def test_the_faults_of_the_units_after_one_that_is_refused_are_told_too(linked, cli):
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
+    planned = {"unit": "auth:D009", "seen": "x", "claims": [PROVEN]}
+    changed = judged(cli, unit="D002") | {"seen": "x"}
+    reply = refused(cli, planned, changed, judged(cli, PROVEN | {"anchors": ["A7"]}))
+    assert "auth:D009 is not linked" in reply["message"]
+    assert "auth:D002 is not as `verify show` gave it" in reply["message"]
+    assert "auth:D001 has no A7" in reply["message"]
+
+
+def test_a_judgement_sent_again_still_holds_once_it_was_recorded(linked, cli):
+    sent = judged(cli)
+    for _ in range(2):
+        assert judge(cli, sent)["units"][0]["verdict"] == "verified"
+
+
 def test_the_table_has_a_row_for_each_unit_with_what_is_missing(linked, cli):
     table = judge(cli, judged(cli, UNPROVEN | {"note": "a | b"}))["table"].splitlines()
     assert table[2:] == ["| auth:D001 | wrong link | no claim uses P1; login checks: a \\| b |"]
@@ -523,3 +607,20 @@ def test_nothing_is_recorded_while_any_file_of_the_tree_is_damaged(linked, cli):
 @pytest.mark.parametrize("words", [("verify", "schema", "x"), ("verify", "judge", "x"), ("verify", "show", "a", "b")])
 def test_an_extra_argument_is_refused(linked, cli, words):
     assert cli(*words)[1]["error"] == "invalid_input"
+
+
+def test_units_of_two_records_judged_at_once_are_each_recorded_in_their_own_and_told_in_the_table(linked, cli):
+    record = linked / "blueprint" / "auth" / "record.json"
+    record.write_text(json.dumps(json.loads(record.read_text()) | {"types": ["system", "code"]}))
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    assert cli("unit", "create", "billing", "--kind", "D", stdin=UNIT)[0] == 0
+    assert cli("unit", "link", "billing", "--unit", "D001", stdin=LINK)[0] == 0
+    [seen] = show(cli, "billing")["units"]
+    partial = UNPROVEN | {"proofs": PROVEN["proofs"]}
+    reply = judge(cli, judged(cli), {"unit": "billing:D001", "seen": seen["seen"], "claims": [partial]})
+    assert [row.split(" | ")[:2] for row in reply["table"].splitlines()[2:]] == [
+        ["| auth:D001", "verified"],
+        ["| billing:D001", "unproven"],
+    ]
+    assert state(linked) == "verified"
+    assert show(cli)["unproven"] == {"billing": ["D001"]}

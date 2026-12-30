@@ -24,6 +24,20 @@
       "end": 32,
       "name": "test_places_and_references_are_written_sorted_and_keys_in_a_fixed_order",
       "fingerprint": "84554f584bf4cac7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_model.py",
+      "start": 35,
+      "end": 39,
+      "name": "Proofs are sorted too",
+      "fingerprint": "128e5461218185d7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "start": 799,
+      "end": 844,
+      "name": "The CLI writes it so",
+      "fingerprint": "63b119c6cf1b2332"
     }
   ],
   "references": {}
