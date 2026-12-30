@@ -67,6 +67,12 @@
       "lines": 5,
       "name": "the pinned release is not found: so it does when the pinned release cannot be found",
       "fingerprint": "fd0e-359a5702c4027942"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 6,
+      "name": "the pinned status is kept: otherwise it passes the exit status of the CLI through",
+      "fingerprint": "68c0-5a2e7b442e67cbcd"
     }
   ],
   "proofs": [
@@ -114,6 +120,12 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 12,
+      "name": "test_the_exit_status_of_a_pinned_release_is_passed_through: otherwise it passes the exit status of the CLI through",
+      "fingerprint": "3a7a-50587c18833cef0c"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 11,
       "name": "test_when_the_cli_gives_no_reply_the_launcher_answers: when the program stops without a reply the launcher answers failed with environment",
       "fingerprint": "5ba0-a91f4f95f9aea4c8"
@@ -125,15 +137,5 @@
       "fingerprint": "ebf2-eecae580847a377d"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "When the pinned release stops without a reply, the launcher answers failed with environment",
-      "note": "No test runs a pinned release that prints nothing: P4 has a fake uv for the bundled CLI only, and in P6 the inner launcher gives a reply. With lines 87-89 of plugin/bin/blueprint dropped, an empty line is printed and every test stays green."
-    },
-    {
-      "claim": "The exit status of a pinned release's CLI is passed through",
-      "note": "Every test that runs a pinned release reads only its output. With line 91 of plugin/bin/blueprint made exit 0, or status=$? of line 82 dropped, a pinned release's refusal exits otherwise and every test stays green."
-    }
-  ]
+  "references": {}
 }

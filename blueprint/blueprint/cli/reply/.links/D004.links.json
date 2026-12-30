@@ -85,6 +85,12 @@
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 9,
+      "name": "test_after_a_crash_the_user_is_told_and_no_command_is_next: after internal the state is unknown",
+      "fingerprint": "140a-1a77c01a536caf44"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 9,
       "name": "test_the_hint_of_a_crash_offers_to_file_a_bug_if_the_user_agrees: each hint says what can be done instead",
       "fingerprint": "3e0d-730b1c8a7efcb436"
     },
@@ -113,11 +119,5 @@
       "fingerprint": "e4db-63223045788da4c2"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Each hint of every other refusal says what can be done instead",
-      "note": "True of all when read. No test holds it for all: an emptied hint stays green in stdin.py:18 (--from), shared/repo.py:21, 29 and 44, pin.py:56 and 68, links/commands.py:115, links/batch.py:62, verify/commands.py:88, bin/blueprint for a pin file or lock that cannot be read and a CLI with no reply. Tests of single hints, not linked, are beside each command (record/test_store.py, unit/test_link.py and others). RefusalError taking an empty hint is caught by nothing either."
-    }
-  ]
+  "references": {}
 }

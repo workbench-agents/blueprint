@@ -24,6 +24,12 @@
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_the_launchers_own_reply_starts_with_status_and_names_no_next_command: the first name of every reply is status",
+      "fingerprint": "1f2d-33335ef70dbb6253"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 9,
       "name": "test_without_uv_the_reply_is_an_environment_error: status is a closed list: ok or failed",
       "fingerprint": "ebf2-eecae580847a377d"
@@ -41,11 +47,5 @@
       "fingerprint": "4af4-051dc61e16e2ca9f"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "`status` is the first name of the launcher's own reply too",
-      "note": "P1 compares the set of the names, so refuse in plugin/bin/blueprint:17 may print \"error\" before \"status\" and every test of the launcher stays green: none looks at the order of its reply. An assertion on next(iter(reply)) in P1 would prove it."
-    }
-  ]
+  "references": {}
 }

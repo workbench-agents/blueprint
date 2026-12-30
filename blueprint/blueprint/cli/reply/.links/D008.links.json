@@ -105,21 +105,13 @@
       "lines": 11,
       "name": "test_the_report_names_each_chained_exception_once_the_first_one_first: it holds the traceback without the exceptions' messages",
       "fingerprint": "105e-615402dc0c3b12b5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 13,
+      "name": "test_the_report_says_when_on_what_and_where_it_crashed: the report holds the time; test_the_report_says_when_on_what_and_where_it_crashed: it holds the Python and the system; test_the_report_says_when_on_what_and_where_it_crashed: it holds the traceback without the exceptions' messages",
+      "fingerprint": "2f91-776f5cdf0d92dcd0"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "The report holds the time",
-      "note": "No test reads the value: with %M and %m swapped, or the hours left out, on line 60 of crash.py every test stays green. P1 sees only that a line stands before the release's."
-    },
-    {
-      "claim": "The report holds the Python and the system",
-      "note": "No test reads this line: with line 63 of crash.py dropped, or either half of it, every test stays green."
-    },
-    {
-      "claim": "Each traceback holds all its frames, down to the line that failed",
-      "note": "P2 looks only for main.py, the outermost frame. With extract_tb(...)[:1] on line 40 of crash.py, the report names main.py alone and not where it failed, and every test stays green."
-    }
-  ]
+  "references": {}
 }

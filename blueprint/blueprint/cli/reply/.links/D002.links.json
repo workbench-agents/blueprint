@@ -54,6 +54,12 @@
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_the_launchers_own_reply_starts_with_status_and_names_no_next_command: the launcher's own reply names nothing",
+      "fingerprint": "1f2d-33335ef70dbb6253"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 9,
       "name": "test_without_uv_the_reply_is_an_environment_error: every reply carries next",
       "fingerprint": "ebf2-eecae580847a377d"
@@ -63,6 +69,12 @@
       "lines": 22,
       "name": "test_a_crash_is_an_internal_error_with_the_details_in_a_file: every reply carries next",
       "fingerprint": "1284-2caa01b877aef6de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 9,
+      "name": "test_after_a_crash_the_user_is_told_and_no_command_is_next: the reply to a crash names nothing",
+      "fingerprint": "140a-1a77c01a536caf44"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
@@ -75,6 +87,12 @@
       "lines": 4,
       "name": "test_status_show_and_an_unknown_command_name_every_command_as_next: the replies of status show and to an unknown command list every command there",
       "fingerprint": "99fa-070414ea82d7746e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 20,
+      "name": "test_unknown_command_says_what_can_be_run: the replies of status show and to an unknown command list every command there",
+      "fingerprint": "af34-c56c0505fa44b4a3"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",

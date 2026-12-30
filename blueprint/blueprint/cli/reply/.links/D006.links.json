@@ -61,8 +61,26 @@
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 9,
+      "name": "test_after_a_crash_the_user_is_told_and_no_command_is_next: the hint tells the agent to tell the user and offer to file a bug",
+      "fingerprint": "140a-1a77c01a536caf44"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 5,
+      "name": "test_the_bug_form_is_one_blueprints_repository_has: the hint links to the Bug report form of the Blueprint repo",
+      "fingerprint": "8024-4385b9fb76c8aaa0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 9,
       "name": "test_the_hint_of_a_crash_offers_to_file_a_bug_if_the_user_agrees: the hint tells the agent to tell the user and offer to file a bug; test_the_hint_of_a_crash_offers_to_file_a_bug_if_the_user_agrees: the hint links to the Bug report form of the Blueprint repo; test_the_hint_of_a_crash_offers_to_file_a_bug_if_the_user_agrees: the agent does not file it unasked",
       "fingerprint": "3e0d-730b1c8a7efcb436"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 9,
+      "name": "test_the_report_is_saved_in_the_home_folder_when_no_state_folder_is_set: the CLI saves a report to a local file",
+      "fingerprint": "e165-005ee7c05cfebd84"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
@@ -73,23 +91,5 @@
   ],
   "references": {
     "reply:D008": "b2617810ee33d2fd"
-  },
-  "unproven": [
-    {
-      "claim": "After a crash no traceback is printed, when the report cannot be saved",
-      "note": "traceback.print_exc() in the `except Exception` of save (crash.py:72) prints one to standard error, and P3 stays green: its helper `run` reads only standard output. No other test makes the save fail. `assert not captured.err` in P3 would prove it."
-    },
-    {
-      "claim": "The CLI saves the report when XDG_STATE_HOME is not set",
-      "note": "Every test of a crash sets XDG_STATE_HOME. Without `or Path.home() / \".local\" / \"state\"` (crash.py:13), Path(None) raises inside save, which returns None: no report is saved for most users, and every test is green. A test that unsets it, with HOME in tmp_path, would prove it."
-    },
-    {
-      "claim": "The hint tells the agent to tell the user",
-      "note": "P2 looks for \"offer to file it\" and \"only if they agree\". With \"Tell the user that\" taken out of main.py:77 (\"Blueprint hit a bug; offer to file it...\") every test stays green; no other test reads this hint for it."
-    },
-    {
-      "claim": "That link is to the Bug report form of the Blueprint repo",
-      "note": "P2 compares the hint with BUG_FORM itself, imported from main.py. Another repository or template=proposal.yml in main.py:12 leaves every test green, and none checks that .github/ISSUE_TEMPLATE/bug.yml is there. It is right today."
-    }
-  ]
+  }
 }

@@ -41,6 +41,12 @@
       "fingerprint": "af34-93077e7163a15484"
     },
     {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 8,
+      "name": "test_a_settings_file_that_cannot_be_read_is_named_and_not_a_crash: this is done once, around every command",
+      "fingerprint": "61c1-54ebfad050b2cd65"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 7,
       "name": "test_a_folder_where_the_outline_file_should_be_is_named_in_the_refusal: a file or a folder a command cannot read or write is answered failed with environment, and named",
@@ -57,19 +63,15 @@
       "lines": 11,
       "name": "test_a_file_that_cannot_be_used_is_refused_and_named: a file named with --from that cannot be read is invalid_input",
       "fingerprint": "af34-d8c93b9be157b7e4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_stdin.py",
+      "lines": 4,
+      "name": "test_a_folder_given_as_the_file_is_invalid_input: a file named with --from that cannot be read is invalid_input",
+      "fingerprint": "1dab-ec25779b6c961c33"
     }
   ],
   "references": {
     "reply:D006": "5e39ed320ec840a5"
-  },
-  "unproven": [
-    {
-      "claim": "The settings file, which every command reads, is answered the same way",
-      "note": "With refuse_bad_settings() moved above the with on line 51 of main.py, a .workbench.toml that is a folder or not readable is a crash, and every test stays green: those of tests/plugin/cli/blueprint/repo/test_commands.py and cli/test_main.py have a readable file with wrong content, which pin.py refuses itself. P9 of reply:D007 stops in the launcher's shell."
-    },
-    {
-      "claim": "A file named with --from that cannot be read is invalid_input",
-      "note": "P4 has only a file that is not there. With OSError on line 14 of stdin.py made FileNotFoundError, as repo.py has it, a folder or a file without permission is answered environment, and every test stays green."
-    }
-  ]
+  }
 }
