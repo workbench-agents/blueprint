@@ -1,3 +1,4 @@
+import shutil
 from pathlib import Path
 
 import pytest
@@ -38,6 +39,17 @@ def test_every_record_that_cannot_be_used_is_named_at_once(repo, cli, noun, judg
     assert (code, reply["error"]) == (1, "invalid_input"), reply
     told = [reply["message"].index(name) for name in ("'absent'", "auth/record.json", "'nobody'")]
     assert told == sorted(told)
+
+
+@pytest.mark.parametrize(("noun", "judged"), [("sync", SYNC), ("verify", VERIFY)])
+def test_a_name_two_records_hold_is_a_conflict_also_beside_another_fault(repo, cli, noun, judged):
+    linked_repo(repo, cli)
+    folder = record_file(repo).parent
+    shutil.copytree(folder, folder / "auth")
+    units = [{"unit": unit} | judged for unit in ("nobody:D001", "auth:D001")]
+    code, reply = cli(noun, "judge", stdin={"units": units})
+    assert (code, reply["error"]) == (1, "conflict"), reply
+    assert f"{folder}, {folder / 'auth'}" in reply["message"]
 
 
 @pytest.mark.parametrize(("noun", "judged"), [("sync", SYNC), ("verify", VERIFY)])

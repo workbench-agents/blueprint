@@ -262,6 +262,18 @@ def test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_w
     assert shown == sound
 
 
+def test_a_unit_shown_alone_comes_without_the_structure_issues_and_its_faulty_of(repo, auth, cli):
+    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
+    add_unit(repo, "D001")
+    _, sound = cli("record", "show", "auth", "--unit", "D001")
+    add_unit(repo, "D001", of="D009")
+    (repo / "blueprint" / "auth" / "notes.md").write_text("")
+    code, shown = cli("record", "show", "auth", "--unit", "D001")
+    assert code == 0, shown
+    assert shown["units"]["D001"].pop("of") == "D009"
+    assert shown == sound
+
+
 def test_a_misplaced_unit_is_an_issue_with_the_problem_and_fix_of_record_show(repo, auth, cli):
     # What a merge of two valid branches leaves: one marked the topic, the other placed a unit there.
     edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
@@ -361,6 +373,13 @@ def test_validating_writes_nothing_and_a_repeat_answers_the_same(repo, auth, cli
     before = {path: path.read_bytes() for path in folder.rglob("*") if path.is_file()}
     assert validated(cli, "auth") == validated(cli, "auth")
     assert {path: path.read_bytes() for path in folder.rglob("*") if path.is_file()} == before
+
+
+def test_validating_every_record_writes_nothing(repo, auth, cli):
+    add_unit(repo, "D001")  # at its counter, which a validate must not put right
+    before = {path: path.read_bytes() for path in repo.rglob("*") if path.is_file()}
+    assert validated(cli)["invalid"]
+    assert {path: path.read_bytes() for path in repo.rglob("*") if path.is_file()} == before
 
 
 @pytest.mark.parametrize("argv", [[], ["auth"]])

@@ -35,7 +35,10 @@ def references_to(
     for record in records:
         folder = record.folder
         units = [unit_file(folder, number) for number in record.numbers]
-        for path in sorted([*units, *(folder / LINKS_FOLDER).glob("*.json")]):
+        held = folder / LINKS_FOLDER
+        # iterdir, as glob passes over a folder it may not read, and a reference in it would be missed.
+        linked = [path for path in held.iterdir() if path.suffix == ".json"] if held.is_dir() else []
+        for path in sorted([*units, *linked]):
             if not path.is_file() or path in skipped:
                 continue
             targets = by_unit(record, path.stem) if path.parent == folder else referenced(record, path)
