@@ -5,8 +5,14 @@
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "names every gap of a claim and of a unit; sees whether each breaks a claim of another unit it was given",
+      "name": "does not stop at the first gap of a claim or a unit; names all the gaps it finds; sees whether each breaks a claim of another unit it was given",
       "fingerprint": "a44a-a44a67e6aaa4cffb"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "names all the gaps it finds",
+      "fingerprint": "7e6f-7e6f8e6ff8888a10"
     }
   ],
   "proofs": [],

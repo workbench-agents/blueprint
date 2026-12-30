@@ -1,7 +1,7 @@
 {
   "id": "D003",
   "title": "One call judges many units, and a fault in one writes none",
-  "statement": "The judgement of one or more units goes in one JSON object. When a unit cannot be linked as sent, every fault of every unit is told at once and nothing is written. When a write itself fails, the refusal names the units linked before it.",
+  "statement": "The judgement of one or more units goes in one JSON object. When a unit cannot be linked as sent, nothing is written, and all at fault are told at once: first the records that cannot be used, then the units. When a write itself fails, the refusal names the units linked before it.",
   "why": "A call for each unit was a main cost in the trials (#321). Half a batch written would leave the agent to work out which half. Delegated (U4).",
   "topic": "interface",
   "section": "input"

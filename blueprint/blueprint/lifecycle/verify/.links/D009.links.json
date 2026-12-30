@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "a plain break is a slip someone who edits the line could make; the ways it changes the code",
+      "name": "a plain break is a slip someone who edits the line could make; leaves a part out, turns it round, changes a named value, puts a neighbour, handles one of several, does what should not happen",
       "fingerprint": "33f1-33f162fc65eec06a"
     },
     {

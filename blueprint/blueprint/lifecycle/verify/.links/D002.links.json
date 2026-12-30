@@ -43,9 +43,22 @@
       "lines": 1,
       "name": "records what it judged with verify judge alone",
       "fingerprint": "b071-b071a461d6793721"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 4,
+      "name": "names a unit whose link or code is wrong to the session that asked",
+      "fingerprint": "f57c-2e49792075e9ebe8"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 14,
+      "name": "test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: names a unit whose link or code is wrong to the session that asked",
+      "fingerprint": "af34-62d153db2bdc756d"
+    }
+  ],
   "references": {
     "sync:D006": "e76b677ff12af6e7"
   }

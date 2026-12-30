@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "7d4ae9de5b525bd5",
+  "wording": "511f14b5f6422265",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -23,22 +23,52 @@
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 10,
-      "name": "a unit whose every claim is proven is then verified",
+      "name": "a unit whose link is right, with every claim proven, is then verified, and no other",
       "fingerprint": "52aa-669d04e251f318f6"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 1,
-      "name": "a unit whose every claim is proven is then verified",
-      "fingerprint": "ab6d-ab6d2719b5b508be"
+      "lines": 7,
+      "name": "a unit whose link is right, with every claim proven, is then verified, and no other",
+      "fingerprint": "22f6-f0de3c856db8fc11"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 4,
+      "name": "test_a_claim_with_no_anchor_makes_the_link_wrong_though_every_place_is_used: a unit whose link is right, with every claim proven, is then verified, and no other",
+      "fingerprint": "bc31-3d1ee96d591461e5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 16,
+      "name": "test_a_place_any_claim_uses_is_not_idle: a unit whose link is right, with every claim proven, is then verified, and no other",
+      "fingerprint": "430b-f70464bbc49efe17"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 3,
+      "name": "test_a_proof_that_catches_part_of_a_claim_whose_other_test_is_not_linked_serves_it: a unit whose link is right, with every claim proven, is then verified, and no other",
+      "fingerprint": "2ee7-3b18a0f73f334708"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
-      "name": "a unit whose every claim is proven is then verified",
+      "name": "test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing: a unit whose link is right, with every claim proven, is then verified, and no other",
       "fingerprint": "f3eb-f3faf13ebe50de7e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
+      "name": "test_a_unit_with_a_claim_no_test_proves_stays_implemented: a unit whose link is right, with every claim proven, is then verified, and no other",
+      "fingerprint": "79a7-424c29a027167975"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 4,
+      "name": "test_one_broken_claim_makes_a_unit_broken_though_another_is_proven: a unit whose link is right, with every claim proven, is then verified, and no other",
+      "fingerprint": "baad-3c82693360f5a5bd"
     }
   ],
   "references": {

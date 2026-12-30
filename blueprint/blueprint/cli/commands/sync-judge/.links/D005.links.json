@@ -4,47 +4,47 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "lines": 13,
-      "name": "OfUnit forbids extra fields",
-      "fingerprint": "bbdc-1fbaa9359b4d98ba"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 1,
-      "name": "Judgement takes that from OfUnit: the agent sends no verdict",
-      "fingerprint": "6290-6290e9143d79e736"
+      "lines": 5,
+      "name": "the agent sends no verdict",
+      "fingerprint": "bbdc-b3718e91b6d9fdb3"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 3,
-      "name": "verdict_of: conflict when a claim differs and nothing shows it was meant, else revise",
+      "name": "conflict when a claim differs and nothing shows it was meant, else revise",
       "fingerprint": "190f-939f9a08f7c2723e"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 1,
-      "name": "verdict_of: else in step when one holds, else not code",
+      "name": "else in step when one holds, else not code",
       "fingerprint": "fddc-fddc30a6790bd8c2"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 2,
-      "name": "verdict_of: else not built when a claim has no code",
+      "name": "else not built when a claim has no code",
       "fingerprint": "4b1c-ba0c5a89c9543f24"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 1,
+      "name": "the agent sends no verdict",
+      "fingerprint": "6290-6290e9143d79e736"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "lines": 16,
-      "name": "conflict when a claim differs and nothing shows it was meant, else revise; else not built when a claim has no code; else in step when one holds, else not code",
-      "fingerprint": "af34-3e8979691b82a580"
+      "lines": 20,
+      "name": "test_a_judgement_that_does_not_fit_itself_is_refused: the agent sends no verdict",
+      "fingerprint": "af34-2d0115b5cabbeeb7"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "lines": 20,
-      "name": "the agent sends no verdict",
-      "fingerprint": "af34-2d0115b5cabbeeb7"
+      "lines": 16,
+      "name": "test_the_verdict_follows_from_the_marks_and_from_what_was_meant: conflict when a claim differs and nothing shows it was meant, else revise; test_the_verdict_follows_from_the_marks_and_from_what_was_meant: else not built when a claim has no code; test_the_verdict_follows_from_the_marks_and_from_what_was_meant: else in step when one holds, else not code",
+      "fingerprint": "af34-3e8979691b82a580"
     }
   ],
   "references": {}
