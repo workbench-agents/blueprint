@@ -91,6 +91,12 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 15,
+      "name": "test_every_fault_in_the_links_folder_is_an_issue_that_names_its_file: The rest of the record is still checked as far as it can be",
+      "fingerprint": "30e7-70fa5ef95a815773"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 15,
       "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order: The rest of the record is still checked as far as it can be",
       "fingerprint": "7fd6-2f3673331ea2df7b"
     },
@@ -99,6 +105,12 @@
       "lines": 7,
       "name": "test_the_links_files_are_checked_while_the_record_file_is_faulty: The rest of the record is still checked as far as it can be",
       "fingerprint": "493a-0110533dd889a2ee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 16,
+      "name": "test_every_damaged_unit_is_named_at_once_and_a_healthy_one_can_still_be_read: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
+      "fingerprint": "1147-a0ff8a7cf3892a84"
     }
   ],
   "references": {
