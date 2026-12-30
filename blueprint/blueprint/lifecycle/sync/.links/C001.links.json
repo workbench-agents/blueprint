@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "every revise verdict is raised with the user",
-      "fingerprint": "8470-8470f8a10833a4cf"
+      "fingerprint": "e3b0-e3b04da630f330fc"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
@@ -23,13 +23,13 @@
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 4,
-      "name": "action_of: every revise verdict is raised with the user; action_of: only the verdict in step may be applied alone",
-      "fingerprint": "f09c-9499eafbd3106b76"
+      "name": "every revise verdict is raised with the user; only the verdict in step may be applied alone",
+      "fingerprint": "67f9-0b199c974511d266"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 9,
-      "name": "check_approved: only the verdict in step may be applied alone",
+      "name": "only the verdict in step may be applied alone",
       "fingerprint": "b403-69cb06d2be0c89a0"
     }
   ],

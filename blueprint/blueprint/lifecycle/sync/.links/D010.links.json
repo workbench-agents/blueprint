@@ -11,31 +11,31 @@
     {
       "file": "plugin/cli/blueprint/shared/markdown.py",
       "lines": 3,
-      "name": "table: a table with each unit sync judged",
+      "name": "a table with each unit sync judged",
       "fingerprint": "c69f-1ef7a8623605f686"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 1,
-      "name": "COLUMNS: its verdict, confidence, impact and a line of reasons",
-      "fingerprint": "20a0-20a0293197d83783"
+      "lines": 9,
+      "name": "a table with each unit sync judged; its verdict, confidence, impact and a line of reasons",
+      "fingerprint": "50d3-e549e5174a436e9e"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 9,
-      "name": "report_table: a table with each unit sync judged; report_table: its verdict, confidence, impact and a line of reasons",
-      "fingerprint": "50d3-e549e5174a436e9e"
+      "lines": 1,
+      "name": "its verdict, confidence, impact and a line of reasons",
+      "fingerprint": "20a0-20a0293197d83783"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 9,
-      "name": "test_the_table_has_a_row_for_each_unit: a table with each unit sync judged; test_the_table_has_a_row_for_each_unit: its verdict, confidence, impact and a line of reasons",
+      "name": "a table with each unit sync judged; its verdict, confidence, impact and a line of reasons",
       "fingerprint": "8e2c-769dea6c6d053acc"
     }
   ],
   "references": {
-    "sync-judge:D004": "a036fb840ee88e7f"
+    "sync-judge:D004": "f537e6b101a2cac4"
   }
 }
