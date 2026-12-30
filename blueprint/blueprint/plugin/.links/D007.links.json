@@ -179,6 +179,12 @@
       "fingerprint": "af34-3cdd7fdae1387ade"
     },
     {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 5,
+      "name": "test_the_version_of_the_next_tool_is_not_taken_for_a_missing_pin: The file has a section per workbench tool, and Blueprint ignores the others",
+      "fingerprint": "863d-fee53ced486f5124"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 8,
       "name": "test_a_bad_pin_at_the_root_stops_a_command_run_in_a_folder_below_it: The settings are .workbench.toml at the repository's root",
@@ -223,11 +229,5 @@
   ],
   "references": {
     "coverage-show:D002": "cc4de20d1c483ddc"
-  },
-  "unproven": [
-    {
-      "claim": "Also when [blueprint] stands before them with no version of its own",
-      "note": "pin.sh:13 sets inside at [blueprint] and no longer clears it at the next header: [blueprint], then [caliper] with version = \"9.9.9\", pins Blueprint 9.9.9. No test, linked or not, has a [blueprint] without a readable version above another tool's section (searched test_blueprint.py, test_release_note.py, repo/test_commands.py). As it is, the shell reads no pin there and refuses."
-    }
-  ]
+  }
 }
