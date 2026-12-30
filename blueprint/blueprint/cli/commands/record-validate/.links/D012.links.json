@@ -1,19 +1,43 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "180096f161d875ec",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 6,
+      "name": "units_of: the units that fit apart: a unit file that does not fit blocks the checks of its own fields, of among them",
+      "fingerprint": "c672-a69b3c35b922ac91"
+    },
+    {
       "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 1,
+      "name": "citation_issues: sound units only: a unit file that does not fit blocks the checks of its own fields, of among them",
+      "fingerprint": "10cc-10cc3a0f823838d7"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 1,
+      "name": "of_issues: sound units only: a unit file that does not fit blocks the checks of its own fields, of among them",
+      "fingerprint": "4520-4520a8c455002a7e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 1,
+      "name": "outline_issues: the place of sound units only: a unit file that does not fit blocks the checks of its own fields, of among them",
+      "fingerprint": "1a9b-1a9b06acf5a6a419"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 3,
-      "name": "of_issues: sound units only",
-      "fingerprint": "0c76-20fa95b1287e10b1"
+      "name": "revise: its repair through unit revise checks them",
+      "fingerprint": "471a-16a7f4718e15c1c3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 24,
-      "name": "test_the_fields_of_a_unit_file_that_does_not_fit_are_checked_by_the_revise_that_repairs_it",
+      "name": "test_the_fields_of_a_unit_file_that_does_not_fit_are_checked_by_the_revise_that_repairs_it: a unit file that does not fit blocks the checks of its own fields, of among them; test_the_fields_of_a_unit_file_that_does_not_fit_are_checked_by_the_revise_that_repairs_it: its repair through unit revise checks them",
       "fingerprint": "af34-a08ea1592bfbbc00"
     }
   ],

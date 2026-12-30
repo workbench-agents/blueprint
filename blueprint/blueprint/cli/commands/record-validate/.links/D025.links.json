@@ -1,26 +1,68 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "05f98fd72a6095b9",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 17,
-      "name": "citation_issues",
-      "fingerprint": "89eb-b19b97026275b819"
+      "lines": 13,
+      "name": "citation_issues: each is of the kind reference, on the unit that holds the link",
+      "fingerprint": "10cc-89379f81e0e1e16d"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 1,
+      "name": "LINKED_FIELDS: a link in the statement or why that names no unit is an issue",
+      "fingerprint": "ddaf-ddaf96cd087d3001"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 11,
+      "name": "Lookup.missing: a link in the statement or why that names no unit is an issue",
+      "fingerprint": "618b-c5bdaf097789a723"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 3,
+      "name": "problems: a link in a title is an issue",
+      "fingerprint": "b48b-7eefb2c416780056"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 4,
+      "name": "problems: a link in the statement or why that names no unit is an issue",
+      "fingerprint": "a57d-f54aa940b5a1094e"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 12,
+      "name": "problems: a link that names its own record, is the unit itself or is malformed is an issue",
+      "fingerprint": "32f9-821f95bad86b69b7"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 17,
-      "name": "test_a_link_that_names_no_unit_is_a_reference_issue",
+      "name": "test_a_link_that_names_no_unit_is_a_reference_issue: a link in the statement or why that names no unit is an issue; test_a_link_that_names_no_unit_is_a_reference_issue: each is of the kind reference, on the unit that holds the link",
       "fingerprint": "d8e6-9eb89aeb4905eed0"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 15,
-      "name": "test_every_fault_the_write_refuses_is_a_reference_issue",
+      "name": "test_every_fault_the_write_refuses_is_a_reference_issue: a link that names its own record, is the unit itself or is malformed is an issue; test_every_fault_the_write_refuses_is_a_reference_issue: a link in a title is an issue",
       "fingerprint": "af34-97ed0d787c867140"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 7,
+      "name": "test_a_link_to_a_short_name_two_records_share_is_refused: a link in the statement or why that names no unit is an issue",
+      "fingerprint": "e6bf-e87dc754c6360523"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 26,
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: a link in the statement or why that names no unit is an issue; test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: a link that names its own record, is the unit itself or is malformed is an issue",
+      "fingerprint": "af34-0bab8ddcf948cc97"
     }
   ],
   "references": {

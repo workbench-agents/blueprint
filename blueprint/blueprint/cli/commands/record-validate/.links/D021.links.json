@@ -1,31 +1,79 @@
 {
   "state": "implemented",
-  "wording": "13f5364029161618",
+  "wording": "0debf857e47d267d",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
-      "name": "validate: structure issues last",
+      "name": "validate: structure issues come last in a record's list",
       "fingerprint": "2be4-2be4674cfb2d06a9"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "lines": 18,
-      "name": "beside_top, duplicate",
-      "fingerprint": "617d-cd470f12139f1920"
+      "lines": 8,
+      "name": "beside_top: one for a fault outside every record's folder has no file, and its problem names the path",
+      "fingerprint": "617d-c58f870a872439d6"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 8,
+      "name": "no_record_folder: an issue in a record's folder names the entry in file, a folder's name too",
+      "fingerprint": "8239-877058ed3f119e8b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 9,
+      "name": "not_a_system: an issue in a record's folder names the entry in file, a folder's name too",
+      "fingerprint": "a4c8-c438361be74a627a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 8,
+      "name": "stray_file: an issue in a record's folder names the entry in file, a folder's name too",
+      "fingerprint": "20cb-ee22b52e4ae1a4da"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 3,
+      "name": "Issue.stored: one for a fault outside every record's folder has no file, and its problem names the path",
+      "fingerprint": "f7a8-ff600d409dff4779"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 14,
+      "name": "test_a_file_that_is_no_part_of_the_record_is_a_structure_issue: an issue in a record's folder names the entry in file, a folder's name too",
+      "fingerprint": "e8d9-e5f11bca766c945f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 6,
+      "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record: one for a fault outside every record's folder has no file, and its problem names the path",
+      "fingerprint": "d583-9c4e56bf1d429733"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 9,
+      "name": "test_a_folder_without_a_record_file_is_a_structure_issue_and_what_it_holds_is_not: an issue in a record's folder names the entry in file, a folder's name too",
+      "fingerprint": "e09d-b5319eae2e94c355"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 8,
-      "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record",
+      "name": "test_a_record_that_holds_records_and_is_no_system_is_a_structure_issue: an issue in a record's folder names the entry in file, a folder's name too",
+      "fingerprint": "36dc-d863371e60eb79f0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 8,
+      "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record: one for a fault outside every record's folder has no file, and its problem names the path",
       "fingerprint": "d6c9-f3b615ac31e17b28"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 4,
-      "name": "test_structure_issues_come_last_in_a_records_list",
+      "name": "test_structure_issues_come_last_in_a_records_list: structure issues come last in a record's list",
       "fingerprint": "5cab-f39750f81f4c0ea3"
     }
   ],
