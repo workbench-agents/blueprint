@@ -1,0 +1,7 @@
+{
+  "id": "D047",
+  "title": "A proof that leaves out the decorators above it is refused",
+  "statement": "The CLI refuses a proof that starts below a decorator, a line that begins with @, right above it, and names the line to start at. An anchor may leave its decorators out.",
+  "why": "A decorator holds the cases of a parametrized test, or skips it, so a link without it stays intact when a case is dropped. Two of 1,022 proofs were linked so. Widening it unasked would write what the agent did not send. Delegated (U4).",
+  "of": "D011"
+}

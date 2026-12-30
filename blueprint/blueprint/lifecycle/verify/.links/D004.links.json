@@ -4,34 +4,40 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "lines": 27,
-      "name": "The skill says how to judge",
-      "fingerprint": "9b07-7357d60f0d0071fc"
+      "lines": 1,
+      "name": "the skill says how to judge",
+      "fingerprint": "3f1b-3f1b364b25012ae3"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "The words and what each means come from verify schema",
+      "name": "the words and what each means come from verify schema",
       "fingerprint": "a7eb-a7eb1d59f138de68"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "What follows comes from the reply of verify judge",
-      "fingerprint": "b071-b071a461d6793721"
+      "name": "what follows comes from the reply of verify judge",
+      "fingerprint": "0421-042185fc0642048d"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "lines": 3,
-      "name": "What follows comes from the reply of verify judge",
-      "fingerprint": "0421-271738e0017aba6e"
+      "lines": 1,
+      "name": "what follows comes from the reply of verify judge",
+      "fingerprint": "82c1-82c1a1d3b7a8ec66"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "what follows comes from the reply of verify judge",
+      "fingerprint": "b071-b071a461d6793721"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
       "lines": 12,
-      "name": "The words and what each means come from verify schema",
+      "name": "the words and what each means come from verify schema",
       "fingerprint": "af34-91fea67e91f7781b"
     }
   ],

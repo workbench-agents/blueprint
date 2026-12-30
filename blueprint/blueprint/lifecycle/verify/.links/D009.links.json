@@ -1,18 +1,24 @@
 {
   "state": "implemented",
-  "wording": "2a6595fe76082c3d",
+  "wording": "f96bedb7cc127815",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "A detail another unit settles is no break",
-      "fingerprint": "ce5e-ce5e9ec743b18654"
+      "name": "a condition made up to spare the tests' own case is none",
+      "fingerprint": "1915-1915fc16c984ee51"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "What a plain break is, and what is none",
-      "fingerprint": "8539-8539867167d1a2b8"
+      "name": "a plain break is a slip someone who edits the line could make; the ways it changes the code",
+      "fingerprint": "33f1-33f162fc65eec06a"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "nor is a break against a detail another unit, named, settles",
+      "fingerprint": "a672-a6726498f0483ede"
     }
   ],
   "proofs": [],

@@ -17,8 +17,8 @@
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "never breaks code to test a proof, unless in a copy with a throwaway home",
-      "fingerprint": "0aa7-0aa7e46c4151fc79"
+      "name": "never breaks code to test a proof, unless in a copy with a throwaway home folder",
+      "fingerprint": "474a-474ae5addeb820d3"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

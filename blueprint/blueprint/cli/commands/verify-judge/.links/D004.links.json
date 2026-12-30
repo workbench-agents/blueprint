@@ -25,8 +25,8 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 21,
-      "name": "Each word with what it means",
-      "fingerprint": "e1ad-2c28a1c76d2e9952"
+      "name": "and the closed lists of marks and verdicts, each word with what it means",
+      "fingerprint": "e1ad-1cdef8989dd6d43b"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
