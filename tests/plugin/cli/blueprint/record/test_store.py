@@ -123,6 +123,17 @@ def test_a_counter_at_or_below_an_existing_unit_is_a_conflict(repo, cli):
     assert "next_number.C has to be 2" in reply["hint"]
 
 
+def test_a_counter_above_only_some_of_the_units_is_a_conflict_too(repo, cli):
+    # A merge of two branches can leave the lower counter.
+    cli("tree", "init", stdin=AUTH)
+    for number in ("D001", "D002"):
+        add_unit(repo, number)
+    edit_record(repo, next_number=COUNTERS | {"D": 2})
+    code, reply = cli("record", "show", "auth")
+    assert (code, reply["error"]) == (1, "conflict")
+    assert "next_number.D has to be 3" in reply["hint"]
+
+
 def test_a_folder_named_like_a_record_file_is_no_record(repo, cli):
     record_file(repo).mkdir(parents=True)
     code, reply = cli("record", "show", "auth")

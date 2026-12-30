@@ -381,6 +381,15 @@ def test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_link
     assert cli("record", "show", "auth", "--unit", "D001", "--links")[0] == 0
 
 
+def test_every_damaged_links_file_of_a_record_is_named_and_returned(linked, cli):
+    for number in ("D001", "D002"):
+        write_links(linked, number, "{")
+    files = [f".links/{number}.links.json" for number in ("D001", "D002")]
+    refused_as_damaged(cli("record", "show", "auth"), *(f"blueprint/auth/{file}" for file in files))
+    issues = cli("record", "validate", "auth")[1]["issues"]
+    assert [issue["file"] for issue in issues if "damaged" in issue] == files
+
+
 def test_show_names_the_damaged_files_it_needs_in_the_order_they_are_repaired_in(two_records, repo, cli):
     for title in ("First", "Second"):
         cli("unit", "create", "blueprint", "--kind", "D", stdin=UNIT | {"title": title})

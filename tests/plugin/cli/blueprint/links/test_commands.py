@@ -8,10 +8,13 @@ import pytest
 from tests.plugin.cli.blueprint.links.support import LINK, LOGIN, commit, edit, git, linked_repo
 from tests.plugin.cli.blueprint.support import (
     AUTH,
+    NO_DATA,
     SYSTEM,
     UNIT,
     edit_record,
     links_file,
+    outline_file,
+    record_file,
     refused_as_damaged,
     unit_file,
     write_links,
@@ -232,6 +235,18 @@ def test_every_damaged_unit_and_links_file_of_the_tree_stops_the_check(linked, c
     refused_as_damaged(cli("links", "check"), "blueprint/auth/D001.json", "blueprint/auth/.links/D002.links.json")
 
 
+def test_a_damaged_file_a_command_does_not_read_does_not_stop_it(linked, cli):
+    outline_file(linked).write_text("{")
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0
+    assert cli("unit", "remove", "auth", "--unit", "R001")[0] == 0
+    for command in (("links", "check"), ("verify", "show"), ("badge", "show")):
+        assert cli(*command)[0] == 0
+    assert cli("outline", "revise", "auth", stdin={})[0] == 0
+    write_links(linked, "D001", "{")
+    assert cli("unit", "revise", "auth", "--unit", "D002", stdin=UNIT | {"title": "Salt them"})[0] == 0
+    assert cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})[0] == 0
+
+
 def test_the_damaged_files_of_every_record_are_named_with_the_command_for_each(linked, cli):
     edit_record(linked, types=["system", "code"])
     cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
@@ -301,9 +316,15 @@ def test_a_cited_unit_that_is_gone_gives_no_reason_of_its_own(linked, cli):
     assert stale(cli)["auth:D001"]["reasons"] == ["cited_unit_revised"]
 
 
-def test_a_record_whose_file_cannot_be_read_still_has_its_spread(linked, cli):
-    (linked / "blueprint" / "auth" / "record.json").write_text("not json")
-    assert check(cli)["records"]["auth"]["unit_states"] == {"planned": 1, "implemented": 1, "verified": 0}
+@pytest.mark.parametrize("command", [("links", "check"), ("badge", "show"), ("verify", "show")])
+def test_units_are_counted_only_once_every_record_file_can_be_used(linked, cli, command):
+    # It says whether the record is a system, whose own units are not planned ones (links:D042).
+    edit_record(linked, types=["system", "code"])
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    record_file(linked).write_text("<<<<<<< not json")
+    code, reply = cli(*command)
+    assert (code, reply["error"]) == (1, "invalid_input"), reply
+    assert "blueprint/auth/record.json" in reply["message"]
 
 
 def test_two_records_with_one_short_name_are_refused(linked, cli):
@@ -840,6 +861,13 @@ def test_show_stops_at_a_damaged_links_file_and_at_a_damaged_unit_of_the_file(li
     refused_as_damaged(cli("links", "show", "src/login.py"), "blueprint/auth/D001.json")
     write_links(linked, "D001", "{}")
     refused_as_damaged(cli("links", "show", "src/login.py"), "blueprint/auth/.links/D001.links.json")
+
+
+def test_show_stops_at_a_damaged_links_file_of_any_record(linked, cli):
+    edit_record(linked, types=["system", "code"])
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    write_links(linked, "D002", "{}")
+    refused_as_damaged(cli("links", "show", "src/login.py"), "blueprint/auth/.links/D002.links.json")
 
 
 def test_show_names_the_damaged_units_before_the_links_files(linked, cli):

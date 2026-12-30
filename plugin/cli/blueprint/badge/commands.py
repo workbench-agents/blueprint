@@ -72,8 +72,9 @@ def on_github(root: Path) -> str:
 
 
 def default_branch(root: Path) -> str:
-    answer = repo.git(root, "symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD", allowed=(0, 1))
-    head = answer.decode().strip().removeprefix("origin/")
+    # Not --short: that keeps remotes/ in front when a local branch or a tag is named origin/<the branch> too.
+    answer = repo.git(root, "symbolic-ref", "--quiet", "refs/remotes/origin/HEAD", allowed=(0, 1))
+    head = answer.decode().strip().removeprefix("refs/remotes/origin/")
     if not head:
         raise RefusalError(
             ErrorCode.NOT_ALLOWED_NOW,

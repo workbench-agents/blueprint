@@ -6,7 +6,7 @@ import pytest
 
 from blueprint.badge.drawing import Colour, Part, badge
 from tests.plugin.cli.blueprint.links.support import LINK, edit, git, linked_repo
-from tests.plugin.cli.blueprint.support import links_file, refused_as_damaged, write_links
+from tests.plugin.cli.blueprint.support import AUTH, UNIT, edit_record, links_file, refused_as_damaged, write_links
 
 PIN = '[blueprint]\nversion = "0.1.0"\n\n'
 WORKFLOW = ".github/workflows/blueprint-badges.yml"
@@ -146,6 +146,16 @@ def test_a_badge_needs_nothing_outside_its_file(linked, cli):
     assert not [element.tag for element in ET.fromstring(svg).iter() if "href" in " ".join(element.attrib)]
 
 
+def test_the_units_of_every_record_are_counted_each_one(linked, cli):
+    edit_record(linked, types=["system", "code"])
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    for number, title in (("D001", "Pay by card"), ("D002", "Pay by bank"), ("D003", "Pay later")):
+        cli("unit", "create", "billing", "--kind", "D", stdin=UNIT | {"title": title})
+        if number != "D003":
+            assert cli("unit", "link", "billing", "--unit", number, stdin=LINK)[0] == 0
+    assert counts(show(cli)["units"]) == {"planned": 1, "implemented": 3, "verified": 0, "stale": 0}
+
+
 def test_a_unit_of_a_system_counts_once_it_is_linked(repo, cli):
     linked_repo(repo, cli)
     record = json.loads((repo / "blueprint" / "auth" / "record.json").read_text())
@@ -198,6 +208,13 @@ def test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_l
         f"?? {WORKFLOW}",
         "?? .workbench.toml",
     ]
+
+
+@pytest.mark.parametrize("ref", ["refs/heads/origin/trunk", "refs/tags/origin/trunk"])
+def test_a_branch_or_tag_named_like_the_default_branch_of_origin_does_not_change_its_name(hosted, cli, ref):
+    git(hosted, "update-ref", ref, "HEAD")
+    setup(cli)
+    assert "branches: ['trunk']" in (hosted / WORKFLOW).read_text()
 
 
 def test_the_spec_line_is_given_once_the_repository_names_its_code(hosted, cli):

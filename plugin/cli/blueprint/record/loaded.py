@@ -92,7 +92,7 @@ class Loaded:
 
     @property
     def is_system(self) -> bool:
-        # A record whose file cannot be read is counted as a component: validate reports the file.
+        # Only validate, which goes on over a record.json that cannot be used, asks this of one. It says no there.
         return isinstance(self.stored, RecordFile) and SYSTEM in self.stored.types
 
     @cached_property
