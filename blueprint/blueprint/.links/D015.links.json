@@ -83,5 +83,11 @@
       "fingerprint": "9ca7-683ef5745f0d89f6"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "git holds what a removal deletes, else it is refused: several units, where one before the last is not committed",
+      "note": "remove.py:68 with files[-1:] deletes a changed D002 when the call is --unit D002 --unit R001, and no test sees it: P4 removes one unit with one file, and in P5 and P6 the file at fault is the last. Searched the tests for unit remove and uncommitted. A test that removes two units, the first changed and not committed, would hold it."
+    }
+  ]
 }

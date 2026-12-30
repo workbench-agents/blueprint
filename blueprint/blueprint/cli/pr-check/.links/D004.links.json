@@ -61,5 +61,15 @@
   ],
   "references": {
     "lifecycle:D009": "66c4ff4d42353e8e"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "It prints the lines of a place that was lost",
+      "note": "In both tests a.py stands, so its place is changed, never lost. With `or .state == \"lost\"` dropped at stale-units.yml:39, a unit whose file was deleted is printed without its lines and every test stays green."
+    },
+    {
+      "claim": "It prints the lines of every changed place of a unit",
+      "note": "Each unit of the tests has one anchor and no proof. .places[] made .places[0] at stale-units.yml:39 prints the first alone and leaves every test green."
+    }
+  ]
 }

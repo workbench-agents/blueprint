@@ -188,5 +188,11 @@
   "references": {
     "lifecycle:D010": "9752597511741392",
     "plugin:D005": "652d64e8649915eb"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "It sees git with no other option",
+      "note": "stale-warning.sh:19: with --[a-z-]+ loosened to --?[a-zA-Z-]+, git -P push is seen, and every test stays green. test_after_any_other_command_nothing_is_checked (tests/plugin/hooks/test_stale_warning.py:93) tries other commands, none with commit or push behind another option. No other test does. A case \"git -P push\" there would prove it."
+    }
+  ]
 }

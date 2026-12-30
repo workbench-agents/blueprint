@@ -83,5 +83,11 @@
       "fingerprint": "3b6b-c2318b244da52266"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "A side whose files have no line that counts still has its share and lines",
+      "note": "Every test has a line that counts on each side named. measure.py:44 \"// lines\" for \"// max(lines, 1)\" makes show crash (internal) for tests = [\"tests\"] with only empty files, or all of them in leave_out; measure.py:99 \"in_tests or None\" gives null in the second case though tests are named. Both leave every test green. One test with tests = leave_out = [\"tests\"] that asserts share, covered and lines 0 catches both."
+    }
+  ]
 }

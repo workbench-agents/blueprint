@@ -233,5 +233,11 @@
       "fingerprint": "42ac-a3719517a570a64d"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Of several unit numbers in one call, each is matched",
+      "note": "Every test of a malformed number gives one --unit. check_numbers (unit/store.py:43) made to look at numbers[:1] leaves all green: record show auth --unit D001 --unit ../record is then not_found, and so with unit remove and verify show."
+    }
+  ]
 }

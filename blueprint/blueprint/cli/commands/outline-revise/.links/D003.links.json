@@ -113,5 +113,15 @@
       "fingerprint": "1433-87d05365d47ac21c"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "So is such a mark when it is not the first in the list",
+      "note": "commands.py:47: 'return found' indented into the loop, or only the first mark looked at. Every test that expects a conflict sends one mark (P1, P6, test_a_mark_the_outline_adds_is_held_to_a_unit_already_there), so all stay green. Run as it is, the code refuses the second mark."
+    },
+    {
+      "claim": "So is it when a unit outside that section is looked at first",
+      "note": "commands.py:57-58: 'break' for 'continue' stops at the first unit with no section or in a section that stays, and the units after it lose theirs. P2 has only units in the removed section; no other test expects this conflict. Run as it is, the code is right with D001 in interface and D002 in retries."
+    }
+  ]
 }

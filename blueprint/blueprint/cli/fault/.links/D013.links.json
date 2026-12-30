@@ -47,5 +47,11 @@
       "fingerprint": "283b-e1a14fb85ba75046"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Only record.json: nor is one in [blueprint.coverage] of .workbench.toml",
+      "note": "The title says only record.json. coverage/settings.py:44 is the one other caller of field_errors; with unknown_field='remove this field' there every test stays green: test_a_table_that_cannot_be_used_is_refused_with_its_field (tests/plugin/cli/blueprint/coverage/test_commands.py:193) asserts 'omit: ' and not what follows."
+    }
+  ]
 }
