@@ -42,21 +42,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 43,
+      "name": "marks the unit implemented; unit link takes all of a unit's anchors and proofs as JSON",
+      "fingerprint": "3e3f-521dd846e82690fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 10,
       "name": "replaces what its links file held",
       "fingerprint": "8d30-779a80742a9efb53"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 43,
-      "name": "unit link takes all of a unit's anchors and proofs as JSON; marks the unit implemented",
-      "fingerprint": "3e3f-521dd846e82690fd"
-    },
-    {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 16,
+      "lines": 12,
       "name": "Marks the unit implemented",
-      "fingerprint": "af34-87c6645b1fd81967"
+      "fingerprint": "af34-02d13a401e87dfc9"
     }
   ],
   "references": {

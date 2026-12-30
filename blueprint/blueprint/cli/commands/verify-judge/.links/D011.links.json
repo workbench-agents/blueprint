@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "5b99cce61e806b89",
+  "wording": "c254ac65223f7f50",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/linking.py",
@@ -69,12 +69,6 @@
       "lines": 14,
       "name": "judged otherwise, the unproven claims are dropped",
       "fingerprint": "af34-8452e8852e82738c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 15,
-      "name": "linked where its code went, a unit waits again",
-      "fingerprint": "c9ea-a87a75764a889a80"
     }
   ],
   "references": {
