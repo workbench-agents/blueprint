@@ -1,32 +1,188 @@
 {
   "state": "implemented",
-  "wording": "8e1ab93f432e3e3e",
+  "wording": "b538b7543bb5ccbe",
   "anchors": [
     {
       "file": ".github/workflows/records.yml",
       "lines": 1,
-      "name": "records: blueprint record validate: The check of a pull request calls the commands through the launcher",
+      "name": "records: blueprint record validate: The checks of a pull request call the commands through the launcher",
       "fingerprint": "0b1c-0b1c7e09e072ed1a"
+    },
+    {
+      "file": ".github/workflows/records.yml",
+      "lines": 1,
+      "name": "records: the issues of one record: The checks of a pull request call the commands through the launcher",
+      "fingerprint": "b851-b8512209e018b551"
+    },
+    {
+      "file": ".github/workflows/records.yml",
+      "lines": 1,
+      "name": "records: the status and valid: Callers act on each reply's status, fields and next",
+      "fingerprint": "350e-350ee50c5b42b467"
     },
     {
       "file": ".github/workflows/stale-units.yml",
       "lines": 1,
-      "name": "stale units: blueprint links check: The check of a pull request calls the commands through the launcher",
+      "name": "stale units: blueprint links check: The checks of a pull request call the commands through the launcher",
       "fingerprint": "21be-21be7da3d0e06645"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "lines": 1,
+      "name": "stale units: the status and stale: Callers act on each reply's status, fields and next",
+      "fingerprint": "ec0a-ec0aaab0613ab5c3"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 9,
+      "name": "the launcher, found by name: A user at a terminal calls the commands through the launcher",
+      "fingerprint": "f910-d67ce6b76f133068"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/workflow.yml",
+      "lines": 2,
+      "name": "the badges workflow: blueprint badge show: The workflow of the badges calls the commands through uvx",
+      "fingerprint": "fdf1-3aabf291e9208846"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/index.py",
+      "lines": 5,
+      "name": "next_actions: Callers act on each reply's status, fields and next",
+      "fingerprint": "25a7-cf7ad8970b2ff62a"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "lines": 1,
+      "name": "linked units: blueprint links show: The plugin's hooks call the commands through the launcher",
+      "fingerprint": "7c6a-7c6ad9de7e51c7a9"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "lines": 2,
+      "name": "stale warning: blueprint links check: The plugin's hooks call the commands through the launcher",
+      "fingerprint": "7461-e6af4861cb634710"
+    },
+    {
+      "file": "plugin/skills/badges/SKILL.md",
+      "lines": 1,
+      "name": "badges: run blueprint guide show badges: Skills and agents call the commands through the launcher",
+      "fingerprint": "617b-617bfca204c2add0"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "init: blueprint record create: Skills and agents call the commands through the launcher",
+      "fingerprint": "548e-548ef8285ea74550"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "init: blueprint repo setup: Skills and agents call the commands through the launcher",
+      "fingerprint": "b8ce-b8ce5372ad8aa8a9"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "init: blueprint tree init <<: Skills and agents call the commands through the launcher",
+      "fingerprint": "12ad-12ad455ea122804c"
+    },
+    {
+      "file": "plugin/skills/records/SKILL.md",
+      "lines": 1,
+      "name": "records: run blueprint guide show records: Skills and agents call the commands through the launcher",
+      "fingerprint": "1278-1278f5c99b64b89c"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
       "lines": 1,
-      "name": "allowed-tools: Bash(blueprint *): Skills call the commands through the launcher on the path",
-      "fingerprint": "23d1-23d1c4f28d7a888c"
+      "name": "sync: run blueprint guide show sync: Skills and agents call the commands through the launcher",
+      "fingerprint": "84fe-84fea0a4656749b3"
+    },
+    {
+      "file": "plugin/skills/verify/SKILL.md",
+      "lines": 1,
+      "name": "verify: run blueprint guide show verify: Skills and agents call the commands through the launcher",
+      "fingerprint": "2720-2720c8ca09d8f6c7"
     }
   ],
   "proofs": [
     {
       "file": "tests/github/workflows/test_records.py",
       "lines": 14,
-      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: The check of a pull request calls the commands through the launcher",
+      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: The checks of a pull request call the commands through the launcher; test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: Callers act on each reply's status, fields and next",
       "fingerprint": "02ee-fcecf97e0dd6de7f"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_the_command_runs_by_name_from_any_folder: A user at a terminal calls the commands through the launcher",
+      "fingerprint": "cbeb-87c51f46ada54e3b"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 12,
+      "name": "test_the_command_runs_through_a_symlink: A user at a terminal calls the commands through the launcher",
+      "fingerprint": "40be-e8739f8615c73e0d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "lines": 6,
+      "name": "test_the_badges_are_drawn_by_the_release_the_repository_pins: The workflow of the badges calls the commands through uvx",
+      "fingerprint": "11e9-f124d3535917264a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 7,
+      "name": "test_any_other_reply_names_only_status_show_as_next: Callers act on each reply's status, fields and next",
+      "fingerprint": "af34-dbb6617eaec9cc07"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 4,
+      "name": "test_status_show_and_an_unknown_command_name_every_command_as_next: Callers act on each reply's status, fields and next",
+      "fingerprint": "99fa-070414ea82d7746e"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 25,
+      "name": "test_it_reads_the_reply_of_the_real_command: The plugin's hooks call the commands through the launcher",
+      "fingerprint": "d9fc-d00ccb42df00f1cf"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 29,
+      "name": "test_it_reads_the_reply_of_the_real_command: The plugin's hooks call the commands through the launcher",
+      "fingerprint": "d9fc-3a88d2b399279bfc"
+    },
+    {
+      "file": "tests/plugin/skills/badges/test_skill.py",
+      "lines": 2,
+      "name": "test_its_text_is_the_pinned_releases: Skills and agents call the commands through the launcher",
+      "fingerprint": "fde9-246a39b2e8d1665b"
+    },
+    {
+      "file": "tests/plugin/skills/init/test_skill.py",
+      "lines": 4,
+      "name": "test_every_command_the_skill_names_exists: Skills and agents call the commands through the launcher",
+      "fingerprint": "3352-0e72d52a0247d48f"
+    },
+    {
+      "file": "tests/plugin/skills/records/test_skill.py",
+      "lines": 2,
+      "name": "test_its_text_is_the_pinned_releases: Skills and agents call the commands through the launcher",
+      "fingerprint": "fde9-246a39b2e8d1665b"
+    },
+    {
+      "file": "tests/plugin/skills/sync/test_skill.py",
+      "lines": 2,
+      "name": "test_its_text_is_the_pinned_releases: Skills and agents call the commands through the launcher",
+      "fingerprint": "fde9-246a39b2e8d1665b"
+    },
+    {
+      "file": "tests/plugin/skills/verify/test_skill.py",
+      "lines": 4,
+      "name": "test_its_text_is_the_pinned_releases: Skills and agents call the commands through the launcher",
+      "fingerprint": "fde9-e87d10fe5dd932d4"
     }
   ],
   "references": {}

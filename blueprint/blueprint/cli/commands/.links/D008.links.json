@@ -4,15 +4,33 @@
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
+      "lines": 4,
+      "name": "a pinned release that gives no reply: The reply is always one JSON envelope",
+      "fingerprint": "def7-4f18451e3d91ef38"
+    },
+    {
+      "file": "plugin/bin/blueprint",
       "lines": 5,
       "name": "refuse: The reply is always one JSON envelope",
       "fingerprint": "9a0a-0bb8e233cedfe849"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 6,
+      "name": "the bundled CLI that gives no reply: The reply is always one JSON envelope",
+      "fingerprint": "4b6e-4c9a6b9369a192a6"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 15,
       "name": "main: The reply is always one JSON envelope",
       "fingerprint": "a158-2f8213940efc8836"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/reply.py",
+      "lines": 15,
+      "name": "to_json: The reply is always one JSON envelope",
+      "fingerprint": "c267-130377d729fa7f42"
     },
     {
       "file": "plugin/cli/blueprint/shared/stdin.py",
@@ -23,35 +41,47 @@
     {
       "file": "plugin/cli/blueprint/shared/stdin.py",
       "lines": 12,
-      "name": "read_text: Or, for sync judge and verify judge only, in a file named with --from",
+      "name": "read_text: Content goes in as JSON on standard input; read_text: Or, for sync judge and verify judge, in a file named with --from",
       "fingerprint": "4a4a-c98cf32059bfd0d2"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 6,
-      "name": "sync JUDGE usage: Or, for sync judge and verify judge only, in a file named with --from",
+      "name": "sync JUDGE usage: Or, for sync judge and verify judge, in a file named with --from",
       "fingerprint": "f12b-d2d8d9d6e82e6661"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 3,
-      "name": "sync judge reads --from: Or, for sync judge and verify judge only, in a file named with --from",
-      "fingerprint": "2f46-dd7f7532f0041b62"
+      "lines": 1,
+      "name": "sync judge reads --from: Or, for sync judge and verify judge, in a file named with --from",
+      "fingerprint": "9af1-9af1720bc0d4401a"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 4,
-      "name": "verify JUDGE usage: Or, for sync judge and verify judge only, in a file named with --from",
+      "name": "verify JUDGE usage: Or, for sync judge and verify judge, in a file named with --from",
       "fingerprint": "f12b-250b12129234f3e0"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 2,
-      "name": "verify judge reads --from: Or, for sync judge and verify judge only, in a file named with --from",
+      "name": "verify judge reads --from: Or, for sync judge and verify judge, in a file named with --from",
       "fingerprint": "0f59-9df18faf5481e8d5"
+    },
+    {
+      "file": "plugin/lib/common.sh",
+      "lines": 1,
+      "name": "json: The reply is always one JSON envelope",
+      "fingerprint": "f21b-f21b92378aa9d974"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_tab_in_a_path_keeps_the_refusal_json: The reply is always one JSON envelope",
+      "fingerprint": "84c6-08192d8343c8997f"
+    },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 6,
@@ -65,6 +95,42 @@
       "fingerprint": "5ba0-a91f4f95f9aea4c8"
     },
     {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_without_uv_the_reply_is_an_environment_error: The reply is always one JSON envelope",
+      "fingerprint": "ebf2-eecae580847a377d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 22,
+      "name": "test_a_crash_is_an_internal_error_with_the_details_in_a_file: The reply is always one JSON envelope",
+      "fingerprint": "1284-2caa01b877aef6de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 11,
+      "name": "test_a_crash_still_answers_when_the_details_cannot_be_saved: The reply is always one JSON envelope",
+      "fingerprint": "449a-4778b1b6f521d251"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 10,
+      "name": "test_fields_that_cannot_be_written_as_json_are_an_internal_error: The reply is always one JSON envelope",
+      "fingerprint": "030d-edad478fa4d4e9c5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
+      "lines": 13,
+      "name": "test_a_reply_that_would_not_be_strict_json_is_an_internal_error: The reply is always one JSON envelope",
+      "fingerprint": "7a14-b4b3409a533dcecd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
+      "lines": 10,
+      "name": "test_every_refusal_code_uses_the_failure_envelope: The reply is always one JSON envelope",
+      "fingerprint": "3aa1-eb17521e544fdfb0"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "lines": 7,
       "name": "test_status_is_the_first_name_of_every_reply: The reply is always one JSON envelope",
@@ -73,7 +139,7 @@
     {
       "file": "tests/plugin/cli/blueprint/shared/test_stdin.py",
       "lines": 11,
-      "name": "test_a_file_that_cannot_be_used_is_refused_and_named: Or, for sync judge and verify judge only, in a file named with --from",
+      "name": "test_a_file_that_cannot_be_used_is_refused_and_named: Or, for sync judge and verify judge, in a file named with --from",
       "fingerprint": "af34-d8c93b9be157b7e4"
     },
     {
@@ -85,13 +151,13 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 5,
-      "name": "test_the_judgement_can_be_in_a_file: Or, for sync judge and verify judge only, in a file named with --from",
+      "name": "test_the_judgement_can_be_in_a_file: Or, for sync judge and verify judge, in a file named with --from",
       "fingerprint": "86f2-7ef351920fb64464"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 5,
-      "name": "test_the_judgement_can_be_in_a_file: Or, for sync judge and verify judge only, in a file named with --from",
+      "name": "test_the_judgement_can_be_in_a_file: Or, for sync judge and verify judge, in a file named with --from",
       "fingerprint": "86f2-79e2896913a9c96b"
     }
   ],
