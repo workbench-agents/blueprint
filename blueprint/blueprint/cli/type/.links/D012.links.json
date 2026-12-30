@@ -5,15 +5,27 @@
     {
       "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 1,
-      "name": "Topic.DATA",
+      "name": "Topic.DATA: what is stored, where and in what format is a topic",
       "fingerprint": "d1e6-d1e6d82739dc370e"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 5,
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: it is not a section of another topic",
+      "fingerprint": "7f83-4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 12,
+      "name": "test_each_type_topic_and_section_says_what_was_decided: what is stored, where and in what format is a topic; test_each_type_topic_and_section_says_what_was_decided: it is not a section of another topic",
+      "fingerprint": "9f6b-1629d4ad4cac2ba6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 9,
-      "name": "test_the_topics_are_one_list_in_reading_order_each_described_once",
+      "name": "test_the_topics_are_one_list_in_reading_order_each_described_once: what is stored, where and in what format is a topic",
       "fingerprint": "ae91-9f0999d2ec53ba4c"
     }
   ],

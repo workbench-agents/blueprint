@@ -5,6 +5,12 @@
     {
       "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 1,
+      "name": "REQUIRED_SECTIONS: the sections a record is held to: the type requires purpose, scope, interface with trigger and failure, and flow",
+      "fingerprint": "63c9-63c92fa09aaf52bb"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 1,
       "name": "TypeName.SKILL: a skill is instructions an agent follows in a session, with the user there to ask",
       "fingerprint": "c2c5-c2c54e48ae65a657"
     },

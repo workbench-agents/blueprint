@@ -3,24 +3,72 @@
   "wording": "92985b94698766c7",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/outline/model.py",
+      "lines": 1,
+      "name": "DeclaredSection.topic: the CLI holds one closed list of topics",
+      "fingerprint": "3894-3894a2864b1176f6"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 11,
+      "name": "RecordType.detail: each topic has one name and one description",
+      "fingerprint": "d49a-2b1d4f639cd37d74"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 1,
+      "name": "RecordType.topics: a type picks its topics from the list",
+      "fingerprint": "e7c9-e7c9c576fcf3281c"
+    },
+    {
       "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 30,
-      "name": "TYPES",
+      "name": "TYPES: a type picks its topics from the list",
       "fingerprint": "cad5-9bd78ffaced70c88"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 8,
-      "name": "Topic",
+      "name": "Topic: the CLI holds one closed list of topics; Topic: each topic has one name and one description",
       "fingerprint": "f2d1-14cbc323a3ce0992"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 5,
+      "name": "NewUnit.topic: the CLI holds one closed list of topics",
+      "fingerprint": "69ad-f42fddc93150290f"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/outline/test_model.py",
+      "lines": 27,
+      "name": "test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: the CLI holds one closed list of topics",
+      "fingerprint": "af34-ed8952983e366fd7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 5,
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: a type picks its topics from the list",
+      "fingerprint": "7f83-4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 12,
+      "name": "test_each_type_topic_and_section_says_what_was_decided: each topic has one name and one description",
+      "fingerprint": "9f6b-1629d4ad4cac2ba6"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 9,
-      "name": "test_the_topics_are_one_list_in_reading_order_each_described_once",
+      "name": "test_the_topics_are_one_list_in_reading_order_each_described_once: the CLI holds one closed list of topics; test_the_topics_are_one_list_in_reading_order_each_described_once: each topic has one name and one description",
       "fingerprint": "ae91-9f0999d2ec53ba4c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 21,
+      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: the CLI holds one closed list of topics",
+      "fingerprint": "af34-29ede7efc162737f"
     }
   ],
   "references": {}

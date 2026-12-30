@@ -3,36 +3,78 @@
   "wording": "5d7ceaa32952afc5",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 8,
+      "name": "required_places: its required topics are those of all its types together, by name",
+      "fingerprint": "092e-2529e791444df2b4"
+    },
+    {
       "file": "plugin/cli/blueprint/record/model.py",
       "lines": 4,
-      "name": "NewRecord.types",
+      "name": "NewRecord.types: a record has one or more types",
       "fingerprint": "c3c8-fa36f66d4f901a2c"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 30,
+      "name": "TYPES: the CLI holds the types; a type is a name, a description and the topics it requires",
+      "fingerprint": "cad5-9bd78ffaced70c88"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 24,
-      "name": "TypeName, RecordType",
+      "name": "TypeName, RecordType: the CLI holds the types; a type is a name, a description and the topics it requires",
       "fingerprint": "bdcb-dfa0d13e42e21403"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 11,
-      "name": "required",
+      "name": "required: its required topics are those of all its types together, by name",
       "fingerprint": "8390-2163e852c375a996"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_a_record_of_a_command_is_created_alone_or_beside_another_type: a record has one or more types",
+      "fingerprint": "3f5c-33d03ec23873bd34"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 5,
+      "name": "test_a_section_two_types_require_is_one_place: its required topics are those of all its types together, by name",
+      "fingerprint": "a5c8-e19aaef3051a80b5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "lines": 7,
+      "name": "test_every_failing_field_is_named_at_once_and_nothing_is_written: a record has one or more types",
+      "fingerprint": "d225-70caebf4b95385a2"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 4,
-      "name": "test_a_records_required_topics_are_the_union_of_its_types_in_reading_order",
+      "name": "test_a_records_required_topics_are_the_union_of_its_types_in_reading_order: its required topics are those of all its types together, by name",
       "fingerprint": "2758-7748886f90fe2fcc"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 5,
-      "name": "test_each_type_requires_its_topics_and_under_them_its_sections",
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: the CLI holds the types; a type is a name, a description and the topics it requires",
       "fingerprint": "7f83-4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 12,
+      "name": "test_each_type_topic_and_section_says_what_was_decided: the CLI holds the types; a type is a name, a description and the topics it requires",
+      "fingerprint": "9f6b-1629d4ad4cac2ba6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 12,
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: the unit stays universal: no field of it depends on a type",
+      "fingerprint": "d7ea-20fc979487279bed"
     }
   ],
   "references": {}

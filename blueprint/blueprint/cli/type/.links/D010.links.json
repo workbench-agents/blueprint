@@ -3,6 +3,24 @@
   "wording": "fdd282c486d9eb78",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 1,
+      "name": "created: record create refuses an unknown type and lists the types",
+      "fingerprint": "5d6d-5d6dc5ef500f132d"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 9,
+      "name": "Loaded.record: a record file that names one is refused when it is loaded",
+      "fingerprint": "e05e-5aa6cc08f9849dc4"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 5,
+      "name": "Loaded.types: a record file that names one is refused when it is loaded",
+      "fingerprint": "f3d0-ed8ef5e88c42e340"
+    },
+    {
       "file": "plugin/cli/blueprint/record/model.py",
       "lines": 4,
       "name": "NewRecord.types: record create refuses an unknown type and lists the types; NewRecord.types: a record file that names one is refused when it is loaded",
@@ -13,6 +31,12 @@
       "lines": 10,
       "name": "read_record: a record file that names one is refused when it is loaded",
       "fingerprint": "ada5-cfdb0b7f3eb03ef5"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/stdin.py",
+      "lines": 8,
+      "name": "read_model: record create refuses an unknown type and lists the types",
+      "fingerprint": "ada5-dd04cb28057557a8"
     }
   ],
   "proofs": [
@@ -23,10 +47,22 @@
       "fingerprint": "9213-00f03c004496e2f8"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 10,
+      "name": "test_a_system_has_no_state_while_the_file_of_a_record_beneath_it_cannot_be_used: a record file that names one is refused when it is loaded",
+      "fingerprint": "ddb1-941942b1f6c37f34"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
       "lines": 20,
       "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: a record file that names one is refused when it is loaded",
       "fingerprint": "af34-c0bccd58a239af29"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 25,
+      "name": "test_no_write_to_a_record_goes_on_until_the_user_has_repaired_its_file: a record file that names one is refused when it is loaded",
+      "fingerprint": "af34-2a40190da17c8de2"
     }
   ],
   "references": {}
