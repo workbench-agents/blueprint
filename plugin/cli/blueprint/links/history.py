@@ -4,7 +4,7 @@ from pathlib import Path
 
 from blueprint.links.code import lines_of
 from blueprint.shared.reply import ErrorCode, RefusalError
-from blueprint.shared.repo import git
+from blueprint.shared.repo import changed, git
 
 # Renames are found with no practical limit, so that no setting of the user's changes which file a place is looked for
 # in (links:D036).
@@ -88,14 +88,4 @@ def lines_at(root: Path, base: str, file: str) -> list[bytes]:
 def dirty(root: Path) -> set[str]:
     # Every file the working tree or the index has otherwise than HEAD: changed, staged, deleted or untracked, a
     # renamed one under both its names.
-    found: set[str] = set()
-    entries = git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all").decode(errors="surrogateescape")
-    fields = entries.split("\0")
-    index = 0
-    while index < len(fields) and fields[index]:
-        found.add(fields[index][3:])
-        if fields[index][0] in "RC":
-            index += 1
-            found.add(fields[index])
-        index += 1
-    return found
+    return {path for _, paths in changed(root) for path in paths}
