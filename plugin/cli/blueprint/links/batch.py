@@ -1,10 +1,10 @@
 from pathlib import Path
 
+from blueprint.links import linking
 from blueprint.links.model import LinksFile
 from blueprint.record import store as records
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.tree import store as tree
-from blueprint.unit import linking
 
 # What the commands that take the judgement of many units in one call share. refused says what was not done, such as
 # "Nothing was linked."

@@ -3,11 +3,11 @@ from pathlib import Path
 from blueprint.links import store as links
 from blueprint.links.model import LINKS_FOLDER
 from blueprint.record.faults import damaged_units, refuse_damaged
-from blueprint.record.removal import references_to
 from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.tree import store as tree
 from blueprint.unit import store
+from blueprint.unit.references import references_to
 from blueprint.unit.store import Units
 
 

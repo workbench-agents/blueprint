@@ -3,6 +3,18 @@
   "wording": "bc703e16c5e44a28",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 2,
+      "name": "unit link writes a faulty or missing file anew",
+      "fingerprint": "f176-7dd22001c5082906"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 8,
+      "name": "unit link writes a faulty or missing file anew",
+      "fingerprint": "fe43-3226872550f7033b"
+    },
+    {
       "file": "plugin/cli/blueprint/links/store.py",
       "lines": 7,
       "name": "with no code yet no command writes it, and the fix says so",
@@ -13,18 +25,6 @@
       "lines": 9,
       "name": "a damaged links file is reported",
       "fingerprint": "9d43-d8713f79ee695c2e"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 2,
-      "name": "unit link writes a faulty or missing file anew",
-      "fingerprint": "f176-7dd22001c5082906"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 8,
-      "name": "unit link writes a faulty or missing file anew",
-      "fingerprint": "fe43-3226872550f7033b"
     }
   ],
   "proofs": [

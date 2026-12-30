@@ -3,6 +3,18 @@
   "wording": "aced8e292743d29e",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 11,
+      "name": "unit link: only its own unit stops it",
+      "fingerprint": "201a-21e1f8700bd1f10e"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 8,
+      "name": "unit link: write",
+      "fingerprint": "fe43-3226872550f7033b"
+    },
+    {
       "file": "plugin/cli/blueprint/outline/commands.py",
       "lines": 18,
       "name": "outline revise",
@@ -12,19 +24,7 @@
       "file": "plugin/cli/blueprint/unit/commands.py",
       "lines": 9,
       "name": "unit revise: whatever the file holds, while others are damaged",
-      "fingerprint": "a0e4-480cfeaee83f7148"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 11,
-      "name": "unit link: only its own unit stops it",
-      "fingerprint": "201a-21e1f8700bd1f10e"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 8,
-      "name": "unit link: write",
-      "fingerprint": "fe43-3226872550f7033b"
+      "fingerprint": "0fc0-92d568ae0b6b853c"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",

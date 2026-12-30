@@ -1,24 +1,24 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "ac599e43582220b3",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/model.py",
-      "lines": 8,
-      "name": "same_link: a verified unit stays so only when the very same link is sent: same text, same files, same wording",
-      "fingerprint": "4791-b96948bbba41c805"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
+      "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 7,
       "name": "prepared: the links file: unit link and sync judge mark a unit implemented; prepared: the links file: also when they return a stale unit to its code",
       "fingerprint": "e2a9-e5f10902c88015e8"
     },
     {
-      "file": "plugin/cli/blueprint/unit/linking.py",
+      "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 6,
       "name": "prepared: what a verifier confirmed still holds: a verified unit stays so only when the very same link is sent: same text, same files, same wording",
       "fingerprint": "f176-4be210d656439670"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 8,
+      "name": "same_link: a verified unit stays so only when the very same link is sent: same text, same files, same wording",
+      "fingerprint": "4791-b96948bbba41c805"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",

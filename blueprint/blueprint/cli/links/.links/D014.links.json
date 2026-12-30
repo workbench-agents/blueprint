@@ -3,6 +3,12 @@
   "wording": "aab48f61a8818ce7",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 7,
+      "name": "With an anchor it is implemented",
+      "fingerprint": "e2a9-e5f10902c88015e8"
+    },
+    {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 3,
       "name": "NewLinks.anchors",
@@ -19,12 +25,6 @@
       "lines": 2,
       "name": "the gap",
       "fingerprint": "9b6f-ea74facf25b08dd5"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
-      "lines": 7,
-      "name": "With an anchor it is implemented",
-      "fingerprint": "e2a9-e5f10902c88015e8"
     }
   ],
   "proofs": [

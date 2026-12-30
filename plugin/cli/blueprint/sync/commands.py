@@ -1,6 +1,7 @@
 from contextlib import ExitStack
 from pathlib import Path
 
+from blueprint.links import batch, linking
 from blueprint.links.impact import HighImpact, level
 from blueprint.links.model import LinksFile, NewLinks
 from blueprint.links.report import Report, report
@@ -20,7 +21,7 @@ from blueprint.sync.model import (
     places,
     verdict_of,
 )
-from blueprint.unit import batch, linking, store
+from blueprint.unit import store
 
 SCHEMA = Usage("blueprint sync schema")
 JUDGE = Usage(

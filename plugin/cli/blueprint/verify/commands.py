@@ -2,6 +2,7 @@ from collections.abc import Iterable
 from contextlib import ExitStack
 from pathlib import Path
 
+from blueprint.links import batch
 from blueprint.links.model import LinksFile, UnitState, Unproven
 from blueprint.links.report import Report, report
 from blueprint.shared import repo
@@ -11,7 +12,7 @@ from blueprint.shared.markdown import table
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.stdin import read_model
 from blueprint.tree import store as tree
-from blueprint.unit import batch, linking, store
+from blueprint.unit import store
 from blueprint.verify.model import Claim, Mark, Verdict, Verification, Verifications, verdict_of
 from blueprint.verify.seen import Linked, shown
 
@@ -79,7 +80,7 @@ def show(args: list[str]) -> dict[str, object]:
         store.check_numbers(numbers)
         units = store.read_units(folder, store.unit_numbers(folder))
         for number in numbers:
-            linking.check_present(folder, units, number)
+            store.check_present(folder, units, number)
         found = report(root)
         named = numbers or waiting(found).get(folder.name, [])
         wrong = [why for number in named if (why := why_not(found, f"{folder.name}:{number}"))]

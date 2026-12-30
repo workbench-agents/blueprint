@@ -27,22 +27,22 @@
       "fingerprint": "1ef1-54b1bb013f2343b1"
     },
     {
-      "file": "plugin/cli/blueprint/links/model.py",
-      "lines": 22,
-      "name": "the agent gives each place's file, lines and optional name",
-      "fingerprint": "c97c-8887bf68e273548a"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/linking.py",
+      "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 7,
       "name": "the CLI sets the state and the wordings",
       "fingerprint": "e2a9-e5f10902c88015e8"
     },
     {
-      "file": "plugin/cli/blueprint/unit/linking.py",
+      "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 8,
       "name": "the CLI writes the file",
       "fingerprint": "fe43-3226872550f7033b"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 22,
+      "name": "the agent gives each place's file, lines and optional name",
+      "fingerprint": "c97c-8887bf68e273548a"
     }
   ],
   "proofs": [
