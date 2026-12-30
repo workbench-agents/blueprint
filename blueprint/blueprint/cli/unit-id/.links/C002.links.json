@@ -3,21 +3,21 @@
   "wording": "f46e99c741a4723f",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
-      "lines": 9,
-      "name": "check_of",
-      "fingerprint": "80c4-51189608f7a3c542"
-    },
-    {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 5,
       "name": "NewUnit.of",
       "fingerprint": "4fda-1c1ff41f9e40f5a7"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/writing.py",
+      "lines": 9,
+      "name": "check_of",
+      "fingerprint": "80c4-51189608f7a3c542"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
       "name": "test_of_names_a_unit_that_is_in_the_record",
       "fingerprint": "f582-96d42b539abbdd65"

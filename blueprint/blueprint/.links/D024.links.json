@@ -9,7 +9,7 @@
       "fingerprint": "e00e-8861554b4da332ce"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/link.py",
       "lines": 1,
       "name": "one linked without any is counted as a gap",
       "fingerprint": "fa5e-fa5e3683b88358c5"
@@ -17,13 +17,13 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 4,
       "name": "a rejected approach is not linked",
       "fingerprint": "a9c7-9ef379ecc9c05872"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 4,
       "name": "one linked without any is counted as a gap",
       "fingerprint": "5ab3-ca34c2df3c04f4c7"

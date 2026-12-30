@@ -33,16 +33,16 @@
       "fingerprint": "5099-4ea7d9b8df72f5ec"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
-      "lines": 7,
-      "name": "The CLI returns the schema of what is written, each field with its type and description",
-      "fingerprint": "5099-bf183441da12d265"
-    },
-    {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 3,
       "name": "The schema covers only the fields the agent writes",
       "fingerprint": "bb81-4cd962fbd034beb0"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/schema.py",
+      "lines": 7,
+      "name": "The CLI returns the schema of what is written, each field with its type and description",
+      "fingerprint": "5099-bf183441da12d265"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",

@@ -21,7 +21,7 @@
       "fingerprint": "e00e-8861554b4da332ce"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/link.py",
       "lines": 2,
       "name": "the gap",
       "fingerprint": "9b6f-ea74facf25b08dd5"
@@ -41,13 +41,13 @@
       "fingerprint": "0304-561a9b63e42ccd6d"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 19,
       "name": "At least one anchor",
       "fingerprint": "af34-bac179f47605ce68"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 4,
       "name": "test_a_unit_linked_with_no_proof_is_implemented_and_reported_as_a_gap",
       "fingerprint": "5ab3-ca34c2df3c04f4c7"

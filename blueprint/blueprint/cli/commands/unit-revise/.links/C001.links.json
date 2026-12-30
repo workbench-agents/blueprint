@@ -3,7 +3,7 @@
   "wording": "c4a2129b61bfc632",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 3,
       "name": "revise: the id is the number named",
       "fingerprint": "8d7e-c041b75a00dd8b27"
@@ -11,7 +11,7 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 18,
       "name": "test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again",
       "fingerprint": "1944-776f1c24b410b384"

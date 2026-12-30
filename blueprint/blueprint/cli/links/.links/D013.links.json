@@ -33,7 +33,7 @@
       "fingerprint": "0323-9cda7512fb7c2b6c"
     },
     {
-      "file": "plugin/cli/blueprint/unit/removal.py",
+      "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 8,
       "name": "a unit is removed with its links file",
       "fingerprint": "4b72-a9fb57d18669dd58"
@@ -53,28 +53,28 @@
       "fingerprint": "af34-f185f1e0fdfb6ecd"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "lines": 17,
-      "name": "a unit is removed with its links file",
-      "fingerprint": "2616-f54511bfccbb588e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "lines": 43,
-      "name": "linking writes the file",
-      "fingerprint": "3e3f-521dd846e82690fd"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
       "name": "test_a_new_unit_has_no_links_file_and_is_planned",
       "fingerprint": "c683-7b074f5b9b3067a8"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 43,
+      "name": "linking writes the file",
+      "fingerprint": "3e3f-521dd846e82690fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 4,
       "name": "test_a_rejected_approach_is_not_linked",
       "fingerprint": "a9c7-9ef379ecc9c05872"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 17,
+      "name": "a unit is removed with its links file",
+      "fingerprint": "2616-f54511bfccbb588e"
     }
   ],
   "references": {

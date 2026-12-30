@@ -17,7 +17,7 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
       "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: where a unit is built is kept in its links file",
       "fingerprint": "3e3f-521dd846e82690fd"

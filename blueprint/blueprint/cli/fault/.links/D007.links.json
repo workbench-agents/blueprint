@@ -21,13 +21,13 @@
       "fingerprint": "12dd-1dc37d26c34a56bb"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 2,
       "name": "unit create waits for the outline",
       "fingerprint": "83a6-f3fe7b2aafe929be"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 3,
       "name": "unit revise waits for the outline",
       "fingerprint": "0fc0-0978018915fac2d5"
@@ -47,13 +47,13 @@
       "fingerprint": "e98a-ac4f01f8003efb53"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 12,
       "name": "the outline, then the units; unit create waits",
       "fingerprint": "2a4e-174578bd7e6c7e3b"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 9,
       "name": "unit revise waits, for a unit with no place too",
       "fingerprint": "bbef-6bca341dbffea40a"

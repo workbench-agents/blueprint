@@ -11,7 +11,7 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 5,
       "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone",
       "fingerprint": "d1c8-f1c81eb88a6d2f34"

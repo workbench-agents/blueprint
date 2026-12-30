@@ -65,7 +65,7 @@
       "fingerprint": "2f48-56791c86da664417"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
       "name": "a constraint is shown too",
       "fingerprint": "c683-7b074f5b9b3067a8"

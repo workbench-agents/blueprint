@@ -23,7 +23,7 @@
       "fingerprint": "653f-0006b40047fcc08f"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
       "name": "test_of_names_a_unit_that_is_in_the_record",
       "fingerprint": "f582-96d42b539abbdd65"

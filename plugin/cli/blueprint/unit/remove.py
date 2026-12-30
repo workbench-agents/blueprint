@@ -2,13 +2,21 @@ from pathlib import Path
 
 from blueprint.links import store as links
 from blueprint.links.model import LINKS_FOLDER
+from blueprint.record import store as records
 from blueprint.record.faults import damaged_units, refuse_damaged
 from blueprint.shared import repo
+from blueprint.shared.args import Usage, parse
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.tree import store as tree
 from blueprint.unit import store
 from blueprint.unit.references import references_to
 from blueprint.unit.store import Units
+
+REMOVE = Usage(
+    "blueprint unit remove <short_name> --unit <number> [--unit <number>]...",
+    positional="short_name",
+    lists=frozenset({"unit"}),
+)
 
 
 def owners(units: Units, numbers: frozenset[str]) -> dict[str, str]:
@@ -26,7 +34,7 @@ def files_of(folder: Path, numbers: list[str]) -> list[Path]:
     return found
 
 
-def remove(root: Path, folder: Path, numbers: list[str]) -> None:
+def delete(root: Path, folder: Path, numbers: list[str]) -> None:
     # The caller holds the record's lock.
     short_name = folder.name
     units = store.read_units(folder, store.unit_numbers(folder))
@@ -67,3 +75,18 @@ def remove(root: Path, folder: Path, numbers: list[str]) -> None:
             repo.COMMIT_FIRST,
         )
     repo.discard(files)
+
+
+def remove(args: list[str]) -> dict[str, object]:
+    parsed = parse(args, REMOVE)
+    short_name = parsed.positional
+    records.check_short_name(short_name)
+    numbers = list(dict.fromkeys(parsed.lists["unit"]))
+    if not numbers:
+        raise RefusalError(ErrorCode.INVALID_INPUT, "No unit was given.", f"Run it as: {REMOVE.text}")
+    store.check_numbers(numbers)
+    root = repo.repo_root()
+    folder = tree.find(root, short_name)
+    with repo.locked(folder):
+        delete(root, folder, numbers)
+    return {"removed": numbers, "folder": str(folder)}

@@ -9,7 +9,7 @@
       "fingerprint": "d605-d60518118e987823"
     },
     {
-      "file": "plugin/cli/blueprint/unit/removal.py",
+      "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 4,
       "name": "remove's hint: the lesson of a decision removed as wrong goes in a rejected approach",
       "fingerprint": "9e36-c8fe34ea08de16bf"

@@ -53,7 +53,7 @@
       "fingerprint": "0c1e-4d8113df1eb8d209"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
       "name": "the fingerprint of the wording is kept",
       "fingerprint": "3e3f-521dd846e82690fd"

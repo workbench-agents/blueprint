@@ -9,13 +9,13 @@
       "fingerprint": "55d1-8c9597a1b005d460"
     },
     {
-      "file": "plugin/cli/blueprint/unit/removal.py",
+      "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 3,
       "name": "owners",
       "fingerprint": "037b-4ea3c72f8bd7f4ad"
     },
     {
-      "file": "plugin/cli/blueprint/unit/removal.py",
+      "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 20,
       "name": "remove: what refers to the units",
       "fingerprint": "cbfb-757f82742ae698fe"
@@ -23,37 +23,37 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 5,
       "name": "a damaged unit left behind stops it",
       "fingerprint": "4259-57ff5d2b76253a2a"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 8,
       "name": "only its references count",
       "fingerprint": "0af1-f0913be8584f7313"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 6,
       "name": "test_a_reference_from_a_unit_removed_with_it_does_not_count",
       "fingerprint": "d9c4-01d25f8470a7f20a"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 11,
       "name": "test_remove_refuses_a_unit_another_belongs_to_unless_both_go",
       "fingerprint": "3fee-303ffc7a19dfe939"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 9,
       "name": "test_remove_refuses_a_unit_another_record_names",
       "fingerprint": "042e-6c47170610987a81"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 17,
       "name": "test_remove_refuses_a_unit_named_elsewhere",
       "fingerprint": "cf97-42febee87ca5caee"

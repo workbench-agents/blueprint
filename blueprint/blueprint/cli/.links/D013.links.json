@@ -41,13 +41,13 @@
       "fingerprint": "ea30-23be4bf6389a6f81"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
       "name": "test_the_edges_of_a_text_are_trimmed_before_it_is_counted_compared_and_stored: The edges of a unit's title, statement and why and of a record's name are trimmed before counting, comparing and storing",
       "fingerprint": "429b-e57c3ed5994efeb4"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_schema.py",
       "lines": 4,
       "name": "test_the_schema_says_nothing_about_trimming: The schema does not mention it",
       "fingerprint": "5cf5-bb8ab676c4d2c4fc"

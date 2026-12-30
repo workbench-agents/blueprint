@@ -3,15 +3,15 @@
   "wording": "da9fc76844e30872",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/unit/removal.py",
+      "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 51,
-      "name": "files_of, remove",
-      "fingerprint": "4b72-9c99ff8dd1d7ff99"
+      "name": "files_of, delete",
+      "fingerprint": "4b72-84e5df335a359d7b"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 17,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers",
       "fingerprint": "2616-f54511bfccbb588e"

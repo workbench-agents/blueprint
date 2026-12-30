@@ -17,7 +17,7 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
       "lines": 26,
       "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written",
       "fingerprint": "af34-0bab8ddcf948cc97"

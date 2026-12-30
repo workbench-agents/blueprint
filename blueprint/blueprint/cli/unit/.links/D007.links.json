@@ -3,7 +3,7 @@
   "wording": "65c5a61be27a1a08",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/writing.py",
       "lines": 9,
       "name": "check_of",
       "fingerprint": "80c4-51189608f7a3c542"
@@ -11,19 +11,19 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "lines": 6,
-      "name": "test_a_unit_cannot_belong_to_itself",
-      "fingerprint": "1480-778c6a5ec7afa6c9"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
       "name": "test_of_names_a_unit_that_is_in_the_record",
       "fingerprint": "f582-96d42b539abbdd65"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 6,
+      "name": "test_a_unit_cannot_belong_to_itself",
+      "fingerprint": "1480-778c6a5ec7afa6c9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 5,
       "name": "test_revise_checks_of_like_create",
       "fingerprint": "2f28-44cb1525c617c452"

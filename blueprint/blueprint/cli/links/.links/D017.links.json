@@ -35,31 +35,31 @@
       "fingerprint": "2b47-376fc14b4de130df"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 6,
       "name": "Only a CR before the LF is dropped",
       "fingerprint": "6530-e83152d2f53d96c7"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
       "name": "SHA-256 over the lines, its first 16 characters",
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 6,
       "name": "test_a_changed_line_gives_another_fingerprint",
       "fingerprint": "8253-b8ebc5dda1afd3bd"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 6,
       "name": "test_a_final_newline_added_or_dropped_gives_another_fingerprint",
       "fingerprint": "7eef-573d930ce86c9bae"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 5,
       "name": "test_a_fingerprint_reads_crlf_line_endings_as_lf",
       "fingerprint": "9569-847d846c8026a486"

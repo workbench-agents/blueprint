@@ -21,7 +21,7 @@
       "fingerprint": "06db-09c5a6df49c67335"
     },
     {
-      "file": "plugin/cli/blueprint/unit/commands.py",
+      "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 9,
       "name": "unit revise: whatever the file holds, while others are damaged",
       "fingerprint": "0fc0-92d568ae0b6b853c"
@@ -41,19 +41,19 @@
       "fingerprint": "349f-bd1506d061118bbb"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 8,
       "name": "a links file, while a unit is damaged",
       "fingerprint": "0291-2e2771056d7b78c0"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 10,
       "name": "several units",
       "fingerprint": "bc45-ee9d6426facccf21"
     },
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 9,
       "name": "whatever it holds; the id is the name of its file",
       "fingerprint": "af34-796f289feb493fee"
