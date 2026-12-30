@@ -151,5 +151,11 @@
   ],
   "references": {
     "links:D042": "4a52de04ee58c07a"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "a command that counts units needs the record.json of every record it counts",
+      "note": "report.py:67: when only the first record is looked at, every test stays green. P3 breaks auth, the first by name, and never billing; the other tests of a broken file (sync/test_commands.py:301, links/test_batch.py:33) have one record. links check would then count a broken record's units as planned. Likewise batch.py:41 for the counter of a second record judged. A case of P3 that breaks billing's file would prove it."
+    }
+  ]
 }

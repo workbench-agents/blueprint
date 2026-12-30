@@ -128,5 +128,11 @@
   "references": {
     "record-show:D013": "f927d8729607eddf",
     "record-show:D014": "419ae5b9346e26c9"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "With --unit and --links, no links file of a unit not asked for is read",
+      "note": "commands.py:174: `found.links.sound` for `found.links_of(asked).sound` reads every links file of the record. The damaged ones are dropped by .sound and only asked units are shown, so P7 stays green, and no test makes another unit's links file unreadable or counts reads with --unit (test_loaded.py has no --unit case). P7 catches line 154 only."
+    }
+  ]
 }

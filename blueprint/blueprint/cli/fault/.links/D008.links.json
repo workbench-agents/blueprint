@@ -179,5 +179,11 @@
       "fingerprint": "9b27-5e573a351d0002aa"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "record show of a system: no damaged links file of a system beneath it stops it",
+      "note": "commands.py:131 `components(record)` turned into `record.beneath`, as in line 129, stays green: a damaged links file of a nested system, from which no state is computed, would then stop it. record/test_state.py:73 damages those of auth and lifecycle/cli, never that of lifecycle, the nested system, and no other test does. The same test showing blueprint with only lifecycle's links file damaged would prove it."
+    }
+  ]
 }
