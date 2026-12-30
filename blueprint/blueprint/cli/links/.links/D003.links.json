@@ -27,6 +27,12 @@
       "lines": 7,
       "name": "found each time it is asked for",
       "fingerprint": "9d2e-cbb19e022a8ba97a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 43,
+      "name": "the file, how many lines there are and their fingerprint, not where they stand",
+      "fingerprint": "3e3f-521dd846e82690fd"
     }
   ],
   "references": {

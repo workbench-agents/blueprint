@@ -18,7 +18,7 @@
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 7,
       "name": "names the stale units and the folder, as a note that blocks nothing",
-      "fingerprint": "a408-9aeda7c0602c2195"
+      "fingerprint": "a408-89eb9d330a0e2bd2"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
@@ -120,7 +120,7 @@
     }
   ],
   "references": {
-    "lifecycle:D010": "187cfa06f4f3d8db",
+    "lifecycle:D010": "9752597511741392",
     "plugin:D005": "652d64e8649915eb"
   }
 }

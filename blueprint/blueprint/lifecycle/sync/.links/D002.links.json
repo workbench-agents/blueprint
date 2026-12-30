@@ -18,13 +18,13 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 2,
       "name": "every change it makes to a unit or a links file goes through the CLI",
-      "fingerprint": "080d-18c54cb3437d1e66"
+      "fingerprint": "080d-70e16c4c2e8a9f12"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "finding what changed is the CLI's stale check, links check; sync judges the units it reports stale, moved or planned",
-      "fingerprint": "0aec-0aecdf38fdf23801"
+      "fingerprint": "ef36-ef36a607b01cf98e"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
@@ -34,9 +34,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "lines": 29,
+      "lines": 20,
       "name": "checked: finding what changed is the CLI's stale check, links check",
-      "fingerprint": "f69a-2778280f09c10d82"
+      "fingerprint": "96ad-34a8e49e415ed5a4"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
