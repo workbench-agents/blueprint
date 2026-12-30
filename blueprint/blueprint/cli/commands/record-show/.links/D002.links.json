@@ -1,44 +1,110 @@
 {
   "state": "implemented",
-  "wording": "93493cebba5a476b",
+  "wording": "6a77daa1bcedab5e",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 3,
+      "name": "show: --citations: the tree is read only for --citations",
+      "fingerprint": "e209-82f763fac66ba00f"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 9,
-      "name": "show: --links",
+      "name": "show: --links: their links files are read only for --links",
       "fingerprint": "35e0-957f18cbabda5302"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 11,
-      "name": "show: --unit",
-      "fingerprint": "fa44-a81897aeb8ca815b"
+      "lines": 5,
+      "name": "show: --unit: with --unit, only record.json and the files of the units asked for are read; show: --unit: their links files are read only for --links; show: --unit: no outline, missing places or misplaced units are returned; show: --unit: only a damaged record.json or file of a unit asked for stops it",
+      "fingerprint": "1569-0b21a996228dda74"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 2,
+      "name": "show: record.json: with --unit, only record.json and the files of the units asked for are read",
+      "fingerprint": "8c87-9bd374fb3b84ae00"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 3,
+      "name": "show: the units asked for: with --unit, only record.json and the files of the units asked for are read",
+      "fingerprint": "fa44-eced1875548428ac"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 6,
+      "name": "Loaded.record: only a damaged record.json or file of a unit asked for stops it",
+      "fingerprint": "780f-1eb0b9b2ceb3bbc8"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 3,
+      "name": "by_unit: a damaged unit elsewhere: only a damaged record.json or file of a unit asked for stops it",
+      "fingerprint": "0a66-1763f796abc476fb"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 12,
-      "name": "test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links",
+      "name": "test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links: their links files are read only for --links; test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links: only a damaged record.json or file of a unit asked for stops it",
       "fingerprint": "52ae-cab2fcdf5f4c4027"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 15,
-      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show",
+      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show: only a damaged record.json or file of a unit asked for stops it",
       "fingerprint": "69ef-17812740c31585fc"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: the tree is read only for --citations",
+      "fingerprint": "5b11-50382924d3aeface"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for",
+      "name": "test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for: their links files are read only for --links",
       "fingerprint": "3bc9-ba0bdfa3d9d1871c"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_what_a_damaged_unit_of_another_record_cites_still_counts: the tree is read only for --citations; test_what_a_damaged_unit_of_another_record_cites_still_counts: only a damaged record.json or file of a unit asked for stops it",
+      "fingerprint": "a9eb-5b17f12abe4f9414"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 13,
-      "name": "test_with_unit_no_file_but_those_of_the_units_asked_for_is_read",
+      "name": "test_with_unit_no_file_but_those_of_the_units_asked_for_is_read: with --unit, only record.json and the files of the units asked for are read; test_with_unit_no_file_but_those_of_the_units_asked_for_is_read: the tree is read only for --citations",
       "fingerprint": "69ef-b59ad47d29cc18e4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 11,
+      "name": "test_units_named_with_unit_come_without_the_coverage: no outline, missing places or misplaced units are returned",
+      "fingerprint": "b1e0-a5e1e212a8ee751a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 6,
+      "name": "test_show_with_unit_leaves_the_state_out: with --unit, only record.json and the files of the units asked for are read",
+      "fingerprint": "83b7-eadcd98c74f123ee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 8,
+      "name": "test_a_record_file_that_is_not_a_json_object_is_refused: only a damaged record.json or file of a unit asked for stops it",
+      "fingerprint": "1cee-1351c102aa145821"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 5,
+      "name": "test_units_named_with_unit_show_no_outline: no outline, missing places or misplaced units are returned",
+      "fingerprint": "c9c3-6ca75ba9b60b64b8"
     }
   ],
   "references": {

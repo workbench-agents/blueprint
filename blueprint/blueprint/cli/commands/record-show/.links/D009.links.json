@@ -1,25 +1,49 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "c027071c69f6c243",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 3,
+      "name": "show: the units asked for: with --unit only the units named are shown",
+      "fingerprint": "fa44-eced1875548428ac"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "show: units asked for, as text or JSON: with --unit only the units named are shown",
+      "fingerprint": "90cd-90cd64c6478a6b8d"
+    },
+    {
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 2,
-      "name": "flat_text",
+      "name": "flat_text: they are shown flat; flat_text: one that has an of carries a line Of: D001",
       "fingerprint": "9fa3-3550c03c54029940"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 6,
-      "name": "unit_lines",
+      "name": "unit_lines: one that has an of carries a line Of: D001",
       "fingerprint": "b16a-0aa57afbfd376108"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 15,
+      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show: with --unit only the units named are shown",
+      "fingerprint": "69ef-17812740c31585fc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 19,
+      "name": "test_show_returns_all_units_or_only_the_ones_asked_for: with --unit only the units named are shown",
+      "fingerprint": "e062-5176038e18c73ae4"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 15,
-      "name": "test_units_named_with_unit_are_flat_in_the_order_asked_and_carry_their_of",
+      "name": "test_units_named_with_unit_are_flat_in_the_order_asked_and_carry_their_of: they are shown flat; test_units_named_with_unit_are_flat_in_the_order_asked_and_carry_their_of: one that has an of carries a line Of: D001",
       "fingerprint": "b26a-ef017ebc48e9856d"
     }
   ],

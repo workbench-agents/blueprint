@@ -5,10 +5,16 @@
     {
       "file": "plugin/cli/blueprint/guide/records.md",
       "lines": 1,
-      "name": "the records guide says it",
+      "name": "the records guide says it: in a pull request description the text goes inside a code fence, until a Markdown format is added",
       "fingerprint": "39b4-39b42fd4385756d4"
     }
   ],
   "proofs": [],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "In a pull request description the text goes inside a code fence",
+      "note": "No test looks for the sentence of guide/records.md line 10: tests/plugin/cli/blueprint/guide/test_commands.py checks that the guide names the commands. Taken out, every test stays green."
+    }
+  ]
 }
