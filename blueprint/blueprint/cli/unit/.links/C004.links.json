@@ -1,25 +1,49 @@
 {
   "state": "implemented",
-  "wording": "a96406e9c7448a13",
+  "wording": "bb6da2a049b711b0",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
       "lines": 2,
-      "name": "LINKED_FIELDS",
-      "fingerprint": "06a5-49675eca741d67d1"
+      "name": "LINK, TARGET: a link to a unit of the same record is written with its number alone",
+      "fingerprint": "d932-ac33548e84632dbe"
     },
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
-      "lines": 14,
-      "name": "problems: title and own record",
-      "fingerprint": "b48b-837610a89a9069ba"
+      "lines": 1,
+      "name": "LINKED_FIELDS: links stand in the statement and the why only; a title holds none",
+      "fingerprint": "ddaf-ddaf96cd087d3001"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 2,
+      "name": "problems: the own record: one that names its own record is refused, and the refusal gives the short form",
+      "fingerprint": "465d-875b38fc0dcb13ad"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 4,
+      "name": "problems: the title: links stand in the statement and the why only; a title holds none",
+      "fingerprint": "b48b-75ec80e08d052183"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 4,
+      "name": "problems: the unit named: a link to a unit of the same record is written with its number alone",
+      "fingerprint": "a57d-f54aa940b5a1094e"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 5,
+      "name": "test_a_link_to_a_unit_of_the_record_or_of_another_is_written_as_it_is: a link to a unit of the same record is written with its number alone",
+      "fingerprint": "90c5-9252004c40338d83"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
       "lines": 26,
-      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written",
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: one that names its own record is refused, and the refusal gives the short form; test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: links stand in the statement and the why only; a title holds none",
       "fingerprint": "af34-0bab8ddcf948cc97"
     }
   ],
