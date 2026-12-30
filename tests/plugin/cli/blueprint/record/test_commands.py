@@ -381,6 +381,25 @@ def test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_link
     assert cli("record", "show", "auth", "--unit", "D001", "--links")[0] == 0
 
 
+def test_show_names_the_damaged_files_it_needs_in_the_order_they_are_repaired_in(two_records, repo, cli):
+    for title in ("First", "Second"):
+        cli("unit", "create", "blueprint", "--kind", "D", stdin=UNIT | {"title": title})
+    unit_file(repo, "D001", "blueprint").write_text("{")
+    write_links(repo, "D002", "{", "blueprint")
+    outline_file(repo, "blueprint").write_text("{")
+    write_links(repo, "D001", "{", "blueprint/auth")
+    # The state of the system is read from the links files beneath it, and from no unit there.
+    unit_file(repo, "D001", "blueprint/billing").write_text("{")
+    own = ("blueprint/blueprint/D001.json", "blueprint/blueprint/.links/D002.links.json")
+    refused_as_damaged(
+        cli("record", "show", "blueprint"),
+        "blueprint/blueprint/outline.json",
+        *own,
+        "blueprint/blueprint/auth/.links/D001.links.json",
+    )
+    refused_as_damaged(cli("record", "show", "blueprint", "--unit", "D001", "--unit", "D002", "--links"), *own)
+
+
 def test_a_system_shows_the_links_of_the_units_that_have_them(two_records, repo, cli):
     for title in ("One", "Two"):
         sent = UNIT | {"topic": "purpose", "title": title}

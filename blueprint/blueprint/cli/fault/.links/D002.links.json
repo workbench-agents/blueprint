@@ -1,32 +1,122 @@
 {
   "state": "implemented",
-  "wording": "0eae59fcbfc770e1",
+  "wording": "c923f739040e3c64",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/batch.py",
+      "lines": 5,
+      "name": "sync judge, verify judge: a command that needs record.json answers failed when it cannot be used",
+      "fingerprint": "2e88-b8ed7198c4abceb1"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "lines": 1,
+      "name": "outline revise: a command that needs record.json answers failed when it cannot be used",
+      "fingerprint": "e9be-e9be349dff967fa3"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 1,
+      "name": "record create --under: a command that needs record.json answers failed when it cannot be used",
+      "fingerprint": "bdee-bdeea432b24d86f7"
+    },
+    {
       "file": "plugin/cli/blueprint/record/loaded.py",
-      "lines": 21,
-      "name": "stored, record: a command that needs the record answers failed",
-      "fingerprint": "e05e-718759be4ca2fcde"
+      "lines": 14,
+      "name": "types, record: a command that needs record.json answers failed when it cannot be used",
+      "fingerprint": "f3d0-13e7c41b5f243dd7"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 9,
+      "name": "counter_faults: the user repairs it by hand",
+      "fingerprint": "b41d-ce119a588fee864f"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 12,
+      "name": "read_record: does not fit: the user repairs it by hand",
+      "fingerprint": "f023-fff428c56070ef60"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 5,
+      "name": "read_record: not JSON: the user repairs it by hand",
+      "fingerprint": "f023-0ae79e61626e59cd"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 17,
-      "name": "record_issues: validate reports it as an issue, and the user repairs it by hand",
+      "name": "record_issues: record validate reports the fault as part of its answer",
       "fingerprint": "7f31-c15eee3822b18c10"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 1,
+      "name": "unit create: a command that needs record.json answers failed when it cannot be used",
+      "fingerprint": "a585-a585d192f298bbeb"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/link.py",
+      "lines": 1,
+      "name": "unit link: a command that needs record.json answers failed when it cannot be used",
+      "fingerprint": "d59b-d59b47b90650918c"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 1,
+      "name": "unit revise: a command that needs record.json answers failed when it cannot be used",
+      "fingerprint": "a585-a585d192f298bbeb"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/links/test_batch.py",
+      "lines": 9,
+      "name": "test_every_record_that_cannot_be_used_is_named_at_once: a command that needs record.json answers failed when it cannot be used",
+      "fingerprint": "bef6-3287c1be13d24ecd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 7,
+      "name": "record create --under: a command that needs record.json answers failed when it cannot be used",
+      "fingerprint": "c4b5-b9ac0c9c89e11107"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 7,
+      "name": "test_a_counter_at_or_below_an_existing_unit_is_a_conflict: a command that needs record.json answers failed when it cannot be used",
+      "fingerprint": "91c9-cad919c7fbdc474a"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
       "lines": 20,
-      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: a command that needs the record answers failed",
+      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: a command that needs record.json answers failed when it cannot be used",
       "fingerprint": "af34-c0bccd58a239af29"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 8,
+      "name": "test_a_record_file_that_is_not_a_json_object_is_refused: a command that needs record.json answers failed when it cannot be used",
+      "fingerprint": "1cee-1351c102aa145821"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 25,
+      "name": "the commands that write to the record: a command that needs record.json answers failed when it cannot be used; each fault is told to the user: the user repairs it by hand",
+      "fingerprint": "af34-2a40190da17c8de2"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 23,
-      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: validate reports it as an issue, and the user repairs it by hand",
+      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: record validate reports the fault as part of its answer",
       "fingerprint": "af34-273cfb19c96733e8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 8,
+      "name": "test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind: record validate reports the fault as part of its answer",
+      "fingerprint": "71ea-ac369357c25bcb4c"
     }
   ],
   "references": {}

@@ -347,6 +347,14 @@ def test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_th
     assert reply["invalid"] == {"auth": {"issues": 3, "kinds": {"outline": 1, "unit_file": 1, "links": 1}}}
 
 
+def test_every_issue_of_a_unit_comes_before_those_of_the_links_files(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    add_unit(repo, "D001", of="D009")
+    add_unit(repo, "D002", why="As [[D009]] says.")
+    write_links(repo, "D001", "{}")
+    assert [issue["file"] for issue in issues(cli)] == ["D001.json", "D002.json", ".links/D001.links.json"]
+
+
 def links_issues(cli) -> list[tuple[str | None, str]]:
     return [(issue.get("unit"), issue["problem"]) for issue in issues(cli) if issue["kind"] == "links"]
 
