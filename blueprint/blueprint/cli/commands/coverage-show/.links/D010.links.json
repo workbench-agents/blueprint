@@ -77,5 +77,19 @@
       "fingerprint": "9cf1-b1b8c48bb6d01411"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Every line of a change of several lines is returned, and none beside a deletion",
+      "note": "No test has a change of more than one added line in a run, nor a deletion below line 1. history.py:78 as found[now] = {int(start) for start, _ in ...}, the count left out, returns only the first line of each added run, and the line above a deletion as changed; every --since test in coverage/test_commands.py stays green (P2 deletes line 1, where start is 0)."
+    },
+    {
+      "claim": "Lines added or edited in a renamed file are returned",
+      "note": "P2 only asserts that a rename returns nothing. history.py:74 with *{was} for *{was, now}, or :75 keyed by was, returns nothing of a renamed file whatever was added to it, and P2 stays green. No test in coverage/test_commands.py edits or adds a line in a renamed file and expects it; those of links/test_commands.py call changes, not changed_lines."
+    },
+    {
+      "claim": "A commit that shares no history with the branch is refused as not_found",
+      "note": "The case the statement names: git merge-base exits 1 with no output. Both cases of P5 exit 128. history.py:53 with 1 left out of allowed answers environment (\"git merge-base failed\") for an unrelated commit, and P5 stays green. No test of --since has an unrelated branch."
+    }
+  ]
 }

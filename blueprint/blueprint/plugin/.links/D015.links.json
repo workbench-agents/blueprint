@@ -17,7 +17,7 @@
     {
       "file": "plugin/hooks/linked-units.sh",
       "lines": 5,
-      "name": "a file asked about before or not named: It blocks nothing",
+      "name": "a file asked about before or not named: It gives, once, each unit linked to that file's code: name, title and statement; a file asked about before or not named: It blocks nothing",
       "fingerprint": "930a-5916ced63caef78b"
     },
     {
@@ -46,12 +46,6 @@
     },
     {
       "file": "plugin/hooks/linked-units.sh",
-      "lines": 2,
-      "name": "nothing new to show: It blocks nothing",
-      "fingerprint": "b9b7-3904936a9ea5996c"
-    },
-    {
-      "file": "plugin/hooks/linked-units.sh",
       "lines": 6,
       "name": "the file: It gives, once, each unit linked to that file's code: name, title and statement",
       "fingerprint": "7dbc-e69f60d77abe87f8"
@@ -61,6 +55,12 @@
       "lines": 2,
       "name": "the note: It gives, once, each unit linked to that file's code: name, title and statement; the note: Past about 8,000 characters the title alone",
       "fingerprint": "bac3-cbf91c15cd12f230"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "lines": 2,
+      "name": "the units not shown yet: It gives, once, each unit linked to that file's code: name, title and statement; nothing new to show: It blocks nothing",
+      "fingerprint": "b9b7-3904936a9ea5996c"
     },
     {
       "file": "plugin/hooks/linked-units.sh",
@@ -79,8 +79,8 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 7,
-      "name": "test_show_returns_a_unit_for_the_first_of_its_files_as_for_the_last: It gives, once, each unit linked to that file's code: name, title and statement",
-      "fingerprint": "a048-da2203dd92278c4e"
+      "name": "test_show_returns_a_unit_whichever_of_its_anchors_is_in_the_file: It gives, once, each unit linked to that file's code: name, title and statement",
+      "fingerprint": "54e7-02f7b926722aa400"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
@@ -102,9 +102,27 @@
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 6,
+      "name": "test_a_file_elsewhere_never_gets_the_units_of_the_sessions_repository: It gives, once, each unit linked to that file's code: name, title and statement",
+      "fingerprint": "59da-6f595eab93c0c8f4"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 9,
+      "name": "test_a_file_is_not_taken_for_one_whose_name_starts_with_its_own: It gives, once, each unit linked to that file's code: name, title and statement",
+      "fingerprint": "c26d-074651dcb65c4531"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 5,
       "name": "test_a_file_no_links_file_names_does_not_run_the_command: It blocks nothing",
       "fingerprint": "e6a8-e42ceb6b9329ff86"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 2,
+      "name": "test_a_file_whose_name_is_not_ascii_is_asked_about: It gives, once, each unit linked to that file's code: name, title and statement",
+      "fingerprint": "f7b7-3f3e5ff12f4846dc"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
@@ -114,8 +132,14 @@
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 5,
+      "name": "test_a_linked_file_with_special_characters_in_its_name_is_found: It gives, once, each unit linked to that file's code: name, title and statement",
+      "fingerprint": "bbfc-004b8522fc2314c4"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 10,
-      "name": "test_a_unit_is_shown_once_in_a_session_whatever_file_brings_it: It blocks nothing",
+      "name": "test_a_unit_is_shown_once_in_a_session_whatever_file_brings_it: It gives, once, each unit linked to that file's code: name, title and statement; test_a_unit_is_shown_once_in_a_session_whatever_file_brings_it: It blocks nothing",
       "fingerprint": "6361-2d09a04c1079dafb"
     },
     {

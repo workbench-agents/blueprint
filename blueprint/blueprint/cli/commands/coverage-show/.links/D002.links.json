@@ -65,5 +65,11 @@
       "fingerprint": "c6b7-751c179dd59c9237"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "With several entries in code or in tests, the files of each entry count",
+      "note": "measure.py:93-94: with next(iter(code.values())) or the same for tests, only the first entry's files count and every test stays green. All tests that count files name one entry in code and one in tests; the only table with two, in test_an_entry_that_matches_no_file_is_refused_and_named, is refused before the count. Two entries are tested for leave_out alone."
+    }
+  ]
 }

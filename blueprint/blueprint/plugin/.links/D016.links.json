@@ -134,5 +134,15 @@
   "references": {
     "cli:D007": "3d3d8377349dcc2b",
     "plugin:D015": "dbb1df5f24b2065a"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "A file it kept is skipped: the command is not asked about it again",
+      "note": "plugin/hooks/linked-units.sh:37 without the F of grep -qxF: the path is read as a pattern, src/[id].tsx does not match itself, and the command runs at each touch of it. No test touches such a file twice: P9 uses login.py, and test_a_linked_file_with_special_characters_in_its_name_is_found asks once and guards line 41 alone."
+    },
+    {
+      "claim": "A session start deletes files over a week old, and no younger ones",
+      "note": "Two breaks of linked-units.sh:25 leave P8 green: it removes only the first old file it finds, as P8 has one; and -mtime +8, as P8's old file is 9 days old. find counts whole days, so +7 already leaves a file until it is 8 days old (tried: one of 185 hours stays). Two old files of 8 days in P8 would catch both."
+    }
+  ]
 }

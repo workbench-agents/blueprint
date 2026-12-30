@@ -12,13 +12,13 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "looks for a test of each part of a claim",
-      "fingerprint": "9095-9095368a777b23d7"
+      "fingerprint": "eab0-eab06fa4eb7ba80c"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "names the break a test would catch before it sends it as a proof; a test that only looks for a word, or replaces the very code with a stand-in, is none",
-      "fingerprint": "aea2-aea2ee3bfc6853c3"
+      "fingerprint": "4721-47216db962e77b1c"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

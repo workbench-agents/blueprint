@@ -68,8 +68,8 @@
   "references": {},
   "unproven": [
     {
-      "claim": "The shape, font, shade and size are those of shields.io",
-      "note": "No test looks at them. All stay green with height 20 to 28 (drawing.py:57, 67), rx 3 to 0 (:71), the gradient taken out (:69, :72), text #fff to #000 or another font (:73), font-size 110 to 90 (:74), the shadow text left out or other than the text (:61), PADDING 50 to 5 (:29). P1-P3 read texts and fills alone, P4 and P5 only x and widths."
+      "claim": "Its shape is that of shields.io's badges: height, round corners, shading, white Verdana text with a shadow",
+      "note": "No test reads these. All stay green when drawing.py:71 loses rx=\"3\" (square corners), :69-70 and :72 the gradient (flat), :61 the shadow, :73 fill=\"#fff\" (black text) or the font, or :67 and :71-72 get another height. A search of tests/ for height, rx and gradient finds nothing. A test that compares one whole badge with a kept SVG would catch each."
     }
   ]
 }

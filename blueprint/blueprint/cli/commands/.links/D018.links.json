@@ -107,5 +107,11 @@
       "fingerprint": "af34-c56c0505fa44b4a3"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "--help asks for help only as the last argument; before another it is refused as an unknown flag",
+      "note": "With main.py:40 `\"--help\" in argv` in place of `argv[-1] == \"--help\"`, or args.py:35 `\"--help\" in args`, every test is green: no test has --help before another argument. Today `record show --help auth` is refused as invalid_input (run to see it); then it would list the usage, or crash. Put right by a test in cli/test_main.py of that call."
+    }
+  ]
 }

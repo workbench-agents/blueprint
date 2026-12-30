@@ -54,6 +54,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "test_a_claim_that_needs_no_test_does_not_hold_a_unit_back: else unproven when a claim is, else verified",
+      "fingerprint": "c419-3b05ef5d11b4be4f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 13,
       "name": "test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: or a claim's test is there and not linked",
       "fingerprint": "4b92-5635ea59173dbd8d"
@@ -68,7 +74,7 @@
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 16,
       "name": "test_a_place_any_claim_uses_is_not_idle: the CLI finds the unused places",
-      "fingerprint": "430b-f70464bbc49efe17"
+      "fingerprint": "430b-0b00aeb155ec2bde"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
@@ -79,7 +85,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 14,
-      "name": "test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: broken when a claim is, before any other verdict; test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: or a place serves no claim; test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: the CLI finds the unused places",
+      "name": "test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: the CLI finds the unused places; test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: broken when a claim is, before any other verdict; test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: or a place serves no claim",
       "fingerprint": "af34-62d153db2bdc756d"
     },
     {

@@ -91,5 +91,11 @@
   ],
   "references": {
     "plugin:C002": "41d09d9fec8a2b4a"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "There is one environment per lock",
+      "note": "bin/blueprint:98 takes the first field of cksum, the checksum. Its neighbour, the size (${lock##* }), leaves every test green, as the test adds a line to the lock, so its size changes too. Two locks that differ in one version of the same length would then share an environment. Put right by a test in bin/test_blueprint.py that changes a character of a comment in the lock and keeps its length."
+    }
+  ]
 }

@@ -49,5 +49,11 @@
   ],
   "references": {
     "links:D020": "d415cb177a2e815b"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "The stale check runs on every push to a pull request",
+      "note": "stale-units.yml:8-11 carries it, but no test reads `on:`: drop `pull_request:`, or limit it to some branches or paths, and every test stays green. test_stale_units.py runs only the script of the step."
+    }
+  ]
 }

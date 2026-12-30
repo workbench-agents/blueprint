@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "788eb84459b792ed",
   "anchors": [
     {
@@ -10,19 +10,5 @@
     }
   ],
   "proofs": [],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "The CLI calls no model",
-      "note": "No test looks at what the CLI depends on or calls. A model's client added to both uv.lock files, or a call through urllib or subprocess, leaves every test green. test_run.py (tests/plugin/cli) sees only a dependency in one lock and not in the other."
-    },
-    {
-      "claim": "It is a deterministic program",
-      "note": "No test runs the CLI's commands twice for the same answer; test_validating_writes_nothing_and_a_repeat_answers_the_same (tests/plugin/cli/blueprint/record/test_validation.py) does for record validate alone."
-    },
-    {
-      "claim": "It needs no API key",
-      "note": "The CLI reads two variables of the environment, XDG_STATE_HOME and BLUEPRINT_VERSION. No test would catch one more that is optional."
-    }
-  ]
+  "references": {}
 }

@@ -16,6 +16,12 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 16,
+      "name": "changed_places: the places a link sent for a linked unit gains and loses",
+      "fingerprint": "ea74-c947cc118ae6198b"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
       "name": "each unit's action",
       "fingerprint": "7435-743505579af0a9ff"
@@ -37,6 +43,18 @@
       "lines": 1,
       "name": "each unit's verdict",
       "fingerprint": "e9bc-e9bcb6432d9f4ca7"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 2,
+      "name": "shown: only for a linked unit: the places a link sent for a linked unit gains and loses",
+      "fingerprint": "efb5-937728ea486468bc"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 12,
+      "name": "still_linked: the places a link sent for a linked unit gains and loses",
+      "fingerprint": "b644-646541ba0b3bfbd4"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -70,21 +88,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 2,
-      "name": "the places a link sent for a linked unit gains and loses",
-      "fingerprint": "efb5-ce8b93984da09b57"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 13,
       "name": "the places a link sent for a linked unit gains and loses",
       "fingerprint": "98aa-65edf796f09d37f5"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 15,
-      "name": "the places a link sent for a linked unit gains and loses",
-      "fingerprint": "b00b-e57387cfef98a268"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -117,6 +123,12 @@
       "lines": 6,
       "name": "test_a_low_confidence_leaves_a_planned_unit_to_the_user: each unit's action",
       "fingerprint": "e24d-623d76d8f8e04606"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 12,
+      "name": "test_a_place_whose_every_line_is_still_linked_is_not_lost: the places a link sent for a linked unit gains and loses",
+      "fingerprint": "af34-39d224463a84fbab"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
@@ -171,6 +183,12 @@
       "lines": 8,
       "name": "test_a_unit_to_revise_keeps_its_proposal_and_what_showed_it_was_meant: each unit's verdict; test_a_unit_to_revise_keeps_its_proposal_and_what_showed_it_was_meant: the claims that are unmet, and the proposal",
       "fingerprint": "1544-ec663133b4d0d86c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_an_anchor_that_is_only_a_proof_now_is_lost: the places a link sent for a linked unit gains and loses",
+      "fingerprint": "f66a-985f3c6b5e80d8f8"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",

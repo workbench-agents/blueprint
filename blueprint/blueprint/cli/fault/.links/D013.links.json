@@ -41,5 +41,19 @@
       "fingerprint": "8c26-a592b7281ef64703"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "An unknown field in a unit file is reported in the model's words, not as one to remove",
+      "note": "The unit file is read by stored.read. Pass unknown_field='remove this field' at stored.py:30 and every test stays green: unit/test_store.py:42 looks for 'extra:' and record/test_validation.py:149 for 'extra', the field's name alone, which 'extra: remove this field' has too."
+    },
+    {
+      "claim": "An unknown field in outline.json is reported in the model's words, not as one to remove",
+      "note": "outline.json is read by stored.read. Pass unknown_field='remove this field' at stored.py:30 and every test stays green: outline/test_model.py:38-41 sends the outline to `outline revise`, not in the file, and looks for the field's name alone; record/test_coverage.py:150-165 has no unknown field."
+    },
+    {
+      "claim": "An unknown field in a links file is reported in the model's words, not as one to remove",
+      "note": "A links file is read by stored.read. Pass unknown_field='remove this field' at stored.py:30 and every test stays green: links/test_model.py:74 matches 'Extra inputs' on LinksFile itself and never runs stored.read or field_errors."
+    }
+  ]
 }

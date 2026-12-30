@@ -1,23 +1,23 @@
 {
   "state": "implemented",
-  "wording": "f96bedb7cc127815",
+  "wording": "70d1c479eda166a1",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "a condition made up to spare the tests' own case is none",
-      "fingerprint": "1915-1915fc16c984ee51"
+      "fingerprint": "4650-46509e64f748fd4e"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "a plain break is a slip someone who edits the line could make; leaves a part out, turns it round, changes a named value, puts a neighbour, handles one of several, does what should not happen",
-      "fingerprint": "33f1-33f162fc65eec06a"
+      "name": "a plain break is a slip someone who edits the line could make; leaves a part out, turns it round, changes a named value, puts a neighbour in its place, handles one of several, or does what should not happen; moves a line only for a claim about order",
+      "fingerprint": "f2b3-f2b30066bb5d3a6a"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "nor is a break against a detail another unit, named, settles",
+      "name": "nor is a break against what another unit settles",
       "fingerprint": "a672-a6726498f0483ede"
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "a11ddf4ac172cabd",
   "anchors": [
     {
@@ -18,50 +18,50 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 9,
-      "name": "Changed when its file is there and they are not found",
-      "fingerprint": "dde6-b87b1d561234fe2c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 16,
-      "name": "Changed when its file is there and they are not found",
-      "fingerprint": "334c-47a606dd2b494177"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 8,
-      "name": "Changed when its file is there and they are not found; Lost when its file is gone and they are not found",
+      "name": "test_a_deleted_file_loses_the_anchor_and_removed_lines_change_it: Changed when its file is there and they are not found; test_a_deleted_file_loses_the_anchor_and_removed_lines_change_it: Lost when its file is gone and they are not found",
       "fingerprint": "039b-dacc372f2a6ed556"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 6,
-      "name": "Intact when its lines are in its file",
-      "fingerprint": "23bf-c64b4aabb9a357de"
+      "name": "test_a_moved_place_of_a_stale_unit_is_listed_under_its_new_name: Moved when in its file under a new name",
+      "fingerprint": "93da-170cbd43632147f1"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 9,
-      "name": "Moved when found in another file, as D040 says",
-      "fingerprint": "c982-d03e1bfcc9fb879d"
+      "name": "test_a_renamed_and_shifted_anchor_is_followed: Changed when its file is there and they are not found",
+      "fingerprint": "dde6-b87b1d561234fe2c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 4,
-      "name": "Moved when in its file under a new name",
+      "name": "test_a_renamed_file_moves_its_anchor_and_the_unit_stays_intact: Moved when in its file under a new name",
       "fingerprint": "deec-7dc2b508edc149a2"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 5,
-      "name": "Moved when in its file under a new name",
-      "fingerprint": "93da-06ad1c6f45d6ae63"
+      "lines": 6,
+      "name": "test_an_anchor_moved_within_its_file_is_found_there: Intact when its lines are in its file",
+      "fingerprint": "23bf-c64b4aabb9a357de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 16,
+      "name": "test_an_edited_anchor_makes_its_unit_stale: Changed when its file is there and they are not found",
+      "fingerprint": "334c-47a606dd2b494177"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "test_lines_moved_to_another_file_as_they_were_leave_their_unit_intact_and_are_named: Moved when found in another file, as D040 says",
+      "fingerprint": "c982-d03e1bfcc9fb879d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 18,
-      "name": "Moved when found in another file, as D040 says",
+      "name": "test_places_that_end_up_at_the_same_lines_are_one: Moved when found in another file, as D040 says",
       "fingerprint": "ef56-b981694e2864e288"
     }
   ],

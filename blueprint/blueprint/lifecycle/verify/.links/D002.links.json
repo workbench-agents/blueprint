@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "which judges it again with sync",
-      "fingerprint": "4092-409280356c0602b9"
+      "fingerprint": "9f61-9f6123d993993ded"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -42,7 +42,7 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "records what it judged with verify judge alone",
-      "fingerprint": "b071-b071a461d6793721"
+      "fingerprint": "45fa-45fadad56f642708"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",

@@ -56,5 +56,11 @@
   "references": {
     "plugin:D015": "dbb1df5f24b2065a",
     "record:D003": "01f7b804b0fd04d6"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "It runs for no plain ASCII path that no links file names, and the search comes first",
+      "note": "plugin/hooks/linked-units.sh:41 without the opening part \\\"file\\\": \\\" of the pattern: README.md at the root is found in docs/README.md, and the command runs for a file no links file names. The tests try a name that starts like a linked one (App.ts, login.pyi), none that ends like one. A test of login.py at the root, with src/login.py linked, would catch it."
+    }
+  ]
 }

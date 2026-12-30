@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "lists what a claim about all cases covers with a search, and reads each; one case that breaks it is enough, though every anchor looks right",
-      "fingerprint": "39ec-39eccdd698375553"
+      "fingerprint": "ad6e-ad6ee6667d5802e2"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",

@@ -6,13 +6,13 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "the skill sync: every decision and constraint needs a proof; the skill sync: a proof tests the record: it fails when a claim of the unit stops being true",
-      "fingerprint": "aea2-aea2ee3bfc6853c3"
+      "fingerprint": "4721-47216db962e77b1c"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "the skill verify: a proof tests the record: it fails when a claim of the unit stops being true",
-      "fingerprint": "7e6f-7e6f8e6ff8888a10"
+      "fingerprint": "b573-b573e83b452e284a"
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
@@ -33,12 +33,6 @@
       "fingerprint": "91a6-0832d9f6c0b532df"
     },
     {
-      "file": "plugin/cli/blueprint/links/model.py",
-      "lines": 3,
-      "name": "no verified unit without one: every decision and constraint needs a proof",
-      "fingerprint": "7a34-9e7858e8f002428c"
-    },
-    {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
       "name": "sync judge: one linked without any is reported as a gap",
@@ -49,15 +43,15 @@
       "lines": 1,
       "name": "unit link: one linked without any is reported as a gap",
       "fingerprint": "fa5e-fa5e3683b88358c5"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 1,
+      "name": "verdict_of: a claim with no proof keeps its unit from verified: every decision and constraint needs a proof",
+      "fingerprint": "7705-7705aa6828a12274"
     }
   ],
   "proofs": [
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "lines": 15,
-      "name": "test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites: every decision and constraint needs a proof",
-      "fingerprint": "af34-60e678446556caf9"
-    },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
@@ -81,6 +75,12 @@
       "lines": 43,
       "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: one linked without any is reported as a gap",
       "fingerprint": "3e3f-521dd846e82690fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
+      "name": "test_a_unit_with_a_claim_no_test_proves_stays_implemented: every decision and constraint needs a proof",
+      "fingerprint": "79a7-424c29a027167975"
     }
   ],
   "references": {

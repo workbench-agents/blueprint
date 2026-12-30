@@ -12,7 +12,7 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "names the change that would break a claim; follows the test with it by reading",
-      "fingerprint": "7e6f-7e6f8e6ff8888a10"
+      "fingerprint": "b573-b573e83b452e284a"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",

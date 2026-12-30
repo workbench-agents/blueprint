@@ -114,9 +114,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 10,
+      "lines": 11,
       "name": "test_a_citation_of_a_short_name_two_records_share_is_left_to_the_user: A fault no command can repair is left to the user",
-      "fingerprint": "b052-24081327d218c71e"
+      "fingerprint": "b052-b05170e698414741"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",

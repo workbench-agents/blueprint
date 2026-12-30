@@ -49,5 +49,27 @@
   ],
   "references": {
     "lifecycle:D009": "66c4ff4d42353e8e"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "It runs on every pull request",
+      "note": "stale-units.yml:8-11 carries it, but no test reads `on:`: drop `pull_request:`, or limit it to some branches or paths, and every test stays green. test_stale_units.py runs only the script of the step."
+    },
+    {
+      "claim": "It prints each stale unit when there are several",
+      "note": "The test has one stale unit: `.[]` made `.[0]` or `first` at stale-units.yml:36 leaves it green."
+    },
+    {
+      "claim": "It prints the reasons of a stale unit",
+      "note": "The test looks for '::error::auth:D001 is stale: ' and nothing after it: `\\($why)` dropped at stale-units.yml:37, or only the first reason taken at line 36, leaves it green."
+    },
+    {
+      "claim": "It prints the lines of a stale unit",
+      "note": "No test looks for '::error file=': stale-units.yml:39-40 dropped, `lost` left out of the select, or `.was.end` made `.was.start` leaves every test green."
+    },
+    {
+      "claim": "It also runs on each commit to main",
+      "note": "stale-units.yml:10-11 carries it, but no test reads `on:`: drop `push:` or name another branch and every test stays green."
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "96b90e9f8f390389",
   "anchors": [
     {
@@ -83,15 +83,5 @@
       "fingerprint": "d1c8-f1c81eb88a6d2f34"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Records are changed by the command only, not by hand",
-      "note": "The line is the text of a skill; no test reads it. tests/plugin/hooks/test_records_note.py checks the words of a hook, not of this guide."
-    },
-    {
-      "claim": "The skills that call the CLI do the judgement",
-      "note": "The lines are the text of two skills; the tests of the guides check only which commands they name."
-    }
-  ]
+  "references": {}
 }

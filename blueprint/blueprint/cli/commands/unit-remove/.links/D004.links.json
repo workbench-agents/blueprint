@@ -48,15 +48,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 12,
-      "name": "test_remove_refuses_a_record_with_files_git_does_not_hold: It refuses, as not_allowed_now, files git does not hold, as record remove does",
-      "fingerprint": "ecc5-b9e31342fb367f97"
+      "lines": 19,
+      "name": "test_remove_checks_and_deletes_under_the_repositorys_lock_and_checks_git_under_the_records_too: It removes them through the step record remove uses",
+      "fingerprint": "b2e0-df81a640afc06bf9"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 5,
-      "name": "test_remove_waits_for_the_records_lock: It removes them through the step record remove uses",
-      "fingerprint": "7e0c-849512a4c10985f8"
+      "lines": 12,
+      "name": "test_remove_refuses_a_record_with_files_git_does_not_hold: It refuses, as not_allowed_now, files git does not hold, as record remove does",
+      "fingerprint": "ecc5-b9e31342fb367f97"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

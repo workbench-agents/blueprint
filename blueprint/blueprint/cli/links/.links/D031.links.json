@@ -23,8 +23,8 @@
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 9,
-      "name": "It refuses a place in a file of a .links folder; Each place is held to this, wherever it stands in its list",
-      "fingerprint": "29c7-68c0c29ce34dc3d1"
+      "name": "problems: It refuses a place in a file of a .links folder; problems: Each place is held to this, wherever it stands in its list",
+      "fingerprint": "29c7-8e5190402923acd4"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
@@ -54,51 +54,51 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 5,
+      "name": "test_a_place_given_twice_under_two_names_is_refused: It refuses a place given twice",
+      "fingerprint": "c72d-a188071e692a96b8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 7,
+      "name": "test_a_place_in_a_links_folder_is_refused: It refuses a place in a file of a .links folder",
+      "fingerprint": "ef56-95dfeaf051663da7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 8,
+      "name": "test_a_symlink_git_holds_is_no_file_to_anchor: unit link refuses a file not in the working tree as a file, a symbolic link included",
+      "fingerprint": "6517-6ef4d13d9d0d1c39"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 5,
+      "name": "test_a_tracked_file_deleted_from_the_working_tree_is_refused: unit link refuses a file not in the working tree as a file, a symbolic link included",
+      "fingerprint": "171f-de484489c1277e80"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 18,
-      "name": "A place is in a file git holds",
+      "name": "test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: A place is in a file git holds",
       "fingerprint": "af34-43304c0a9ff6fc7f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 7,
-      "name": "Each place is held to this, wherever it stands in its list",
+      "name": "test_every_place_at_fault_is_named_also_after_a_good_one: Each place is held to this, wherever it stands in its list",
       "fingerprint": "b80d-e4b118ea1a04009f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 5,
-      "name": "It refuses a place given twice",
-      "fingerprint": "c72d-a188071e692a96b8"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 19,
-      "name": "It refuses a place given twice",
-      "fingerprint": "af34-bac179f47605ce68"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 7,
-      "name": "It refuses a place in a file of a .links folder",
-      "fingerprint": "ef56-95dfeaf051663da7"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 12,
-      "name": "It refuses a place whose lines stand more than once in its file",
+      "name": "test_lines_that_stand_twice_in_their_file_are_refused_until_widened: It refuses a place whose lines stand more than once in its file",
       "fingerprint": "c001-0c6a883169a84224"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 5,
-      "name": "unit link refuses a file not in the working tree as a file, a symbolic link included",
-      "fingerprint": "171f-de484489c1277e80"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 8,
-      "name": "unit link refuses a file not in the working tree as a file, a symbolic link included",
-      "fingerprint": "6517-6ef4d13d9d0d1c39"
+      "lines": 19,
+      "name": "test_links_that_do_not_fit_the_schema_are_refused: It refuses a place given twice",
+      "fingerprint": "af34-bac179f47605ce68"
     }
   ],
   "references": {

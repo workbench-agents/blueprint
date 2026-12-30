@@ -77,5 +77,11 @@
       "fingerprint": "bd04-b367d4cd5622b7a0"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The lines of every anchor or proof of a file count, also with several in one file",
+      "note": "measure.py:38 with = for .update( keeps only the last place of a file, and every test stays green. P4, the only test with two places in one file, links D001 to 4-5 and D002, read last, to 4-8, which holds them. Two places apart in one file, such as lines 1 and 4-5, would show it."
+    }
+  ]
 }

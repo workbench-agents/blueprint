@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "4f812449441d3fa9",
   "anchors": [
     {
@@ -77,35 +77,5 @@
       "fingerprint": "622d-e3756647bbc5c57e"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "It walks the user through starting records, a step at a time",
-      "note": "It is a line of the skill's text; no test looks for it, so the line can go and every test stays green."
-    },
-    {
-      "claim": "It checks uv",
-      "note": "It is a line of the skill's text; no test looks for it, so the line can go and every test stays green."
-    },
-    {
-      "claim": "It checks the git repository",
-      "note": "It is a line of the skill's text; no test looks for it, so the line can go and every test stays green."
-    },
-    {
-      "claim": "It says what Blueprint cannot do yet",
-      "note": "It is a line of the skill's text; no test looks for it, so the line can go and every test stays green."
-    },
-    {
-      "claim": "It validates the records it made",
-      "note": "The line of step 6 (SKILL.md:61) can go and every test stays green: step 1 names record validate too, which is enough for test_every_command_the_skill_names_exists, and the test of the examples runs record validate itself, not from the text."
-    },
-    {
-      "claim": "It writes no CLAUDE.md line",
-      "note": "A step that adds a line to CLAUDE.md, or SKILL.md:62 gone, leaves every test green."
-    },
-    {
-      "claim": "It stops where records exist",
-      "note": "Only the answer the step reads is tested, not that the text says to stop: `then stop` (SKILL.md:18) can go and every test stays green."
-    }
-  ]
+  "references": {}
 }
