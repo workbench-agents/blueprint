@@ -3,18 +3,11 @@
   "wording": "4a52de04ee58c07a",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 81,
-      "end": 81,
+      "file": "plugin/cli/blueprint/links/report.py",
+      "start": 64,
+      "end": 65,
       "name": "The stale check checks it",
-      "fingerprint": "52cab2197e468174"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 85,
-      "end": 88,
-      "name": "The stale check checks it",
-      "fingerprint": "6cf1dda1938073dd"
+      "fingerprint": "11e04a1f996ffcef"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",

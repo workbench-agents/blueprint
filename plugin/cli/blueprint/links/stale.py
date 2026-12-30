@@ -1,8 +1,10 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from enum import StrEnum
+from functools import cached_property
 from pathlib import Path
 
+from blueprint.links import history
 from blueprint.links.code import fingerprint, lines_of
 from blueprint.links.model import LinksFile, NewPlace, Place
 
@@ -44,23 +46,36 @@ class Elsewhere:
     # Where a unit's place is looked for when its file does not hold it: under the file's new name, then in the files
     # changed since the unit was linked (links:D040). git is asked only then.
     root: Path
-    renamed: Callable[[str], str | None] = lambda _: None
-    # The files git holds that changed since, each with what it held then: nothing when it is new.
-    changed: Callable[[], dict[str, Callable[[], list[bytes]]]] = dict
+    # The unit's links file, whose last commit is the baseline (links:D008); with none, no other file is looked in.
+    links_path: str | None = None
+    # history.changes, which the units of one check share.
+    changes: Callable[[str], dict[str, str | None]] = lambda _: {}
+
+    @cached_property
+    def baseline(self) -> str | None:
+        if self.links_path is None:
+            return None
+        history.check_full_history(self.root)
+        return history.last_written(self.root, self.links_path)
+
+    def renamed(self, file: str) -> str | None:
+        # The name git gives the file now; None when it was deleted, or when there is no commit to tell from.
+        return None if self.baseline is None else self.changes(self.baseline).get(file)
 
     def found(self, place: Place) -> tuple[str, int, int] | None:
         # The one place of the changed files, of the same kind of file, whose lines are the place's and were not there
         # before: a copy that stood there already is not where the lines went, and lines in two places are not guessed
         # at.
-        if place.end - place.start + 1 < SEARCHED_LINES:
+        if place.end - place.start + 1 < SEARCHED_LINES or self.baseline is None:
             return None
         suffix = Path(place.file).suffix
         found = [
             (file, *lines)
-            for file, before in self.changed().items()
-            if Path(file).suffix == suffix
+            for was, file in self.changes(self.baseline).items()
+            if file is not None
+            and Path(file).suffix == suffix
             and (hits := every_run(content_of(self.root, file) or [], place))
-            and not every_run(before(), place)
+            and not every_run(history.lines_at(self.root, self.baseline, was), place)
             for lines in hits
         ]
         return found[0] if len(found) == 1 else None
@@ -126,39 +141,52 @@ def shifted_since(root: Path, kept: LinksFile, kinds: dict[str, list[NewPlace]])
     return found
 
 
-def checked(
-    elsewhere: Elsewhere,
-    name: str,
-    kept: LinksFile,
-    cites: set[str],
-    wordings: dict[str, str],
-) -> dict[str, object]:
-    # The unit as the reply shows it when it is stale (links:D004, D033); with no reason, it is not. wordings holds that
-    # of every unit.
-    places = [
-        {"kind": kind.value}
-        | place.model_dump(exclude={"fingerprint"}, exclude_none=True)
-        | {"state": found[0].value, "now": None if found[1] is None else dict(zip(("file", "start", "end"), found[1]))}
-        for kind, kept_places in ((Kind.ANCHOR, kept.anchors), (Kind.PROOF, kept.proofs))
-        for place in kept_places
+@dataclass(frozen=True)
+class Strayed:
+    # A place whose lines are not where its links file says, as they were, and where they are now, when they were found.
+    kind: Kind
+    place: Place
+    state: PlaceState
+    now: tuple[str, int, int] | None
+
+    def shown(self) -> dict[str, object]:
+        return (
+            {"kind": self.kind.value}
+            | self.place.model_dump(exclude={"fingerprint"}, exclude_none=True)
+            | {
+                "state": self.state.value,
+                "now": None if self.now is None else dict(zip(("file", "start", "end"), self.now)),
+            }
+        )
+
+
+@dataclass(frozen=True)
+class Checked:
+    # What the stale check found of a unit; with no reason, the unit is not stale (links:D004).
+    strayed: list[Strayed]
+    # Each cited unit reworded since, and whether it is gone.
+    cited: dict[str, bool]
+    reasons: list[Reason]
+
+
+def checked(elsewhere: Elsewhere, name: str, kept: LinksFile, cites: set[str], wordings: dict[str, str]) -> Checked:
+    # wordings holds that of every unit.
+    strayed = [
+        Strayed(kind, place, *found)
+        for kind, places in ((Kind.ANCHOR, kept.anchors), (Kind.PROOF, kept.proofs))
+        for place in places
         if (found := place_state(elsewhere, place)) is not None
     ]
     reasons = {
-        Reason(f"{place['kind']}_{place['state']}")
-        for place in places
-        if place["state"] in {PlaceState.CHANGED, PlaceState.LOST}
+        Reason(f"{found.kind}_{found.state}")
+        for found in strayed
+        if found.state in {PlaceState.CHANGED, PlaceState.LOST}
     }
-    shown: dict[str, object] = {"unit": name, "state": kept.state.value}
     # Citing another unit than when it was linked counts as a new wording: that unit's own would not be watched.
     if wordings[name] != kept.wording or cites != kept.references.keys():
         reasons.add(Reason.UNIT_REVISED)
     # A cited unit that is gone counts as revised.
-    cited = [
-        {"unit": cited_name, "gone": cited_name not in wordings}
-        for cited_name, was in sorted(kept.references.items())
-        if wordings.get(cited_name) != was
-    ]
+    cited = {of: of not in wordings for of, was in sorted(kept.references.items()) if wordings.get(of) != was}
     if cited:
         reasons.add(Reason.CITED_UNIT_REVISED)
-        shown["cited"] = cited
-    return shown | {"reasons": [reason.value for reason in Reason if reason in reasons], "places": places}
+    return Checked(strayed, cited, [reason for reason in Reason if reason in reasons])

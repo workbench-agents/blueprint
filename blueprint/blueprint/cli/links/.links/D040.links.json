@@ -3,51 +3,37 @@
   "wording": "1586a34e8fb56902",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 109,
-      "end": 110,
-      "name": "links check names it as moved",
-      "fingerprint": "4890230cdc326ab7"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 132,
-      "end": 134,
-      "name": "links check names it as moved",
-      "fingerprint": "7f913762b17ba1e0"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 174,
-      "end": 193,
-      "name": "searched",
-      "fingerprint": "91318297fcbb3667"
+      "file": "plugin/cli/blueprint/links/report.py",
+      "start": 77,
+      "end": 84,
+      "name": "links check names such a unit as moved, not stale",
+      "fingerprint": "189bf9a27c0bd11a"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 38,
-      "end": 39,
+      "start": 40,
+      "end": 41,
       "name": "Three lines or more",
       "fingerprint": "4bb11e32076dafd5"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 43,
-      "end": 66,
+      "start": 44,
+      "end": 81,
       "name": "Elsewhere",
-      "fingerprint": "6c67554479c61dcc"
+      "fingerprint": "cd8eac8ac001c1d5"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 69,
-      "end": 83,
+      "start": 84,
+      "end": 98,
       "name": "place_state",
       "fingerprint": "9cba01858ff76e53"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 77,
-      "end": 83,
+      "start": 92,
+      "end": 98,
       "name": "Looked for when their file no longer holds them",
       "fingerprint": "862988ada7784362"
     }

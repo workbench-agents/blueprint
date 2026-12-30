@@ -5,8 +5,8 @@ from pathlib import Path
 
 from blueprint.coverage import settings
 from blueprint.links import history
-from blueprint.links.commands import report
 from blueprint.links.model import Place
+from blueprint.links.report import Report, report
 from blueprint.links.stale import content_of
 from blueprint.repo.pin import PIN_FILE
 from blueprint.shared import repo
@@ -51,14 +51,29 @@ def share(covered: int, lines: int) -> dict[str, int]:
     return {"share": 100 * covered // max(lines, 1), "covered": covered, "lines": lines}
 
 
-def measured(root: Path, files: set[str], linked: dict[str, set[int]]) -> dict[str, object]:
-    # The files with the most lines no unit covers come first; one with no line that counts is left out.
-    rows = [
-        (len(lines & linked.get(file, set())), len(lines), file) for file in files if (lines := counted(root, file))
-    ]
-    rows.sort(key=lambda row: (row[0] - row[1], row[2]))
-    total = share(sum(row[0] for row in rows), sum(row[1] for row in rows))
-    return total | {"files": [{"file": file} | share(covered, lines) for covered, lines, file in rows]}
+@dataclass(frozen=True)
+class Measured:
+    # For each file, how many of its lines units cover, and how many count.
+    files: dict[str, tuple[int, int]]
+
+    def total(self) -> dict[str, int]:
+        return share(sum(covered for covered, _ in self.files.values()), sum(lines for _, lines in self.files.values()))
+
+    @property
+    def share(self) -> int:
+        return self.total()["share"]
+
+    def fields(self) -> dict[str, object]:
+        # The files with the most lines no unit covers come first.
+        rows = sorted(self.files.items(), key=lambda row: (row[1][0] - row[1][1], row[0]))
+        return self.total() | {"files": [{"file": file} | share(covered, lines) for file, (covered, lines) in rows]}
+
+
+def measured(root: Path, files: set[str], linked: dict[str, set[int]]) -> Measured:
+    # A file with no line that counts is left out.
+    return Measured(
+        {file: (len(lines & linked.get(file, set())), len(lines)) for file in files if (lines := counted(root, file))}
+    )
 
 
 @dataclass(frozen=True)
@@ -71,7 +86,7 @@ class Counted:
     proofs: dict[str, set[int]]
 
 
-def read(root: Path) -> Counted:
+def read(root: Path, found: Report) -> Counted:
     wanted = settings.read(root / PIN_FILE)
     code, tests, left_out = (files_of(root, of) for of in (wanted.code, wanted.tests, wanted.leave_out))
     # A folder renamed or misspelled would drop out of the count without a word.
@@ -85,7 +100,7 @@ def read(root: Path) -> Counted:
     in_tests = set().union(*tests.values()) - left
     in_code = set().union(*code.values()) - left - in_tests
     # A stale unit covers nothing until it is synced: whether it still describes its code is not known.
-    in_step = report(root).intact.values()
+    in_step = found.intact.values()
     return Counted(
         in_code,
         in_tests if wanted.tests else None,
@@ -95,16 +110,33 @@ def read(root: Path) -> Counted:
     )
 
 
+@dataclass(frozen=True)
+class Coverage:
+    code: Measured
+    tests: Measured | None
+    # The files units are linked to that are not among those that count.
+    outside: list[str]
+
+
+def measure(root: Path, found: Report) -> Coverage:
+    of = read(root, found)
+    linked = of.anchors.keys() | of.proofs.keys()
+    return Coverage(
+        measured(root, of.code, of.anchors),
+        None if of.tests is None else measured(root, of.tests, of.proofs),
+        sorted(linked - of.code - (of.tests or set()) - of.left_out),
+    )
+
+
 def show(args: list[str]) -> dict[str, object]:
     parse(args, SHOW)
     root = repo.repo_root()
     with repo.file_errors_refused():
-        found = read(root)
-        linked = found.anchors.keys() | found.proofs.keys()
+        found = measure(root, report(root))
         return {
-            "code": measured(root, found.code, found.anchors),
-            "tests": None if found.tests is None else measured(root, found.tests, found.proofs),
-            "outside": sorted(linked - found.code - (found.tests or set()) - found.left_out),
+            "code": found.code.fields(),
+            "tests": None if found.tests is None else found.tests.fields(),
+            "outside": found.outside,
         }
 
 
@@ -127,7 +159,7 @@ def gaps(args: list[str]) -> dict[str, object]:
     since = parse(args, GAPS).singles.get("since")
     root = repo.repo_root()
     with repo.file_errors_refused():
-        found = read(root)
+        found = read(root, report(root))
         changed = None if since is None else history.changed_lines(root, history.left(root, since), found.code)
         total = 0
         rows: list[dict[str, object]] = []
