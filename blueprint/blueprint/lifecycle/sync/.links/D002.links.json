@@ -5,8 +5,14 @@
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "every change it makes to a unit or a links file goes through the CLI",
-      "fingerprint": "298e-298eaa4de237570d"
+      "name": "every change to a links file goes through the CLI",
+      "fingerprint": "4ea9-4ea9793918e0c744"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "every change to a unit goes through the CLI",
+      "fingerprint": "335d-335da035d6e3df13"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
@@ -34,9 +40,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 25,
+      "lines": 4,
       "name": "the CLI gives the verdict and the impact",
-      "fingerprint": "01ba-edb25d5e538a18b2"
+      "fingerprint": "e9bc-a3eebd456f367be2"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",

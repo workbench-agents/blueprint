@@ -6,44 +6,56 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "it asks the user first otherwise",
-      "fingerprint": "298e-298eaa4de237570d"
+      "fingerprint": "4ea9-4ea9793918e0c744"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "it asks the user first otherwise",
+      "fingerprint": "d926-d9261439fc1cf2c7"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 3,
-      "name": "a linked unit in step is linked again alone when highly sure and of low impact; or when its code only moved; it",
-      "fingerprint": "504a-fff0f90c6e0269c4"
+      "lines": 2,
+      "name": "a unit in step with a link is linked again alone when highly sure and not stale or of low impact",
+      "fingerprint": "504a-fb1f0d7a2c334085"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "it asks the user first otherwise",
+      "fingerprint": "9c57-9c5742448f12d3a7"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 2,
       "name": "one never linked is linked without asking, unless the agent could not tell",
       "fingerprint": "abfd-512bfc120356b804"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 2,
-      "name": "the unit is not stale",
-      "fingerprint": "504a-fb1f0d7a2c334085"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 5,
-      "name": "a linked unit in step, stale or not, is linked again alone when highly sure and",
+      "name": "a unit in step with a link is linked again alone when highly sure and not stale or of low impact",
       "fingerprint": "8b9d-5863d6195160f586"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "a linked unit in step, stale or not, is linked again alone when highly sure and of low im",
+      "name": "a unit in step with a link is linked again alone when highly sure and not stale or of low impact",
       "fingerprint": "53a8-0ff30a86ea41e26c"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 15,
+      "name": "a unit in step with a link is linked again alone when highly sure and not stale or of low impact",
+      "fingerprint": "af34-35e7402781a746e7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 4,
-      "name": "highly sure",
+      "name": "it asks the user first otherwise",
       "fingerprint": "bc18-9ab6a56e80492597"
     },
     {
@@ -63,12 +75,6 @@
       "lines": 6,
       "name": "one never linked is linked without asking, unless the agent could not tell",
       "fingerprint": "e24d-623d76d8f8e04606"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 15,
-      "name": "the unit is not stale",
-      "fingerprint": "af34-35e7402781a746e7"
     }
   ],
   "references": {}
