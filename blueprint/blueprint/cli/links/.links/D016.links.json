@@ -55,24 +55,25 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 251,
-      "end": 255,
+      "start": 191,
+      "end": 200,
+      "name": "Every reason that holds",
+      "fingerprint": "b663c87592ad2214"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "start": 264,
+      "end": 268,
       "name": "The list is closed",
       "fingerprint": "f750af232318fb5c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 499,
-      "end": 505,
+      "start": 533,
+      "end": 539,
       "name": "an anchor was lost",
       "fingerprint": "b235cdd5c5145cbc"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Gives every reason that holds when several hold at once",
-      "note": "No test asserts two reasons. stale.py:164 cut to the last reason, or :161 `if cited and not reasons`, leaves all green. Only the first kept is caught by test_a_stale_unit_has_its_impact_with_why_it_is_high (links/test_commands.py), not linked."
-    }
-  ]
+  "references": {}
 }

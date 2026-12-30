@@ -6,78 +6,85 @@
       "file": "plugin/cli/blueprint/unit/linking.py",
       "start": 85,
       "end": 90,
-      "name": "prepared: linked anew, a unit waits again",
+      "name": "linked anew, a unit waits again",
       "fingerprint": "4be210d656439670"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "start": 37,
       "end": 41,
-      "name": "waiting: without those judged unproven",
+      "name": "without those judged unproven",
       "fingerprint": "e2e86e1ddb500301"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "start": 44,
       "end": 46,
-      "name": "unproven: those judged unproven",
+      "name": "those judged unproven",
       "fingerprint": "161d49bf72edc925"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "start": 70,
       "end": 74,
-      "name": "show: both, apart",
+      "name": "both, apart",
       "fingerprint": "fde6edd128cb86b3"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "start": 93,
       "end": 103,
-      "name": "brief: a unit named, without what was found before",
+      "name": "a unit named, without what was found before",
       "fingerprint": "a1f54d22f2f49eab"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "start": 167,
       "end": 168,
-      "name": "state_in: judged broken or a wrong link, it waits again",
+      "name": "judged broken or a wrong link, it waits again",
       "fingerprint": "8e314a66e1df66d0"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 165,
-      "end": 171,
+      "start": 196,
+      "end": 202,
       "name": "a unit judged unproven is named apart, and its claims can be read",
       "fingerprint": "caa75a152e58ea70"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 182,
-      "end": 185,
+      "start": 205,
+      "end": 213,
+      "name": "Names every unit judged unproven",
+      "fingerprint": "30dd3f19307d8997"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 235,
+      "end": 238,
       "name": "a unit named is shown without what was found",
       "fingerprint": "2b1eaaac4feb14a7"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 195,
-      "end": 214,
+      "start": 248,
+      "end": 267,
       "name": "an unproven unit waits again once it is linked after a change",
       "fingerprint": "7a8caec7f96d20a4"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 217,
-      "end": 230,
+      "start": 270,
+      "end": 283,
       "name": "linked where its code went, a unit waits again",
       "fingerprint": "1ddf780d64d8f18c"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 249,
-      "end": 262,
+      "start": 302,
+      "end": 315,
       "name": "judged otherwise, the unproven claims are dropped",
       "fingerprint": "8452e8852e82738c"
     }
