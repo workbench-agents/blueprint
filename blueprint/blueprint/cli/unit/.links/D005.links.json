@@ -77,6 +77,24 @@
       "fingerprint": "af34-2d0115b5cabbeeb7"
     },
     {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 6,
+      "name": "test_every_text_over_its_limit_is_told_with_the_limit_and_its_length: no other field has the tolerance",
+      "fingerprint": "6ef5-1eaf18670317ee24"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 3,
+      "name": "test_what_shows_that_a_difference_was_meant_is_refused_right_over_its_limit: no other field has the tolerance",
+      "fingerprint": "074e-1e07f4119eebd8dc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 4,
+      "name": "test_a_statement_further_over_its_limit_is_refused: a unit's title, statement and why may be up to 10% over their limit",
+      "fingerprint": "2474-d56fdf5dc5bfcd13"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 5,
       "name": "test_a_text_a_little_over_its_limit_is_accepted: a unit's title, statement and why may be up to 10% over their limit",
@@ -93,6 +111,12 @@
       "lines": 12,
       "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: the agent is only ever told the stated limit",
       "fingerprint": "d7ea-20fc979487279bed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 7,
+      "name": "test_a_note_has_at_most_500_characters_in_one_line: no other field has the tolerance",
+      "fingerprint": "525f-692b10f0f87b2801"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",

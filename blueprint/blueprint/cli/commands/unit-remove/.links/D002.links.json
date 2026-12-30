@@ -30,6 +30,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 4,
+      "name": "test_a_missing_unit_named_before_one_that_is_there_is_not_found: A unit the record does not have is not_found, and nothing is removed",
+      "fingerprint": "13f6-feefc7d296282a45"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 6,
       "name": "test_one_missing_unit_removes_none: A unit the record does not have is not_found, and nothing is removed",
       "fingerprint": "9a4e-7d04236207021d89"
@@ -37,7 +43,7 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 17,
-      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: It takes the record's short name, and each unit with --unit, the flag repeated; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: A number given twice counts once; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: A repeat removes nothing",
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: It takes the record's short name, and each unit with --unit, the flag repeated; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: A repeat removes nothing; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: A number given twice counts once",
       "fingerprint": "2616-f54511bfccbb588e"
     },
     {
@@ -50,11 +56,5 @@
   "references": {
     "commands:D015": "dffb84a04c3fce64",
     "commands:D016": "859ca89d6a872bf2"
-  },
-  "unproven": [
-    {
-      "claim": "A unit the record does not have is not_found, wherever it is among the numbers given",
-      "note": "P3 gives the missing unit last and P1 gives it alone. When only the last number is checked, both stay green, and `--unit D009 --unit R001` answers `environment` from the failed delete. No test of the suite gives the missing unit before one that is there. P3 run in both orders would catch it."
-    }
-  ]
+  }
 }

@@ -48,6 +48,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 15,
+      "name": "test_any_unit_can_be_repeated_and_one_placed_elsewhere_is_a_conflict: a create that repeats the unit in every field returns it; test_any_unit_can_be_repeated_and_one_placed_elsewhere_is_a_conflict: a create with a title a unit of that kind has is a conflict that names that unit",
+      "fingerprint": "af34-b35565cbf0237fd1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 9,
       "name": "test_the_same_title_with_another_text_is_a_conflict_that_names_the_unit: a create with a title a unit of that kind has is a conflict that names that unit",
       "fingerprint": "580d-45f941da6daaa55a"
@@ -71,15 +77,5 @@
       "fingerprint": "c4bf-0cae3f380742e419"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "The title of each of several units of the kind counts, not only that of the first",
-      "note": "In P2, P3 and P6, and in every test not linked, the unit that has the title is the first of the record. With only the first unit looked at in writing.py:58-62 all stay green."
-    },
-    {
-      "claim": "That holds for any unit of the record, and only when every field is equal",
-      "note": "No test repeats a unit that is not the first of its record: with `return None` one step further in, inside the loop (create.py:34), only the first unit is compared and all stay green. Nor does one differ from the unit in topic, section or of alone: with one of these added to exclude in create.py:32 (both sides), such a create returns the old unit."
-    }
-  ]
+  "references": {}
 }
