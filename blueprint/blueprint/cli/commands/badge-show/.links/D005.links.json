@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "start": 52,
-      "end": 57,
+      "lines": 6,
       "name": "show: a damaged file or a table that cannot be used is refused as the two commands do, with no badge",
-      "fingerprint": "b02902986d7a66a3"
+      "fingerprint": "6aca-b02902986d7a66a3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 92,
-      "end": 95,
+      "lines": 4,
       "name": "test_a_coverage_table_that_cannot_be_used_is_refused: a damaged file or a table that cannot be used is refused as the two commands do, with no badge",
-      "fingerprint": "e392ec2090501dba"
+      "fingerprint": "864e-e392ec2090501dba"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 136,
-      "end": 138,
+      "lines": 3,
       "name": "test_a_damaged_links_file_stops_it: a damaged file or a table that cannot be used is refused as the two commands do, with no badge",
-      "fingerprint": "e506a2b6334908be"
+      "fingerprint": "b65d-e506a2b6334908be"
     }
   ],
   "references": {}

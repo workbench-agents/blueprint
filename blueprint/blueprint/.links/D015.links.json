@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/records.md",
-      "start": 49,
-      "end": 49,
+      "lines": 1,
       "name": "records skill: a replaced unit is deleted from the record",
-      "fingerprint": "d60518118e987823"
+      "fingerprint": "d605-d60518118e987823"
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 63,
-      "end": 69,
-      "name": "refuses what git does not hold: how a decision changed is read from git",
-      "fingerprint": "9867367f1a48d33a"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 70,
-      "end": 70,
+      "lines": 1,
       "name": "deletes the files: a replaced unit is deleted from the record",
-      "fingerprint": "213e00812fc45e3c"
+      "fingerprint": "213e-213e00812fc45e3c"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/removal.py",
+      "lines": 7,
+      "name": "refuses what git does not hold: how a decision changed is read from git",
+      "fingerprint": "d299-9867367f1a48d33a"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 600,
-      "end": 616,
+      "lines": 17,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: a replaced unit is deleted from the record",
-      "fingerprint": "f54511bfccbb588e"
+      "fingerprint": "2616-f54511bfccbb588e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 666,
-      "end": 678,
+      "lines": 13,
       "name": "test_remove_refuses_units_git_does_not_hold: how a decision changed is read from git",
-      "fingerprint": "a80318c4d658f02b"
+      "fingerprint": "ecc5-a80318c4d658f02b"
     }
   ],
   "references": {}

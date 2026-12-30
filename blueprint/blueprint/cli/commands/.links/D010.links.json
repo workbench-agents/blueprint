@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 167,
-      "end": 168,
+      "lines": 2,
       "name": "show: the state into record: A record's computed state sits inside record",
-      "fingerprint": "d684b35126d5cebc"
+      "fingerprint": "4044-d684b35126d5cebc"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
-      "start": 38,
-      "end": 45,
+      "lines": 8,
       "name": "ENVELOPE_KEYS, check_fields: No command has a reply field named status, ok, error, message, hint or next",
-      "fingerprint": "304ab73f50a0f565"
+      "fingerprint": "9210-304ab73f50a0f565"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
-      "start": 48,
-      "end": 54,
+      "lines": 7,
       "name": "Ok checks its fields: No command has a reply field named status, ok, error, message, hint or next",
-      "fingerprint": "b2c750f7782710bd"
+      "fingerprint": "f69a-b2c750f7782710bd"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 26,
-      "end": 42,
+      "lines": 17,
       "name": "test_a_created_record_is_returned_by_show: A record's computed state sits inside record",
-      "fingerprint": "b72aa4cb8f49e452"
+      "fingerprint": "d1a2-b72aa4cb8f49e452"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
-      "start": 54,
-      "end": 62,
+      "lines": 9,
       "name": "test_a_command_cannot_overwrite_the_envelope: No command has a reply field named status, ok, error, message, hint or next",
-      "fingerprint": "8b0f8462648ab886"
+      "fingerprint": "b485-8b0f8462648ab886"
     }
   ],
   "references": {}

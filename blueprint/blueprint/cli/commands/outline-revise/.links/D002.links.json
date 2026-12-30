@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/model.py",
-      "start": 42,
-      "end": 42,
+      "lines": 1,
       "name": "NotApplicable.reason",
-      "fingerprint": "79c7ffb17f745b44"
+      "fingerprint": "79c7-79c7ffb17f745b44"
     },
     {
       "file": "plugin/cli/blueprint/outline/places.py",
-      "start": 67,
-      "end": 88,
+      "lines": 22,
       "name": "problems",
-      "fingerprint": "d680a02343fea208"
+      "fingerprint": "f411-d680a02343fea208"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_places.py",
-      "start": 10,
-      "end": 40,
-      "name": "test_what_the_types_do_not_require_is_refused_and_nothing_is_written",
-      "fingerprint": "ef218b296918470a"
+      "lines": 6,
+      "name": "test_a_declared_section_under_a_topic_marked_not_applicable_is_refused",
+      "fingerprint": "aa11-2a10ea50b5034b6c"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_places.py",
-      "start": 71,
-      "end": 76,
-      "name": "test_a_declared_section_under_a_topic_marked_not_applicable_is_refused",
-      "fingerprint": "2a10ea50b5034b6c"
+      "lines": 31,
+      "name": "test_what_the_types_do_not_require_is_refused_and_nothing_is_written",
+      "fingerprint": "af34-ef218b296918470a"
     }
   ],
   "references": {}

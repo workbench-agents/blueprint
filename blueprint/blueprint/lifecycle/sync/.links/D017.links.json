@@ -4,10 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 25,
-      "end": 25,
+      "lines": 1,
       "name": "text that ships is code: whole lines, no hunt for proofs",
-      "fingerprint": "2f462d9fb7c46b08"
+      "fingerprint": "2f46-2f462d9fb7c46b08"
     }
   ],
   "proofs": [],

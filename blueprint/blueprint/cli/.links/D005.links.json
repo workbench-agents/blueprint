@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": ".github/workflows/records.yml",
-      "start": 30,
-      "end": 30,
+      "lines": 1,
       "name": "records: blueprint record validate: A check decided to be needed is a command of the CLI",
-      "fingerprint": "0b1c7e09e072ed1a"
+      "fingerprint": "0b1c-0b1c7e09e072ed1a"
     },
     {
       "file": ".github/workflows/stale-units.yml",
-      "start": 31,
-      "end": 31,
+      "lines": 1,
       "name": "stale units: blueprint links check: A check decided to be needed is a command of the CLI",
-      "fingerprint": "21be7da3d0e06645"
+      "fingerprint": "21be-21be7da3d0e06645"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "start": 34,
-      "end": 35,
+      "lines": 2,
       "name": "the hook runs blueprint links check: A check decided to be needed is a command of the CLI",
-      "fingerprint": "e6af4861cb634710"
+      "fingerprint": "7461-e6af4861cb634710"
     }
   ],
   "proofs": [
     {
       "file": "tests/github/workflows/test_records.py",
-      "start": 35,
-      "end": 48,
+      "lines": 14,
       "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: A check decided to be needed is a command of the CLI",
-      "fingerprint": "fcecf97e0dd6de7f"
+      "fingerprint": "02ee-fcecf97e0dd6de7f"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
-      "start": 167,
-      "end": 195,
+      "lines": 29,
       "name": "test_it_reads_the_reply_of_the_real_command: A check decided to be needed is a command of the CLI",
-      "fingerprint": "3a88d2b399279bfc"
+      "fingerprint": "d9fc-3a88d2b399279bfc"
     }
   ],
   "references": {}

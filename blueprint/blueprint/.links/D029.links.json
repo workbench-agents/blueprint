@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/size.py",
-      "start": 3,
-      "end": 4,
+      "lines": 2,
       "name": "SIGNAL: it is a signal, not a refusal",
-      "fingerprint": "0aa393a9283183e0"
+      "fingerprint": "fc7c-0aa393a9283183e0"
     },
     {
       "file": "plugin/cli/blueprint/record/size.py",
-      "start": 3,
-      "end": 19,
+      "lines": 17,
       "name": "size_fields: more than about 20 top-level units, those without of, signals a noun too broad",
-      "fingerprint": "f9d400af8e9019e6"
+      "fingerprint": "fc7c-f9d400af8e9019e6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_size.py",
-      "start": 20,
-      "end": 24,
+      "lines": 5,
       "name": "test_a_record_at_the_signal_is_not_over_it_and_gets_no_hint: more than about 20 top-level units, those without of, signals a noun too broad",
-      "fingerprint": "960b40b6af219014"
+      "fingerprint": "d11f-960b40b6af219014"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_size.py",
-      "start": 27,
-      "end": 35,
+      "lines": 9,
       "name": "test_a_record_over_the_signal_says_so_with_a_hint_that_names_the_rule: more than about 20 top-level units, those without of, signals a noun too broad",
-      "fingerprint": "61b162d034effa03"
+      "fingerprint": "69ef-61b162d034effa03"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_size.py",
-      "start": 38,
-      "end": 46,
+      "lines": 9,
       "name": "test_a_record_over_the_signal_still_validates_and_still_takes_a_unit: it is a signal, not a refusal",
-      "fingerprint": "e5027dcf2d2b68e9"
+      "fingerprint": "f930-e5027dcf2d2b68e9"
     }
   ],
   "references": {}

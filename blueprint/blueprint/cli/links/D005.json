@@ -1,7 +1,7 @@
 {
   "id": "D005",
   "title": "Proofs are anchored too",
-  "statement": "A proof is anchored in the same way as the code: by its file and its range.",
+  "statement": "A proof is anchored in the same way as the code: by its file, how many lines it has and their fingerprint ([[D003]]).",
   "why": "Weakening a test then makes its unit stale, exactly as changing the code does.",
   "of": "D002"
 }

@@ -4,68 +4,59 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 36,
-      "end": 60,
+      "lines": 30,
       "name": "since",
-      "fingerprint": "00b28e6ede583299"
+      "fingerprint": "b748-e86c7d0dc2f5368a"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
-      "start": 88,
-      "end": 91,
+      "lines": 4,
       "name": "dirty",
-      "fingerprint": "457ca37a58886454"
+      "fingerprint": "166e-457ca37a58886454"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 102,
-      "end": 108,
+      "lines": 7,
       "name": "changed",
-      "fingerprint": "17cb876e673ffebf"
+      "fingerprint": "d3b5-17cb876e673ffebf"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 710,
-      "end": 717,
-      "name": "test_a_stale_unit_names_its_baseline_and_none_of_its_files_when_the_change_is_committed",
-      "fingerprint": "92a61fb3a71df05c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 720,
-      "end": 723,
-      "name": "test_a_stale_unit_names_its_files_with_a_change_not_committed_yet",
-      "fingerprint": "a5a39683667d61a0"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 726,
-      "end": 729,
-      "name": "Its own unit file, and a renamed file under its new name",
-      "fingerprint": "2ca33e989229bb29"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 732,
-      "end": 735,
+      "lines": 4,
       "name": "Files the index has otherwise than HEAD",
-      "fingerprint": "d5e931c319172d8c"
+      "fingerprint": "c896-d5e931c319172d8c"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 746,
-      "end": 752,
+      "lines": 4,
+      "name": "Its own unit file, and a renamed file under its new name",
+      "fingerprint": "9a8f-2ca33e989229bb29"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 7,
       "name": "a links file not committed names the commit that last wrote it",
-      "fingerprint": "66565aa221e17e18"
+      "fingerprint": "a67f-66565aa221e17e18"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 755,
-      "end": 760,
+      "lines": 6,
       "name": "test_a_cited_unit_revised_but_not_committed_is_named_by_its_file",
-      "fingerprint": "d8636db6c5dde7e8"
+      "fingerprint": "2dbf-d8636db6c5dde7e8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "test_a_stale_unit_names_its_baseline_and_none_of_its_files_when_the_change_is_committed",
+      "fingerprint": "afee-92a61fb3a71df05c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "test_a_stale_unit_names_its_files_with_a_change_not_committed_yet",
+      "fingerprint": "433a-a5a39683667d61a0"
     }
   ],
   "references": {

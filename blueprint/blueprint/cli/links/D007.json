@@ -1,7 +1,7 @@
 {
   "id": "D007",
   "title": "The states of an anchor",
-  "statement": "An anchor is intact where it was, shifted elsewhere in its file, moved when its lines stand in another file or in its file under a new name, changed when its file is there and its lines are nowhere, or lost when its file is gone and they are nowhere.",
+  "statement": "An anchor is intact when its lines are in its file, moved when they stand in another file or in its file under a new name, changed when its file is there and its lines are nowhere, or lost when its file is gone and they are nowhere.",
   "why": "The states tell an edit that left the code alone from one that changed it, and from one after which its file cannot be found.",
   "of": "D003"
 }

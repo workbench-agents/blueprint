@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 220,
-      "end": 225,
+      "lines": 6,
       "name": "validate: one list",
-      "fingerprint": "ed98bb8f1e36aeb9"
+      "fingerprint": "8692-ed98bb8f1e36aeb9"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 266,
-      "end": 280,
+      "lines": 15,
       "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order",
-      "fingerprint": "2f3673331ea2df7b"
+      "fingerprint": "7fd6-2f3673331ea2df7b"
     }
   ],
   "references": {}

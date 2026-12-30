@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/removal.py",
-      "start": 41,
-      "end": 44,
+      "lines": 4,
       "name": "referred_to: the hint",
-      "fingerprint": "8d8377c328ad71fe"
+      "fingerprint": "8fd8-8d8377c328ad71fe"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 410,
-      "end": 415,
-      "name": "test_the_lesson_of_a_replaced_record_goes_in_a_rejected_approach_of_its_replacement",
-      "fingerprint": "50e29b844bc9d349"
+      "lines": 7,
+      "name": "test_a_record_has_no_field_for_a_record_it_came_from",
+      "fingerprint": "68aa-616deeeec3b7a3be"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 418,
-      "end": 424,
-      "name": "test_a_record_has_no_field_for_a_record_it_came_from",
-      "fingerprint": "616deeeec3b7a3be"
+      "lines": 6,
+      "name": "test_the_lesson_of_a_replaced_record_goes_in_a_rejected_approach_of_its_replacement",
+      "fingerprint": "10d1-50e29b844bc9d349"
     }
   ],
   "references": {

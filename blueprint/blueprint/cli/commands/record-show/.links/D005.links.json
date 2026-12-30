@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "start": 14,
-      "end": 36,
-      "name": "unit_lines, tree",
-      "fingerprint": "36c2c57120cd2cda"
+      "lines": 3,
+      "name": "joined",
+      "fingerprint": "2a40-2660b215b954ea10"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "start": 73,
-      "end": 75,
-      "name": "joined",
-      "fingerprint": "2660b215b954ea10"
+      "lines": 23,
+      "name": "unit_lines, tree",
+      "fingerprint": "b16a-36c2c57120cd2cda"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 21,
-      "end": 27,
+      "lines": 7,
       "name": "test_the_heading_is_the_short_name_the_name_and_the_computed_state",
-      "fingerprint": "7ee2859e109a4fb7"
+      "fingerprint": "c199-7ee2859e109a4fb7"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 30,
-      "end": 77,
+      "lines": 48,
       "name": "test_units_are_a_tree_ordered_by_kind_then_number",
-      "fingerprint": "0006b40047fcc08f"
+      "fingerprint": "653f-0006b40047fcc08f"
     }
   ],
   "references": {}

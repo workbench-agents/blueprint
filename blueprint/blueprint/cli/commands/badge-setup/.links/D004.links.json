@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "start": 22,
-      "end": 22,
+      "lines": 1,
       "name": "MARK: a file with the mark is put as this release writes it; one that is so already is not written",
-      "fingerprint": "55f7530861629c52"
+      "fingerprint": "55f7-55f7530861629c52"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "start": 92,
-      "end": 114,
+      "lines": 23,
       "name": "setup: a file with the mark is put as this release writes it; one that is so already is not written; setup: a file without the mark is kept, and own is true",
-      "fingerprint": "b5f6d8df80df5dea"
+      "fingerprint": "d5c3-b5f6d8df80df5dea"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 185,
-      "end": 192,
+      "lines": 8,
       "name": "test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back: a file with the mark is put as this release writes it; one that is so already is not written",
-      "fingerprint": "e7e4a91ff314831c"
+      "fingerprint": "e15c-e7e4a91ff314831c"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "start": 195,
-      "end": 201,
+      "lines": 7,
       "name": "test_a_workflow_without_the_mark_is_the_repositorys_own_and_kept: a file without the mark is kept, and own is true",
-      "fingerprint": "b78b0ea07703b9ce"
+      "fingerprint": "fb5b-b78b0ea07703b9ce"
     }
   ],
   "references": {}

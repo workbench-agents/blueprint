@@ -11,6 +11,7 @@ from tests.plugin.cli.blueprint.support import (
     SYSTEM,
     UNIT,
     add_unit,
+    code_fingerprint,
     commit_all,
     edit_record,
     links_file,
@@ -261,14 +262,19 @@ def test_what_a_damaged_unit_of_another_record_cites_still_counts(two_records, r
     assert cli("record", "show", "auth", "--citations")[1]["citations"]["D001"]["cited_by"] == ["billing:D001"]
 
 
+LOGIN = "def login(user):\n    return check(user)\n"
+CHECK = "def check(user):\n    return True\n"
+TEST = "def test_login():\n    assert login('ann')\n"
 LINKED = {
     "state": "implemented",
     "wording": "c" * 16,
     "anchors": [
-        {"file": "src/login.py", "start": 6, "end": 7, "fingerprint": "0" * 16},
-        {"file": "src/login.py", "start": 1, "end": 2, "name": "login", "fingerprint": "a" * 16},
+        {"file": "src/login.py", "lines": 2, "fingerprint": code_fingerprint(CHECK)},
+        {"file": "src/login.py", "lines": 2, "name": "login", "fingerprint": code_fingerprint(LOGIN)},
     ],
-    "proofs": [{"file": "tests/test_login.py", "start": 1, "end": 2, "name": "test_login", "fingerprint": "b" * 16}],
+    "proofs": [
+        {"file": "tests/test_login.py", "lines": 2, "name": "test_login", "fingerprint": code_fingerprint(TEST)}
+    ],
     "references": {"auth:D002": "d" * 16},
 }
 SHOWN = {
@@ -279,6 +285,16 @@ SHOWN = {
     ],
     "proofs": [{"file": "tests/test_login.py", "start": 1, "end": 2, "name": "test_login"}],
 }
+
+
+def write_code(repo: Path) -> None:
+    # What LINKED names, at the lines SHOWN says.
+    (repo / "src").mkdir()
+    (repo / "src" / "login.py").write_text(f"{LOGIN}\n\n\n{CHECK}")
+    (repo / "tests").mkdir()
+    (repo / "tests" / "test_login.py").write_text(TEST)
+
+
 PLANNED_SHOWN = {"state": "planned", "anchors": [], "proofs": []}
 
 
@@ -291,6 +307,7 @@ def linked(repo, cli) -> Path:
     add_unit(repo, "R001")
     write_links(repo, "D001", json.dumps(LINKED))
     edit_record(repo, next_number={"D": 3, "C": 1, "R": 2})
+    write_code(repo)
     return repo
 
 
@@ -313,18 +330,32 @@ def test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for(linke
 
 
 def test_the_places_show_with_links_returns_are_taken_by_unit_link_as_they_are(linked, cli):
-    (linked / "src").mkdir()
-    (linked / "src" / "login.py").write_text(
-        "def login(user):\n    return check(user)\n\n\n\ndef check(user):\n    return True\n"
-    )
-    (linked / "tests").mkdir()
-    (linked / "tests" / "test_login.py").write_text("def test_login():\n    assert login('ann')\n")
     commit_all(linked)
     shown = cli("record", "show", "auth", "--unit", "D001", "--links")[1]["links"]["D001"]
 
     code, reply = cli("unit", "link", "auth", "--unit", "D001", stdin={k: shown[k] for k in ("anchors", "proofs")})
     assert code == 0, reply
     assert cli("record", "show", "auth", "--unit", "D001", "--links")[1]["links"]["D001"] == shown
+
+
+def test_the_places_show_with_links_returns_are_at_the_lines_their_code_is_at_now(linked, cli):
+    (linked / "src" / "login.py").write_text(f"import os\n{CHECK}{LOGIN}")
+    anchors = cli("record", "show", "auth", "--unit", "D001", "--links")[1]["links"]["D001"]["anchors"]
+    assert anchors == [
+        {"file": "src/login.py", "start": 2, "end": 3},
+        {"file": "src/login.py", "start": 4, "end": 5, "name": "login"},
+    ]
+
+
+def test_a_place_whose_file_does_not_hold_its_lines_is_shown_with_none(linked, cli):
+    (linked / "src" / "login.py").write_text(CHECK)
+    (linked / "tests" / "test_login.py").unlink()
+    shown = cli("record", "show", "auth", "--unit", "D001", "--links")[1]["links"]["D001"]
+    assert shown["anchors"] == [
+        {"file": "src/login.py", "start": None, "end": None, "name": "login"},
+        {"file": "src/login.py", "start": 1, "end": 2},
+    ]
+    assert shown["proofs"] == [{"file": "tests/test_login.py", "start": None, "end": None, "name": "test_login"}]
 
 
 def test_a_unit_with_no_links_file_is_shown_as_planned(linked, cli):
@@ -358,6 +389,7 @@ def test_a_system_shows_the_links_of_the_units_that_have_them(two_records, repo,
     folder = repo / "blueprint" / "blueprint" / ".links"
     folder.mkdir()
     (folder / "D001.links.json").write_text(json.dumps(LINKED))
+    write_code(repo)
     assert cli("record", "show", "blueprint", "--links")[1]["links"] == {"D001": SHOWN}
     (folder / "D002.links.json").write_text("{}")
     refused_as_damaged(cli("record", "show", "blueprint", "--links"), "blueprint/blueprint/.links/D002.links.json")

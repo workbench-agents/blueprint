@@ -4,110 +4,95 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/report.py",
-      "start": 58,
-      "end": 71,
+      "lines": 14,
       "name": "links check, sync judge and verify: every record",
-      "fingerprint": "c792952f16b1b767"
+      "fingerprint": "2e8c-c792952f16b1b767"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 131,
-      "end": 138,
-      "name": "record show: its links files too",
-      "fingerprint": "72e5cf85faacf41a"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 154,
-      "end": 157,
+      "lines": 4,
       "name": "record show --unit; record show",
-      "fingerprint": "c696b6ea5449dbe1"
+      "fingerprint": "1569-c696b6ea5449dbe1"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 8,
+      "name": "record show: its links files too",
+      "fingerprint": "c419-72e5cf85faacf41a"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 72,
-      "end": 80,
+      "lines": 9,
       "name": "of may name a damaged unit",
-      "fingerprint": "51189608f7a3c542"
+      "fingerprint": "80c4-51189608f7a3c542"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 153,
-      "end": 154,
+      "lines": 2,
       "name": "unit create",
-      "fingerprint": "f3fe7b2aafe929be"
+      "fingerprint": "83a6-f3fe7b2aafe929be"
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 41,
-      "end": 43,
+      "lines": 3,
       "name": "unit remove",
-      "fingerprint": "cbdbaa9099a11ccf"
+      "fingerprint": "cbfb-cbdbaa9099a11ccf"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 203,
-      "end": 207,
+      "lines": 5,
       "name": "links check",
-      "fingerprint": "2977d01fd37c9ac9"
+      "fingerprint": "9bb7-2977d01fd37c9ac9"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 134,
-      "end": 148,
+      "lines": 15,
       "name": "record show",
-      "fingerprint": "17812740c31585fc"
+      "fingerprint": "69ef-17812740c31585fc"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 337,
-      "end": 348,
+      "lines": 12,
       "name": "record show: its links files too",
-      "fingerprint": "cab2fcdf5f4c4027"
+      "fingerprint": "52ae-cab2fcdf5f4c4027"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 185,
-      "end": 194,
+      "lines": 10,
       "name": "sync judge",
-      "fingerprint": "29d025179fc9acbb"
+      "fingerprint": "29e0-29d025179fc9acbb"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 269,
-      "end": 280,
-      "name": "unit create",
-      "fingerprint": "174578bd7e6c7e3b"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 315,
-      "end": 320,
+      "lines": 6,
       "name": "of",
-      "fingerprint": "39414879b2add06a"
+      "fingerprint": "2f43-39414879b2add06a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 580,
-      "end": 584,
+      "lines": 12,
+      "name": "unit create",
+      "fingerprint": "2a4e-174578bd7e6c7e3b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 5,
       "name": "unit remove",
-      "fingerprint": "57ff5d2b76253a2a"
+      "fingerprint": "4259-57ff5d2b76253a2a"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 594,
-      "end": 597,
-      "name": "verify show",
-      "fingerprint": "5e573a351d0002aa"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 600,
-      "end": 604,
+      "lines": 5,
       "name": "verify judge",
-      "fingerprint": "388f62b0cab064b2"
+      "fingerprint": "fe9f-388f62b0cab064b2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 4,
+      "name": "verify show",
+      "fingerprint": "9b27-5e573a351d0002aa"
     }
   ],
   "references": {}

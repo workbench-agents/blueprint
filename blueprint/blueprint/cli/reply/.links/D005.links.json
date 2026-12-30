@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
-      "start": 14,
-      "end": 21,
+      "lines": 8,
       "name": "ErrorCode",
-      "fingerprint": "84dab219d01607e3"
+      "fingerprint": "24a2-84dab219d01607e3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
-      "start": 69,
-      "end": 78,
+      "lines": 10,
       "name": "test_the_error_codes_are_the_fixed_list",
-      "fingerprint": "a679e576df0da192"
+      "fingerprint": "faab-a679e576df0da192"
     }
   ],
   "references": {}

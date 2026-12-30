@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "start": 129,
-      "end": 137,
-      "name": "under_folder",
-      "fingerprint": "2312c922d6e52ad6"
+      "lines": 13,
+      "name": "create: under the lock",
+      "fingerprint": "554c-fb7fad2971fbfc63"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "start": 147,
-      "end": 159,
-      "name": "create: under the lock",
-      "fingerprint": "fb7fad2971fbfc63"
+      "lines": 9,
+      "name": "under_folder",
+      "fingerprint": "99d1-2312c922d6e52ad6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "start": 80,
-      "end": 87,
+      "lines": 8,
       "name": "test_under_has_to_name_a_system",
-      "fingerprint": "7adcf7a3fd155793"
+      "fingerprint": "8475-7adcf7a3fd155793"
     }
   ],
   "references": {}

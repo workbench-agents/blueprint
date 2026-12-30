@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/store.py",
-      "start": 23,
-      "end": 34,
+      "lines": 12,
       "name": "read_outline: no file",
-      "fingerprint": "fa5c1efb3c4fde2a"
+      "fingerprint": "1aea-fa5c1efb3c4fde2a"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 33,
-      "end": 45,
+      "lines": 13,
       "name": "file_errors_refused",
-      "fingerprint": "14e98ee98782bd65"
+      "fingerprint": "561f-14e98ee98782bd65"
     },
     {
       "file": "plugin/cli/blueprint/shared/stored.py",
-      "start": 38,
-      "end": 44,
+      "lines": 7,
       "name": "read",
-      "fingerprint": "1f9f4b6131549c5f"
+      "fingerprint": "14e3-1f9f4b6131549c5f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 133,
-      "end": 139,
+      "lines": 7,
       "name": "test_a_folder_where_the_outline_file_should_be_is_named_in_the_refusal",
-      "fingerprint": "0c55afce1a8693dc"
+      "fingerprint": "bc5c-0c55afce1a8693dc"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 142,
-      "end": 153,
+      "lines": 12,
       "name": "test_an_outline_file_that_is_a_link_to_nothing_reads_as_no_outline_and_is_replaced_by_a_file",
-      "fingerprint": "f3bd29774ceb4d80"
+      "fingerprint": "a27f-f3bd29774ceb4d80"
     }
   ],
   "references": {}

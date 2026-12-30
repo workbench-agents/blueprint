@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 30,
-      "end": 32,
-      "name": "the limits",
-      "fingerprint": "385f4c30492ba11f"
+      "lines": 4,
+      "name": "Title, Statement, Why",
+      "fingerprint": "6cfc-879072af7b32c7fb"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 64,
-      "end": 67,
-      "name": "Title, Statement, Why",
-      "fingerprint": "879072af7b32c7fb"
+      "lines": 3,
+      "name": "the limits",
+      "fingerprint": "7e5a-385f4c30492ba11f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
-      "start": 35,
-      "end": 44,
+      "lines": 10,
       "name": "test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else",
-      "fingerprint": "c2a1ce0d62b6dc4e"
+      "fingerprint": "4f14-c2a1ce0d62b6dc4e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
-      "start": 77,
-      "end": 88,
+      "lines": 12,
       "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds",
-      "fingerprint": "20fc979487279bed"
+      "fingerprint": "d7ea-20fc979487279bed"
     }
   ],
   "references": {}

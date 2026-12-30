@@ -4,10 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 17,
-      "end": 17,
+      "lines": 1,
       "name": "Down to each item and each joined case",
-      "fingerprint": "4463fbb160d7c05f"
+      "fingerprint": "4463-4463fbb160d7c05f"
     }
   ],
   "proofs": [],

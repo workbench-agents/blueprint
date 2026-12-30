@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/records.md",
-      "start": 3,
-      "end": 3,
+      "lines": 1,
       "name": "records skill: a unit is a decision, a constraint or a rejected approach",
-      "fingerprint": "5c39fa057ac5f863"
+      "fingerprint": "5c39-5c39fa057ac5f863"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 12,
-      "end": 15,
+      "lines": 4,
       "name": "Kind: a unit is a decision, a constraint or a rejected approach",
-      "fingerprint": "9b033122716ee37f"
+      "fingerprint": "61ee-9b033122716ee37f"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 18,
-      "end": 20,
+      "lines": 3,
       "name": "NUMBER_PATTERN: each unit is numbered",
-      "fingerprint": "50fde06770c479c3"
+      "fingerprint": "aee2-50fde06770c479c3"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 75,
-      "end": 75,
+      "lines": 1,
       "name": "why: each unit carries its justification",
-      "fingerprint": "906efca616335491"
+      "fingerprint": "906e-906efca616335491"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
-      "start": 9,
-      "end": 11,
+      "lines": 3,
       "name": "test_a_unit_number_is_a_kind_and_a_padded_number: each unit is numbered",
-      "fingerprint": "b43d956c13ca21b0"
+      "fingerprint": "c71c-b43d956c13ca21b0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
-      "start": 14,
-      "end": 16,
+      "lines": 3,
       "name": "test_any_other_spelling_is_not_a_unit_number: each unit is numbered",
-      "fingerprint": "ed3d45db73a37401"
+      "fingerprint": "4351-ed3d45db73a37401"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
-      "start": 77,
-      "end": 88,
+      "lines": 12,
       "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: a unit is a decision, a constraint or a rejected approach; test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: each unit carries its justification",
-      "fingerprint": "20fc979487279bed"
+      "fingerprint": "d7ea-20fc979487279bed"
     }
   ],
   "references": {}

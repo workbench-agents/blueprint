@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 109,
-      "end": 124,
+      "lines": 16,
       "name": "UnitFile",
-      "fingerprint": "e767efb7af155012"
+      "fingerprint": "bb81-e767efb7af155012"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
-      "start": 121,
-      "end": 122,
+      "lines": 2,
       "name": "write_unit",
-      "fingerprint": "7159014184d8b851"
+      "fingerprint": "9071-7159014184d8b851"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
-      "start": 16,
-      "end": 22,
+      "lines": 7,
       "name": "test_a_unit_file_holds_its_id_and_its_written_fields",
-      "fingerprint": "0172a6666f3b1764"
+      "fingerprint": "de81-0172a6666f3b1764"
     }
   ],
   "references": {}

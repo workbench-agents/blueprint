@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 88,
-      "end": 113,
+      "lines": 26,
       "name": "NewUnit.topic, NewUnit.section",
-      "fingerprint": "9ec81904efc1647b"
+      "fingerprint": "69ad-9ec81904efc1647b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
-      "start": 91,
-      "end": 94,
+      "lines": 4,
       "name": "test_a_section_without_its_topic_is_refused",
-      "fingerprint": "17aa3317571a8891"
+      "fingerprint": "3528-17aa3317571a8891"
     }
   ],
   "references": {}

@@ -1,8 +1,10 @@
 import hashlib
 import io
+from dataclasses import dataclass
+from functools import cache, cached_property, partial
 from pathlib import Path
 
-from blueprint.links.model import LINKS_FOLDER, NewPlace, Place
+from blueprint.links.model import LINKS_FOLDER, MARK_LENGTH, LinksFile, NewPlace, Place
 from blueprint.shared import repo
 from blueprint.unit.model import FINGERPRINT_LENGTH
 
@@ -21,10 +23,66 @@ def lines_of(data: bytes) -> list[bytes]:
     return io.BytesIO(data.replace(b"\r\n", b"\n")).readlines()
 
 
+def mark(line: bytes) -> str:
+    return hashlib.sha256(line).hexdigest()[:MARK_LENGTH]
+
+
 def fingerprint(lines: list[bytes]) -> str:
-    # SHA-256 over the lines as lines_of gives them, cut to its first 16 hex characters (links:D017): a final
-    # newline added or dropped counts.
-    return hashlib.sha256(b"".join(lines)).hexdigest()[:FINGERPRINT_LENGTH]
+    # A mark of the first line, then SHA-256 over all the lines as lines_of gives them, cut to its first 16 hex
+    # characters (links:D017): a final newline added or dropped counts.
+    return f"{mark(lines[0])}-{hashlib.sha256(b''.join(lines)).hexdigest()[:FINGERPRINT_LENGTH]}"
+
+
+@dataclass(frozen=True)
+class Content:
+    # A file's lines, and where the ones with each mark are, so a search tries only those a place can start at. Every
+    # run of lines of a file would otherwise be hashed for each length of its places.
+    lines: list[bytes]
+
+    @cached_property
+    def marked(self) -> dict[str, list[int]]:
+        found: dict[str, list[int]] = {}
+        for number, line in enumerate(self.lines, 1):
+            found.setdefault(mark(line), []).append(number)
+        return found
+
+    def cut(self, start: int, end: int) -> list[bytes]:
+        return self.lines[start - 1 : end]
+
+    def starts(self, fingerprinted: str, size: int) -> list[int]:
+        # The first line of each run of size lines that has the fingerprint.
+        return [
+            start
+            for start in self.marked.get(fingerprinted[:MARK_LENGTH], [])
+            if start + size - 1 <= len(self.lines) and fingerprint(self.cut(start, start + size - 1)) == fingerprinted
+        ]
+
+
+def content_of(root: Path, file: str) -> Content | None:
+    path = root / file
+    return Content(lines_of(path.read_bytes())) if path.is_file() and not path.is_symlink() else None
+
+
+@dataclass(frozen=True)
+class Located:
+    # A stored place and where its lines are.
+    place: Place
+    file: str
+    start: int
+
+    @property
+    def end(self) -> int:
+        return self.start + self.place.lines - 1
+
+    @property
+    def at(self) -> dict[str, object]:
+        return {"file": self.file, "start": self.start, "end": self.end}
+
+
+def located(content: Content | None, place: Place, file: str) -> Located | None:
+    # The first when there are several: a copy says the same.
+    starts = [] if content is None else content.starts(place.fingerprint, place.lines)
+    return Located(place, file, starts[0]) if starts else None
 
 
 def problem(root: Path, place: NewPlace, held: set[str]) -> str | None:
@@ -34,22 +92,20 @@ def problem(root: Path, place: NewPlace, held: set[str]) -> str | None:
         return f"{place.file} is in a {LINKS_FOLDER} folder, whose files `unit link` writes"
     if place.file not in held:
         return f"{place.file} is not a file git holds"
-    path = root / place.file
-    if path.is_symlink() or not path.is_file():
+    content = content_of(root, place.file)
+    if content is None:
         return f"{place.file} is not a file in the working tree"
-    lines = lines_of(path.read_bytes())
-    if place.end > len(lines):
-        return f"{place.file} has {len(lines)} lines, so lines {place.start} to {place.end} are not all in it"
-    if not any(line.strip() for line in lines[place.start - 1 : place.end]):
+    if place.end > len(content.lines):
+        return f"{place.file} has {len(content.lines)} lines, so lines {place.start} to {place.end} are not all in it"
+    wanted = content.cut(place.start, place.end)
+    if not any(line.strip() for line in wanted):
         return f"{place.file} lines {place.start} to {place.end} are empty"
-    # Lines found more than once could not be told apart from their copy once they move (links:D006).
-    size = place.end - place.start + 1
-    wanted = lines[place.start - 1 : place.end]
-    for first in range(1, len(lines) - size + 2):
-        if first != place.start and lines[first - 1 : first - 1 + size] == wanted:
+    # Lines found more than once could not be told apart from their copy (links:D006).
+    for first in content.starts(fingerprint(wanted), len(wanted)):
+        if first != place.start:
             return (
-                f"{place.file} lines {place.start} to {place.end} also stand at lines {first} to {first + size - 1}: "
-                "widen the range until it is found once"
+                f"{place.file} lines {place.start} to {place.end} also stand at lines {first} to "
+                f"{first + len(wanted) - 1}: widen the range until it is found once"
             )
     return None
 
@@ -70,5 +126,26 @@ def taken(root: Path, places: list[NewPlace]) -> list[Place]:
     found = []
     for place in places:
         lines = lines_of((root / place.file).read_bytes())[place.start - 1 : place.end]
-        found.append(Place(**place.model_dump(), fingerprint=fingerprint(lines)))
+        found.append(Place(file=place.file, lines=len(lines), name=place.name, fingerprint=fingerprint(lines)))
     return found
+
+
+def shown(root: Path, links: LinksFile) -> dict[str, object]:
+    # What `record show --links` returns: where the unit is carried out, with no fingerprint, wording or reference,
+    # which only the stale check reads (record-show:D014). A place is as `unit link` takes it, but one whose file does
+    # not hold its lines has none: `links check` says what became of it.
+    content = cache(partial(content_of, root))
+
+    def told(places: list[Place]) -> list[dict[str, object]]:
+        found = [(place, located(content(place.file), place, place.file)) for place in places]
+        return [
+            ({"file": place.file, "start": None, "end": None} if at is None else at.at)
+            | ({} if place.name is None else {"name": place.name})
+            for place, at in sorted(found, key=lambda one: (one[0].file, one[1].start if one[1] else 0))
+        ]
+
+    return {
+        "state": links.state.value,
+        "anchors": told(links.anchors),
+        "proofs": told(links.proofs),
+    } | links.found_unproven()

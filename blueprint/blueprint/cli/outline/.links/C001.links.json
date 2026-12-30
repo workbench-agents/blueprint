@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/model.py",
-      "start": 9,
-      "end": 11,
+      "lines": 3,
       "name": "Line, SectionName",
-      "fingerprint": "ac9c544b3f34de5f"
+      "fingerprint": "87ca-ac9c544b3f34de5f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
-      "start": 12,
-      "end": 21,
-      "name": "test_the_schema_holds_the_sections_and_the_marks_with_their_limits",
-      "fingerprint": "e1f121ef100c67c3"
+      "lines": 7,
+      "name": "test_a_text_a_little_over_its_limit_is_accepted_and_trimmed",
+      "fingerprint": "f627-a7c67eb55a4af337"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
-      "start": 60,
-      "end": 66,
-      "name": "test_a_text_a_little_over_its_limit_is_accepted_and_trimmed",
-      "fingerprint": "a7c67eb55a4af337"
+      "lines": 10,
+      "name": "test_the_schema_holds_the_sections_and_the_marks_with_their_limits",
+      "fingerprint": "162e-e1f121ef100c67c3"
     }
   ],
   "references": {}

@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
-      "start": 14,
-      "end": 15,
+      "lines": 2,
       "name": "LINKED_FIELDS",
-      "fingerprint": "49675eca741d67d1"
+      "fingerprint": "06a5-49675eca741d67d1"
     },
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
-      "start": 68,
-      "end": 81,
+      "lines": 14,
       "name": "problems: title and own record",
-      "fingerprint": "837610a89a9069ba"
+      "fingerprint": "b48b-837610a89a9069ba"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 697,
-      "end": 722,
+      "lines": 26,
       "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written",
-      "fingerprint": "0bab8ddcf948cc97"
+      "fingerprint": "af34-0bab8ddcf948cc97"
     }
   ],
   "references": {}

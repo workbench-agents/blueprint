@@ -4,10 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 19,
-      "end": 19,
+      "lines": 1,
       "name": "skill: for every, only or never, verify lists what it covers with a search and reads each; skill: one case that breaks it is enough, though every anchor looks right",
-      "fingerprint": "39eccdd698375553"
+      "fingerprint": "39ec-39eccdd698375553"
     }
   ],
   "proofs": [],

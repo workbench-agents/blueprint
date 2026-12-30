@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 5,
-      "end": 5,
-      "name": "sync applies no revision on its own",
-      "fingerprint": "3a0ddb4dcc2fa391"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 55,
-      "end": 55,
+      "lines": 1,
       "name": "every revise verdict is raised with the user",
-      "fingerprint": "8470f8a10833a4cf"
+      "fingerprint": "8470-8470f8a10833a4cf"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 63,
-      "end": 63,
+      "lines": 1,
       "name": "sync applies no revision on its own",
-      "fingerprint": "080d892107033e4c"
+      "fingerprint": "080d-080d892107033e4c"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "sync applies no revision on its own",
+      "fingerprint": "3a0d-3a0ddb4dcc2fa391"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 60,
-      "end": 63,
+      "lines": 4,
       "name": "action_of: every revise verdict is raised with the user; action_of: only the verdict in step may be applied alone",
-      "fingerprint": "9499eafbd3106b76"
+      "fingerprint": "f09c-9499eafbd3106b76"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 74,
-      "end": 82,
+      "lines": 9,
       "name": "check_approved: only the verdict in step may be applied alone",
-      "fingerprint": "69cb06d2be0c89a0"
+      "fingerprint": "b403-69cb06d2be0c89a0"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 78,
-      "end": 89,
+      "lines": 6,
       "name": "only the verdict in step may be applied alone",
-      "fingerprint": "839f65dd1e45d9e0"
+      "fingerprint": "4b40-05ff20e360b1f48a"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 137,
-      "end": 142,
+      "lines": 12,
       "name": "only the verdict in step may be applied alone",
-      "fingerprint": "05ff20e360b1f48a"
+      "fingerprint": "af34-839f65dd1e45d9e0"
     }
   ],
   "references": {}

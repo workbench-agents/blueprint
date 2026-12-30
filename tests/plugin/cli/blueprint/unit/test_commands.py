@@ -1,4 +1,3 @@
-import hashlib
 import json
 import os
 import subprocess
@@ -19,8 +18,10 @@ from tests.plugin.cli.blueprint.support import (
     RETRIES,
     UNIT,
     add_unit,
+    code_fingerprint,
     commit_all,
     edit_record,
+    fingerprint,
     links_file,
     lock_is_held,
     outline_file,
@@ -798,10 +799,6 @@ TEST = "def test_login():\n    assert login('ann')\n"
 ANCHORED = {"anchors": [{"file": "src/login.py", "start": 1, "end": 2, "name": "login"}]}
 
 
-def fingerprint(text: str) -> str:
-    return hashlib.sha256(text.encode()).hexdigest()[:16]
-
-
 @pytest.fixture
 def code(three, repo) -> Path:
     # The code and the test three's units are linked to, committed with them.
@@ -840,24 +837,21 @@ def test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited
         "anchors": [
             {
                 "file": "src/login.py",
-                "start": 1,
-                "end": 2,
-                "fingerprint": fingerprint("def login(user):\n    return check(user)\n"),
+                "lines": 2,
+                "fingerprint": code_fingerprint("def check(user):\n    return True\n"),
             },
             {
                 "file": "src/login.py",
-                "start": 6,
-                "end": 7,
-                "fingerprint": fingerprint("def check(user):\n    return True\n"),
+                "lines": 2,
+                "fingerprint": code_fingerprint("def login(user):\n    return check(user)\n"),
             },
         ],
         "proofs": [
             {
                 "file": "tests/test_login.py",
-                "start": 1,
-                "end": 2,
+                "lines": 2,
                 "name": "test_login",
-                "fingerprint": fingerprint(TEST),
+                "fingerprint": code_fingerprint(TEST),
             }
         ],
         "references": {"auth:D001": wording(code, "D001"), "billing:D001": wording(code, "D001", "auth/billing")},
@@ -889,7 +883,9 @@ def test_linking_again_replaces_the_anchors_and_proofs_the_unit_had(code, cli):
     cli("unit", "link", "auth", "--unit", "D001", stdin=with_proof)
     moved = {"anchors": [{"file": "src/login.py", "start": 6, "end": 7}]}
     _, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=moved)
-    assert [place["start"] for place in linked(code, "D001")["anchors"]] == [6]
+    assert [place["fingerprint"] for place in linked(code, "D001")["anchors"]] == [
+        code_fingerprint("def check(user):\n    return True\n")
+    ]
     assert linked(code, "D001")["proofs"] == []
     assert reply["written"] is True
 
@@ -898,121 +894,14 @@ def lines(start: int, end: int, file: str = "src/login.py") -> dict:
     return {"file": file, "start": start, "end": end}
 
 
-def test_a_place_whose_code_moved_since_it_was_linked_is_refused_with_its_lines_now(code, cli):
-    proof = lines(1, 2, "tests/test_login.py")
+def test_linking_again_where_the_code_shifted_in_its_file_writes_nothing(code, cli):
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)[0] == 0
     (code / "src" / "login.py").write_text("import os\n" + LOGIN)
-    commit_all(code)
-    before = links_file(code, "D001").read_bytes()
     _, shown = cli("record", "show", "auth", "--unit", "D001", "--links")
-    read = {"anchors": shown["links"]["D001"]["anchors"], "proofs": [proof]}
-    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=read)
-    assert (code_, reply["error"]) == (1, "invalid_input"), reply
-    assert "anchors.0: the code linked at src/login.py lines 1 to 2 is now at lines 2 to 3" in reply["message"]
-    assert "proofs" not in reply["message"]
-    assert links_file(code, "D001").read_bytes() == before
-    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": [lines(2, 3)], "proofs": [proof]})
-    assert code_ == 0, reply
-    assert reply["links"]["anchors"][0]["fingerprint"] == json.loads(before)["anchors"][0]["fingerprint"]
-
-
-def test_a_place_that_shifted_and_one_that_is_no_place_are_told_together_each_once(code, cli):
-    assert cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)[0] == 0
-    (code / "src" / "login.py").write_text("\n\n" + LOGIN)
-    commit_all(code)
-    sent = {"anchors": ANCHORED["anchors"], "proofs": [lines(1, 99, "tests/test_login.py")]}
+    sent = {"anchors": shown["links"]["D001"]["anchors"]}
+    assert sent["anchors"][0]["start"] == 2
     code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=sent)
-    assert (code_, reply["error"]) == (1, "invalid_input"), reply
-    assert reply["message"].count("anchors.0: ") == 1
-    assert "is now at lines" in reply["message"]
-    assert "proofs.0: " in reply["message"]
-
-
-def test_a_proof_that_moved_is_refused_too_also_when_it_is_sent_as_an_anchor(code, cli):
-    test = lines(1, 2, "tests/test_login.py")
-    assert cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [test]})[0] == 0
-    (code / "tests" / "test_login.py").write_text("import os\n" + TEST)
-    for sent, name in ((ANCHORED | {"proofs": [test]}, "proofs.0"), ({"anchors": [test]}, "anchors.0")):
-        code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=sent)
-        assert code_ == 1
-        assert f"{name}: the code linked at tests/test_login.py lines 1 to 2 is now at lines 2 to 3" in reply["message"]
-
-
-def link_d001(cli, *anchors: dict) -> tuple[int, dict]:
-    return cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": list(anchors)})
-
-
-def test_code_whose_old_lines_are_past_the_end_of_its_file_is_refused_with_its_lines_now(code, cli):
-    assert link_d001(cli, lines(6, 7))[0] == 0
-    (code / "src" / "login.py").write_text("def check(user):\n    return True\n")
-    code_, reply = link_d001(cli, lines(6, 7))
-    assert code_ == 1
-    assert "lines 6 to 7 is now at lines 1 to 2" in reply["message"]
-
-
-def test_lines_edited_in_place_while_their_old_text_stands_elsewhere_are_linked_as_the_hint_says(code, cli):
-    file = code / "src" / "login.py"
-    assert link_d001(cli, lines(2, 2))[0] == 0
-    copy = "def other(user):\n    return check(user)\n"
-    file.write_text(LOGIN.replace("return check(user)", "return check(user) and audit(user)") + copy + copy)
-    code_, reply = link_d001(cli, lines(2, 2))
-    assert code_ == 1
-    assert "link them with one line more, above or below, first, then send them as they are" in reply["hint"]
-    assert link_d001(cli, lines(1, 2))[0] == 0
-    assert link_d001(cli, lines(2, 2))[0] == 0
-    kept = linked(code, "D001")["anchors"][0]["fingerprint"]
-    assert kept == fingerprint("    return check(user) and audit(user)\n")
-
-
-@pytest.fixture
-def abc(code, cli) -> Path:
-    # D001 linked to two lines that stand side by side, each under its name.
-    file = code / "src" / "login.py"
-    file.write_text("a = 1\nb = 2\nc = 3\n")
-    assert link_d001(cli, lines(1, 1) | {"name": "a"}, lines(2, 2) | {"name": "b"})[0] == 0
-    return file
-
-
-@pytest.mark.parametrize("now", ["z = 0\na = 1\nb = 2\nc = 3\n", "z = 0\na = 1\nb = 22\nc = 3\n", "z = 0\na = 1\n"])
-def test_a_place_that_shifted_onto_its_neighbours_old_lines_is_refused(abc, cli, now):
-    abc.write_text(now)
-    code_, reply = link_d001(cli, lines(1, 1) | {"name": "a"}, lines(2, 2) | {"name": "b"})
-    assert code_ == 1
-    assert "anchors.0: the code linked at src/login.py lines 1 to 1 is now at lines 2 to 2" in reply["message"]
-
-
-@pytest.mark.parametrize("name", [{"name": "a"}, {"name": "renamed"}, {}])
-def test_a_place_at_its_lines_now_is_linked_though_its_neighbour_stood_there(abc, cli, name):
-    abc.write_text("z = 0\na = 1\nb = 2\nc = 3\n")
-    assert link_d001(cli, lines(2, 2) | name)[0] == 0
-
-
-def test_old_lines_that_now_hold_the_text_of_a_place_in_another_file_or_of_another_kind_are_refused(code, cli):
-    file = code / "src" / "login.py"
-    file.write_text("login()\n")
-    (code / "src" / "other.py").write_text("import os\nregister(app)\n")
-    commit_all(code)
-    sent = [lines(1, 1), lines(2, 2, "src/other.py")]
-    assert link_d001(cli, *sent)[0] == 0
-    file.write_text("register(app)\nlogin()\n")
-    code_, reply = link_d001(cli, *sent)
-    assert code_ == 1
-    assert "src/login.py lines 1 to 1 is now at lines 2 to 2" in reply["message"]
-    both = {"anchors": [lines(1, 1)], "proofs": [lines(2, 2)]}
-    file.write_text("login()\nassert login()\n")
-    assert cli("unit", "link", "auth", "--unit", "D002", stdin=both)[0] == 0
-    file.write_text("assert login()\nlogin()\n")
-    code_, reply = cli("unit", "link", "auth", "--unit", "D002", stdin=both)
-    assert code_ == 1
-    assert "anchors.0: the code" in reply["message"]
-    assert "proofs.0: the code" in reply["message"]
-
-
-def test_two_places_that_swapped_lines_are_linked_under_their_own_names_and_refused_under_the_others(abc, cli):
-    abc.write_text("b = 2\na = 1\nc = 3\n")
-    assert link_d001(cli, lines(1, 1) | {"name": "a"}, lines(2, 2) | {"name": "b"})[0] == 1
-    code_, reply = link_d001(cli, lines(1, 1) | {"name": "b"}, lines(2, 2) | {"name": "a"})
-    assert (code_, reply.get("written")) == (0, True), reply
+    assert (code_, reply["written"]) == (0, False), reply
 
 
 def test_a_unit_linked_with_no_proof_is_implemented_and_reported_as_a_gap(code, cli):
@@ -1049,7 +938,7 @@ def test_a_cr_with_no_lf_after_it_counts_in_the_fingerprint(code, cli):
     commit_all(code)
     code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": [lines(1, 1)]})
     assert code_ == 0, reply
-    assert reply["links"]["anchors"][0]["fingerprint"] == fingerprint("a = 1\rb = 2\r")
+    assert reply["links"]["anchors"][0]["fingerprint"] == code_fingerprint("a = 1\rb = 2\r")
 
 
 def test_a_place_runs_from_the_root_wherever_the_command_is_run(code, cli, monkeypatch):

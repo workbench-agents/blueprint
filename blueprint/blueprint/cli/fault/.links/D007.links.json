@@ -4,68 +4,59 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/report.py",
-      "start": 64,
-      "end": 71,
+      "lines": 8,
       "name": "the files a refusal names: units, then links files",
-      "fingerprint": "fcd87b91133dcd9c"
+      "fingerprint": "52ca-fcd87b91133dcd9c"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
-      "start": 29,
-      "end": 36,
+      "lines": 8,
       "name": "the files a refusal names: the outline first",
-      "fingerprint": "5b8177d0e2860e32"
+      "fingerprint": "d76c-5b8177d0e2860e32"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 231,
-      "end": 253,
+      "lines": 23,
       "name": "the issues of record validate",
-      "fingerprint": "1dc37d26c34a56bb"
+      "fingerprint": "12dd-1dc37d26c34a56bb"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 153,
-      "end": 154,
+      "lines": 2,
       "name": "unit create waits for the outline",
-      "fingerprint": "f3fe7b2aafe929be"
+      "fingerprint": "83a6-f3fe7b2aafe929be"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 180,
-      "end": 182,
+      "lines": 3,
       "name": "unit revise waits for the outline",
-      "fingerprint": "df22972f831376f6"
+      "fingerprint": "a0e4-df22972f831376f6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 203,
-      "end": 207,
+      "lines": 5,
       "name": "the units, then the links files",
-      "fingerprint": "2977d01fd37c9ac9"
+      "fingerprint": "9bb7-2977d01fd37c9ac9"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 336,
-      "end": 353,
+      "lines": 18,
       "name": "the issues",
-      "fingerprint": "ac4f01f8003efb53"
+      "fingerprint": "e98a-ac4f01f8003efb53"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 269,
-      "end": 280,
+      "lines": 12,
       "name": "the outline, then the units; unit create waits",
-      "fingerprint": "174578bd7e6c7e3b"
+      "fingerprint": "2a4e-174578bd7e6c7e3b"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 469,
-      "end": 477,
+      "lines": 9,
       "name": "unit revise waits, for a unit with no place too",
-      "fingerprint": "6bca341dbffea40a"
+      "fingerprint": "bbef-6bca341dbffea40a"
     }
   ],
   "references": {

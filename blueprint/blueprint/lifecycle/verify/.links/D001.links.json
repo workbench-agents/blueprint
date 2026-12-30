@@ -4,47 +4,41 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 3,
-      "end": 3,
-      "name": "Judges the link of a unit, and nothing else",
-      "fingerprint": "3f7989111fef514c"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 5,
-      "end": 5,
+      "lines": 1,
       "name": "Every claim proven: verified",
-      "fingerprint": "1fe2acc9eac51ba0"
+      "fingerprint": "1fe2-1fe2acc9eac51ba0"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 18,
-      "end": 18,
+      "lines": 1,
+      "name": "Judges the link of a unit, and nothing else",
+      "fingerprint": "3f79-3f7989111fef514c"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
       "name": "Whether the anchors carry each claim",
-      "fingerprint": "718144381edcdb37"
+      "fingerprint": "7181-718144381edcdb37"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 20,
-      "end": 20,
+      "lines": 1,
       "name": "Whether the proofs would fail",
-      "fingerprint": "d87fd81f4061a552"
+      "fingerprint": "d87f-d87fd81f4061a552"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 163,
-      "end": 172,
+      "lines": 10,
       "name": "Every claim proven: verified",
-      "fingerprint": "b781f392778b59dc"
+      "fingerprint": "52aa-669d04e251f318f6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 120,
-      "end": 125,
+      "lines": 6,
       "name": "Every claim proven: verified",
-      "fingerprint": "f3faf13ebe50de7e"
+      "fingerprint": "f3eb-f3faf13ebe50de7e"
     }
   ],
   "references": {

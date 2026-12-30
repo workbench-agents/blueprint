@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 220,
-      "end": 220,
+      "lines": 1,
       "name": "validate: structure",
-      "fingerprint": "869271d178cb27d9"
+      "fingerprint": "8692-869271d178cb27d9"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 66,
-      "end": 89,
+      "lines": 24,
       "name": "of_issues",
-      "fingerprint": "cad0f76ac39e4242"
+      "fingerprint": "0c76-cad0f76ac39e4242"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 223,
-      "end": 239,
+      "lines": 17,
       "name": "test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_when_shown",
-      "fingerprint": "deafdfcfe23ee2e8"
+      "fingerprint": "3927-deafdfcfe23ee2e8"
     }
   ],
   "references": {}

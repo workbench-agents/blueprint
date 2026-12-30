@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/tree.py",
-      "start": 24,
-      "end": 36,
+      "lines": 13,
       "name": "trees",
-      "fingerprint": "3233b9ba8b00c44c"
+      "fingerprint": "5e2a-3233b9ba8b00c44c"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 76,
-      "end": 80,
+      "lines": 5,
       "name": "NewUnit.of",
-      "fingerprint": "1c1ff41f9e40f5a7"
+      "fingerprint": "4fda-1c1ff41f9e40f5a7"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 30,
-      "end": 77,
+      "lines": 48,
       "name": "test_units_are_a_tree_ordered_by_kind_then_number",
-      "fingerprint": "0006b40047fcc08f"
+      "fingerprint": "653f-0006b40047fcc08f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 129,
-      "end": 139,
+      "lines": 11,
       "name": "test_of_names_a_unit_that_is_in_the_record",
-      "fingerprint": "96d42b539abbdd65"
+      "fingerprint": "f582-96d42b539abbdd65"
     }
   ],
   "references": {}

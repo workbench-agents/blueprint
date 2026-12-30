@@ -4,68 +4,59 @@
   "anchors": [
     {
       "file": "plugin/skills/badges/SKILL.md",
-      "start": 7,
-      "end": 9,
+      "lines": 3,
       "name": "badges: the files of records, sync, verify and badges hold their description and one step; an older release is told",
-      "fingerprint": "83ce5f828a0abc02"
+      "fingerprint": "617b-83ce5f828a0abc02"
     },
     {
       "file": "plugin/skills/records/SKILL.md",
-      "start": 7,
-      "end": 9,
+      "lines": 3,
       "name": "records: the files of records, sync, verify and badges hold their description and one step; an older release is told",
-      "fingerprint": "c63391a15791a854"
+      "fingerprint": "1278-c63391a15791a854"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
-      "start": 7,
-      "end": 9,
+      "lines": 3,
       "name": "sync: the files of records, sync, verify and badges hold their description and one step; an older release is told",
-      "fingerprint": "b81d5d1c7418070b"
+      "fingerprint": "84fe-b81d5d1c7418070b"
     },
     {
       "file": "plugin/skills/verify/SKILL.md",
-      "start": 11,
-      "end": 13,
+      "lines": 3,
       "name": "verify: the files of records, sync, verify and badges hold their description and one step; an older release is told",
-      "fingerprint": "94040b47dc7662ab"
+      "fingerprint": "2720-94040b47dc7662ab"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 340,
-      "end": 348,
+      "lines": 9,
       "name": "test_the_text_of_a_skill_is_the_pinned_releases: the files of records, sync, verify and badges hold their description and one step; an older release is told",
-      "fingerprint": "e6360f9d9f583958"
+      "fingerprint": "0f03-e6360f9d9f583958"
     },
     {
       "file": "tests/plugin/skills/badges/test_skill.py",
-      "start": 16,
-      "end": 17,
+      "lines": 2,
       "name": "test_its_text_is_the_pinned_releases: the files of records, sync, verify and badges hold their description and one step; an older release is told",
-      "fingerprint": "246a39b2e8d1665b"
+      "fingerprint": "fde9-246a39b2e8d1665b"
     },
     {
       "file": "tests/plugin/skills/records/test_skill.py",
-      "start": 16,
-      "end": 17,
+      "lines": 2,
       "name": "test_its_text_is_the_pinned_releases: the files of records, sync, verify and badges hold their description and one step; an older release is told",
-      "fingerprint": "246a39b2e8d1665b"
+      "fingerprint": "fde9-246a39b2e8d1665b"
     },
     {
       "file": "tests/plugin/skills/sync/test_skill.py",
-      "start": 16,
-      "end": 17,
+      "lines": 2,
       "name": "test_its_text_is_the_pinned_releases: the files of records, sync, verify and badges hold their description and one step; an older release is told",
-      "fingerprint": "246a39b2e8d1665b"
+      "fingerprint": "fde9-246a39b2e8d1665b"
     },
     {
       "file": "tests/plugin/skills/verify/test_skill.py",
-      "start": 17,
-      "end": 20,
+      "lines": 4,
       "name": "test_its_text_is_the_pinned_releases: the files of records, sync, verify and badges hold their description and one step; an older release is told",
-      "fingerprint": "e87d10fe5dd932d4"
+      "fingerprint": "fde9-e87d10fe5dd932d4"
     }
   ],
   "references": {}

@@ -4,92 +4,80 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 85,
-      "end": 90,
+      "lines": 6,
       "name": "linked anew, a unit waits again",
-      "fingerprint": "4be210d656439670"
+      "fingerprint": "f176-4be210d656439670"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 37,
-      "end": 41,
-      "name": "without those judged unproven",
-      "fingerprint": "e2e86e1ddb500301"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 44,
-      "end": 46,
-      "name": "those judged unproven",
-      "fingerprint": "161d49bf72edc925"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 70,
-      "end": 74,
-      "name": "both, apart",
-      "fingerprint": "fde6edd128cb86b3"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 93,
-      "end": 103,
+      "lines": 11,
       "name": "a unit named, without what was found before",
-      "fingerprint": "a1f54d22f2f49eab"
+      "fingerprint": "5f2a-a1f54d22f2f49eab"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 167,
-      "end": 168,
+      "lines": 5,
+      "name": "both, apart",
+      "fingerprint": "cf15-fde6edd128cb86b3"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 2,
       "name": "judged broken or a wrong link, it waits again",
-      "fingerprint": "8e314a66e1df66d0"
+      "fingerprint": "6946-8e314a66e1df66d0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 3,
+      "name": "those judged unproven",
+      "fingerprint": "3510-4e9b95cb319ff42a"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 7,
+      "name": "without those judged unproven",
+      "fingerprint": "46a5-566561660c2e3f91"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 196,
-      "end": 202,
-      "name": "a unit judged unproven is named apart, and its claims can be read",
-      "fingerprint": "caa75a152e58ea70"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 205,
-      "end": 213,
+      "lines": 9,
       "name": "Names every unit judged unproven",
-      "fingerprint": "30dd3f19307d8997"
+      "fingerprint": "bde8-30dd3f19307d8997"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 235,
-      "end": 238,
+      "lines": 7,
+      "name": "a unit judged unproven is named apart, and its claims can be read",
+      "fingerprint": "afa5-caa75a152e58ea70"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 4,
       "name": "a unit named is shown without what was found",
-      "fingerprint": "2b1eaaac4feb14a7"
+      "fingerprint": "3551-2b1eaaac4feb14a7"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 248,
-      "end": 267,
+      "lines": 20,
       "name": "an unproven unit waits again once it is linked after a change",
-      "fingerprint": "7a8caec7f96d20a4"
+      "fingerprint": "815d-7a8caec7f96d20a4"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 270,
-      "end": 283,
-      "name": "linked where its code went, a unit waits again",
-      "fingerprint": "1ddf780d64d8f18c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 302,
-      "end": 315,
+      "lines": 14,
       "name": "judged otherwise, the unproven claims are dropped",
-      "fingerprint": "8452e8852e82738c"
+      "fingerprint": "af34-8452e8852e82738c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 15,
+      "name": "linked where its code went, a unit waits again",
+      "fingerprint": "c9ea-a87a75764a889a80"
     }
   ],
   "references": {
-    "record-show:D014": "3131c98482566abc"
+    "record-show:D014": "419ae5b9346e26c9"
   }
 }

@@ -4,47 +4,41 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 198,
-      "end": 214,
+      "lines": 17,
       "name": "validate_all: with no name only the count",
-      "fingerprint": "9213c64a3c7a4529"
+      "fingerprint": "5a0c-9213c64a3c7a4529"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 38,
-      "end": 50,
+      "lines": 13,
       "name": "the content in an issue",
-      "fingerprint": "c546c76aabc98d94"
+      "fingerprint": "bd18-c546c76aabc98d94"
     },
     {
       "file": "plugin/cli/blueprint/shared/stored.py",
-      "start": 28,
-      "end": 35,
+      "lines": 8,
       "name": "its JSON, or its text",
-      "fingerprint": "8c5561c11e0ba74e"
+      "fingerprint": "a76d-8c5561c11e0ba74e"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 336,
-      "end": 353,
+      "lines": 18,
       "name": "with no name nothing of what they hold",
-      "fingerprint": "ac4f01f8003efb53"
+      "fingerprint": "e98a-ac4f01f8003efb53"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
-      "start": 84,
-      "end": 97,
-      "name": "its JSON, or its text",
-      "fingerprint": "c20fc30fe0d9506b"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
-      "start": 109,
-      "end": 122,
+      "lines": 14,
       "name": "a number a reply cannot hold",
-      "fingerprint": "fc72c4cd91d3341a"
+      "fingerprint": "af34-fc72c4cd91d3341a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 14,
+      "name": "its JSON, or its text",
+      "fingerprint": "2289-c20fc30fe0d9506b"
     }
   ],
   "references": {}

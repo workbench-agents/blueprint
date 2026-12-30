@@ -4,75 +4,65 @@
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
-      "start": 16,
-      "end": 20,
-      "name": "refuse",
-      "fingerprint": "0bb8e233cedfe849"
-    },
-    {
-      "file": "plugin/bin/blueprint",
-      "start": 87,
-      "end": 89,
+      "lines": 3,
       "name": "no reply from a pinned release",
-      "fingerprint": "b687697c03f78424"
+      "fingerprint": "def7-b687697c03f78424"
     },
     {
       "file": "plugin/bin/blueprint",
-      "start": 90,
-      "end": 91,
-      "name": "the pinned exit status",
-      "fingerprint": "1624955fad3562a2"
-    },
-    {
-      "file": "plugin/bin/blueprint",
-      "start": 108,
-      "end": 110,
+      "lines": 3,
       "name": "no reply from the bundled CLI",
-      "fingerprint": "1d1da9fb4621d1e7"
+      "fingerprint": "e460-1d1da9fb4621d1e7"
     },
     {
       "file": "plugin/bin/blueprint",
-      "start": 111,
-      "end": 112,
+      "lines": 5,
+      "name": "refuse",
+      "fingerprint": "9a0a-0bb8e233cedfe849"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 2,
       "name": "the bundled exit status",
-      "fingerprint": "6cbf9952372729b8"
+      "fingerprint": "ed33-6cbf9952372729b8"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 2,
+      "name": "the pinned exit status",
+      "fingerprint": "7877-1624955fad3562a2"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 52,
-      "end": 60,
-      "name": "test_without_uv_the_reply_is_an_environment_error",
-      "fingerprint": "eecae580847a377d"
-    },
-    {
-      "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 63,
-      "end": 73,
-      "name": "test_when_the_cli_gives_no_reply_the_launcher_answers",
-      "fingerprint": "a91f4f95f9aea4c8"
-    },
-    {
-      "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 427,
-      "end": 435,
-      "name": "test_a_pin_to_a_release_that_does_not_exist_is_an_environment_error",
-      "fingerprint": "b4361cab53be2775"
-    },
-    {
-      "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 438,
-      "end": 444,
-      "name": "test_a_pin_file_that_names_no_release_is_an_environment_error",
-      "fingerprint": "1882b470b564b63a"
-    },
-    {
-      "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 447,
-      "end": 459,
+      "lines": 13,
       "name": "test_a_pin_file_that_cannot_be_read_is_named_and_stays_quiet",
-      "fingerprint": "48bb2fd22d17f268"
+      "fingerprint": "00d4-48bb2fd22d17f268"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_pin_file_that_names_no_release_is_an_environment_error",
+      "fingerprint": "cf58-1882b470b564b63a"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_a_pin_to_a_release_that_does_not_exist_is_an_environment_error",
+      "fingerprint": "064e-b4361cab53be2775"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 11,
+      "name": "test_when_the_cli_gives_no_reply_the_launcher_answers",
+      "fingerprint": "5ba0-a91f4f95f9aea4c8"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_without_uv_the_reply_is_an_environment_error",
+      "fingerprint": "ebf2-eecae580847a377d"
     }
   ],
   "references": {}

@@ -4,47 +4,41 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 188,
-      "end": 210,
+      "lines": 23,
       "name": "the links issues",
-      "fingerprint": "9cda7512fb7c2b6c"
+      "fingerprint": "0323-9cda7512fb7c2b6c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 360,
-      "end": 370,
-      "name": "test_a_links_file_without_its_unit_is_an_issue",
-      "fingerprint": "f185f1e0fdfb6ecd"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 376,
-      "end": 391,
-      "name": "test_the_links_file_of_a_systems_unit_is_checked_as_any_other",
-      "fingerprint": "3501b571090961bb"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 394,
-      "end": 411,
-      "name": "test_a_links_file_that_does_not_fit_its_model_is_an_issue",
-      "fingerprint": "bbbcdc4aeed3395b"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 414,
-      "end": 422,
-      "name": "test_a_file_in_the_links_folder_that_is_not_a_links_file_is_an_issue_and_a_dot_file_is_not",
-      "fingerprint": "be1a02ce1c9f0f67"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 434,
-      "end": 443,
+      "lines": 10,
       "name": "test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired",
-      "fingerprint": "76e595957732bbcf"
+      "fingerprint": "17d9-76e595957732bbcf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 9,
+      "name": "test_a_file_in_the_links_folder_that_is_not_a_links_file_is_an_issue_and_a_dot_file_is_not",
+      "fingerprint": "e619-be1a02ce1c9f0f67"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 18,
+      "name": "test_a_links_file_that_does_not_fit_its_model_is_an_issue",
+      "fingerprint": "af34-bbbcdc4aeed3395b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 11,
+      "name": "test_a_links_file_without_its_unit_is_an_issue",
+      "fingerprint": "af34-f185f1e0fdfb6ecd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 16,
+      "name": "test_the_links_file_of_a_systems_unit_is_checked_as_any_other",
+      "fingerprint": "0dd8-3501b571090961bb"
     }
   ],
   "references": {

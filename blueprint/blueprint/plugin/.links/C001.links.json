@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
-      "start": 38,
-      "end": 52,
+      "lines": 15,
       "name": "the CLI reads the pin and compares it: hooks, init and the descriptions of the skills are the installed plugin's",
-      "fingerprint": "ef07cc7f7d74fc3b"
+      "fingerprint": "2ad2-ef07cc7f7d74fc3b"
     },
     {
       "file": "plugin/bin/blueprint",
-      "start": 77,
-      "end": 80,
+      "lines": 4,
       "name": "the CLI runs the pinned release: hooks, init and the descriptions of the skills are the installed plugin's",
-      "fingerprint": "12d7e13ab8e88242"
+      "fingerprint": "a600-12d7e13ab8e88242"
     },
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 10,
-      "end": 10,
+      "lines": 1,
       "name": "a hook runs from the installed plugin's folder: hooks, init and the descriptions of the skills are the installed plugin's",
-      "fingerprint": "95d6fcc6dd4f9c8a"
+      "fingerprint": "95d6-95d6fcc6dd4f9c8a"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 238,
-      "end": 244,
+      "lines": 7,
       "name": "test_a_pin_to_another_release_runs_that_release: hooks, init and the descriptions of the skills are the installed plugin's",
-      "fingerprint": "7f8b99e6fe9c97f9"
+      "fingerprint": "abe0-7f8b99e6fe9c97f9"
     }
   ],
   "references": {

@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
-      "start": 8,
-      "end": 10,
+      "lines": 3,
       "name": "Status",
-      "fingerprint": "67e0e96ca4c1264c"
+      "fingerprint": "7a4d-67e0e96ca4c1264c"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
-      "start": 68,
-      "end": 82,
+      "lines": 15,
       "name": "to_json",
-      "fingerprint": "130377d729fa7f42"
+      "fingerprint": "c267-130377d729fa7f42"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
-      "start": 17,
-      "end": 18,
-      "name": "test_the_statuses_are_the_fixed_list",
-      "fingerprint": "051dc61e16e2ca9f"
+      "lines": 7,
+      "name": "test_status_is_the_first_name_of_every_reply",
+      "fingerprint": "e4db-63223045788da4c2"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
-      "start": 21,
-      "end": 27,
-      "name": "test_status_is_the_first_name_of_every_reply",
-      "fingerprint": "63223045788da4c2"
+      "lines": 2,
+      "name": "test_the_statuses_are_the_fixed_list",
+      "fingerprint": "4af4-051dc61e16e2ca9f"
     }
   ],
   "references": {}

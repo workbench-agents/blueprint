@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 170,
-      "end": 171,
+      "lines": 2,
       "name": "show: misplaced units: A rule the record breaks while every file was used sits in an ok reply",
-      "fingerprint": "94957fd3baa8d418"
+      "fingerprint": "b713-94957fd3baa8d418"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 192,
-      "end": 225,
+      "lines": 34,
       "name": "validate_all, validate: All that record validate reports sits in an ok reply",
-      "fingerprint": "345dd3aac4cdccc1"
+      "fingerprint": "5a0c-345dd3aac4cdccc1"
     }
   ],
   "proofs": [
     {
       "file": "tests/github/workflows/test_records.py",
-      "start": 35,
-      "end": 48,
+      "lines": 14,
       "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: All that record validate reports sits in an ok reply",
-      "fingerprint": "fcecf97e0dd6de7f"
+      "fingerprint": "02ee-fcecf97e0dd6de7f"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 242,
-      "end": 252,
-      "name": "test_a_misplaced_unit_is_an_issue_with_the_problem_and_fix_of_record_show: A rule the record breaks while every file was used sits in an ok reply",
-      "fingerprint": "87d05365d47ac21c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 336,
-      "end": 353,
+      "lines": 18,
       "name": "damaged files too",
-      "fingerprint": "ac4f01f8003efb53"
+      "fingerprint": "e98a-ac4f01f8003efb53"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 11,
+      "name": "test_a_misplaced_unit_is_an_issue_with_the_problem_and_fix_of_record_show: A rule the record breaks while every file was used sits in an ok reply",
+      "fingerprint": "1433-87d05365d47ac21c"
     }
   ],
   "references": {}

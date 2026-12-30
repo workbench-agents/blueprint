@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/.claude-plugin/plugin.json",
-      "start": 1,
-      "end": 2,
+      "lines": 2,
       "name": "the manifest, but its version",
-      "fingerprint": "35b5066111ed710f"
+      "fingerprint": "a6fb-35b5066111ed710f"
     },
     {
       "file": "plugin/.claude-plugin/plugin.json",
-      "start": 4,
-      "end": 6,
+      "lines": 3,
       "name": "the manifest, but its version",
-      "fingerprint": "088eeab03bf1852f"
+      "fingerprint": "cc65-088eeab03bf1852f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/status/test_commands.py",
-      "start": 9,
-      "end": 12,
+      "lines": 4,
       "name": "test_status_show_returns_the_plugin_version",
-      "fingerprint": "fecb6f58d716059d"
+      "fingerprint": "35d3-fecb6f58d716059d"
     },
     {
       "file": "tests/plugin/cli/blueprint/status/test_commands.py",
-      "start": 22,
-      "end": 23,
+      "lines": 2,
       "name": "test_the_plugin_manifest_names_the_plugin",
-      "fingerprint": "90a8c3986197e24c"
+      "fingerprint": "160c-90a8c3986197e24c"
     }
   ],
   "references": {

@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 21,
-      "end": 28,
-      "name": "schema",
-      "fingerprint": "ae0ab88cc72a001b"
+      "lines": 38,
+      "name": "revise",
+      "fingerprint": "6b7a-fe93ed4453e1ed04"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 67,
-      "end": 104,
-      "name": "revise",
-      "fingerprint": "fe93ed4453e1ed04"
+      "lines": 8,
+      "name": "schema",
+      "fingerprint": "5099-ae0ab88cc72a001b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 19,
-      "end": 25,
-      "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder",
-      "fingerprint": "3a19b3690b71b091"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 28,
-      "end": 32,
+      "lines": 5,
       "name": "test_revise_replaces_the_outline_and_what_is_left_out_is_gone",
-      "fingerprint": "940305d28bd8c4bb"
+      "fingerprint": "9f15-940305d28bd8c4bb"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 35,
-      "end": 42,
+      "lines": 7,
+      "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder",
+      "fingerprint": "ddf8-3a19b3690b71b091"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 8,
       "name": "test_revising_twice_changes_nothing",
-      "fingerprint": "6aa3ffefc940f9e2"
+      "fingerprint": "c4bf-6aa3ffefc940f9e2"
     }
   ],
   "references": {}

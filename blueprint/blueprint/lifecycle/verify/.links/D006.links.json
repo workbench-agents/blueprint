@@ -4,47 +4,41 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 10,
-      "end": 10,
+      "lines": 1,
       "name": "Sync starts verify for the units it linked that were verified before",
-      "fingerprint": "5825aa08cb3a78d6"
+      "fingerprint": "d926-d9261439fc1cf2c7"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 41,
-      "end": 41,
+      "lines": 1,
+      "name": "Sync starts verify for the units it linked that were verified before",
+      "fingerprint": "ef36-ef36a607b01cf98e"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
       "name": "Sync starts verify for the units it linked that were verified before; judges again each one that comes back wrong, once; The others it linked wait until the user asks",
-      "fingerprint": "409280356c0602b9"
-    },
-    {
-      "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 64,
-      "end": 64,
-      "name": "Sync starts verify for the units it linked that were verified before",
-      "fingerprint": "d9261439fc1cf2c7"
+      "fingerprint": "4092-409280356c0602b9"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 12,
-      "end": 13,
+      "lines": 2,
       "name": "the user can start it for any unit, record or the whole tree",
-      "fingerprint": "a9a74c6220a3311d"
+      "fingerprint": "b09f-a9a74c6220a3311d"
     },
     {
       "file": "plugin/skills/verify/SKILL.md",
-      "start": 9,
-      "end": 9,
+      "lines": 1,
       "name": "the user can start it for any unit, record or the whole tree",
-      "fingerprint": "9b2836cbee59191f"
+      "fingerprint": "9b28-9b2836cbee59191f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/skills/verify/test_skill.py",
-      "start": 19,
-      "end": 22,
+      "lines": 4,
       "name": "The user can start it for any unit",
-      "fingerprint": "e87d10fe5dd932d4"
+      "fingerprint": "fde9-e87d10fe5dd932d4"
     }
   ],
   "references": {}

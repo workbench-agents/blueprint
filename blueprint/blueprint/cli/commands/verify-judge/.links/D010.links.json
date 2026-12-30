@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 70,
-      "end": 72,
-      "name": "fits_its_mark: proven needs a proof: refuses a proven claim with no proof",
-      "fingerprint": "743ec8831f6fd86f"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 73,
-      "end": 75,
-      "name": "fits_its_mark: a note: refuses any other claim with no note",
-      "fingerprint": "0b7a391a3e48f6e0"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 76,
-      "end": 78,
-      "name": "fits_its_mark: no anchors: refuses anchors for an unanchored claim",
-      "fingerprint": "75cb45cad3154da3"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 76,
-      "end": 81,
-      "name": "fits_its_mark: no places for not_code: refuses places for a claim no code could carry",
-      "fingerprint": "dbd184d13f0cfc47"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 105,
-      "end": 111,
-      "name": "once: refuses a unit judged twice",
-      "fingerprint": "1f6e73f64d18e780"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 118,
-      "end": 120,
+      "lines": 3,
       "name": "Verifications.units: refuses a unit judged twice",
-      "fingerprint": "fac63860bffa75cd"
+      "fingerprint": "c7f4-fac63860bffa75cd"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 3,
+      "name": "fits_its_mark: a note: refuses any other claim with no note",
+      "fingerprint": "67c5-0b7a391a3e48f6e0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 3,
+      "name": "fits_its_mark: no anchors: refuses anchors for an unanchored claim",
+      "fingerprint": "fc85-75cb45cad3154da3"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 6,
+      "name": "fits_its_mark: no places for not_code: refuses places for a claim no code could carry",
+      "fingerprint": "fc85-dbd184d13f0cfc47"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 3,
+      "name": "fits_its_mark: proven needs a proof: refuses a proven claim with no proof",
+      "fingerprint": "cdb9-743ec8831f6fd86f"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 7,
+      "name": "once: refuses a unit judged twice",
+      "fingerprint": "b60f-1f6e73f64d18e780"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
-      "start": 14,
-      "end": 35,
+      "lines": 22,
       "name": "test_a_judgement_that_contradicts_itself_is_refused: refuses a proven claim with no proof; test_a_judgement_that_contradicts_itself_is_refused: refuses any other claim with no note; test_a_judgement_that_contradicts_itself_is_refused: refuses anchors for an unanchored claim; test_a_judgement_that_contradicts_itself_is_refused: refuses places for a claim no code could carry; test_a_judgement_that_contradicts_itself_is_refused: refuses a unit judged twice",
-      "fingerprint": "6c0d2f53aadb6f1c"
+      "fingerprint": "af34-6c0d2f53aadb6f1c"
     }
   ],
   "references": {}

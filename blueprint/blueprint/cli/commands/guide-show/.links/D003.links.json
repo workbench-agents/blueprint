@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/commands.py",
-      "start": 19,
-      "end": 25,
+      "lines": 7,
       "name": "the whole text in one field",
-      "fingerprint": "54c88a96ba8203f4"
+      "fingerprint": "6aca-54c88a96ba8203f4"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
-      "start": 27,
-      "end": 30,
+      "lines": 4,
       "name": "test_a_guide_is_shown_and_every_command_it_names_exists",
-      "fingerprint": "d2f0f951a8498575"
+      "fingerprint": "b1f3-d2f0f951a8498575"
     }
   ],
   "references": {}

@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
-      "start": 72,
-      "end": 86,
+      "lines": 15,
       "name": "pinned: offline first",
-      "fingerprint": "8ca419a4d590eb5f"
+      "fingerprint": "694d-8ca419a4d590eb5f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 335,
-      "end": 346,
+      "lines": 12,
       "name": "test_a_pinned_release_runs_again_offline_without_asking_the_network",
-      "fingerprint": "1d4b0f00932baa09"
+      "fingerprint": "44ba-1d4b0f00932baa09"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 349,
-      "end": 354,
+      "lines": 6,
       "name": "test_the_users_index_does_not_stop_a_pinned_release",
-      "fingerprint": "33f949403d37288c"
+      "fingerprint": "b944-33f949403d37288c"
     }
   ],
   "references": {

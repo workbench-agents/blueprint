@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 24,
-      "end": 33,
+      "lines": 10,
       "name": "IssueKind",
-      "fingerprint": "6c4e9a19b40d865a"
+      "fingerprint": "27ca-6c4e9a19b40d865a"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 46,
-      "end": 57,
+      "lines": 12,
       "name": "test_the_kinds_of_issue_are_the_fixed_list",
-      "fingerprint": "7ba83e8e32c0ab81"
+      "fingerprint": "99e5-7ba83e8e32c0ab81"
     }
   ],
   "references": {}

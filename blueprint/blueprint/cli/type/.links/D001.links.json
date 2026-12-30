@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/model.py",
-      "start": 27,
-      "end": 30,
+      "lines": 4,
       "name": "NewRecord.types",
-      "fingerprint": "fa36f66d4f901a2c"
+      "fingerprint": "c3c8-fa36f66d4f901a2c"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "start": 50,
-      "end": 73,
+      "lines": 24,
       "name": "TypeName, RecordType",
-      "fingerprint": "dfa0d13e42e21403"
+      "fingerprint": "bdcb-dfa0d13e42e21403"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "start": 108,
-      "end": 118,
+      "lines": 11,
       "name": "required",
-      "fingerprint": "2163e852c375a996"
+      "fingerprint": "8390-2163e852c375a996"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
-      "start": 23,
-      "end": 27,
-      "name": "test_each_type_requires_its_topics_and_under_them_its_sections",
-      "fingerprint": "4b15684afb9c2640"
+      "lines": 4,
+      "name": "test_a_records_required_topics_are_the_union_of_its_types_in_reading_order",
+      "fingerprint": "2758-7748886f90fe2fcc"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
-      "start": 49,
-      "end": 52,
-      "name": "test_a_records_required_topics_are_the_union_of_its_types_in_reading_order",
-      "fingerprint": "7748886f90fe2fcc"
+      "lines": 5,
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections",
+      "fingerprint": "7f83-4b15684afb9c2640"
     }
   ],
   "references": {}

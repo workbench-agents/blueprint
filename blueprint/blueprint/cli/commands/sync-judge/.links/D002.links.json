@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/described.py",
-      "start": 14,
-      "end": 16,
+      "lines": 3,
       "name": "DescribedEnum.table: each word with what it means",
-      "fingerprint": "e390ff1976494bdb"
+      "fingerprint": "820b-e390ff1976494bdb"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 35,
-      "end": 38,
-      "name": "schema: sync schema returns the schema of what sync judge takes",
-      "fingerprint": "f5e51dc82abcffbd"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 39,
-      "end": 43,
+      "lines": 5,
       "name": "schema: and the closed lists of marks, confidence, verdicts, actions and reasons of high impact",
-      "fingerprint": "b1698c1c3ae1c27a"
+      "fingerprint": "effd-b1698c1c3ae1c27a"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 4,
+      "name": "schema: sync schema returns the schema of what sync judge takes",
+      "fingerprint": "5099-f5e51dc82abcffbd"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "start": 37,
-      "end": 49,
+      "lines": 13,
       "name": "test_schema_returns_the_form_and_what_each_word_means: sync schema returns the schema of what sync judge takes; test_schema_returns_the_form_and_what_each_word_means: and the closed lists of marks, confidence, verdicts, actions and reasons of high impact",
-      "fingerprint": "704e07004a44a183"
+      "fingerprint": "e89e-704e07004a44a183"
     }
   ],
   "references": {

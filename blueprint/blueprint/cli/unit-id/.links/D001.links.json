@@ -4,29 +4,26 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 12,
-      "end": 22,
+      "lines": 11,
       "name": "Kind and the pattern of a number",
-      "fingerprint": "2bd711e77c9ebb40"
+      "fingerprint": "61ee-2bd711e77c9ebb40"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
-      "start": 9,
-      "end": 11,
+      "lines": 3,
       "name": "test_a_unit_number_is_a_kind_and_a_padded_number",
-      "fingerprint": "b43d956c13ca21b0"
+      "fingerprint": "c71c-b43d956c13ca21b0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
-      "start": 14,
-      "end": 16,
+      "lines": 3,
       "name": "test_any_other_spelling_is_not_a_unit_number",
-      "fingerprint": "ed3d45db73a37401"
+      "fingerprint": "4351-ed3d45db73a37401"
     }
   ],
   "references": {
-    "links:D041": "1310f3823ed13e04"
+    "links:D041": "c71cd4ed98a57c46"
   }
 }

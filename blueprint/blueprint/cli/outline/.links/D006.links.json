@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
-      "start": 54,
-      "end": 67,
+      "lines": 14,
       "name": "Coverage.missing",
-      "fingerprint": "76190013cc9b77a7"
+      "fingerprint": "244f-76190013cc9b77a7"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 33,
-      "end": 40,
+      "lines": 8,
       "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing",
-      "fingerprint": "c7f9aa3bf65c87bf"
+      "fingerprint": "e720-c7f9aa3bf65c87bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 56,
-      "end": 59,
+      "lines": 4,
       "name": "test_a_unit_in_a_section_covers_its_topic_but_not_the_other_sections",
-      "fingerprint": "10f0add03fd20281"
+      "fingerprint": "a824-10f0add03fd20281"
     }
   ],
   "references": {}

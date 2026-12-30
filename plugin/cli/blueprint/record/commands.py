@@ -3,6 +3,7 @@ from enum import StrEnum
 from pathlib import Path
 
 from blueprint.links import store as links
+from blueprint.links.code import shown as shown_links
 from blueprint.links.model import UnitState
 from blueprint.outline.model import Outline
 from blueprint.outline.places import applied
@@ -182,7 +183,7 @@ def show(args: list[str]) -> dict[str, object]:
         found, _ = links.of_units(folder, asked)
         unlinked = links.planned(asked, found, system=SYSTEM in loaded.types)
         shown["links"] = {
-            number: found[number].shown() if number in found else NOT_LINKED
+            number: shown_links(root, found[number]) if number in found else NOT_LINKED
             for number in asked
             if number in found or number in unlinked
         }

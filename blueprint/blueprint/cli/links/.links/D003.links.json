@@ -1,23 +1,42 @@
 {
-  "state": "verified",
-  "wording": "e9f655d3071acc93",
+  "state": "implemented",
+  "wording": "3ca101ce5cf8f64f",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 7,
+      "name": "where they stand is found each time it is asked for",
+      "fingerprint": "8ed5-c5ecfbdf243547ae"
+    },
+    {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 27,
-      "end": 57,
-      "name": "NewPlace",
-      "fingerprint": "3754b19ce0331873"
+      "lines": 9,
+      "name": "the file, how many lines there are and their fingerprint, not where they stand",
+      "fingerprint": "5f1d-fc3a3b0e81ed818c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
-      "start": 13,
-      "end": 16,
-      "name": "test_a_place_ends_at_or_after_its_start",
-      "fingerprint": "4a8e7c2d15e5a969"
+      "lines": 3,
+      "name": "kept without their numbers",
+      "fingerprint": "0cae-6b2edfcc51d89584"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "found each time it is asked for",
+      "fingerprint": "9d2e-cbb19e022a8ba97a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 43,
+      "name": "the file, how many lines there are and their fingerprint, not where they stand",
+      "fingerprint": "3e3f-521dd846e82690fd"
     }
   ],
-  "references": {}
+  "references": {
+    "links:D006": "58cd9814622b59c2",
+    "links:D010": "9b9b821c56d9be37"
+  }
 }

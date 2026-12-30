@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/args.py",
-      "start": 26,
-      "end": 27,
-      "name": "refusal: --name=value, a short flag, an abbreviated flag and an unknown flag are refused as invalid_input",
-      "fingerprint": "9d6996f07b6aa17e"
-    },
-    {
-      "file": "plugin/cli/blueprint/shared/args.py",
-      "start": 37,
-      "end": 41,
-      "name": "parse: unknown flags: --name=value, a short flag, an abbreviated flag and an unknown flag are refused as invalid_input",
-      "fingerprint": "8db1e27ee2092f91"
-    },
-    {
-      "file": "plugin/cli/blueprint/shared/args.py",
-      "start": 42,
-      "end": 53,
-      "name": "parse: repeats: A repeated single-value flag or switch is refused as invalid_input",
-      "fingerprint": "fa87b9a17eb2b5cf"
-    },
-    {
-      "file": "plugin/cli/blueprint/shared/args.py",
-      "start": 56,
-      "end": 57,
+      "lines": 2,
       "name": "parse: an extra argument: An extra argument is refused as invalid_input",
-      "fingerprint": "c923c21015c8658c"
+      "fingerprint": "054d-c923c21015c8658c"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "lines": 12,
+      "name": "parse: repeats: A repeated single-value flag or switch is refused as invalid_input",
+      "fingerprint": "4260-fa87b9a17eb2b5cf"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "lines": 5,
+      "name": "parse: unknown flags: --name=value, a short flag, an abbreviated flag and an unknown flag are refused as invalid_input",
+      "fingerprint": "fefb-8db1e27ee2092f91"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "lines": 2,
+      "name": "refusal: --name=value, a short flag, an abbreviated flag and an unknown flag are refused as invalid_input",
+      "fingerprint": "6ce4-9d6996f07b6aa17e"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "start": 39,
-      "end": 44,
+      "lines": 6,
       "name": "test_every_command_refuses_an_unknown_flag: --name=value, a short flag, an abbreviated flag and an unknown flag are refused as invalid_input",
-      "fingerprint": "aab9896b49956bed"
+      "fingerprint": "f307-aab9896b49956bed"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_args.py",
-      "start": 7,
-      "end": 37,
-      "name": "test_arguments_have_one_spelling: --name=value, a short flag, an abbreviated flag and an unknown flag are refused as invalid_input; test_arguments_have_one_spelling: A repeated single-value flag or switch is refused as invalid_input; test_arguments_have_one_spelling: An extra argument is refused as invalid_input",
-      "fingerprint": "59acd07f571594d0"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/shared/test_args.py",
-      "start": 40,
-      "end": 45,
+      "lines": 6,
       "name": "test_a_flag_that_takes_one_value_refuses_a_second: A repeated single-value flag or switch is refused as invalid_input",
-      "fingerprint": "b86e49d3e426feeb"
+      "fingerprint": "cd82-b86e49d3e426feeb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_args.py",
+      "lines": 31,
+      "name": "test_arguments_have_one_spelling: --name=value, a short flag, an abbreviated flag and an unknown flag are refused as invalid_input; test_arguments_have_one_spelling: A repeated single-value flag or switch is refused as invalid_input; test_arguments_have_one_spelling: An extra argument is refused as invalid_input",
+      "fingerprint": "af34-59acd07f571594d0"
     }
   ],
   "references": {}

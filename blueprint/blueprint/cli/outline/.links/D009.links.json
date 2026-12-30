@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
-      "start": 91,
-      "end": 98,
+      "lines": 8,
       "name": "misplaced_fix",
-      "fingerprint": "b85d57ad650f6232"
+      "fingerprint": "9a1d-b85d57ad650f6232"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 176,
-      "end": 193,
+      "lines": 18,
       "name": "test_a_misplaced_units_fix_names_the_outline_change_that_works",
-      "fingerprint": "81dd05d71811bf02"
+      "fingerprint": "af34-81dd05d71811bf02"
     }
   ],
   "references": {}

@@ -3,7 +3,6 @@ from pathlib import Path
 from blueprint.links import code
 from blueprint.links import store as links
 from blueprint.links.model import LINKED_KINDS, LinksFile, NewLinks, UnitState
-from blueprint.links.stale import shifted_since
 from blueprint.record.faults import refuse_damaged
 from blueprint.shared import repo
 from blueprint.shared.reply import ErrorCode, RefusalError
@@ -37,10 +36,6 @@ def linkable(root: Path, folder: Path, units: Units, number: str) -> UnitFile:
     return units.sound[number]
 
 
-SHIFTED = (
-    "The file changed since the unit was linked. Send each place with the lines its code is at now. If you mean what "
-    "stands at the old lines, link them with one line more, above or below, first, then send them as they are."
-)
 NO_PLACE = (
     "An anchor or a proof is lines of a file git holds, outside a .links folder, counted from 1, not all empty, and "
     "found only once in the file. Name the lines the code or the test is on, with its path from the repository root, "
@@ -48,26 +43,17 @@ NO_PLACE = (
 )
 
 
-def check_places(root: Path, folder: Path, number: str, new: NewLinks) -> None:
+def check_places(root: Path, new: NewLinks) -> None:
     # Every place at fault is told at once.
-    sent = {"anchors": new.anchors, "proofs": new.proofs}
-    path = links.links_file(folder, number)
-    kept = links.read_links(path) if path.is_file() else None
-    shifted = shifted_since(root, kept, sent) if isinstance(kept, LinksFile) else []
-    # What stands at the old lines of a place that shifted is not what was meant, so it is not judged too.
-    moved = {told.partition(": ")[0] for told in shifted}
-    wrong = [told for told in code.problems(root, sent) if told.partition(": ")[0] not in moved]
-    if shifted or wrong:
-        hints = [hint for hint, found in ((SHIFTED, shifted), (NO_PLACE, wrong)) if found]
-        raise RefusalError(
-            ErrorCode.INVALID_INPUT, f"The unit was not linked. {'; '.join([*shifted, *wrong])}.", " ".join(hints)
-        )
+    wrong = code.problems(root, {"anchors": new.anchors, "proofs": new.proofs})
+    if wrong:
+        raise RefusalError(ErrorCode.INVALID_INPUT, f"The unit was not linked. {'; '.join(wrong)}.", NO_PLACE)
 
 
 def prepared(root: Path, folder: Path, number: str, new: NewLinks) -> LinksFile:
     # What the unit's links file will hold, or the refusal that says why it cannot. Nothing is written.
     unit = linkable(root, folder, read_units(folder, unit_numbers(folder)), number)
-    check_places(root, folder, number, new)
+    check_places(root, new)
     references, unread = citations.wordings(root, folder, number)
     if unread:
         raise RefusalError(

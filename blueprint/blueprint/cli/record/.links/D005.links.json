@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 13,
-      "end": 29,
+      "lines": 17,
       "name": "repo_root",
-      "fingerprint": "f8c411b156898cc3"
+      "fingerprint": "cd46-f8c411b156898cc3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
-      "start": 9,
-      "end": 15,
-      "name": "test_the_repository_is_found_from_a_folder_inside_it",
-      "fingerprint": "cf10fc3fc4554dcd"
+      "lines": 7,
+      "name": "test_outside_a_git_repository_is_an_environment_error",
+      "fingerprint": "3618-99ae28250f086614"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
-      "start": 18,
-      "end": 24,
-      "name": "test_outside_a_git_repository_is_an_environment_error",
-      "fingerprint": "99ae28250f086614"
+      "lines": 7,
+      "name": "test_the_repository_is_found_from_a_folder_inside_it",
+      "fingerprint": "588c-cf10fc3fc4554dcd"
     }
   ],
   "references": {}

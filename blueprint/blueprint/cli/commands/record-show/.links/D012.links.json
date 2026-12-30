@@ -4,117 +4,101 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 50,
-      "end": 61,
+      "lines": 12,
       "name": "of_units: unit_states counts decisions and constraints planned, implemented and verified",
-      "fingerprint": "dd1746cf88e69c42"
+      "fingerprint": "1946-dd1746cf88e69c42"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 164,
-      "end": 168,
-      "name": "show: with --unit: --unit leaves both out",
-      "fingerprint": "fc044f5ebc58807b"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 166,
-      "end": 168,
+      "lines": 3,
       "name": "show: the state: for a whole record, record carries state and unit_states",
-      "fingerprint": "731b1cb4fbfdd6ba"
+      "fingerprint": "f4ca-731b1cb4fbfdd6ba"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 5,
+      "name": "show: with --unit: --unit leaves both out",
+      "fingerprint": "3ac9-fc044f5ebc58807b"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 13,
-      "end": 16,
+      "lines": 4,
       "name": "RecordState: state is planned, partly_built or built",
-      "fingerprint": "6e68b04372c0d135"
+      "fingerprint": "9dfe-6e68b04372c0d135"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "start": 32,
-      "end": 36,
-      "name": "unit_states: unit_states counts decisions and constraints planned, implemented and verified",
-      "fingerprint": "3c154214f32536bd"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/state.py",
-      "start": 45,
-      "end": 47,
-      "name": "components: a system's state comes from those of the components beneath it",
-      "fingerprint": "68101babdc9f6adf"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/state.py",
-      "start": 50,
-      "end": 61,
-      "name": "state_of: a system's state comes from those of the components beneath it; state_of: a system's counts are its components' summed",
-      "fingerprint": "f6ba718cec18e0d5"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/state.py",
-      "start": 64,
-      "end": 70,
-      "name": "computed: state is planned, partly_built or built",
-      "fingerprint": "03add1c5c1bee511"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/state.py",
-      "start": 73,
-      "end": 78,
+      "lines": 6,
       "name": "combined: a system's state comes from those of the components beneath it",
-      "fingerprint": "091a4f6ccfa0c824"
+      "fingerprint": "7c32-091a4f6ccfa0c824"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "lines": 3,
+      "name": "components: a system's state comes from those of the components beneath it",
+      "fingerprint": "c44f-68101babdc9f6adf"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "lines": 7,
+      "name": "computed: state is planned, partly_built or built",
+      "fingerprint": "d57b-03add1c5c1bee511"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "lines": 12,
+      "name": "state_of: a system's state comes from those of the components beneath it; state_of: a system's counts are its components' summed",
+      "fingerprint": "6dc7-f6ba718cec18e0d5"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "lines": 5,
+      "name": "unit_states: unit_states counts decisions and constraints planned, implemented and verified",
+      "fingerprint": "6f09-3c154214f32536bd"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 26,
-      "end": 42,
+      "lines": 17,
       "name": "test_a_created_record_is_returned_by_show: for a whole record, record carries state and unit_states",
-      "fingerprint": "b72aa4cb8f49e452"
+      "fingerprint": "d1a2-b72aa4cb8f49e452"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
-      "start": 41,
-      "end": 43,
+      "lines": 3,
       "name": "test_a_component_counts_its_decisions_and_constraints_and_no_rejected_approach: unit_states counts decisions and constraints planned, implemented and verified",
-      "fingerprint": "bb91ed21ecdabc86"
+      "fingerprint": "0e5c-bb91ed21ecdabc86"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
-      "start": 46,
-      "end": 52,
+      "lines": 7,
       "name": "test_a_system_counts_the_components_beneath_it_at_any_depth_and_none_of_its_systems_units: a system's counts are its components' summed",
-      "fingerprint": "b189d4b6e81bcddb"
+      "fingerprint": "017a-b189d4b6e81bcddb"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
-      "start": 68,
-      "end": 82,
-      "name": "test_the_state_follows_the_counts: state is planned, partly_built or built",
-      "fingerprint": "70056c2d4a79c54e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_state.py",
-      "start": 85,
-      "end": 96,
+      "lines": 12,
       "name": "test_a_system_is_built_only_when_every_record_beneath_it_is: a system's state comes from those of the components beneath it",
-      "fingerprint": "dd6c557c250d823c"
+      "fingerprint": "af34-dd6c557c250d823c"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
-      "start": 99,
-      "end": 107,
+      "lines": 9,
       "name": "test_a_verified_component_beside_an_empty_one_leaves_its_system_partly_built: a system's state comes from those of the components beneath it",
-      "fingerprint": "95f49c93acdc66e4"
+      "fingerprint": "8793-95f49c93acdc66e4"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
-      "start": 110,
-      "end": 115,
+      "lines": 6,
       "name": "test_show_with_unit_leaves_the_state_out: --unit leaves both out",
-      "fingerprint": "eadcd98c74f123ee"
+      "fingerprint": "83b7-eadcd98c74f123ee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 15,
+      "name": "test_the_state_follows_the_counts: state is planned, partly_built or built",
+      "fingerprint": "af34-70056c2d4a79c54e"
     }
   ],
   "references": {

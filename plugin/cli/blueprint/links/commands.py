@@ -2,8 +2,10 @@ from pathlib import Path
 
 from blueprint.links import history
 from blueprint.links import store as links
+from blueprint.links.code import located
 from blueprint.links.impact import level
 from blueprint.links.report import Report, links_path, report
+from blueprint.links.stale import PlaceState, Traced
 from blueprint.record import state as states
 from blueprint.record.faults import damaged_units, refuse_damaged
 from blueprint.shared import repo
@@ -26,7 +28,7 @@ def check(args: list[str]) -> dict[str, object]:
         return {
             "stale": [stale_unit(root, found, name, dirty) for name in found.stale],
             "moved": [
-                {"unit": name, "places": [place.shown() for place in places]} for name, places in found.moved.items()
+                {"unit": name, "places": [told(place) for place in places]} for name, places in found.moved.items()
             ],
             "planned": found.planned,
             "records": {short_name: spread(found, short_name) for short_name in found.records},
@@ -40,24 +42,45 @@ def stale_unit(root: Path, found: Report, name: str, dirty: set[str]) -> dict[st
     kept = found.linked[name]
     unit = found.stale[name]
     files = {place.file for place in [*kept.anchors, *kept.proofs]}
-    files |= {place.now[0] for place in unit.strayed if place.now is not None}
+    files |= {place.now.file for place in unit.places if place.now is not None}
     for of in [name, *kept.references]:
         short_name, _, number = of.partition(":")
         if short_name in found.records:
             files.add(unit_file(found.records[short_name], number).relative_to(root).as_posix())
     short_name, _, number = name.partition(":")
+    baseline = history.last_written(root, links_path(root, found.records[short_name], number))
     cited = [{"unit": of, "gone": gone} for of, gone in unit.cited.items()]
     return (
         {"unit": name, "state": kept.state.value}
         | ({"cited": cited} if cited else {})
         | {
             "reasons": [reason.value for reason in unit.reasons],
-            "places": [place.shown() for place in unit.strayed],
+            "places": [
+                told(place) | where_it_was(root, baseline, place)
+                for place in unit.places
+                if place.state is not PlaceState.INTACT
+            ],
             "impact": level(found.impact_of(name)),
-            "baseline": history.last_written(root, links_path(root, found.records[short_name], number)),
+            "baseline": baseline,
             "uncommitted": sorted(files & dirty),
         }
     )
+
+
+def told(found: Traced) -> dict[str, object]:
+    place = found.place.model_dump(include={"file", "name"}, exclude_none=True)
+    now = None if found.now is None else found.now.at
+    return {"kind": found.kind.value} | place | {"state": found.state.value, "now": now}
+
+
+def where_it_was(root: Path, baseline: str | None, found: Traced) -> dict[str, object]:
+    # The lines a place that changed or was lost had at the baseline, where the agent reads what they said; None when
+    # the file did not hold them there either, as after a squash merge.
+    if found.now is not None:
+        return {}
+    held = None if baseline is None else history.lines_at(root, baseline, found.place.file)
+    was = located(held, found.place, found.place.file)
+    return {"was": None if was is None else {"start": was.start, "end": was.end}}
 
 
 def spread(found: Report, short_name: str) -> dict[str, object]:

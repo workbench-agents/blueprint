@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/text.py",
-      "start": 5,
-      "end": 5,
+      "lines": 1,
       "name": "TOLERANCE_PERCENT",
-      "fingerprint": "32144b8795f2160d"
+      "fingerprint": "3214-32144b8795f2160d"
     },
     {
       "file": "plugin/cli/blueprint/shared/text.py",
-      "start": 10,
-      "end": 22,
+      "lines": 13,
       "name": "within",
-      "fingerprint": "a48b1dc0bbc57eb3"
+      "fingerprint": "0076-a48b1dc0bbc57eb3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
-      "start": 28,
-      "end": 32,
+      "lines": 5,
       "name": "test_a_text_a_little_over_its_limit_is_accepted",
-      "fingerprint": "d5d40cf5f882c8dc"
+      "fingerprint": "5cd5-d5d40cf5f882c8dc"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
-      "start": 35,
-      "end": 44,
+      "lines": 10,
       "name": "test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else",
-      "fingerprint": "c2a1ce0d62b6dc4e"
+      "fingerprint": "4f14-c2a1ce0d62b6dc4e"
     }
   ],
   "references": {}

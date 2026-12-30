@@ -7,7 +7,7 @@ You judge; the `blueprint` command does the rest. It holds the form of a judgeme
 ## 1. Get the form, the units and what changed
 
 1. `blueprint sync schema` returns the form of a judgement and what each word in it means. Judge with those words.
-2. `blueprint links check` lists the `stale` units, with their reasons and their baseline; the `moved` ones, whose code went to another file; and the `planned` ones, never linked. Take the ones the user named; else the stale and the moved ones. Note now which of them are `verified`, as part 3 needs it and linking overwrites it: `links check` gives the state of a stale unit, `record show --links` that of a moved one. Past about eight, work in batches, a record at a time.
+2. `blueprint links check` lists the `stale` units, with their reasons and their baseline; the `moved` ones, whose code went to another file; and the `planned` ones, never linked. A place that changed has in `was` the lines it had at the baseline: read them there, and never link them as they are. Take the ones the user named; else the stale and the moved ones. Note now which of them are `verified`, as part 3 needs it and linking overwrites it: `links check` gives the state of a stale unit, `record show --links` that of a moved one. Past about eight, work in batches, a record at a time.
 3. For each unit, read its text and its link: `blueprint record show <record> --unit D003 --unit D004 --links`. Read any contract, `CLAUDE.md` or doc that says the same thing: it is the quickest way to tell what was meant.
 
 - **A planned unit:** go to the code. When you doubt what was meant, read the commits that wrote the unit, from `git log -- <the unit's file>`.

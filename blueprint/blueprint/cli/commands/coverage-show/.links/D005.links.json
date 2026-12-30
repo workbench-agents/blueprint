@@ -4,37 +4,33 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
-      "start": 102,
-      "end": 110,
+      "lines": 9,
       "name": "show: the places in step",
-      "fingerprint": "8ef05f024372aa01"
+      "fingerprint": "78bd-8ef05f024372aa01"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
-      "start": 91,
-      "end": 103,
+      "lines": 12,
       "name": "at_now",
-      "fingerprint": "f7c6d664f95bc11c"
+      "fingerprint": "ff22-84b3724ede9079de"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
-      "start": 135,
-      "end": 140,
-      "name": "test_lines_that_shifted_or_moved_are_covered_where_they_are_now",
-      "fingerprint": "3395072cfe28a8ee"
+      "lines": 4,
+      "name": "test_a_stale_unit_covers_nothing",
+      "fingerprint": "1a0e-3e00703dcf195205"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
-      "start": 143,
-      "end": 146,
-      "name": "test_a_stale_unit_covers_nothing",
-      "fingerprint": "3e00703dcf195205"
+      "lines": 6,
+      "name": "test_lines_that_shifted_or_moved_are_covered_where_they_are_now",
+      "fingerprint": "2bd9-3395072cfe28a8ee"
     }
   ],
   "references": {
-    "links:D006": "5cdd82ae5a7cf7c3",
+    "links:D006": "58cd9814622b59c2",
     "links:D040": "1586a34e8fb56902"
   }
 }

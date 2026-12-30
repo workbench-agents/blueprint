@@ -1,37 +1,35 @@
 {
   "state": "verified",
-  "wording": "b10d1130f0f1d878",
+  "wording": "cb42dc642a87d99b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 87,
-      "end": 90,
-      "name": "a proof is anchored by its file and range like the code",
-      "fingerprint": "0832d9f6c0b532df"
+      "lines": 4,
+      "name": "a proof is anchored by its file, number of lines and fingerprint like the code",
+      "fingerprint": "91a6-0832d9f6c0b532df"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 82,
-      "end": 82,
-      "name": "a proof is anchored by its file and range like the code",
-      "fingerprint": "1e9e936961f78c6c"
+      "lines": 1,
+      "name": "a proof is anchored by its file, number of lines and fingerprint like the code",
+      "fingerprint": "1e9e-1e9e936961f78c6c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 799,
-      "end": 844,
+      "lines": 43,
       "name": "A proof is anchored in the same way as the code",
-      "fingerprint": "63b119c6cf1b2332"
+      "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1069,
-      "end": 1073,
-      "name": "a proof is anchored by its file and range like the code",
-      "fingerprint": "65dcad686921ff62"
+      "lines": 5,
+      "name": "a proof is anchored by its file, number of lines and fingerprint like the code",
+      "fingerprint": "4b3e-65dcad686921ff62"
     }
   ],
-  "references": {}
+  "references": {
+    "links:D003": "3ca101ce5cf8f64f"
+  }
 }

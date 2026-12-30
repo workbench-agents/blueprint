@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "start": 12,
-      "end": 14,
+      "lines": 3,
       "name": "LINKS_FOLDER, LINKS_SUFFIX, LINKS_FILE",
-      "fingerprint": "1f3fa24b4546b4d3"
+      "fingerprint": "312b-1f3fa24b4546b4d3"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "start": 21,
-      "end": 22,
+      "lines": 2,
       "name": "links_file",
-      "fingerprint": "840c8ffdd6d98b62"
+      "fingerprint": "9565-840c8ffdd6d98b62"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 799,
-      "end": 844,
+      "lines": 43,
       "name": "In the folder .links of its record, named after the unit",
-      "fingerprint": "63b119c6cf1b2332"
+      "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1239,
-      "end": 1246,
+      "lines": 8,
       "name": "test_link_writes_a_links_file_that_is_missing_or_damaged_while_another_unit_is_damaged",
-      "fingerprint": "2e2771056d7b78c0"
+      "fingerprint": "0291-2e2771056d7b78c0"
     }
   ],
   "references": {}

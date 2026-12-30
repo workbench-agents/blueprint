@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 75,
-      "end": 83,
+      "lines": 9,
       "name": "check_of",
-      "fingerprint": "51189608f7a3c542"
+      "fingerprint": "80c4-51189608f7a3c542"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 159,
-      "end": 169,
-      "name": "test_of_names_a_unit_that_is_in_the_record",
-      "fingerprint": "96d42b539abbdd65"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 226,
-      "end": 231,
+      "lines": 6,
       "name": "test_a_unit_cannot_belong_to_itself",
-      "fingerprint": "778c6a5ec7afa6c9"
+      "fingerprint": "1480-778c6a5ec7afa6c9"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 234,
-      "end": 238,
+      "lines": 11,
+      "name": "test_of_names_a_unit_that_is_in_the_record",
+      "fingerprint": "f582-96d42b539abbdd65"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 5,
       "name": "test_revise_checks_of_like_create",
-      "fingerprint": "44cb1525c617c452"
+      "fingerprint": "2f28-44cb1525c617c452"
     }
   ],
   "references": {}

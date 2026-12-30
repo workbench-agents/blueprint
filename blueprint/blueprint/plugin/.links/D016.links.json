@@ -4,89 +4,77 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 41,
-      "end": 49,
+      "lines": 9,
       "name": "registered for a session start: a compaction or a clear empties the session's file; files over a week old go",
-      "fingerprint": "c5d4c1e575f81a3c"
+      "fingerprint": "4b8d-c5d4c1e575f81a3c"
     },
     {
       "file": "plugin/hooks/linked-units.sh",
-      "start": 20,
-      "end": 20,
-      "name": "in the cache: names kept in a file for each session and each subagent, and left out",
-      "fingerprint": "74c508132f27424f"
-    },
-    {
-      "file": "plugin/hooks/linked-units.sh",
-      "start": 22,
-      "end": 26,
-      "name": "the names forgotten: a compaction or a clear empties the session's file; files over a week old go",
-      "fingerprint": "4324e7bd9e1812a8"
-    },
-    {
-      "file": "plugin/hooks/linked-units.sh",
-      "start": 35,
-      "end": 37,
+      "lines": 3,
       "name": "a file asked about is skipped: names kept in a file for each session and each subagent, and left out",
-      "fingerprint": "ad0885a883b2a1a9"
+      "fingerprint": "c3f7-ad0885a883b2a1a9"
     },
     {
       "file": "plugin/hooks/linked-units.sh",
-      "start": 45,
-      "end": 46,
+      "lines": 1,
+      "name": "in the cache: names kept in a file for each session and each subagent, and left out",
+      "fingerprint": "74c5-74c508132f27424f"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "lines": 2,
       "name": "the file kept: names kept in a file for each session and each subagent, and left out",
-      "fingerprint": "66e3e0d83a08b502"
+      "fingerprint": "af8b-66e3e0d83a08b502"
     },
     {
       "file": "plugin/hooks/linked-units.sh",
-      "start": 56,
-      "end": 58,
+      "lines": 5,
+      "name": "the names forgotten: a compaction or a clear empties the session's file; files over a week old go",
+      "fingerprint": "b87d-4324e7bd9e1812a8"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "lines": 3,
       "name": "units shown: names kept in a file for each session and each subagent, and left out",
-      "fingerprint": "0474d77cb5f7c158"
+      "fingerprint": "b9b7-0474d77cb5f7c158"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_hooks.py",
-      "start": 121,
-      "end": 137,
+      "lines": 17,
       "name": "test_the_linked_units_are_registered_for_a_file_touched_and_a_context_emptied: a compaction or a clear empties the session's file; files over a week old go",
-      "fingerprint": "c15eba1d7376dd62"
+      "fingerprint": "af34-c15eba1d7376dd62"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
-      "start": 82,
-      "end": 91,
-      "name": "test_a_unit_is_shown_once_in_a_session_whatever_file_brings_it: names kept in a file for each session and each subagent, and left out",
-      "fingerprint": "2d09a04c1079dafb"
-    },
-    {
-      "file": "tests/plugin/hooks/test_linked_units.py",
-      "start": 94,
-      "end": 100,
-      "name": "test_another_session_and_each_subagent_are_shown_it_again: names kept in a file for each session and each subagent, and left out",
-      "fingerprint": "0767de979540094b"
-    },
-    {
-      "file": "tests/plugin/hooks/test_linked_units.py",
-      "start": 103,
-      "end": 111,
-      "name": "test_after_a_compaction_the_session_is_shown_it_again_and_its_subagents_are_not: a compaction or a clear empties the session's file; files over a week old go",
-      "fingerprint": "fe305e648432e966"
-    },
-    {
-      "file": "tests/plugin/hooks/test_linked_units.py",
-      "start": 114,
-      "end": 122,
-      "name": "test_a_session_start_drops_what_sessions_of_over_a_week_ago_were_shown: a compaction or a clear empties the session's file; files over a week old go",
-      "fingerprint": "9c0a6430c14ed145"
-    },
-    {
-      "file": "tests/plugin/hooks/test_linked_units.py",
-      "start": 138,
-      "end": 146,
+      "lines": 9,
       "name": "test_a_file_the_command_answered_for_is_not_asked_about_again_and_one_it_did_not_is: names kept in a file for each session and each subagent, and left out",
-      "fingerprint": "82b8b1ddada2f307"
+      "fingerprint": "f43a-82b8b1ddada2f307"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 9,
+      "name": "test_a_session_start_drops_what_sessions_of_over_a_week_ago_were_shown: a compaction or a clear empties the session's file; files over a week old go",
+      "fingerprint": "4a3d-9c0a6430c14ed145"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 10,
+      "name": "test_a_unit_is_shown_once_in_a_session_whatever_file_brings_it: names kept in a file for each session and each subagent, and left out",
+      "fingerprint": "6361-2d09a04c1079dafb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 9,
+      "name": "test_after_a_compaction_the_session_is_shown_it_again_and_its_subagents_are_not: a compaction or a clear empties the session's file; files over a week old go",
+      "fingerprint": "2464-fe305e648432e966"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 7,
+      "name": "test_another_session_and_each_subagent_are_shown_it_again: names kept in a file for each session and each subagent, and left out",
+      "fingerprint": "c291-0767de979540094b"
     }
   ],
   "references": {

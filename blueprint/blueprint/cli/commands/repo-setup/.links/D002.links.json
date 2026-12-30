@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
-      "start": 11,
-      "end": 27,
+      "lines": 17,
       "name": "setup",
-      "fingerprint": "a2f76d84aec9b0ba"
+      "fingerprint": "d5c3-a2f76d84aec9b0ba"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 64,
-      "end": 76,
+      "lines": 13,
       "name": "write_text",
-      "fingerprint": "cece8859ca873899"
+      "fingerprint": "d311-cece8859ca873899"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
-      "start": 32,
-      "end": 43,
+      "lines": 12,
       "name": "test_a_repeat_changes_nothing",
-      "fingerprint": "47a4aa2d92d4b083"
+      "fingerprint": "6656-47a4aa2d92d4b083"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
-      "start": 82,
-      "end": 102,
+      "lines": 21,
       "name": "test_setup_adds_its_section_to_a_file_other_tools_share_and_changes_nothing_else",
-      "fingerprint": "e09597b6d47ecafe"
+      "fingerprint": "121c-e09597b6d47ecafe"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
-      "start": 154,
-      "end": 159,
+      "lines": 6,
       "name": "test_unexpected_arguments_are_invalid_input",
-      "fingerprint": "a11d1d2179298eac"
+      "fingerprint": "eec8-a11d1d2179298eac"
     }
   ],
   "references": {

@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "start": 38,
-      "end": 60,
+      "lines": 23,
       "name": "gaps, outline_blocks",
-      "fingerprint": "77599cacde686345"
+      "fingerprint": "2a06-77599cacde686345"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "start": 72,
-      "end": 74,
+      "lines": 3,
       "name": "outline_text",
-      "fingerprint": "dfb5226efe7cf120"
+      "fingerprint": "915a-dfb5226efe7cf120"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 137,
-      "end": 181,
-      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last",
-      "fingerprint": "f2be2cbcd3b3c37a"
+      "lines": 8,
+      "name": "test_misplaced_units_follow_those_with_no_topic",
+      "fingerprint": "9d3b-2912425624a2cc7e"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
-      "start": 200,
-      "end": 207,
-      "name": "test_misplaced_units_follow_those_with_no_topic",
-      "fingerprint": "2912425624a2cc7e"
+      "lines": 45,
+      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last",
+      "fingerprint": "99c7-f2be2cbcd3b3c37a"
     }
   ],
   "references": {}

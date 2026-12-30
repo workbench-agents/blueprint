@@ -4,51 +4,45 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 151,
-      "end": 157,
-      "name": "show: --unit",
-      "fingerprint": "2a67cd808eb00125"
+      "lines": 9,
+      "name": "show: --links",
+      "fingerprint": "35e0-e496e123d9965481"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 180,
-      "end": 188,
-      "name": "show: --links",
-      "fingerprint": "bd422d8f2b392010"
+      "lines": 7,
+      "name": "show: --unit",
+      "fingerprint": "97ee-2a67cd808eb00125"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 134,
-      "end": 148,
-      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show",
-      "fingerprint": "17812740c31585fc"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 215,
-      "end": 227,
-      "name": "test_with_unit_no_file_but_those_of_the_units_asked_for_is_read",
-      "fingerprint": "b59ad47d29cc18e4"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 306,
-      "end": 312,
-      "name": "test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for",
-      "fingerprint": "ba0bdfa3d9d1871c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "start": 337,
-      "end": 348,
+      "lines": 12,
       "name": "test_a_damaged_links_file_stops_show_of_the_record_and_of_its_unit_with_links",
-      "fingerprint": "cab2fcdf5f4c4027"
+      "fingerprint": "52ae-cab2fcdf5f4c4027"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 15,
+      "name": "test_only_a_damaged_file_of_the_units_asked_for_stops_show",
+      "fingerprint": "69ef-17812740c31585fc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for",
+      "fingerprint": "3bc9-ba0bdfa3d9d1871c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 13,
+      "name": "test_with_unit_no_file_but_those_of_the_units_asked_for_is_read",
+      "fingerprint": "69ef-b59ad47d29cc18e4"
     }
   ],
   "references": {
     "record-show:D013": "f927d8729607eddf",
-    "record-show:D014": "3131c98482566abc"
+    "record-show:D014": "419ae5b9346e26c9"
   }
 }

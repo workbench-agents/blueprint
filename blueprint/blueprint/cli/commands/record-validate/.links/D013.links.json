@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 154,
-      "end": 163,
+      "lines": 10,
       "name": "coverage_issues",
-      "fingerprint": "be8f359964ec9913"
+      "fingerprint": "1ddc-be8f359964ec9913"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 84,
-      "end": 102,
+      "lines": 19,
       "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none",
-      "fingerprint": "b5dd89c937f8fcb2"
+      "fingerprint": "4d8f-b5dd89c937f8fcb2"
     }
   ],
   "references": {}

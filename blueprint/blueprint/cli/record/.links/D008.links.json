@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/tree/store.py",
-      "start": 12,
-      "end": 38,
+      "lines": 27,
       "name": "records, records_under",
-      "fingerprint": "676b9979733db841"
+      "fingerprint": "9d9b-676b9979733db841"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
-      "start": 123,
-      "end": 131,
+      "lines": 9,
       "name": "test_the_walk_skips_symlinked_and_dot_folders",
-      "fingerprint": "7f9bbe7f45770e7e"
+      "fingerprint": "bb81-7f9bbe7f45770e7e"
     }
   ],
   "references": {}

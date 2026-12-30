@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 52,
-      "end": 63,
-      "name": "unit_file_issues",
-      "fingerprint": "369dc02515c4a7ad"
+      "lines": 23,
+      "name": "issues_of",
+      "fingerprint": "12dd-1dc37d26c34a56bb"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "start": 231,
-      "end": 253,
-      "name": "issues_of",
-      "fingerprint": "1dc37d26c34a56bb"
+      "lines": 12,
+      "name": "unit_file_issues",
+      "fingerprint": "fac5-369dc02515c4a7ad"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 99,
-      "end": 121,
+      "lines": 23,
       "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked",
-      "fingerprint": "273cfb19c96733e8"
+      "fingerprint": "af34-273cfb19c96733e8"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "start": 163,
-      "end": 169,
+      "lines": 7,
       "name": "test_a_unit_file_that_is_not_json_is_an_issue",
-      "fingerprint": "6d8d35256c19e006"
+      "fingerprint": "1589-6d8d35256c19e006"
     }
   ],
   "references": {}

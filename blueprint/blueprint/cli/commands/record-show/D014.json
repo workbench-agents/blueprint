@@ -1,8 +1,8 @@
 {
   "id": "D014",
   "title": "--links returns the state, code and tests of each unit shown",
-  "statement": "With `--links`, and only then, `record show` returns `links`: for each decision and constraint shown, its `state`, `anchors` and `proofs`, as `unit link` takes them, and any `unproven` claims ([[links:D045]]). A component's unit never linked is planned; a system's is left out ([[links:D042]]).",
-  "why": "A reader then never opens a file in `.links`, and sends a place it read back to `unit link`. No fingerprint or reference is returned: whether a link still holds is the stale check's answer ([[links:D020]]), which follows an anchor through the diff. The user's decision, #432.",
+  "statement": "With `--links`, and only then, `record show` returns `links`: each decision's and constraint's `state`, any `unproven` claims, and `anchors` and `proofs` at their lines now, as `unit link` takes them, or null when gone from their file. A component's unit never linked is planned; a system's is left out ([[links:D042]]).",
+  "why": "A reader then never opens a file in `.links`, and sends a place it read back to `unit link`. No fingerprint or reference is returned: whether a link still holds, and where code went that left its file, is the stale check's answer ([[links:D020]]). The user's decision, #432.",
   "topic": "interface",
   "section": "output"
 }

@@ -1,64 +1,68 @@
 {
   "state": "implemented",
-  "wording": "c42c2ebf0d742c82",
+  "wording": "0c609a2e326b1260",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/code.py",
-      "start": 18,
-      "end": 21,
-      "name": "lines_of",
-      "fingerprint": "87fbaf82a648f220"
+      "lines": 4,
+      "name": "fingerprint",
+      "fingerprint": "7928-adc72ded4af132e0"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
-      "start": 24,
-      "end": 27,
-      "name": "fingerprint",
-      "fingerprint": "b096ca777b7111aa"
+      "lines": 4,
+      "name": "lines_of",
+      "fingerprint": "d030-87fbaf82a648f220"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 2,
+      "name": "the mark, the first 4 of the same hash of the first line alone",
+      "fingerprint": "49a6-5c1075d5cc11be80"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 25,
-      "end": 25,
+      "lines": 1,
       "name": "FINGERPRINT_LENGTH",
-      "fingerprint": "ce05e3defa953ff4"
+      "fingerprint": "ce05-ce05e3defa953ff4"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 799,
-      "end": 844,
-      "name": "SHA-256 over the lines, its first 16 characters",
-      "fingerprint": "63b119c6cf1b2332"
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "with the mark, a search tries the runs whose first line has it",
+      "fingerprint": "2b47-376fc14b4de130df"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 997,
-      "end": 1002,
-      "name": "test_a_changed_line_gives_another_fingerprint",
-      "fingerprint": "b8ebc5dda1afd3bd"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1005,
-      "end": 1009,
-      "name": "test_a_fingerprint_reads_crlf_line_endings_as_lf",
-      "fingerprint": "847d846c8026a486"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1012,
-      "end": 1017,
-      "name": "test_a_final_newline_added_or_dropped_gives_another_fingerprint",
-      "fingerprint": "573d930ce86c9bae"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1020,
-      "end": 1025,
+      "lines": 6,
       "name": "Only a CR before the LF is dropped",
-      "fingerprint": "942c3b9b1173802a"
+      "fingerprint": "6530-e83152d2f53d96c7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 43,
+      "name": "SHA-256 over the lines, its first 16 characters",
+      "fingerprint": "3e3f-521dd846e82690fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 6,
+      "name": "test_a_changed_line_gives_another_fingerprint",
+      "fingerprint": "8253-b8ebc5dda1afd3bd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 6,
+      "name": "test_a_final_newline_added_or_dropped_gives_another_fingerprint",
+      "fingerprint": "7eef-573d930ce86c9bae"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 5,
+      "name": "test_a_fingerprint_reads_crlf_line_endings_as_lf",
+      "fingerprint": "9569-847d846c8026a486"
     }
   ],
   "references": {}

@@ -1,0 +1,7 @@
+{
+  "id": "R014",
+  "title": "Line numbers in the links file",
+  "statement": "A links file would keep the first and the last line of each place beside its fingerprint, and `unit link` would refuse old ones once the code moved in its file.",
+  "why": "They only said where to look first, and which of several copies was the nearest. Every edit above a place made them wrong, parallel branches conflicted on them, and an agent that read them there could link other code. Kept until #628.",
+  "of": "D003"
+}

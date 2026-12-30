@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "start": 102,
-      "end": 115,
+      "lines": 14,
       "name": "tops, structure_issues",
-      "fingerprint": "7f2cb0436ed54c38"
+      "fingerprint": "e2ee-7f2cb0436ed54c38"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 92,
-      "end": 99,
-      "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record",
-      "fingerprint": "f3b615ac31e17b28"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 102,
-      "end": 107,
+      "lines": 6,
       "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record",
-      "fingerprint": "9c4e56bf1d429733"
+      "fingerprint": "d583-9c4e56bf1d429733"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 110,
-      "end": 115,
-      "name": "test_two_top_records_each_report_the_other",
-      "fingerprint": "4e74ffea6345617a"
+      "lines": 8,
+      "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record",
+      "fingerprint": "d6c9-f3b615ac31e17b28"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 118,
-      "end": 127,
+      "lines": 10,
       "name": "test_two_records_with_one_short_name_are_each_reported_and_the_name_is_refused",
-      "fingerprint": "fc559bece11229d4"
+      "fingerprint": "c506-fc559bece11229d4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 6,
+      "name": "test_two_top_records_each_report_the_other",
+      "fingerprint": "ae4d-4e74ffea6345617a"
     }
   ],
   "references": {}

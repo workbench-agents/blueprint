@@ -4,89 +4,77 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/index.py",
-      "start": 16,
-      "end": 19,
+      "lines": 4,
       "name": "the index of commands: every call but one for help is a noun and a verb",
-      "fingerprint": "5a32f81044b86b76"
+      "fingerprint": "eb1a-5a32f81044b86b76"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 15,
-      "end": 17,
+      "lines": 3,
       "name": "command_of: every call but one for help is a noun and a verb",
-      "fingerprint": "7cb78e1b36682056"
+      "fingerprint": "d8f7-7cb78e1b36682056"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 40,
-      "end": 41,
+      "lines": 2,
       "name": "dispatch answers a call for help first: every call but one for help is a noun and a verb",
-      "fingerprint": "959e3d6eaa7443a8"
+      "fingerprint": "6c39-959e3d6eaa7443a8"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
-      "start": 83,
-      "end": 97,
+      "lines": 15,
       "name": "main: every call gets one JSON reply",
-      "fingerprint": "2f8213940efc8836"
+      "fingerprint": "a158-2f8213940efc8836"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
-      "start": 68,
-      "end": 82,
+      "lines": 15,
       "name": "to_json: every call gets one JSON reply",
-      "fingerprint": "130377d729fa7f42"
+      "fingerprint": "c267-130377d729fa7f42"
     },
     {
       "file": "plugin/cli/blueprint/shared/stdin.py",
-      "start": 24,
-      "end": 47,
+      "lines": 24,
       "name": "read_input: what a command takes beyond its flags goes in as JSON",
-      "fingerprint": "f728e72d9b7f5db2"
+      "fingerprint": "1ddf-f728e72d9b7f5db2"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 38,
-      "end": 43,
+      "lines": 6,
       "name": "test_standard_input_reaches_the_command: what a command takes beyond its flags goes in as JSON",
-      "fingerprint": "4272a2fea479fab3"
+      "fingerprint": "0a28-4272a2fea479fab3"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_index.py",
-      "start": 6,
-      "end": 7,
+      "lines": 2,
       "name": "test_every_command_is_a_noun_and_a_verb: every call but one for help is a noun and a verb",
-      "fingerprint": "04755f55a0091143"
+      "fingerprint": "bf37-04755f55a0091143"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "start": 10,
-      "end": 29,
-      "name": "test_unknown_command_says_what_can_be_run: every call but one for help is a noun and a verb; test_unknown_command_says_what_can_be_run: every call gets one JSON reply",
-      "fingerprint": "c56c0505fa44b4a3"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "start": 37,
-      "end": 43,
+      "lines": 7,
       "name": "test_help_and_no_command_list_every_command: every call but one for help is a noun and a verb",
-      "fingerprint": "1786e29ccde5cbb6"
+      "fingerprint": "e0e7-1786e29ccde5cbb6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 20,
+      "name": "test_unknown_command_says_what_can_be_run: every call but one for help is a noun and a verb; test_unknown_command_says_what_can_be_run: every call gets one JSON reply",
+      "fingerprint": "af34-c56c0505fa44b4a3"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
-      "start": 21,
-      "end": 27,
+      "lines": 7,
       "name": "test_status_is_the_first_name_of_every_reply: every call gets one JSON reply",
-      "fingerprint": "63223045788da4c2"
+      "fingerprint": "e4db-63223045788da4c2"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_stdin.py",
-      "start": 9,
-      "end": 14,
+      "lines": 6,
       "name": "test_input_that_is_not_json_is_refused: what a command takes beyond its flags goes in as JSON",
-      "fingerprint": "737c08b68fe74086"
+      "fingerprint": "8571-737c08b68fe74086"
     }
   ],
   "references": {

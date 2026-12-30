@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "start": 59,
-      "end": 60,
-      "name": "folder_issues: a dot-name",
-      "fingerprint": "3a921d505d6bdfa0"
+      "lines": 2,
+      "name": "beside the top record: a dot-name",
+      "fingerprint": "7987-4c08d93ebffa4e5e"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "start": 127,
-      "end": 128,
-      "name": "beside the top record: a dot-name",
-      "fingerprint": "4c08d93ebffa4e5e"
+      "lines": 2,
+      "name": "folder_issues: a dot-name",
+      "fingerprint": "b1c7-3a921d505d6bdfa0"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 28,
-      "end": 35,
+      "lines": 8,
       "name": "test_a_name_that_starts_with_a_dot_is_skipped",
-      "fingerprint": "9e3ae2a3132b6528"
+      "fingerprint": "2966-9e3ae2a3132b6528"
     }
   ],
   "references": {

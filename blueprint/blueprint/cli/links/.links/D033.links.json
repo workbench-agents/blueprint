@@ -1,82 +1,90 @@
 {
   "state": "implemented",
-  "wording": "cf27dd7fc19ff3a1",
+  "wording": "41c85ff9eb4d36fc",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "start": 36,
-      "end": 60,
+      "lines": 14,
+      "name": "each place not intact with its state and where it is now, or the lines it had at the baseline",
+      "fingerprint": "6b43-643e5ba628294868"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 30,
       "name": "its baseline and files not committed",
-      "fingerprint": "00b28e6ede583299"
+      "fingerprint": "b748-e86c7d0dc2f5368a"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 84,
-      "end": 98,
-      "name": "each place not intact with its state and where it is now",
-      "fingerprint": "9cba01858ff76e53"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/stale.py",
-      "start": 144,
-      "end": 192,
+      "lines": 51,
       "name": "each stale unit named with its state and reasons; each cited unit reworded or gone",
-      "fingerprint": "fb20e8176b9e7eb7"
+      "fingerprint": "f69a-50aa77874c1a8f1a"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 57,
-      "end": 73,
-      "name": "each stale unit named with its state and reasons",
-      "fingerprint": "4031fe754a182c0e"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 170,
-      "end": 179,
-      "name": "each cited unit reworded or gone",
-      "fingerprint": "046729cf60aa6e49"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 256,
-      "end": 261,
-      "name": "each cited unit reworded or gone",
-      "fingerprint": "88290f1e0e3ad16b"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 284,
-      "end": 288,
-      "name": "each stale unit named with its state and reasons",
-      "fingerprint": "8372d104b5596a50"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 560,
-      "end": 567,
-      "name": "each place not intact with its state and where it is now",
-      "fingerprint": "832b2c9011943beb"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 710,
-      "end": 717,
-      "name": "its baseline and files not committed",
-      "fingerprint": "92a61fb3a71df05c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 720,
-      "end": 723,
+      "lines": 4,
       "name": "Files not committed",
-      "fingerprint": "a5a39683667d61a0"
+      "fingerprint": "433a-a5a39683667d61a0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "each cited unit reworded or gone",
+      "fingerprint": "4b64-88290f1e0e3ad16b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 10,
+      "name": "each cited unit reworded or gone",
+      "fingerprint": "6fe0-046729cf60aa6e49"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "each place not intact is named with its state, and no other",
+      "fingerprint": "98e5-8d9e1ec977190caf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "each place not intact with where it is now",
+      "fingerprint": "93da-06ad1c6f45d6ae63"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "each stale unit named with its state and reasons",
+      "fingerprint": "7c67-8372d104b5596a50"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 16,
+      "name": "each stale unit named with its state and reasons",
+      "fingerprint": "334c-47a606dd2b494177"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "its baseline and files not committed",
+      "fingerprint": "afee-92a61fb3a71df05c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 9,
+      "name": "the lines it had at the baseline, if it was there",
+      "fingerprint": "44d1-bab5595dc4ff7974"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "when not found, the lines it had at the baseline",
+      "fingerprint": "039b-dacc372f2a6ed556"
     }
   ],
   "references": {
-    "links:D007": "e6e375ceed4fbe5d",
+    "links:D007": "2e199e29aebdd1d4",
     "links:D016": "e74418782137eff3",
     "links:D021": "9db4422f015d82d8",
     "sync:D002": "886518128d338e5a"

@@ -4,17 +4,15 @@
   "anchors": [
     {
       "file": ".github/workflows/stale-units.yml",
-      "start": 6,
-      "end": 11,
-      "name": "name and triggers: The stale check runs on every push to a pull request, as a check of its own beside the records check",
-      "fingerprint": "818693ff3d3426cb"
+      "lines": 19,
+      "name": "Refuse stale units: It fails while an implemented or verified unit is stale",
+      "fingerprint": "6bed-b04baccd9d7b16c9"
     },
     {
       "file": ".github/workflows/stale-units.yml",
-      "start": 29,
-      "end": 47,
-      "name": "Refuse stale units: It fails while an implemented or verified unit is stale",
-      "fingerprint": "5fd8050aabbc2fe3"
+      "lines": 6,
+      "name": "name and triggers: The stale check runs on every push to a pull request, as a check of its own beside the records check",
+      "fingerprint": "223d-818693ff3d3426cb"
     }
   ],
   "proofs": [],

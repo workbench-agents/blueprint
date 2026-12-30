@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 220,
-      "end": 220,
+      "lines": 1,
       "name": "validate: structure issues last",
-      "fingerprint": "869271d178cb27d9"
+      "fingerprint": "8692-869271d178cb27d9"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "start": 83,
-      "end": 100,
+      "lines": 18,
       "name": "beside_top, duplicate",
-      "fingerprint": "cd470f12139f1920"
+      "fingerprint": "617d-cd470f12139f1920"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 95,
-      "end": 102,
+      "lines": 8,
       "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record",
-      "fingerprint": "f3b615ac31e17b28"
+      "fingerprint": "d6c9-f3b615ac31e17b28"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 133,
-      "end": 136,
+      "lines": 4,
       "name": "test_structure_issues_come_last_in_a_records_list",
-      "fingerprint": "f39750f81f4c0ea3"
+      "fingerprint": "5cab-f39750f81f4c0ea3"
     }
   ],
   "references": {

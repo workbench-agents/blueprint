@@ -120,12 +120,23 @@ def test_show_gives_the_wording_of_the_units_it_cites(linked, cli):
     assert unit["cites"] == {"auth:D001": {"title": UNIT["title"], "statement": UNIT["statement"]}}
 
 
+def test_show_gives_the_wording_of_a_unit_cited_in_another_record(linked, cli):
+    record = linked / "blueprint" / "auth" / "record.json"
+    record.write_text(json.dumps(json.loads(record.read_text()) | {"types": ["system", "code"]}))
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    fields = UNIT | {"title": "Paid", "statement": "As [[auth:D001]]."}
+    assert cli("unit", "create", "billing", "--kind", "D", stdin=fields)[0] == 0
+    assert cli("unit", "link", "billing", "--unit", "D001", stdin=LINK)[0] == 0
+    [unit] = show(cli, "billing")["units"]
+    assert unit["cites"] == {"auth:D001": {"title": UNIT["title"], "statement": UNIT["statement"]}}
+
+
 def test_show_finds_code_that_shifted_and_code_that_moved_to_another_file(linked, cli):
     (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
     git(linked, "mv", "tests/test_login.py", "tests/test_signin.py")
     [unit] = show(cli, "auth")["units"]
     assert unit["anchors"]["A1"] == {"at": "src/login.py:5-6", "text": "def login(user):\n    return check(user)\n"}
-    assert unit["proofs"]["P1"]["at"] == "tests/test_signin.py:1-2"
+    assert unit["proofs"]["P1"] == {"at": "tests/test_signin.py:1-2", "text": TEST}
 
 
 @pytest.mark.parametrize(
@@ -224,10 +235,12 @@ def test_a_record_named_is_shown_with_the_units_that_wait_in_it_and_no_other(lin
     assert [unit["unit"] for unit in show(cli, "billing")["units"]] == ["billing:D002"]
 
 
-def test_the_same_finding_again_writes_nothing_though_the_code_shifted(linked, cli):
+def test_the_same_finding_again_writes_nothing_though_the_code_moved(linked, cli):
+    # Else its baseline moves though nothing new was found.
     found_unproven(cli)
+    commit(linked, "verify")
     before = links_file(linked, "D001").read_bytes()
-    (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
+    git(linked, "mv", "src/login.py", "src/signin.py")
     found_unproven(cli)
     assert links_file(linked, "D001").read_bytes() == before
 
@@ -267,20 +280,21 @@ def test_an_unproven_unit_waits_again_once_it_is_linked_after_a_change(linked, c
     assert (again["waiting"], again["unproven"], kept(cli)) == ({"auth": ["D001"]}, {}, None)
 
 
-@pytest.mark.parametrize("file", ["src/login.py", "src/signin.py"])
-def test_an_unproven_unit_waits_again_once_it_is_linked_where_its_code_went(linked, cli, file):
-    # Shifted in its file, or in another: the text is the same, and what stands around it may not be.
+@pytest.mark.parametrize(("file", "again"), [("src/login.py", False), ("src/signin.py", True)])
+def test_an_unproven_unit_waits_again_once_it_is_linked_in_another_file(linked, cli, file, again):
+    # The text is the same, and what stands around it in another file may not be. Shifted in its own, it is the same
+    # link.
     found_unproven(cli)
     commit(linked, "verify")
-    if file == "src/login.py":
-        (linked / file).write_text("# new\n" + (linked / file).read_text())
-    else:
+    if again:
         git(linked, "mv", "src/login.py", file)
+    else:
+        (linked / file).write_text("# new\n" + (linked / file).read_text())
     [unit] = show(cli, "auth", "--unit", "D001")["units"]
     start, end = unit["anchors"]["A1"]["at"].partition(":")[2].split("-")
     link = LINK | {"anchors": [{"file": file, "start": int(start), "end": int(end)}]}
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=link)[0] == 0
-    assert (show(cli)["waiting"], kept(cli)) == ({"auth": ["D001"]}, None)
+    assert (show(cli)["waiting"], kept(cli)) == (({"auth": ["D001"]}, None) if again else ({}, KEPT))
 
 
 def test_sending_the_same_link_again_keeps_what_was_found_unproven(linked, cli):
@@ -392,7 +406,7 @@ def test_a_unit_verified_where_its_code_shifted_is_not_stale(linked, cli):
     commit(linked, "shift")
     judge(cli, judged(cli))
     commit(linked, "verify")
-    assert json.loads(links_file(linked, "D001").read_text())["anchors"][0]["start"] == 5
+    assert state(linked) == "verified"
     assert cli("links", "check")[1]["stale"] == []
 
 
@@ -491,10 +505,10 @@ def test_the_ids_follow_the_order_of_the_places_and_a_judgement_of_another_order
     assert "is not as `verify show` gave it" in refused(cli, sent)["message"]
 
 
-def test_a_unit_whose_link_is_wrong_keeps_the_lines_it_was_linked_at(linked, cli):
+def test_a_unit_whose_link_is_wrong_keeps_its_links_file_as_it_was(linked, cli):
     # Else its baseline moves though nothing was confirmed.
     before = links_file(linked, "D001").read_bytes()
-    (linked / "src" / "login.py").write_text("# new\n" + (linked / "src" / "login.py").read_text())
+    git(linked, "mv", "src/login.py", "src/signin.py")
     judge(cli, judged(cli, UNPROVEN))
     assert links_file(linked, "D001").read_bytes() == before
 
@@ -525,8 +539,18 @@ def test_a_rejected_approach_is_neither_shown_nor_judged(linked, cli):
     assert "auth:R001 is not linked" in reply["message"]
 
 
-def test_a_judgement_with_wrong_ids_alone_is_invalid(linked, cli):
-    assert refused(cli, judged(cli, PROVEN | {"anchors": ["A7"]}))["error"] == "invalid_input"
+@pytest.mark.parametrize(
+    ("wrong", "told"),
+    [
+        ({"anchors": ["A7"]}, "auth:D001 has no A7"),
+        ({"proofs": [{"proof": "P9", "breaks": "return None in login"}]}, "auth:D001 has no P9"),
+        ({"proofs": [{"proof": "A1", "breaks": "return None in login"}]}, "proof"),
+    ],
+)
+def test_a_judgement_with_wrong_ids_alone_is_invalid(linked, cli, wrong, told):
+    reply = refused(cli, judged(cli, PROVEN | wrong))
+    assert reply["error"] == "invalid_input"
+    assert told in reply["message"]
 
 
 def test_the_units_to_fix_are_named_with_the_most_serious_first(linked, cli):

@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "start": 61,
-      "end": 65,
+      "lines": 5,
       "name": "folder_issues: a folder with no record file",
-      "fingerprint": "9ac77a355df9eddf"
+      "fingerprint": "97d6-9ac77a355df9eddf"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "start": 114,
-      "end": 115,
+      "lines": 2,
       "name": "structure_issues: no record",
-      "fingerprint": "a3133cb8680ebfc8"
+      "fingerprint": "f424-a3133cb8680ebfc8"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 49,
-      "end": 53,
-      "name": "test_with_no_record_a_fault_in_the_records_folder_is_not_reported",
-      "fingerprint": "395ebcf141ee1429"
+      "lines": 17,
+      "name": "test_a_folder_record_create_has_not_written_into_yet_is_reported_until_the_write_ends",
+      "fingerprint": "acd2-5c38ec690f6f4dda"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "start": 56,
-      "end": 72,
-      "name": "test_a_folder_record_create_has_not_written_into_yet_is_reported_until_the_write_ends",
-      "fingerprint": "5c38ec690f6f4dda"
+      "lines": 5,
+      "name": "test_with_no_record_a_fault_in_the_records_folder_is_not_reported",
+      "fingerprint": "3ef7-395ebcf141ee1429"
     }
   ],
   "references": {

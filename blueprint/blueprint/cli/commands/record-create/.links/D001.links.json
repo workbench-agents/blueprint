@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "start": 88,
-      "end": 106,
+      "lines": 19,
       "name": "missing_under, create",
-      "fingerprint": "6ed91d104ab4837a"
+      "fingerprint": "2af8-6ed91d104ab4837a"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
-      "start": 41,
-      "end": 51,
+      "lines": 11,
       "name": "find: not found",
-      "fingerprint": "fcfaacd4e54f7888"
+      "fingerprint": "f2dd-fcfaacd4e54f7888"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "start": 36,
-      "end": 50,
-      "name": "test_under_is_required_and_its_hint_names_tree_init_when_there_is_no_tree",
-      "fingerprint": "46aee2770a63b493"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "start": 53,
-      "end": 60,
-      "name": "test_under_has_to_name_a_record",
-      "fingerprint": "5a7240e04278f0a5"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "start": 63,
-      "end": 68,
+      "lines": 6,
       "name": "test_under_has_to_be_a_short_name",
-      "fingerprint": "b9199c28a6a80eea"
+      "fingerprint": "639d-b9199c28a6a80eea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 8,
+      "name": "test_under_has_to_name_a_record",
+      "fingerprint": "6ecb-5a7240e04278f0a5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 15,
+      "name": "test_under_is_required_and_its_hint_names_tree_init_when_there_is_no_tree",
+      "fingerprint": "5a4d-46aee2770a63b493"
     }
   ],
   "references": {}

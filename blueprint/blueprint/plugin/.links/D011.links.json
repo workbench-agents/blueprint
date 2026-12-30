@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 16,
-      "end": 28,
+      "lines": 13,
       "name": "registered at session start",
-      "fingerprint": "f0d10e71e07ecb5e"
+      "fingerprint": "495b-f0d10e71e07ecb5e"
     },
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 65,
-      "end": 78,
+      "lines": 14,
       "name": "registered at subagent start",
-      "fingerprint": "aafc873aae9be726"
+      "fingerprint": "4620-aafc873aae9be726"
     },
     {
       "file": "plugin/hooks/records-note.sh",
-      "start": 9,
-      "end": 14,
+      "lines": 6,
       "name": "the hook tells Claude about records",
-      "fingerprint": "cc6e1cfa905256f8"
+      "fingerprint": "3b24-cc6e1cfa905256f8"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 58,
-      "end": 58,
+      "lines": 1,
       "name": "nothing goes into CLAUDE.md",
-      "fingerprint": "c30c9196e09a5b24"
+      "fingerprint": "c30c-c30c9196e09a5b24"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_hooks.py",
-      "start": 72,
-      "end": 74,
-      "name": "test_the_records_note_runs_when_a_session_starts_and_after_a_compaction",
-      "fingerprint": "bbb33fe3af963e37"
+      "lines": 12,
+      "name": "test_each_subagent_is_told_that_records_change_only_through_the_cli",
+      "fingerprint": "02f4-0f34b3fe37180833"
     },
     {
       "file": "tests/plugin/hooks/test_hooks.py",
-      "start": 97,
-      "end": 108,
-      "name": "test_each_subagent_is_told_that_records_change_only_through_the_cli",
-      "fingerprint": "0f34b3fe37180833"
+      "lines": 3,
+      "name": "test_the_records_note_runs_when_a_session_starts_and_after_a_compaction",
+      "fingerprint": "abb5-bbb33fe3af963e37"
     },
     {
       "file": "tests/plugin/hooks/test_records_note.py",
-      "start": 41,
-      "end": 45,
+      "lines": 5,
       "name": "test_claude_is_told_that_records_change_only_through_the_cli",
-      "fingerprint": "e2d1073a6369acde"
+      "fingerprint": "4670-e2d1073a6369acde"
     }
   ],
   "references": {}

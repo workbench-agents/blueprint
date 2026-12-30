@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "start": 13,
-      "end": 29,
+      "lines": 17,
       "name": "repo_root: records live in the repository of the code they describe",
-      "fingerprint": "f8c411b156898cc3"
+      "fingerprint": "cd46-f8c411b156898cc3"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
-      "start": 12,
-      "end": 17,
+      "lines": 6,
       "name": "records: records live in the repository of the code they describe",
-      "fingerprint": "443f7176ac64bb5f"
+      "fingerprint": "9d9b-443f7176ac64bb5f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
-      "start": 9,
-      "end": 15,
-      "name": "test_the_repository_is_found_from_a_folder_inside_it: records live in the repository of the code they describe",
-      "fingerprint": "cf10fc3fc4554dcd"
+      "lines": 7,
+      "name": "test_outside_a_git_repository_is_an_environment_error: records live in the repository of the code they describe",
+      "fingerprint": "3618-99ae28250f086614"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
-      "start": 18,
-      "end": 24,
-      "name": "test_outside_a_git_repository_is_an_environment_error: records live in the repository of the code they describe",
-      "fingerprint": "99ae28250f086614"
+      "lines": 7,
+      "name": "test_the_repository_is_found_from_a_folder_inside_it: records live in the repository of the code they describe",
+      "fingerprint": "588c-cf10fc3fc4554dcd"
     }
   ],
   "references": {}

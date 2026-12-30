@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 72,
-      "end": 80,
+      "lines": 9,
       "name": "check_of",
-      "fingerprint": "51189608f7a3c542"
+      "fingerprint": "80c4-51189608f7a3c542"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "start": 76,
-      "end": 80,
+      "lines": 5,
       "name": "NewUnit.of",
-      "fingerprint": "1c1ff41f9e40f5a7"
+      "fingerprint": "4fda-1c1ff41f9e40f5a7"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 129,
-      "end": 139,
+      "lines": 11,
       "name": "test_of_names_a_unit_that_is_in_the_record",
-      "fingerprint": "96d42b539abbdd65"
+      "fingerprint": "f582-96d42b539abbdd65"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
-      "start": 54,
-      "end": 74,
+      "lines": 21,
       "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused",
-      "fingerprint": "29ede7efc162737f"
+      "fingerprint": "af34-29ede7efc162737f"
     }
   ],
   "references": {}

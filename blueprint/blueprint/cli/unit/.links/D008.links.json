@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 24,
-      "end": 31,
+      "lines": 8,
       "name": "files_of",
-      "fingerprint": "a9fb57d18669dd58"
+      "fingerprint": "4b72-a9fb57d18669dd58"
     },
     {
       "file": "plugin/cli/blueprint/unit/removal.py",
-      "start": 53,
-      "end": 56,
+      "lines": 4,
       "name": "remove: the hint",
-      "fingerprint": "c8fe34ea08de16bf"
+      "fingerprint": "9e36-c8fe34ea08de16bf"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 609,
-      "end": 625,
+      "lines": 17,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers",
-      "fingerprint": "f54511bfccbb588e"
+      "fingerprint": "2616-f54511bfccbb588e"
     }
   ],
   "references": {

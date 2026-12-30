@@ -4,61 +4,53 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 70,
-      "end": 77,
+      "lines": 8,
       "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss",
-      "fingerprint": "d578a7f19144e29f"
+      "fingerprint": "d440-d578a7f19144e29f"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 80,
-      "end": 94,
+      "lines": 15,
       "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss",
-      "fingerprint": "354f208df99a59e1"
+      "fingerprint": "baee-354f208df99a59e1"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "start": 112,
-      "end": 114,
+      "lines": 3,
       "name": "Such a proof serves the claim",
-      "fingerprint": "b8161a2c68c8fb90"
+      "fingerprint": "88bd-b8161a2c68c8fb90"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 175,
-      "end": 177,
+      "lines": 3,
       "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss; Such a proof serves the claim",
-      "fingerprint": "f30df1d4a5547c8d"
+      "fingerprint": "2ee7-3b18a0f73f334708"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 349,
-      "end": 351,
+      "lines": 3,
       "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss; Such a proof serves the claim",
-      "fingerprint": "3b18a0f73f334708"
+      "fingerprint": "ca5c-f30df1d4a5547c8d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 360,
-      "end": 375,
+      "lines": 16,
       "name": "Each proof named serves the claim",
-      "fingerprint": "f70464bbc49efe17"
+      "fingerprint": "430b-f70464bbc49efe17"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
-      "start": 14,
-      "end": 35,
+      "lines": 5,
       "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss",
-      "fingerprint": "6c0d2f53aadb6f1c"
+      "fingerprint": "a16c-2b8bf8b2d57bc10d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
-      "start": 38,
-      "end": 42,
+      "lines": 22,
       "name": "A claim that is unproven or unlinked can name the proofs that catch it breaking in some way, with a note on the way they miss",
-      "fingerprint": "2b8bf8b2d57bc10d"
+      "fingerprint": "af34-6c0d2f53aadb6f1c"
     }
   ],
   "references": {}

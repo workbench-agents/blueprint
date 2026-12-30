@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
-      "start": 11,
-      "end": 12,
-      "name": "the workflow's permissions: one job draws with no token that can write; the other checks nothing out and runs no code",
-      "fingerprint": "e8f2263b0413f251"
+      "lines": 6,
+      "name": "the job that writes: one job draws with no token that can write; the other checks nothing out and runs no code",
+      "fingerprint": "02ed-a09e225ac39fda21"
     },
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
-      "start": 39,
-      "end": 44,
-      "name": "the job that writes: one job draws with no token that can write; the other checks nothing out and runs no code",
-      "fingerprint": "a09e225ac39fda21"
+      "lines": 2,
+      "name": "the workflow's permissions: one job draws with no token that can write; the other checks nothing out and runs no code",
+      "fingerprint": "3526-e8f2263b0413f251"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
-      "start": 137,
-      "end": 142,
+      "lines": 6,
       "name": "test_only_the_job_that_runs_no_code_of_the_repository_can_write: one job draws with no token that can write; the other checks nothing out and runs no code",
-      "fingerprint": "534c0cc0a63567c1"
+      "fingerprint": "fec5-534c0cc0a63567c1"
     }
   ],
   "references": {}

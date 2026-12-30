@@ -4,19 +4,17 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
-      "start": 68,
-      "end": 88,
+      "lines": 21,
       "name": "outline_fields, misplaced_fields",
-      "fingerprint": "2af382be5794960b"
+      "fingerprint": "03ca-2af382be5794960b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "start": 117,
-      "end": 147,
+      "lines": 31,
       "name": "test_a_unit_whose_place_the_record_does_not_allow_is_returned_as_misplaced_and_covers_nothing",
-      "fingerprint": "8ef784edb92dc52b"
+      "fingerprint": "af34-8ef784edb92dc52b"
     }
   ],
   "references": {}

@@ -4,68 +4,59 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 94,
-      "end": 125,
+      "lines": 32,
       "name": "PostToolUse and PostToolUseFailure: A hook in the plugin runs the stale check after the agent commits and after it pushes",
-      "fingerprint": "0a7d68a4b99418b7"
+      "fingerprint": "cf16-0a7d68a4b99418b7"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "start": 13,
-      "end": 18,
-      "name": "only after a commit or a push: A hook in the plugin runs the stale check after the agent commits and after it pushes",
-      "fingerprint": "36a355b88ae8e041"
-    },
-    {
-      "file": "plugin/hooks/stale-warning.sh",
-      "start": 34,
-      "end": 35,
-      "name": "runs blueprint links check: A hook in the plugin runs the stale check after the agent commits and after it pushes",
-      "fingerprint": "e6af4861cb634710"
-    },
-    {
-      "file": "plugin/hooks/stale-warning.sh",
-      "start": 38,
-      "end": 41,
+      "lines": 4,
       "name": "It names the stale units and sends the agent to sync, not to link them by hand",
-      "fingerprint": "60faa0ff31682f0d"
+      "fingerprint": "a408-60faa0ff31682f0d"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "start": 41,
-      "end": 44,
+      "lines": 4,
       "name": "a note, and exit 0: It only warns",
-      "fingerprint": "897a91d44324efb0"
+      "fingerprint": "b295-897a91d44324efb0"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "lines": 6,
+      "name": "only after a commit or a push: A hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "fingerprint": "58bf-36a355b88ae8e041"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "lines": 2,
+      "name": "runs blueprint links check: A hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "fingerprint": "7461-e6af4861cb634710"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_hooks.py",
-      "start": 111,
-      "end": 118,
+      "lines": 8,
       "name": "test_the_stale_warning_is_registered_for_git_commands_that_worked_and_that_failed: A hook in the plugin runs the stale check after the agent commits and after it pushes",
-      "fingerprint": "87f3a081a7eb2feb"
+      "fingerprint": "5c5a-87f3a081a7eb2feb"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
-      "start": 67,
-      "end": 85,
-      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: A hook in the plugin runs the stale check after the agent commits and after it pushes; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: It only warns",
-      "fingerprint": "96974167e88088cb"
-    },
-    {
-      "file": "tests/plugin/hooks/test_stale_warning.py",
-      "start": 67,
-      "end": 88,
+      "lines": 22,
       "name": "It names the stale units and sends the agent to sync, not to link them by hand",
-      "fingerprint": "f3d1259974634af7"
+      "fingerprint": "af34-f3d1259974634af7"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
-      "start": 91,
-      "end": 94,
+      "lines": 19,
+      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: A hook in the plugin runs the stale check after the agent commits and after it pushes; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: It only warns",
+      "fingerprint": "af34-96974167e88088cb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 4,
       "name": "test_after_any_other_command_nothing_is_checked: A hook in the plugin runs the stale check after the agent commits and after it pushes",
-      "fingerprint": "3c1c55c2a0c9b06f"
+      "fingerprint": "77a6-3c1c55c2a0c9b06f"
     }
   ],
   "references": {}

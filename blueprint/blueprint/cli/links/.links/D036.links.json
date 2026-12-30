@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/history.py",
-      "start": 11,
-      "end": 11,
+      "lines": 1,
       "name": "RENAMES",
-      "fingerprint": "13a1f5e5bb44ec4d"
+      "fingerprint": "13a1-13a1f5e5bb44ec4d"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
-      "start": 33,
-      "end": 47,
+      "lines": 15,
       "name": "changes",
-      "fingerprint": "6a3333134b2d0a29"
+      "fingerprint": "ed2f-6a3333134b2d0a29"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "start": 570,
-      "end": 576,
+      "lines": 7,
       "name": "test_a_git_setting_does_not_change_where_a_renamed_place_is_found",
-      "fingerprint": "c830903549ba07bb"
+      "fingerprint": "67f8-c830903549ba07bb"
     }
   ],
   "references": {}

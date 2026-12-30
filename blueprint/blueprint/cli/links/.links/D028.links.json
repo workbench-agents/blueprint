@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 207,
-      "end": 214,
+      "lines": 8,
       "name": "the reply",
-      "fingerprint": "d1dd93314e9b92cb"
+      "fingerprint": "7677-d1dd93314e9b92cb"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 799,
-      "end": 844,
-      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings",
-      "fingerprint": "63b119c6cf1b2332"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 851,
-      "end": 857,
+      "lines": 7,
       "name": "Whether the file was written",
-      "fingerprint": "67a9a3f643c5e6ea"
+      "fingerprint": "35c8-67a9a3f643c5e6ea"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 991,
-      "end": 994,
+      "lines": 4,
       "name": "test_a_unit_linked_with_no_proof_is_implemented_and_reported_as_a_gap",
-      "fingerprint": "ca34c2df3c04f4c7"
+      "fingerprint": "5ab3-ca34c2df3c04f4c7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 43,
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings",
+      "fingerprint": "3e3f-521dd846e82690fd"
     }
   ],
   "references": {

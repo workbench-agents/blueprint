@@ -4,89 +4,77 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 37,
-      "end": 41,
-      "name": "the units that wait are those implemented and not stale",
-      "fingerprint": "e2e86e1ddb500301"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 57,
-      "end": 63,
-      "name": "verify show refuses a unit that is not linked or is stale",
-      "fingerprint": "c5b97720ebafb627"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 59,
-      "end": 62,
+      "lines": 4,
       "name": "the refusal says that sync comes first",
-      "fingerprint": "e8ae40abcc325768"
+      "fingerprint": "ca09-e8ae40abcc325768"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 83,
-      "end": 89,
-      "name": "verify show refuses a unit that is not linked or is stale",
-      "fingerprint": "72819b5854b7c760"
+      "lines": 7,
+      "name": "the units that wait are those implemented and not stale",
+      "fingerprint": "46a5-566561660c2e3f91"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "start": 121,
-      "end": 123,
+      "lines": 3,
       "name": "verify judge refuses a unit that is not linked or is stale",
-      "fingerprint": "82cd1a35bc4863cd"
+      "fingerprint": "57df-82cd1a35bc4863cd"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 7,
+      "name": "verify show refuses a unit that is not linked or is stale",
+      "fingerprint": "053c-c5b97720ebafb627"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 7,
+      "name": "verify show refuses a unit that is not linked or is stale",
+      "fingerprint": "4083-72819b5854b7c760"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 93,
-      "end": 98,
-      "name": "the units that wait are those implemented and not stale",
-      "fingerprint": "02cf9955108abae7"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 101,
-      "end": 103,
-      "name": "test_an_implemented_unit_that_went_stale_does_not_wait",
-      "fingerprint": "a741712892e48699"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 131,
-      "end": 142,
-      "name": "verify show refuses a unit that is not linked or is stale",
-      "fingerprint": "95975f8c25b61923"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 196,
-      "end": 202,
-      "name": "a unit judged unproven is named apart, and its claims can be read",
-      "fingerprint": "caa75a152e58ea70"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 205,
-      "end": 213,
+      "lines": 9,
       "name": "Every unit that waits",
-      "fingerprint": "30dd3f19307d8997"
+      "fingerprint": "bde8-30dd3f19307d8997"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 457,
-      "end": 474,
-      "name": "verify judge refuses a unit that is not linked or is stale",
-      "fingerprint": "529b0b795c7818e3"
+      "lines": 7,
+      "name": "a unit judged unproven is named apart, and its claims can be read",
+      "fingerprint": "afa5-caa75a152e58ea70"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "start": 563,
-      "end": 570,
+      "lines": 3,
+      "name": "test_an_implemented_unit_that_went_stale_does_not_wait",
+      "fingerprint": "862a-a741712892e48699"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "the units that wait are those implemented and not stale",
+      "fingerprint": "0dc7-02cf9955108abae7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
       "name": "verify judge refuses a unit that is not linked or is stale",
-      "fingerprint": "0ba93cd24471e405"
+      "fingerprint": "d88c-0ba93cd24471e405"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 18,
+      "name": "verify judge refuses a unit that is not linked or is stale",
+      "fingerprint": "2150-529b0b795c7818e3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 12,
+      "name": "verify show refuses a unit that is not linked or is stale",
+      "fingerprint": "af34-95975f8c25b61923"
     }
   ],
   "references": {

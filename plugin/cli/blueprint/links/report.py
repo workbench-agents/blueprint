@@ -4,9 +4,10 @@ from pathlib import Path
 
 from blueprint.links import history
 from blueprint.links import store as links
+from blueprint.links.code import Located, content_of
 from blueprint.links.impact import HighImpact, impact
 from blueprint.links.model import LinksFile, Place
-from blueprint.links.stale import Checked, Elsewhere, Kind, PlaceState, Strayed, checked
+from blueprint.links.stale import Checked, Elsewhere, Kind, PlaceState, Traced, checked
 from blueprint.record import state as states
 from blueprint.record.faults import damaged_units, refuse_damaged
 from blueprint.shared import repo
@@ -18,15 +19,22 @@ from blueprint.unit.store import read_units, unit_file, unit_numbers
 
 
 @dataclass(frozen=True)
+class InStep:
+    # A unit that is not stale: its links, each place under the file its code is in now, and where that code is.
+    links: LinksFile
+    anchors: list[Located]
+    proofs: list[Located]
+
+
+@dataclass(frozen=True)
 class Report:
     records: dict[str, Path]
     # The links file of every unit that has one that names code: each unit is stale or intact.
     linked: dict[str, LinksFile]
     stale: dict[str, Checked]
-    # The links of the units that are not stale, with each place at the lines its code is at now.
-    intact: dict[str, LinksFile]
+    intact: dict[str, InStep]
     # Of those, the places whose lines are in another file than the links file says (links:D040).
-    moved: dict[str, list[Strayed]]
+    moved: dict[str, list[Traced]]
     planned: list[str]
     # Every unit that another one cites, or belongs to.
     cited: set[str]
@@ -69,12 +77,13 @@ def report(root: Path) -> Report:
             # Every unit file counts, as any of them may be one a linked unit cites.
             damaged[short_name] = damaged_units(folder, units) + [links.links_file(folder, of) for of in broken]
         refuse_damaged(root, damaged)
+        content = cache(partial(content_of, root))
         changes = cache(partial(history.changes, root))
         found = {
-            name: checked(Elsewhere(root, paths[name], changes), name, kept, cites[name], wordings)
+            name: checked(Elsewhere(root, paths[name], content, changes), name, kept, cites[name], wordings)
             for name, kept in linked.items()
         }
-    in_step = {name: unit.strayed for name, unit in found.items() if not unit.reasons}
+    in_step = {name: unit.places for name, unit in found.items() if not unit.reasons}
     gone = {name: [place for place in places if place.state is PlaceState.MOVED] for name, places in in_step.items()}
     return Report(
         records=records,
@@ -88,16 +97,15 @@ def report(root: Path) -> Report:
     )
 
 
-def at_now(kept: LinksFile, strayed: list[Strayed]) -> LinksFile:
-    # The links with each place that shifted or moved at the lines it is at now. Two that are now at the same lines are
-    # one place.
-    gone = {(found.kind, found.place.key): found.now for found in strayed if found.now is not None}
+def at_now(kept: LinksFile, places: list[Traced]) -> InStep:
+    # Two places whose lines are now the same are one.
+    def of(kind: Kind) -> list[Located]:
+        found = [one.now for one in places if one.kind is kind and one.now is not None]
+        return list({(now.file, now.start, now.end): now for now in found}.values())
 
-    def now(kind: Kind, places: list[Place]) -> list[Place]:
-        found: dict[tuple[str, int, int], Place] = {}
-        for place in places:
-            file, start, end = key = gone.get((kind, place.key), place.key)
-            found[key] = place.model_copy(update={"file": file, "start": start, "end": end})
-        return list(found.values())
+    def stored(found: list[Located]) -> list[Place]:
+        return [now.place.model_copy(update={"file": now.file}) for now in found]
 
-    return kept.model_copy(update={"anchors": now(Kind.ANCHOR, kept.anchors), "proofs": now(Kind.PROOF, kept.proofs)})
+    anchors, proofs = of(Kind.ANCHOR), of(Kind.PROOF)
+    links = kept.model_copy(update={"anchors": stored(anchors), "proofs": stored(proofs)})
+    return InStep(links, anchors, proofs)

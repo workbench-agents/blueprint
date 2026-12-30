@@ -4,61 +4,53 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "start": 31,
-      "end": 64,
+      "lines": 34,
       "name": "held_marks, held_sections",
-      "fingerprint": "0d7cc78d98af0eab"
+      "fingerprint": "d1ee-0d7cc78d98af0eab"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 78,
-      "end": 97,
-      "name": "test_a_mark_on_a_place_that_has_units_is_a_conflict",
-      "fingerprint": "0f0c1995f39b3691"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 100,
-      "end": 112,
-      "name": "test_a_declared_section_that_has_units_cannot_be_left_out",
-      "fingerprint": "fa3e0d47464b5a03"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 126,
-      "end": 130,
-      "name": "test_a_unit_already_out_of_place_does_not_block_the_outline",
-      "fingerprint": "f288b06ae574f9a6"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 156,
-      "end": 164,
-      "name": "test_a_unit_already_in_a_marked_place_does_not_block_keeping_the_mark",
-      "fingerprint": "8acf6c1f30f8b113"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 167,
-      "end": 171,
-      "name": "test_a_mark_the_outline_adds_is_held_to_a_unit_already_there",
-      "fingerprint": "73fc86eb34454a4b"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 174,
-      "end": 194,
-      "name": "test_a_unit_whose_place_is_not_in_the_outline_does_not_block_it",
-      "fingerprint": "b911de3209381207"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "start": 216,
-      "end": 232,
+      "lines": 17,
       "name": "test_a_changed_mark_is_held_only_to_the_units_it_newly_covers",
-      "fingerprint": "8f51646db5464f64"
+      "fingerprint": "af34-8f51646db5464f64"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 13,
+      "name": "test_a_declared_section_that_has_units_cannot_be_left_out",
+      "fingerprint": "4a5b-fa3e0d47464b5a03"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 20,
+      "name": "test_a_mark_on_a_place_that_has_units_is_a_conflict",
+      "fingerprint": "af34-0f0c1995f39b3691"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 5,
+      "name": "test_a_mark_the_outline_adds_is_held_to_a_unit_already_there",
+      "fingerprint": "595c-73fc86eb34454a4b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 9,
+      "name": "test_a_unit_already_in_a_marked_place_does_not_block_keeping_the_mark",
+      "fingerprint": "c403-8acf6c1f30f8b113"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 5,
+      "name": "test_a_unit_already_out_of_place_does_not_block_the_outline",
+      "fingerprint": "734d-f288b06ae574f9a6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 21,
+      "name": "test_a_unit_whose_place_is_not_in_the_outline_does_not_block_it",
+      "fingerprint": "af34-b911de3209381207"
     }
   ],
   "references": {}

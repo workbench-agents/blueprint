@@ -37,13 +37,15 @@ def schema(args: list[str]) -> dict[str, object]:
 def waiting(found: Report) -> dict[str, list[str]]:
     # The units whose link, as it is now, no verifier has judged right.
     return by_record(
-        name for name, links in found.intact.items() if links.state is UnitState.IMPLEMENTED and not links.unproven
+        name
+        for name, held in found.intact.items()
+        if held.links.state is UnitState.IMPLEMENTED and not held.links.unproven
     )
 
 
 def unproven(found: Report) -> dict[str, list[str]]:
     # The units judged, whose link is right and which have a claim with no proof (verify-judge:D008).
-    return by_record(name for name, links in found.intact.items() if links.unproven)
+    return by_record(name for name, held in found.intact.items() if held.links.unproven)
 
 
 def by_record(names: Iterable[str]) -> dict[str, list[str]]:
@@ -166,8 +168,8 @@ def state_in(found: Report, judged: Verification, verdicts: dict[str, Verdict]) 
     # A link that is wrong is judged again once it is put right, so nothing is kept of it.
     kept = [Unproven(claim=claim.claim, note=claim.note or "") for claim in open_claims(judged)]
     judged_as = {"state": state, "unproven": kept if verdict is Verdict.UNPROVEN else []}
-    links = found.intact[judged.unit]
-    # When nothing new was found nothing is written, so a place that shifted keeps the lines and the baseline it had.
+    links = found.intact[judged.unit].links
+    # When nothing new was found nothing is written, so a place that moved keeps the file and the baseline it had.
     same = (links.state, links.unproven) == (state, judged_as["unproven"])
     return found.linked[judged.unit] if same else links.model_copy(update=judged_as)
 

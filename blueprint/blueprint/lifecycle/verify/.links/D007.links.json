@@ -4,17 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 20,
-      "end": 20,
+      "lines": 1,
       "name": "Part by part, changes that make the claim false; Proven only when an assertion fails for every plain one",
-      "fingerprint": "d87fd81f4061a552"
+      "fingerprint": "d87f-d87fd81f4061a552"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 26,
-      "end": 26,
+      "lines": 1,
       "name": "Tries the cases the tests leave out",
-      "fingerprint": "882356157692070a"
+      "fingerprint": "8823-882356157692070a"
     }
   ],
   "proofs": [],

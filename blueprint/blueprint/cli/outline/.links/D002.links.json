@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/model.py",
-      "start": 18,
-      "end": 22,
-      "name": "refuse_twice",
-      "fingerprint": "878deb11bc6aeb02"
+      "lines": 50,
+      "name": "DeclaredSection, NotApplicable, Outline",
+      "fingerprint": "46a1-a18942b7e93abe6b"
     },
     {
       "file": "plugin/cli/blueprint/outline/model.py",
-      "start": 25,
-      "end": 74,
-      "name": "DeclaredSection, NotApplicable, Outline",
-      "fingerprint": "a18942b7e93abe6b"
+      "lines": 5,
+      "name": "refuse_twice",
+      "fingerprint": "29bd-878deb11bc6aeb02"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
-      "start": 12,
-      "end": 21,
-      "name": "test_the_schema_holds_the_sections_and_the_marks_with_their_limits",
-      "fingerprint": "e1f121ef100c67c3"
+      "lines": 27,
+      "name": "test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written",
+      "fingerprint": "af34-ed8952983e366fd7"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
-      "start": 24,
-      "end": 50,
-      "name": "test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written",
-      "fingerprint": "ed8952983e366fd7"
+      "lines": 10,
+      "name": "test_the_schema_holds_the_sections_and_the_marks_with_their_limits",
+      "fingerprint": "162e-e1f121ef100c67c3"
     }
   ],
   "references": {}

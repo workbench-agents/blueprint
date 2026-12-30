@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 174,
-      "end": 174,
-      "name": "unit revise takes all written fields and overwrites the file",
-      "fingerprint": "cdf1da538dd6e496"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 183,
-      "end": 186,
+      "lines": 4,
       "name": "the checks of a new unit are run",
-      "fingerprint": "422fffe28a81484a"
+      "fingerprint": "471a-422fffe28a81484a"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 186,
-      "end": 188,
+      "lines": 1,
+      "name": "unit revise takes all written fields and overwrites the file",
+      "fingerprint": "cdf1-cdf1da538dd6e496"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/commands.py",
+      "lines": 3,
       "name": "unit revise takes all written fields and overwrites the file; sending the same content twice changes nothing",
-      "fingerprint": "c041b75a00dd8b27"
+      "fingerprint": "8d7e-c041b75a00dd8b27"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 143,
-      "end": 153,
-      "name": "unit revise takes all written fields and overwrites the file; the unit keeps its number",
-      "fingerprint": "683ef5745f0d89f6"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 156,
-      "end": 164,
+      "lines": 9,
       "name": "sending the same content twice changes nothing",
-      "fingerprint": "0cae3f380742e419"
+      "fingerprint": "c4bf-0cae3f380742e419"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 187,
-      "end": 194,
+      "lines": 5,
       "name": "the checks of a new unit are run",
-      "fingerprint": "9d2209f7a5746d23"
+      "fingerprint": "2f28-44cb1525c617c452"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 205,
-      "end": 209,
+      "lines": 8,
       "name": "the checks of a new unit are run",
-      "fingerprint": "44cb1525c617c452"
+      "fingerprint": "f47e-9d2209f7a5746d23"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 11,
+      "name": "unit revise takes all written fields and overwrites the file; the unit keeps its number",
+      "fingerprint": "9ca7-683ef5745f0d89f6"
     }
   ],
   "references": {}

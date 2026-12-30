@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
-      "start": 94,
-      "end": 98,
+      "lines": 5,
       "name": "the environment keyed by the lock: The environment is in the user's cache, one per lock, never in the plugin's folder",
-      "fingerprint": "d7ebebfde24a53b8"
+      "fingerprint": "f23a-d7ebebfde24a53b8"
     },
     {
       "file": "plugin/bin/blueprint",
-      "start": 106,
-      "end": 106,
+      "lines": 1,
       "name": "uv run --locked: The launcher runs the bundled CLI with --locked",
-      "fingerprint": "4b6e92dea7225740"
+      "fingerprint": "4b6e-4b6e92dea7225740"
     },
     {
       "file": "plugin/cli/pyproject.toml",
-      "start": 9,
-      "end": 9,
+      "lines": 1,
       "name": "dependencies: plugin/cli is a uv project whose pyproject lists pydantic, pinned in uv.lock",
-      "fingerprint": "fce46e056bf7ed7f"
+      "fingerprint": "fce4-fce46e056bf7ed7f"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 112,
-      "end": 122,
+      "lines": 11,
       "name": "test_a_lock_out_of_step_with_the_project_is_refused_not_rewritten: The launcher runs the bundled CLI with --locked",
-      "fingerprint": "13494d433a0c52bf"
+      "fingerprint": "286e-13494d433a0c52bf"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 125,
-      "end": 137,
-      "name": "test_the_environment_is_kept_in_the_cache_of_a_read_only_plugin: The environment is in the user's cache, one per lock, never in the plugin's folder",
-      "fingerprint": "fbc975bc3c3dc5d4"
-    },
-    {
-      "file": "tests/plugin/bin/test_blueprint.py",
-      "start": 140,
-      "end": 147,
+      "lines": 8,
       "name": "test_nothing_is_written_into_a_writable_plugin: The environment is in the user's cache, one per lock, never in the plugin's folder",
-      "fingerprint": "86d19d2d2b13c499"
+      "fingerprint": "729d-86d19d2d2b13c499"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 13,
+      "name": "test_the_environment_is_kept_in_the_cache_of_a_read_only_plugin: The environment is in the user's cache, one per lock, never in the plugin's folder",
+      "fingerprint": "21fc-fbc975bc3c3dc5d4"
     },
     {
       "file": "tests/plugin/cli/test_run.py",
-      "start": 20,
-      "end": 24,
+      "lines": 5,
       "name": "test_the_tests_run_against_the_dependency_versions_the_plugin_ships: plugin/cli is a uv project whose pyproject lists pydantic, pinned in uv.lock",
-      "fingerprint": "5e13c1e5ca7f7b6a"
+      "fingerprint": "a2f8-5e13c1e5ca7f7b6a"
     }
   ],
   "references": {
