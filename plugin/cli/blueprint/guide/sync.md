@@ -7,7 +7,7 @@ You judge; the `blueprint` command does the rest. It holds the form of a judgeme
 ## 1. Get the form, the units and what changed
 
 1. `blueprint sync schema` returns the form of a judgement and what each word in it means. Judge with those words.
-2. `blueprint links check` lists the `stale` units, with their reasons and their baseline; the `moved` ones, whose code went to another file; and the `planned` ones, never linked. Take the ones the user named; else the stale and the moved ones. Past about eight, work in batches, a record at a time.
+2. `blueprint links check` lists the `stale` units, with their reasons and their baseline; the `moved` ones, whose code went to another file; and the `planned` ones, never linked. Take the ones the user named; else the stale and the moved ones. Note now which of them are `verified`, as part 3 needs it and linking overwrites it: `links check` gives the state of a stale unit, `record show --links` that of a moved one. Past about eight, work in batches, a record at a time.
 3. For each unit, read its text and its link: `blueprint record show <record> --unit D003 --unit D004 --links`. Read any contract, `CLAUDE.md` or doc that says the same thing: it is the quickest way to tell what was meant.
 
 - **A planned unit:** go to the code. When you doubt what was meant, read the commits that wrote the unit, from `git log -- <the unit's file>`.
@@ -38,7 +38,7 @@ Write the JSON to a temporary file, one or more units in it, and run `blueprint 
 
 Did what you read break a unit you were not asked about, or settle something that no unit records, such as a new rule? Name it to the user with its lines, and write no unit for it: only the user knows why it was decided.
 
-**Then have the links verified.** When units were linked, start the skill `blueprint:verify` with their names. It judges the links in a context of its own, without what you know of them: don't tell it what you think. Judge each unit in its `to_fix` again, with what it found, and send that. Do this once: what is still wrong after it goes in the report.
+**Then have the units verified that were so before.** Linking a changed unit again makes it `implemented`. When some of those you linked were `verified` before, by your note from part 1, and are not any more, start the skill `blueprint:verify` with the names of those, and no others: it costs far more than sync. For the other units you linked, start it only when the user asks. It judges the links in a context of its own, without what you know of them: don't tell it what you think. Judge each unit in its `to_fix` again, with what it found, and send that. Do this once: what is still wrong after it goes in the report.
 
 ## 4. Look at the changed code no unit covers
 
@@ -54,12 +54,12 @@ Imports, signatures and closing brackets need only a glance. Read each other str
 
 1. **What the user has to decide**, one item each, in the order of the reply's `to_decide`: a conflict, with what the unit says, what the code does and where, and both ways out; a unit to revise, with its new wording, and any rule or doc that still says the old thing; a unit not built, with what is missing; a unit in step that waits for their word, and why; then the units you propose, ready to be written.
 2. **The table** of the reply. In a pull request, put it in the description.
-3. **The claims with no proof**, from the verifier's report, or from the reply when it did not run, and any old link that was wrong. Say whether you ran the proofs. Run them only in an environment that is already set up. Never break code to test a proof, unless in a copy with a throwaway home folder.
+3. **The claims with no proof**, from the verifier's report for the units it judged and from the reply for the others, and any old link that was wrong. Say how many units you linked no verifier has judged. Say whether you ran the proofs. Run them only in an environment that is already set up. Never break code to test a proof, unless in a copy with a throwaway home folder.
 4. **How many stretches of uncovered code held no decision.**
 
 ## 6. Once the user decided
 
 - They agree to a unit you proposed: `blueprint unit create <record> --kind D`, with its fields on standard input. Then judge it and send it.
 - They agree to new wording: `blueprint unit revise <record> --unit D003`, with every field but `id`, on standard input. Then judge the unit again and send it, with `--approved`, as they have agreed.
-- They agree to link a unit that waited: send the same judgement with `--approved <record>:D003`.
+- They agree to link a unit that waited: send the same judgement with `--approved <record>:D003`. One that was `verified` before then goes to the skill `blueprint:verify`, as in part 3.
 - The code was wrong: once it is fixed, judge the unit again.

@@ -7,7 +7,7 @@
       "start": 41,
       "end": 41,
       "name": "it sees the units, their code and tests, and nothing of the session that linked them",
-      "fingerprint": "2cc48a706a4b353c"
+      "fingerprint": "409280356c0602b9"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -18,8 +18,8 @@
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 41,
-      "end": 41,
+      "start": 49,
+      "end": 49,
       "name": "what it finds comes back to the session that started it",
       "fingerprint": "115f34ec96dc4842"
     },

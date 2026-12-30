@@ -11,10 +11,10 @@
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 47,
-      "end": 47,
+      "start": 57,
+      "end": 57,
       "name": "a claim with no proof is reported",
-      "fingerprint": "6ba3597ce7aedd45"
+      "fingerprint": "0aa7e46c4151fc79"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

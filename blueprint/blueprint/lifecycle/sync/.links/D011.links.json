@@ -7,14 +7,14 @@
       "start": 29,
       "end": 47,
       "name": "the merge gate: the pull request cannot merge while it is stale",
-      "fingerprint": "73ea9a8129151dc9"
+      "fingerprint": "5fd8050aabbc2fe3"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "start": 51,
-      "end": 53,
+      "start": 63,
+      "end": 65,
       "name": "until the unit is revised or the code fixed, and it is returned to implemented",
-      "fingerprint": "11de3dee3bbb67a6"
+      "fingerprint": "cbc4b2cd816f6b21"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -25,8 +25,8 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "start": 165,
-      "end": 166,
+      "start": 164,
+      "end": 165,
       "name": "judge: only linked units are written: a raised unit is not linked, so it stays stale",
       "fingerprint": "aacfd9b4b04542b7"
     }

@@ -7,14 +7,14 @@
       "start": 29,
       "end": 47,
       "name": "the stale check refuses the merge",
-      "fingerprint": "73ea9a8129151dc9"
+      "fingerprint": "5fd8050aabbc2fe3"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
       "start": 41,
       "end": 41,
       "name": "the warning does not start it; commits may collect first",
-      "fingerprint": "2c9a788b7acf4191"
+      "fingerprint": "b295bea7a4681a81"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",

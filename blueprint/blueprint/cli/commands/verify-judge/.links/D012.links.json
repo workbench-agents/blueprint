@@ -7,12 +7,12 @@
       "start": 41,
       "end": 41,
       "name": "which sync links again",
-      "fingerprint": "2cc48a706a4b353c"
+      "fingerprint": "409280356c0602b9"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 28,
-      "end": 28,
+      "start": 36,
+      "end": 36,
       "name": "The note names the tests",
       "fingerprint": "42d80dad90af4b29"
     },

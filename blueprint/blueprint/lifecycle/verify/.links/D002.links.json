@@ -7,7 +7,7 @@
       "start": 41,
       "end": 41,
       "name": "which judges it again with sync",
-      "fingerprint": "2cc48a706a4b353c"
+      "fingerprint": "409280356c0602b9"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -18,29 +18,29 @@
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 28,
-      "end": 28,
+      "start": 36,
+      "end": 36,
       "name": "It looks for a test only when the proofs do not hold a claim",
       "fingerprint": "42d80dad90af4b29"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 33,
-      "end": 33,
-      "name": "It looks for no better anchor; It looks for a test only when the proofs do not hold a claim",
+      "start": 41,
+      "end": 41,
+      "name": "It looks for a test only when the proofs do not hold a claim; It looks for no better anchor",
       "fingerprint": "babea4d155f36564"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 37,
-      "end": 37,
+      "start": 45,
+      "end": 45,
       "name": "Verify edits no code, no link and no wording, and records what it judged with verify judge alone",
       "fingerprint": "b071a461d6793721"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
-      "start": 43,
-      "end": 43,
+      "start": 51,
+      "end": 51,
       "name": "A unit whose link or code is wrong it names to the session that asked",
       "fingerprint": "042185fc0642048d"
     }
