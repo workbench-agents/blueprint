@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "wording": "f466470f862be233",
+  "wording": "e5c9e35a5e926a6f",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
       "lines": 14,
-      "name": "Coverage.missing: missing lists the empty required topics and sections",
+      "name": "Coverage.missing: missing lists the required topics and sections that are empty and not marked",
       "fingerprint": "244f-76190013cc9b77a7"
     },
     {
@@ -29,7 +29,7 @@
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
       "lines": 8,
-      "name": "outline_fields: missing lists the empty required topics and sections; outline_fields: missing is always there",
+      "name": "outline_fields: missing lists the required topics and sections that are empty and not marked; outline_fields: missing is always there",
       "fingerprint": "03ca-b61568f0922f4881"
     }
   ],
@@ -43,19 +43,37 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 6,
-      "name": "test_a_declared_section_is_in_the_outline_and_never_missing: missing lists the empty required topics and sections",
+      "name": "test_a_declared_section_is_in_the_outline_and_never_missing: missing lists the required topics and sections that are empty and not marked",
       "fingerprint": "448e-0aa03b8556a9ed6f"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 8,
-      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: missing lists the empty required topics and sections",
+      "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections: missing lists the required topics and sections that are empty and not marked",
+      "fingerprint": "5cd6-11fca999261098a7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 7,
+      "name": "test_a_mark_on_a_section_is_carried_by_the_section: missing lists the required topics and sections that are empty and not marked",
+      "fingerprint": "a9af-36d208a9ff3830ad"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 8,
+      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: missing lists the required topics and sections that are empty and not marked",
       "fingerprint": "e720-c7f9aa3bf65c87bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 15,
+      "name": "test_a_place_holds_its_own_units_only_and_with_one_in_each_nothing_is_missing: missing is always there",
+      "fingerprint": "8276-9594112e8bb5f1f2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 4,
-      "name": "test_a_unit_in_a_section_covers_its_topic_but_not_the_other_sections: missing lists the empty required topics and sections",
+      "name": "test_a_unit_in_a_section_covers_its_topic_but_not_the_other_sections: missing lists the required topics and sections that are empty and not marked",
       "fingerprint": "a824-10f0add03fd20281"
     },
     {
@@ -67,7 +85,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 11,
-      "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent: missing lists the empty required topics and sections",
+      "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent: missing lists the required topics and sections that are empty and not marked",
       "fingerprint": "b845-6d6d95c360d063b7"
     },
     {

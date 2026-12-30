@@ -5,7 +5,7 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 7,
-      "name": "show: the coverage: record show returns each required topic and section with the units that cover it",
+      "name": "show: the coverage: beside the record and its units, each required topic and section with the units that cover it",
       "fingerprint": "165c-fa297645c61d641d"
     },
     {
@@ -23,14 +23,20 @@
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
       "lines": 2,
-      "name": "Coverage.numbers: record show returns each required topic and section with the units that cover it",
+      "name": "Coverage.numbers: beside the record and its units, each required topic and section with the units that cover it",
       "fingerprint": "2d68-d0b15c58e6ea12ee"
     },
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
       "lines": 20,
-      "name": "Coverage.outline: record show returns each required topic and section with the units that cover it",
+      "name": "Coverage.outline: beside the record and its units, each required topic and section with the units that cover it",
       "fingerprint": "a385-ff888eadee733e2b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 3,
+      "name": "cover: placed: beside the record and its units, each required topic and section with the units that cover it",
+      "fingerprint": "14b4-bd7555b0d2f800e8"
     },
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
@@ -40,6 +46,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
+      "name": "test_json_is_the_format_when_none_is_named_and_may_be_named: beside the record and its units, each required topic and section with the units that cover it",
+      "fingerprint": "6049-ac5aa8d09a62f349"
+    },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 8,
@@ -55,8 +67,14 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 8,
-      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: record show returns each required topic and section with the units that cover it; test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: or that it has neither",
+      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: beside the record and its units, each required topic and section with the units that cover it; test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: or that it has neither",
       "fingerprint": "e720-c7f9aa3bf65c87bf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 5,
+      "name": "test_a_section_two_types_require_is_one_place: beside the record and its units, each required topic and section with the units that cover it",
+      "fingerprint": "a5c8-e19aaef3051a80b5"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
@@ -67,8 +85,14 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 11,
-      "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent: record show returns each required topic and section with the units that cover it; test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent: or that it has neither",
+      "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent: beside the record and its units, each required topic and section with the units that cover it; test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent: or that it has neither",
       "fingerprint": "b845-6d6d95c360d063b7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 7,
+      "name": "test_the_units_of_one_place_are_listed_by_kind_and_number: beside the record and its units, each required topic and section with the units that cover it",
+      "fingerprint": "793a-f77268eed1cd11fd"
     }
   ],
   "references": {}

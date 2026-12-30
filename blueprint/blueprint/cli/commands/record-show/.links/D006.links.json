@@ -66,6 +66,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 15,
+      "name": "test_a_place_holds_its_own_units_only_and_with_one_in_each_nothing_is_missing: units holds only the units placed directly there, by kind and number",
+      "fingerprint": "8276-9594112e8bb5f1f2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 5,
       "name": "test_a_section_two_types_require_is_one_place: outline lists the topics in order",
       "fingerprint": "a5c8-e19aaef3051a80b5"
@@ -83,19 +89,5 @@
       "fingerprint": "793a-f77268eed1cd11fd"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "units of a section holds only the units placed in it, not those of its topic",
-      "note": "coverage.py:43 adding the topic's own units to each section stays green: no test of the JSON places a unit directly in a topic that has sections. One in interface, with failure asserted empty, would close it."
-    },
-    {
-      "claim": "units of a topic holds only the units placed directly there, not those of its sections",
-      "note": "coverage.py:26 or 37 giving a topic the units of its sections as well stays green: P2 places D002 in interface / failure and never looks at places(reply)[\"interface\"]. Asserting it is [] in P2 would close it."
-    },
-    {
-      "claim": "units of one kind are by number",
-      "note": "unit/model.py:33: without int() the numbers are compared as text and D1000 comes before D999. No test orders units on both sides of 999."
-    }
-  ]
+  "references": {}
 }

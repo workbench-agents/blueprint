@@ -37,6 +37,24 @@
       "lines": 5,
       "name": "show: whole record, as text or JSON: --format text returns the same units as plain text, in one field, in place of the JSON",
       "fingerprint": "6229-77f7a7a837ece1e3"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 9,
+      "name": "outline_blocks: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "5d9e-be0ac7989ba9d371"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 14,
+      "name": "tree: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "ade6-81cf9559719d1e0a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/tree.py",
+      "lines": 4,
+      "name": "top_level: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "2e69-40538ee53dd1cba6"
     }
   ],
   "proofs": [
@@ -71,6 +89,24 @@
       "fingerprint": "829a-7c9190af5606a6ff"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 7,
+      "name": "test_the_units_of_one_place_are_listed_by_kind_and_number: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "793a-f77268eed1cd11fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 8,
+      "name": "test_a_misplaced_units_children_are_shown_with_it: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "5972-8e031b1c2912d66c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 7,
+      "name": "test_a_unit_whose_of_is_not_there_is_shown_at_the_top_with_its_of: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "500c-d4f2769a3647a72f"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 45,
       "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: --format text returns the same units as plain text, in one field, in place of the JSON",
@@ -78,9 +114,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 48,
+      "name": "test_units_are_a_tree_ordered_by_kind_then_number: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "653f-0006b40047fcc08f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 15,
       "name": "test_units_named_with_unit_are_flat_in_the_order_asked_and_carry_their_of: --format text returns the same units as plain text, in one field, in place of the JSON",
       "fingerprint": "b26a-ef017ebc48e9856d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 11,
+      "name": "test_units_whose_of_form_a_loop_are_all_shown_at_the_top_with_their_of: --format text returns the same units as plain text, in one field, in place of the JSON",
+      "fingerprint": "66a1-b281eaf02c7a9133"
     }
   ],
   "references": {}
