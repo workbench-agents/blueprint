@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "which judges it again with sync",
-      "fingerprint": "2cc4-2cc48a706a4b353c"
+      "fingerprint": "4092-409280356c0602b9"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -23,7 +23,7 @@
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "It looks for no better anchor; It looks for a test only when the proofs do not hold a claim",
+      "name": "It looks for a test only when the proofs do not hold a claim; It looks for no better anchor",
       "fingerprint": "babe-babea4d155f36564"
     },
     {

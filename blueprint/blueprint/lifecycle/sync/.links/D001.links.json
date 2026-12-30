@@ -6,13 +6,13 @@
       "file": ".github/workflows/stale-units.yml",
       "lines": 19,
       "name": "the merge gate: a pull request lands its code and the decisions it changes together",
-      "fingerprint": "6bed-50965a6b6395be8c"
+      "fingerprint": "6bed-b04baccd9d7b16c9"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "after the code changes, takes each unit the stale check reports",
-      "fingerprint": "0aec-0aecdf38fdf23801"
+      "fingerprint": "ef36-ef36a607b01cf98e"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
