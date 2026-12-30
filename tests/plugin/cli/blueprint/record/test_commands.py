@@ -433,6 +433,19 @@ def test_remove_refuses_a_record_another_record_refers_to(two_records, cli, wher
     assert (two_records / "auth").is_dir()
 
 
+def test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again(two_records, cli):
+    citing = UNIT | {"statement": "Billing signs in as [[auth:D001]] says."}
+    cli("unit", "revise", "billing", "--unit", "D001", stdin=citing)
+    path = two_records / "billing" / ".links" / "D001.links.json"
+    path.parent.mkdir()
+    path.write_text(json.dumps(LINKED_LINKS | {"references": {"auth:D001": "0" * 16}}))
+    code, reply = cli("record", "remove", "auth")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "billing/D001.json names auth:D001" in reply["message"]
+    assert "billing/.links/D001.links.json names auth:D001" in reply["message"]
+    assert "blueprint unit link" in reply["hint"]
+
+
 def test_the_lesson_of_a_replaced_record_goes_in_a_rejected_approach_of_its_replacement(two_records, cli):
     citing = UNIT | {"statement": "Billing signs in as [[auth:D001]] says."}
     cli("unit", "revise", "billing", "--unit", "D001", stdin=citing)
