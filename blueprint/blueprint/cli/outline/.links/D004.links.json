@@ -3,18 +3,54 @@
   "wording": "77c90125ac7386eb",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 7,
+      "name": "Places.problem, the section: a unit names at most one topic and one section of it",
+      "fingerprint": "7532-2c8d3eef1ad84ed6"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/model.py",
-      "lines": 26,
-      "name": "NewUnit.topic, NewUnit.section",
-      "fingerprint": "69ad-9ec81904efc1647b"
+      "lines": 4,
+      "name": "NewUnit.section: a unit names at most one topic and one section of it",
+      "fingerprint": "8fbc-b4785aaf26d3a2bc"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 5,
+      "name": "NewUnit.topic: a unit names at most one topic and one section of it",
+      "fingerprint": "69ad-f42fddc93150290f"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 8,
+      "name": "NewUnit.with_its_topic: a section without a topic is refused",
+      "fingerprint": "1d83-5e820a53cdd55a8f"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 9,
+      "name": "test_a_unit_is_placed_under_a_topic_and_a_section_and_the_place_is_stored: a unit names at most one topic and one section of it",
+      "fingerprint": "12c5-9207f72a1e6c54e2"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 4,
-      "name": "test_a_section_without_its_topic_is_refused",
+      "name": "test_a_section_without_its_topic_is_refused: a section without a topic is refused",
       "fingerprint": "3528-17aa3317571a8891"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 12,
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: a unit names at most one topic and one section of it",
+      "fingerprint": "d7ea-20fc979487279bed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 21,
+      "name": "test_a_place_the_record_does_not_allow_is_refused_with_the_places_it_allows: a unit names at most one topic and one section of it",
+      "fingerprint": "af34-884c5df939d070fe"
     }
   ],
   "references": {}

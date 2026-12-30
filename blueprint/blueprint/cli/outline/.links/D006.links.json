@@ -16,9 +16,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
-      "lines": 4,
-      "name": "outline_fields: a required topic or section with no unit is reported as missing",
-      "fingerprint": "801f-956b10f1ba06dcdf"
+      "lines": 8,
+      "name": "Coverage.outline_fields: a required topic or section with no unit is reported as missing",
+      "fingerprint": "03ca-b61568f0922f4881"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
@@ -63,6 +63,12 @@
       "lines": 8,
       "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: a required topic or section with no unit is reported as missing",
       "fingerprint": "e720-c7f9aa3bf65c87bf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 15,
+      "name": "test_a_place_holds_its_own_units_only_and_with_one_in_each_nothing_is_missing: one unit covers a topic or a required section",
+      "fingerprint": "8276-9594112e8bb5f1f2"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",

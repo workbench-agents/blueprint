@@ -1,7 +1,7 @@
 {
   "id": "D002",
   "title": "outline.json holds two lists, each entry naming its place",
-  "statement": "`declared_sections` lists the record's own sections, each with `topic`, `section` and `description`. `not_applicable` lists the marks, each with `topic`, an optional `section` and `reason`; a mark without a section is on the topic. The sections the types require are never listed in the file.",
+  "statement": "`declared_sections` lists the record's own sections, never one the types require, each with `topic`, `section` and `description`. `not_applicable` lists the marks, each with `topic`, an optional `section` and `reason`; a mark without a section is on the topic.",
   "why": "A list keeps a repeated entry visible, so it is refused; with keys, JSON keeps the last one. A place is named the same way in the file and in a unit.",
   "topic": "data"
 }

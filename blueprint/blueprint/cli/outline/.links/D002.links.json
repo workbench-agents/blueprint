@@ -1,32 +1,92 @@
 {
   "state": "implemented",
-  "wording": "1b81cedbe89dd7e5",
+  "wording": "e777b56263c7b575",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/model.py",
-      "lines": 50,
-      "name": "DeclaredSection, NotApplicable, Outline",
-      "fingerprint": "46a1-a18942b7e93abe6b"
+      "lines": 6,
+      "name": "DeclaredSection: outline.json holds two lists, each entry naming its place; DeclaredSection: declared_sections lists the record's own sections, each with topic, section and description",
+      "fingerprint": "46a1-93480e7341498677"
     },
     {
       "file": "plugin/cli/blueprint/outline/model.py",
-      "lines": 5,
-      "name": "refuse_twice",
-      "fingerprint": "29bd-878deb11bc6aeb02"
+      "lines": 10,
+      "name": "NotApplicable: outline.json holds two lists, each entry naming its place; NotApplicable: not_applicable lists the marks, each with topic, an optional section and reason; NotApplicable: a mark without a section is on the topic",
+      "fingerprint": "07f6-904de33b9ec7c847"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/model.py",
+      "lines": 11,
+      "name": "Outline, its fields: outline.json holds two lists, each entry naming its place; Outline, its fields: declared_sections lists the record's own sections, each with topic, section and description; Outline, its fields: not_applicable lists the marks, each with topic, an optional section and reason",
+      "fingerprint": "4959-4bef91f924c82029"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 1,
+      "name": "applied, the marks: a mark without a section is on the topic",
+      "fingerprint": "91cc-91cc9a44f3d837a0"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 2,
+      "name": "problems, a declared section that is required: never one the types require",
+      "fingerprint": "afb6-7e59ea842ae9b01c"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 7,
+      "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder: outline.json holds two lists, each entry naming its place; test_revise_writes_the_whole_outline_and_returns_it_with_the_folder: declared_sections lists the record's own sections, each with topic, section and description; test_revise_writes_the_whole_outline_and_returns_it_with_the_folder: not_applicable lists the marks, each with topic, an optional section and reason",
+      "fingerprint": "ddf8-3a19b3690b71b091"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
       "lines": 27,
-      "name": "test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written",
+      "name": "test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: declared_sections lists the record's own sections, each with topic, section and description; test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: not_applicable lists the marks, each with topic, an optional section and reason",
       "fingerprint": "af34-ed8952983e366fd7"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
       "lines": 10,
-      "name": "test_the_schema_holds_the_sections_and_the_marks_with_their_limits",
+      "name": "test_the_schema_holds_the_sections_and_the_marks_with_their_limits: outline.json holds two lists, each entry naming its place",
       "fingerprint": "162e-e1f121ef100c67c3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 13,
+      "name": "test_a_required_topic_or_section_may_be_marked_and_a_section_declared_under_a_required_topic: not_applicable lists the marks, each with topic, an optional section and reason",
+      "fingerprint": "0468-2809be666e3729d0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 21,
+      "name": "test_applied_adds_the_declared_sections_and_a_mark_on_a_topic_covers_its_sections: a mark without a section is on the topic",
+      "fingerprint": "1fb5-54acf688dcb7f632"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 31,
+      "name": "test_what_the_types_do_not_require_is_refused_and_nothing_is_written: never one the types require",
+      "fingerprint": "af34-ef218b296918470a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_store.py",
+      "lines": 7,
+      "name": "test_an_outline_file_that_does_not_fit_the_model_is_faulty: declared_sections lists the record's own sections, each with topic, section and description",
+      "fingerprint": "877b-981c7e788829cf84"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 8,
+      "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections: a mark without a section is on the topic",
+      "fingerprint": "5cd6-11fca999261098a7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 9,
+      "name": "test_a_faulty_outline_is_an_issue_and_hides_places_and_coverage: declared_sections lists the record's own sections, each with topic, section and description",
+      "fingerprint": "5f27-f331f1d3abe88101"
     }
   ],
   "references": {}
