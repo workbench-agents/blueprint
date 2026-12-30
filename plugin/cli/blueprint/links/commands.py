@@ -74,6 +74,7 @@ def where_it_was(root: Path, baseline: str | None, found: Traced) -> dict[str, o
     # the file did not hold them there either, as after a squash merge.
     if found.now is not None:
         return {}
+    history.check_full_history(root)  # fewer lines than are looked for elsewhere were not checked for it yet
     held = None if baseline is None else history.lines_at(root, baseline, found.place.file)
     was = located(held, found.place, found.place.file)
     return {"was": None if was is None else {"start": was.start, "end": was.end}}
