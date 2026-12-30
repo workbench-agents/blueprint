@@ -56,11 +56,22 @@ def fits(value: str, limit: int) -> bool:
 def within(limit: int) -> AfterValidator:
     def check(value: str) -> str:
         if not fits(value, limit):
-            msg = f"the text is one visible line of at most {limit} characters"
+            msg = f"the text is one visible line of at most {limit} characters (it has {len(value)})"
             raise ValueError(msg)
         return value.strip()
 
     return AfterValidator(check)
+
+
+def named_in_a_line(place: NewPlace) -> NewPlace:
+    if place.name and not fits(place.name, CLAIM_LIMIT):
+        msg = f"the name of a place is one visible line of at most {CLAIM_LIMIT} characters (it has {len(place.name)})"
+        raise ValueError(msg)
+    return place
+
+
+# Checked place by place, so that each name that does not fit is told, beside the other fields.
+ClaimPlace = Annotated[NewPlace, AfterValidator(named_in_a_line)]
 
 
 class Claim(BaseModel):
@@ -77,12 +88,12 @@ class Claim(BaseModel):
         "commit message, or a rule, a doc, another unit or a test changed to expect it. Left out when nothing does; a "
         "comment in the code says nothing.",
     )
-    anchors: list[NewPlace] = Field(
+    anchors: list[ClaimPlace] = Field(
         default_factory=list,
         description="For a claim that holds: the lines of code that carry it out. None for one about an "
         f"absence. A name of a place, at most {CLAIM_LIMIT} characters, comes before the claim in its name.",
     )
-    proofs: list[NewPlace] = Field(
+    proofs: list[ClaimPlace] = Field(
         default_factory=list, description="For a claim that holds: the tests that would fail if it broke."
     )
 
@@ -90,12 +101,6 @@ class Claim(BaseModel):
     def fits_its_mark(self) -> "Claim":
         if self.meant is not None and self.mark is not Mark.DIFFERS:
             msg = f"meant is for a claim that {Mark.DIFFERS}"
-            raise ValueError(msg)
-        long = [
-            place.name for place in [*self.anchors, *self.proofs] if place.name and not fits(place.name, CLAIM_LIMIT)
-        ]
-        if long:
-            msg = f"the name of a place is one visible line of at most {CLAIM_LIMIT} characters"
             raise ValueError(msg)
         if (self.anchors or self.proofs) and self.mark is not Mark.HOLDS:
             msg = f"anchors and proofs are for a claim that {Mark.HOLDS}"

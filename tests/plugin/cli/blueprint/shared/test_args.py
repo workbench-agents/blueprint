@@ -37,6 +37,13 @@ def test_arguments_have_one_spelling(repo, cli, argv):
     assert f"Run it as: blueprint {argv[0]} {argv[1]}" in reply["hint"]
 
 
+@pytest.mark.parametrize("argv", [["links", "show", "-x"], ["coverage", "gaps", "--since", "-x"]])
+def test_a_short_flag_is_not_taken_for_a_name_or_for_a_value(repo, cli, argv):
+    code, reply = cli(*argv)
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert f"Run it as: blueprint {argv[0]} {argv[1]}" in reply["hint"]
+
+
 def test_a_flag_that_takes_one_value_refuses_a_second(repo, cli):
     cli("tree", "init", stdin=AUTH)
     code, reply = cli("unit", "create", "auth", "--kind", "D", "--kind", "C", stdin=UNIT)

@@ -88,9 +88,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 22,
+      "lines": 32,
       "name": "takes the judgement of units: claims, marks, places and confidence",
-      "fingerprint": "8205-b7cffe7d80aa7fed"
+      "fingerprint": "8205-6696ba76d8952dd4"
     }
   ],
   "proofs": [
