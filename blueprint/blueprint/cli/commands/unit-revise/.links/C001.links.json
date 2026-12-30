@@ -36,8 +36,14 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 17,
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: Such a unit is removed and created again",
+      "fingerprint": "2616-f54511bfccbb588e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 18,
-      "name": "test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again: unit revise cannot change a unit's kind; test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again: Such a unit is removed and created again",
+      "name": "test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again: Such a unit is removed and created again; test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again: unit revise cannot change a unit's kind",
       "fingerprint": "1944-776f1c24b410b384"
     }
   ],

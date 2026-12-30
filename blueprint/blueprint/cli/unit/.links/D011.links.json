@@ -41,7 +41,7 @@
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
       "lines": 24,
-      "name": "problems: create and revise refuse a link that names no unit or is malformed; problems: a link in backticks is an example and is not read",
+      "name": "problems: a link in backticks is an example and is not read; problems: create and revise refuse a link that names no unit or is malformed",
       "fingerprint": "3b37-3a63c6acb26b0234"
     },
     {
@@ -99,6 +99,12 @@
       "lines": 5,
       "name": "test_a_link_to_a_unit_of_the_record_or_of_another_is_written_as_it_is: a unit cites another in its statement or why, by number in its record and with the short name from another",
       "fingerprint": "90c5-9252004c40338d83"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 8,
+      "name": "test_each_link_between_two_pieces_of_code_is_checked_and_read: a unit cites another in its statement or why, by number in its record and with the short name from another; test_each_link_between_two_pieces_of_code_is_checked_and_read: a link in backticks is an example and is not read; test_each_link_between_two_pieces_of_code_is_checked_and_read: create and revise refuse a link that names no unit or is malformed",
+      "fingerprint": "b43b-07e7ad27c3a9ba25"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",

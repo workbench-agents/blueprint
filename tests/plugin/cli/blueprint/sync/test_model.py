@@ -70,6 +70,11 @@ def test_every_text_over_its_limit_is_told_with_the_limit_and_its_length():
         assert expected in told
 
 
+def test_what_shows_that_a_difference_was_meant_is_refused_right_over_its_limit():
+    with pytest.raises(ValidationError, match="at most 300 characters"):
+        judged(DIFFERS | {"meant": "x" * 301}, proposal=PROPOSAL)
+
+
 def test_each_name_of_a_place_that_is_too_long_is_told_beside_the_other_fields():
     long = [ANCHOR | {"name": "x" * 161}, ANCHOR | {"name": "x" * 170}]
     with pytest.raises(ValidationError) as refused:

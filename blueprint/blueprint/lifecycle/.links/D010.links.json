@@ -60,6 +60,12 @@
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 3,
+      "name": "test_each_of_several_stale_units_is_named: it names the stale units",
+      "fingerprint": "8c68-003ce7609f01c98e"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 29,
       "name": "test_it_reads_the_reply_of_the_real_command: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes; test_it_reads_the_reply_of_the_real_command: it names the stale units",
       "fingerprint": "d9fc-3a88d2b399279bfc"
@@ -71,11 +77,5 @@
       "fingerprint": "2c13-23a8ca4552a2fe71"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "With several stale units, it names them all, up to twenty and the count of the rest",
-      "note": "P4 has 23 units and asserts only `auth:D020 and 3 more.`; every other test has one. With only the last of the twenty named (line 48: `| tail -n 1` after head, or awk's END), the text still ends so, and all tests stay green. Would catch it: P4 also asserting the names before, such as `auth:D001, auth:D002, `."
-    }
-  ]
+  "references": {}
 }

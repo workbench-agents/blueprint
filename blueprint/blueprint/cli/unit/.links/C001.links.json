@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/shared/text.py",
       "lines": 5,
-      "name": "within: the count and the error: the limits count characters, not words; within: the count and the error: a small tolerance applies",
+      "name": "within: the count and the error: a small tolerance applies; within: the count and the error: the limits count characters, not words",
       "fingerprint": "fa64-1e1304cf8cf638fe"
     },
     {
@@ -28,6 +28,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 4,
+      "name": "test_a_statement_further_over_its_limit_is_refused: a title is at most 80 characters, a statement 300 and a why 300",
+      "fingerprint": "2474-d56fdf5dc5bfcd13"
+    },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 5,

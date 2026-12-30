@@ -48,16 +48,16 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 15,
+      "name": "test_any_unit_can_be_repeated_and_one_placed_elsewhere_is_a_conflict: a create equal in all fields to a unit of the same kind returns that unit; test_any_unit_can_be_repeated_and_one_placed_elsewhere_is_a_conflict: a create that matches only the title is still refused",
+      "fingerprint": "af34-b35565cbf0237fd1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 9,
       "name": "test_the_same_title_with_another_text_is_a_conflict_that_names_the_unit: a create that matches only the title is still refused",
       "fingerprint": "580d-45f941da6daaa55a"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "It holds for any unit of the record, and only when all the fields are equal",
-      "note": "No test repeats a unit that is not the first of its record: with `return None` one step further in, inside the loop (create.py:34), only the first unit is compared and all stay green. Nor does one differ from the unit in topic, section or of alone: with one of these added to exclude in create.py:32 (both sides), such a create returns the old unit."
-    }
-  ]
+  "references": {}
 }
