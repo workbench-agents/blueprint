@@ -240,6 +240,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 7,
+      "name": "test_a_name_a_record_elsewhere_in_the_tree_holds_is_refused: a command validates everything before it writes",
+      "fingerprint": "f8a1-566a7590953b2f8d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 10,
       "name": "test_creating_the_same_record_twice_is_a_conflict: run a second time it is harmless or refused with a code that says why, and never does the work again",
       "fingerprint": "af20-792ad9a9cb3cf9fd"

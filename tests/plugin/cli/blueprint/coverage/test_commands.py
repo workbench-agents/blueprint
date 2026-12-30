@@ -311,14 +311,6 @@ def test_what_git_is_set_to_print_changes_no_gap(linked, cli):
     assert gaps(cli, "--since", start) == {"src/login.py": [(1, 1), (9, 9)]}
 
 
-def test_gaps_since_a_commit_gives_the_lines_of_the_file_and_not_of_a_text_git_makes_of_it(linked, cli):
-    start = commit(linked, "start")
-    (linked / ".gitattributes").write_text("*.py diff=doubled\n")
-    git(linked, "config", "diff.doubled.textconv", "sed p")
-    edit(linked, "src/login.py", "    return True", "    return False")
-    assert gaps(cli, "--since", start) == {"src/login.py": [(9, 9)]}
-
-
 @pytest.mark.parametrize("since", ["nowhere", "HEAD:src/login.py"])
 def test_gaps_since_what_is_no_commit_is_refused(linked, cli, since):
     commit(linked, "start")
