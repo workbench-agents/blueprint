@@ -1,4 +1,7 @@
 import json
+import platform
+from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 from pydantic import BaseModel
@@ -47,6 +50,50 @@ def test_the_hint_of_a_crash_offers_to_file_a_bug_if_the_user_agrees(capsys, mon
     assert BUG_FORM in reply["hint"]
     assert "offer to file it" in reply["hint"]
     assert "only if they agree" in reply["hint"]
+
+
+def test_after_a_crash_the_user_is_told_and_no_command_is_next(capsys, monkeypatch, tmp_path):
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path))
+    register(monkeypatch, Command("test", "crash", "crashes", crashing))
+
+    _, reply = run(capsys, "test", "crash")
+
+    assert "Tell the user" in reply["hint"]
+    assert "Do not retry" in reply["hint"]
+    assert reply["next"] == []
+
+
+def test_the_bug_form_is_one_blueprints_repository_has():
+    address, _, template = BUG_FORM.partition("/issues/new?template=")
+    assert address == "https://github.com/workbench-agents/blueprint"
+    form = Path(__file__).parents[5] / ".github" / "ISSUE_TEMPLATE" / template
+    assert "\nname: Bug report\n" in f"\n{form.read_text()}"
+
+
+def test_the_report_is_saved_in_the_home_folder_when_no_state_folder_is_set(capsys, monkeypatch, tmp_path):
+    monkeypatch.delenv("XDG_STATE_HOME", raising=False)
+    monkeypatch.setenv("HOME", str(tmp_path))
+    register(monkeypatch, Command("test", "crash", "crashes", crashing))
+
+    _, reply = run(capsys, "test", "crash")
+
+    [saved] = (tmp_path / ".local" / "state" / "blueprint" / "crashes").iterdir()
+    assert str(saved) in reply["hint"]
+
+
+def test_the_report_says_when_on_what_and_where_it_crashed(capsys, monkeypatch, tmp_path):
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path))
+    register(monkeypatch, Command("test", "crash", "crashes", crashing))
+    before = datetime.now(UTC).replace(microsecond=0)
+
+    run(capsys, "test", "crash")
+
+    [saved] = (tmp_path / "blueprint" / "crashes").iterdir()
+    report = saved.read_text()
+    [time] = [line.removeprefix("time: ") for line in report.splitlines() if line.startswith("time: ")]
+    assert before <= datetime.fromisoformat(time) <= datetime.now(UTC)
+    assert f"\npython: {platform.python_version()} on {platform.platform()}\n" in report
+    assert ", in crashing\n" in report, "the function that failed, not only those that called it"
 
 
 class Port(BaseModel):

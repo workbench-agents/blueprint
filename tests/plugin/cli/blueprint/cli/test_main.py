@@ -130,6 +130,16 @@ def test_fields_that_cannot_be_written_as_json_are_an_internal_error(capsys, mon
     assert "TypeError" in saved.read_text()
 
 
+def test_a_settings_file_that_cannot_be_read_is_named_and_not_a_crash(repo, capsys):
+    settings = repo / ".workbench.toml"
+    settings.mkdir()
+
+    _, reply = run(capsys, "status", "show")
+
+    assert reply["error"] == "environment"
+    assert str(settings) in reply["message"]
+
+
 EVERY_COMMAND = [{"command": c.spelling, "about": c.about} for c in COMMANDS.values()]
 
 

@@ -73,6 +73,12 @@ def test_when_the_cli_gives_no_reply_the_launcher_answers(tmp_path, status):
     assert "no network" in result.stderr
 
 
+def test_the_launchers_own_reply_starts_with_status_and_names_no_next_command():
+    reply = json.loads(blueprint("status", "show", path=SYSTEM_PATH).stdout)
+    assert next(iter(reply)) == "status"
+    assert reply["next"] == []
+
+
 def test_the_command_runs_through_a_symlink(tmp_path):
     (tmp_path / "bin").mkdir()
     (tmp_path / "bin" / "blueprint").symlink_to(BIN / "blueprint")
@@ -335,6 +341,20 @@ def test_a_pinned_release_runs_again_offline_without_asking_the_network(tmp_path
 
     assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
     assert log.read_text().splitlines() == ["offline=1"]
+
+
+@pytest.mark.parametrize("fetched", [True, False])
+def test_the_exit_status_of_a_pinned_release_is_passed_through(tmp_path, source, fetched):
+    fake = tmp_path / "bin" / "uvx"
+    fake.parent.mkdir()
+    offline = "" if fetched else '[ -z "${UV_OFFLINE-}" ] || exit 2\n'  # not in uv's cache: no reply while offline
+    fake.write_text(f'#!/bin/sh\n{offline}echo \'{{"status": "failed"}}\'\nexit 1\n')
+    fake.chmod(0o755)
+
+    result = pinned(tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', PATH=f"{fake.parent}:{os.environ['PATH']}")
+
+    assert result.returncode == 1
+    assert json.loads(result.stdout) == {"status": "failed"}
 
 
 def test_the_text_of_a_skill_is_the_pinned_releases(tmp_path, source):
