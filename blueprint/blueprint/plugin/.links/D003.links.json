@@ -86,5 +86,31 @@
   "references": {
     "commands:D009": "5e39d3543acbe441",
     "plugin:D014": "f9b2b456771fc2df"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "It says how to read records through the CLI",
+      "note": "records.md:7-15 deleted leaves every test green: P3's list has no command that reads, such as record show."
+    },
+    {
+      "claim": "What it says of adding and revising is right: the flags, the fields, all of them sent",
+      "note": "No test runs the examples of records.md:23-40, as one does for init's: `--unit` written `--id`, an example without `why`, or `only the ones that change` leaves every test green."
+    },
+    {
+      "claim": "How to make the other changes: remove a unit, remove a record",
+      "note": "P3's list `writes` (tests/plugin/cli/blueprint/guide/test_commands.py:49) leaves out unit remove and record remove: records.md:49 or 50 deleted leaves every test green."
+    },
+    {
+      "claim": "It tells Claude to change records only through the blueprint command",
+      "note": "records.md:5 deleted or turned round leaves every test green: P2 compares the reply with the same file. P4's words are the description's."
+    },
+    {
+      "claim": "It tells how to read a reply",
+      "note": "records.md:56-63 deleted, or ok and failed exchanged, leaves every test green."
+    },
+    {
+      "claim": "It tells Claude to run record validate after a change",
+      "note": "records.md:52-54 deleted leaves every test green: P3's list has no record validate, which other lines of the guide name too."
+    }
+  ]
 }
