@@ -1,7 +1,19 @@
 {
   "state": "implemented",
-  "wording": "04396494f71a991a",
+  "wording": "b1f1f2e1c58bed12",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 2,
+      "name": "dispatch answers a call for help first: Unless --help ends the call",
+      "fingerprint": "6c39-959e3d6eaa7443a8"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "lines": 3,
+      "name": "parse: a flag where a value belongs: A --name=value, a short or abbreviated flag and an unknown flag are refused as invalid_input",
+      "fingerprint": "f444-0ab0f518b6fa83d0"
+    },
     {
       "file": "plugin/cli/blueprint/shared/args.py",
       "lines": 2,
@@ -35,10 +47,22 @@
       "fingerprint": "f307-aab9896b49956bed"
     },
     {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 4,
+      "name": "test_help_after_a_noun_lists_its_commands: Unless --help ends the call",
+      "fingerprint": "e9a4-7b5bffa6cb4a8fee"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/shared/test_args.py",
       "lines": 6,
       "name": "test_a_flag_that_takes_one_value_refuses_a_second: A repeated single-value flag or switch is refused as invalid_input",
       "fingerprint": "cd82-b86e49d3e426feeb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_args.py",
+      "lines": 5,
+      "name": "test_a_short_flag_is_not_taken_for_a_name_or_for_a_value: A --name=value, a short or abbreviated flag and an unknown flag are refused as invalid_input",
+      "fingerprint": "8d71-48769d25a9921f7a"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_args.py",
@@ -47,11 +71,7 @@
       "fingerprint": "af34-59acd07f571594d0"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "a short flag is refused where a positional or a flag's value could stand",
-      "note": "args.py:43 `startswith(\"-\")` made \"--\": -u becomes the positional, so `links show -x` answers ok. P2's only short flag comes after `auth`, so it is still refused as an extra argument. args.py:54 made the same: `coverage gaps --since -x` takes -x as the value; P2 tries only --long names there. No other test passes a short flag."
-    }
-  ]
+  "references": {
+    "commands:D018": "69272f058411fd54"
+  }
 }

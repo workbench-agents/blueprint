@@ -337,6 +337,36 @@ def test_a_pinned_release_runs_again_offline_without_asking_the_network(tmp_path
     assert log.read_text().splitlines() == ["offline=1"]
 
 
+def with_fake_uvx(tmp_path: Path, script: str, *args: str) -> subprocess.CompletedProcess[str]:
+    """Runs the launcher in a repository pinned to 9.9.9, whose commit is known, with a uvx that only runs script."""
+    cache = tmp_path / "cache" / "blueprint"
+    cache.mkdir(parents=True)
+    (cache / "blueprint--v9.9.9").write_text("0123456789abcdef\n")
+    fake = tmp_path / "fake" / "uvx"
+    fake.parent.mkdir()
+    fake.write_text(f"#!/bin/sh\n{script}\n")
+    fake.chmod(0o755)
+    path = f"{fake.parent}:{os.environ['PATH']}"
+    return pinned(tmp_path, tmp_path, '[blueprint]\nversion = "9.9.9"\n', *args, PATH=path)
+
+
+def test_a_pinned_release_that_gives_no_reply_is_answered_for(tmp_path):
+    result = with_fake_uvx(tmp_path, "echo 'error: no network' >&2\nexit 3")
+
+    reply = json.loads(result.stdout)
+    assert (result.returncode, reply["status"], reply["error"]) == (1, "failed", "environment")
+    assert "Blueprint 9.9.9, the release this repository pins, stopped without a reply" in reply["message"]
+    assert "(exit status 3)" in reply["message"]
+    assert "no network" in result.stderr
+
+
+@pytest.mark.parametrize("answers", ['[ -n "${UV_OFFLINE-}" ]', '[ -z "${UV_OFFLINE-}" ]'], ids=["fetched", "new"])
+def test_a_pinned_release_is_given_the_whole_call_fetched_before_or_not(tmp_path, answers):
+    result = with_fake_uvx(tmp_path, f'{answers} && echo "$*"', "record", "show", "auth", "--links")
+
+    assert result.stdout.endswith(" blueprint record show auth --links\n")
+
+
 def test_the_text_of_a_skill_is_the_pinned_releases(tmp_path, source):
     guide = source / "plugin" / "cli" / "blueprint" / "guide" / "records.md"
     guide.write_text("# As 9.9.9 does it\n")
@@ -468,6 +498,15 @@ def test_a_tab_in_a_path_keeps_the_refusal_json(tmp_path, source):
     result = pinned(odd, source, '[blueprint]\nversion = "latest"\n')
 
     assert "odd\tdir" in json.loads(result.stdout)["message"]
+
+
+def test_a_control_character_in_a_path_keeps_the_refusal_json(tmp_path, source):
+    odd = tmp_path / "odd\r\x01dir"
+    odd.mkdir()
+
+    result = pinned(odd, source, '[blueprint]\nversion = "latest"\n')
+
+    assert "odd??dir" in json.loads(result.stdout)["message"]
 
 
 @pytest.mark.skipif(

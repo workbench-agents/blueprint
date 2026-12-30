@@ -3,6 +3,30 @@
   "wording": "5e39d3543acbe441",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 1,
+      "name": "records: a unit: The agent asks for the schema first, then writes",
+      "fingerprint": "2dbf-2dbfce2756a2382b"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 2,
+      "name": "records: an outline and a record: The agent asks for the schema first, then writes",
+      "fingerprint": "94db-db7817967d191cde"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "sync: a judgement: The agent asks for the schema first, then writes",
+      "fingerprint": "d9ac-d9ac21e456d9487b"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "verify: a judgement: The agent asks for the schema first, then writes",
+      "fingerprint": "a7eb-a7eb1d59f138de68"
+    },
+    {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 22,
       "name": "NewPlace: The schema covers only the fields the agent writes",
@@ -59,6 +83,12 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 7,
+      "name": "test_every_field_of_a_schema_has_a_type_and_a_description: The CLI returns the schema of what is written, each field with its type and description",
+      "fingerprint": "a324-30d8e3f26e120fac"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
       "lines": 10,
       "name": "test_the_schema_holds_the_sections_and_the_marks_with_their_limits: The CLI returns the schema of what is written, each field with its type and description",
@@ -87,6 +117,18 @@
       "lines": 13,
       "name": "test_schema_returns_the_form_and_what_each_word_means: The CLI returns the schema of what is written, each field with its type and description",
       "fingerprint": "e89e-704e07004a44a183"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 20,
+      "name": "test_a_judgement_that_does_not_fit_itself_is_refused: The schema covers only the fields the agent writes",
+      "fingerprint": "af34-2d0115b5cabbeeb7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 19,
+      "name": "test_links_that_do_not_fit_the_schema_are_refused: The schema covers only the fields the agent writes",
+      "fingerprint": "af34-bac179f47605ce68"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
@@ -123,6 +165,12 @@
       "lines": 21,
       "name": "test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: The CLI returns the schema of what is written, each field with its type and description",
       "fingerprint": "e1ad-1cdef8989dd6d43b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_model.py",
+      "lines": 22,
+      "name": "test_a_judgement_that_contradicts_itself_is_refused: The schema covers only the fields the agent writes",
+      "fingerprint": "af34-6c0d2f53aadb6f1c"
     }
   ],
   "references": {}

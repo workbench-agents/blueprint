@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "b538b7543bb5ccbe",
+  "wording": "f899523f56996350",
   "anchors": [
     {
       "file": ".github/workflows/records.yml",
@@ -17,7 +17,7 @@
     {
       "file": ".github/workflows/records.yml",
       "lines": 1,
-      "name": "records: the status and valid: Callers act on each reply's status, fields and next",
+      "name": "records: the status and valid: Callers act on each reply's status and fields",
       "fingerprint": "350e-350ee50c5b42b467"
     },
     {
@@ -29,7 +29,7 @@
     {
       "file": ".github/workflows/stale-units.yml",
       "lines": 1,
-      "name": "stale units: the status and stale: Callers act on each reply's status, fields and next",
+      "name": "stale units: the status and stale: Callers act on each reply's status and fields",
       "fingerprint": "ec0a-ec0aaab0613ab5c3"
     },
     {
@@ -45,16 +45,28 @@
       "fingerprint": "fdf1-3aabf291e9208846"
     },
     {
-      "file": "plugin/cli/blueprint/cli/index.py",
-      "lines": 5,
-      "name": "next_actions: Callers act on each reply's status, fields and next",
-      "fingerprint": "25a7-cf7ad8970b2ff62a"
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 4,
+      "name": "records: reading a reply: Callers act on each reply's status and fields",
+      "fingerprint": "7e0a-ba6d1a5e7d5c550d"
     },
     {
       "file": "plugin/hooks/linked-units.sh",
       "lines": 1,
       "name": "linked units: blueprint links show: The plugin's hooks call the commands through the launcher",
       "fingerprint": "7c6a-7c6ad9de7e51c7a9"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "lines": 1,
+      "name": "linked units: the status: Callers act on each reply's status and fields",
+      "fingerprint": "41e5-41e50e372ceef18e"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "lines": 4,
+      "name": "linked units: the units: Callers act on each reply's status and fields",
+      "fingerprint": "db37-38f3c7af3237a7ae"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
@@ -109,7 +121,7 @@
     {
       "file": "tests/github/workflows/test_records.py",
       "lines": 14,
-      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: The checks of a pull request call the commands through the launcher; test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: Callers act on each reply's status, fields and next",
+      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: The checks of a pull request call the commands through the launcher; test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: Callers act on each reply's status and fields",
       "fingerprint": "02ee-fcecf97e0dd6de7f"
     },
     {
@@ -131,21 +143,15 @@
       "fingerprint": "11e9-f124d3535917264a"
     },
     {
-      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "lines": 7,
-      "name": "test_any_other_reply_names_only_status_show_as_next: Callers act on each reply's status, fields and next",
-      "fingerprint": "af34-dbb6617eaec9cc07"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "lines": 4,
-      "name": "test_status_show_and_an_unknown_command_name_every_command_as_next: Callers act on each reply's status, fields and next",
-      "fingerprint": "99fa-070414ea82d7746e"
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 9,
+      "name": "test_a_file_the_command_answered_for_is_not_asked_about_again_and_one_it_did_not_is: Callers act on each reply's status and fields",
+      "fingerprint": "f43a-82b8b1ddada2f307"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 25,
-      "name": "test_it_reads_the_reply_of_the_real_command: The plugin's hooks call the commands through the launcher",
+      "name": "test_it_reads_the_reply_of_the_real_command: The plugin's hooks call the commands through the launcher; test_it_reads_the_reply_of_the_real_command: Callers act on each reply's status and fields",
       "fingerprint": "d9fc-d00ccb42df00f1cf"
     },
     {

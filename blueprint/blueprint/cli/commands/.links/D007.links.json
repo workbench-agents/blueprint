@@ -11,7 +11,7 @@
     {
       "file": "plugin/bin/blueprint",
       "lines": 10,
-      "name": "pinned: uvx: uv fetches what it needs on first run",
+      "name": "pinned: uvx: uv fetches what it needs on first run; pinned: uvx: The noun, the verb and the rest of the call reach the program",
       "fingerprint": "a600-d63bd735242a476d"
     },
     {
@@ -35,7 +35,7 @@
     {
       "file": "plugin/bin/blueprint",
       "lines": 1,
-      "name": "uv run: uv fetches what it needs on first run",
+      "name": "uv run: uv fetches what it needs on first run; uv run: The noun, the verb and the rest of the call reach the program",
       "fingerprint": "4b6e-4b6e92dea7225740"
     },
     {
@@ -90,6 +90,18 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 5,
+      "name": "test_a_pinned_release_is_given_the_whole_call_fetched_before_or_not: The noun, the verb and the rest of the call reach the program",
+      "fingerprint": "12b7-e8579a034d683f6d"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_a_refusal_exits_with_1: The noun, the verb and the rest of the call reach the program",
+      "fingerprint": "8afd-678abd8b9edc10b1"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 15,
       "name": "test_the_bundled_cli_runs_with_no_lookup: It runs, with uv, the bundled program or the release the repository pins",
       "fingerprint": "af34-5d76c06b89fb25b9"
@@ -111,6 +123,12 @@
       "lines": 13,
       "name": "test_the_environment_is_kept_in_the_cache_of_a_read_only_plugin: uv fetches what it needs on first run",
       "fingerprint": "21fc-fbc975bc3c3dc5d4"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_the_text_of_a_skill_is_the_pinned_releases: The noun, the verb and the rest of the call reach the program",
+      "fingerprint": "0f03-e6360f9d9f583958"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",

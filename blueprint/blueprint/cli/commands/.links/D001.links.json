@@ -66,10 +66,34 @@
       "file": "plugin/lib/common.sh",
       "lines": 1,
       "name": "json: Every call gets one JSON reply",
-      "fingerprint": "f21b-f21b92378aa9d974"
+      "fingerprint": "7105-71059a935c2958a8"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_control_character_in_a_path_keeps_the_refusal_json: Every call gets one JSON reply",
+      "fingerprint": "c9c9-19f199e54d897512"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_pin_to_another_release_runs_that_release: Every call gets one JSON reply",
+      "fingerprint": "abe0-7f8b99e6fe9c97f9"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 8,
+      "name": "test_a_pinned_release_that_gives_no_reply_is_answered_for: Every call gets one JSON reply",
+      "fingerprint": "8fbe-e19e76ce83d87fae"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_a_refusal_exits_with_1: Every call gets one JSON reply",
+      "fingerprint": "8afd-678abd8b9edc10b1"
+    },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 7,

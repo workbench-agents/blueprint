@@ -65,6 +65,14 @@ def test_every_text_over_its_limit_is_told_with_the_limit_and_its_length():
         assert expected in told
 
 
+def test_each_name_of_a_place_that_is_too_long_is_told_beside_the_other_fields():
+    long = [ANCHOR | {"name": "x" * 161}, ANCHOR | {"name": "x" * 170}]
+    with pytest.raises(ValidationError) as refused:
+        judged(HOLDS | {"mark": "maybe", "anchors": long, "proofs": long[:1]})
+    told = [".".join(str(part) for part in error["loc"]) for error in refused.value.errors()]
+    assert told == ["claims.0.mark", "claims.0.anchors.0", "claims.0.anchors.1", "claims.0.proofs.0"]
+
+
 def test_a_place_is_named_after_every_claim_it_carries():
     first = HOLDS | {"claim": "one", "anchors": [ANCHOR | {"name": "login"}], "proofs": [ANCHOR]}
     found = places(judged(first, HOLDS | {"claim": "two"}).claims)

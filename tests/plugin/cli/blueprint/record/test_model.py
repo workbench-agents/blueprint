@@ -12,6 +12,12 @@ def test_every_failing_field_is_named_at_once_and_nothing_is_written(repo, cli):
     assert not (repo / "blueprint").exists()
 
 
+def test_an_empty_text_and_a_short_name_that_is_too_long_are_told_what_they_have_to_be(repo, cli):
+    _, reply = cli("tree", "init", stdin=AUTH | {"name": "", "short_name": "a" * 41})
+    assert "name: String should have at least 1 character (it has 0)" in reply["message"]
+    assert "short_name: String should match pattern '^[a-z][a-z0-9-]{0,39}$'" in reply["message"]
+
+
 @pytest.mark.parametrize(
     ("new", "named"),
     [
