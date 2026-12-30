@@ -174,6 +174,11 @@ def test_show_refuses_a_malformed_record_name(linked, cli, name):
     assert "short name" in reply["hint"]
 
 
+def test_show_refuses_a_malformed_unit_number(linked, cli):
+    code, reply = cli("verify", "show", "auth", "--unit", "../record")
+    assert (code, reply["error"]) == (1, "invalid_input")
+
+
 def test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing(linked, cli):
     [unit] = judge(cli, judged(cli))["units"]
     assert (unit["verdict"], unit["state"], unit["written"]) == ("verified", "verified", True)

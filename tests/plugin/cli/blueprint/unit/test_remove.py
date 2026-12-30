@@ -56,6 +56,12 @@ def test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbe
     assert valid["valid"], valid
 
 
+def test_the_units_removed_are_named_in_the_order_given(three, repo, cli):
+    commit_all(repo)
+    _, reply = cli("unit", "remove", "auth", "--unit", "R001", "--unit", "D002")
+    assert reply["removed"] == ["R001", "D002"]
+
+
 def test_remove_refuses_a_unit_another_belongs_to_unless_both_go(three, cli):
     code, reply = cli("unit", "remove", "auth", "--unit", "D001", "--unit", "D002")
     assert code == 1

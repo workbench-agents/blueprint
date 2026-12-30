@@ -69,6 +69,12 @@
       "lines": 9,
       "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: a reply that returns a record names the record's folder by its full path",
       "fingerprint": "e377-b39e58e8e84aa737"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 10,
+      "name": "test_a_refusal_about_a_record_file_names_it_by_its_full_path: a refusal about its record.json names the folder by its full path",
+      "fingerprint": "5b3e-1d0acaea2f965625"
     }
   ],
   "references": {}

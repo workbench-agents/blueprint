@@ -165,6 +165,18 @@ def test_a_relative_cache_home_is_ignored(tmp_path):
     assert (home / ".cache" / "blueprint" / "env").is_dir()
 
 
+def test_each_lock_has_an_environment_of_its_own(tmp_path):
+    plugin = copied_plugin(tmp_path)
+    launch(plugin, tmp_path)
+    with (plugin / "cli" / "uv.lock").open("a") as lock:
+        lock.write("# another release's\n")
+
+    result = launch(plugin, tmp_path)
+
+    assert json.loads(result.stdout)["status"] == "ok", result.stderr
+    assert len(list((tmp_path / "cache" / "blueprint" / "env").iterdir())) == 2
+
+
 @pytest.mark.parametrize(
     "setting",
     [{"UV_DEFAULT_INDEX": "https://index.invalid/simple"}, {"UV_NO_SYNC": "1"}, {"UV_NO_PROJECT": "1"}],

@@ -33,6 +33,10 @@ def test_unknown_command_says_what_can_be_run(capsys, argv):
     assert reply["next"]
 
 
+def test_a_shortened_verb_is_an_unknown_command(capsys):
+    assert run(capsys, "record", "sho", "auth")[1]["error"] == "unknown_command"
+
+
 def test_an_empty_command_is_named_as_given(capsys):
     _, reply = run(capsys, "")
     assert reply["message"] == "There is no command named ''."

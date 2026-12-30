@@ -72,9 +72,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 5,
-      "name": "test_remove_waits_for_the_records_lock: it holds the record's own lock from its last check, of what git holds, until the files are gone",
-      "fingerprint": "7e0c-849512a4c10985f8"
+      "lines": 19,
+      "name": "test_remove_checks_and_deletes_under_the_repositorys_lock_and_checks_git_under_the_records_too: record remove holds the repository's lock while it checks and deletes; test_remove_checks_and_deletes_under_the_repositorys_lock_and_checks_git_under_the_records_too: it holds the record's own lock from its last check, of what git holds, until the files are gone",
+      "fingerprint": "b2e0-df81a640afc06bf9"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
@@ -89,19 +89,5 @@
       "fingerprint": "a911-e7a690a27f8d29d3"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "record remove holds the repository's lock while it checks and deletes",
-      "note": "With 'with repo.locked(root)' (record/commands.py:226) dropped, or put round a part of it, every test stays green: P3 asks only about the record's folder. A probe of lock_is_held(repo) at the first check and at discard would hold it."
-    },
-    {
-      "claim": "It holds the record's own lock already at its last check",
-      "note": "P3 looks at the lock only at discard. With repo.uncommitted (removal.py:51) moved above the 'with', a unit written between the check and the delete is lost, and every test stays green."
-    },
-    {
-      "claim": "A reference written into another record meanwhile is not caught",
-      "note": "No test writes a reference after the scan of removal.py:45-48. With a second scan before the delete, or the other records locked, the claim is false and every test stays green."
-    }
-  ]
+  "references": {}
 }
