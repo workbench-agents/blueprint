@@ -8,6 +8,7 @@ from blueprint.record.validation import IssueKind
 from tests.plugin.cli.blueprint.record.support import issues, kinds, validated
 from tests.plugin.cli.blueprint.support import (
     AUTH,
+    LINKED_LINKS,
     NO_DATA,
     SYSTEM,
     add_unit,
@@ -160,6 +161,18 @@ def test_a_unit_file_that_does_not_fit_the_model_is_an_issue_with_its_repair(rep
     assert (issue["file"], issue["unit"], issue["kind"]) == ("D001.json", "D001", "unit_file")
     assert named in issue["problem"]
     assert fix in issue["fix"]
+
+
+def test_an_unknown_field_of_a_unit_an_outline_or_a_links_file_is_not_said_to_be_one_to_remove(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    add_unit(repo, "D001", extra=1)
+    add_unit(repo, "D002")
+    outline_file(repo).write_text('{"extra": 1}')
+    write_links(repo, "D002", json.dumps(LINKED_LINKS | {"extra": 1}))
+    problems = {issue["kind"]: issue["problem"] for issue in issues(cli) if issue.get("damaged")}
+    assert set(problems) == {"unit_file", "outline", "links"}
+    for problem in problems.values():
+        assert "extra: Extra inputs are not permitted" in problem
 
 
 def test_a_unit_file_that_is_not_json_is_an_issue(repo, auth, cli):

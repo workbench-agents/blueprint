@@ -86,8 +86,9 @@ def test_a_unit_may_lack_a_proof_implemented_or_verified():
     assert LinksFile.model_validate(linked("verified", proofs=[])).state is UnitState.VERIFIED
 
 
+@pytest.mark.parametrize("unit", ["../auth:D001", "auth:D001/x"])
 @pytest.mark.parametrize("noun", ["sync", "verify"])
-def test_a_judgement_of_a_malformed_unit_is_refused(auth, cli, noun):
-    code, reply = cli(noun, "judge", stdin={"units": [{"unit": "../auth:D001"}]})
+def test_a_judgement_of_a_malformed_unit_is_refused(auth, cli, noun, unit):
+    code, reply = cli(noun, "judge", stdin={"units": [{"unit": unit}]})
     assert (code, reply["error"]) == (1, "invalid_input")
     assert "units.0.unit: " in reply["message"]

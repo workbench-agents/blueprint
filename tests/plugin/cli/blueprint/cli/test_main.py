@@ -80,6 +80,12 @@ def test_help_after_arguments_gives_the_usage_too(capsys):
     assert reply["commands"] == ["blueprint record remove <short_name>"]
 
 
+def test_help_before_another_argument_is_an_unknown_flag(capsys):
+    code, reply = run(capsys, "record", "show", "--help", "auth")
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "--help" in reply["message"]
+
+
 def test_a_bad_pin_at_the_root_stops_a_command_run_in_a_folder_below_it(repo, cli, monkeypatch):
     (repo / ".workbench.toml").write_text('[blueprint]\nversion = "1.2.3"\nother = 1\n')
     below = repo / "src"
