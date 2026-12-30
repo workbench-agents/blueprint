@@ -46,8 +46,22 @@ def test_an_extra_argument_is_refused(cli):
 
 
 def test_every_command_that_changes_a_record_is_in_the_guide_to_records(text):
-    writes = {("tree", "init"), ("record", "create"), ("unit", "create"), ("unit", "revise"), ("outline", "revise")}
+    writes = {
+        ("tree", "init"), ("record", "create"), ("record", "remove"), ("outline", "revise"),
+        ("unit", "create"), ("unit", "revise"), ("unit", "remove"),
+    }  # fmt: skip
     assert writes <= commands_named(text("records"))
+
+
+def test_the_examples_in_the_guide_to_records_add_a_unit_and_change_it(repo, cli, text):
+    cli("tree", "init", stdin={"name": "The plugin", "short_name": "plugin", "types": ["code"]})
+    cli("unit", "create", "plugin", "--kind", "D", stdin={"title": "A", "statement": "B", "why": "C"})
+    examples = re.findall(r"blueprint (unit [^`\n]*) <<'EOF'\n(.*?)\n *EOF", text("records"), re.DOTALL)
+    assert [command.split()[1] for command, _ in examples] == ["create", "revise"]
+
+    for command, body in examples:
+        code, reply = cli(*command.split(), stdin=body.strip())
+        assert code == 0, reply
 
 
 def test_the_guides_to_sync_and_verify_name_the_commands_they_run_on(text):
