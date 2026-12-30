@@ -56,7 +56,7 @@ def fits(value: str, limit: int) -> bool:
 def within(limit: int) -> AfterValidator:
     def check(value: str) -> str:
         if not fits(value, limit):
-            msg = f"the text is one visible line of at most {limit} characters"
+            msg = f"the text is one visible line of at most {limit} characters (it has {len(value)})"
             raise ValueError(msg)
         return value.strip()
 
@@ -92,10 +92,12 @@ class Claim(BaseModel):
             msg = f"meant is for a claim that {Mark.DIFFERS}"
             raise ValueError(msg)
         long = [
-            place.name for place in [*self.anchors, *self.proofs] if place.name and not fits(place.name, CLAIM_LIMIT)
+            len(place.name)
+            for place in [*self.anchors, *self.proofs]
+            if place.name and not fits(place.name, CLAIM_LIMIT)
         ]
         if long:
-            msg = f"the name of a place is one visible line of at most {CLAIM_LIMIT} characters"
+            msg = f"the name of a place is one visible line of at most {CLAIM_LIMIT} characters (it has {long[0]})"
             raise ValueError(msg)
         if (self.anchors or self.proofs) and self.mark is not Mark.HOLDS:
             msg = f"anchors and proofs are for a claim that {Mark.HOLDS}"

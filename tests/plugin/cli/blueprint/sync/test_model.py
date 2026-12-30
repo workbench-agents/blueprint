@@ -57,6 +57,14 @@ def test_a_judgement_that_does_not_fit_itself_is_refused(claims, fields, problem
         judged(*claims, **fields)
 
 
+def test_every_text_over_its_limit_is_told_with_the_limit_and_its_length():
+    with pytest.raises(ValidationError) as refused:
+        judged(HOLDS | {"claim": "x" * 161}, HOLDS | {"anchors": [ANCHOR | {"name": "x" * 170}]}, reason="x" * 301)
+    told = str(refused.value)
+    for expected in ("160 characters (it has 161)", "160 characters (it has 170)", "300 characters (it has 301)"):
+        assert expected in told
+
+
 def test_a_place_is_named_after_every_claim_it_carries():
     first = HOLDS | {"claim": "one", "anchors": [ANCHOR | {"name": "login"}], "proofs": [ANCHOR]}
     found = places(judged(first, HOLDS | {"claim": "two"}).claims)
