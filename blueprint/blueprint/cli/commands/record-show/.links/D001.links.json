@@ -67,7 +67,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 9,
-      "name": "test_json_is_the_format_when_none_is_named_and_may_be_named: record show returns units as JSON; test_json_is_the_format_when_none_is_named_and_may_be_named: json is the default and may be named",
+      "name": "test_json_is_the_format_when_none_is_named_and_may_be_named: json is the default and may be named; test_json_is_the_format_when_none_is_named_and_may_be_named: record show returns units as JSON",
       "fingerprint": "6049-ac5aa8d09a62f349"
     },
     {
@@ -87,12 +87,6 @@
       "lines": 10,
       "name": "test_every_misplaced_unit_is_returned_and_listed: --format text returns the same units as plain text, in one field, in place of the JSON",
       "fingerprint": "829a-7c9190af5606a6ff"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
-      "lines": 7,
-      "name": "test_the_units_of_one_place_are_listed_by_kind_and_number: --format text returns the same units as plain text, in one field, in place of the JSON",
-      "fingerprint": "793a-f77268eed1cd11fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",

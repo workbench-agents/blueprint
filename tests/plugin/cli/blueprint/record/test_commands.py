@@ -264,6 +264,11 @@ def test_what_a_damaged_unit_of_another_record_cites_still_counts(two_records, r
     assert cli("record", "show", "auth", "--citations")[1]["citations"]["D001"]["cited_by"] == ["billing:D001"]
 
 
+def test_citations_and_links_are_each_returned_only_when_asked_for(two_records, cli):
+    for flag, returned in (("--citations", {"citations"}), ("--links", {"links"})):
+        assert cli("record", "show", "auth", flag)[1].keys() & {"citations", "links"} == returned
+
+
 LOGIN = "def login(user):\n    return check(user)\n"
 CHECK = "def check(user):\n    return True\n"
 TEST = "def test_login():\n    assert login('ann')\n"

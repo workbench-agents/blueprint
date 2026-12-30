@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "ec2ff87f287455b8",
+  "wording": "6d00b0935cfa824a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/text.py",
@@ -17,7 +17,7 @@
     {
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 9,
-      "name": "outline_blocks: a unit with an of sits under the unit it belongs to, one level deeper, except in D009",
+      "name": "outline_blocks: a unit with an of sits one level under that unit, except in D009",
       "fingerprint": "5d9e-be0ac7989ba9d371"
     },
     {
@@ -29,7 +29,7 @@
     {
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 15,
-      "name": "tree: a unit with an of sits under the unit it belongs to, one level deeper, except in D009",
+      "name": "tree: a unit with an of sits one level under that unit, except in D009",
       "fingerprint": "8c22-b001ca44890adff0"
     },
     {
@@ -37,19 +37,37 @@
       "lines": 6,
       "name": "unit_lines: a unit is its id and title on one line, then its statement, then its reason after Why:, the last two indented",
       "fingerprint": "b16a-0aa57afbfd376108"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 2,
+      "name": "unit_lines: the Of: line: one whose of is missing or leads back to it is at the top with an Of: line",
+      "fingerprint": "547e-d6aeb6bad1c7395a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/tree.py",
+      "lines": 18,
+      "name": "in_loop and top_level: one whose of is missing or leads back to it is at the top with an Of: line",
+      "fingerprint": "a9b0-23f980d761bab30d"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 8,
-      "name": "test_a_misplaced_units_children_are_shown_with_it: a unit with an of sits under the unit it belongs to, one level deeper, except in D009",
+      "name": "test_a_misplaced_units_children_are_shown_with_it: a unit with an of sits one level under that unit, except in D009",
       "fingerprint": "5972-8e031b1c2912d66c"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 7,
+      "name": "test_a_unit_whose_of_is_not_there_is_shown_at_the_top_with_its_of: one whose of is missing or leads back to it is at the top with an Of: line",
+      "fingerprint": "500c-d4f2769a3647a72f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 45,
-      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: a unit with an of sits under the unit it belongs to, one level deeper, except in D009",
+      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: a unit with an of sits one level under that unit, except in D009",
       "fingerprint": "99c7-f2be2cbcd3b3c37a"
     },
     {
@@ -61,8 +79,14 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 48,
-      "name": "test_units_are_a_tree_ordered_by_kind_then_number: a unit is its id and title on one line, then its statement, then its reason after Why:, the last two indented; test_units_are_a_tree_ordered_by_kind_then_number: a unit with an of sits under the unit it belongs to, one level deeper, except in D009",
+      "name": "test_units_are_a_tree_ordered_by_kind_then_number: a unit is its id and title on one line, then its statement, then its reason after Why:, the last two indented; test_units_are_a_tree_ordered_by_kind_then_number: a unit with an of sits one level under that unit, except in D009",
       "fingerprint": "653f-0006b40047fcc08f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 11,
+      "name": "test_units_whose_of_form_a_loop_are_all_shown_at_the_top_with_their_of: one whose of is missing or leads back to it is at the top with an Of: line",
+      "fingerprint": "66a1-b281eaf02c7a9133"
     }
   ],
   "references": {
