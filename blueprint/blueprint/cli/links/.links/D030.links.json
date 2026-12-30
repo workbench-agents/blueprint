@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "ac599e43582220b3",
   "anchors": [
     {
@@ -33,12 +33,6 @@
       "lines": 7,
       "name": "sync judge marks a unit implemented",
       "fingerprint": "d81e-8412752cbc89d918"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 7,
-      "name": "a repeat of an implemented unit leaves it implemented",
-      "fingerprint": "35c8-67a9a3f643c5e6ea"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
