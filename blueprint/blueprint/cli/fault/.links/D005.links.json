@@ -3,6 +3,12 @@
   "wording": "bcf4d0d7ef1fb077",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/outline/store.py",
+      "lines": 2,
+      "name": "an outline that breaks a rule of the types: the content is its JSON, or its text when it is not JSON",
+      "fingerprint": "9352-12e1cece76804d28"
+    },
+    {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 18,
       "name": "validate_all: with no name the damaged files are counted and nothing they hold is returned",
@@ -10,23 +16,47 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 13,
+      "lines": 3,
       "name": "the content in an issue: the content is its JSON, or its text when it is not JSON",
-      "fingerprint": "bd18-c546c76aabc98d94"
+      "fingerprint": "f7a8-ff600d409dff4779"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/stored.py",
+      "lines": 2,
+      "name": "a file that does not fit its model: the content is its JSON, or its text when it is not JSON",
+      "fingerprint": "987d-ee8fa1faf02c5a2e"
     },
     {
       "file": "plugin/cli/blueprint/shared/stored.py",
       "lines": 6,
       "name": "as_far_as_read: the content is its JSON, or its text when it is not JSON",
       "fingerprint": "a76d-fb3c13189eaafed8"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 2,
+      "name": "a file that holds another unit: the content is its JSON, or its text when it is not JSON",
+      "fingerprint": "1fe9-317365f687d9dff5"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 16,
+      "name": "an outline: the content is its JSON, or its text when it is not JSON",
+      "fingerprint": "af34-5378311a06e4e2ea"
+    },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 18,
       "name": "with no name nothing of what they hold: with no name the damaged files are counted and nothing they hold is returned",
       "fingerprint": "e98a-ac4f01f8003efb53"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 8,
+      "name": "a file that holds another unit: the content is its JSON, or its text when it is not JSON",
+      "fingerprint": "94bf-12bb175e469ba75d"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",

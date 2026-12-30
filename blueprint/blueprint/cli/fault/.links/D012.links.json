@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "wording": "4d28a20c2f3334ad",
+  "wording": "ab04c3bfd81a25dc",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 14,
-      "name": "counter_faults: only a file that is not JSON, or a counter below a number in use, is said to be changed outside Blueprint",
+      "name": "counter_faults: only a file that is not JSON, or a counter not above the numbers in use, is said to be changed outside Blueprint",
       "fingerprint": "d9f4-1d29b7e2c21f5c93"
     },
     {
@@ -17,7 +17,7 @@
     {
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 5,
-      "name": "read_record: only a file that is not JSON, or a counter below a number in use, is said to be changed outside Blueprint",
+      "name": "read_record: not JSON: only a file that is not JSON, or a counter not above the numbers in use, is said to be changed outside Blueprint",
       "fingerprint": "f023-0ae79e61626e59cd"
     },
     {
@@ -43,19 +43,19 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
       "lines": 5,
-      "name": "test_a_record_file_no_blueprint_writes_is_said_to_be_changed_outside_it: only a file that is not JSON, or a counter below a number in use, is said to be changed outside Blueprint",
+      "name": "test_a_record_file_no_blueprint_writes_is_said_to_be_changed_outside_it: only a file that is not JSON, or a counter not above the numbers in use, is said to be changed outside Blueprint",
       "fingerprint": "86e9-62035be0c7c19dea"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 8,
-      "name": "test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind: only a file that is not JSON, or a counter below a number in use, is said to be changed outside Blueprint",
+      "name": "test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind: only a file that is not JSON, or a counter not above the numbers in use, is said to be changed outside Blueprint",
       "fingerprint": "71ea-ac369357c25bcb4c"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 6,
-      "name": "test_the_fix_of_a_record_file_that_does_not_fit_reads_as_separate_sentences: a file that does not fit gets each field at fault, and that it is repaired by hand; test_the_fix_of_a_record_file_that_does_not_fit_reads_as_separate_sentences: only a file that is not JSON, or a counter below a number in use, is said to be changed outside Blueprint",
+      "name": "test_the_fix_of_a_record_file_that_does_not_fit_reads_as_separate_sentences: only a file that is not JSON, or a counter not above the numbers in use, is said to be changed outside Blueprint",
       "fingerprint": "ce33-d2b51916aa93547f"
     }
   ],
