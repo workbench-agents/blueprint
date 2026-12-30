@@ -189,6 +189,14 @@ def test_of_has_to_name_another_unit_that_is_there_and_not_lead_back(repo, auth,
     assert "unit revise auth --unit D002" in found[1]["fix"]
 
 
+def test_every_unit_of_a_longer_circle_is_reported(repo, auth, cli):
+    edit_record(repo, next_number={"D": 4, "C": 1, "R": 1})
+    for unit, of in (("D001", "D002"), ("D002", "D003"), ("D003", "D001")):
+        add_unit(repo, unit, of=of)
+    found = [(issue["unit"], issue["kind"]) for issue in issues(cli)]
+    assert found == [("D001", "reference"), ("D002", "reference"), ("D003", "reference")]
+
+
 def test_of_may_name_a_unit_whose_file_is_faulty(repo, auth, cli):
     edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
     add_unit(repo, "D001", title="")
@@ -447,6 +455,12 @@ def test_a_file_in_the_links_folder_that_is_not_a_links_file_is_an_issue_and_a_d
     assert (issue["file"], "unit" in issue) == (".links/notes.txt", False)
 
 
+def test_what_a_merge_leaves_beside_a_links_file_is_an_issue(repo, auth, cli):
+    write_links(repo, "D001", "{}")
+    (links_file(repo, "D001").parent / "D001.links.json.orig").write_text("{}")
+    assert ".links/D001.links.json.orig" in [issue["file"] for issue in issues(cli) if issue["kind"] == "links"]
+
+
 def test_the_links_files_are_checked_while_the_record_file_is_faulty(repo, auth, cli):
     record_file(repo).write_text("{")
     write_links(repo, "D001", "{}")
@@ -502,6 +516,12 @@ def test_every_fault_the_write_refuses_is_a_reference_issue(repo, auth, cli, fie
     issues = [issue for issue in validated(cli, "auth")["issues"] if issue["kind"] == "reference"]
     assert len(issues) == 1
     assert problem in issues[0]["problem"]
+
+
+def test_every_unit_with_a_faulty_link_to_another_record_is_reported(repo, auth, cli):
+    add_unit(repo, "D001", why="As [[nobody:D001]] says.")
+    add_unit(repo, "D002", why="As [[nobody:D002]] says.")
+    assert [issue["unit"] for issue in issues(cli) if issue["kind"] == "reference"] == ["D001", "D002"]
 
 
 def test_a_fault_of_a_links_file_that_no_command_can_repair_is_left_to_the_user(repo, auth, cli):

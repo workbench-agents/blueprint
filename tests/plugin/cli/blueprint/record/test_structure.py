@@ -85,6 +85,18 @@ def test_a_record_that_holds_records_and_is_no_system_is_a_structure_issue(repo,
     assert validated(cli, "billing")["valid"] is True
 
 
+def test_a_fault_in_a_nested_records_folder_is_reported_on_that_record_alone(repo, cli):
+    cli("tree", "init", stdin=SYSTEM)
+    cli("record", "create", "--under", "blueprint", stdin=AUTH)
+    folder = repo / "blueprint" / "blueprint" / "auth"
+    (folder / "drafts").mkdir()
+    (folder / "billing").mkdir()
+    (folder / "billing" / "record.json").write_text((folder / "record.json").read_text().replace('"auth"', '"billing"'))
+    reply = validated(cli)
+    assert reply["invalid"] == {"auth": {"issues": 2, "kinds": {"structure": 2}}}
+    assert list(structure(issues(cli))) == ["drafts", "record.json"]
+
+
 def test_a_record_file_that_cannot_be_read_hides_whether_the_record_may_hold_records(repo, auth, cli):
     (repo / "blueprint" / "auth" / "billing").mkdir()
     (repo / "blueprint" / "auth" / "billing" / "record.json").write_text(record_file(repo).read_text())
