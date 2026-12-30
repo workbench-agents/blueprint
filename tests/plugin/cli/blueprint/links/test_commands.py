@@ -896,6 +896,15 @@ def test_show_returns_units_of_every_record_a_systems_too_and_of_any_anchor_and_
     assert [unit["unit"] for unit in reply["units"]] == ["auth:D001", "auth:D003", "blueprint:D001", "blueprint:D003"]
 
 
+def test_show_returns_a_unit_for_the_first_of_its_files_as_for_the_last(linked, cli):
+    (linked / "src" / "form.py").write_text("x = 1\n")
+    git(linked, "add", "-A")
+    both = {"anchors": [*LINK["anchors"], {"file": "src/form.py", "start": 1, "end": 1}]}
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=both)[0] == 0
+    for file in ("src/login.py", "src/form.py"):
+        assert [unit["unit"] for unit in cli("links", "show", file)[1]["units"]] == ["auth:D001"]
+
+
 @pytest.mark.parametrize("file", ["tests/test_login.py", "src/new.py"])
 def test_show_finds_no_unit_for_a_file_that_holds_only_its_tests_or_that_none_names(linked, cli, file):
     code, reply = cli("links", "show", file)
