@@ -97,5 +97,11 @@
   ],
   "references": {
     "links:D041": "c71cd4ed98a57c46"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "A unit is stale when the wording of a unit it cites differs, whichever of several it is",
+      "note": "P9 and P11 cite one unit; in P10 the reworded one, D003, is the last of two. Look at the last cited unit alone (stale.py:126, such as a loop that keeps only its last answer) and every test stays green, though a rewording of an earlier one goes unseen. P10 with each of D002 and D003 reworded in turn would catch it."
+    }
+  ]
 }

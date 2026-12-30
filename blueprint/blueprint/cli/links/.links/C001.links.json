@@ -167,5 +167,15 @@
       "fingerprint": "2659-998193507ea5dd34"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "A cited unit whose file is damaged is repaired through a command other than unit link, one that leads to its fault",
+      "note": "P7 has the damaged unit in the record of the unit that cites it. Name the citing record in the fix (citations.py:157, folder.name for short_name) and every test stays green, while for a unit of another record validate finds nothing wrong there and the agent is back at the refused link. A test with a damaged cited unit of another record would catch it."
+    },
+    {
+      "claim": "A links file of a rejected approach that stops a removal is left to the user",
+      "note": "Drop `or its unit is a rejected approach` (links/store.py:13) and every test stays green, linked or not: P14 has only a file with no unit. The hint would then send the agent to unit link, which refuses a rejected approach. A test like P14 with .links/R001.links.json and the phrase in the hint would catch it."
+    }
+  ]
 }
