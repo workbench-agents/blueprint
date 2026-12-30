@@ -1,7 +1,7 @@
 {
   "id": "D005",
   "title": "What a damaged file holds is returned only for a record asked for by name",
-  "statement": "`record validate` with no name counts the damaged files among the issues of each record and returns nothing of what they hold. The content is its JSON, or its text when it is not JSON or holds a number a reply cannot.",
+  "statement": "`record validate` with no name counts the damaged files among the issues of each record and returns nothing of what they hold. The content is its JSON, or its text when it is not JSON.",
   "why": "A file can be large, and the agent repairs one record at a time.",
   "of": "D001"
 }

@@ -1,5 +1,4 @@
 import json
-import math
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -14,24 +13,11 @@ class Faulty:
     content: object
 
 
-def not_json(constant: str) -> object:
-    raise ValueError(constant)
-
-
-def finite(number: str) -> float:
-    value = float(number)
-    if not math.isfinite(value):
-        raise ValueError(number)
-    return value
-
-
 def as_far_as_read(data: bytes) -> object:
-    # What a damaged file holds, so the agent can correct it: its JSON, or its text when a reply cannot hold it.
+    # What a damaged file holds, so the agent can correct it: its JSON, or its text when it is none.
     try:
-        # NaN and Infinity are not JSON, and a number as large as 1e999 reads as infinity;
-        # passed on, either would turn the reply into an internal error.
-        return json.loads(data, parse_constant=not_json, parse_float=finite)
-    except (ValueError, RecursionError):
+        return json.loads(data)
+    except ValueError:
         return data.decode(errors="replace")
 
 

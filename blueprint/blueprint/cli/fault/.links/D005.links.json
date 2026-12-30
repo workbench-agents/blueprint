@@ -1,43 +1,37 @@
 {
   "state": "implemented",
-  "wording": "453b247f9591d610",
+  "wording": "bcf4d0d7ef1fb077",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 18,
-      "name": "validate_all: with no name only the count",
+      "name": "validate_all: with no name the damaged files are counted and nothing they hold is returned",
       "fingerprint": "5a0c-62011b4ca2936755"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 13,
-      "name": "the content in an issue",
+      "name": "the content in an issue: the content is its JSON, or its text when it is not JSON",
       "fingerprint": "bd18-c546c76aabc98d94"
     },
     {
       "file": "plugin/cli/blueprint/shared/stored.py",
-      "lines": 8,
-      "name": "its JSON, or its text",
-      "fingerprint": "a76d-8c5561c11e0ba74e"
+      "lines": 6,
+      "name": "as_far_as_read: the content is its JSON, or its text when it is not JSON",
+      "fingerprint": "a76d-fb3c13189eaafed8"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 18,
-      "name": "with no name nothing of what they hold",
+      "name": "with no name nothing of what they hold: with no name the damaged files are counted and nothing they hold is returned",
       "fingerprint": "e98a-ac4f01f8003efb53"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
       "lines": 14,
-      "name": "a number a reply cannot hold",
-      "fingerprint": "af34-fc72c4cd91d3341a"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
-      "lines": 14,
-      "name": "its JSON, or its text",
+      "name": "its JSON, or its text: the content is its JSON, or its text when it is not JSON",
       "fingerprint": "2289-c20fc30fe0d9506b"
     }
   ],

@@ -5,31 +5,31 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 2,
-      "name": "show: record and folder: A reply that returns a record names its folder by full path",
+      "name": "show: a reply that returns a record names its folder by full path",
       "fingerprint": "adc5-edef6e8acdbeea7f"
     },
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 1,
-      "name": "created: record and folder: A reply that returns a record names its folder by full path",
+      "name": "created: a reply that returns a record names its folder by full path",
       "fingerprint": "a7f2-a7f2eca21c66284c"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 31,
-      "name": "read_record: So does a refusal about a record's files",
-      "fingerprint": "fdcd-129caaa8250d42bc"
+      "lines": 29,
+      "name": "read_record: a refusal about a record's files names the full path",
+      "fingerprint": "fdcd-67eaacfe9051382c"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
       "lines": 13,
-      "name": "file_errors_refused: So does a refusal about a record's files",
+      "name": "file_errors_refused: a refusal about a record's files names the full path",
       "fingerprint": "561f-14e98ee98782bd65"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
       "lines": 17,
-      "name": "repo_root: A reply that returns a record names its folder by full path",
+      "name": "repo_root: a reply that returns a record names its folder by full path",
       "fingerprint": "cd46-f8c411b156898cc3"
     }
   ],
@@ -37,7 +37,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 12,
-      "name": "test_a_reply_about_a_record_names_its_folder_in_full: A reply that returns a record names its folder by full path; test_a_reply_about_a_record_names_its_folder_in_full: So does a refusal about a record's files",
+      "name": "test_a_reply_about_a_record_names_its_folder_in_full: a reply that returns a record names its folder by full path; test_a_reply_about_a_record_names_its_folder_in_full: a refusal about a record's files names the full path",
       "fingerprint": "6cc1-bb7ef0e5aa614d28"
     }
   ],
