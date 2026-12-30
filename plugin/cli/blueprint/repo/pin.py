@@ -70,11 +70,11 @@ def section(path: Path) -> dict[str, object] | None:
 
 
 def read(path: Path) -> str | None:
-    """The pinned version, or None when the file has no [blueprint] section."""
+    """The pinned version, or None when the file has no [blueprint] section, nor lines the launcher takes for one."""
     found = section(path)
-    if found is None:
-        return None
     written = WRITTEN.search(text_of(path))
+    if found is None and written is None:
+        return None
     try:
         version = Release.model_validate(found).version
     except ValidationError:

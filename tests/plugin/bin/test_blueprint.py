@@ -295,6 +295,7 @@ def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str) -
         ('[blueprint]\n  version = "9.9.9"\n', None),
         ('[blueprint]# ours\nversion = "9.9.9"\n', None),
         ('[other]\nx = """\n[blueprint]\nversion = "8.8.8"\n"""\n[blueprint]\nversion = "9.9.9"\n', "8.8.8"),
+        ('[other]\nx = """\n[blueprint]\nversion = "8.8.8"\n"""\n', "8.8.8"),
     ],
 )
 def test_a_pin_in_a_form_the_shell_does_not_follow_is_refused(tmp_path: Path, text: str, shell: str | None) -> None:
