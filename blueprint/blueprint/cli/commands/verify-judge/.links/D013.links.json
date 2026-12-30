@@ -1,0 +1,33 @@
+{
+  "state": "implemented",
+  "wording": "6ef9c78346e54cce",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 2,
+      "name": "it is one line",
+      "fingerprint": "0939-2e1496a4ecc4ba05"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 1,
+      "name": "the note of a claim is at most 500 characters",
+      "fingerprint": "415e-415e1057a108ab09"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 3,
+      "name": "the note of a claim is at most 500 characters; it is one line",
+      "fingerprint": "7f86-0a16b6ad3dd674b1"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 7,
+      "name": "the note of a claim is at most 500 characters; it is one line",
+      "fingerprint": "525f-692b10f0f87b2801"
+    }
+  ],
+  "references": {}
+}
