@@ -18,6 +18,12 @@ def test_an_empty_text_and_a_short_name_that_is_too_long_are_told_what_they_have
     assert "short_name: String should match pattern '^[a-z][a-z0-9-]{0,39}$'" in reply["message"]
 
 
+@pytest.mark.parametrize(("name", "count"), [("   ", 0), (" " * 20 + "x" * 81, 81)])
+def test_the_spaces_at_the_edges_of_a_text_are_not_counted(repo, cli, name, count):
+    _, reply = cli("tree", "init", stdin=AUTH | {"name": name})
+    assert f"(it has {count})" in reply["message"]
+
+
 @pytest.mark.parametrize(
     ("new", "named"),
     [
