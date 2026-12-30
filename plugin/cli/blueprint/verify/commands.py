@@ -2,8 +2,8 @@ from collections.abc import Iterable
 from contextlib import ExitStack
 from pathlib import Path
 
-from blueprint.links.commands import Report, report
 from blueprint.links.model import LinksFile, UnitState, Unproven
+from blueprint.links.report import Report, report
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
