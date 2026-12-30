@@ -180,10 +180,11 @@ def show(args: list[str]) -> dict[str, object]:
 
 def validate_all(root: Path) -> dict[str, object]:
     # Only what is broken, and only how much of what kind: the detail is asked for one record at a time.
-    records = Records(root).all()
-    structure = structure_issues(root)
+    records = Records(root)
+    every = records.all()
+    structure = structure_issues(records)
     counted: dict[str, Counter[str]] = {}
-    for record in records:
+    for record in every:
         found = issues_of(record) + structure[record.folder]
         if found:
             # A name two folders hold sums their issues: the summary is by name, and a name is meant to be unique.
@@ -191,7 +192,7 @@ def validate_all(root: Path) -> dict[str, object]:
     invalid = {name: {"issues": kinds.total(), "kinds": dict(kinds)} for name, kinds in counted.items()}
     return {
         "valid": not invalid,
-        "checked": len(records),
+        "checked": len(every),
         "invalid": invalid,
         "detail": "`blueprint record validate <short_name>` returns a record's issues, each with its fix.",
     }
@@ -207,7 +208,7 @@ def validate(args: list[str]) -> dict[str, object]:
     record = Records(root).find(short_name)
     folder = record.folder
     # The whole tree is looked at: what sits beside the top record is the top record's fault.
-    found = issues_of(record) + structure_issues(root)[folder]
+    found = issues_of(record) + structure_issues(record.records)[folder]
     return {
         "folder": str(folder),
         "valid": not found,
