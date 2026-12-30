@@ -1,7 +1,7 @@
 {
   "id": "D009",
-  "title": "A plain break changes one part of the code as it stands",
-  "statement": "A plain break leaves a part out, turns it round, changes a value the claim names or puts a neighbour in its place; for a claim that something does not happen or matter, it makes it so. A rule thought up to spare the tests' own case is none, nor is one against a detail another unit, named, settles.",
-  "why": "Without a bound, each new judgement finds one more break that no test holds, and judging never settles (#614). Delegated (U4), #615.",
+  "title": "A plain break is a slip someone who edits the line could make",
+  "statement": "A plain break leaves a part out, turns it round, changes a named value, puts a neighbour in its place, handles one of several, or does what should not happen. A condition made up to spare the tests' own case is none, nor is a break against a detail another unit, named, settles.",
+  "why": "Without a bound, each new judgement finds one more break that no test holds, and judging never settles (#614). Who would make it tells a slip from a new rule, which verifiers could not tell apart. Delegated (U4), #615.",
   "of": "D007"
 }

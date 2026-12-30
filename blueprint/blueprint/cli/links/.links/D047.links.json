@@ -1,0 +1,33 @@
+{
+  "state": "implemented",
+  "wording": "91f9436edba4d722",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 1,
+      "name": "an anchor may leave its decorators out",
+      "fingerprint": "b0f0-b0f04ab991ee567a"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 18,
+      "name": "refuses a proof that starts below a decorator, a line that begins with @, right above it",
+      "fingerprint": "17c0-43546308b1594fa9"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 7,
+      "name": "refuses a proof that starts below a decorator, a line that begins with @, right above it; names the line to start at",
+      "fingerprint": "cfce-60624bae829487af"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 17,
+      "name": "refuses a proof that starts below a decorator, a line that begins with @, right above it; names the line to start at; an anchor may leave its decorators out",
+      "fingerprint": "af34-4061f46a78089535"
+    }
+  ],
+  "references": {}
+}

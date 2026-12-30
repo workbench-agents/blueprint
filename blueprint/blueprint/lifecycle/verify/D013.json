@@ -1,0 +1,7 @@
+{
+  "id": "D013",
+  "title": "A title is judged for what it adds to its statement",
+  "statement": "Verify takes a title as a summary of its statement. It judges what the title adds, and calls it broken only when the statement does not narrow it.",
+  "why": "A title of 80 characters leaves out what its statement limits, so read alone it is often too wide, and one unit's verdict hung on that. Delegated (U4).",
+  "topic": "flow"
+}
