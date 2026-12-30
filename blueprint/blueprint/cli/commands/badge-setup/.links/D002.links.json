@@ -19,6 +19,12 @@
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
       "lines": 3,
+      "name": "test_a_pin_is_read_under_an_indented_header_with_a_comment: it reads the pin in .workbench.toml on each run",
+      "fingerprint": "b94d-1272f12a8e697cd4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "lines": 3,
       "name": "test_a_pin_is_read_whatever_its_line_endings: it reads the pin in .workbench.toml on each run",
       "fingerprint": "cbf8-6f988b22bbfa5beb"
     },
@@ -30,20 +36,16 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "lines": 4,
+      "name": "test_the_release_is_fetched_from_blueprints_repository: it draws with that release",
+      "fingerprint": "2793-4a00e23dbd1e09b1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
       "lines": 2,
       "name": "test_with_no_pin_nothing_is_fetched_or_handed_over: it reads the pin in .workbench.toml on each run",
       "fingerprint": "e267-fdc025302c27ba70"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "It reads the pin in .workbench.toml on each run",
-      "note": "A header pin.py takes is never set up: indented, or with a comment after it. In workflow.yml:32, [ \\t]* left out, or $1 made $0, finds no pin there, and every test stays green."
-    },
-    {
-      "claim": "It draws with that release",
-      "note": "P1 looks for \"blueprint@blueprint--v1.2.3#...\" only. With git+ left out at workflow.yml:35, or source (:34) on another owner, uvx fetches no such release and every test stays green; the test of the own copy skips these lines."
-    }
-  ]
+  "references": {}
 }

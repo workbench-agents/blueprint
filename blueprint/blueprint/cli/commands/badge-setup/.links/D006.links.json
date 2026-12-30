@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 1,
       "name": "ON_GITHUB: it reads the address of origin from git",
-      "fingerprint": "99aa-99aa6ee5652268a6"
+      "fingerprint": "3267-3267b448c8f4f6af"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
@@ -30,7 +30,7 @@
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 2,
       "name": "on_github: it reads the address of origin from git",
-      "fingerprint": "bb40-9fdd2c88ee30e6ce"
+      "fingerprint": "bb40-5c860ff5f01702d1"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
@@ -58,6 +58,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 6,
+      "name": "test_a_name_with_dots_dashes_and_slashes_is_read_whole: it reads the address of origin from git; test_a_name_with_dots_dashes_and_slashes_is_read_whole: it reads the default branch from git",
+      "fingerprint": "18f9-87d7db678f684844"
+    },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 6,
@@ -89,15 +95,5 @@
       "fingerprint": "2392-cf5346f1e1f639b7"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "It reads from git the address of the remote origin",
-      "note": "Only acme/billing is set up. In commands.py:24, \".\" or \"-\" left out of either [\\w.-] refuses acme-co/bill.ing, /? left out refuses an address that ends in /, and ^ left out one that starts github.com: ; every test stays green."
-    },
-    {
-      "claim": "It reads from git the default branch of origin",
-      "note": "The one default branch set up is trunk. With . / or - left out of PLAIN_BRANCH (commands.py:23), or :75 keeping only what follows the last /, a default branch such as release/1.0-x is refused or misread and every test stays green."
-    }
-  ]
+  "references": {}
 }

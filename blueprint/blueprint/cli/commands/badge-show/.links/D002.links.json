@@ -54,6 +54,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 14,
+      "name": "test_the_spec_badge_is_there_once_the_repository_names_its_code: a label, then each part on its own colour",
+      "fingerprint": "0ad5-1d2b64b639484840"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 13,
       "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: a label, then each part on its own colour; test_the_units_badge_counts_each_state_on_a_colour_of_its_own: in the look of the badges of shields.io",
       "fingerprint": "4022-2896244e5206dba5"

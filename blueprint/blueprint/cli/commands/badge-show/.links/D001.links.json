@@ -42,6 +42,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 5,
+      "name": "test_showing_the_badges_writes_nothing: it writes nothing",
+      "fingerprint": "7c31-21cfafae821481e1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 14,
       "name": "test_the_spec_badge_is_there_once_the_repository_names_its_code: it counts a repository's units and returns its badges; test_the_spec_badge_is_there_once_the_repository_names_its_code: each is the text of an SVG file with the numbers on it",
       "fingerprint": "0ad5-1d2b64b639484840"
@@ -53,11 +59,5 @@
       "fingerprint": "4022-2896244e5206dba5"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "It writes nothing",
-      "note": "No test looks at the repository after badge show: one that wrote units.svg or the counts to a file passes all. test_the_check_writes_nothing_of_what_it_found (tests/plugin/cli/blueprint/links/test_commands.py) covers only the report it shares with links check."
-    }
-  ]
+  "references": {}
 }

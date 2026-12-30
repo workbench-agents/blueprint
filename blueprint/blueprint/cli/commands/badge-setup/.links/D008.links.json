@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "wording": "2a45aaf410959446",
+  "wording": "398211cbfc1d0d18",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
       "lines": 1,
-      "name": "draw may fail: its failure fails no check",
+      "name": "draw may fail: its failure does not fail the run",
       "fingerprint": "e8d5-e8d5e5ac88ef40ab"
     },
     {
@@ -29,8 +29,8 @@
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
       "lines": 2,
-      "name": "write may fail: its failure fails no check",
-      "fingerprint": "868a-61308c04ed87417c"
+      "name": "write may fail: its failure does not fail the run",
+      "fingerprint": "d159-a9d17d4ab8ca3739"
     }
   ],
   "proofs": [
@@ -49,8 +49,14 @@
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
       "lines": 4,
-      "name": "test_a_failure_of_either_job_fails_no_run: its failure fails no check",
+      "name": "test_a_failure_of_either_job_fails_no_run: its failure does not fail the run",
       "fingerprint": "d835-6e5a9af54ce9d433"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "lines": 3,
+      "name": "test_a_repository_that_no_longer_names_its_code_loses_the_spec_badge_alone: one that gives no units badge leaves the pictures as they were",
+      "fingerprint": "61ca-8eba3848905fe1e0"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",

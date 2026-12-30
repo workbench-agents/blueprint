@@ -48,6 +48,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 9,
+      "name": "test_the_spec_badge_is_blue_when_all_is_covered_and_when_a_unit_is_stale: the picture is always blue",
+      "fingerprint": "ade5-67279816119f50a1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 14,
       "name": "test_the_spec_badge_is_there_once_the_repository_names_its_code: spec holds the shares of the code and of the tests that coverage show counts, and the picture; test_the_spec_badge_is_there_once_the_repository_names_its_code: the picture is always blue; test_the_spec_badge_is_there_once_the_repository_names_its_code: it is null while [blueprint.coverage] is not there; test_the_spec_badge_is_there_once_the_repository_names_its_code: it leaves out tests when none are named",
       "fingerprint": "0ad5-1d2b64b639484840"
@@ -55,11 +61,5 @@
   ],
   "references": {
     "coverage-show:D004": "d40a0996abb435a2"
-  },
-  "unproven": [
-    {
-      "claim": "The picture is always blue",
-      "note": "The colour is looked at once, with 40% of the code covered and no unit stale. One that turns green at 100%, or red when a unit is stale as the units badge does (commands.py:36), passes every test."
-    }
-  ]
+  }
 }
