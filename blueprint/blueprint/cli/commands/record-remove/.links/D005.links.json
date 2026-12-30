@@ -83,5 +83,11 @@
       "fingerprint": "8450-3e48dd6b76922a94"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Or each record inside is moved first",
+      "note": "No test moves a record out and then removes the one that held it, and none reads this hint: with 'or move it elsewhere' dropped from removal.py:42, every test stays green."
+    }
+  ]
 }
