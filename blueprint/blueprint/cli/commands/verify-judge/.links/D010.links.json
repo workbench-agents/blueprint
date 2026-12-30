@@ -1,12 +1,18 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "8a2887fb3026d7ab",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 3,
-      "name": "Verifications.units: refuses a unit judged twice",
-      "fingerprint": "c7f4-fac63860bffa75cd"
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 6,
+      "name": "Batch.units: refuses a unit judged twice",
+      "fingerprint": "c544-e7f104a91e6bde13"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 7,
+      "name": "once: refuses a unit judged twice",
+      "fingerprint": "a21a-0d033e3252d93cea"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
@@ -31,12 +37,6 @@
       "lines": 3,
       "name": "fits_its_mark: proven needs a proof: refuses a proven claim with no proof",
       "fingerprint": "cdb9-743ec8831f6fd86f"
-    },
-    {
-      "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 7,
-      "name": "once: refuses a unit judged twice",
-      "fingerprint": "b60f-1f6e73f64d18e780"
     }
   ],
   "proofs": [

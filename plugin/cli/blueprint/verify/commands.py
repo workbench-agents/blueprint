@@ -1,5 +1,4 @@
 from collections.abc import Iterable
-from contextlib import ExitStack
 from pathlib import Path
 
 from blueprint.links import batch
@@ -139,15 +138,11 @@ def judge(args: list[str]) -> dict[str, object]:
     file = parse(args, JUDGE).singles.get("from")
     judged = read_model(Verifications, SCHEMA.text, "Nothing was recorded.", file=file).units
     root = repo.repo_root()
-    with repo.file_errors_refused(), ExitStack() as locks:
-        folders = batch.folders_of(root, {one.record for one in judged}, "Nothing was recorded.")
-        for folder in folders.values():
-            locks.enter_context(repo.locked(folder))
-        found = report(root)
+    with batch.judging(root, judged, "Nothing was recorded.") as found:
         check(found, judged)
         idle = {one.unit: idle_of(one, found) for one in judged}
         verdicts = {one.unit: verdict_of(one.claims, idle[one.unit]) for one in judged}
-        written = batch.write([(folders[one.record], one.number, state_in(found, one, verdicts)) for one in judged])
+        written = batch.write(found, {one.unit: state_in(found, one, verdicts) for one in judged})
         units = [answered(one, verdicts[one.unit], idle[one.unit], written[one.unit]) for one in judged]
     rows = [row(one, verdicts[one.unit], idle[one.unit]) for one in judged]
     return {"units": units, "to_fix": to_fix(verdicts), "table": table(COLUMNS, rows)}

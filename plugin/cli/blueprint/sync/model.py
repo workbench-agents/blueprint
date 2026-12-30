@@ -2,7 +2,7 @@ from typing import Annotated
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
-from blueprint.links.model import REFERENCE_PATTERN, NewPlace
+from blueprint.links.model import Batch, NewPlace, OfUnit
 from blueprint.shared.described import DescribedEnum
 from blueprint.unit.model import Statement, Title, Why
 
@@ -111,10 +111,7 @@ class Wording(BaseModel):
     why: Why | None = Field(default=None, description="Its new why, when the change made the old one untrue.")
 
 
-class Judgement(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    unit: str = Field(pattern=REFERENCE_PATTERN, description="The unit with its record, as in auth:D003.")
+class Judgement(OfUnit):
     confidence: Confidence = Field(description=f"How sure the judgement is. {Confidence.described()}")
     reason: Annotated[str, Field(json_schema_extra={"maxLength": REASON_LIMIT}), within(REASON_LIMIT)] = Field(
         description="Why, in a line, for the table of the report."
@@ -127,14 +124,6 @@ class Judgement(BaseModel):
         description="For a unit with a claim that differs: wording that would be true of the code. Needed when the "
         "difference was meant.",
     )
-
-    @property
-    def record(self) -> str:
-        return self.unit.partition(":")[0]
-
-    @property
-    def number(self) -> str:
-        return self.unit.partition(":")[2]
 
     @model_validator(mode="after")
     def fits_its_verdict(self) -> "Judgement":
@@ -151,22 +140,9 @@ class Judgement(BaseModel):
         return self
 
 
-def once(units: list[Judgement]) -> list[Judgement]:
-    names = [judged.unit for judged in units]
-    twice = sorted({name for name in names if names.count(name) > 1})
-    if twice:
-        msg = f"judged twice: {', '.join(twice)}"
-        raise ValueError(msg)
-    return units
-
-
-class Judgements(BaseModel):
+class Judgements(Batch[Judgement]):
     # What `sync judge` takes.
-    model_config = ConfigDict(extra="forbid")
-
-    units: Annotated[list[Judgement], Field(min_length=1), AfterValidator(once)] = Field(
-        description="The judgement of each unit, one or more."
-    )
+    pass
 
 
 def verdict_of(claims: list[Claim]) -> Verdict:

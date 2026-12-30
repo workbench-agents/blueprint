@@ -3,10 +3,16 @@
   "wording": "892a0d230ade21d3",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 13,
+      "name": "OfUnit forbids extra fields",
+      "fingerprint": "bbdc-1fbaa9359b4d98ba"
+    },
+    {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 2,
-      "name": "Judgement forbids extra fields: the agent sends no verdict",
-      "fingerprint": "1325-9884b36a876a25c3"
+      "lines": 1,
+      "name": "Judgement takes that from OfUnit: the agent sends no verdict",
+      "fingerprint": "6290-6290e9143d79e736"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",

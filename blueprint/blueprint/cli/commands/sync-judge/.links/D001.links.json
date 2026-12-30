@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/links/batch.py",
       "lines": 14,
       "name": "write: links what may be linked",
-      "fingerprint": "dbf0-43bdd37c1ba29727"
+      "fingerprint": "be20-93959b7b781abd27"
     },
     {
       "file": "plugin/cli/blueprint/shared/markdown.py",
@@ -28,9 +28,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 2,
+      "lines": 1,
       "name": "judge: only linked units are written: links what may be linked",
-      "fingerprint": "7ce2-aacfd9b4b04542b7"
+      "fingerprint": "137e-137ee3e28e5eeb86"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -76,15 +76,15 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 16,
+      "lines": 13,
       "name": "Judgement: takes the judgement of units: claims, marks, places and confidence",
-      "fingerprint": "1325-25b529dc725800d5"
+      "fingerprint": "6290-3bb5403299b305f2"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 7,
+      "lines": 3,
       "name": "Judgements: takes the judgement of units: claims, marks, places and confidence",
-      "fingerprint": "4be4-613d4ce977f56cfd"
+      "fingerprint": "229c-045e6ace55a24d48"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",

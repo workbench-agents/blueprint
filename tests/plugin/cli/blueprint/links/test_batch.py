@@ -1,0 +1,40 @@
+from pathlib import Path
+
+import pytest
+
+from blueprint.record import loaded
+from blueprint.record.model import RecordFile
+from blueprint.record.store import Fault
+from tests.plugin.cli.blueprint.links.support import linked_repo
+from tests.plugin.cli.blueprint.support import lock_is_held, record_file
+
+CLAIM = {"claim": "login checks"}
+# What each command that judges many units takes for one unit.
+SYNC = {"confidence": "high", "reason": "Read.", "claims": [CLAIM | {"mark": "differs"}]}
+VERIFY = {"seen": "x", "claims": [CLAIM | {"mark": "not_code", "note": "A rule for people."}]}
+
+
+@pytest.mark.parametrize(("noun", "judged"), [("sync", SYNC), ("verify", VERIFY)])
+def test_a_record_is_read_only_once_it_is_locked(repo, cli, monkeypatch, noun, judged):
+    linked_repo(repo, cli)
+    held = []
+    read = loaded.read_record
+
+    def probed(folder: Path) -> RecordFile | Fault:
+        held.append(lock_is_held(folder))
+        return read(folder)
+
+    monkeypatch.setattr(loaded, "read_record", probed)
+    cli(noun, "judge", stdin={"units": [{"unit": "auth:D001"} | judged]})
+    assert held == [True]
+
+
+@pytest.mark.parametrize(("noun", "judged"), [("sync", SYNC), ("verify", VERIFY)])
+def test_every_record_that_cannot_be_used_is_named_at_once(repo, cli, noun, judged):
+    linked_repo(repo, cli)
+    record_file(repo).write_text("{")
+    units = [{"unit": unit} | judged for unit in ("nobody:D001", "auth:D001", "absent:D001")]
+    code, reply = cli(noun, "judge", stdin={"units": units})
+    assert (code, reply["error"]) == (1, "invalid_input"), reply
+    told = [reply["message"].index(name) for name in ("'absent'", "auth/record.json", "'nobody'")]
+    assert told == sorted(told)

@@ -1,8 +1,8 @@
 from typing import Annotated
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from blueprint.links.model import REFERENCE_PATTERN
+from blueprint.links.model import Batch, OfUnit
 from blueprint.shared.described import DescribedEnum
 from blueprint.sync.model import CLAIM_LIMIT, REASON_LIMIT, within
 from blueprint.sync.model import Mark as SyncMark
@@ -93,42 +93,18 @@ class Claim(BaseModel):
         return self
 
 
-class Verification(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    unit: str = Field(pattern=REFERENCE_PATTERN, description="The unit, with its record, as in auth:D003.")
+class Verification(OfUnit):
     seen: str = Field(min_length=1, description="The `seen` that `verify show` gave with the unit.")
     claims: list[Claim] = Field(min_length=1, description="Every claim of the unit's title and statement.")
-
-    @property
-    def record(self) -> str:
-        return self.unit.partition(":")[0]
-
-    @property
-    def number(self) -> str:
-        return self.unit.partition(":")[2]
 
     @property
     def used(self) -> set[str]:
         return {id_ for claim in self.claims for id_ in [*claim.anchors, *(proof.proof for proof in claim.proofs)]}
 
 
-def once(units: list[Verification]) -> list[Verification]:
-    names = [unit.unit for unit in units]
-    twice = sorted({name for name in names if names.count(name) > 1})
-    if twice:
-        msg = f"judged twice: {', '.join(twice)}"
-        raise ValueError(msg)
-    return units
-
-
-class Verifications(BaseModel):
+class Verifications(Batch[Verification]):
     # What `verify judge` takes.
-    model_config = ConfigDict(extra="forbid")
-
-    units: Annotated[list[Verification], Field(min_length=1), AfterValidator(once)] = Field(
-        description="The judgement of each unit."
-    )
+    pass
 
 
 def verdict_of(claims: list[Claim], idle: list[str]) -> Verdict:

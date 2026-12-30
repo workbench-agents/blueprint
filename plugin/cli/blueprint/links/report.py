@@ -52,6 +52,11 @@ def links_path(root: Path, folder: Path, number: str) -> str:
 
 
 def report(root: Path) -> Report:
+    return report_of(Records(root))
+
+
+def report_of(tree: Records) -> Report:
+    root = tree.root
     wordings: dict[str, str] = {}
     owners: set[str] = set()
     cites: dict[str, set[str]] = {}
@@ -60,7 +65,7 @@ def report(root: Path) -> Report:
     planned: list[str] = []
     damaged: dict[str, list[Path]] = {}
     with repo.file_errors_refused():
-        records = Records(root).by_name()
+        records = tree.by_name()
         for short_name, record in records.items():
             folder, numbers, units, held = record.folder, record.numbers, record.units, record.links
             wordings |= {f"{short_name}:{number}": unit.wording for number, unit in units.sound.items()}

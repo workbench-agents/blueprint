@@ -1,9 +1,7 @@
-from contextlib import ExitStack
-
 from blueprint.links import batch, linking
 from blueprint.links.impact import HighImpact, level
 from blueprint.links.model import LinksFile, NewLinks
-from blueprint.links.report import Report, report
+from blueprint.links.report import Report
 from blueprint.record.loaded import Loaded
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
@@ -151,17 +149,12 @@ def judge(args: list[str]) -> dict[str, object]:
     judged = read_model(Judgements, SCHEMA.text, "Nothing was linked.", file=parsed.singles.get("from")).units
     check_approved(judged, approved)
     root = repo.repo_root()
-    with repo.file_errors_refused(), ExitStack() as locks:
-        folders = batch.folders_of(root, {one.record for one in judged}, "Nothing was linked.")
-        for folder in folders.values():
-            locks.enter_context(repo.locked(folder))
-        found = report(root)
+    with batch.judging(root, judged, "Nothing was linked.") as found:
         ready = prepared(found.records, judged)
         actions = {one.unit: action_of(one, found, ready.get(one.unit), one.unit in approved) for one in judged}
         # Before the write, as what a unit's impact was is told, and a unit just linked was never linked until now.
         lines = report_table(judged, actions, found)
-        linked = [one for one in judged if actions[one.unit] is Action.LINKED]
-        written = batch.write([(folders[one.record], one.number, ready[one.unit]) for one in linked])
+        written = batch.write(found, {name: new for name, new in ready.items() if actions[name] is Action.LINKED})
         units = [shown(one, actions[one.unit], found, written.get(one.unit, False)) for one in judged]
     return {"units": units, "to_decide": to_decide(judged, actions), "table": lines}
 

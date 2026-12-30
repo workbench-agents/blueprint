@@ -165,3 +165,35 @@ class LinksFile(BaseModel):
     def found_unproven(self) -> dict[str, object]:
         # Left out when there is none, as for most units.
         return {"unproven": [claim.model_dump() for claim in self.unproven]} if self.unproven else {}
+
+
+class OfUnit(BaseModel):
+    # What is judged of one unit, for `sync judge` and `verify judge`.
+    model_config = ConfigDict(extra="forbid")
+
+    unit: str = Field(pattern=REFERENCE_PATTERN, description="The unit with its record, as in auth:D003.")
+
+    @property
+    def record(self) -> str:
+        return self.unit.partition(":")[0]
+
+    @property
+    def number(self) -> str:
+        return self.unit.partition(":")[2]
+
+
+def once[J: OfUnit](units: list[J]) -> list[J]:
+    names = [judged.unit for judged in units]
+    twice = sorted({name for name in names if names.count(name) > 1})
+    if twice:
+        msg = f"judged twice: {', '.join(twice)}"
+        raise ValueError(msg)
+    return units
+
+
+class Batch[J: OfUnit](BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    units: Annotated[list[J], Field(min_length=1), AfterValidator(once)] = Field(
+        description="The judgement of each unit, one or more."
+    )

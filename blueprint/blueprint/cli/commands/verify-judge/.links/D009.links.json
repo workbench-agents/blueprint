@@ -24,7 +24,7 @@
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 5,
       "name": "judge: check before writing: and then nothing is recorded",
-      "fingerprint": "184e-0913e89092316aba"
+      "fingerprint": "beff-3a6f940b1ccea020"
     },
     {
       "file": "plugin/cli/blueprint/verify/seen.py",
