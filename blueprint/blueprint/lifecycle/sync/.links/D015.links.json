@@ -5,7 +5,7 @@
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "a claim with no proof is reported; a case of a claim with no proof is reported",
+      "name": "a claim, or a case of one, with no proof is reported",
       "fingerprint": "474a-474ae5addeb820d3"
     },
     {
@@ -17,27 +17,39 @@
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "names the break a test would catch before sending it as a proof; a test that only looks for a word or uses a stand-in is no proof",
+      "name": "names the break a test would catch before it sends it as a proof; a test that only looks for a word, or replaces the very code with a stand-in, is none",
       "fingerprint": "aea2-aea2ee3bfc6853c3"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 3,
-      "name": "a claim with no proof does not hold back the link",
-      "fingerprint": "504a-fff0f90c6e0269c4"
+      "lines": 6,
+      "name": "action_of: a claim with no proof does not hold back the link",
+      "fingerprint": "abfd-e0c65050b6cd75c3"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
-      "name": "a claim with no proof is reported",
+      "name": "shown: not_proven: a claim, or a case of one, with no proof is reported",
       "fingerprint": "8f04-8f04b4601e0e0970"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 3,
+      "name": "Judgement: an anchor is all a unit in step needs: a claim with no proof does not hold back the link",
+      "fingerprint": "77f4-533e16296f0d572b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 15,
+      "name": "test_a_unit_that_is_not_stale_is_linked_whatever_depends_on_it_and_what_its_link_gains_and_loses_is_told: a claim with no proof does not hold back the link",
+      "fingerprint": "af34-35e7402781a746e7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "a claim with no proof is reported; a claim with no proof does not hold back the link",
+      "name": "test_each_claim_with_no_proof_or_no_anchor_is_named: a claim, or a case of one, with no proof is reported; test_each_claim_with_no_proof_or_no_anchor_is_named: a claim with no proof does not hold back the link",
       "fingerprint": "96d2-bfdb956925ff108e"
     }
   ],

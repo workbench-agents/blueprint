@@ -5,7 +5,7 @@
     {
       "file": ".github/workflows/stale-units.yml",
       "lines": 19,
-      "name": "the pull request cannot merge while it is stale",
+      "name": "the step that refuses stale units: the pull request cannot merge while it is stale",
       "fingerprint": "6bed-b04baccd9d7b16c9"
     },
     {
@@ -16,28 +16,58 @@
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
-      "lines": 3,
-      "name": "until the unit is revised or the code fixed, and it is returned to implemented",
-      "fingerprint": "335d-638b4aab55537829"
+      "lines": 1,
+      "name": "until it is revised or the code fixed, and returned to implemented",
+      "fingerprint": "335d-335da035d6e3df13"
     },
     {
-      "file": "plugin/cli/blueprint/sync/commands.py",
+      "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "a raised unit is not linked, so it stays stale",
-      "fingerprint": "137e-137ee3e28e5eeb86"
+      "name": "until it is revised or the code fixed, and returned to implemented",
+      "fingerprint": "b9f1-b9f1613d44def504"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 2,
-      "name": "a raised unit is not linked, so it stays stale",
+      "name": "action_of: a unit not in step: a stale unit sync raises stays stale",
       "fingerprint": "67f9-d97116522b626392"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "judge: only what is linked is written: a stale unit sync raises stays stale",
+      "fingerprint": "137e-137ee3e28e5eeb86"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 4,
+      "name": "prepared: a unit in step alone: a stale unit sync raises stays stale",
+      "fingerprint": "afe8-3546d143e6b64f63"
     }
   ],
   "proofs": [
     {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 30,
+      "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: the pull request cannot merge while it is stale",
+      "fingerprint": "af34-adf3fa08ecde4a04"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: until it is revised or the code fixed, and returned to implemented",
+      "fingerprint": "0c1e-4d8113df1eb8d209"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 11,
+      "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: until it is revised or the code fixed, and returned to implemented",
+      "fingerprint": "b8be-3c20d94bbc514230"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 12,
-      "name": "a raised unit is not linked, so it stays stale",
+      "name": "test_a_unit_not_in_step_is_not_linked: a stale unit sync raises stays stale",
       "fingerprint": "af34-839f65dd1e45d9e0"
     }
   ],

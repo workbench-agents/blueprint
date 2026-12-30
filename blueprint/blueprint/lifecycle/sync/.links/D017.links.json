@@ -5,7 +5,7 @@
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "text that ships is code: whole lines, no hunt for proofs",
+      "name": "the text of a skill, a prompt or a rule that ships counts as code; a unit about what an agent does is linked to the whole lines that tell it so; sync does not hunt for proofs of them",
       "fingerprint": "2f46-2f462d9fb7c46b08"
     }
   ],
