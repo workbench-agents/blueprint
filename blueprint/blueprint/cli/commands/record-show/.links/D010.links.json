@@ -13,8 +13,8 @@
   "references": {},
   "unproven": [
     {
-      "claim": "in a pull request description the text goes inside a code fence",
-      "note": "The guide tells the agent so; no test looks for the sentence. Dropping it leaves every test green, as is usual for a line an agent follows."
+      "claim": "In a pull request description the text goes inside a code fence",
+      "note": "No test looks for the sentence of guide/records.md line 10: tests/plugin/cli/blueprint/guide/test_commands.py checks that the guide names the commands. Taken out, every test stays green."
     }
   ]
 }

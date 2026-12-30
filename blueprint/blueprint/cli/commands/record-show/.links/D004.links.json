@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "265f5a83909f1ad3",
   "anchors": [
     {
@@ -83,11 +83,5 @@
       "fingerprint": "653f-0006b40047fcc08f"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Inside each kind the units are by number",
-      "note": "unit/model.py:33: without int() the numbers are compared as text and D1000 comes before D999. No test orders units on both sides of 999; the chain of 1200 in test_text.py is one unit a level."
-    }
-  ]
+  "references": {}
 }

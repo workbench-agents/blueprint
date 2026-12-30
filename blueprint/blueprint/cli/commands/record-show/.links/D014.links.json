@@ -113,8 +113,8 @@
   },
   "unproven": [
     {
-      "claim": "a linked unit's `state` is the one it has: implemented or verified",
-      "note": "No test, linked or not, reads a verified unit with --links: `\"state\": \"implemented\"` as a constant in shown() (links/code.py) stays green. P1 with a unit whose links file says verified would close it."
+      "claim": "A call with --citations and not --links returns no links",
+      "note": "commands.py line 169 as `if parsed.switches:` gives links to a call with --citations alone. P1 asks with no switch, and the tests with --citations (test_commands.py 248-264, unit/test_create.py 308-316) read only `citations`. An assertion that `links` is not in the reply at line 250 would catch it."
     }
   ]
 }
