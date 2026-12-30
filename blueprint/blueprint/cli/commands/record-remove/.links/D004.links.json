@@ -31,5 +31,15 @@
   ],
   "references": {
     "commands:D012": "b055ab783f207ccf"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "The CLI does not commit",
+      "note": "With a git commit of the deletion added after repo.discard (removal.py:58), no assertion fails: no test reads the log or the status after a removal. A run on a machine where git has no identity may fail by chance."
+    },
+    {
+      "claim": "The agent commits the deletion, with the reason",
+      "note": "With 'the reason goes in the commit message' dropped from records.md:50, every test stays green."
+    }
+  ]
 }

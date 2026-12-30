@@ -203,5 +203,19 @@
       "fingerprint": "b547-c6b232dc3bbaea27"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "the short name record remove and unit remove take is matched, else invalid_input",
+      "note": "With check_short_name dropped from record/commands.py:224 or unit/remove.py:81, `../auth` is answered not_found in place of invalid_input, and every test stays green: P10 sends a missing name and malformed units alone, P3 and P9 call other commands, and no test calls record remove or unit remove with a malformed name."
+    },
+    {
+      "claim": "the unit number verify show takes is matched, else invalid_input",
+      "note": "With check_numbers dropped from verify/commands.py:80, `--unit ../record` is answered not_found by check_present, and every test stays green: P11 sends malformed record names alone, and the tests of verify show --unit send well-formed numbers."
+    },
+    {
+      "claim": "the unit named in a judgement of sync judge and verify judge is matched, else invalid_input",
+      "note": "With the pattern dropped from OfUnit.unit, links/model.py:174, `../auth:D001` is answered not_found, and every test stays green: no test of sync judge or verify judge sends a malformed unit; links/test_model.py tries the pattern on the references of a links file alone."
+    }
+  ]
 }

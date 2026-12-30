@@ -89,5 +89,19 @@
       "fingerprint": "a911-e7a690a27f8d29d3"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "record remove holds the repository's lock while it checks and deletes",
+      "note": "With 'with repo.locked(root)' (record/commands.py:226) dropped, or put round a part of it, every test stays green: P3 asks only about the record's folder. A probe of lock_is_held(repo) at the first check and at discard would hold it."
+    },
+    {
+      "claim": "It holds the record's own lock already at its last check",
+      "note": "P3 looks at the lock only at discard. With repo.uncommitted (removal.py:51) moved above the 'with', a unit written between the check and the delete is lost, and every test stays green."
+    },
+    {
+      "claim": "A reference written into another record meanwhile is not caught",
+      "note": "No test writes a reference after the scan of removal.py:45-48. With a second scan before the delete, or the other records locked, the claim is false and every test stays green."
+    }
+  ]
 }

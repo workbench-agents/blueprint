@@ -53,5 +53,15 @@
       "fingerprint": "a47e-50013ef6c18455b8"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "No abbreviation of the verb",
+      "note": "command_of (cli/main.py:17) taking a verb that starts with argv[1] makes `record sho` run, and every test stays green: P3 has `rec show` for the noun, but for the verb only `nope` and `show auth`, which begin no verb. No other test sends a shortened verb. A case [\"record\", \"sho\"] in P3 would prove it."
+    },
+    {
+      "claim": "No two verbs mean nearly the same",
+      "note": "P2 watches one word. A `record update` beside `unit revise`, or a `record delete` beside `record remove`, with its usage, leaves every test green: no test holds the list of verbs."
+    }
+  ]
 }
