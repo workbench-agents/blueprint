@@ -6,59 +6,66 @@
       "file": "plugin/cli/blueprint/links/model.py",
       "start": 80,
       "end": 90,
-      "name": "NewLinks: unit link takes all of a unit's anchors and proofs as JSON; NewLinks: an anchor at least",
+      "name": "unit link takes all of a unit's anchors and proofs as JSON; an anchor at least",
       "fingerprint": "4ad4f22d8ed23025"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
-      "start": 209,
-      "end": 209,
-      "name": "link: read_model NewLinks: unit link takes all of a unit's anchors and proofs as JSON",
+      "start": 199,
+      "end": 199,
+      "name": "unit link takes all of a unit's anchors and proofs as JSON",
       "fingerprint": "da3c6fd0a9a4225d"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 82,
-      "end": 88,
-      "name": "prepared: the links file: replaces what its links file held; prepared: the links file: marks the unit implemented",
+      "start": 78,
+      "end": 84,
+      "name": "replaces what its links file held; marks the unit implemented",
       "fingerprint": "e5f10902c88015e8"
     },
     {
       "file": "plugin/cli/blueprint/unit/linking.py",
-      "start": 96,
-      "end": 103,
-      "name": "write: replaces what its links file held; write: a call that would write the same file writes nothing",
+      "start": 93,
+      "end": 100,
+      "name": "replaces what its links file held; a call that would write the same file writes nothing",
       "fingerprint": "3226872550f7033b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 840,
-      "end": 885,
-      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: unit link takes all of a unit's anchors and proofs as JSON; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: marks the unit implemented",
+      "start": 799,
+      "end": 844,
+      "name": "unit link takes all of a unit's anchors and proofs as JSON; marks the unit implemented",
       "fingerprint": "63b119c6cf1b2332"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 892,
-      "end": 898,
-      "name": "test_a_repeated_link_writes_nothing: a call that would write the same file writes nothing",
+      "start": 851,
+      "end": 857,
+      "name": "a call that would write the same file writes nothing",
       "fingerprint": "67a9a3f643c5e6ea"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 901,
-      "end": 908,
-      "name": "test_linking_again_replaces_the_anchors_and_proofs_the_unit_had: replaces what its links file held",
+      "start": 860,
+      "end": 867,
+      "name": "replaces what its links file held",
       "fingerprint": "d8521e7a11550676"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "start": 1124,
-      "end": 1141,
-      "name": "test_links_that_do_not_fit_the_schema_are_refused: an anchor at least",
-      "fingerprint": "af828296e2c3b39a"
+      "start": 1102,
+      "end": 1120,
+      "name": "an anchor at least",
+      "fingerprint": "bac179f47605ce68"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "start": 416,
+      "end": 431,
+      "name": "Marks the unit implemented",
+      "fingerprint": "87c6645b1fd81967"
     }
   ],
   "references": {
