@@ -41,7 +41,7 @@
     {
       "file": "plugin/cli/blueprint/links/store.py",
       "lines": 3,
-      "name": "Each linked decision or constraint has a links file of its own; The CLI owns it",
+      "name": "The CLI owns it; Each linked decision or constraint has a links file of its own",
       "fingerprint": "d622-ae0a1a018ea51f11"
     },
     {
@@ -49,12 +49,6 @@
       "lines": 9,
       "name": "The CLI joins the two when a combined view is asked for",
       "fingerprint": "35e0-957f18cbabda5302"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 22,
-      "name": "Each linked decision or constraint has a links file of its own",
-      "fingerprint": "815e-f24392faaf656ebd"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
@@ -91,7 +85,7 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
-      "name": "Each linked decision or constraint has a links file of its own; The CLI owns it; It holds everything about the implementation",
+      "name": "The CLI owns it; Each linked decision or constraint has a links file of its own; It holds everything about the implementation",
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {

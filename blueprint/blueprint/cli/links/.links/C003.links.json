@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "af8d32cd3503a15a",
+  "wording": "0cdc23cadae5ba3c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/history.py",
@@ -16,15 +16,15 @@
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "lines": 6,
-      "name": "Code moved to another file reads as stale on the squash commit, until linked again; A renamed file reads as stale there too",
-      "fingerprint": "3eba-f7ce5808b9d87252"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 8,
       "name": "Code moved to another file reads as stale on the squash commit, until linked again; A renamed file reads as stale there too",
       "fingerprint": "e05e-c65a731329d465d4"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "lines": 11,
+      "name": "Code moved to another file reads as stale on the squash commit, until linked again; A renamed file reads as stale there too",
+      "fingerprint": "8f8f-a08e72d6e9a6a856"
     }
   ],
   "proofs": [

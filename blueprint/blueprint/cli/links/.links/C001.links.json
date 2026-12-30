@@ -22,9 +22,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",
-      "lines": 7,
-      "name": "Linked again before another unit is removed",
-      "fingerprint": "4b8d-1a43bc3e54b0b8af"
+      "lines": 8,
+      "name": "Linked again before another unit is removed; A fault no command can repair is left to the user",
+      "fingerprint": "4b8d-efef884a57d01040"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
@@ -57,6 +57,12 @@
       "fingerprint": "c395-f0ba3a94166959c2"
     },
     {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 14,
+      "name": "A unit is revised or repaired before it is linked; A fault no command can repair is left to the user",
+      "fingerprint": "815e-dc113e1dddd43a97"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/citations.py",
       "lines": 4,
       "name": "A fault no command can repair is left to the user",
@@ -78,6 +84,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "Linked again before another unit is removed",
+      "fingerprint": "f304-8b692cebb5fdf101"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 18,
       "name": "Linked again before another unit is removed",
       "fingerprint": "cf97-d2d6972ce8028e4c"
@@ -87,6 +99,18 @@
       "lines": 5,
       "name": "A fault no command can repair is left to the user",
       "fingerprint": "eda6-0a799233b246fbff"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 11,
+      "name": "A fault no command can repair is left to the user",
+      "fingerprint": "af34-f185f1e0fdfb6ecd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 10,
+      "name": "A unit is revised or repaired before it is linked",
+      "fingerprint": "17d9-76e595957732bbcf"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
@@ -129,6 +153,18 @@
       "lines": 13,
       "name": "Linked again before another unit is removed",
       "fingerprint": "036a-9d204dfdd74a64d5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 9,
+      "name": "A fault no command can repair is left to the user",
+      "fingerprint": "807d-21b14bfb2e16a2e9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 11,
+      "name": "Linked again before another unit is removed",
+      "fingerprint": "2659-998193507ea5dd34"
     }
   ],
   "references": {}
