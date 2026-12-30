@@ -931,6 +931,22 @@ def test_a_cited_unit_revised_but_not_committed_is_named_by_its_file(linked, cli
     assert stale(cli)["auth:D001"]["uncommitted"] == ["blueprint/auth/D002.json"]
 
 
+def test_the_files_of_units_cited_in_other_records_are_named_also_when_their_record_is_gone(linked, cli):
+    edit_record(linked, types=["system", "code"])
+    for short_name in ("billing", "card", "pay"):
+        cli("record", "create", "--under", "auth", stdin=AUTH | {"name": short_name, "short_name": short_name})
+    for short_name in ("card", "pay"):
+        cli("unit", "create", short_name, "--kind", "D", stdin=UNIT)
+    cites = UNIT | {"statement": "As [[card:D001]] and [[pay:D001]] say."}
+    cli("unit", "create", "billing", "--kind", "D", stdin=cites)
+    assert cli("unit", "link", "billing", "--unit", "D001", stdin=LINK)[0] == 0
+    commit(linked, "cite two records")
+    assert cli("unit", "revise", "card", "--unit", "D001", stdin=UNIT | {"title": "Reworded"})[0] == 0
+    shutil.rmtree(linked / "blueprint" / "auth" / "pay")
+    named = ["blueprint/auth/card/D001.json", "blueprint/auth/pay/D001.json"]
+    assert stale(cli)["billing:D001"]["uncommitted"] == named
+
+
 def test_show_returns_the_units_linked_to_code_in_the_file_with_title_and_statement(linked, cli):
     code, reply = cli("links", "show", "src/login.py")
     assert (code, reply["status"], reply["file"]) == (0, "ok", "src/login.py")

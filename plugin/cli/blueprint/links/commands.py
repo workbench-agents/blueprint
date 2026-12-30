@@ -44,6 +44,9 @@ def stale_unit(root: Path, found: Report, name: str, dirty: set[str]) -> dict[st
         short_name, _, number = of.partition(":")
         if short_name in found.records:
             files.add(unit_file(found.records[short_name].folder, number).relative_to(root).as_posix())
+        else:
+            # A record that is gone has no folder in the tree: its deleted file is among those that differ.
+            files |= {path for path in dirty if path.endswith(f"/{short_name}/{number}.json")}
     short_name, _, number = name.partition(":")
     history.check_full_history(root)  # a unit stale by its wording alone was not checked for it yet
     baseline = history.last_written(root, links_path(root, found.records[short_name].folder, number))
