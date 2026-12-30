@@ -83,6 +83,9 @@ def test_after_a_commit_or_a_push_claude_is_told_the_stale_units(hook, repo, com
     assert told is not None
     assert f"stale units in {repo}: auth:D001. " in told
     assert "auth:D009" not in told
+    # Sync judges them; linking them by hand would pass the merge gate without a judgement.
+    assert "run the skill blueprint:sync" in told
+    assert "Do not link them again by hand" in told
 
 
 @pytest.mark.parametrize("command", ["git status", "git log --grep=push", "git commit-tree x", "ls", "digit push"])

@@ -6,13 +6,13 @@
       "file": ".github/workflows/stale-units.yml",
       "lines": 19,
       "name": "the stale check refuses the merge",
-      "fingerprint": "6bed-50965a6b6395be8c"
+      "fingerprint": "6bed-b04baccd9d7b16c9"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 1,
       "name": "the warning does not start it; commits may collect first",
-      "fingerprint": "2c9a-2c9a788b7acf4191"
+      "fingerprint": "b295-b295bea7a4681a81"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",

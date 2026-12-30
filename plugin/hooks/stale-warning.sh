@@ -38,7 +38,7 @@ stale=$(cd "$root" && "$(dirname -- "$0")/../bin/blueprint" links check 2>/dev/n
 count=$(printf '%s\n' "$stale" | wc -l | tr -d ' ')
 names=$(printf '%s\n' "$stale" | head -n 20 | awk 'NR > 1 { printf ", " } { printf "%s", $0 }')
 [ "$count" -le 20 ] || names="$names and $((count - 20)) more"
-context="Blueprint: stale units in $root: $names. Their code, tests or wording, or a unit they cite, changed since they were linked. Nothing is blocked, and a branch may collect more commits first, but no unit should be stale when its pull request merges. blueprint links check names the lines. Before the merge, judge them with the skill blueprint:sync."
+context="Blueprint: stale units in $root: $names. Their code, tests or wording, or a unit they cite, changed since they were linked. Nothing is blocked, and a branch may collect more commits first, but no unit should be stale when its pull request merges. blueprint links check names the lines. Before the merge, run the skill blueprint:sync, which takes just these and judges whether each still holds. Do not link them again by hand with blueprint unit link: that judges nothing."
 printf '{"hookSpecificOutput": {"hookEventName": "%s", "additionalContext": "%s"}}\n' "${1:-PostToolUse}" \
   "$(json "$context")"
 exit 0
