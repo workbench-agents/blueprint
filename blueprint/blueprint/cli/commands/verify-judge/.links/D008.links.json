@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "9a3f74db812dc690",
+  "wording": "1c883d0f94534712",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/report.py",
@@ -39,6 +39,12 @@
       "fingerprint": "d3ef-11a18bfb05f350bd"
     },
     {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 2,
+      "name": "the same finding again writes nothing",
+      "fingerprint": "dd6d-96d262e314ce6b52"
+    },
+    {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 1,
       "name": "only a unit with no claim left to prove is recorded as verified; verdict_of: a claim that needs no test is not left to prove",
@@ -61,7 +67,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 13,
-      "name": "test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: only a unit with no claim left to prove is recorded as verified; test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: one judged unproven keeps its unproven claims; a broken unit or a wrong link keeps none",
+      "name": "test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: only a unit with no claim left to prove is recorded as verified; test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: one judged unproven keeps its unproven claims; test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: a broken unit or a wrong link keeps none",
       "fingerprint": "4b92-5635ea59173dbd8d"
     },
     {
@@ -73,7 +79,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 7,
-      "name": "test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: one judged unproven keeps its unproven claims; a broken unit or a wrong link keeps none",
+      "name": "test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: one judged unproven keeps its unproven claims; test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: a broken unit or a wrong link keeps none",
       "fingerprint": "afa5-caa75a152e58ea70"
     },
     {
@@ -102,6 +108,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 15,
+      "name": "test_a_verified_unit_stays_so_in_whatever_order_its_places_are_sent: in its links file, each place under the file its lines are in now",
+      "fingerprint": "ef56-12d66988e12efb50"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 4,
       "name": "test_one_broken_claim_makes_a_unit_broken_though_another_is_proven: only a unit with no claim left to prove is recorded as verified",
       "fingerprint": "baad-3c82693360f5a5bd"
@@ -114,8 +126,14 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
+      "name": "test_the_same_finding_again_writes_nothing_though_the_code_moved: the same finding again writes nothing",
+      "fingerprint": "0cb5-2b4839708c1f6af8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 14,
-      "name": "test_what_was_found_unproven_is_dropped_once_the_unit_is_judged_otherwise: one judged unproven keeps its unproven claims; a broken unit or a wrong link keeps none",
+      "name": "test_what_was_found_unproven_is_dropped_once_the_unit_is_judged_otherwise: one judged unproven keeps its unproven claims; test_what_was_found_unproven_is_dropped_once_the_unit_is_judged_otherwise: a broken unit or a wrong link keeps none",
       "fingerprint": "af34-8452e8852e82738c"
     }
   ],

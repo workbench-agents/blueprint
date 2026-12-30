@@ -48,36 +48,36 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 22,
-      "name": "a claim that holds and needs no test is marked needs_no_test",
-      "fingerprint": "e1ad-035dc8cf3339de53"
+      "lines": 3,
+      "name": "test_a_claim_that_needs_no_test_can_name_a_proof: it can name anchors and proofs",
+      "fingerprint": "81bc-729d90dc54846c66"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
-      "name": "it can name anchors and proofs; it does not keep its unit from verified",
+      "name": "test_a_claim_that_needs_no_test_does_not_hold_a_unit_back: it does not keep its unit from verified; test_a_claim_that_needs_no_test_does_not_hold_a_unit_back: it can name anchors and proofs",
       "fingerprint": "c419-3b05ef5d11b4be4f"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 3,
+      "name": "test_a_claim_that_needs_no_test_says_what_was_read_or_searched: its note says which line was read, or what was searched and not found",
+      "fingerprint": "db9c-a6873976d4fdf25a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 5,
-      "name": "it does not keep its unit from verified",
+      "name": "test_a_unit_whose_claims_all_need_no_test_is_verified_with_no_proof: it does not keep its unit from verified",
       "fingerprint": "1e38-ae8006116c79659d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 3,
-      "name": "its note says which line was read, or what was searched and not found",
-      "fingerprint": "db9c-a6873976d4fdf25a"
+      "lines": 22,
+      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: a claim that holds and needs no test is marked needs_no_test",
+      "fingerprint": "e1ad-035dc8cf3339de53"
     }
   ],
   "references": {
     "verify:D015": "16c527ff5f5fa7f9"
-  },
-  "unproven": [
-    {
-      "claim": "it can name proofs",
-      "note": "No test sends a needs_no_test claim with a proof: ABSENT and TOLD in verify/test_commands.py have none. With NEEDS_NO_TEST added to the marks refused at model.py:104, such a judgement is refused and every test stays green. It is accepted now (tried). A case of TOLD with P1 as its proof would do."
-    }
-  ]
+  }
 }

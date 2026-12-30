@@ -1,17 +1,17 @@
 {
   "state": "implemented",
-  "wording": "55f485c6e239ee34",
+  "wording": "f0c41a2e6fda9321",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/batch.py",
       "lines": 15,
-      "name": "once every file can be read",
+      "name": "once every record is there and every file can be read",
       "fingerprint": "833f-2d619c8602b34b99"
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 3,
-      "name": "once every file can be read",
+      "name": "once every record is there and every file can be read",
       "fingerprint": "a7d2-c75f4189be631f76"
     },
     {
@@ -55,8 +55,14 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_batch.py",
       "lines": 9,
-      "name": "test_every_record_that_cannot_be_used_is_named_at_once: once every file can be read",
+      "name": "test_every_record_that_cannot_be_used_is_named_at_once: once every record is there and every file can be read",
       "fingerprint": "bef6-3287c1be13d24ecd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "test_every_damaged_unit_and_links_file_of_the_tree_stops_the_check: once every record is there and every file can be read",
+      "fingerprint": "9bb7-2977d01fd37c9ac9"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
@@ -79,7 +85,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 5,
-      "name": "test_nothing_is_recorded_while_any_file_of_the_tree_is_damaged: once every file can be read",
+      "name": "test_nothing_is_recorded_while_any_file_of_the_tree_is_damaged: once every record is there and every file can be read",
       "fingerprint": "fe9f-388f62b0cab064b2"
     },
     {
@@ -96,9 +102,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 9,
+      "name": "test_the_ids_follow_the_order_of_the_places_and_a_judgement_of_another_order_is_refused: made from its wording, that of the units it cites, and its code and tests",
+      "fingerprint": "b104-ec901b20d8c62118"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 18,
-      "name": "test_what_was_seen_changes_with_all_that_was_shown: made from its wording, that of the units it cites, and its code and tests; test_what_was_seen_changes_with_all_that_was_shown: verify judge refuses the unit when it differs",
+      "name": "test_what_was_seen_changes_with_all_that_was_shown: verify judge refuses the unit when it differs; test_what_was_seen_changes_with_all_that_was_shown: made from its wording, that of the units it cites, and its code and tests",
       "fingerprint": "2150-529b0b795c7818e3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 10,
+      "name": "test_what_was_seen_changes_with_each_unit_cited: made from its wording, that of the units it cites, and its code and tests",
+      "fingerprint": "efd1-7390a18127225182"
     }
   ],
   "references": {}

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "53d0a6cf33110ff0",
   "anchors": [
     {
@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 5,
-      "name": "prepared: what a verifier found is kept: It stays verified only when the same link is sent: same text, whichever file, same wording; prepared: what a verifier found is kept: It keeps its unproven claims only then",
+      "name": "prepared: what a verifier found is kept: It keeps its unproven claims only then; prepared: what a verifier found is kept: It stays verified only when the same link is sent: same text, whichever file, same wording",
       "fingerprint": "db3f-38c1fd4bd9d6725a"
     },
     {
@@ -37,7 +37,7 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
-      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: unit link and sync judge mark a unit implemented, a stale one too; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: Only verify judge marks a unit verified",
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: Only verify judge marks a unit verified; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: unit link and sync judge mark a unit implemented, a stale one too",
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
@@ -116,6 +116,6 @@
   "references": {
     "blueprint:D026": "f3b1ef072468f1a4",
     "links:D045": "716f83ccfe1afdfa",
-    "verify-judge:D008": "9a3f74db812dc690"
+    "verify-judge:D008": "1c883d0f94534712"
   }
 }

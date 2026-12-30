@@ -96,6 +96,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 15,
+      "name": "test_a_verified_unit_stays_so_in_whatever_order_its_places_are_sent: the CLI finds the unused places",
+      "fingerprint": "ef56-12d66988e12efb50"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 4,
       "name": "test_one_broken_claim_makes_a_unit_broken_though_another_is_proven: broken when a claim is, before any other verdict",
       "fingerprint": "baad-3c82693360f5a5bd"

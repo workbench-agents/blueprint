@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "c96f36c7bb723812",
+  "wording": "f6396ee9d3e4f391",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
@@ -23,37 +23,37 @@
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "the user can start it for any unit, record or the whole tree",
+      "name": "the user can start it for any unit that can be judged, a record or the whole tree",
       "fingerprint": "0e33-0e33b8d8c1756f96"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "the user can start it for any unit, record or the whole tree",
+      "name": "the user can start it for any unit that can be judged, a record or the whole tree",
       "fingerprint": "cedd-cedd5f9f402dee82"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 1,
-      "name": "the user can start it for any unit, record or the whole tree",
+      "name": "the user can start it for any unit that can be judged, a record or the whole tree",
       "fingerprint": "e6a4-e6a4ef7c57054316"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 5,
-      "name": "the user can start it for any unit, record or the whole tree",
+      "name": "the user can start it for any unit that can be judged, a record or the whole tree",
       "fingerprint": "cf15-fde6edd128cb86b3"
     },
     {
       "file": "plugin/skills/verify/SKILL.md",
       "lines": 1,
-      "name": "the user can start it for any unit, record or the whole tree",
+      "name": "the user can start it for any unit that can be judged, a record or the whole tree",
       "fingerprint": "453f-453f69bcae805b86"
     },
     {
       "file": "plugin/skills/verify/SKILL.md",
       "lines": 1,
-      "name": "the user can start it for any unit, record or the whole tree",
+      "name": "the user can start it for any unit that can be judged, a record or the whole tree",
       "fingerprint": "9b28-9b2836cbee59191f"
     }
   ],
@@ -61,27 +61,35 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 9,
-      "name": "test_a_record_named_is_shown_with_the_units_that_wait_in_it_and_no_other: the user can start it for any unit, record or the whole tree",
+      "name": "test_a_record_named_is_shown_with_the_units_that_wait_in_it_and_no_other: the user can start it for any unit that can be judged, a record or the whole tree",
       "fingerprint": "0a0c-0665cae97436bc94"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 4,
-      "name": "test_a_unit_judged_unproven_can_still_be_named_and_is_shown_without_what_was_found: the user can start it for any unit, record or the whole tree",
+      "name": "test_a_unit_judged_unproven_can_still_be_named_and_is_shown_without_what_was_found: the user can start it for any unit that can be judged, a record or the whole tree",
       "fingerprint": "3551-2b1eaaac4feb14a7"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 9,
+      "name": "test_every_unit_of_a_record_is_named_and_shown_when_several_wait_or_were_judged_unproven: the user can start it for any unit that can be judged, a record or the whole tree",
+      "fingerprint": "bde8-30dd3f19307d8997"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
-      "name": "test_show_names_the_units_that_wait_and_no_planned_stale_or_verified_one: the user can start it for any unit, record or the whole tree",
+      "name": "test_show_names_the_units_that_wait_and_no_planned_stale_or_verified_one: the user can start it for any unit that can be judged, a record or the whole tree",
       "fingerprint": "0dc7-02cf9955108abae7"
     },
     {
       "file": "tests/plugin/skills/verify/test_skill.py",
       "lines": 4,
-      "name": "test_its_text_is_the_pinned_releases: the user can start it for any unit, record or the whole tree",
+      "name": "test_its_text_is_the_pinned_releases: the user can start it for any unit that can be judged, a record or the whole tree",
       "fingerprint": "fde9-e87d10fe5dd932d4"
     }
   ],
-  "references": {}
+  "references": {
+    "verify-judge:D003": "9f863e8b029e073b"
+  }
 }
