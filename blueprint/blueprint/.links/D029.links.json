@@ -3,36 +3,60 @@
   "wording": "8d88b2f02eb1f2e4",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/size.py",
-      "lines": 2,
-      "name": "SIGNAL: it is a signal, not a refusal",
-      "fingerprint": "fc7c-0aa393a9283183e0"
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "record show: more than about 20 top-level units is a signal that the noun is too broad and should be cut",
+      "fingerprint": "b0bf-b0bff9b8bac3d3eb"
     },
     {
       "file": "plugin/cli/blueprint/record/size.py",
-      "lines": 17,
-      "name": "size_fields: more than about 20 top-level units, those without of, signals a noun too broad",
-      "fingerprint": "fc7c-f9d400af8e9019e6"
+      "lines": 1,
+      "name": "SIGNAL: more than about 20 top-level units is a signal that the noun is too broad and should be cut",
+      "fingerprint": "1e2f-1e2f8d9a9342286a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/size.py",
+      "lines": 11,
+      "name": "size_fields: more than about 20 top-level units is a signal that the noun is too broad and should be cut",
+      "fingerprint": "0693-119ebd66624c8bcd"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/size.py",
+      "lines": 1,
+      "name": "the count: top-level units are those without of",
+      "fingerprint": "920c-920c8e6d27a34a3d"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/size.py",
+      "lines": 5,
+      "name": "the hint: a record may stay over it while the pull request that leaves it there says why",
+      "fingerprint": "4738-4e7126e18edef2e4"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_size.py",
       "lines": 5,
-      "name": "test_a_record_at_the_signal_is_not_over_it_and_gets_no_hint: more than about 20 top-level units, those without of, signals a noun too broad",
+      "name": "test_a_record_at_the_signal_is_not_over_it_and_gets_no_hint: more than about 20 top-level units is a signal that the noun is too broad and should be cut; test_a_record_at_the_signal_is_not_over_it_and_gets_no_hint: top-level units are those without of",
       "fingerprint": "d11f-960b40b6af219014"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_size.py",
       "lines": 9,
-      "name": "test_a_record_over_the_signal_says_so_with_a_hint_that_names_the_rule: more than about 20 top-level units, those without of, signals a noun too broad",
+      "name": "test_a_record_over_the_signal_says_so_with_a_hint_that_names_the_rule: more than about 20 top-level units is a signal that the noun is too broad and should be cut",
       "fingerprint": "69ef-61b162d034effa03"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_size.py",
-      "lines": 9,
+      "lines": 8,
       "name": "test_a_record_over_the_signal_still_validates_and_still_takes_a_unit: it is a signal, not a refusal",
-      "fingerprint": "f930-e5027dcf2d2b68e9"
+      "fingerprint": "f930-5354acd4425b9bd7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_size.py",
+      "lines": 7,
+      "name": "test_a_unit_whose_of_names_no_unit_is_not_counted: top-level units are those without of",
+      "fingerprint": "5374-7b73eaa1dc689522"
     }
   ],
   "references": {}

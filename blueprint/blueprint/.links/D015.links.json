@@ -5,34 +5,76 @@
     {
       "file": "plugin/cli/blueprint/guide/records.md",
       "lines": 1,
-      "name": "records skill: a replaced unit is deleted from the record",
+      "name": "the skill records: a unit that is replaced is deleted from the record",
       "fingerprint": "d605-d60518118e987823"
     },
     {
-      "file": "plugin/cli/blueprint/unit/remove.py",
+      "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "deletes the files: a replaced unit is deleted from the record",
-      "fingerprint": "213e-213e00812fc45e3c"
+      "name": "the skill sync: how a decision changed is read from git",
+      "fingerprint": "4a9a-4a9a5ab295946f42"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 11,
+      "name": "uncommitted: git holds what is deleted",
+      "fingerprint": "9e2e-14ffa6df8cc4a029"
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 7,
-      "name": "refuses what git does not hold: how a decision changed is read from git",
+      "name": "remove refuses what git does not hold: git holds what is deleted",
       "fingerprint": "d299-9867367f1a48d33a"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 1,
+      "name": "the delete: a unit that is replaced is deleted from the record",
+      "fingerprint": "213e-213e00812fc45e3c"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 2,
+      "name": "revise writes over the unit: the record holds the current state",
+      "fingerprint": "64db-8f9266c68d364ee4"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 12,
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: the record holds the current state",
+      "fingerprint": "d7ea-20fc979487279bed"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 17,
-      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: a replaced unit is deleted from the record",
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: a unit that is replaced is deleted from the record",
       "fingerprint": "2616-f54511bfccbb588e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 9,
+      "name": "test_remove_refuses_a_file_git_ignores: git holds what is deleted",
+      "fingerprint": "f1fc-c5c1a54eaa604f1f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 6,
+      "name": "test_remove_refuses_a_links_file_git_does_not_hold: git holds what is deleted",
+      "fingerprint": "a036-1c041d1f859eabdd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 13,
-      "name": "test_remove_refuses_units_git_does_not_hold: how a decision changed is read from git",
+      "name": "test_remove_refuses_units_git_does_not_hold: git holds what is deleted",
       "fingerprint": "ecc5-a80318c4d658f02b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 11,
+      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: the record holds the current state",
+      "fingerprint": "9ca7-683ef5745f0d89f6"
     }
   ],
   "references": {}

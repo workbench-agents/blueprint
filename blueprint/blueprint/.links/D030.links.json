@@ -3,6 +3,12 @@
   "wording": "bd7e09a3fe23543f",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 9,
+      "name": "under_folder: no depth is set for a tree of records",
+      "fingerprint": "99d1-e6b558b935f6624c"
+    },
+    {
       "file": "plugin/cli/blueprint/tree/store.py",
       "lines": 19,
       "name": "records_under: no depth is set for a tree of records",

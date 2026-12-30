@@ -5,13 +5,19 @@
     {
       "file": "plugin/cli/blueprint/guide/records.md",
       "lines": 1,
-      "name": "records skill: the lesson of a decision removed as wrong goes in a rejected approach",
+      "name": "the skill records: the lesson of a decision removed because it was wrong goes in a rejected approach",
       "fingerprint": "d605-d60518118e987823"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 1,
+      "name": "the kind: the lesson of a decision removed because it was wrong goes in a rejected approach",
+      "fingerprint": "a7e2-a7e271e9ae64cf80"
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 4,
-      "name": "remove's hint: the lesson of a decision removed as wrong goes in a rejected approach",
+      "name": "the hint of a removal: the lesson of a decision removed because it was wrong goes in a rejected approach",
       "fingerprint": "9e36-c8fe34ea08de16bf"
     }
   ],

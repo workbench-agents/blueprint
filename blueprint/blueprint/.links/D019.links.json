@@ -3,10 +3,22 @@
   "wording": "2ccd975af7658183",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 1,
+      "name": "a place has to be in the same repository: records live in the repository of the code they describe",
+      "fingerprint": "6dcd-6dcdbf51ac2a1092"
+    },
+    {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "lines": 17,
+      "lines": 3,
       "name": "repo_root: records live in the repository of the code they describe",
-      "fingerprint": "cd46-f8c411b156898cc3"
+      "fingerprint": "b2e2-590bb27822144ec1"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 1,
+      "name": "RECORDS_FOLDER: records live in the repository of the code they describe",
+      "fingerprint": "cf0a-cf0abaeddcf6920a"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
@@ -21,6 +33,12 @@
       "lines": 7,
       "name": "test_outside_a_git_repository_is_an_environment_error: records live in the repository of the code they describe",
       "fingerprint": "3618-99ae28250f086614"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 10,
+      "name": "test_the_nearest_repository_is_the_one_also_when_its_git_is_a_file: records live in the repository of the code they describe",
+      "fingerprint": "dec7-9f9fac27ae1fa158"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
