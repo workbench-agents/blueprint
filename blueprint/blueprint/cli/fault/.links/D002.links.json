@@ -5,27 +5,27 @@
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
       "lines": 21,
-      "name": "stored, record: a record file is refused",
+      "name": "stored, record: a command that needs the record answers failed",
       "fingerprint": "e05e-718759be4ca2fcde"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 17,
-      "name": "record_issues",
+      "name": "record_issues: validate reports it as an issue, and the user repairs it by hand",
       "fingerprint": "7f31-c15eee3822b18c10"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "lines": 26,
-      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field",
-      "fingerprint": "af34-11d9e35efaa16dc4"
+      "lines": 20,
+      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: a command that needs the record answers failed",
+      "fingerprint": "af34-c0bccd58a239af29"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 23,
-      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked",
+      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: validate reports it as an issue, and the user repairs it by hand",
       "fingerprint": "af34-273cfb19c96733e8"
     }
   ],

@@ -36,7 +36,7 @@ def in_file(path: Path, short_name: str) -> set[str]:
     text = path.read_text(encoding="utf-8", errors="replace")
     try:
         content = json.loads(text)
-    except (ValueError, RecursionError):
+    except ValueError:
         return cited(text, short_name)
     if not isinstance(content, dict):
         return cited(text, short_name)

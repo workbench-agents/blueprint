@@ -52,16 +52,14 @@ def read_record(folder: Path) -> RecordFile | Fault:
     path = folder / RECORD_FILE
     data = path.read_bytes()
     try:
-        # Decoded here, not by the JSON reader: a record file is UTF-8, and the reader would also take UTF-16 or a BOM.
-        json.loads(data.decode("utf-8"))
-    except (ValueError, RecursionError):  # not JSON, not UTF-8 text, or nested too deeply to read
+        json.loads(data)
+    except ValueError:
         return Fault(
             ErrorCode.INVALID_INPUT,
             f"{path} is not valid JSON.",
             f"Tell the user that {path} was changed outside Blueprint and has to be repaired by hand.",
         )
     try:
-        # Strict, from the text: true is not a counter and "3" is not a number, as the PR check will also hold.
         record = RecordFile.model_validate_json(data, strict=True)
     except ValidationError as error:
         # The fix names no cause: an earlier Blueprint may have written the file so, or it was changed by hand.

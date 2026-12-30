@@ -634,11 +634,13 @@ def test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded(linke
 def test_the_faults_of_the_units_after_one_that_is_refused_are_told_too(linked, cli):
     assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
     planned = {"unit": "auth:D009", "seen": "x", "claims": [PROVEN]}
-    changed = judged(cli, unit="D002") | {"seen": "x"}
+    # Of a unit that changed, no other fault is told: its places are not those that were judged (verify-judge:D009).
+    changed = judged(cli, PROVEN | {"anchors": ["A9"]}, unit="D002") | {"seen": "x"}
     reply = refused(cli, planned, changed, judged(cli, PROVEN | {"anchors": ["A7"]}))
     assert "auth:D009 is not linked" in reply["message"]
     assert "auth:D002 is not as `verify show` gave it" in reply["message"]
     assert "auth:D001 has no A7" in reply["message"]
+    assert "A9" not in reply["message"]
 
 
 def test_a_judgement_sent_again_still_holds_once_it_was_recorded(linked, cli):

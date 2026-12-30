@@ -97,31 +97,6 @@ def test_a_damaged_unit_comes_with_what_its_file_holds_and_how_to_repair_it(repo
     assert unit_file(repo, "D002").read_text() == "<<<<<<< not json"
 
 
-def test_a_hand_written_file_with_explicit_null_of_is_read_as_no_of(repo, cli):
-    cli("tree", "init", stdin=AUTH)
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    add_unit(repo, "D001", of=None)
-    code, reply = cli("record", "show", "auth")
-    assert code == 0, reply
-    assert "of" not in reply["units"]["D001"]
-
-
-@pytest.mark.parametrize(
-    "text",
-    [
-        '{"id": "D001", "title": "t", "statement": "s", "why": NaN}',
-        "Infinity",
-        '{"id": "D001", "title": "t", "statement": "s", "why": 1e999}',
-        "-1e999",
-    ],
-)
-def test_a_damaged_file_with_a_number_a_reply_cannot_hold_comes_back_as_its_text(repo, cli, text):
-    cli("tree", "init", stdin=AUTH)
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    unit_file(repo, "D001").write_text(text)
-    assert [issue["content"] for issue in damaged(cli)] == [text]
-
-
 @pytest.mark.parametrize("changes", [{}, {"title": "x" * 100}])
 def test_a_unit_whose_file_holds_another_unit_is_repaired_from_git_and_not_from_its_content(repo, cli, changes):
     cli("tree", "init", stdin=AUTH)

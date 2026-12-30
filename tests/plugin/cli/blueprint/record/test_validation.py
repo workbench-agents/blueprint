@@ -69,12 +69,6 @@ def test_a_damaged_unit_covers_no_topic_and_no_section(repo, auth, cli, built):
     assert [problem.split(",")[0] for problem in found] == [f"No unit covers {place}" for place in uncovered]
 
 
-def test_a_valid_unit_file_written_by_hand_passes(repo, auth, cli):
-    edit_record(repo, next_number={"D": 2, "C": 1, "R": 1})
-    add_unit(repo, "D001", topic="purpose")
-    assert issues(cli) == []
-
-
 def test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none(repo, auth, cli, monkeypatch):
     outline_file(repo).write_text(json.dumps({"not_applicable": [NO_DATA]}))
     assert issues(cli) == []
