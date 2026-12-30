@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "8a2887fb3026d7ab",
   "anchors": [
     {
@@ -42,8 +42,14 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
+      "lines": 5,
+      "name": "refuses any other claim with no note",
+      "fingerprint": "a16c-2b8bf8b2d57bc10d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_model.py",
       "lines": 22,
-      "name": "test_a_judgement_that_contradicts_itself_is_refused: refuses a proven claim with no proof; test_a_judgement_that_contradicts_itself_is_refused: refuses any other claim with no note; test_a_judgement_that_contradicts_itself_is_refused: refuses anchors for an unanchored claim; test_a_judgement_that_contradicts_itself_is_refused: refuses places for a claim no code could carry; test_a_judgement_that_contradicts_itself_is_refused: refuses a unit judged twice",
+      "name": "test_a_judgement_that_contradicts_itself_is_refused: refuses a unit judged twice; test_a_judgement_that_contradicts_itself_is_refused: refuses a proven claim with no proof; test_a_judgement_that_contradicts_itself_is_refused: refuses any other claim with no note; test_a_judgement_that_contradicts_itself_is_refused: refuses anchors for an unanchored claim; test_a_judgement_that_contradicts_itself_is_refused: refuses places for a claim no code could carry",
       "fingerprint": "af34-6c0d2f53aadb6f1c"
     }
   ],
