@@ -173,5 +173,11 @@
       "fingerprint": "9b27-5e573a351d0002aa"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "A damaged outline or links file does not stop the other commands, which do not read it",
+      "note": "No test, linked or not, has a damaged outline.json with unit remove, unit link, links check, sync judge or verify, nor a damaged links file with unit revise or outline revise. remove.py:50 turned into record.sound_outline({...}), as create.py:49 has it, or damaged_links(found.links) passed at revise.py:32, stops the command for a file it has no use for, and every test stays green."
+    }
+  ]
 }

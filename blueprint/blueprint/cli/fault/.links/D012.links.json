@@ -73,5 +73,11 @@
   ],
   "references": {
     "fault:R005": "88a5b8175da6f866"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "So is a counter above the lowest number in use and not above the highest",
+      "note": "record/store.py:36: min in place of max, or only the first unit of the kind, stays green. Each test with a counter too low has one unit of the kind (P4, P7, test_store.py:117) or, with two, a counter below both (test_validation.py:258, which reads the kinds only). D001 and D002 with next_number.D at 2 is the case left out: the counter would pass, and D002 be handed out twice."
+    }
+  ]
 }
