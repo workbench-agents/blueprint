@@ -1,26 +1,62 @@
 {
   "state": "implemented",
-  "wording": "b3a38eab8c81fde9",
+  "wording": "ccc1ca4ac003aad5",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 4,
-      "name": "done once, around every command",
+      "name": "dispatch, around the command: this is done once, around every command",
       "fingerprint": "31f6-1228ca62e61a4526"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 2,
+      "name": "file_errors_refused, no file to name: an error that names no file is a crash",
+      "fingerprint": "88e4-7d7eeef394c63a9f"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
       "lines": 13,
-      "name": "environment, naming the file; an error that names no file is a crash",
+      "name": "file_errors_refused: a file or a folder a command cannot read or write is answered failed with environment, and named",
       "fingerprint": "561f-14e98ee98782bd65"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 3,
+      "name": "write_text, the file it names: a file or a folder a command cannot read or write is answered failed with environment, and named",
+      "fingerprint": "acba-8a99ab0e46a96758"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/stdin.py",
+      "lines": 9,
+      "name": "read_text, the file of --from: a file named with --from that cannot be read is invalid_input",
+      "fingerprint": "f499-ae9dfe58e1167552"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 16,
-      "name": "environment and the file named; a crash without one",
+      "name": "test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: a file or a folder a command cannot read or write is answered failed with environment, and named; test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: this is done once, around every command; test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: an error that names no file is a crash",
       "fingerprint": "af34-93077e7163a15484"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 7,
+      "name": "test_a_folder_where_the_outline_file_should_be_is_named_in_the_refusal: a file or a folder a command cannot read or write is answered failed with environment, and named",
+      "fingerprint": "bc5c-0c55afce1a8693dc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 6,
+      "name": "test_a_file_state_blueprint_cannot_use_is_not_reported_as_a_bug: a file or a folder a command cannot read or write is answered failed with environment, and named",
+      "fingerprint": "3194-d2c4dd384cc51568"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_stdin.py",
+      "lines": 11,
+      "name": "test_a_file_that_cannot_be_used_is_refused_and_named: a file named with --from that cannot be read is invalid_input",
+      "fingerprint": "af34-d8c93b9be157b7e4"
     }
   ],
   "references": {

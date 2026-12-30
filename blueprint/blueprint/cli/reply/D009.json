@@ -1,7 +1,7 @@
 {
   "id": "D009",
   "title": "An error of a file is answered in one place",
-  "statement": "When a command meets a file or a folder it cannot work with, such as one it may not read, the reply is `failed` with `environment` and names it. This is done once, around every command. An error that names no file is a crash ([[D006]]).",
+  "statement": "When a command meets a file or a folder it cannot read or write, the reply is `failed` with `environment` and names it. This is done once, around every command. A file named with `--from` that cannot be read is `invalid_input` instead, and an error that names no file is a crash ([[D006]]).",
   "why": "Such a file is the user's to fix and no bug to report, and a command that had to see to it itself could forget to. An error with no file gives the user nothing to fix.",
   "topic": "interface",
   "section": "failure"

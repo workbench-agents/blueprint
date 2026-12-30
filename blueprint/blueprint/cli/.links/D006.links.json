@@ -5,7 +5,7 @@
     {
       "file": "plugin/cli/pyproject.toml",
       "lines": 1,
-      "name": "dependencies: The CLI calls no model and needs no API key",
+      "name": "the dependencies: the CLI calls no model",
       "fingerprint": "fce4-fce46e056bf7ed7f"
     }
   ],

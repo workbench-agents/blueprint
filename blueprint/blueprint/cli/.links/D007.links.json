@@ -3,18 +3,54 @@
   "wording": "3d3d8377349dcc2b",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 11,
+      "name": "links check: where things stand is worked out from the files",
+      "fingerprint": "df89-1f7b9259c53098cf"
+    },
+    {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 2,
-      "name": "show: the state from the files: Where things stand is worked out from the files",
+      "name": "show, the state: where things stand is worked out from the files",
       "fingerprint": "d38a-e2e68ae914de9771"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "lines": 4,
+      "name": "unit_states: where things stand is worked out from the files",
+      "fingerprint": "d7e7-6a9c9f2b5fb590d8"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 16,
+      "name": "test_an_edited_anchor_makes_its_unit_stale: where things stand is worked out from the files",
+      "fingerprint": "334c-47a606dd2b494177"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "test_the_check_writes_nothing_of_what_it_found: the CLI remembers nothing between calls",
+      "fingerprint": "fd37-d390771eb9d3521d"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
-      "lines": 8,
-      "name": "test_a_system_counts_the_components_beneath_it_at_any_depth_and_none_of_its_systems_units: Where things stand is worked out from the files",
-      "fingerprint": "017a-c146199f457fd5ee"
+      "lines": 7,
+      "name": "test_a_system_counts_the_components_beneath_it_at_any_depth_and_none_of_its_systems_units: where things stand is worked out from the files",
+      "fingerprint": "017a-b189d4b6e81bcddb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 13,
+      "name": "test_a_unit_takes_its_state_from_its_links_file: where things stand is worked out from the files",
+      "fingerprint": "68ef-8cd7685e2dcc1c08"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 6,
+      "name": "test_validating_writes_nothing_and_a_repeat_answers_the_same: the CLI remembers nothing between calls",
+      "fingerprint": "157a-68f45148895db165"
     }
   ],
   "references": {}
