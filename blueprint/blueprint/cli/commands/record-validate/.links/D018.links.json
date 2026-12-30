@@ -35,5 +35,11 @@
       "fingerprint": "af34-0bab8ddcf948cc97"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Such a fault is reported for each unit of the record that holds one",
+      "note": "validation.py:93-109 goes through all units. When it keeps one unit's issue only (found = [Issue(...)] in place of append, or return found inside the if), the fault of another unit is lost and every test stays green: P1 and test_every_fault_the_write_refuses_is_a_reference_issue (record/test_validation.py) each have one unit with a faulty link. A test with two units of a record that each hold a link to a missing record or unit would prove it."
+    }
+  ]
 }

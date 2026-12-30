@@ -79,5 +79,11 @@
   ],
   "references": {
     "links:D013": "1118762ee993f4c3"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "Any other file in .links whose name holds that of a links file, as D001.links.json.bak, is a links issue",
+      "note": "validation.py:208 with LINKS_FILE.match or .search in place of .fullmatch no longer reports D001.links.json.bak or old-D001.links.json, and every test stays green: P4's only stray is notes.txt, and no other test puts a stray file in .links and validates."
+    }
+  ]
 }

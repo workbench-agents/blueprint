@@ -83,5 +83,11 @@
       "fingerprint": "638c-1b9ed9263d10af76"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "A structure fault in the folder of a record beneath the top one is reported on that record, not on the top",
+      "note": "No test asserts on a structure fault inside a record beneath the top one. structure.py:112 looping over folders[:1] or tree.tops(root), or :114 and :119 writing to issues[folders[0]], leaves every test green: P1 has one record and P2's fault is the top's own. tree/test_store.py:122 puts a stray link in the nested auth, but asserts only `checked`."
+    }
+  ]
 }

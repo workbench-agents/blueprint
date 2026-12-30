@@ -85,5 +85,11 @@
   ],
   "references": {
     "record-validate:D013": "dea4b7a578fecaa4"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "An issue for a duplicate name has no `file`, and its problem names the paths",
+      "note": "structure.py:94 given file=RECORD_FILE, or :96 naming folder.name instead of the path, leaves every test green. No command returns this issue in full: `record validate <name>` refuses a duplicate name as `conflict`, and with no name only counts by kind are given (record/test_structure.py:121, tree/test_store.py:70). A test has to call structure_issues itself, or the claim goes from the unit."
+    }
+  ]
 }

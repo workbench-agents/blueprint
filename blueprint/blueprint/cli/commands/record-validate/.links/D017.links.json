@@ -89,5 +89,11 @@
       "fingerprint": "638c-1b9ed9263d10af76"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "A folder without record.json in any other record's folder is a structure issue",
+      "note": "structure.py:112 loops over every record's folder. When it goes through only the first, or through tree.tops(root) as line 121 does, a stray folder in a nested record is not reported and every test stays green: in each test of a stray folder the record that holds it is the top one, and the nested records of tree/test_store.py hold none. A test with a folder without record.json in a record beneath a system, seen in record validate with no name, would prove it."
+    }
+  ]
 }
