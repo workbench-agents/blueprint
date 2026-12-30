@@ -133,6 +133,14 @@ def test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind(repo, auth, cl
     assert "next_number.R has to be 2" in found[1]["fix"]
 
 
+def test_a_counter_issue_has_the_words_record_show_refuses_the_record_with(repo, auth, cli):
+    # What a merge can leave: the unit of one branch with the counter of the other.
+    add_unit(repo, "D002")
+    [issue] = issues(cli)
+    _, refused = cli("record", "show", "auth")
+    assert (issue["problem"], issue["fix"]) == (refused["message"], refused["hint"])
+
+
 @pytest.mark.parametrize(
     ("fields", "named", "fix"),
     [
@@ -313,6 +321,13 @@ def test_a_record_that_is_not_there_is_not_found(repo, auth, cli):
     assert "auth" in reply["hint"]
 
 
+@pytest.mark.parametrize("argv", [[], ["auth"]])
+def test_validating_outside_a_repository_fails_and_is_not_an_empty_valid_answer(tmp_path, monkeypatch, cli, argv):
+    monkeypatch.chdir(tmp_path)
+    code, reply = cli("record", "validate", *argv)
+    assert (code, reply["status"], reply["error"]) == (1, "failed", "environment")
+
+
 @pytest.mark.parametrize("argv", [["auth", "billing"], [""], ["../auth"], ["auth", "--unit", "D001"]])
 def test_an_extra_or_malformed_argument_is_refused(repo, auth, cli, argv):
     code, reply = cli("record", "validate", *argv)
@@ -325,6 +340,14 @@ def test_validating_writes_nothing_and_a_repeat_answers_the_same(repo, auth, cli
     before = {path: path.read_bytes() for path in folder.rglob("*") if path.is_file()}
     assert validated(cli, "auth") == validated(cli, "auth")
     assert {path: path.read_bytes() for path in folder.rglob("*") if path.is_file()} == before
+
+
+@pytest.mark.parametrize("argv", [[], ["auth"]])
+def test_validating_takes_no_lock(repo, auth, cli, monkeypatch, argv):
+    taken = []
+    monkeypatch.setattr("fcntl.flock", lambda handle, how: taken.append(how))
+    validated(cli, *argv)
+    assert taken == []
 
 
 def test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer(repo, auth, cli):
@@ -345,6 +368,14 @@ def test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_th
     assert (code, reply["status"], reply["valid"]) == (0, "ok", False)
     # What the files hold comes only for a record asked for by name.
     assert reply["invalid"] == {"auth": {"issues": 3, "kinds": {"outline": 1, "unit_file": 1, "links": 1}}}
+
+
+def test_every_issue_of_a_unit_comes_before_those_of_the_links_files(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    add_unit(repo, "D001", of="D009")
+    add_unit(repo, "D002", why="As [[D009]] says.")
+    write_links(repo, "D001", "{}")
+    assert [issue["file"] for issue in issues(cli)] == ["D001.json", "D002.json", ".links/D001.links.json"]
 
 
 def links_issues(cli) -> list[tuple[str | None, str]]:
@@ -478,3 +509,20 @@ def test_a_fault_of_a_links_file_that_no_command_can_repair_is_left_to_the_user(
     (repo / "blueprint" / "auth" / ".links" / "notes.txt").write_text("x")
     fixes = [issue["fix"] for issue in issues(cli) if issue["kind"] == "links"]
     assert [fix.partition(" to ")[0] for fix in fixes] == ["Tell the user", "Tell the user"]
+
+
+def test_every_fault_in_the_links_folder_is_an_issue_that_names_its_file(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    for unit in ("D001", "D002"):
+        add_unit(repo, unit)
+        write_links(repo, unit, "{")
+    write_links(repo, "D009", json.dumps({"state": "planned"}))
+    (repo / "blueprint" / "auth" / ".links" / "notes.txt").write_text("")
+    found = issues(cli)
+    assert [issue["file"] for issue in found] == [
+        ".links/D001.links.json",
+        ".links/D002.links.json",
+        ".links/D009.links.json",
+        ".links/notes.txt",
+    ]
+    assert "notes.txt is not a links file" in found[3]["problem"]

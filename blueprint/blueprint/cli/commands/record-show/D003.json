@@ -1,7 +1,7 @@
 {
   "id": "D003",
   "title": "record show gives the record's requirements",
-  "statement": "No command is added to read coverage. `record show` returns, beside the record and its units, each required topic and section with the units that cover it, or its mark and reason, or that it has neither.",
+  "statement": "No command is added to read how a record's units cover its outline. `record show` returns, beside the record and its units, each required topic and section with the units that cover it, or its mark and reason, or that it has neither.",
   "why": "Coverage is part of every flow that reads a record, and `record show` has already loaded the record and its units.",
   "topic": "interface",
   "section": "output"

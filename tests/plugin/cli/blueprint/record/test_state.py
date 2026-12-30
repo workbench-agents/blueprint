@@ -4,7 +4,7 @@ import pytest
 
 from blueprint.record.state import RecordState, UnitState, combined, computed, unit_states
 from tests.plugin.cli.blueprint.links.support import LINK, linked_repo
-from tests.plugin.cli.blueprint.support import SYSTEM, UNIT, links_file, refused_as_damaged
+from tests.plugin.cli.blueprint.support import SYSTEM, UNIT, links_file, refused_as_damaged, write_links
 
 UNDER = ("record", "create", "--under")
 
@@ -58,12 +58,28 @@ def test_a_system_with_nothing_beneath_it_is_planned(repo, cli):
     assert states(cli, "blueprint") == ("planned", planned(0))
 
 
-def test_a_record_beneath_a_system_whose_file_cannot_be_read_is_counted_as_a_component(tree, repo, cli):
-    units(cli, "cli", "D")
-    units(cli, "lifecycle", "C")
+def test_a_system_has_no_state_while_the_file_of_a_record_beneath_it_cannot_be_used(tree, repo, cli):
+    # It may be a system, whose own units do not count.
+    units(cli, "blueprint", "D")
     (repo / "blueprint" / "blueprint" / "lifecycle" / "record.json").write_text("{")
+    code, reply = cli("record", "show", "blueprint")
+    assert (code, reply["error"]) == (1, "invalid_input"), reply
+    assert "lifecycle/record.json" in reply["message"]
+    assert cli("record", "show", "blueprint", "--unit", "D001")[0] == 0
+    code, reply = cli("record", "validate", "blueprint")
+    assert (code, reply["issues"]) == (0, [])
+
+
+def test_a_damaged_links_file_of_any_component_leaves_a_system_with_no_state(tree, repo, cli):
     units(cli, "auth", "D")
-    assert states(cli, "blueprint") == ("planned", planned(3))
+    units(cli, "cli", "D")
+    write_links(repo, "D001", "{", "blueprint/auth")
+    write_links(repo, "D001", "{", "blueprint/lifecycle/cli")
+    refused_as_damaged(
+        cli("record", "show", "blueprint"),
+        "blueprint/blueprint/auth/.links/D001.links.json",
+        "blueprint/blueprint/lifecycle/cli/.links/D001.links.json",
+    )
 
 
 @pytest.mark.parametrize(

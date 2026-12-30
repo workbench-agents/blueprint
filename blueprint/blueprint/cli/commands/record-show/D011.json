@@ -1,7 +1,7 @@
 {
   "id": "D011",
   "title": "The gaps and the faults are lists of their own",
-  "statement": "In the JSON form of a whole record, `missing` lists the empty required topics and sections, and is always there. `misplaced` maps a misplaced unit at the top of its tree to its `problem` and `fix`, only when there is one.",
+  "statement": "In the JSON form of a whole record, `missing` lists the required topics and sections that are empty and not marked, and is always there. `misplaced` maps a misplaced unit at the top of its tree to its `problem` and `fix`, only when there is one.",
   "why": "A gap is then read from one list, not found by walking the outline.",
   "of": "D006"
 }
