@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "53d0a6cf33110ff0",
   "anchors": [
     {
@@ -17,7 +17,7 @@
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 8,
-      "name": "same_link: It stays verified only when the same link is sent: same text, whichever file, same wording; same_link: It keeps its unproven claims only then",
+      "name": "same_link: It keeps its unproven claims only then; same_link: It stays verified only when the same link is sent: same text, whichever file, same wording",
       "fingerprint": "4791-4f404ad6084aea39"
     },
     {
@@ -114,8 +114,8 @@
     }
   ],
   "references": {
-    "blueprint:D026": "9ae1964b1a89404d",
+    "blueprint:D026": "f3b1ef072468f1a4",
     "links:D045": "716f83ccfe1afdfa",
-    "verify-judge:D008": "dd51f954e0da4c04"
+    "verify-judge:D008": "9a3f74db812dc690"
   }
 }

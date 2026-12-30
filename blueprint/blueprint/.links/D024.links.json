@@ -29,5 +29,7 @@
       "fingerprint": "5ab3-ca34c2df3c04f4c7"
     }
   ],
-  "references": {}
+  "references": {
+    "verify:D015": "16c527ff5f5fa7f9"
+  }
 }

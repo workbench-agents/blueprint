@@ -12,7 +12,7 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "sync starts verify for the units it linked that were verified before and no longer are; judges again each one that comes back wrong, once; the others it linked wait until the user asks",
-      "fingerprint": "4092-409280356c0602b9"
+      "fingerprint": "9f61-9f6123d993993ded"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",

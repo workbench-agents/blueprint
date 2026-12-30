@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "7d4ae9de5b525bd5",
+  "wording": "69ed00ef92fd06e5",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -12,36 +12,43 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "whether the anchors carry each claim",
-      "fingerprint": "7181-718144381edcdb37"
+      "fingerprint": "2f0b-2f0bdafe78bcde44"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "whether the proofs would fail if a claim stopped being true",
-      "fingerprint": "7e6f-7e6f8e6ff8888a10"
+      "fingerprint": "b573-b573e83b452e284a"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 10,
-      "name": "a unit whose every claim is proven is then verified",
+      "name": "a unit whose every claim is proven, or needs no test, is then verified",
       "fingerprint": "52aa-669d04e251f318f6"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 1,
-      "name": "a unit whose every claim is proven is then verified",
-      "fingerprint": "ab6d-ab6d2719b5b508be"
+      "lines": 4,
+      "name": "a unit whose every claim is proven, or needs no test, is then verified; or needs no test",
+      "fingerprint": "3cb2-01d2654c173a7c9c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
-      "name": "a unit whose every claim is proven is then verified",
+      "name": "a unit whose every claim is proven, or needs no test, is then verified",
       "fingerprint": "f3eb-f3faf13ebe50de7e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "or needs no test",
+      "fingerprint": "c419-3b05ef5d11b4be4f"
     }
   ],
   "references": {
-    "blueprint:D026": "9ae1964b1a89404d"
+    "blueprint:D026": "f3b1ef072468f1a4",
+    "verify:D015": "16c527ff5f5fa7f9"
   }
 }

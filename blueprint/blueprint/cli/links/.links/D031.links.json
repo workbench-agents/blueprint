@@ -17,14 +17,14 @@
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 23,
-      "name": "problem: A place is in a file git holds; problem: It refuses a place whose lines stand more than once in its file; problem: unit link refuses a file not in the working tree as a file, a symbolic link included; problem: It refuses a place in a file of a .links folder",
+      "name": "problem: It refuses a place whose lines stand more than once in its file; problem: unit link refuses a file not in the working tree as a file, a symbolic link included; problem: A place is in a file git holds; problem: It refuses a place in a file of a .links folder",
       "fingerprint": "11a7-b5d3c2595e926e3d"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 9,
       "name": "problems: It refuses a place in a file of a .links folder; problems: Each place is held to this, wherever it stands in its list",
-      "fingerprint": "29c7-68c0c29ce34dc3d1"
+      "fingerprint": "29c7-8e5190402923acd4"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",

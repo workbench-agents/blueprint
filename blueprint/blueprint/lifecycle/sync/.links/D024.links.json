@@ -1,0 +1,16 @@
+{
+  "state": "implemented",
+  "wording": "6d21cce11b8883e9",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "sync sends no new link for a verified unit, not stale, that the user names and whose link holds every claim",
+      "fingerprint": "026b-026bea789e38347b"
+    }
+  ],
+  "proofs": [],
+  "references": {
+    "links:D030": "53d0a6cf33110ff0"
+  }
+}
