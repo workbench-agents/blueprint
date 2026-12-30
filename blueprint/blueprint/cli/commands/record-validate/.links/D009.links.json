@@ -31,5 +31,11 @@
   ],
   "references": {
     "links:D020": "d415cb177a2e815b"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "check is kept for these: no other command has the word",
+      "note": "No other command is spelled so today. A second command `record check` in record/commands.py COMMANDS leaves every test green: cli/test_index.py asserts only the shape of a noun and a verb."
+    }
+  ]
 }
