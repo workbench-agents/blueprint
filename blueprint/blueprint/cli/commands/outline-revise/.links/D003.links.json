@@ -17,7 +17,7 @@
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
       "lines": 15,
-      "name": "held_sections: it refuses the removal of a declared section a unit sits in; held_sections: it holds the units only to what it changes",
+      "name": "held_sections: it holds the units only to what it changes; held_sections: it refuses the removal of a declared section a unit sits in",
       "fingerprint": "f73d-b28f1c10017203a9"
     },
     {
@@ -84,9 +84,27 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 18,
+      "name": "test_a_misplaced_units_fix_names_the_outline_change_that_works: record show lists it as misplaced",
+      "fingerprint": "af34-81dd05d71811bf02"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 6,
+      "name": "test_a_unit_in_a_marked_section_is_told_to_remove_the_mark_on_the_section: record show lists it as misplaced",
+      "fingerprint": "1492-0071f698874368a9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 31,
       "name": "test_a_unit_whose_place_the_record_does_not_allow_is_returned_as_misplaced_and_covers_nothing: record show lists it as misplaced",
       "fingerprint": "af34-8ef784edb92dc52b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 10,
+      "name": "test_every_misplaced_unit_is_returned_and_listed: record show lists it as misplaced",
+      "fingerprint": "829a-7c9190af5606a6ff"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",

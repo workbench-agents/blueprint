@@ -36,6 +36,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 9,
+      "name": "test_a_wrong_entry_is_found_between_right_ones: a mark points at a required topic or at a required section",
+      "fingerprint": "0aa4-50b44b4a2f01ca72"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
       "lines": 21,
       "name": "test_applied_adds_the_declared_sections_and_a_mark_on_a_topic_covers_its_sections: a mark on a topic covers the sections of that topic too",
       "fingerprint": "1fb5-54acf688dcb7f632"
@@ -45,6 +51,12 @@
       "lines": 31,
       "name": "test_what_the_types_do_not_require_is_refused_and_nothing_is_written: a mark points at a required topic or at a required section",
       "fingerprint": "af34-ef218b296918470a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_store.py",
+      "lines": 7,
+      "name": "test_an_outline_file_that_fits_the_model_but_not_the_types_is_faulty: a mark points at a required topic or at a required section",
+      "fingerprint": "b431-d2d7bf2b4d1674f6"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",

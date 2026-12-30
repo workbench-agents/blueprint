@@ -10,12 +10,6 @@
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
-      "lines": 17,
-      "name": "held_marks: a repeated call changes nothing",
-      "fingerprint": "d1ee-d1bd7af5b248f576"
-    },
-    {
-      "file": "plugin/cli/blueprint/outline/commands.py",
       "lines": 1,
       "name": "revise, the input: outline revise takes the whole outline as JSON on standard input",
       "fingerprint": "e937-e937ed27db8af9e5"
@@ -23,7 +17,7 @@
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
       "lines": 1,
-      "name": "revise, the write: it replaces the file; revise, the write: a repeated call changes nothing",
+      "name": "revise, the write: a repeated call changes nothing; revise, the write: it replaces the file",
       "fingerprint": "052a-052a029642afb1a9"
     },
     {
@@ -46,12 +40,6 @@
     }
   ],
   "proofs": [
-    {
-      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
-      "lines": 9,
-      "name": "test_a_unit_already_in_a_marked_place_does_not_block_keeping_the_mark: a repeated call changes nothing",
-      "fingerprint": "c403-8acf6c1f30f8b113"
-    },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 5,
