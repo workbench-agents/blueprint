@@ -1,6 +1,9 @@
+from pathlib import Path
+
 from blueprint.links import batch, linking
+from blueprint.links.code import content_of, located
 from blueprint.links.impact import HighImpact, level
-from blueprint.links.model import LinksFile, NewLinks, Place
+from blueprint.links.model import LinksFile, NewLinks, NewPlace, Place
 from blueprint.links.report import Report
 from blueprint.record.loaded import Loaded
 from blueprint.shared import repo
@@ -57,21 +60,36 @@ def beyond(places: list[Place], others: list[Place]) -> list[Place]:
     return [place for place in elsewhere if not held(place, in_its_file=False)]
 
 
-def changed_places(unit: str, found: Report, new: LinksFile) -> dict[str, object]:
+def still_linked(root: Path, was: Place, new: list[NewPlace]) -> bool:
+    # Whether every line of a place the unit had, blank ones aside, is in a place sent for it now: the place was split
+    # or widened, or lies inside another.
+    content = content_of(root, was.file)
+    at = located(content, was, was.file)
+    if content is None or at is None:
+        return False
+    lines = set(range(at.start, at.end + 1))
+    for place in new:
+        if place.file == was.file:
+            lines -= set(range(place.start, place.end + 1))
+    return not any(content.lines[number - 1].strip() for number in lines)
+
+
+def changed_places(judged: Judgement, found: Report, new: LinksFile) -> dict[str, object]:
     # The places a linked unit gains and loses with the link sent, those of an unchanged unit under their file now.
+    unit, root, sent = judged.unit, found.records[judged.record].root, places(judged.claims)
     kept = found.intact[unit].links if unit in found.intact else found.linked[unit]
 
-    def told(one: LinksFile, other: LinksFile) -> list[dict[str, object]]:
-        return [
-            {"kind": kind, "file": place.file, "lines": place.lines, "name": place.name}
-            for kind, places in (
-                ("anchor", beyond(one.anchors, other.anchors)),
-                ("proof", beyond(one.proofs, other.proofs)),
-            )
-            for place in places
-        ]
+    def told(kind: str, places: list[Place]) -> list[dict[str, object]]:
+        return [{"kind": kind, "file": place.file, "lines": place.lines, "name": place.name} for place in places]
 
-    return {"gained": told(new, kept), "lost": told(kept, new)}
+    def lost(old: list[Place], other: list[Place], into: list[NewPlace]) -> list[Place]:
+        return [place for place in beyond(old, other) if not still_linked(root, place, into)]
+
+    return {
+        "gained": told("anchor", beyond(new.anchors, kept.anchors)) + told("proof", beyond(new.proofs, kept.proofs)),
+        "lost": told("anchor", lost(kept.anchors, new.anchors, sent["anchors"]))
+        + told("proof", lost(kept.proofs, new.proofs, sent["proofs"])),
+    }
 
 
 def action_of(judged: Judgement, found: Report, new: LinksFile | None, approved: bool) -> Action:
@@ -132,7 +150,7 @@ def shown(judged: Judgement, action: Action, found: Report, new: LinksFile | Non
         "not_anchored": [claim.claim for claim in held if not claim.anchors],
     }
     if new is not None and judged.unit in found.linked:
-        fields |= changed_places(judged.unit, found, new)
+        fields |= changed_places(judged, found, new)
     unmet = [
         {"claim": claim.claim, "mark": claim.mark.value} | ({"meant": claim.meant} if claim.meant else {})
         for claim in judged.claims
