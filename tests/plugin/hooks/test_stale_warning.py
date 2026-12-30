@@ -72,6 +72,8 @@ def note(hook: Path, cwd: Path, command: str, env: dict[str, str] | None = None)
         "git add -A && git commit -m x",
         "git add -A\ngit push -u origin x",
         "git -c user.name=x commit",
+        "git -c user.name=\"A B\" -c 'user.email=a b' commit -m x",
+        "git --git-dir=.git commit",
         "GIT_TRACE=1 git push",
         "git --no-pager commit -m x",
         "git\tcommit -m x",
@@ -134,8 +136,12 @@ def test_the_repository_the_command_worked_in_is_the_one_checked(hook, repo, tmp
     assert (tmp_path / "ran").read_text().splitlines() == [str(other.resolve())]
 
 
-@pytest.mark.parametrize("command", ['cd "$THERE" && git push', "cd gone && git push", "git -C $THERE push"])
+@pytest.mark.parametrize(
+    "command",
+    ['cd "$THERE" && git push', "cd gone && git push", "git -C $THERE push", 'cd "$THERE" && git -C ../other push'],
+)
 def test_a_folder_it_cannot_enter_is_not_guessed_at(hook, repo, tmp_path, command):
+    repository(tmp_path / "other")
     assert note(hook, repo, command) is None
     assert not (tmp_path / "ran").exists()
 
@@ -153,6 +159,11 @@ def test_a_folder_it_cannot_enter_is_not_guessed_at(hook, repo, tmp_path, comman
 def test_the_leading_cd_and_each_git_c_are_followed_in_turn(hook, repo, tmp_path, command):
     other = repository(tmp_path / "other")
     assert f"stale units in {other}: " in (note(hook, repo, command.format(other=other)) or "")
+
+
+def test_a_cd_that_does_not_lead_the_command_is_not_followed(hook, repo, tmp_path):
+    repository(tmp_path / "other")
+    assert f"stale units in {repo}: " in (note(hook, repo, "git add -A && cd ../other && git push") or "")
 
 
 def test_after_a_failed_command_the_note_answers_that_event(hook, repo):

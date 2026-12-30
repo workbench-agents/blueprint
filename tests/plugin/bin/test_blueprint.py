@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -435,6 +436,26 @@ def test_an_index_the_user_added_is_not_asked_for_a_pinned_releases_packages(tmp
     assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
 
 
+def test_the_users_uv_settings_choose_the_version_of_a_package_but_never_its_index(tmp_path, source):
+    config = tmp_path / "config" / "uv" / "uv.toml"
+    config.parent.mkdir(parents=True)
+    # With this strategy uv asks every index it knows, not only the first that has the package.
+    config.write_text(
+        'resolution = "lowest"\nindex-strategy = "unsafe-best-match"\n[[index]]\nurl = "https://index.invalid/simple"\n'
+    )
+    uv_cache = tmp_path / "uv-cache"
+
+    result = pinned(
+        tmp_path, source, '[blueprint]\nversion = "9.9.9"\n',
+        UV_CACHE_DIR=str(uv_cache), XDG_CONFIG_HOME=str(tmp_path / "config"),
+    )  # fmt: skip
+
+    assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
+    lowest = re.search(r"pydantic>=([\d.]+)", (BIN.parent / "cli" / "pyproject.toml").read_text())
+    assert lowest
+    assert list(uv_cache.rglob(f"pydantic-{lowest[1]}.0.dist-info"))
+
+
 def test_a_pinned_release_that_is_not_a_package_is_refused_and_does_not_call_itself(tmp_path, source):
     project = source / "plugin" / "cli" / "pyproject.toml"
     text = project.read_text()
@@ -452,13 +473,17 @@ def test_a_pinned_release_that_is_not_a_package_is_refused_and_does_not_call_its
 
 def test_from_a_git_hook_git_is_never_pointed_at_the_users_repository(tmp_path, source):
     # A git hook runs with git's variables naming the repository it runs for; a fetch must not inherit them.
-    spy = spy_on(tmp_path, "git", 'echo "${GIT_DIR-}|${GIT_INDEX_FILE-}"')
+    names = (
+        "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+        "GIT_COMMON_DIR", "GIT_PREFIX", "GIT_NAMESPACE", "GIT_SHALLOW_FILE", "GIT_GRAFT_FILE",
+        "GIT_IMPLICIT_WORK_TREE", "GIT_NO_REPLACE_OBJECTS", "GIT_REPLACE_REF_BASE",
+    )  # fmt: skip
+    spy = spy_on(tmp_path, "git", f'echo "{"".join(f"${{{name}-}}" for name in names)}|"')
     log = tmp_path / "git.log"
 
     result = pinned(
         tmp_path, source, '[blueprint]\nversion = "9.9.9"\n',
-        GIT_DIR=str(tmp_path / "repo" / ".git"), GIT_INDEX_FILE=str(tmp_path / "index"),
-        PATH=f"{spy}:{os.environ['PATH']}", SPY_LOG=str(log),
+        **dict.fromkeys(names, str(tmp_path / "repo" / ".git")), PATH=f"{spy}:{os.environ['PATH']}", SPY_LOG=str(log),
     )  # fmt: skip
 
     assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr

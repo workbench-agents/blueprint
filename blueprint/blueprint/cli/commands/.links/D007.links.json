@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/bin/blueprint",
-      "lines": 4,
+      "lines": 5,
       "name": "pinned: uvx: uv fetches what it needs on first run; pinned: uvx: The noun, the verb and the rest of the call reach the program",
-      "fingerprint": "a600-50dc7ef9aec04389"
+      "fingerprint": "a600-763fbac5c95c56c8"
     },
     {
       "file": "plugin/bin/blueprint",
@@ -175,11 +175,5 @@
   ],
   "references": {
     "plugin:D008": "a3bd41bbdd7840b4"
-  },
-  "unproven": [
-    {
-      "claim": "uv fetches what the bundled program needs on first run",
-      "note": "No test starts the bundled CLI with an empty uv cache: launch() and pinned() pass uv_cache(), already filled by the test run, as both locks pin the same pydantic. With uv run --offline on line 107, as line 82 does for a pinned release, every test stays green and a first run fails. A test with a UV_CACHE_DIR of its own would catch it, as the one for a pinned release's index has."
-    }
-  ]
+  }
 }

@@ -16,9 +16,9 @@
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "lines": 6,
+      "lines": 8,
       "name": "only after a commit or a push: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes",
-      "fingerprint": "58bf-36a355b88ae8e041"
+      "fingerprint": "58bf-fc8edbc164308ae0"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
@@ -48,9 +48,9 @@
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
-      "lines": 22,
-      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it only warns; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it names the stale units; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it sends the agent to sync, not to link them by hand",
-      "fingerprint": "af34-f3d1259974634af7"
+      "lines": 24,
+      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it names the stale units; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it sends the agent to sync, not to link them by hand; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it only warns",
+      "fingerprint": "af34-a0911c0e6819455a"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",

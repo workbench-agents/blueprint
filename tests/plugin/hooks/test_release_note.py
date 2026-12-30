@@ -185,6 +185,13 @@ def test_a_failed_ask_keeps_the_version_known_before_it(bin_dir, repo):
     assert asks(bin_dir) == 2  # the failed ask counts as the day's
 
 
+def test_a_new_answer_takes_the_place_of_the_one_before_it(bin_dir, repo):
+    run(bin_dir, repo, FAKE_TAGS="0.3.0")
+    os.utime(cache(bin_dir) / "latest", (0, 0))
+
+    assert "Blueprint: 0.4.0 is out" in note(run(bin_dir, repo, FAKE_TAGS="0.4.0"))
+
+
 def test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only(bin_dir, repo):
     started = time.monotonic()
 

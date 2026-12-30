@@ -24,9 +24,9 @@
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
-      "lines": 5,
+      "lines": 6,
       "name": "test_a_file_no_links_file_names_does_not_run_the_command: It searches the text of the links files for the path, and runs the command only when one names it",
-      "fingerprint": "e6a8-e42ceb6b9329ff86"
+      "fingerprint": "e6a8-4f28811ef23a7d9c"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
@@ -36,9 +36,9 @@
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
-      "lines": 5,
+      "lines": 8,
       "name": "test_a_linked_file_with_special_characters_in_its_name_is_found: It searches the text of the links files for the path, and runs the command only when one names it",
-      "fingerprint": "bbfc-004b8522fc2314c4"
+      "fingerprint": "bbfc-5c66ab2fabd20dd0"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
@@ -56,11 +56,5 @@
   "references": {
     "plugin:D015": "dbb1df5f24b2065a",
     "record:D003": "01f7b804b0fd04d6"
-  },
-  "unproven": [
-    {
-      "claim": "It runs for no plain ASCII path that no links file names, and the search comes first",
-      "note": "plugin/hooks/linked-units.sh:41 without the opening part \\\"file\\\": \\\" of the pattern: README.md at the root is found in docs/README.md, and the command runs for a file no links file names. The tests try a name that starts like a linked one (App.ts, login.pyi), none that ends like one. A test of login.py at the root, with src/login.py linked, would catch it."
-    }
-  ]
+  }
 }
