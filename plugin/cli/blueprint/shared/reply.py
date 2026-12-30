@@ -91,7 +91,10 @@ def field_errors(error: ValidationError, *, unknown_field: str | None = None) ->
         if last == "[key]" and not unknown:  # pydantic's mark of a key the field may not hold, not of its value
             last, unknown = parents.pop(), True
         where = ".".join(str(part) or '""' for part in [*parents, last])
-        count = f" (it has {len(item['input'])})" if item["type"] in {"string_too_long", "string_too_short"} else ""
+        # Counted without the spaces at its edges, as the limit is checked without them.
+        count = (
+            f" (it has {len(item['input'].strip())})" if item["type"] in {"string_too_long", "string_too_short"} else ""
+        )
         problem = unknown_field if unknown_field and unknown else item["msg"]
         lines.append(f"{where}: {problem}{count}")
     return "; ".join(lines)

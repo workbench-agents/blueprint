@@ -30,6 +30,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread: where things stand is worked out from the files",
+      "fingerprint": "6596-e0262c4ea327a40a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 4,
       "name": "test_the_check_writes_nothing_of_what_it_found: the CLI remembers nothing between calls",
       "fingerprint": "fd37-d390771eb9d3521d"
@@ -45,6 +51,12 @@
       "lines": 13,
       "name": "test_a_unit_takes_its_state_from_its_links_file: where things stand is worked out from the files",
       "fingerprint": "68ef-8cd7685e2dcc1c08"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 6,
+      "name": "test_a_verified_unit_is_counted_apart_from_an_implemented_one: where things stand is worked out from the files",
+      "fingerprint": "b07b-f6a878b4db19bd16"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",

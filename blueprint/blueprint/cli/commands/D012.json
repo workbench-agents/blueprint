@@ -1,7 +1,7 @@
 {
   "id": "D012",
   "title": "A reply that returns a record names its folder by full path",
-  "statement": "A reply that returns a record names the record's folder by its full path, and so does a refusal about its `record.json`. A refusal that names other damaged files gives each by its path from the repository's root.",
+  "statement": "A reply that returns a record names the record's folder by its full path, and so does a refusal about its `record.json`. A refusal that names other damaged files gives each by its path from the repository's root; one to link a unit that cites a damaged unit gives that unit's name, as in `auth:D001`.",
   "why": "A call made in the wrong repository then shows in the reply.",
   "topic": "conventions"
 }

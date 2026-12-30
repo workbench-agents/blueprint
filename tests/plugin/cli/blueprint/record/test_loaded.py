@@ -5,9 +5,14 @@ from typing import IO
 
 import pytest
 
+from blueprint.links import store as links
 from blueprint.record import loaded
 from tests.plugin.cli.blueprint.links.support import LINK, linked_repo
 from tests.plugin.cli.blueprint.support import AUTH, NO_DATA, SYSTEM, UNIT, lock_is_held
+
+IN_STEP = {
+    "unit": "auth:D002", "confidence": "high", "reason": "Read.", "claims": [{"claim": "x", "mark": "holds"} | LINK],
+}  # fmt: skip
 
 
 @pytest.fixture
@@ -43,6 +48,25 @@ def test_a_command_reads_each_file_of_a_record_once(repo, cli, reads, argv):
     code, reply = cli(*argv)
     assert code == 0, reply
     assert {"auth/D001.json", ".links/D001.links.json"} <= reads.keys()
+    assert max(reads.values()) == 1, reads
+
+
+@pytest.mark.parametrize(
+    ("argv", "sent"),
+    [
+        (["unit", "create", "auth", "--kind", "D"], UNIT | {"title": "Third"}),
+        (["unit", "revise", "auth", "--unit", "D002"], UNIT | {"title": "Third"}),
+        (["unit", "link", "auth", "--unit", "D002"], LINK),
+        (["outline", "revise", "auth"], {"declared_sections": [], "not_applicable": [NO_DATA]}),
+        (["sync", "judge"], {"units": [IN_STEP]}),
+    ],
+)
+def test_a_command_that_writes_reads_each_file_of_a_record_once(repo, cli, reads, argv, sent):
+    linked_repo(repo, cli)
+    reads.clear()
+    code, reply = cli(*argv, stdin=sent)
+    assert code == 0, reply
+    assert reads["auth/record.json"] == 1
     assert max(reads.values()) == 1, reads
 
 
@@ -93,8 +117,8 @@ def test_a_record_a_command_writes_to_is_read_only_once_it_is_locked(repo, cli, 
 
         return call
 
-    for read in ("read_record", "read_unit"):
-        monkeypatch.setattr(loaded, read, probed(getattr(loaded, read)))
+    for module, read in ((loaded, "read_record"), (loaded, "read_unit"), (links, "read_links")):
+        monkeypatch.setattr(module, read, probed(getattr(module, read)))
     code, reply = cli(*argv, stdin=sent)
     assert code == 0, reply
     assert set(held) == {True}

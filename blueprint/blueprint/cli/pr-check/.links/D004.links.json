@@ -42,34 +42,24 @@
   "proofs": [
     {
       "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 24,
+      "name": "test_every_stale_unit_is_printed_with_its_reasons_and_the_lines_that_changed: it prints each stale unit with its reasons and lines",
+      "fingerprint": "55ac-9d6fbfda8aca42cf"
+    },
+    {
+      "file": "tests/github/workflows/test_stale_units.py",
       "lines": 30,
       "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: it passes only when the reply is ok and names no stale unit; test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: it prints each stale unit with its reasons and lines",
       "fingerprint": "af34-adf3fa08ecde4a04"
+    },
+    {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 2,
+      "name": "test_the_check_runs_on_every_pull_request_and_on_each_push_to_main: a check apart from the one of the records runs links check on every pull request; test_the_check_runs_on_every_pull_request_and_on_each_push_to_main: it also runs on each commit to main",
+      "fingerprint": "5bf0-5089bb6cb3bedda3"
     }
   ],
   "references": {
     "lifecycle:D009": "66c4ff4d42353e8e"
-  },
-  "unproven": [
-    {
-      "claim": "It runs on every pull request",
-      "note": "stale-units.yml:8-11 carries it, but no test reads `on:`: drop `pull_request:`, or limit it to some branches or paths, and every test stays green. test_stale_units.py runs only the script of the step."
-    },
-    {
-      "claim": "It prints each stale unit when there are several",
-      "note": "The test has one stale unit: `.[]` made `.[0]` or `first` at stale-units.yml:36 leaves it green."
-    },
-    {
-      "claim": "It prints the reasons of a stale unit",
-      "note": "The test looks for '::error::auth:D001 is stale: ' and nothing after it: `\\($why)` dropped at stale-units.yml:37, or only the first reason taken at line 36, leaves it green."
-    },
-    {
-      "claim": "It prints the lines of a stale unit",
-      "note": "No test looks for '::error file=': stale-units.yml:39-40 dropped, `lost` left out of the select, or `.was.end` made `.was.start` leaves every test green."
-    },
-    {
-      "claim": "It also runs on each commit to main",
-      "note": "stale-units.yml:10-11 carries it, but no test reads `on:`: drop `push:` or name another branch and every test stays green."
-    }
-  ]
+  }
 }

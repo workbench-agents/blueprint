@@ -142,6 +142,12 @@ def test_only_a_unit_judged_in_step_can_be_approved(linked, cli, claim):
     assert "auth:D002" in reply["message"]
 
 
+def test_a_wrong_approval_links_no_unit_of_the_judgement(linked, cli):
+    code, _ = cli("sync", "judge", "--approved", "auth:D001", stdin={"units": [judged("auth:D002")]})
+    assert code == 1
+    assert state(linked, "D002") == "planned"
+
+
 @pytest.mark.parametrize(("confidence", "action"), [("high", "linked"), ("medium", "ask")])
 def test_a_linked_unit_that_is_not_stale_is_linked_anew_only_when_the_agent_is_sure(linked, cli, confidence, action):
     # Else a link is replaced on an inference. A unit never linked has none to lose.

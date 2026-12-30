@@ -62,6 +62,14 @@ def test_revise_checks_of_like_create(auth, cli):
     assert "has no unit C001" in reply["message"]
 
 
+def test_a_revise_refused_for_its_of_leaves_the_unit_as_it_was(repo, auth, cli):
+    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
+    written = unit_file(repo, "D001").read_text()
+    code, _ = cli("unit", "revise", "auth", "--unit", "D001", stdin=titled("two", of="D009"))
+    assert code == 1
+    assert unit_file(repo, "D001").read_text() == written
+
+
 def test_revising_a_unit_that_is_not_there_names_the_ones_that_are(auth, cli):
     code, reply = cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT)
     assert (code, reply["error"]) == (1, "not_found")

@@ -165,15 +165,22 @@ def test_a_relative_cache_home_is_ignored(tmp_path):
     assert (home / ".cache" / "blueprint" / "env").is_dir()
 
 
-def test_each_lock_has_an_environment_of_its_own(tmp_path):
-    plugin = copied_plugin(tmp_path)
-    launch(plugin, tmp_path)
-    with (plugin / "cli" / "uv.lock").open("a") as lock:
-        lock.write("# another release's\n")
-
-    result = launch(plugin, tmp_path)
+def test_a_first_run_fetches_what_the_cli_needs(tmp_path):
+    result = launch(copied_plugin(tmp_path), tmp_path, UV_CACHE_DIR=str(tmp_path / "uv"))
 
     assert json.loads(result.stdout)["status"] == "ok", result.stderr
+
+
+def test_each_lock_has_an_environment_of_its_own(tmp_path):
+    plugin = copied_plugin(tmp_path)
+    lock = plugin / "cli" / "uv.lock"
+    text = lock.read_text()
+    # Two locks of one length, as those of two releases may be.
+    for release in ("1.2.3", "1.2.4"):
+        lock.write_text(f"{text}# {release}\n")
+        result = launch(plugin, tmp_path)
+        assert json.loads(result.stdout)["status"] == "ok", result.stderr
+
     assert len(list((tmp_path / "cache" / "blueprint" / "env").iterdir())) == 2
 
 
@@ -225,7 +232,9 @@ def source(tmp_path: Path) -> Path:
     return folder
 
 
-def pinned(tmp_path: Path, source: Path, text: str | None, *args: str, **env: str) -> subprocess.CompletedProcess[str]:
+def pinned(
+    tmp_path: Path, source: Path, text: str | None, *args: str, stdin: str | None = None, **env: str
+) -> subprocess.CompletedProcess[str]:
     """Runs this plugin's launcher in a repository whose .workbench.toml holds text, with GitHub sent to source."""
     repo = tmp_path / "repo"
     (repo / ".git").mkdir(parents=True, exist_ok=True)
@@ -242,6 +251,7 @@ def pinned(tmp_path: Path, source: Path, text: str | None, *args: str, **env: st
             **env,
         },
         cwd=repo / "sub",
+        input=stdin,
         capture_output=True,
         text=True,
         timeout=300,  # a launcher that called itself would never end
@@ -356,7 +366,9 @@ def test_a_pinned_release_runs_again_offline_without_asking_the_network(tmp_path
     assert log.read_text().splitlines() == ["offline=1"]
 
 
-def with_fake_uvx(tmp_path: Path, script: str, *args: str) -> subprocess.CompletedProcess[str]:
+def with_fake_uvx(
+    tmp_path: Path, script: str, *args: str, stdin: str | None = None
+) -> subprocess.CompletedProcess[str]:
     """Runs the launcher in a repository pinned to 9.9.9, whose commit is known, with a uvx that only runs script."""
     cache = tmp_path / "cache" / "blueprint"
     cache.mkdir(parents=True)
@@ -366,7 +378,7 @@ def with_fake_uvx(tmp_path: Path, script: str, *args: str) -> subprocess.Complet
     fake.write_text(f"#!/bin/sh\n{script}\n")
     fake.chmod(0o755)
     path = f"{fake.parent}:{os.environ['PATH']}"
-    return pinned(tmp_path, tmp_path, '[blueprint]\nversion = "9.9.9"\n', *args, PATH=path)
+    return pinned(tmp_path, tmp_path, '[blueprint]\nversion = "9.9.9"\n', *args, stdin=stdin, PATH=path)
 
 
 def test_a_pinned_release_that_gives_no_reply_is_answered_for(tmp_path):
@@ -384,6 +396,13 @@ def test_a_pinned_release_is_given_the_whole_call_fetched_before_or_not(tmp_path
     result = with_fake_uvx(tmp_path, f'{answers} && echo "$*"', "record", "show", "auth", "--links")
 
     assert result.stdout.endswith(" blueprint record show auth --links\n")
+
+
+@pytest.mark.parametrize("answers", ['[ -n "${UV_OFFLINE-}" ]', '[ -z "${UV_OFFLINE-}" ]'], ids=["fetched", "new"])
+def test_standard_input_reaches_a_pinned_release_fetched_before_or_not(tmp_path, answers):
+    result = with_fake_uvx(tmp_path, f"{answers} && cat", "tree", "init", stdin='{"name": "Sign-in"}')
+
+    assert result.stdout == '{"name": "Sign-in"}\n'
 
 
 @pytest.mark.parametrize("fetched", [True, False])

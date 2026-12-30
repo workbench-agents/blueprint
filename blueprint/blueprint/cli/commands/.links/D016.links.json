@@ -76,6 +76,12 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "sync judge, the approvals: a command validates everything before it writes",
+      "fingerprint": "4978-4978bebca813d5aa"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 5,
       "name": "sync judge: a command validates everything before it writes",
       "fingerprint": "5bf3-b5d7fa74a6ea3c2e"
@@ -100,9 +106,21 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 2,
+      "name": "unit create, damaged files: a command validates everything before it writes",
+      "fingerprint": "a585-967e3ac5701997f2"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 8,
       "name": "unit create: a command validates everything before it writes",
       "fingerprint": "b955-af042b85c9ffdcb5"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/link.py",
+      "lines": 1,
+      "name": "unit link, the record: a command validates everything before it writes",
+      "fingerprint": "d59b-d59b47b90650918c"
     },
     {
       "file": "plugin/cli/blueprint/unit/link.py",
@@ -153,6 +171,12 @@
       "lines": 8,
       "name": "test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back: run a second time it is harmless or refused with a code that says why, and never does the work again",
       "fingerprint": "e15c-e7e4a91ff314831c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 6,
+      "name": "test_a_repository_that_pins_no_release_is_refused: a command validates everything before it writes",
+      "fingerprint": "0b49-207665f4461fa10d"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
@@ -209,6 +233,12 @@
       "fingerprint": "ecc5-b9e31342fb367f97"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 14,
+      "name": "test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it: a command validates everything before it writes",
+      "fingerprint": "0d9a-6bccd25580222f7e"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 10,
       "name": "test_creating_the_same_record_twice_is_a_conflict: run a second time it is harmless or refused with a code that says why, and never does the work again",
@@ -227,6 +257,12 @@
       "fingerprint": "d225-70caebf4b95385a2"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 25,
+      "name": "test_no_write_to_a_record_goes_on_until_the_user_has_repaired_its_file: a command validates everything before it writes",
+      "fingerprint": "af34-2a40190da17c8de2"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 11,
       "name": "test_a_pin_to_another_release_is_a_conflict_and_is_kept: a command validates everything before it writes",
@@ -237,6 +273,12 @@
       "lines": 12,
       "name": "test_a_repeat_changes_nothing: run a second time it is harmless or refused with a code that says why, and never does the work again",
       "fingerprint": "6656-47a4aa2d92d4b083"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 4,
+      "name": "test_a_wrong_approval_links_no_unit_of_the_judgement: a command validates everything before it writes",
+      "fingerprint": "9fa3-1e901c45c1095405"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
@@ -261,6 +303,12 @@
       "lines": 7,
       "name": "test_a_repeated_create_returns_the_unit_and_writes_nothing: run a second time it is harmless or refused with a code that says why, and never does the work again",
       "fingerprint": "f6f0-1f0d467ce1fa2d59"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 12,
+      "name": "test_create_waits_until_the_damaged_units_and_outline_are_repaired: a command validates everything before it writes",
+      "fingerprint": "2a4e-174578bd7e6c7e3b"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
@@ -294,9 +342,27 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 17,
+      "name": "test_remove_refuses_a_unit_named_elsewhere: a command validates everything before it writes",
+      "fingerprint": "cf97-42febee87ca5caee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 13,
       "name": "test_remove_refuses_units_git_does_not_hold: a command validates everything before it writes",
       "fingerprint": "ecc5-a80318c4d658f02b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 5,
+      "name": "test_remove_waits_while_a_unit_left_behind_is_damaged: a command validates everything before it writes",
+      "fingerprint": "4259-57ff5d2b76253a2a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 6,
+      "name": "test_a_revise_refused_for_its_of_leaves_the_unit_as_it_was: a command validates everything before it writes",
+      "fingerprint": "fc87-f8ef50481882783c"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
