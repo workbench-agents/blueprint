@@ -104,15 +104,16 @@ def test_a_unit_whose_of_is_not_there_is_shown_at_the_top_with_its_of(auth, repo
 
 
 def test_units_whose_of_form_a_loop_are_all_shown_at_the_top_with_their_of(auth, repo, cli):
-    edit_record(repo, next_number={"D": 3, "C": 2, "R": 1})
+    edit_record(repo, next_number={"D": 4, "C": 2, "R": 1})
     add_unit(repo, "D001", of="D002")
     add_unit(repo, "D002", of="D001")
+    add_unit(repo, "D003", of="D003")
     add_unit(repo, "C001", of="D002")
     shown = text(cli)
-    for unit, of in (("D001", "D002"), ("D002", "D001")):
+    for unit, of in (("D001", "D002"), ("D002", "D001"), ("D003", "D003")):
         assert f"\n{unit} unit {unit}\n  A statement.\n  Why: A reason.\n  Of: {of}" in shown
     assert "\n  C001 unit C001\n    A statement.\n    Why: A reason." in shown
-    assert shown.index("D002") < shown.index("C001")
+    assert shown.index("D002") < shown.index("C001") < shown.index("D003")
 
 
 def test_a_chain_of_units_deeper_than_calls_may_nest_is_shown(repo, cli):
