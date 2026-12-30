@@ -97,5 +97,11 @@
   ],
   "references": {
     "record-remove:C002": "42e34e9a16bf77a8"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "when several files were to go, as in unit remove, the git restore in the hint brings back every one gone",
+      "note": "P6 has one path. P7 has two, but reads only that the hint starts with 'git restore ' and then runs a command of its own. With repo.py:133 naming only the first or the last path, every test stays green. Nor does any path hold a space: with shlex.quote dropped, all stay green too. Put right: P7 deletes two files before a third fails, in a folder with a space, and runs the hint's own command, as P6 does."
+    }
+  ]
 }

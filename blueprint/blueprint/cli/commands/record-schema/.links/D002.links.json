@@ -53,5 +53,11 @@
       "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The description of a type not named is its own",
+      "note": "{\"description\": name.value} in commands.py:71 passes P1, which asks only that it is not empty; P5 names every type, so it never reads this branch. The same gap as in record-schema:D001."
+    }
+  ]
 }

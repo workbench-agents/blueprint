@@ -73,5 +73,11 @@
   ],
   "references": {
     "verify:D015": "16c527ff5f5fa7f9"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "it can name proofs",
+      "note": "No test sends a needs_no_test claim with a proof: ABSENT and TOLD in verify/test_commands.py have none. With NEEDS_NO_TEST added to the marks refused at model.py:104, such a judgement is refused and every test stays green. It is accepted now (tried). A case of TOLD with P1 as its proof would do."
+    }
+  ]
 }

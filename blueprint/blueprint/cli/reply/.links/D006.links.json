@@ -91,5 +91,11 @@
   ],
   "references": {
     "reply:D008": "b2617810ee33d2fd"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "After a crash whose report cannot be saved no traceback is printed either",
+      "note": "traceback.print_exc() put in the except of crash.py:72-73 prints one on standard error. P6, the only test of this path, reads standard output alone (run in support.py) and stays green; P1 reads standard error, but its report is saved. An assert on captured.err in P6's test would do."
+    }
+  ]
 }

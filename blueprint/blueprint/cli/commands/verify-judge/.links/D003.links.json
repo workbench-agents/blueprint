@@ -73,5 +73,11 @@
   ],
   "references": {
     "verify-judge:D011": "c254ac65223f7f50"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "verify show refuses it too when it is named after another unit",
+      "note": "P3 names one unit in each call, and no test of verify show gives --unit twice. With line 85 of verify/commands.py checking only the first (`for number in named[:1]`), `verify show auth --unit D001 --unit D002`, D002 planned, crashes with a KeyError in brief in place of the refusal, and every test stays green."
+    }
+  ]
 }

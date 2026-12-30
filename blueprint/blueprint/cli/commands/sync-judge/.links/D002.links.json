@@ -79,5 +79,11 @@
   ],
   "references": {
     "commands:D009": "5e39d3543acbe441"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "The meaning given with each word of sync is that word's",
+      "note": "P1 compares the words alone, and P2 the meanings of verify's words. Texts swapped between two entries, such as conflict and revise in sync/model.py:43-44, high and low, linked and raise, or cited and owns in links/impact.py:11-12, or DIFFERS_ABOUT put for NOT_CODE_ABOUT, leave every test green. A test as P2 for `sync schema` would close it."
+    }
+  ]
 }

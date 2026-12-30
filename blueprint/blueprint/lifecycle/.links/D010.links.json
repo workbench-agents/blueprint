@@ -71,5 +71,11 @@
       "fingerprint": "2c13-23a8ca4552a2fe71"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "With several stale units, it names them all, up to twenty and the count of the rest",
+      "note": "P4 has 23 units and asserts only `auth:D020 and 3 more.`; every other test has one. With only the last of the twenty named (line 48: `| tail -n 1` after head, or awk's END), the text still ends so, and all tests stay green. Would catch it: P4 also asserting the names before, such as `auth:D001, auth:D002, `."
+    }
+  ]
 }

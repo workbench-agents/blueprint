@@ -50,5 +50,11 @@
   "references": {
     "commands:D015": "dffb84a04c3fce64",
     "commands:D016": "859ca89d6a872bf2"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "A unit the record does not have is not_found, wherever it is among the numbers given",
+      "note": "P3 gives the missing unit last and P1 gives it alone. When only the last number is checked, both stay green, and `--unit D009 --unit R001` answers `environment` from the failed delete. No test of the suite gives the missing unit before one that is there. P3 run in both orders would catch it."
+    }
+  ]
 }

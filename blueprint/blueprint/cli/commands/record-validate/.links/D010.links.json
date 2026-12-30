@@ -26,8 +26,8 @@
   "references": {},
   "unproven": [
     {
-      "claim": "A repeated call without a name, or anywhere outside the record's folder, writes nothing",
-      "note": "P1 calls record validate auth alone and compares only the files of blueprint/auth. A validate_all that writes, such as a summary kept in a file or a record.json brought up to date, and a named call that writes at the root of the repository or beside the record, leave every test green. No test that is not linked looks at it. P1 with argv [] and [auth], as P2 has it, comparing every file of repo, would prove it."
+      "claim": "A repeated `record validate` without a name is harmless",
+      "note": "Holds: validate_all only reads. No test compares the files before and after a call without a name, or two such calls: a write in validate_all, such as a counter put right or a dot-file left behind, leaves every test green. P1 calls it with a name only; P2 sees a lock, not a write. Giving P1 the two argv of P2, and comparing all of blueprint/, would prove it."
     }
   ]
 }

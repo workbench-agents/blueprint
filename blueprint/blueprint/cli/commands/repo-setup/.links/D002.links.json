@@ -103,5 +103,11 @@
   ],
   "references": {
     "commands:D016": "859ca89d6a872bf2"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "when nothing was written, the reply holds file and version too",
+      "note": "P3 repeats the call and reads only written. repo/commands.py:27 without file, without version, or with another value in either leaves every test green: the other test that reaches the line, test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command in tests/plugin/cli/blueprint/repo/test_commands.py, reads only written too."
+    }
+  ]
 }

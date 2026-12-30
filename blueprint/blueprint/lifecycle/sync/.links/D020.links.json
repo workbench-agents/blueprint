@@ -71,5 +71,11 @@
       "fingerprint": "b7e7-63a0d4eaf5aff6b8"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "sync schema returns what each word means",
+      "note": "P3 looks only at the words. Line 42 as list(Verdict), or the meanings of conflict and revise swapped in sync/model.py: every test stays green. The same for marks, confidence, actions and high_impact. A slip inside table() itself is caught by the tests of verify schema and unit schema. verify schema has the missing kind of test: test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be in verify/test_commands.py."
+    }
+  ]
 }

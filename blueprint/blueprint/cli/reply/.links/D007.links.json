@@ -143,5 +143,11 @@
       "fingerprint": "ebf2-eecae580847a377d"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The exit status 0 of a pinned release is passed through",
+      "note": "With exit \"$status\" at bin/blueprint:92 changed to exit 1, every ok reply of a pinned release exits with 1 and no test fails: P7, the only one that reads a pinned run's status after a reply, has its uvx exit with 1; test_a_pin_to_another_release_runs_that_release and the others that run a pinned release read the output alone. An assert on returncode == 0 in one of them would do."
+    }
+  ]
 }

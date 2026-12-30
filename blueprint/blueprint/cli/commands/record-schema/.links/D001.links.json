@@ -65,5 +65,11 @@
       "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "A type not named comes with its own one-line description",
+      "note": "P1 asks only that the description is not empty: {\"description\": name.value} in commands.py:71 passes it. P5 compares the texts, but names every type, so it reads detail() and never this branch. No other test reads it. Missing: compare the bare reply with TYPE_TEXTS."
+    }
+  ]
 }

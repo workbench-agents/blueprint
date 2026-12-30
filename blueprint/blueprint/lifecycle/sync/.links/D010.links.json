@@ -43,5 +43,11 @@
   ],
   "references": {
     "sync-judge:D004": "f537e6b101a2cac4"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "a row says that the impact is high",
+      "note": "P1 judges a stale unit of low impact and one never linked, and no other test reads the table. With `\"high\" if because else \"low\"` at commands.py:174 cut to `\"low\"`, every test stays green and each unit of high impact is shown as low in the pull request."
+    }
+  ]
 }
