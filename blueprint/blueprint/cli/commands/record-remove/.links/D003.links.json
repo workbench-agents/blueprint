@@ -5,27 +5,57 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
-      "name": "REMOVE",
+      "name": "REMOVE: record remove takes one positional argument, the record's short name; REMOVE: It takes no flag",
       "fingerprint": "a881-a8815c6e0b6217ea"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 4,
-      "name": "remove: the short name",
-      "fingerprint": "ddbd-36575d946f463b6a"
+      "lines": 2,
+      "name": "remove: the short name: record remove takes one positional argument, the record's short name",
+      "fingerprint": "b91c-0add581fe8617bb6"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "lines": 2,
+      "name": "remove: the record is found first: A short name no record holds is not_found, so a repeat removes nothing",
+      "fingerprint": "0674-9bc269fc06b1cc9c"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 10,
+      "name": "find: A short name no record holds is not_found, so a repeat removes nothing",
+      "fingerprint": "fbca-19541f1f6e10eb4f"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 6,
+      "name": "test_every_command_refuses_an_unknown_flag: It takes no flag",
+      "fingerprint": "f307-aab9896b49956bed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 10,
+      "name": "test_every_flag_a_command_takes_is_in_its_usage: It takes no flag",
+      "fingerprint": "9177-70a9694adf142bfb"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 14,
-      "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing",
+      "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: record remove takes one positional argument, the record's short name; test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: A short name no record holds is not_found, so a repeat removes nothing",
       "fingerprint": "38c5-694558318a0f414d"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 4,
+      "name": "test_remove_reads_no_standard_input: It takes no standard input",
+      "fingerprint": "7804-67e7c921db8886a6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_remove_takes_one_record_and_nothing_else",
+      "name": "test_remove_takes_one_record_and_nothing_else: record remove takes one positional argument, the record's short name",
       "fingerprint": "8450-3e48dd6b76922a94"
     }
   ],

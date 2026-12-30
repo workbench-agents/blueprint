@@ -16,6 +16,18 @@ def test_the_repository_is_found_from_a_folder_inside_it(repo, cli, monkeypatch)
     assert record_file(repo).is_file()
 
 
+def test_the_nearest_repository_is_the_one_also_when_its_git_is_a_file(repo, cli, monkeypatch):
+    # A submodule or a worktree: a repository inside another, whose .git is a file.
+    inner = repo / "inner"
+    inner.mkdir()
+    (inner / ".git").write_text("gitdir: elsewhere")
+    monkeypatch.chdir(inner)
+    code, _ = cli("tree", "init", stdin=AUTH)
+    assert code == 0
+    assert record_file(inner).is_file()
+    assert not (repo / "blueprint").exists()
+
+
 @pytest.mark.parametrize("argv", [["tree", "init"], ["record", "show", "auth"]])
 def test_outside_a_git_repository_is_an_environment_error(tmp_path, monkeypatch, cli, argv):
     monkeypatch.chdir(tmp_path)

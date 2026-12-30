@@ -1,7 +1,11 @@
+import re
+import sys
+
 import pytest
 
 from blueprint.cli.index import COMMANDS
 from blueprint.cli.main import main
+from blueprint.shared.args import Usage
 from blueprint.shared.command import Command
 from blueprint.status.release import version
 from tests.plugin.cli.blueprint.support import FAILURE_KEYS, register, run
@@ -70,6 +74,18 @@ def test_help_after_arguments_gives_the_usage_too(capsys):
     code, reply = run(capsys, "record", "remove", "auth", "--help")
     assert code == 0
     assert reply["commands"] == ["blueprint record remove <short_name>"]
+
+
+def test_every_flag_a_command_takes_is_in_its_usage():
+    usages = [
+        value
+        for module in {sys.modules[command.run.__module__] for command in COMMANDS.values()}
+        for value in vars(module).values()
+        if isinstance(value, Usage)
+    ]
+    assert {" ".join(words) for words in COMMANDS} == {" ".join(usage.text.split()[1:3]).strip(",") for usage in usages}
+    for usage in usages:
+        assert set(re.findall(r"--([a-z-]+)", usage.text)) == usage.lists | usage.singles | usage.switches
 
 
 @pytest.mark.parametrize("words", list(COMMANDS))

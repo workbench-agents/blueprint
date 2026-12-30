@@ -73,4 +73,5 @@ def test_without_git_it_says_how_to_get_it(bin_dir: Path) -> None:
 
     assert reply is not None
     assert "git is not installed" in reply["systemMessage"]
+    assert reply["systemMessage"].endswith(": install it.")
     assert reply["systemMessage"].count("\n- ") == 1
