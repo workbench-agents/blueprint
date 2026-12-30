@@ -3,6 +3,12 @@
   "wording": "805b916460a2f615",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 13,
+      "name": "OfUnit forbids extra fields",
+      "fingerprint": "bbdc-1fbaa9359b4d98ba"
+    },
+    {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 3,
       "name": "the CLI finds them",
@@ -16,9 +22,9 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 6,
+      "lines": 3,
       "name": "The agent sends no verdict",
-      "fingerprint": "d1af-e7574f08e8a39b1a"
+      "fingerprint": "dfd3-f26d3907ba1bcf81"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",

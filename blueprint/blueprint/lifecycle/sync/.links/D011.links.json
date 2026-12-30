@@ -22,9 +22,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 2,
+      "lines": 1,
       "name": "judge: only linked units are written: a raised unit is not linked, so it stays stale",
-      "fingerprint": "7ce2-aacfd9b4b04542b7"
+      "fingerprint": "137e-137ee3e28e5eeb86"
     }
   ],
   "proofs": [

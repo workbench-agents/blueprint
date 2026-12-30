@@ -3,6 +3,12 @@
   "wording": "e71abf98ee5b58c2",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 7,
+      "name": "once: a unit judged twice is refused",
+      "fingerprint": "a21a-0d033e3252d93cea"
+    },
+    {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 3,
       "name": "fits_its_mark: places for a claim that does not hold are refused",
@@ -25,12 +31,6 @@
       "lines": 3,
       "name": "fits_its_verdict: new wording with no difference is refused",
       "fingerprint": "d5ea-0af66b30afa169aa"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 7,
-      "name": "once: a unit judged twice is refused",
-      "fingerprint": "94f1-d88e3cf592a590f1"
     }
   ],
   "proofs": [
