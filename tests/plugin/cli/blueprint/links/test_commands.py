@@ -729,6 +729,17 @@ def test_a_shallow_clone_is_refused_when_lines_must_be_looked_for_in_the_files_t
     assert (code, reply["error"]) == (1, "environment")
 
 
+def test_a_shallow_clone_is_refused_when_one_or_two_lines_are_not_in_their_file(linked, tmp_path, cli, monkeypatch):
+    # They are looked for nowhere else, but the reply names their baseline and where they stood there.
+    edit(linked, "src/login.py", "return check(user)", "return None")
+    commit(linked, "edit")
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{linked}", str(clone)], check=True)
+    monkeypatch.chdir(clone)
+    code, reply = cli("links", "check")
+    assert (code, reply["error"]) == (1, "environment")
+
+
 def test_a_repository_with_no_commit_checks_against_the_working_tree(repo, cli):
     git(repo, "init", "-q")
     cli("tree", "init", stdin=AUTH)
