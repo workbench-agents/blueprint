@@ -3,30 +3,42 @@
   "wording": "af8d32cd3503a15a",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/history.py",
+      "lines": 6,
+      "name": "Code moved to another file reads as stale on the squash commit, until linked again",
+      "fingerprint": "7516-a053bc06f71095ac"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "lines": 18,
+      "name": "Code moved to another file reads as stale on the squash commit, until linked again",
+      "fingerprint": "31d0-1ef7522bd263e949"
+    },
+    {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 6,
-      "name": "Reads as stale on the squash commit",
+      "name": "Code moved to another file reads as stale on the squash commit, until linked again; A renamed file reads as stale there too",
       "fingerprint": "3eba-f7ce5808b9d87252"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "lines": 38,
-      "name": "baseline: asked of git only then",
-      "fingerprint": "b6fb-0a2e8d57802e4f03"
+      "lines": 8,
+      "name": "Code moved to another file reads as stale on the squash commit, until linked again; A renamed file reads as stale there too",
+      "fingerprint": "e05e-c65a731329d465d4"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 16,
-      "name": "Code moved to another file is lost after a squash merge; Until it is linked again",
-      "fingerprint": "843b-eccbd46ed267ea67"
+      "lines": 13,
+      "name": "A renamed file reads as stale there too",
+      "fingerprint": "5437-b29f6d6e484f68bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 13,
-      "name": "test_a_file_renamed_on_a_branch_after_linking_is_lost_after_a_squash_merge",
-      "fingerprint": "5437-b29f6d6e484f68bf"
+      "lines": 16,
+      "name": "Code moved to another file reads as stale on the squash commit, until linked again",
+      "fingerprint": "843b-eccbd46ed267ea67"
     }
   ],
   "references": {

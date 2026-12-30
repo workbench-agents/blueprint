@@ -5,39 +5,69 @@
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 7,
-      "name": "looked for by its fingerprint in its file",
+      "name": "Looked for by its fingerprint in its file, and intact when its lines are there",
       "fingerprint": "8ed5-c5ecfbdf243547ae"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 4,
-      "name": "of several that say the same, the first is taken",
+      "name": "Of several that say the same, the first is taken",
       "fingerprint": "ad01-1d294b3d6779f062"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
       "lines": 15,
-      "name": "When the file is gone from its path, git is asked for its new name since the baseline",
+      "name": "When the file is gone, git is asked for its new name since the baseline",
       "fingerprint": "ed2f-6a3333134b2d0a29"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "lines": 8,
-      "name": "When the file is gone from its path, git is asked for its new name since the baseline",
-      "fingerprint": "e05e-c65a731329d465d4"
+      "lines": 11,
+      "name": "Looked for by its fingerprint in its file, and intact when its lines are there; When the file is gone, git is asked for its new name since the baseline; Then D040 says where else",
+      "fingerprint": "8f8f-a08e72d6e9a6a856"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "lines": 11,
-      "name": "intact when its lines are in its file; when the file is gone from its path, git is asked for its new name; then D040 says where else",
-      "fingerprint": "8f8f-a08e72d6e9a6a856"
+      "lines": 8,
+      "name": "When the file is gone, git is asked for its new name since the baseline",
+      "fingerprint": "e05e-c65a731329d465d4"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "Looked for by its fingerprint in its file, and intact when its lines are there",
+      "fingerprint": "2b47-376fc14b4de130df"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 6,
-      "name": "The file git names is looked in first",
+      "name": "Looked for by its fingerprint in its file, and intact when its lines are there",
+      "fingerprint": "23bf-c64b4aabb9a357de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 12,
+      "name": "Looked for by its fingerprint in its file, and intact when its lines are there",
+      "fingerprint": "8c2a-af79817388a70579"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 12,
+      "name": "Looked for by its fingerprint in its file, and intact when its lines are there",
+      "fingerprint": "af34-c0d899cfa204b32c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 7,
+      "name": "Of several that say the same, the first is taken",
+      "fingerprint": "840e-03ac012d62510c94"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "Then D040 says where else",
       "fingerprint": "5134-0d6d3c40d5488848"
     },
     {
@@ -55,55 +85,25 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 4,
-      "name": "When the file is gone from its path, git is asked for its new name since the baseline",
+      "name": "When the file is gone, git is asked for its new name since the baseline",
       "fingerprint": "91ec-46cf197348d7094e"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 7,
-      "name": "When the file is gone from its path, git is asked for its new name since the baseline",
+      "name": "When the file is gone, git is asked for its new name since the baseline",
       "fingerprint": "67f8-c830903549ba07bb"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 9,
-      "name": "When the file is gone from its path, git is asked for its new name since the baseline",
+      "name": "When the file is gone, git is asked for its new name since the baseline",
       "fingerprint": "dde6-b87b1d561234fe2c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 6,
-      "name": "intact when its lines are in its file; looked for by its fingerprint in its file",
-      "fingerprint": "23bf-c64b4aabb9a357de"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 12,
-      "name": "intact when its lines are in its file; looked for by its fingerprint in its file",
-      "fingerprint": "af34-c0d899cfa204b32c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 12,
-      "name": "looked for by its fingerprint in its file",
-      "fingerprint": "8c2a-af79817388a70579"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 5,
-      "name": "looked for by its fingerprint, whole",
-      "fingerprint": "2b47-376fc14b4de130df"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 7,
-      "name": "of several that say the same, the first is taken",
-      "fingerprint": "840e-03ac012d62510c94"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "looked for by its fingerprint in its file",
+      "name": "Looked for by its fingerprint in its file, and intact when its lines are there",
       "fingerprint": "9d2e-cbb19e022a8ba97a"
     },
     {

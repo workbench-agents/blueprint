@@ -4,14 +4,26 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/code.py",
+      "lines": 4,
+      "name": "It is a hash of the lines the place covers",
+      "fingerprint": "7928-adc72ded4af132e0"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/code.py",
       "lines": 7,
-      "name": "taken",
+      "name": "It is a hash of the lines the place covers",
       "fingerprint": "1ef1-54b1bb013f2343b1"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 7,
+      "name": "It is taken when the unit is implemented",
+      "fingerprint": "e2a9-e5f10902c88015e8"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 9,
-      "name": "Place",
+      "name": "Each anchor and proof carries a fingerprint",
       "fingerprint": "5f1d-fc3a3b0e81ed818c"
     }
   ],
@@ -19,20 +31,14 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
-      "name": "A hash of the lines a place covers",
+      "name": "Each anchor and proof carries a fingerprint; It is a hash of the lines the place covers; It is taken when the unit is implemented",
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 6,
-      "name": "test_a_changed_line_gives_another_fingerprint",
+      "name": "It is a hash of the lines the place covers; It is taken when the unit is implemented",
       "fingerprint": "8253-b8ebc5dda1afd3bd"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 20,
-      "name": "Taken when the unit is linked",
-      "fingerprint": "815d-7a8caec7f96d20a4"
     }
   ],
   "references": {}
