@@ -5,13 +5,13 @@
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 2,
-      "name": "the wording",
+      "name": "LinksFile.wording: the wording",
       "fingerprint": "6675-4516ca86c50dcdb3"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 20,
-      "name": "what each state needs",
+      "name": "of_a_linked_unit, fits_its_state: what each state needs",
       "fingerprint": "b8b0-2636267ed05de352"
     }
   ],
@@ -19,13 +19,13 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "lines": 15,
-      "name": "test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites",
+      "name": "test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites: the wording; test_a_links_file_fits_its_state_and_keeps_fingerprints_of_the_units_it_cites: what each state needs",
       "fingerprint": "af34-60e678446556caf9"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_model.py",
       "lines": 3,
-      "name": "test_an_implemented_unit_may_lack_a_proof_and_a_verified_one_has_one",
+      "name": "test_an_implemented_unit_may_lack_a_proof_and_a_verified_one_has_one: what each state needs",
       "fingerprint": "0304-561a9b63e42ccd6d"
     }
   ],

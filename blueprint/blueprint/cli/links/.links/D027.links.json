@@ -5,7 +5,7 @@
     {
       "file": "plugin/cli/blueprint/unit/schema.py",
       "lines": 7,
-      "name": "schema",
+      "name": "schema: unit schema returns the schema of what unit link takes, as link_schema; schema: beside the schema of a unit",
       "fingerprint": "5099-bf183441da12d265"
     }
   ],
@@ -13,13 +13,13 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 12,
-      "name": "Beside the schema of a unit",
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: beside the schema of a unit",
       "fingerprint": "d7ea-20fc979487279bed"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_schema.py",
       "lines": 3,
-      "name": "test_the_schema_of_a_link_is_published",
+      "name": "test_the_schema_of_a_link_is_published: unit schema returns the schema of what unit link takes, as link_schema",
       "fingerprint": "25c5-38181f0a12cf7d80"
     }
   ],
