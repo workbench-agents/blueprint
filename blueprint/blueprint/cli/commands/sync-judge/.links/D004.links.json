@@ -132,12 +132,6 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 12,
-      "name": "test_a_place_whose_every_line_is_still_linked_is_not_lost: the places a link sent for a linked unit gains and loses",
-      "fingerprint": "af34-39d224463a84fbab"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
       "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: each unit's impact, null if never linked; test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: whether its links were written",
       "fingerprint": "d81e-8412752cbc89d918"
@@ -231,27 +225,27 @@
       "lines": 13,
       "name": "test_the_units_that_wait_are_named_with_the_most_serious_first: to_decide names the units that wait, the most serious first",
       "fingerprint": "b7e7-63a0d4eaf5aff6b8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 4,
+      "name": "the places a link sent for a linked unit gains and loses",
+      "fingerprint": "3e67-0d724d6fba5e11e5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 12,
+      "name": "the places a link sent for a linked unit gains and loses",
+      "fingerprint": "af34-14376be8d23f942f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 7,
+      "name": "the places a link sent for a linked unit gains and loses; the claims that hold with no proof or no anchor; the claims that are unmet, and the proposal",
+      "fingerprint": "0707-e378d3463d3b5dae"
     }
   ],
   "references": {
     "sync:D010": "c52ac6409d415307"
-  },
-  "unproven": [
-    {
-      "claim": "not_proven names no claim that has a proof",
-      "note": "commands.py:162 without `if not claim.proofs` names every claim that holds, and P2 passes: both its claims lack a proof. No other test reads not_proven. A third claim with a proof in P2 would catch it."
-    },
-    {
-      "claim": "not_proven and not_anchored name only claims that hold",
-      "note": "commands.py:154 without `if claim.mark is Mark.HOLDS` names each differing or not built claim as not proven and not anchored. P2, the only test that reads the two lists, sends only claims that hold."
-    },
-    {
-      "claim": "a claim that no code could carry is not among the unmet",
-      "note": "commands.py:170 as `claim.mark is not Mark.HOLDS` gives a not_code claim as unmet, also for a unit in step, and every test passes: P3 sends one and does not read `unmet`."
-    },
-    {
-      "claim": "it answers for a linked unit that is not in step too",
-      "note": "commands.py:165 without `new is not None` crashes in changed_places for a linked unit judged differs or not_built, so the whole call answers `internal`. Every such unit in the tests that read the reply (P3, P4, P16 to P18) was never linked; links/test_batch.py:21 sends auth:D001 as differs and does not read the reply."
-    }
-  ]
+  }
 }

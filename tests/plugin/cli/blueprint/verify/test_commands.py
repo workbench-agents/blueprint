@@ -729,6 +729,13 @@ def test_the_faults_of_the_units_after_one_that_is_refused_are_told_too(linked, 
     assert "A9" not in reply["message"]
 
 
+def test_every_wrong_id_of_every_unit_is_told_at_once(linked, cli):
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
+    first, second = PROVEN | {"anchors": ["A7", "A8"]}, PROVEN | {"anchors": ["A9"]}
+    reply = refused(cli, judged(cli, first), judged(cli, second, unit="D002"))
+    assert all(told in reply["message"] for told in ("D001 has no A7", "D001 has no A8", "D002 has no A9"))
+
+
 def test_a_judgement_sent_again_still_holds_once_it_was_recorded(linked, cli):
     sent = judged(cli)
     for _ in range(2):
