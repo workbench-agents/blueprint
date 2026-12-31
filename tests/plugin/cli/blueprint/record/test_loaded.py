@@ -54,6 +54,17 @@ def test_a_command_reads_each_file_of_a_record_once(repo, cli, reads, argv):
     assert max(reads.values()) == 1, reads
 
 
+@pytest.mark.parametrize("argv", [["badge", "show"], ["coverage", "show"], ["coverage", "gaps"]])
+def test_measuring_the_code_reads_no_file_of_a_record_again(repo, cli, reads, argv):
+    linked_repo(repo, cli)
+    (repo / ".workbench.toml").write_text('[blueprint]\nversion = "0.1.0"\n\n[blueprint.coverage]\ncode = ["src"]\n')
+    reads.clear()
+    code, reply = cli(*argv)
+    assert code == 0, reply
+    assert "auth/D001.json" in reads
+    assert max(reads.values()) == 1, reads
+
+
 @pytest.mark.parametrize(
     ("argv", "sent"),
     [

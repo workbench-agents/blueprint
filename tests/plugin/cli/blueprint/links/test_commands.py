@@ -882,6 +882,23 @@ def test_a_stale_unit_names_its_files_with_a_change_not_committed_yet(linked, cl
     assert stale(cli)["auth:D001"]["uncommitted"] == ["src/login.py", "tests/test_login.py"]
 
 
+def test_a_stale_unit_names_each_of_its_files_and_the_one_its_code_went_to(long, cli):
+    for file in ("src/other.py", "tests/test_other.py"):
+        (long / file).write_text("x = 1\n")
+    commit(long, "more code")
+    more = {
+        "anchors": [*LONG_LINK["anchors"], {"file": "src/other.py", "start": 1, "end": 1}],
+        "proofs": [*LONG_LINK["proofs"], {"file": "tests/test_other.py", "start": 1, "end": 1}],
+    }
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=more)[0] == 0
+    commit(long, "link more")
+    split(long, committed=False)
+    for file in ("src/other.py", "tests/test_other.py"):
+        (long / file).write_text("x = 2\n")
+    named = ["src/enter.py", "src/login.py", "src/other.py", "tests/test_other.py"]
+    assert stale(cli)["auth:D001"]["uncommitted"] == named
+
+
 def test_a_stale_unit_names_its_own_file_and_a_staged_one_under_its_new_name(linked, cli):
     revised(linked, "D001")
     git(linked, "mv", "src/login.py", "src/auth.py")

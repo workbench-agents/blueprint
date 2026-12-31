@@ -58,6 +58,15 @@ def test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbe
     assert valid["valid"], valid
 
 
+def test_the_links_file_of_every_unit_removed_goes_with_it(three, repo, cli):
+    for number in ("D001", "D002"):
+        write_links(repo, number, json.dumps(LINKED_LINKS))
+    commit_all(repo)
+    code, reply = cli("unit", "remove", "auth", "--unit", "D001", "--unit", "R001", "--unit", "D002")
+    assert code == 0, reply
+    assert not list(three.glob(".links/*.json"))
+
+
 def test_the_units_removed_are_named_in_the_order_given(three, repo, cli):
     commit_all(repo)
     _, reply = cli("unit", "remove", "auth", "--unit", "R001", "--unit", "D002")

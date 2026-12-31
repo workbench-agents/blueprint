@@ -78,6 +78,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 7,
+      "name": "test_a_unit_holds_its_declared_section_whichever_of_them_it_is: it refuses the removal of a declared section a unit sits in",
+      "fingerprint": "995c-dafdf5a304d9a502"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 21,
       "name": "test_a_unit_whose_place_is_not_in_the_outline_does_not_block_it: it holds the units only to what it changes",
       "fingerprint": "af34-b911de3209381207"
@@ -119,11 +125,5 @@
       "fingerprint": "1433-87d05365d47ac21c"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "It refuses the same for a section declared after another",
-      "note": "commands.py:54: with only the first of old.declared_sections in `before`, a unit in the second is let go. P2 declares two but has units only in the first, retries; P3 declares one. No other test removes a declared section that holds a unit: searched declared_sections and `is left out` in tests. A unit in timeouts too in P2 would catch it."
-    }
-  ]
+  "references": {}
 }

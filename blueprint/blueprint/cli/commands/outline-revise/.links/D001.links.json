@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "982434ecf9a2d2db",
   "anchors": [
     {
@@ -63,6 +63,12 @@
       "lines": 10,
       "name": "test_the_schema_holds_the_sections_and_the_marks_with_their_limits: outline schema returns the schema of the outline",
       "fingerprint": "162e-e1f121ef100c67c3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_model.py",
+      "lines": 2,
+      "name": "test_the_schema_reply_says_that_both_lists_are_sent: the schema reply says in detail that both lists are sent",
+      "fingerprint": "18fd-fb480dc17d3e5d10"
     }
   ],
   "references": {}

@@ -120,6 +120,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
+      "lines": 9,
+      "name": "test_measuring_the_code_reads_no_file_of_a_record_again: What a record holds comes from one reading of each of its files",
+      "fingerprint": "4873-e2bb311a43456277"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
       "lines": 6,
       "name": "test_the_outline_is_read_once: What a record holds comes from one reading of each of its files",
       "fingerprint": "cd83-01a1b1a76816caed"
@@ -129,6 +135,12 @@
       "lines": 7,
       "name": "test_a_repeated_link_writes_nothing: Another reading takes only the text of a file",
       "fingerprint": "35c8-67a9a3f643c5e6ea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 14,
+      "name": "test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal: Another reading takes only the text of a file",
+      "fingerprint": "af34-166490aa24a43d00"
     }
   ],
   "references": {}

@@ -360,6 +360,11 @@ def test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for(linke
     assert cli("record", "show", "auth", "--unit", "R001", "--links")[1]["links"] == {}
 
 
+def test_show_with_links_tells_a_verified_unit_from_an_implemented_one(linked, cli):
+    write_links(linked, "D001", json.dumps(LINKED | {"state": "verified"}))
+    assert cli("record", "show", "auth", "--links")[1]["links"]["D001"] == SHOWN | {"state": "verified"}
+
+
 def test_the_places_show_with_links_returns_are_taken_by_unit_link_as_they_are(linked, cli):
     commit_all(linked)
     shown = cli("record", "show", "auth", "--unit", "D001", "--links")[1]["links"]["D001"]

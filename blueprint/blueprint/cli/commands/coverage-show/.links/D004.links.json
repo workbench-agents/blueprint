@@ -84,16 +84,16 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 4,
+      "name": "test_each_proof_of_a_unit_covers_its_lines_of_the_tests: The reply holds code, whose lines anchors cover, and tests, whose lines proofs cover",
+      "fingerprint": "e4c9-9393001ba6063be4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 3,
       "name": "test_tests_that_are_all_left_out_still_have_their_share: Each has its share, rounded down, and its lines, covered and in all",
       "fingerprint": "fd93-f460137a6f350b61"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Every proof covers its lines of tests, when a unit has several or several units have one",
-      "note": "measure.py:102 has a loop of its own, apart from that of the anchors at 101. Taking links.proofs[:1], or the proofs of the first unit alone, leaves every test green: no test of coverage or badge shows a second proof that covers a line of a test. P5 and P3 have this case for anchors only."
-    }
-  ]
+  "references": {}
 }

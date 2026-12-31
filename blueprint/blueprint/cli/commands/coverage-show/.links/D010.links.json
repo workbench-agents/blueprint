@@ -60,6 +60,18 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 7,
+      "name": "test_a_file_whose_name_reads_as_a_pattern_keeps_to_its_own_changed_lines: With --since, only lines added or edited since are returned, the working tree included",
+      "fingerprint": "4cec-894d6963895ae8b5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 7,
+      "name": "test_a_rename_is_seen_and_the_file_after_it_too_when_git_is_set_to_look_for_none: With --since, only lines added or edited since are returned, the working tree included; test_a_rename_is_seen_and_the_file_after_it_too_when_git_is_set_to_look_for_none: Unchanged lines of a renamed file are not among them",
+      "fingerprint": "88fd-e03ac8cd4117f0c4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 6,
       "name": "test_every_line_added_to_a_renamed_file_is_a_change_and_none_beside_one_removed: With --since, only lines added or edited since are returned, the working tree included",
       "fingerprint": "a55a-3f81486a1db9a84b"

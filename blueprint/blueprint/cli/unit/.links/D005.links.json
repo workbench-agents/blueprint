@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "0d3ea3b143cfa4b0",
   "anchors": [
     {
@@ -41,7 +41,7 @@
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 3,
-      "name": "Title, Statement, Why: a unit's title, statement and why may be up to 10% over their limit; the schema's limits: the agent is only ever told the stated limit",
+      "name": "the schema's limits: the agent is only ever told the stated limit; Title, Statement, Why: a unit's title, statement and why may be up to 10% over their limit",
       "fingerprint": "7c6e-f7a1cbfd371dc89b"
     }
   ],
@@ -57,6 +57,12 @@
       "lines": 27,
       "name": "test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: a description or a reason in an outline may be up to 10% over its limit",
       "fingerprint": "af34-ed8952983e366fd7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_model.py",
+      "lines": 3,
+      "name": "test_the_reason_of_a_mark_a_little_over_its_limit_is_accepted_too: a description or a reason in an outline may be up to 10% over its limit",
+      "fingerprint": "ba78-13d53e91e486e9af"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
@@ -103,7 +109,7 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 10,
-      "name": "test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else: a unit's title, statement and why may be up to 10% over their limit; test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else: the agent is only ever told the stated limit",
+      "name": "test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else: the agent is only ever told the stated limit; test_a_text_further_over_states_the_limit_and_the_count_and_nothing_else: a unit's title, statement and why may be up to 10% over their limit",
       "fingerprint": "4f14-c2a1ce0d62b6dc4e"
     },
     {
