@@ -67,6 +67,11 @@ def test_a_unit_in_a_section_covers_its_topic_but_not_the_other_sections(repo, c
     assert missing(shown(cli)) == ["purpose", "scope", "interface / handoff", "interface / failure", "flow"]
 
 
+def test_a_unit_on_a_topic_alone_leaves_its_required_sections_missing(auth, cli):
+    made(cli, "D", "one", topic="interface")
+    assert missing(shown(cli)) == ["purpose", "scope", "interface / failure", "data"]
+
+
 def test_a_section_two_types_require_is_one_place(repo, cli):
     cli("tree", "init", stdin=AUTH | {"types": ["code", "skill"]})
     reply = shown(cli)
