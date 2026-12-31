@@ -64,6 +64,12 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 10,
+      "name": "counter_issues: Record validate reports the fault as part of its answer",
+      "fingerprint": "9287-cd0a8b98e5f0b693"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 14,
       "name": "record_issues: Record validate reports the fault as part of its answer",
       "fingerprint": "7f31-283256bda1cabec9"

@@ -60,6 +60,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 19,
+      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: A file that does not fit gets each field at fault, and that it is repaired by hand",
+      "fingerprint": "af34-5a04e3f1bc0c80e1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
       "lines": 5,
       "name": "test_a_record_file_no_blueprint_writes_is_said_to_be_changed_outside_it: Only a file that is not JSON, or a counter not above the numbers in use, is said to be changed outside Blueprint",
       "fingerprint": "86e9-62035be0c7c19dea"

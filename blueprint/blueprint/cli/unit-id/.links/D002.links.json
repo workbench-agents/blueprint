@@ -41,12 +41,6 @@
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "lines": 19,
-      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: Each kind has its next free number in a file of its own",
-      "fingerprint": "af34-5a04e3f1bc0c80e1"
-    },
-    {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 6,
       "name": "test_a_unit_writes_the_counter_of_its_kind_alone: Each kind has its next free number in a file of its own; test_a_unit_writes_the_counter_of_its_kind_alone: A kind that never had a unit has no file, and its next number is 1",
