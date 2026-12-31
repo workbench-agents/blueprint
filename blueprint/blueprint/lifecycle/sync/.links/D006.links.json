@@ -1,6 +1,6 @@
 {
   "state": "verified",
-  "wording": "e76b677ff12af6e7",
+  "wording": "359e0771f03d0510",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
@@ -16,15 +16,15 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 3,
+      "lines": 6,
       "name": "action_of: it asks the user first otherwise",
-      "fingerprint": "504a-fff0f90c6e0269c4"
+      "fingerprint": "504a-5d824fbc56c8df88"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 2,
-      "name": "action_of: linked before: one in step with a link is linked again alone when highly sure, and not stale or of low impact",
-      "fingerprint": "504a-fb1f0d7a2c334085"
+      "lines": 4,
+      "name": "action_of: linked before: one in step with a link is linked again alone when highly sure, and not stale or of low impact; but for a small change of the session's own",
+      "fingerprint": "504a-2bd3b643919bf117"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -60,6 +60,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 15,
+      "name": "test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: but for a small change of the session's own",
+      "fingerprint": "9bd6-1a3c0e67998a03e4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 11,
       "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: it asks the user first otherwise",
       "fingerprint": "b8be-3c20d94bbc514230"
@@ -87,7 +93,15 @@
       "lines": 5,
       "name": "test_an_approval_links_the_unit_it_names_and_no_other_that_waits: it asks the user first otherwise",
       "fingerprint": "f5d0-192db84dbd19c36d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 8,
+      "name": "test_an_own_change_that_leaves_out_a_test_it_had_waits_for_the_user: but for a small change of the session's own",
+      "fingerprint": "394c-a4a7bc248707f25a"
     }
   ],
-  "references": {}
+  "references": {
+    "sync:D028": "b192146c6ee156ee"
+  }
 }

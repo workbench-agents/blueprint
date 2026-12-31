@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "sync keeps the table in the pull request's description",
-      "fingerprint": "b4d2-b4d281cf54449c25"
+      "fingerprint": "b37a-b37a945df6556d45"
     },
     {
       "file": "plugin/cli/blueprint/shared/markdown.py",

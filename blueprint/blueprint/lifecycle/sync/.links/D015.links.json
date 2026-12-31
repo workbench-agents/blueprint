@@ -22,9 +22,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 6,
+      "lines": 10,
       "name": "action_of: a claim with no proof does not hold back the link",
-      "fingerprint": "abfd-e0c65050b6cd75c3"
+      "fingerprint": "abfd-ac9309e9aa10505c"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

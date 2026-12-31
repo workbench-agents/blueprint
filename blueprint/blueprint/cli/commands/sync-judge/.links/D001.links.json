@@ -36,7 +36,7 @@
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
       "name": "links what may be linked, and no other unit",
-      "fingerprint": "137e-137ee3e28e5eeb86"
+      "fingerprint": "3add-3adddda2f7e50cf9"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -54,7 +54,7 @@
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
       "name": "says what happens next",
-      "fingerprint": "5bdb-5bdbb2bcd44d4d93"
+      "fingerprint": "326b-326b252edfe5e121"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -64,9 +64,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 14,
+      "lines": 19,
       "name": "says what happens next",
-      "fingerprint": "1865-e3b23e4dacfb9d0d"
+      "fingerprint": "e500-d769a8758d537309"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

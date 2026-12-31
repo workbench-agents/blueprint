@@ -1,0 +1,144 @@
+{
+  "state": "verified",
+  "wording": "b192146c6ee156ee",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "a small decision the session changed",
+      "fingerprint": "5491-5491a03873309242"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 20,
+      "name": "check_own_changes: the CLI refuses the flag for a stale unit not reworded; check_own_changes: the CLI refuses the flag when anything but an edited test makes the impact high; check_own_changes: the CLI refuses the flag for a unit never linked",
+      "fingerprint": "4b5d-b8b15ec8931fe4f1"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 2,
+      "name": "it waits when it has fewer tests than before",
+      "fingerprint": "bfe2-c1a0b23291062d42"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 11,
+      "name": "linked again without asking when highly sure, though an edited test makes the impact high",
+      "fingerprint": "9808-1dfea2bc67f88c3e"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "named with --own-change",
+      "fingerprint": "9d16-9d16469230f9898d"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 4,
+      "name": "reworded: the CLI refuses the flag for a stale unit not reworded",
+      "fingerprint": "a0e4-7ef24a419e640b8e"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "the CLI refuses the flag when anything but an edited test makes the impact high",
+      "fingerprint": "d5bf-d5bf17d1d8b53b68"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "what the flag links is marked let_through in the reply and the table",
+      "fingerprint": "82f1-82f1d9e511429d4d"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "what the flag links is marked let_through in the reply and the table",
+      "fingerprint": "8d27-8d27e3bfbad611bf"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 4,
+      "name": "test_a_change_of_the_sessions_own_of_low_impact_is_told_apart_too: what the flag links is marked let_through in the reply and the table",
+      "fingerprint": "49f2-2f79ffcf2f68a969"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_a_change_of_the_sessions_own_waits_for_the_user_when_the_agent_is_not_sure: linked again without asking when highly sure, though an edited test makes the impact high",
+      "fingerprint": "5937-9f0c1974903bfd3f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 15,
+      "name": "test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: linked again without asking when highly sure, though an edited test makes the impact high; test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: what the flag links is marked let_through in the reply and the table; test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: named with --own-change",
+      "fingerprint": "9bd6-1a3c0e67998a03e4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_an_own_change_is_refused_for_a_constraint: the CLI refuses the flag when anything but an edited test makes the impact high",
+      "fingerprint": "d005-317ef1324fe0757e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_an_own_change_is_refused_for_a_unit_never_linked: the CLI refuses the flag for a unit never linked",
+      "fingerprint": "7fae-781bd73e2dfbad7c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 4,
+      "name": "test_an_own_change_is_refused_for_a_unit_others_belong_to: the CLI refuses the flag when anything but an edited test makes the impact high",
+      "fingerprint": "636f-e874427f6e83697f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 4,
+      "name": "test_an_own_change_is_refused_for_a_unit_others_cite: the CLI refuses the flag when anything but an edited test makes the impact high",
+      "fingerprint": "b6cc-b8afb6baa1a3a3e5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_an_own_change_is_refused_for_a_unit_that_only_cites_another: the CLI refuses the flag for a stale unit not reworded",
+      "fingerprint": "6238-86b3c98635c4a693"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 4,
+      "name": "test_an_own_change_is_refused_for_a_unit_that_was_not_reworded: the CLI refuses the flag for a stale unit not reworded",
+      "fingerprint": "5aea-332316506a76e2cd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 9,
+      "name": "test_an_own_change_is_refused_for_a_unit_whose_code_or_test_file_is_gone: the CLI refuses the flag when anything but an edited test makes the impact high",
+      "fingerprint": "4919-b3211dc43b2de6b7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 11,
+      "name": "test_an_own_change_named_after_one_the_user_approved_is_checked_too: the CLI refuses the flag when anything but an edited test makes the impact high",
+      "fingerprint": "34ed-4c51698e0233ec3d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 8,
+      "name": "test_an_own_change_that_leaves_out_a_test_it_had_waits_for_the_user: it waits when it has fewer tests than before",
+      "fingerprint": "394c-a4a7bc248707f25a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 12,
+      "name": "test_an_own_change_with_one_test_fewer_waits_for_the_user_and_with_as_many_does_not: it waits when it has fewer tests than before",
+      "fingerprint": "722e-98e4196994cc7bb3"
+    }
+  ],
+  "references": {
+    "plugin:D019": "b0896425bfe992a9",
+    "sync:C001": "52b159026cd174e8"
+  }
+}
