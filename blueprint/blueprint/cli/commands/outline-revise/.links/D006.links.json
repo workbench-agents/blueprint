@@ -30,6 +30,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 5,
+      "name": "test_revise_replaces_the_outline_and_what_is_left_out_is_gone: the reply gives outline, both lists as written, and folder",
+      "fingerprint": "9f15-940305d28bd8c4bb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 7,
       "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder: the reply gives outline, both lists as written, and folder",
       "fingerprint": "ddf8-3a19b3690b71b091"

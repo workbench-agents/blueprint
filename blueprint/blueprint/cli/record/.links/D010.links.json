@@ -3,10 +3,28 @@
   "wording": "c27b3514e02e023b",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 3,
+      "name": "show: it holds the units of one noun, and is read as one",
+      "fingerprint": "fa44-eced1875548428ac"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 10,
+      "name": "wanted_units: it holds the units of one noun, and is read as one",
+      "fingerprint": "efbb-7e6c9fc2b5383ef9"
+    },
+    {
       "file": "plugin/cli/blueprint/record/loaded.py",
       "lines": 3,
-      "name": "Loaded.units: it holds the units of one noun, and is read as one",
-      "fingerprint": "f3d0-812ae9300ebbe236"
+      "name": "Loaded.numbers: it holds the units of one noun, and is read as one",
+      "fingerprint": "e05e-e8f6d0d679871997"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 6,
+      "name": "Loaded.units_of: it holds the units of one noun, and is read as one",
+      "fingerprint": "c672-a69b3c35b922ac91"
     },
     {
       "file": "plugin/cli/blueprint/record/removal.py",
@@ -25,6 +43,12 @@
       "lines": 19,
       "name": "Lookup: its short name is how it is reached",
       "fingerprint": "b6fb-4940c2d036266281"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 3,
+      "name": "unit_numbers: it holds the units of one noun, and is read as one",
+      "fingerprint": "6c41-9597c2ab605fa9e1"
     }
   ],
   "proofs": [
@@ -33,6 +57,12 @@
       "lines": 14,
       "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: it is removed as one",
       "fingerprint": "38c5-694558318a0f414d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_of_several_units_with_citations_names_every_unit_that_cites_each: its short name is how it is reached",
+      "fingerprint": "e1e1-df73388a9ccab03c"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",

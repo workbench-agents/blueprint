@@ -9,6 +9,12 @@
       "fingerprint": "f3d0-47671e2201e019ae"
     },
     {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 11,
+      "name": "revise: only the unit's own file is written",
+      "fingerprint": "5290-425baee7cdcd2e68"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/store.py",
       "lines": 2,
       "name": "write_unit: only the unit's own file is written; a new title or statement makes linked units stale",
@@ -25,20 +31,26 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 4,
-      "name": "test_a_new_why_or_another_place_in_the_outline_leaves_the_unit_intact: only the unit's own file is written; a new title or statement makes linked units stale",
+      "name": "test_a_new_why_or_another_place_in_the_outline_leaves_the_unit_intact: only the unit's own file is written; test_a_new_why_or_another_place_in_the_outline_leaves_the_unit_intact: a new title or statement makes linked units stale",
       "fingerprint": "cf0c-a0ab18a900abe992"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 10,
-      "name": "test_a_reworded_cited_unit_makes_the_unit_stale: only the unit's own file is written; a new title or statement makes linked units stale",
+      "name": "test_a_reworded_cited_unit_makes_the_unit_stale: only the unit's own file is written; test_a_reworded_cited_unit_makes_the_unit_stale: a new title or statement makes linked units stale",
       "fingerprint": "6fe0-046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 8,
-      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: only the unit's own file is written; a new title or statement makes linked units stale",
+      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: only the unit's own file is written; test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: a new title or statement makes linked units stale",
       "fingerprint": "0c1e-4d8113df1eb8d209"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 8,
+      "name": "test_revise_changes_no_file_but_the_units_own: only the unit's own file is written",
+      "fingerprint": "a208-92e6e6ef4cf686df"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
@@ -50,11 +62,5 @@
   "references": {
     "links:D004": "45c2f002399dfef8",
     "unit:D006": "3f7531334b15ae7c"
-  },
-  "unproven": [
-    {
-      "claim": "No other file is written: another unit's, the outline",
-      "note": "P4 reads D002.json and the counters only; no test, linked or not, compares the record's other files after a revise that succeeds. A write_unit that also hits D001.json, or a write of the outline read at revise.py:33, stays green. test_writing.py compares all files, but only for a refused revise. A test: snapshot blueprint/ before and after, and expect only the unit's file to differ."
-    }
-  ]
+  }
 }
