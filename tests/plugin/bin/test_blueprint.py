@@ -175,6 +175,16 @@ def test_nothing_is_written_into_a_writable_plugin(tmp_path):
     assert sorted(plugin.rglob("*")) == files
 
 
+def test_a_run_writes_only_the_environment_and_the_compiled_files_and_only_in_the_cache(tmp_path):
+    plugin = copied_plugin(tmp_path)
+
+    result = launch(plugin, tmp_path)
+
+    assert json.loads(result.stdout)["status"] == "ok", result.stderr
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["cache", "plugin"]
+    assert sorted(p.name for p in (tmp_path / "cache" / "blueprint").iterdir()) == ["env", "pycache"]
+
+
 def test_a_relative_cache_home_is_ignored(tmp_path):
     plugin = copied_plugin(tmp_path)
     files = sorted(plugin.rglob("*"))
@@ -657,6 +667,34 @@ def test_a_pin_file_that_cannot_be_read_is_named_and_stays_quiet(tmp_path, sourc
     assert reply["error"] == "environment"
     assert ".workbench.toml cannot be read" in reply["message"]
     assert not result.stderr
+
+
+@pytest.mark.parametrize(
+    ("fails", "version", "env", "hint"),
+    [
+        ("uv", OWN, {"BLUEPRINT_PINNED": "9.9.9"}, "has to move to a newer release"),
+        ("cat", OWN, {}, "that file has to be readable"),
+        ("uvx", "9.9.9", {}, "the first run of a pinned release needs network access"),
+        ("cksum", OWN, {}, "tell the user to reinstall Blueprint"),
+        ("uv", OWN, {}, "the first run needs network access"),
+    ],
+    ids=["a release from before the package", "settings", "a pinned release", "the lock", "the bundled CLI"],
+)
+def test_when_something_the_launcher_needs_fails_the_hint_says_what_can_be_done(tmp_path, fails, version, env, hint):
+    commit = tmp_path / "cache" / "blueprint" / "blueprint--v9.9.9"
+    commit.parent.mkdir(parents=True)
+    commit.write_text("0123456789abcdef\n")
+    fake = tmp_path / "fake" / fails
+    fake.parent.mkdir()
+    fake.write_text("#!/bin/sh\nexit 1\n")
+    fake.chmod(0o755)
+
+    path = f"{fake.parent}:{os.environ['PATH']}"
+    result = pinned(tmp_path, tmp_path, f'[blueprint]\nversion = "{version}"\n', PATH=path, **env)
+
+    reply = json.loads(result.stdout)
+    assert (result.returncode, reply["error"]) == (1, "environment")
+    assert hint in reply["hint"]
 
 
 def test_a_tab_in_a_path_keeps_the_refusal_json(tmp_path, source):
