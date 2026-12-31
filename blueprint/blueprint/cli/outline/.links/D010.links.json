@@ -1,11 +1,11 @@
 {
   "state": "implemented",
-  "wording": "e9bcb224c8608531",
+  "wording": "6a76a91f6332f03c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
       "lines": 14,
-      "name": "Coverage.missing: a place with neither a unit nor a mark shows as a gap",
+      "name": "Coverage.missing: a required place with neither a unit nor a mark shows as a gap",
       "fingerprint": "244f-76190013cc9b77a7"
     },
     {
@@ -19,13 +19,13 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 8,
-      "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections: a place with neither a unit nor a mark shows as a gap",
+      "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections: a required place with neither a unit nor a mark shows as a gap",
       "fingerprint": "5cd6-11fca999261098a7"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 8,
-      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: a place with neither a unit nor a mark shows as a gap",
+      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: a required place with neither a unit nor a mark shows as a gap",
       "fingerprint": "e720-c7f9aa3bf65c87bf"
     },
     {

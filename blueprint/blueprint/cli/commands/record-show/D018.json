@@ -2,7 +2,7 @@
   "id": "D018",
   "title": "record show takes one record, and flags that narrow or widen the reply",
   "statement": "It takes the record's short name. `--unit`, repeated, narrows the reply to those units, in the order given, one given twice shown once. `--citations` and `--links` each add a field, alone or together, in either format. It reads nothing on standard input.",
-  "why": "Each flag answers one need, and none changes what another returns, so an agent can combine them without learning which go together. Delegated (U4).",
+  "why": "Each flag answers one need, and all of them combine, so an agent has no pairs to learn that do not go together. Delegated (U4).",
   "topic": "interface",
   "section": "input"
 }

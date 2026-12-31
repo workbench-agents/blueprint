@@ -1,7 +1,7 @@
 {
   "id": "D014",
   "title": "A refused write leaves every unit as it was",
-  "statement": "When `unit create` or `unit revise` refuses a unit, no file of the record has changed and no number is used up. The refusal says what is wrong with what was sent, so the call can be corrected and sent again as it is.",
+  "statement": "When `unit create` or `unit revise` refuses a unit, no file of the record has changed and no number is used up. The refusal says what is wrong with what was sent, so the call can be corrected and sent again.",
   "why": "An agent corrects and repeats without first looking at what the refused call left behind. A number lost to each slip would leave gaps nobody can explain. Delegated (U4).",
   "topic": "interface",
   "section": "failure"

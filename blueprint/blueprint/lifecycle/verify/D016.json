@@ -1,7 +1,7 @@
 {
   "id": "D016",
   "title": "A unit verify did not judge stays as it was, and waits",
-  "statement": "A verdict is recorded only by `verify judge`, for all the units of a call or for none. When verify is stopped, or its judgement is refused, those units stay as they were, and one that waited still waits. What it could not tell it says in its report.",
+  "statement": "A verdict is recorded only by `verify judge`. When verify is stopped, or its judgement is refused, no unit of the call changes, and one that waited still waits. When a write fails, the refusal names the units written before it. What verify could not tell it says in its report.",
   "why": "A unit counted as verified without a judgement is worse than one that waits: nobody looks at it again. Delegated (U4).",
   "topic": "interface",
   "section": "failure"

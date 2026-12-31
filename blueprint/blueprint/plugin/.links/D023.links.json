@@ -1,7 +1,13 @@
 {
   "state": "implemented",
-  "wording": "5e608794f2ed1d85",
+  "wording": "c6fa53fac8cb3eb1",
   "anchors": [
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 5,
+      "name": "a pinned release is in uv's cache",
+      "fingerprint": "a600-763fbac5c95c56c8"
+    },
     {
       "file": "plugin/bin/blueprint",
       "lines": 2,
@@ -11,7 +17,7 @@
     {
       "file": "plugin/bin/blueprint",
       "lines": 1,
-      "name": "the commit of a pinned release's tag is kept there",
+      "name": "the commit of a pinned tag is kept there",
       "fingerprint": "c744-c744ba0842f0f038"
     },
     {
@@ -37,7 +43,7 @@
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 12,
-      "name": "test_a_pinned_release_runs_again_offline_without_asking_the_network: the commit of a pinned release's tag is kept there",
+      "name": "test_a_pinned_release_runs_again_offline_without_asking_the_network: the commit of a pinned tag is kept there; test_a_pinned_release_runs_again_offline_without_asking_the_network: a pinned release is in uv's cache",
       "fingerprint": "44ba-1d4b0f00932baa09"
     },
     {

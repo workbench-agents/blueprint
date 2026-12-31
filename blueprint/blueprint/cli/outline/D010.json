@@ -1,7 +1,7 @@
 {
   "id": "D010",
   "title": "The outline shows what a record answers, and what it leaves open",
-  "statement": "The outline lists the topics and sections a record has to answer, with the units that sit in each. A place with neither a unit nor a mark shows as a gap.",
+  "statement": "The outline lists the topics and sections a record has to answer, with the units that sit in each. A required place with neither a unit nor a mark shows as a gap.",
   "why": "A design is finished when each question was answered or set aside for a reason. Without the outline an unanswered one looks like one nobody thought of. Delegated (U4).",
   "topic": "purpose"
 }

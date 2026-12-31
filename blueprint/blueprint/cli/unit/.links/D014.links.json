@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "9abe1cf9afb9b8bd",
+  "wording": "d02213bdb5c37f7c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/shared/stdin.py",

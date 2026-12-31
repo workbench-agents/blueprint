@@ -55,3 +55,5 @@ def test_each_misplaced_top_record_is_named_and_nothing_is_written(repo, cli):
     assert str(repo / "blueprint" / "auth") in reply["message"]
     assert str(repo / "blueprint" / "billing") in reply["message"]
     assert not (repo / "blueprint" / "blueprint").exists()
+    for name in ("auth", "billing"):
+        assert (repo / "blueprint" / name / "record.json").read_text() == "{}"

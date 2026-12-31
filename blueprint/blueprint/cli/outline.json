@@ -7,7 +7,7 @@
     },
     {
       "topic": "data",
-      "reason": "What the CLI stores is held once, by the noun it belongs to: the record, the unit, the outline, the links, and the reply for its crash report."
+      "reason": "What the CLI stores is held once, by the record of what it belongs to: the record, the unit, the outline, the links, the reply for a crash report, and `repo setup` and `badge setup` for the files they write."
     }
   ]
 }

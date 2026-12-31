@@ -1,0 +1,8 @@
+{
+  "id": "D005",
+  "title": "tree init replies as record create, and makes the folder of the records",
+  "statement": "The reply gives the record and its folder, as `record create` does ([[record-create:D004]]). The call makes `blueprint/` when it is not there, and writes the record's `record.json` in it and nothing else.",
+  "why": "A caller reads both replies alike. No repository has to prepare the folder first. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

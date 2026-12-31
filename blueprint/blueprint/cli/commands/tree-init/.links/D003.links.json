@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "01f8475e5994529c",
+  "wording": "03d576b1b90ca4bf",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/creation.py",
@@ -30,9 +30,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
-      "lines": 9,
+      "lines": 11,
       "name": "test_each_misplaced_top_record_is_named_and_nothing_is_written: the folder of each when several are at the top",
-      "fingerprint": "5b8c-bc16320f1cff18ba"
+      "fingerprint": "5b8c-6eb8c5d346f34cac"
     }
   ],
   "references": {}

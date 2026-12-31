@@ -1,7 +1,7 @@
 {
   "id": "D003",
   "title": "unit revise writes the unit's file and no other",
-  "statement": "The reply gives the unit as it is now ([[unit:D006]]) and the record's `folder`. Only the unit's own file is written: a linked unit that was reworded, and the units that cite it, go stale until they are judged again ([[links:D004]]).",
+  "statement": "The reply gives the unit as it is now ([[unit:D006]]) and the record's `folder`. Only the unit's own file is written. When its title or statement changes, it and the units that cite it, those that are linked, go stale until they are linked again ([[links:D004]]).",
   "why": "Whether the code still does what the new wording says takes judgement, which is sync's. A revise that brought the links along would say that someone had looked. Delegated (U4).",
   "topic": "interface",
   "section": "output"

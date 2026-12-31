@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "4796f45aba5351b5",
+  "wording": "b6b934a6bd8acaf6",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -9,9 +9,15 @@
       "fingerprint": "c6ff-c6ff34a2133ea3a1"
     },
     {
+      "file": "plugin/cli/blueprint/links/batch.py",
+      "lines": 14,
+      "name": "write: a write that fails names the units written before it",
+      "fingerprint": "be20-93959b7b781abd27"
+    },
+    {
       "file": "plugin/cli/blueprint/verify/commands.py",
       "lines": 12,
-      "name": "judge: for all the units of a call or for none",
+      "name": "judge: a refused judgement changes no unit of the call",
       "fingerprint": "ebee-b9ad4b1f2e8bcb08"
     },
     {
@@ -36,14 +42,20 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 15,
+      "name": "test_a_write_that_fails_names_the_units_recorded_before_it: a write that fails names the units written before it",
+      "fingerprint": "cb01-18fdb11a4eb1c5d7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 8,
-      "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: for all the units of a call or for none",
+      "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: a refused judgement changes no unit of the call",
       "fingerprint": "d88c-0ba93cd24471e405"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 3,
-      "name": "test_one_refused_unit_keeps_a_proven_one_from_being_recorded: for all the units of a call or for none",
+      "name": "test_one_refused_unit_keeps_a_proven_one_from_being_recorded: a refused judgement changes no unit of the call",
       "fingerprint": "d93e-84038b31532d13f7"
     },
     {
