@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "752f2ec1d219cb3d",
   "anchors": [
     {
@@ -57,6 +57,12 @@
       "lines": 8,
       "name": "test_an_invalid_record_whose_folder_has_a_space_is_asked_about_whole: It prints the issues of every invalid record, or the CLI's refusal to give them",
       "fingerprint": "7943-ab6e9dd64ac4dd89"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 7,
+      "name": "test_every_stale_unit_is_printed: It prints each stale unit with its reasons and the lines that changed",
+      "fingerprint": "f419-0c6b6804823366fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",

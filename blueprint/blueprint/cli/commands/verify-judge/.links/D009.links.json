@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "f0c41a2e6fda9321",
   "anchors": [
     {
@@ -75,6 +75,12 @@
       "lines": 4,
       "name": "test_a_judgement_still_holds_when_the_code_only_shifted_since_it_was_shown: made from its wording, that of the units it cites, and its code and tests",
       "fingerprint": "dc93-411b4df8f3fe9e01"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 12,
+      "name": "test_a_judgement_with_wrong_ids_alone_is_invalid: the faults of all units are told at once",
+      "fingerprint": "af34-559e26f37e3b1b82"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "37701afe0335c6be",
   "anchors": [
     {
@@ -54,9 +54,9 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "lines": 8,
+      "lines": 9,
       "name": "test_a_command_asked_for_a_unit_that_is_not_there_names_the_ones_that_are: an id no unit has is not_found, with the units there are",
-      "fingerprint": "6cba-cd5ce6292541c943"
+      "fingerprint": "6cba-8dd5466acd13cb53"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",

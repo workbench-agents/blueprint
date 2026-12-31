@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "42e34e9a16bf77a8",
   "anchors": [
     {
@@ -45,6 +45,12 @@
       "lines": 5,
       "name": "test_a_file_git_does_not_hold_in_another_record_does_not_stop_the_removal: record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
       "fingerprint": "5de9-348c857e52b08978"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 4,
+      "name": "test_a_file_whose_deletion_is_staged_does_not_stop_the_removal: A file only deleted does not count, nor an ignored .DS_Store",
+      "fingerprint": "5ad0-3455d107ac254afd"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",

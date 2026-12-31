@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "ea6bd0791623962c",
   "anchors": [
     {
@@ -204,6 +204,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_an_approval_links_the_unit_it_names_and_no_other_that_waits: whether its links were written",
+      "fingerprint": "f5d0-192db84dbd19c36d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
       "name": "test_each_claim_with_no_proof_or_no_anchor_is_named: the claims that hold with no proof or no anchor",
       "fingerprint": "96d2-bfdb956925ff108e"
@@ -225,6 +231,12 @@
       "lines": 13,
       "name": "test_schema_returns_the_form_and_what_each_word_means: to_decide names the units that wait, the most serious first",
       "fingerprint": "e89e-419b79e780d4a6fb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 4,
+      "name": "test_the_proposal_of_a_unit_in_conflict_is_returned_whole: the claims that are unmet, and the proposal",
+      "fingerprint": "6840-a6b2feb8ef555cfd"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "1db1ecee520528fd",
   "anchors": [
     {
@@ -21,6 +21,12 @@
       "lines": 6,
       "name": "test_a_created_record_file_can_be_read_like_any_other_file: it makes blueprint/ and writes record.json alone",
       "fingerprint": "d46a-5f4586a278f304a6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 5,
+      "name": "test_a_file_in_the_records_folder_is_not_a_tree: it makes blueprint/ and writes record.json alone",
+      "fingerprint": "cf3c-630e5f2f879641aa"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",

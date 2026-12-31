@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "4ea3d4af4c113031",
   "anchors": [
     {
@@ -22,6 +22,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 5,
+      "name": "test_lists_left_out_are_written_and_returned_as_empty: the reply gives outline, both lists as written, and folder; test_lists_left_out_are_written_and_returned_as_empty: it writes outline.json alone, also when both lists are empty",
+      "fingerprint": "e73e-e6bb4f6bd211fe1a"
+    },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 8,

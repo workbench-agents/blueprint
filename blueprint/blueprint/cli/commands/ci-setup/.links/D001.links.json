@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "0107d0f9b966beec",
   "anchors": [
     {
@@ -46,6 +46,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 5,
+      "name": "test_setup_from_a_folder_inside_the_repository_writes_where_github_looks: It writes one GitHub workflow into the repository",
+      "fingerprint": "b0ed-11fca98d21f54c2e"
+    },
     {
       "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
       "lines": 9,

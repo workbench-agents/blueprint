@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "eb28b4c3e5e56676",
   "anchors": [
     {
@@ -63,6 +63,18 @@
       "lines": 19,
       "name": "test_show_returns_all_units_or_only_the_ones_asked_for: --unit narrows it, in the order given, one given twice once",
       "fingerprint": "e062-5176038e18c73ae4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: all the flags go together, in either format",
+      "fingerprint": "5b11-50382924d3aeface"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for: all the flags go together, in either format",
+      "fingerprint": "3bc9-ba0bdfa3d9d1871c"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",

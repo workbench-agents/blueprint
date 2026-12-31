@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "d3487ca35e17eef6",
   "anchors": [
     {
@@ -30,9 +30,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
-      "lines": 10,
+      "lines": 11,
       "name": "test_creating_the_same_record_twice_is_a_conflict: a short name of the tree is a conflict that gives its folder, also for the same record",
-      "fingerprint": "af20-792ad9a9cb3cf9fd"
+      "fingerprint": "af20-2f925d926c6fd527"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",

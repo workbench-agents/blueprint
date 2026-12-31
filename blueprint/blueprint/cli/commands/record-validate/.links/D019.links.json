@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "9e574cbf2772783e",
   "anchors": [
     {
@@ -147,6 +147,12 @@
       "lines": 3,
       "name": "test_a_built_record_that_covers_its_outline_is_valid: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
       "fingerprint": "3055-0b830bd47ca2e38c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 8,
+      "name": "test_a_decision_or_a_rejected_approach_may_belong_to_a_unit_that_is_no_decision: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
+      "fingerprint": "e88a-0217149ea6005ef0"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",

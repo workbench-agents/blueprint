@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "9cce2b0c81827fc3",
   "anchors": [
     {
@@ -60,9 +60,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 26,
+      "lines": 27,
       "name": "test_a_record_a_command_writes_to_is_read_only_once_it_is_locked: It does so under the record's own lock",
-      "fingerprint": "af34-16615fa724292c73"
+      "fingerprint": "af34-537f00656a098495"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
