@@ -487,6 +487,19 @@ def test_a_unit_removed_from_a_links_file_by_linking_again_after_its_citation_is
     assert cli("unit", "remove", "auth", "--unit", "R001")[0] == 0
 
 
+def test_a_links_file_whose_unit_has_no_code_any_more_is_removed_by_the_user_and_then_the_unit_it_names(code, cli):
+    # The other way out: with nothing to anchor, the unit cannot be linked again.
+    cli("unit", "revise", "auth", "--unit", "D002", stdin=titled("Hash them", why="As [[R001]] says."))
+    cli("unit", "link", "auth", "--unit", "D002", stdin=ANCHORED)
+    cli("unit", "revise", "auth", "--unit", "D002", stdin=titled("Hash them"))
+    commit_all(code)
+    _, reply = cli("unit", "remove", "auth", "--unit", "R001")
+    assert "or its unit has no code any more, tell the user to remove the file with `git rm`" in reply["hint"]
+    links_file(code, "D002").unlink()
+    commit_all(code)
+    assert cli("unit", "remove", "auth", "--unit", "R001")[0] == 0
+
+
 def test_link_writes_a_links_file_that_is_missing_or_damaged_while_another_unit_is_damaged(code, cli):
     write_links(code, "D002", '{"state": "verified"}')
     unit_file(code, "R001").write_text("{")
