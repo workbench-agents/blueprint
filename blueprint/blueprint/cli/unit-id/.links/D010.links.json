@@ -101,17 +101,17 @@
       "fingerprint": "1d31-eb1016b1133ef14a"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 4,
+      "name": "test_the_units_named_for_a_missing_one_include_a_damaged_one: an id no unit has is not_found, with the units there are",
+      "fingerprint": "b21c-e887da621b2fc70f"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 13,
       "name": "test_revising_a_unit_that_is_not_there_names_the_ones_that_are: an id no unit has is not_found, with the units there are",
       "fingerprint": "3079-6915b723ede18c5d"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "the hint of unit remove lists the units there are, the damaged ones too",
-      "note": "No test has a damaged unit in the record when unit remove misses one: `units.sound` for `units.numbers` in unit/remove.py:45 leaves the damaged ones out of the list, and every test stays green (P2, P8 and the other not_found cases of tests/.../unit/test_remove.py have sound units only). The other commands list the names of the files, so they have no such slip."
-    }
-  ]
+  "references": {}
 }

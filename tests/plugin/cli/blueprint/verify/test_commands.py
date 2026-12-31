@@ -138,6 +138,14 @@ def test_show_gives_the_wording_of_the_units_it_cites(linked, cli):
     assert unit["cites"] == {"auth:D001": {"title": UNIT["title"], "statement": UNIT["statement"]}}
 
 
+def test_show_gives_the_wording_of_each_of_several_units_it_cites(linked, cli):
+    fields = UNIT | {"title": "Two", "statement": "As [[D001]] and [[R001]]."}
+    assert cli("unit", "revise", "auth", "--unit", "D002", stdin=fields)[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
+    [unit] = show(cli, "auth", "--unit", "D002")["units"]
+    assert list(unit["cites"]) == ["auth:D001", "auth:R001"]
+
+
 def test_show_gives_the_wording_of_a_unit_cited_in_another_record(linked, cli):
     record = linked / "blueprint" / "auth" / "record.json"
     record.write_text(json.dumps(json.loads(record.read_text()) | {"types": ["system", "code"]}))

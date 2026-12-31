@@ -3,6 +3,12 @@
   "wording": "1ca44eef1820ef01",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/coverage/settings.py",
+      "lines": 1,
+      "name": "coverage, read: Only record.json has an unknown field named as one to remove",
+      "fingerprint": "52d7-52d78b449c17a2b6"
+    },
+    {
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 1,
       "name": "read_record: Only record.json has an unknown field named as one to remove",
@@ -29,6 +35,12 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 3,
+      "name": "test_an_unknown_field_of_the_table_is_not_said_to_be_one_to_remove: Only record.json has an unknown field named as one to remove",
+      "fingerprint": "d2cd-1c0c2a1a2c35d6c0"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
       "lines": 9,
       "name": "test_a_field_a_record_file_may_not_hold_is_to_be_removed_and_no_one_is_said_to_have_added_it: Only record.json has an unknown field named as one to remove",
@@ -47,11 +59,5 @@
       "fingerprint": "283b-e1a14fb85ba75046"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Only record.json: nor is one in [blueprint.coverage] of .workbench.toml",
-      "note": "The title says only record.json. coverage/settings.py:44 is the one other caller of field_errors; with unknown_field='remove this field' there every test stays green: test_a_table_that_cannot_be_used_is_refused_with_its_field (tests/plugin/cli/blueprint/coverage/test_commands.py:193) asserts 'omit: ' and not what follows."
-    }
-  ]
+  "references": {}
 }
