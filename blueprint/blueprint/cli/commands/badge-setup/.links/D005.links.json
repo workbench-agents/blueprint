@@ -4,22 +4,46 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 3,
-      "name": "the README's lines: readme holds the units line, and the spec coverage line once the code is named",
-      "fingerprint": "f086-6a33a64e14e17138"
+      "lines": 2,
+      "name": "setup: Once [blueprint.coverage] names the code, it holds that of the spec coverage badge",
+      "fingerprint": "33df-1663b96150e5d6c6"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 1,
+      "name": "setup: readme holds the line of the units badge",
+      "fingerprint": "f086-f086e75153f65d39"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 1,
+      "name": "setup: the reply: readme holds the line of the units badge",
+      "fingerprint": "75d7-75d7c6de3690e03b"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/settings.py",
+      "lines": 2,
+      "name": "named: Once [blueprint.coverage] names the code, it holds that of the spec coverage badge",
+      "fingerprint": "c31c-f6f2a371def87462"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 7,
+      "name": "test_a_workflow_without_the_mark_is_the_repositorys_own_and_kept: readme holds the line of the units badge",
+      "fingerprint": "fb5b-b78b0ea07703b9ce"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 11,
-      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: readme holds the units line, and the spec coverage line once the code is named; test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: setup changes no README",
+      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: readme holds the line of the units badge; test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: Once [blueprint.coverage] names the code, it holds that of the spec coverage badge; test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: setup changes no README",
       "fingerprint": "f8dd-81a8f54587b1fb26"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 4,
-      "name": "test_the_spec_line_is_given_once_the_repository_names_its_code: readme holds the units line, and the spec coverage line once the code is named",
+      "name": "test_the_spec_line_is_given_once_the_repository_names_its_code: Once [blueprint.coverage] names the code, it holds that of the spec coverage badge",
       "fingerprint": "2392-cf5346f1e1f639b7"
     }
   ],
