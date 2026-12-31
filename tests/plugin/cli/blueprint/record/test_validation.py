@@ -210,6 +210,14 @@ def test_every_unit_of_a_longer_circle_is_reported(repo, auth, cli):
     assert found == [("D001", "reference"), ("D002", "reference"), ("D003", "reference")]
 
 
+def test_a_faulty_of_is_reported_after_units_that_are_sound(repo, auth, cli):
+    edit_record(repo, next_number={"D": 4, "C": 1, "R": 1})
+    add_unit(repo, "D001")
+    add_unit(repo, "D002", of="D001")
+    add_unit(repo, "D003", of="D009")
+    assert [(issue["unit"], issue["kind"]) for issue in issues(cli)] == [("D003", "reference")]
+
+
 def test_of_may_name_a_unit_whose_file_is_faulty(repo, auth, cli):
     edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
     add_unit(repo, "D001", title="")

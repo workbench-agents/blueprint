@@ -183,6 +183,14 @@ def test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_appro
     assert cli("links", "check")[1]["stale"] == []
 
 
+def test_a_linked_unit_to_be_reworded_waits_for_the_user_however_sure_the_judgement(linked, cli):
+    meant = {"claim": "x", "mark": "differs", "meant": "y"}
+    reply = judge(cli, judged("auth:D001", meant, proposal={"statement": "New."}))
+    [unit] = reply["units"]
+    assert (unit["verdict"], unit["action"], unit["written"]) == ("revise", "raise", False)
+    assert reply["to_decide"] == ["auth:D001"]
+
+
 @pytest.mark.parametrize("claim", [{"claim": "x", "mark": "differs"}, None])
 def test_only_a_unit_judged_in_step_can_be_approved(linked, cli, claim):
     sent = judged("auth:D002", claim) if claim else judged("auth:D001")
