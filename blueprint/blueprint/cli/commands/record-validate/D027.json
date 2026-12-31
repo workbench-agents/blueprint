@@ -1,0 +1,8 @@
+{
+  "id": "D027",
+  "title": "record validate takes a short name or nothing at all",
+  "statement": "It takes at most one record, by its short name, and no flag or standard input. A name that is given but empty is refused as `invalid_input`, not read as every record.",
+  "why": "An empty name comes from a variable that was never set. Read as no name, it would answer a question about one record with a summary of all. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "D004",
+  "title": "unit revise never makes a unit",
+  "statement": "A number the record has no unit for is refused as `not_found`. The hint lists the units there are and names `unit create`, and nothing is written.",
+  "why": "A unit made under a number the caller chose would pass by the counter, and the CLI could hand that number out again ([[unit-id:D002]]). Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

@@ -1,0 +1,29 @@
+{
+  "state": "implemented",
+  "wording": "22da634edbc7ec2e",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 21,
+      "name": "revise: nothing is written",
+      "fingerprint": "6b7a-7076ff43a24ea052"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 8,
+      "name": "check_present: a number with no unit is not_found, and the hint lists the units",
+      "fingerprint": "aaed-b32486c6fa7e0cfd"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 13,
+      "name": "test_revising_a_unit_that_is_not_there_names_the_ones_that_are: a number with no unit is not_found, and the hint lists the units; test_revising_a_unit_that_is_not_there_names_the_ones_that_are: nothing is written",
+      "fingerprint": "3079-6915b723ede18c5d"
+    }
+  ],
+  "references": {
+    "unit-id:D002": "26c8d63e813d0e11"
+  }
+}

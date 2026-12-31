@@ -1,0 +1,7 @@
+{
+  "id": "D012",
+  "title": "A crash report is a file of its own in the user's state folder",
+  "statement": "Each crash writes one text file in `blueprint/crashes` of `XDG_STATE_HOME`, or of `~/.local/state` without it, which only the user can read. When it cannot be written, the reply says so and the crash is still answered. Nothing else of a reply is kept.",
+  "why": "A report has to outlast the session, until the user decides whether to file it, so it is no cache, and it is not the repository's. Delegated (U4).",
+  "topic": "data"
+}

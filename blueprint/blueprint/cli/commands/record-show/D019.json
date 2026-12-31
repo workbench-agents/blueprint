@@ -1,0 +1,8 @@
+{
+  "id": "D019",
+  "title": "One unit that is not there refuses the whole call",
+  "statement": "When a number given with `--unit` names no unit of the record, `record show` answers `not_found`, names each such number and lists the units there are. It shows none of the others.",
+  "why": "A reply with the units it did find reads as complete, and the agent goes on without the one it asked for. Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

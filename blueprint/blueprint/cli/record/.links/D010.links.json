@@ -1,0 +1,59 @@
+{
+  "state": "implemented",
+  "wording": "c27b3514e02e023b",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 3,
+      "name": "Loaded.units: it holds the units of one noun, and is read as one",
+      "fingerprint": "f3d0-812ae9300ebbe236"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/removal.py",
+      "lines": 34,
+      "name": "remove: it is removed as one",
+      "fingerprint": "28b9-59fcc00b9934b20f"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 19,
+      "name": "find: its short name is how it is reached",
+      "fingerprint": "f2dd-54caf710d3105d5d"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 19,
+      "name": "Lookup: its short name is how it is reached",
+      "fingerprint": "b6fb-4940c2d036266281"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 14,
+      "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: it is removed as one",
+      "fingerprint": "38c5-694558318a0f414d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 19,
+      "name": "test_show_returns_all_units_or_only_the_ones_asked_for: it holds the units of one noun, and is read as one",
+      "fingerprint": "e062-5176038e18c73ae4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: its short name is how it is reached",
+      "fingerprint": "5b11-50382924d3aeface"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 8,
+      "name": "test_a_command_finds_a_record_nested_in_another_records_folder: its short name is how it is reached",
+      "fingerprint": "bf09-68049be0f08d6b91"
+    }
+  ],
+  "references": {
+    "blueprint:D028": "9648f04fa0014e39"
+  }
+}

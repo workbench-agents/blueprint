@@ -1,0 +1,39 @@
+{
+  "state": "implemented",
+  "wording": "b3e017c2efada1f8",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 14,
+      "name": "Coverage.missing: what was not answered shows as a gap",
+      "fingerprint": "244f-76190013cc9b77a7"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 16,
+      "name": "RecordType: a type gives a record its questions",
+      "fingerprint": "f69a-9e58d19fe90b290a"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 11,
+      "name": "required: a type gives a record its questions",
+      "fingerprint": "8390-2163e852c375a996"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 8,
+      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: what was not answered shows as a gap",
+      "fingerprint": "e720-c7f9aa3bf65c87bf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 5,
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: a type gives a record its questions",
+      "fingerprint": "7f83-4b15684afb9c2640"
+    }
+  ],
+  "references": {}
+}

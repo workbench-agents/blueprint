@@ -1,0 +1,39 @@
+{
+  "state": "implemented",
+  "wording": "03d576b1b90ca4bf",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 23,
+      "name": "create: nothing is written",
+      "fingerprint": "31a5-560956066ffa1699"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 11,
+      "name": "top_folder: it answers conflict whatever is sent, with the folder and record create --under",
+      "fingerprint": "d246-cd540b1a7e307332"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 5,
+      "name": "tops: the folder of each when several are at the top",
+      "fingerprint": "1e0e-9d7969e4a59842f0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 10,
+      "name": "test_a_second_init_is_a_conflict_that_names_the_top_record: it answers conflict whatever is sent, with the folder and record create --under; test_a_second_init_is_a_conflict_that_names_the_top_record: nothing is written",
+      "fingerprint": "6c2f-4bd652d4f65590f4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 11,
+      "name": "test_each_misplaced_top_record_is_named_and_nothing_is_written: the folder of each when several are at the top",
+      "fingerprint": "5b8c-6eb8c5d346f34cac"
+    }
+  ],
+  "references": {}
+}

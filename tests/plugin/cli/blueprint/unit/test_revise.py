@@ -89,6 +89,8 @@ def test_revising_a_unit_that_is_not_there_names_the_ones_that_are(auth, cli):
     assert "D001" in reply["message"]
     assert str(auth) in reply["message"]
     assert "C001" in reply["hint"]
+    assert "blueprint unit create auth" in reply["hint"]
+    assert sorted(path.name for path in auth.glob("*.json")) == ["C001.json", "record.json"]
 
 
 def test_revise_repairs_each_of_several_damaged_units_and_keeps_its_id(repo, auth, cli):

@@ -1,0 +1,53 @@
+{
+  "state": "implemented",
+  "wording": "3dccabf711f36be8",
+  "anchors": [
+    {
+      "file": ".github/workflows/records.yml",
+      "lines": 4,
+      "name": "one check refuses records with a fault",
+      "fingerprint": "e96d-2c0e0549d6301cba"
+    },
+    {
+      "file": ".github/workflows/records.yml",
+      "lines": 5,
+      "name": "one check refuses records with a fault",
+      "fingerprint": "0b1c-e910464c4412d434"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "lines": 4,
+      "name": "the other refuses stale units, on each pull request",
+      "fingerprint": "e96d-2c0e0549d6301cba"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "lines": 5,
+      "name": "the other refuses stale units, on each pull request",
+      "fingerprint": "21be-5214e4fad40f50f6"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/github/workflows/test_records.py",
+      "lines": 14,
+      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: one check refuses records with a fault",
+      "fingerprint": "02ee-fcecf97e0dd6de7f"
+    },
+    {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 30,
+      "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: the other refuses stale units, on each pull request",
+      "fingerprint": "af34-adf3fa08ecde4a04"
+    },
+    {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 2,
+      "name": "test_the_check_runs_on_every_pull_request_and_on_each_push_to_main: the other refuses stale units, on each pull request",
+      "fingerprint": "5bf0-5089bb6cb3bedda3"
+    }
+  ],
+  "references": {
+    "pr-check:D001": "79bedbb3eb15261b"
+  }
+}
