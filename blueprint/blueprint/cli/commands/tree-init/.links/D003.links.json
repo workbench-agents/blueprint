@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "03d576b1b90ca4bf",
   "anchors": [
     {
@@ -22,6 +22,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 6,
+      "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record: it answers conflict whatever is sent, with the folder and record create --under",
+      "fingerprint": "d583-9c4e56bf1d429733"
+    },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 10,

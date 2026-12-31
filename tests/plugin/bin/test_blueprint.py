@@ -305,6 +305,14 @@ def test_a_pin_to_another_release_runs_that_release(tmp_path, source):
     )
 
 
+def test_a_pin_to_an_older_release_is_not_answered_by_the_newer_one_installed(tmp_path, source):
+    git("tag", "blueprint--v0.0.1", cwd=source)
+
+    result = pinned(tmp_path, source, '[blueprint]\nversion = "0.0.1"\n')
+
+    assert json.loads(result.stdout)["version"] == "0.0.1", result.stdout + result.stderr
+
+
 @pytest.mark.parametrize(
     "text",
     [

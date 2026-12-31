@@ -161,6 +161,11 @@ def test_the_leading_cd_and_each_git_c_are_followed_in_turn(hook, repo, tmp_path
     assert f"stale units in {other}: " in (note(hook, repo, command.format(other=other)) or "")
 
 
+def test_a_second_git_c_is_followed_from_the_first(hook, repo, tmp_path):
+    other = repository(tmp_path / "other")
+    assert f"stale units in {other}: " in (note(hook, repo, "git -C .. -C other push") or "")
+
+
 def test_a_cd_that_does_not_lead_the_command_is_not_followed(hook, repo, tmp_path):
     repository(tmp_path / "other")
     assert f"stale units in {repo}: " in (note(hook, repo, "git add -A && cd ../other && git push") or "")
