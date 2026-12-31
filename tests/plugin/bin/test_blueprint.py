@@ -334,6 +334,14 @@ def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str) -
     assert pin_file.read(path) == "9.9.9"
 
 
+def test_a_pin_in_a_file_with_windows_line_ends_is_read(tmp_path: Path) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_bytes(pin_file.with_pin('[caliper]\r\nversion = "1.0.0"\r\n', "9.9.9").encode())
+
+    assert read_by_the_shell(path) == ["9.9.9", "section"]
+    assert pin_file.read(path) == "9.9.9"
+
+
 # TOML the shell reads otherwise, or not at all: the shell still finds the section, and Python refuses the file.
 @pytest.mark.parametrize(
     ("text", "shell"),

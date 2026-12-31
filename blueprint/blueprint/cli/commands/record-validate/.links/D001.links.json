@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "ba6845e020446c66",
   "anchors": [
     {
@@ -51,6 +51,12 @@
       "lines": 16,
       "name": "test_a_damaged_outline_stops_show_and_validate_returns_what_it_holds: An issue names its file and its unit when it has one, a kind, the problem and the fix",
       "fingerprint": "af34-5378311a06e4e2ea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 10,
+      "name": "test_every_misplaced_unit_is_returned_and_listed: Its words are those of record show where show has them",
+      "fingerprint": "829a-7c9190af5606a6ff"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
@@ -183,6 +189,12 @@
       "lines": 15,
       "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order: An issue names its file and its unit when it has one, a kind, the problem and the fix",
       "fingerprint": "7fd6-2f3673331ea2df7b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 4,
+      "name": "test_every_unit_with_a_faulty_link_to_another_record_is_reported: An issue names its file and its unit when it has one, a kind, the problem and the fix",
+      "fingerprint": "65aa-aa6801b69ba93b09"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",

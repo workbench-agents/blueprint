@@ -77,6 +77,14 @@ def test_units_are_a_tree_ordered_by_kind_then_number(auth, cli):
     )
 
 
+def test_the_units_that_belong_to_one_are_ordered_by_kind_too(auth, cli):
+    made(cli, "D", "Passwords")
+    made(cli, "C", "Slow hashing", of="D001")
+    made(cli, "D", "Argon2", of="D001")
+    shown = text(cli)
+    assert shown.index("\n  D002 Argon2") < shown.index("\n  C001 Slow hashing")
+
+
 def test_units_named_with_unit_are_flat_in_the_order_asked_and_carry_their_of(auth, cli):
     made(cli, "D", "Passwords")
     made(cli, "C", "Slow hashing", of="D001")
@@ -197,6 +205,22 @@ def test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_
         "R001 Magic links\n"
         "  Magic links: the statement.\n"
         "  Why: Magic links: the reason."
+    )
+
+
+def test_what_is_not_applicable_is_shown_when_nothing_is_missing(auth, cli):
+    marks = [{"topic": topic, "reason": "Not here."} for topic in ("scope", "interface", "data")]
+    cli("outline", "revise", "auth", stdin={"declared_sections": [], "not_applicable": marks})
+    placed(cli, "D", "Private lists", topic="purpose")
+    assert text(cli).startswith(
+        "auth: Sign-in (planned)\n"
+        "\n"
+        "Not applicable:\n"
+        "  scope: Not here.\n"
+        "  interface: Not here.\n"
+        "  data: Not here.\n"
+        "\n"
+        "Topic: purpose\n"
     )
 
 

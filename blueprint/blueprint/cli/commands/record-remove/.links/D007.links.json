@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "fe200bb206b614df",
   "anchors": [
     {
@@ -75,6 +75,12 @@
       "lines": 19,
       "name": "test_remove_checks_and_deletes_under_the_repositorys_lock_and_checks_git_under_the_records_too: record remove holds the repository's lock while it checks and deletes; test_remove_checks_and_deletes_under_the_repositorys_lock_and_checks_git_under_the_records_too: it holds the record's own lock from its last check, of what git holds, until the files are gone",
       "fingerprint": "b2e0-df81a640afc06bf9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 19,
+      "name": "test_remove_looks_for_records_beneath_and_for_references_under_the_repositorys_lock: record remove holds the repository's lock while it checks and deletes",
+      "fingerprint": "585f-740d502d598f04f8"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

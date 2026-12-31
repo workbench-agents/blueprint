@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "265f5a83909f1ad3",
   "anchors": [
     {
@@ -72,6 +72,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 6,
+      "name": "test_the_units_that_belong_to_one_are_ordered_by_kind_too: decisions, constraints, rejected approaches, each by number",
+      "fingerprint": "8560-a7e0fe7b6703ac32"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 14,
       "name": "test_topics_follow_the_reading_order_whatever_order_the_units_were_made_in: a record is shown by its outline",
       "fingerprint": "5999-f61efe507091e54a"
@@ -81,6 +87,12 @@
       "lines": 48,
       "name": "test_units_are_a_tree_ordered_by_kind_then_number: inside each place: decisions, constraints, rejected approaches, each by number",
       "fingerprint": "653f-0006b40047fcc08f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 14,
+      "name": "test_what_is_not_applicable_is_shown_when_nothing_is_missing: the gaps, what is missing and what is marked not applicable, come before the units",
+      "fingerprint": "2e13-0495facbdd77e079"
     }
   ],
   "references": {}

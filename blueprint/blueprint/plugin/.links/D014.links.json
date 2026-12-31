@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "f9b2b456771fc2df",
   "anchors": [
     {
@@ -63,6 +63,18 @@
       "lines": 9,
       "name": "test_the_text_of_a_skill_is_the_pinned_releases: The text of a skill is the pinned release's",
       "fingerprint": "0f03-e6360f9d9f583958"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "lines": 4,
+      "name": "test_a_guide_is_shown_and_every_command_it_names_exists: The text of a skill is the pinned release's",
+      "fingerprint": "b1f3-d2f0f951a8498575"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "lines": 7,
+      "name": "test_the_guides_to_sync_and_verify_name_the_commands_they_run_on: The text of a skill is the pinned release's",
+      "fingerprint": "fef8-c357042f3859945f"
     },
     {
       "file": "tests/plugin/skills/badges/test_skill.py",

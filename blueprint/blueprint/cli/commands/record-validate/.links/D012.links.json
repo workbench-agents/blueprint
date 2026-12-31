@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "180096f161d875ec",
   "anchors": [
     {
@@ -39,6 +39,24 @@
       "lines": 24,
       "name": "test_the_fields_of_a_unit_file_that_does_not_fit_are_checked_by_the_revise_that_repairs_it: a unit file that does not fit blocks the checks of its own fields, of among them; test_the_fields_of_a_unit_file_that_does_not_fit_are_checked_by_the_revise_that_repairs_it: its repair through unit revise checks them",
       "fingerprint": "af34-a08ea1592bfbbc00"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 6,
+      "name": "test_a_unit_cannot_belong_to_itself: its repair through unit revise checks them",
+      "fingerprint": "1480-778c6a5ec7afa6c9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 7,
+      "name": "test_the_repair_of_a_damaged_unit_is_refused_until_its_place_is_right: its repair through unit revise checks them",
+      "fingerprint": "05c0-45fe2ed3f3fe47fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 26,
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: its repair through unit revise checks them",
+      "fingerprint": "af34-0bab8ddcf948cc97"
     }
   ],
   "references": {}
