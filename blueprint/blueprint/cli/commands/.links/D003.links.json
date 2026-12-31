@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "55d274fef7547317",
   "anchors": [
     {
@@ -135,6 +135,12 @@
       "lines": 4,
       "name": "test_the_command_runs_by_name_from_any_folder: A user at a terminal calls the commands through the launcher",
       "fingerprint": "cbeb-87c51f46ada54e3b"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 14,
+      "name": "test_the_command_runs_through_a_relative_link_to_a_link: A user at a terminal calls the commands through the launcher",
+      "fingerprint": "c69a-5ae13c4d83cf204a"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",

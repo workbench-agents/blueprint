@@ -94,6 +94,22 @@ def test_the_command_runs_through_a_symlink(tmp_path):
     assert json.loads(result.stdout)["status"] == "ok"
 
 
+def test_the_command_runs_through_a_relative_link_to_a_link(tmp_path):
+    for folder in ("bin", "opt"):
+        (tmp_path / folder).mkdir()
+    (tmp_path / "opt" / "blueprint").symlink_to(BIN / "blueprint")
+    (tmp_path / "bin" / "blueprint").symlink_to("../opt/blueprint")
+    result = subprocess.run(
+        [tmp_path / "bin" / "blueprint", "status", "show"],
+        check=False,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["status"] == "ok"
+
+
 def copied_plugin(tmp_path: Path) -> Path:
     plugin = tmp_path / "plugin"
     shutil.copytree(BIN.parent, plugin, ignore=shutil.ignore_patterns("__pycache__", ".venv"))

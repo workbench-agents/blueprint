@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "52b159026cd174e8",
   "anchors": [
     {
@@ -40,6 +40,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 6,
+      "name": "test_a_linked_unit_to_be_reworded_waits_for_the_user_however_sure_the_judgement: every revise verdict is raised with the user",
+      "fingerprint": "b2db-1803476794e0f2be"
+    },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 12,

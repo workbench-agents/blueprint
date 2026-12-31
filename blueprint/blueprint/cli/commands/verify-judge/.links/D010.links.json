@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "8a2887fb3026d7ab",
   "anchors": [
     {
@@ -40,6 +40,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 3,
+      "name": "test_a_claim_that_needs_no_test_says_what_was_read_or_searched: refuses any other claim with no note",
+      "fingerprint": "db9c-a6873976d4fdf25a"
+    },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
       "lines": 5,

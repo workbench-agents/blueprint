@@ -17,6 +17,12 @@ def test_a_missing_or_malformed_unit_number_is_refused(auth, cli, flags, verb):
         assert reply["hint"] == f"A unit number is {UNIT_NUMBER_SHAPE}."
 
 
+def test_a_unit_number_that_holds_its_parents_is_refused(auth, cli):
+    code, reply = cli("unit", "revise", "auth", "--unit", "D001.1", stdin=UNIT)
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert reply["hint"] == f"A unit number is {UNIT_NUMBER_SHAPE}."
+
+
 @pytest.mark.parametrize("verb", ["create", "revise", "link"])
 @pytest.mark.parametrize("name", ["../auth", "Auth", "a/b", ".git", "a" * 41])
 def test_a_malformed_record_name_is_refused(repo, cli, verb, name):

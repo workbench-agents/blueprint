@@ -26,6 +26,14 @@ def test_revise_overwrites_the_unit_and_keeps_its_id(repo, auth, cli):
     assert counters(repo) == before
 
 
+def test_revise_writes_the_unit_it_belongs_to(repo, auth, cli):
+    cli("unit", "create", "auth", "--kind", "D", stdin=titled("one"))
+    cli("unit", "create", "auth", "--kind", "D", stdin=titled("two"))
+    code, reply = cli("unit", "revise", "auth", "--unit", "D002", stdin=titled("two", of="D001"))
+    assert code == 0, reply
+    assert json.loads(unit_file(repo, "D002").read_text())["of"] == "D001"
+
+
 def test_revising_twice_changes_nothing(repo, auth, cli):
     cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
     changed = UNIT | {"why": "Another reason."}

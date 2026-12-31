@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "05f98fd72a6095b9",
   "anchors": [
     {
@@ -43,14 +43,20 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 17,
-      "name": "test_a_link_that_names_no_unit_is_a_reference_issue: a link in the statement or why that names no unit is an issue; test_a_link_that_names_no_unit_is_a_reference_issue: each is of the kind reference, on the unit that holds the link",
+      "name": "test_a_link_that_names_no_unit_is_a_reference_issue: each is of the kind reference, on the unit that holds the link; test_a_link_that_names_no_unit_is_a_reference_issue: a link in the statement or why that names no unit is an issue",
       "fingerprint": "d8e6-9eb89aeb4905eed0"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 15,
-      "name": "test_every_fault_the_write_refuses_is_a_reference_issue: a link that names its own record, is the unit itself or is malformed is an issue; test_every_fault_the_write_refuses_is_a_reference_issue: a link in a title is an issue",
+      "name": "test_every_fault_the_write_refuses_is_a_reference_issue: a link in a title is an issue; test_every_fault_the_write_refuses_is_a_reference_issue: a link that names its own record, is the unit itself or is malformed is an issue",
       "fingerprint": "af34-97ed0d787c867140"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 4,
+      "name": "test_every_unit_with_a_faulty_link_to_another_record_is_reported: a link in the statement or why that names no unit is an issue",
+      "fingerprint": "65aa-aa6801b69ba93b09"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
