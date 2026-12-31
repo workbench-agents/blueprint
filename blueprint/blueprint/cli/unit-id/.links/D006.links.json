@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "33fd39c6a4b83321",
   "anchors": [
     {
@@ -71,6 +71,12 @@
       "fingerprint": "c27f-203bcff3e97b8e4f"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 4,
+      "name": "test_a_unit_number_that_holds_its_parents_is_refused: The relation is never part of the id",
+      "fingerprint": "20e5-bd090285ae5ff8bd"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
       "name": "test_of_names_a_unit_that_is_in_the_record: A unit names the unit it belongs to in the field of",
@@ -81,6 +87,12 @@
       "lines": 11,
       "name": "test_revise_overwrites_the_unit_and_keeps_its_id: The relation is never part of the id",
       "fingerprint": "9ca7-683ef5745f0d89f6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 6,
+      "name": "test_revise_writes_the_unit_it_belongs_to: A unit names the unit it belongs to in the field of",
+      "fingerprint": "1761-4535417e2ef266e7"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
