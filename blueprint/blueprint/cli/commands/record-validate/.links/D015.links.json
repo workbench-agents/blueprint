@@ -1,6 +1,6 @@
 {
-  "state": "verified",
-  "wording": "861c0c8a0b610fa8",
+  "state": "implemented",
+  "wording": "8b65794ad7759d8f",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/tree.py",
@@ -10,9 +10,21 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 10,
-      "name": "of_issues: all three are of the kind reference",
-      "fingerprint": "d433-54d3e2d8111a6c76"
+      "lines": 9,
+      "name": "of_issues: each is of the kind reference",
+      "fingerprint": "d433-c1506ca08756e876"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 5,
+      "name": "of_issues: in a constraint, of is at fault when it is missing",
+      "fingerprint": "32fe-6bc6234de36b019a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 2,
+      "name": "of_issues: in a constraint, of is at fault when it names a unit that is no decision",
+      "fingerprint": "2cab-f6aeccd370cde85f"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
@@ -30,14 +42,20 @@
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 2,
       "name": "of_issues: of is at fault when it names the unit itself",
-      "fingerprint": "7c16-21e4787858c56dad"
+      "fingerprint": "26e3-5decd9587395c66d"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 20,
+      "name": "test_a_constraint_has_to_name_a_decision: in a constraint, of is at fault when it is missing; test_a_constraint_has_to_name_a_decision: in a constraint, of is at fault when it names a unit that is no decision; test_a_constraint_has_to_name_a_decision: each is of the kind reference",
+      "fingerprint": "1a03-e6064a8783948b39"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 6,
-      "name": "test_a_faulty_of_is_reported_after_units_that_are_sound: of is at fault when it names no unit of the record",
+      "name": "test_a_faulty_of_is_reported_after_units_that_are_sound: of is at fault when it names no unit of the record; test_a_faulty_of_is_reported_after_units_that_are_sound: in a constraint, of is at fault when it is missing",
       "fingerprint": "2ce7-06aef8bf188ba01c"
     },
     {
@@ -49,7 +67,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 16,
-      "name": "test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it leads back to the unit through other units; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it names the unit itself; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it names no unit of the record; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: all three are of the kind reference",
+      "name": "test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it names no unit of the record; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it names the unit itself; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: of is at fault when it leads back to the unit through other units; test_of_has_to_name_another_unit_that_is_there_and_not_lead_back: each is of the kind reference",
       "fingerprint": "c27f-203bcff3e97b8e4f"
     },
     {
@@ -59,5 +77,7 @@
       "fingerprint": "3a4d-2e3529c21bf8047c"
     }
   ],
-  "references": {}
+  "references": {
+    "blueprint:D033": "01c6397b9ca25a87"
+  }
 }

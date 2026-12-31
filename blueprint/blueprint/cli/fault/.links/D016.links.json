@@ -22,9 +22,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 24,
+      "lines": 28,
       "name": "of_issues: what is wrong with a record whose files all fit is not one",
-      "fingerprint": "0c76-cad0f76ac39e4242"
+      "fingerprint": "0c76-06ac6e71d2fcf445"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
