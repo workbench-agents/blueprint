@@ -3,12 +3,6 @@
   "wording": "5bd229a829036a65",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/verify/commands.py",
-      "lines": 1,
-      "name": "it does not keep its unit from verified",
-      "fingerprint": "9123-912313283b86b118"
-    },
-    {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 1,
       "name": "a claim that holds and needs no test is marked needs_no_test",
@@ -55,7 +49,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
-      "name": "test_a_claim_that_needs_no_test_does_not_hold_a_unit_back: it does not keep its unit from verified; test_a_claim_that_needs_no_test_does_not_hold_a_unit_back: it can name anchors and proofs",
+      "name": "test_a_claim_that_needs_no_test_does_not_hold_a_unit_back: it can name anchors and proofs; test_a_claim_that_needs_no_test_does_not_hold_a_unit_back: it does not keep its unit from verified",
       "fingerprint": "c419-3b05ef5d11b4be4f"
     },
     {

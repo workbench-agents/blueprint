@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "a684cdc577e7b27c",
+  "wording": "ce1b6474946ecd24",
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
@@ -23,13 +23,13 @@
     {
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 1,
-      "name": "its repository: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "its repository: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "3b24-3b24f3785a26daaf"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 3,
-      "name": "no answer: It is silent when there is no such folder or no answer; links check run: a hook runs links check and tells Claude the stale units",
+      "name": "no answer: It is silent when there is no such folder or no answer; links check run: a hook runs links check and tells Claude its stale units, 20 at most by name",
       "fingerprint": "7461-5b95f457a66999ca"
     },
     {
@@ -47,37 +47,37 @@
     {
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 15,
-      "name": "the folder found: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "the folder found: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "9c95-64fee0b966461978"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 1,
-      "name": "the folder named: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "the folder named: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "b295-b295bea7a4681a81"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 6,
-      "name": "the note: a hook runs links check and tells Claude the stale units",
+      "name": "the note: a hook runs links check and tells Claude its stale units, 20 at most by name",
       "fingerprint": "a408-27b01a0455ab9749"
     },
     {
       "file": "plugin/lib/common.sh",
       "lines": 1,
-      "name": "holds_records: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "holds_records: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "1986-1986ecfb846e9319"
     },
     {
       "file": "plugin/lib/common.sh",
       "lines": 1,
-      "name": "json: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "json: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "4edf-4edf7626c67e234c"
     },
     {
       "file": "plugin/lib/common.sh",
       "lines": 8,
-      "name": "repo_root: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "repo_root: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "9d03-53698e73faf7167d"
     }
   ],
@@ -91,19 +91,19 @@
     {
       "file": "tests/plugin/hooks/test_records_note.py",
       "lines": 5,
-      "name": "test_a_worktree_whose_git_is_a_file_counts_as_a_repository: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "test_a_worktree_whose_git_is_a_file_counts_as_a_repository: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "a7b6-0ac2ef49fd2d40dd"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 4,
-      "name": "test_a_cd_claude_code_has_already_followed_is_not_followed_again: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "test_a_cd_claude_code_has_already_followed_is_not_followed_again: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "8c91-cf32668719616af2"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 3,
-      "name": "test_a_cd_that_does_not_lead_the_command_is_not_followed: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "test_a_cd_that_does_not_lead_the_command_is_not_followed: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "a7f2-e45575b596343dc5"
     },
     {
@@ -115,25 +115,25 @@
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 5,
-      "name": "test_a_path_with_quotes_backslashes_and_tabs_is_named_as_it_is: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "test_a_path_with_quotes_backslashes_and_tabs_is_named_as_it_is: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "573c-78f957d743fc81d1"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 4,
-      "name": "test_a_repository_without_records_is_not_checked: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "test_a_repository_without_records_is_not_checked: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "295a-6230217b2316bfae"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 3,
-      "name": "test_a_second_git_c_is_followed_from_the_first: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "test_a_second_git_c_is_followed_from_the_first: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "161e-b342b830c1d1b4ad"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 24,
-      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: with git commit or git push, and only -C, -c or --name options between; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: and the folder checked: the one git -C or a leading cd names, else the session's; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a hook runs links check and tells Claude the stale units; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: It blocks nothing",
+      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: with git commit or git push, and only -C, -c or --name options between; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it tells Claude the folder: git -C's or a leading cd's, else the session's; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a hook runs links check and tells Claude its stale units, 20 at most by name; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: It blocks nothing",
       "fingerprint": "af34-a0911c0e6819455a"
     },
     {
@@ -151,37 +151,43 @@
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 5,
-      "name": "test_cdpath_puts_nothing_before_the_note: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "test_cdpath_puts_nothing_before_the_note: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "4c69-ded18c7bd0c393cd"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 3,
+      "name": "test_each_of_several_stale_units_is_named: a hook runs links check and tells Claude its stale units, 20 at most by name",
+      "fingerprint": "8c68-003ce7609f01c98e"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 29,
-      "name": "test_it_reads_the_reply_of_the_real_command: a hook runs links check and tells Claude the stale units",
+      "name": "test_it_reads_the_reply_of_the_real_command: a hook runs links check and tells Claude its stale units, 20 at most by name",
       "fingerprint": "d9fc-3a88d2b399279bfc"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 5,
-      "name": "test_many_stale_units_are_named_up_to_twenty: a hook runs links check and tells Claude the stale units",
+      "name": "test_many_stale_units_are_named_up_to_twenty: a hook runs links check and tells Claude its stale units, 20 at most by name",
       "fingerprint": "2c13-23a8ca4552a2fe71"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 13,
-      "name": "test_the_leading_cd_and_each_git_c_are_followed_in_turn: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "test_the_leading_cd_and_each_git_c_are_followed_in_turn: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "af34-f5db7eac6a5ff198"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 20,
-      "name": "test_the_repository_the_command_worked_in_is_the_one_checked: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "name": "test_the_repository_the_command_worked_in_is_the_one_checked: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "af34-4db7528b6c552109"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 4,
-      "name": "test_with_no_stale_unit_it_says_nothing: a hook runs links check and tells Claude the stale units",
+      "name": "test_with_no_stale_unit_it_says_nothing: a hook runs links check and tells Claude its stale units, 20 at most by name",
       "fingerprint": "e8ef-1a143ff5f8a99c9d"
     },
     {

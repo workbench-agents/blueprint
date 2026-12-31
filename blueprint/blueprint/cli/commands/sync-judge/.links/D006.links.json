@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 1,
-      "name": "--own-change is refused for a unit judged otherwise",
-      "fingerprint": "9e3d-9e3d89c0a1a7edf1"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 9,
       "name": "--own-change is refused for a unit judged otherwise; check_in_step: --approved is refused for a unit judged otherwise",
       "fingerprint": "ec07-3f520dc520ad2d2a"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 11,
+      "name": "action_of: who is asked is read from --own-change; action_of: who is asked is read from the confidence; action_of: from the impact, and from whether the unit is stale; action_of: from whether it was ever linked",
+      "fingerprint": "9808-1dfea2bc67f88c3e"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -23,7 +23,7 @@
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 2,
-      "name": "before anything is linked: --approved is refused for a unit judged otherwise",
+      "name": "before anything is linked: --own-change is refused for a unit judged otherwise; before anything is linked: --approved is refused for a unit judged otherwise",
       "fingerprint": "fccf-02b3c62fe7d0166c"
     },
     {
@@ -43,27 +43,9 @@
       "lines": 4,
       "name": "only one in step gets a link: only a unit in step is linked",
       "fingerprint": "afe8-3546d143e6b64f63"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 10,
-      "name": "the rule: who is asked is read from the confidence; the rule: from the impact, and from whether the unit is stale; the rule: from whether it was ever linked",
-      "fingerprint": "abfd-ac9309e9aa10505c"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 11,
-      "name": "who is asked is read from --own-change",
-      "fingerprint": "9808-1dfea2bc67f88c3e"
     }
   ],
   "proofs": [
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 19,
-      "name": "test_show_returns_all_units_or_only_the_ones_asked_for: one that waits is linked with --approved and its name",
-      "fingerprint": "e062-5176038e18c73ae4"
-    },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 8,

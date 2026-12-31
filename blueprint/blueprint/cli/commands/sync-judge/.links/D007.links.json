@@ -37,17 +37,17 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 5,
+      "name": "test_a_name_that_only_ends_with_the_words_of_the_claim_gets_the_claim_too: each anchor and proof is named after the claim it was sent under",
+      "fingerprint": "9407-48b15728dd5125a0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 5,
       "name": "test_a_place_is_named_after_every_claim_it_carries: each anchor and proof is named after the claim it was sent under; test_a_place_is_named_after_every_claim_it_carries: after both when two claims share it",
       "fingerprint": "5512-af3a6fc2e44853ec"
     }
   ],
   "references": {
     "sync:D016": "1b59ea1c35b7d19e"
-  },
-  "unproven": [
-    {
-      "claim": "The same, when the name's words begin before the claim's",
-      "note": "Leave (^|: |; ) out of the pattern at model.py 176 and every test stays green: 'login: it never refuses', sent under the claim 'refuses', is kept, so the place is named after another claim. test_a_name_that_holds_the_claim_already_is_kept_as_it_is has only the other side ('check: login' under 'log'). A case such as names('login', 'check: relogin') == ['check: relogin: login'] would prove it. Tried in a scratch copy of the function."
-    }
-  ]
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "8515234fa2d1c698",
   "anchors": [
     {
@@ -52,9 +52,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
-      "lines": 12,
+      "lines": 14,
       "name": "changed_lines: tests are left out",
-      "fingerprint": "f2c7-679b4641f224efb8"
+      "fingerprint": "f2c7-737355a31e31b6e1"
     }
   ],
   "proofs": [
