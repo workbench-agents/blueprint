@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "4279fe7d1a5d3144",
   "anchors": [
     {
@@ -31,8 +31,14 @@
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 6,
-      "name": "test_a_file_elsewhere_never_gets_the_units_of_the_sessions_repository: The units come from the git repository that holds the file, not the session's folder; test_a_file_elsewhere_never_gets_the_units_of_the_sessions_repository: A file in no repository shows none",
+      "name": "test_a_file_elsewhere_never_gets_the_units_of_the_sessions_repository: A file in no repository shows none; test_a_file_elsewhere_never_gets_the_units_of_the_sessions_repository: The units come from the git repository that holds the file, not the session's folder",
       "fingerprint": "59da-6f595eab93c0c8f4"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 4,
+      "name": "test_a_file_reached_through_a_symlinked_folder_is_found_in_its_repository: The units come from the git repository that holds the file, not the session's folder",
+      "fingerprint": "9740-19e4a1112e6c5312"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5ee99dc872c6ec51",
   "anchors": [
     {
@@ -105,6 +105,12 @@
       "lines": 7,
       "name": "test_the_links_files_are_checked_while_the_record_file_is_faulty: The rest of the record is still checked as far as it can be",
       "fingerprint": "493a-0110533dd889a2ee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 11,
+      "name": "test_the_rest_of_the_record_is_checked_while_a_merge_left_its_record_file_in_conflict: The rest of the record is still checked as far as it can be",
+      "fingerprint": "5121-eba3583374caf4c1"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
