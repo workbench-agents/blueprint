@@ -8,7 +8,7 @@ from blueprint.cli.main import main
 from blueprint.shared.args import Usage
 from blueprint.shared.command import Command
 from blueprint.status.release import version
-from tests.plugin.cli.blueprint.support import FAILURE_KEYS, register, run
+from tests.plugin.cli.blueprint.support import AUTH, FAILURE_KEYS, register, run
 
 
 @pytest.mark.parametrize(
@@ -102,6 +102,13 @@ def test_a_bad_pin_at_the_root_stops_a_command_run_in_a_folder_below_it(repo, cl
     code, reply = cli("status", "show")
     assert (code, reply["error"]) == (1, "environment")
     assert str(repo / ".workbench.toml") in reply["message"]
+
+
+def test_a_command_stopped_by_the_settings_file_has_written_nothing(repo, cli):
+    (repo / ".workbench.toml").write_text("not toml")
+    code, reply = cli("tree", "init", stdin=AUTH)
+    assert (code, reply["error"]) == (1, "environment")
+    assert not (repo / "blueprint").exists()
 
 
 def test_every_flag_a_command_takes_is_in_its_usage():

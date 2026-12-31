@@ -3,10 +3,13 @@ import os
 import shlex
 import subprocess
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
+from blueprint.record import removal
 from blueprint.shared import repo as repository
+from blueprint.tree import store as tree
 from blueprint.unit.model import UNIT_NUMBER_SHAPE
 from tests.plugin.cli.blueprint.support import (
     AUTH,
@@ -698,6 +701,27 @@ def test_remove_checks_and_deletes_under_the_repositorys_lock_and_checks_git_und
     code, reply = cli("record", "remove", "auth")
     assert code == 0, reply
     assert held == {"uncommitted": (True, True), "discard": (True, True)}
+
+
+def test_remove_looks_for_records_beneath_and_for_references_under_the_repositorys_lock(
+    two_records, repo, cli, monkeypatch
+):
+    held = {}
+
+    def probe(module: ModuleType, name: str) -> None:
+        called = getattr(module, name)
+
+        def probed(*args: object) -> object:
+            held.setdefault(name, []).append(lock_is_held(repo))
+            return called(*args)
+
+        monkeypatch.setattr(module, name, probed)
+
+    probe(tree, "records_under")
+    probe(removal, "references_to")
+    code, reply = cli("record", "remove", "auth")
+    assert code == 0, reply
+    assert {name: set(seen) for name, seen in held.items()} == {"records_under": {True}, "references_to": {True}}
 
 
 def test_a_removal_that_fails_halfway_is_refused_with_the_command_that_brings_the_files_back(

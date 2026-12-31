@@ -165,6 +165,26 @@ def test_a_file_elsewhere_never_gets_the_units_of_the_sessions_repository(hook, 
     assert not (tmp_path / "ran").exists()
 
 
+def test_a_file_reached_through_a_symlinked_folder_is_found_in_its_repository(hook, repo, tmp_path):
+    (tmp_path / "short").symlink_to(repo / "src", target_is_directory=True)
+    assert note(hook, tmp_path, tmp_path / "short" / "login.py")
+    assert (tmp_path / "ran").read_text() == f"{repo.resolve()} links show src/login.py\n"
+
+
+def test_a_file_linked_in_a_record_beneath_another_is_found(hook, repo, tmp_path):
+    (repo / "blueprint" / "top").mkdir()
+    (repo / "blueprint" / "auth").rename(repo / "blueprint" / "top" / "auth")
+    assert note(hook, tmp_path, repo / "src" / "login.py")
+
+
+def test_a_folder_above_the_repository_that_is_not_ascii_does_not_run_the_command(hook, repo, tmp_path):
+    (tmp_path / "é").mkdir()
+    moved = repo.rename(tmp_path / "é" / "repo")
+    assert note(hook, tmp_path, moved / "src" / "unlinked.py") is None
+    assert not (tmp_path / "ran").exists()
+    assert note(hook, tmp_path, moved / "src" / "login.py")
+
+
 @pytest.mark.parametrize("name", ["[id].tsx", 'a "b".py'])
 def test_a_linked_file_with_special_characters_in_its_name_is_found(hook, repo, tmp_path, name):
     links = repo / "blueprint" / "auth" / ".links" / "D002.links.json"
