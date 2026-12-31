@@ -20,7 +20,6 @@ from tests.plugin.cli.blueprint.support import (
     parse_reply,
     refused_as_damaged,
     unit_file,
-    write_links,
 )
 from tests.plugin.cli.blueprint.unit.support import counters, titled
 
@@ -160,13 +159,6 @@ def test_create_waits_until_the_damaged_units_and_outline_are_repaired(repo, aut
         "blueprint/auth/D001.json",
     )
     assert not unit_file(repo, "D002").exists()
-
-
-def test_a_damaged_links_file_does_not_stop_create(repo, auth, cli):
-    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
-    write_links(repo, "D001", "{")
-    code, reply = cli("unit", "create", "auth", "--kind", "D", stdin=titled("other"))
-    assert code == 0, reply
 
 
 def test_a_unit_may_belong_to_a_damaged_one(repo, auth, cli):

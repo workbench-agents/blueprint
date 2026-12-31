@@ -5,8 +5,8 @@
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 21,
-      "name": "revise: it changes what a unit says or where it sits; revise: the unit keeps its number",
-      "fingerprint": "6b7a-7076ff43a24ea052"
+      "name": "revise: it changes what a unit says or where it sits; revise: the unit keeps its number, so what names it still leads to it",
+      "fingerprint": "6b7a-8d6c0c996a1b6de2"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
@@ -19,13 +19,19 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 9,
+      "name": "test_a_damaged_unit_is_revised_whatever_its_file_holds: it repairs a damaged one",
+      "fingerprint": "af34-796f289feb493fee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 9,
       "name": "test_revise_moves_a_unit_to_another_place_and_takes_its_place_away: it changes what a unit says or where it sits",
       "fingerprint": "c220-97e4d0103bff6817"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 11,
-      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: the unit keeps its number",
+      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: it changes what a unit says or where it sits; test_revise_overwrites_the_unit_and_keeps_its_id: the unit keeps its number, so what names it still leads to it",
       "fingerprint": "9ca7-683ef5745f0d89f6"
     },
     {
@@ -33,6 +39,12 @@
       "lines": 10,
       "name": "test_revise_repairs_each_of_several_damaged_units_and_keeps_its_id: it repairs a damaged one",
       "fingerprint": "bc45-ee9d6426facccf21"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 6,
+      "name": "test_revise_writes_the_unit_it_belongs_to: it changes what a unit says or where it sits",
+      "fingerprint": "1761-4535417e2ef266e7"
     }
   ],
   "references": {

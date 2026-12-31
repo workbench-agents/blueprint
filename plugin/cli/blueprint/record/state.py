@@ -17,7 +17,10 @@ class RecordState(DescribedEnum):
 
 
 # Told with a system's state, which else reads as that of its own units.
-OF_COMPONENTS = "The components beneath it. Its own units are not counted: `links check` names those never linked."
+OF_COMPONENTS = (
+    "`state` and `unit_states` are of the components beneath it, not of its own units: `links check` names those of "
+    "them that were never linked, in `system_unlinked`."
+)
 
 
 @dataclass(frozen=True)
@@ -57,7 +60,6 @@ def state_of(record: Loaded) -> State:
 
 
 def computed(counts: dict[UnitState, int]) -> RecordState:
-    # Declared unproven counts as verified (D023) once a links file can say it.
     if counts[UnitState.IMPLEMENTED] + counts[UnitState.VERIFIED] == 0:
         return RecordState.PLANNED
     if counts[UnitState.VERIFIED] == sum(counts.values()):

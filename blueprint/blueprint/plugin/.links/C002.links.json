@@ -12,13 +12,13 @@
       "file": "plugin/bin/blueprint",
       "lines": 2,
       "name": "pinned: the indexes: No index but PyPI is asked",
-      "fingerprint": "091e-99af418a505bce42"
+      "fingerprint": "db4c-0e3d8e97452802ff"
     },
     {
       "file": "plugin/bin/blueprint",
       "lines": 5,
       "name": "pinned: uvx, with no lock: A pinned run takes the newest pydantic within pyproject's range, unless the user's uv settings say otherwise",
-      "fingerprint": "a600-763fbac5c95c56c8"
+      "fingerprint": "a600-02eb411c879ce5bd"
     },
     {
       "file": "plugin/bin/blueprint",
@@ -48,15 +48,15 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 14,
-      "name": "test_an_index_the_user_added_is_not_asked_for_a_pinned_releases_packages: No index but PyPI is asked",
-      "fingerprint": "9162-9432384754dbd59e"
+      "lines": 6,
+      "name": "test_a_refusal_of_a_pinned_release_fetched_before_is_not_asked_for_again_with_the_network: the network is asked only when one is missing",
+      "fingerprint": "5dfe-64f725b127e6c4f1"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 6,
-      "name": "test_the_users_index_does_not_stop_a_pinned_release: No index but PyPI is asked",
-      "fingerprint": "b944-33f949403d37288c"
+      "lines": 7,
+      "name": "test_an_index_the_user_set_is_not_asked_for_a_pinned_releases_packages: No index but PyPI is asked",
+      "fingerprint": "c82b-3a27732d10cde267"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",

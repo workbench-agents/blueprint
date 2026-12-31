@@ -72,21 +72,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 19,
-      "name": "test_remove_checks_and_deletes_under_the_repositorys_lock_and_checks_git_under_the_records_too: record remove holds the repository's lock while it checks and deletes; test_remove_checks_and_deletes_under_the_repositorys_lock_and_checks_git_under_the_records_too: it holds the record's own lock from its last check, of what git holds, until the files are gone",
-      "fingerprint": "b2e0-df81a640afc06bf9"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 19,
-      "name": "test_remove_looks_for_records_beneath_and_for_references_under_the_repositorys_lock: record remove holds the repository's lock while it checks and deletes",
-      "fingerprint": "585f-740d502d598f04f8"
+      "lines": 22,
+      "name": "test_every_step_of_a_removal_runs_under_its_locks: record remove holds the repository's lock while it checks and deletes; test_every_step_of_a_removal_runs_under_its_locks: it holds the record's own lock from its last check, of what git holds, until the files are gone",
+      "fingerprint": "6aaf-ab284c5daf521cfd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 5,
-      "name": "test_remove_holds_the_records_lock: as unit create, unit revise, unit remove and outline revise do",
-      "fingerprint": "79cc-672359094a3eb63c"
+      "lines": 6,
+      "name": "test_remove_checks_what_git_holds_and_deletes_under_the_records_lock: as unit create, unit revise, unit remove and outline revise do",
+      "fingerprint": "4169-989190e298a87f3c"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_writing.py",

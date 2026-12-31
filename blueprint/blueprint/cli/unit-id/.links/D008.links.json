@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "563dc01257c3d691",
   "anchors": [
     {
@@ -17,10 +17,16 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: the short name stands before it only from outside",
+      "fingerprint": "5b11-50382924d3aeface"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "lines": 4,
-      "name": "test_a_unit_number_that_holds_its_parents_is_refused: it holds the kind and the number alone",
-      "fingerprint": "20e5-bd090285ae5ff8bd"
+      "lines": 10,
+      "name": "test_a_missing_or_malformed_unit_number_is_refused: it holds the kind and the number alone",
+      "fingerprint": "774b-815b52865fe89f96"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",

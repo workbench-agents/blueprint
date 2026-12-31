@@ -6,7 +6,7 @@ import pytest
 
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.repo import discard, uncommitted
-from tests.plugin.cli.blueprint.support import AUTH, commit_all, record_file
+from tests.plugin.cli.blueprint.support import AUTH, SYSTEM, commit_all, record_file
 
 
 def test_the_repository_is_found_from_a_folder_inside_it(repo, cli, monkeypatch):
@@ -97,3 +97,16 @@ def test_a_staged_rename_counts_once_by_its_new_path(repo):
     commit_all(repo)
     subprocess.run(["git", "mv", "D001.json", "D002.json"], cwd=folder, check=True)
     assert uncommitted(repo, [folder]) == ["blueprint/auth/D002.json"]
+
+
+def test_a_rename_that_is_not_staged_counts_once_by_its_new_path(repo, cli):
+    cli("tree", "init", stdin=SYSTEM)
+    cli("record", "create", "--under", "blueprint", stdin=AUTH)
+    folder = repo / "blueprint" / "blueprint" / "auth"
+    (folder / "draft.md").write_text("mine")
+    commit_all(repo)
+    (folder / "draft.md").rename(folder / "notes.md")
+    subprocess.run(["git", "add", "--intent-to-add", "notes.md"], cwd=folder, check=True)
+    code, reply = cli("record", "remove", "auth")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert reply["message"].endswith("has files git does not hold yet: blueprint/blueprint/auth/notes.md.")

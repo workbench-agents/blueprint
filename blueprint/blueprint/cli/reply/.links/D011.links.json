@@ -35,6 +35,12 @@
       "fingerprint": "1f2d-33335ef70dbb6253"
     },
     {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_without_uv_the_reply_is_an_environment_error: the launcher answers in the same form",
+      "fingerprint": "ebf2-eecae580847a377d"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "lines": 9,
       "name": "test_a_command_cannot_overwrite_the_envelope: a command's fields may not take a name of the envelope",

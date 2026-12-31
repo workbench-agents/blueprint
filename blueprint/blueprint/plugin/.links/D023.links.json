@@ -4,42 +4,72 @@
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
-      "lines": 5,
-      "name": "a pinned release is in uv's cache",
-      "fingerprint": "a600-763fbac5c95c56c8"
-    },
-    {
-      "file": "plugin/bin/blueprint",
       "lines": 2,
-      "name": "the CLI's environments and compiled files are kept there",
+      "name": "launcher: the CLI's environments and compiled files are kept there",
       "fingerprint": "925b-3425c65a9767069d"
     },
     {
       "file": "plugin/bin/blueprint",
       "lines": 1,
-      "name": "the commit of a pinned tag is kept there",
+      "name": "launcher: the commit of a pinned tag is kept there",
       "fingerprint": "c744-c744ba0842f0f038"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 6,
+      "name": "launcher: what is deleted is made anew",
+      "fingerprint": "68c0-5a2e7b442e67cbcd"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 11,
+      "name": "launcher: what is deleted is made anew",
+      "fingerprint": "eed6-bd3dd72dd400704c"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 5,
+      "name": "pinned: a pinned release is in uv's cache",
+      "fingerprint": "a600-02eb411c879ce5bd"
     },
     {
       "file": "plugin/hooks/linked-units.sh",
       "lines": 1,
-      "name": "the units a session was shown are kept there",
+      "name": "linked-units: the units a session was shown are kept there",
       "fingerprint": "74c5-74c508132f27424f"
     },
     {
       "file": "plugin/hooks/release-note.sh",
       "lines": 5,
-      "name": "the newest release is kept there",
+      "name": "release-note: the newest release is kept there",
       "fingerprint": "f104-a25898ea50494046"
     },
     {
       "file": "plugin/lib/pin.sh",
       "lines": 6,
-      "name": "Blueprint's folder of the user's cache",
+      "name": "cache_dir: Blueprint's folder of the user's cache",
       "fingerprint": "60cc-f696540b2f95c06d"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_a_first_run_fetches_what_the_cli_needs: what is deleted is made anew",
+      "fingerprint": "d281-93dc4cbb0ede6492"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_pin_to_another_release_runs_that_release: the commit of a pinned tag is kept there; test_a_pin_to_another_release_runs_that_release: what is deleted is made anew",
+      "fingerprint": "abe0-7f8b99e6fe9c97f9"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 5,
+      "name": "test_a_pinned_release_is_given_the_whole_call_fetched_before_or_not: what is deleted is made anew",
+      "fingerprint": "12b7-e8579a034d683f6d"
+    },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 12,
@@ -89,5 +119,15 @@
       "fingerprint": "af79-037976b42a731f47"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The CLI's compiled files are in that folder",
+      "note": "No test looks for cache/blueprint/pycache. With PYTHONPYCACHEPREFIX=\"pycache\" at bin/blueprint:101, $cache/ left out, Python writes a folder pycache in the folder the command runs in, so in the user's repository, and every test stays green: P2 lists the plugin's files alone, and no test lists the folder the launcher ran in. An assert in P2 that cache/blueprint/pycache is there would prove it."
+    },
+    {
+      "claim": "Nothing goes in a repository",
+      "note": "The same break as for the compiled files: PYTHONPYCACHEPREFIX=\"pycache\" at bin/blueprint:101 writes into the repository the command runs in, and no test lists that folder. For the environment, the tag's commit, the newest release and what was shown, P1, P6, P11 and P9 look in the cache itself, so a file put elsewhere is caught."
+    }
+  ]
 }

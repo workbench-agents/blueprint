@@ -1,26 +1,56 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "70e6b40a025db327",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 8,
-      "name": "take_number",
+      "name": "take_number: the number is never handed out again after the unit is removed",
       "fingerprint": "ba82-00939e6adbfb5710"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 1,
+      "name": "the one place a number is taken: the number is never handed out again after the unit is removed",
+      "fingerprint": "a288-a288f6fa761c7e06"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 2,
+      "name": "written under the number given: a unit keeps its number through every rewording",
+      "fingerprint": "64db-8f9266c68d364ee4"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
-      "lines": 13,
-      "name": "test_a_refused_create_writes_nothing_and_uses_up_no_number",
-      "fingerprint": "af34-a08ddd8613335712"
+      "lines": 14,
+      "name": "test_a_unit_whose_file_cannot_be_written_never_shares_its_number: the number is never handed out again after the unit is removed",
+      "fingerprint": "40a2-fa4ac61194cc44bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 6,
-      "name": "test_the_number_of_a_deleted_unit_is_not_handed_out_again",
+      "name": "test_the_number_of_a_deleted_unit_is_not_handed_out_again: the number is never handed out again after the unit is removed",
       "fingerprint": "1735-b1f2ed7d3320f3de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 17,
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: the number is never handed out again after the unit is removed",
+      "fingerprint": "2616-f54511bfccbb588e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 11,
+      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: a unit keeps its number through every rewording",
+      "fingerprint": "9ca7-683ef5745f0d89f6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 10,
+      "name": "test_revise_repairs_each_of_several_damaged_units_and_keeps_its_id: a unit keeps its number through every rewording",
+      "fingerprint": "bc45-ee9d6426facccf21"
     }
   ],
   "references": {}

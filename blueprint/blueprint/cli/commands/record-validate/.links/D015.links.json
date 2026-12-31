@@ -36,15 +36,9 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "lines": 6,
-      "name": "test_a_faulty_of_is_reported_after_units_that_are_sound: of is at fault when it names no unit of the record",
-      "fingerprint": "2ce7-06aef8bf188ba01c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "lines": 6,
-      "name": "test_every_unit_of_a_longer_circle_is_reported: of is at fault when it leads back to the unit through other units",
-      "fingerprint": "6d13-4dc43fbda5e8c726"
+      "lines": 7,
+      "name": "test_every_unit_of_a_circle_that_follows_sound_ones_is_reported: of is at fault when it leads back to the unit through other units",
+      "fingerprint": "e3f4-34e1299213606cc1"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
@@ -59,5 +53,7 @@
       "fingerprint": "3a4d-2e3529c21bf8047c"
     }
   ],
-  "references": {}
+  "references": {
+    "unit:D007": "4fd827b6c8f08640"
+  }
 }

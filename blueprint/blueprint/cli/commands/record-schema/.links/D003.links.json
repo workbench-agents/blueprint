@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 10,
-      "name": "schema: it tells what record create and tree init take",
+      "name": "schema: it tells what record create and tree init take; schema, each type with its description: it tells what each type is for",
       "fingerprint": "5099-a314c7ba80d5caf9"
     },
     {
@@ -22,6 +22,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 6,
+      "name": "test_a_type_has_the_same_description_named_or_not: it tells what each type is for",
+      "fingerprint": "006a-c320141de09f8e7b"
+    },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 6,

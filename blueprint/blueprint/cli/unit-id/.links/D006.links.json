@@ -49,6 +49,12 @@
       "lines": 1,
       "name": "revise keeps the id: The relation is never part of the id",
       "fingerprint": "64db-64db7393eac5bb4b"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/writing.py",
+      "lines": 3,
+      "name": "check_of, a loop is refused: A unit with an of may itself be named, so units form a tree of any depth",
+      "fingerprint": "62b5-3bd39273d2240e08"
     }
   ],
   "proofs": [
@@ -72,15 +78,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "lines": 4,
-      "name": "test_a_unit_number_that_holds_its_parents_is_refused: The relation is never part of the id",
-      "fingerprint": "20e5-bd090285ae5ff8bd"
+      "lines": 10,
+      "name": "test_a_missing_or_malformed_unit_number_is_refused: The relation is never part of the id",
+      "fingerprint": "774b-815b52865fe89f96"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
       "name": "test_of_names_a_unit_that_is_in_the_record: A unit names the unit it belongs to in the field of",
       "fingerprint": "f582-96d42b539abbdd65"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 10,
+      "name": "test_a_unit_cannot_belong_to_one_beneath_it: A unit with an of may itself be named, so units form a tree of any depth",
+      "fingerprint": "3ec9-5557458b7ad46d4d"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",

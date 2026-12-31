@@ -1,7 +1,10 @@
+import contextlib
+import shutil
 from pathlib import Path
 
 import pytest
 
+from tests.plugin.cli.blueprint.links.support import answered
 from tests.plugin.cli.blueprint.support import (
     AUTH,
     UNIT,
@@ -11,13 +14,24 @@ from tests.plugin.cli.blueprint.support import (
 from tests.plugin.cli.blueprint.unit.support import LOGIN, TEST, titled
 
 
-@pytest.fixture
-def three(repo, auth, cli) -> Path:
-    # auth (a code record at the top) with D001, D002 belonging to D001, and R001 rejected for D001; committed.
-    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
-    cli("unit", "create", "auth", "--kind", "D", stdin=titled("Hash them", of="D001"))
-    cli("unit", "create", "auth", "--kind", "R", stdin=titled("Plain text", of="D001"))
+@pytest.fixture(scope="session")
+def three_template(tmp_path_factory) -> Path:
+    # Built once, before any test has patched something. A test gets a copy.
+    repo = tmp_path_factory.mktemp("three")
+    (repo / ".git").mkdir()
+    with contextlib.chdir(repo):
+        answered("tree", "init", stdin=AUTH)
+        answered("unit", "create", "auth", "--kind", "D", stdin=UNIT)
+        answered("unit", "create", "auth", "--kind", "D", stdin=titled("Hash them", of="D001"))
+        answered("unit", "create", "auth", "--kind", "R", stdin=titled("Plain text", of="D001"))
     commit_all(repo)
+    return repo
+
+
+@pytest.fixture
+def three(three_template, repo) -> Path:
+    # auth (a code record at the top) with D001, D002 belonging to D001, and R001 rejected for D001; committed.
+    shutil.copytree(three_template, repo, dirs_exist_ok=True)
     return repo / "blueprint" / "auth"
 
 
