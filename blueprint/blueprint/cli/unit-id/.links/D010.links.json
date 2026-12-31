@@ -9,6 +9,12 @@
       "fingerprint": "efbb-7e6c9fc2b5383ef9"
     },
     {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 7,
+      "name": "delete: an id no unit has is not_found, with the units there are",
+      "fingerprint": "c0fe-88455a4fb9d3e313"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/store.py",
       "lines": 8,
       "name": "check_numbers: what is no id is invalid_input, with the form",
@@ -36,9 +42,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
-      "lines": 8,
+      "lines": 10,
       "name": "test_a_missing_or_malformed_unit_number_is_refused: what is no id is invalid_input, with the form",
-      "fingerprint": "774b-c9d89622887ac624"
+      "fingerprint": "774b-815b52865fe89f96"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 6,
+      "name": "test_one_missing_unit_removes_none: an id no unit has is not_found, with the units there are",
+      "fingerprint": "9a4e-7d04236207021d89"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",

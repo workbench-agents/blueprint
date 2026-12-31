@@ -47,6 +47,12 @@
       "fingerprint": "61c1-54ebfad050b2cd65"
     },
     {
+      "file": "tests/plugin/cli/blueprint/outline/test_store.py",
+      "lines": 6,
+      "name": "test_a_folder_in_place_of_the_outline_is_neither_a_damaged_outline_nor_a_missing_one: a file the system cannot read is not one",
+      "fingerprint": "ae70-c8654a8fc2c439d2"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
       "lines": 7,
       "name": "test_a_counter_at_or_below_an_existing_unit_is_a_conflict: a unit file, outline.json, a links file and record.json that cannot be used are covered, a counter too low included",
@@ -78,7 +84,7 @@
     }
   ],
   "references": {
-    "plugin:D007": "1b4c89eee59fd28b",
+    "plugin:D007": "4d506fac492a4bc8",
     "record-validate:D005": "7c2d00ca77f26863",
     "reply:D009": "261e31da78703e43"
   }
