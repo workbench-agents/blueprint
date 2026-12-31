@@ -28,9 +28,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "lines": 21,
+      "lines": 20,
       "name": "state_of, computed: its state is computed from its units",
-      "fingerprint": "7c54-12314a8f9eeca388"
+      "fingerprint": "7c54-95bb906a7792172e"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",

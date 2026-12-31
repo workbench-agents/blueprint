@@ -4,9 +4,21 @@
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
+      "lines": 1,
+      "name": "a pinned release's reply is handed on: every call is answered with one JSON object",
+      "fingerprint": "7877-787711d2cfa66423"
+    },
+    {
+      "file": "plugin/bin/blueprint",
       "lines": 5,
       "name": "every call is answered with one JSON object",
       "fingerprint": "9a0a-0bb8e233cedfe849"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 1,
+      "name": "the CLI's reply is handed on: every call is answered with one JSON object",
+      "fingerprint": "ed33-ed330909e00ed347"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
@@ -24,6 +36,18 @@
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_pin_to_another_release_runs_that_release: every call is answered with one JSON object",
+      "fingerprint": "abe0-7f8b99e6fe9c97f9"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_the_command_runs_by_name_from_any_folder: every call is answered with one JSON object",
+      "fingerprint": "cbeb-87c51f46ada54e3b"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 11,
       "name": "test_when_the_cli_gives_no_reply_the_launcher_answers: every call is answered with one JSON object",
       "fingerprint": "5ba0-a91f4f95f9aea4c8"
@@ -33,6 +57,12 @@
       "lines": 7,
       "name": "test_any_other_reply_names_only_status_show_as_next: it says whether it was done, what it gave or why not, and what can be run next",
       "fingerprint": "af34-dbb6617eaec9cc07"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 7,
+      "name": "test_help_and_no_command_list_every_command: it says whether it was done, what it gave or why not, and what can be run next",
+      "fingerprint": "e0e7-1786e29ccde5cbb6"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",

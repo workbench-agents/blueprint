@@ -5,13 +5,13 @@
     {
       "file": "plugin/cli/blueprint/outline/model.py",
       "lines": 33,
-      "name": "Outline: it covers declared sections, marks and where a unit sits",
+      "name": "Outline: it covers declared sections and marks",
       "fingerprint": "4959-0b2681e8f2317e7c"
     },
     {
       "file": "plugin/cli/blueprint/outline/places.py",
       "lines": 34,
-      "name": "Places: it covers declared sections, marks and where a unit sits",
+      "name": "Places: it covers declared sections and marks",
       "fingerprint": "f69a-ffb222963ca642cd"
     },
     {
@@ -31,13 +31,25 @@
       "lines": 3,
       "name": "Coverage.marking: a place marked is still in the outline, with its reason",
       "fingerprint": "359b-b66622e06eb089fc"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 14,
+      "name": "Coverage.missing: it covers what covers a place",
+      "fingerprint": "244f-76190013cc9b77a7"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 20,
+      "name": "cover, each unit in its place: it covers where a unit sits",
+      "fingerprint": "5782-bc76e4d61377300b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_places.py",
       "lines": 21,
-      "name": "test_applied_adds_the_declared_sections_and_a_mark_on_a_topic_covers_its_sections: it covers declared sections, marks and where a unit sits",
+      "name": "test_applied_adds_the_declared_sections_and_a_mark_on_a_topic_covers_its_sections: it covers declared sections and marks",
       "fingerprint": "1fb5-54acf688dcb7f632"
     },
     {
@@ -57,6 +69,30 @@
       "lines": 7,
       "name": "test_a_mark_on_a_section_is_carried_by_the_section: a place marked is still in the outline, with its reason",
       "fingerprint": "a9af-36d208a9ff3830ad"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 4,
+      "name": "test_a_unit_in_a_section_covers_its_topic_but_not_the_other_sections: it covers what covers a place",
+      "fingerprint": "a824-10f0add03fd20281"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 3,
+      "name": "test_a_unit_on_a_topic_alone_leaves_its_required_sections_missing: it covers what covers a place",
+      "fingerprint": "d4c1-13bb65699d442106"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 11,
+      "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent: it covers where a unit sits",
+      "fingerprint": "b845-6d6d95c360d063b7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 7,
+      "name": "test_the_units_of_one_place_are_listed_by_kind_and_number: it covers where a unit sits",
+      "fingerprint": "793a-f77268eed1cd11fd"
     }
   ],
   "references": {

@@ -1,7 +1,7 @@
 {
   "id": "D012",
   "title": "A claim whose test is not linked is marked apart from one no test proves",
-  "statement": "A claim its proofs do not hold, and that needs a test ([[D014]]), is `unlinked` when tests not linked would close the gap, else `unproven`; one they close in part is split in two. The note names the tests. A unit with an unlinked claim is a wrong link, and none of its claims is kept as unproven.",
+  "statement": "A claim its proofs do not hold, and that needs a test ([[D014]]), is `unlinked` when tests not linked would close the gap, else `unproven`; one they close in part is split in two. The note names the tests. An unlinked claim makes a unit that is not broken a wrong link ([[D006]]), and no claim is kept as unproven.",
   "why": "Five of the first six gaps had a test that was only not linked, and were counted like the one that had none (#585). The test has no field: sync judges the unit again and finds its lines itself. Delegated (U4), #608.",
   "topic": "interface",
   "section": "input"

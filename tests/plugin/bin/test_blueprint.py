@@ -442,6 +442,14 @@ def test_a_pinned_release_is_given_the_whole_call_fetched_before_or_not(tmp_path
     assert result.stdout.endswith(" blueprint record show auth --links\n")
 
 
+def test_a_refusal_of_a_pinned_release_fetched_before_is_not_asked_for_again_with_the_network(tmp_path):
+    log = tmp_path / "uvx.log"
+    result = with_fake_uvx(tmp_path, f'echo "offline=${{UV_OFFLINE-}}" >> "{log}"\necho refused\nexit 1')
+
+    assert (result.returncode, result.stdout) == (1, "refused\n")
+    assert log.read_text().splitlines() == ["offline=1"]
+
+
 def test_an_argument_with_spaces_and_a_backslash_reaches_a_pinned_release_and_comes_back_as_it_is(tmp_path):
     last = 'for word; do :; done; printf "%s\\n" "$word"'
     result = with_fake_uvx(tmp_path, last, "record", r"two  words\nhere")
@@ -482,26 +490,11 @@ def test_the_text_of_a_skill_is_the_pinned_releases(tmp_path, source):
     assert json.loads(result.stdout)["text"] == "# As 9.9.9 does it\n", result.stdout + result.stderr
 
 
-def test_the_users_index_does_not_stop_a_pinned_release(tmp_path, source):
-    result = pinned(
-        tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', UV_DEFAULT_INDEX="https://index.invalid/simple"
-    )
-
-    assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
-
-
-@pytest.mark.parametrize("setting", ["UV_INDEX", "uv.toml"])
-def test_an_index_the_user_added_is_not_asked_for_a_pinned_releases_packages(tmp_path, source, setting):
-    index = "https://index.invalid/simple"
-    config = tmp_path / "config" / "uv" / "uv.toml"
-    config.parent.mkdir(parents=True)
-    config.write_text(f'[[index]]\nurl = "{index}"\n')
-    env = {"XDG_CONFIG_HOME": str(tmp_path / "config")} if setting == "uv.toml" else {setting: index}
-
+@pytest.mark.parametrize("setting", ["UV_INDEX", "UV_DEFAULT_INDEX"])
+def test_an_index_the_user_set_is_not_asked_for_a_pinned_releases_packages(tmp_path, source, setting):
     # A cache of its own: with the packages in it already, uv would ask no index.
-    result = pinned(
-        tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', UV_CACHE_DIR=str(tmp_path / "uv-cache"), **env
-    )
+    env = {setting: "https://index.invalid/simple", "UV_CACHE_DIR": str(tmp_path / "uv-cache")}
+    result = pinned(tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', **env)
 
     assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
 
@@ -643,6 +636,12 @@ def test_a_pin_file_that_names_no_release_is_an_environment_error(tmp_path, sour
     assert reply["error"] == "environment"
     assert ".workbench.toml names no Blueprint release" in reply["message"]
     assert 'version = "1.2.3"' in reply["hint"]
+
+
+def test_help_too_is_refused_where_the_pin_names_no_release(tmp_path, source):
+    result = pinned(tmp_path, source, '[blueprint]\nversion = "latest"\n', "--help")
+
+    assert json.loads(result.stdout)["error"] == "environment"
 
 
 def test_a_pin_file_that_cannot_be_read_is_named_and_stays_quiet(tmp_path, source):

@@ -1,25 +1,73 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "309d6617b8a0c6e9",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/model.py",
-      "lines": 3,
-      "name": "Line, SectionName",
-      "fingerprint": "87ca-ac9c544b3f34de5f"
+      "lines": 1,
+      "name": "DeclaredSection.description: A section's description and a mark's reason are one line of at most 300 characters, as a unit's why is",
+      "fingerprint": "683a-683a2a1c797f328a"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/model.py",
+      "lines": 1,
+      "name": "DeclaredSection.section: A section's name follows the pattern of a record's short name",
+      "fingerprint": "be15-be154dfb5ab8abfa"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/model.py",
+      "lines": 1,
+      "name": "Line: A section's description and a mark's reason are one line of at most 300 characters, as a unit's why is",
+      "fingerprint": "775b-775b294e33701716"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/model.py",
+      "lines": 1,
+      "name": "NotApplicable.reason: A section's description and a mark's reason are one line of at most 300 characters, as a unit's why is",
+      "fingerprint": "79c7-79c7ffb17f745b44"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/model.py",
+      "lines": 1,
+      "name": "SectionName: A section's name follows the pattern of a record's short name",
+      "fingerprint": "c0d5-c0d58b9bbc16fa2f"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/text.py",
+      "lines": 10,
+      "name": "within: A section's description and a mark's reason are one line of at most 300 characters, as a unit's why is",
+      "fingerprint": "a565-d114c1ad4a2513af"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 1,
+      "name": "WHY_LIMIT: A section's description and a mark's reason are one line of at most 300 characters, as a unit's why is",
+      "fingerprint": "4f68-4f681a0ae7d22dc9"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
       "lines": 7,
-      "name": "test_a_text_a_little_over_its_limit_is_accepted_and_trimmed",
+      "name": "test_a_text_a_little_over_its_limit_is_accepted_and_trimmed: A section's description and a mark's reason are one line of at most 300 characters, as a unit's why is",
       "fingerprint": "f627-a7c67eb55a4af337"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_model.py",
+      "lines": 27,
+      "name": "test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: A section's name follows the pattern of a record's short name; test_an_outline_that_does_not_fit_the_model_is_refused_and_nothing_is_written: A section's description and a mark's reason are one line of at most 300 characters, as a unit's why is",
+      "fingerprint": "af34-ed8952983e366fd7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_model.py",
+      "lines": 3,
+      "name": "test_the_reason_of_a_mark_a_little_over_its_limit_is_accepted_too: A section's description and a mark's reason are one line of at most 300 characters, as a unit's why is",
+      "fingerprint": "ba78-13d53e91e486e9af"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_model.py",
       "lines": 10,
-      "name": "test_the_schema_holds_the_sections_and_the_marks_with_their_limits",
+      "name": "test_the_schema_holds_the_sections_and_the_marks_with_their_limits: A section's description and a mark's reason are one line of at most 300 characters, as a unit's why is",
       "fingerprint": "162e-e1f121ef100c67c3"
     }
   ],

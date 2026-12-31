@@ -25,6 +25,12 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 9,
+      "name": "test_a_unit_asked_for_twice_is_shown_once: --unit narrows it, in the order given, one given twice once",
+      "fingerprint": "b6a7-90dceba46d85393f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
       "name": "test_an_extra_argument_is_refused: it takes the record's short name",
       "fingerprint": "af34-0177c39b2bcb8e52"
     },
@@ -35,10 +41,22 @@
       "fingerprint": "ae5f-bd04924470387873"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 19,
+      "name": "test_show_returns_all_units_or_only_the_ones_asked_for: --unit narrows it, in the order given, one given twice once",
+      "fingerprint": "e062-5176038e18c73ae4"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 15,
       "name": "test_units_named_with_unit_are_flat_in_the_order_asked_and_carry_their_of: --unit narrows it, in the order given, one given twice once",
       "fingerprint": "b26a-ef017ebc48e9856d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_args.py",
+      "lines": 5,
+      "name": "test_two_switches_are_both_taken: --citations and --links each add a field, in either format",
+      "fingerprint": "e7c5-db152c6feafb31d0"
     }
   ],
   "references": {}

@@ -5,28 +5,76 @@
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
       "lines": 9,
-      "name": "show: the reply",
+      "name": "show: coverage show returns the share of the lines that units are linked to",
       "fingerprint": "6aca-ad390f055da1c23a"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
-      "lines": 16,
-      "name": "measure: what the reply holds",
-      "fingerprint": "f69a-c17216c638c2743d"
+      "lines": 11,
+      "name": "Measured: In all and by file",
+      "fingerprint": "82dc-b49e2b89fc6d439a"
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
-      "lines": 23,
-      "name": "measured",
-      "fingerprint": "f69a-5f485152dd95a443"
+      "lines": 5,
+      "name": "lines_in: Every place counts: several in one file, and those of the units of every record",
+      "fingerprint": "8a8d-52cac200f9a582a6"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 8,
+      "name": "measure: coverage show returns the share of the lines that units are linked to",
+      "fingerprint": "26c9-835f95607f307d3e"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 5,
+      "name": "measured: coverage show returns the share of the lines that units are linked to",
+      "fingerprint": "420b-31d8de718e5a94e6"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 7,
+      "name": "read, the lines of every unit in step: Every place counts: several in one file, and those of the units of every record",
+      "fingerprint": "0a20-1e7fd10fddec6a59"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 3,
+      "name": "share: coverage show returns the share of the lines that units are linked to",
+      "fingerprint": "797c-ddfbb33686ed1dc9"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 1,
+      "name": "report_of, the links of every record: Every place counts: several in one file, and those of the units of every record",
+      "fingerprint": "5df3-5df3513c81337475"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 8,
+      "name": "test_the_units_of_every_record_are_counted_each_one: Every place counts: several in one file, and those of the units of every record",
+      "fingerprint": "2bf8-b59676d402bf50e7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 13,
+      "name": "test_a_file_no_unit_is_linked_to_counts_and_the_most_uncovered_come_first: In all and by file",
+      "fingerprint": "2e9b-77dc13b515c6f88f"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 17,
-      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file",
+      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: coverage show returns the share of the lines that units are linked to; test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: In all and by file",
       "fingerprint": "bd04-b367d4cd5622b7a0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 3,
+      "name": "test_each_place_in_a_file_covers_its_lines: Every place counts: several in one file, and those of the units of every record",
+      "fingerprint": "3b6b-c2318b244da52266"
     }
   ],
   "references": {}

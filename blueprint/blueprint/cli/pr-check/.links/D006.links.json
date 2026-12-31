@@ -1,21 +1,33 @@
 {
   "state": "implemented",
-  "wording": "c48cb937447f1749",
+  "wording": "26d0b2238873401d",
   "anchors": [
-    {
-      "file": ".github/workflows/records.yml",
-      "lines": 7,
-      "name": "it fails and prints the issues of each invalid record, with their fix",
-      "fingerprint": "5cc3-cf78ec9ce782986d"
-    },
     {
       "file": ".github/workflows/records.yml",
       "lines": 7,
       "name": "it fails and prints what it got when there is no reply it can read",
       "fingerprint": "0b1c-836354b6438dd53f"
+    },
+    {
+      "file": ".github/workflows/records.yml",
+      "lines": 6,
+      "name": "the loop: it fails and prints the issues of each invalid record, with their fix; the loop: A record the CLI refuses, as a folder whose name is no short name, is printed with that refusal, and the others still are",
+      "fingerprint": "5bba-a55d96aa7907aa1b"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/github/workflows/test_records.py",
+      "lines": 21,
+      "name": "test_a_record_the_cli_refuses_is_printed_with_the_refusal_and_the_others_with_their_issues: A record the CLI refuses, as a folder whose name is no short name, is printed with that refusal, and the others still are",
+      "fingerprint": "f028-0b0a97af522398b2"
+    },
+    {
+      "file": "tests/github/workflows/test_records.py",
+      "lines": 8,
+      "name": "test_a_refusal_of_the_whole_check_is_printed_with_its_error_and_its_hint: it fails and prints what it got when there is no reply it can read",
+      "fingerprint": "c606-cf55254886b70657"
+    },
     {
       "file": "tests/github/workflows/test_records.py",
       "lines": 9,
@@ -24,10 +36,18 @@
     },
     {
       "file": "tests/github/workflows/test_records.py",
+      "lines": 14,
+      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: it fails and prints what it got when there is no reply it can read",
+      "fingerprint": "02ee-fcecf97e0dd6de7f"
+    },
+    {
+      "file": "tests/github/workflows/test_records.py",
       "lines": 17,
       "name": "test_the_issues_of_every_invalid_record_are_printed_each_with_its_fix: it fails and prints the issues of each invalid record, with their fix",
       "fingerprint": "1afa-325dd77356461ff5"
     }
   ],
-  "references": {}
+  "references": {
+    "record-validate:D017": "b1d82d321cd182c0"
+  }
 }

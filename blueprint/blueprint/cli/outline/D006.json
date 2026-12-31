@@ -1,7 +1,7 @@
 {
   "id": "D006",
   "title": "One unit covers a required topic or section",
-  "statement": "A required topic or section with no unit and no mark is reported as missing. One unit covers a topic or a required section, for now.",
+  "statement": "A required topic or section with no unit and no mark is reported as missing, by `record validate` only once the record is no longer planned ([[record-validate:D014]]). One unit covers a topic or a required section, for now.",
   "why": "Sections say what must be addressed. Coverage says how much is there, and stays a separate rule.",
   "topic": "interface"
 }

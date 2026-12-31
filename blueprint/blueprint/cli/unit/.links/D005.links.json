@@ -78,6 +78,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 15,
+      "name": "test_a_field_that_does_not_fit_the_mark_of_its_claim_or_is_too_long_is_refused: no other field has the tolerance",
+      "fingerprint": "af34-f1be0295cac6c54d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 20,
       "name": "test_a_judgement_that_does_not_fit_itself_is_refused: no other field has the tolerance",
       "fingerprint": "af34-2d0115b5cabbeeb7"
@@ -87,12 +93,6 @@
       "lines": 6,
       "name": "test_every_text_over_its_limit_is_told_with_the_limit_and_its_length: no other field has the tolerance",
       "fingerprint": "6ef5-1eaf18670317ee24"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "lines": 3,
-      "name": "test_what_shows_that_a_difference_was_meant_is_refused_right_over_its_limit: no other field has the tolerance",
-      "fingerprint": "074e-1e07f4119eebd8dc"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
