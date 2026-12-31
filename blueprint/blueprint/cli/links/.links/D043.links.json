@@ -80,7 +80,7 @@
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 13,
       "name": "test_schema_returns_the_form_and_what_each_word_means: why it is high, from the closed list of sync:D007",
-      "fingerprint": "e89e-704e07004a44a183"
+      "fingerprint": "e89e-419b79e780d4a6fb"
     }
   ],
   "references": {

@@ -102,7 +102,7 @@
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 5,
       "name": "to_decide: to_decide names the units that wait, the most serious first",
-      "fingerprint": "a13d-9ead63f110aa95dc"
+      "fingerprint": "a13d-af54a42413953fdd"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -132,6 +132,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 6,
+      "name": "test_a_place_kept_is_not_gained_wherever_it_stands_among_those_left_out: the places a link sent for a linked unit gains and loses",
+      "fingerprint": "6c2a-796014632695c8a3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
       "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: each unit's impact, null if never linked; test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: whether its links were written",
       "fingerprint": "d81e-8412752cbc89d918"
@@ -141,6 +147,12 @@
       "lines": 5,
       "name": "test_a_proof_a_link_gains_is_told: the places a link sent for a linked unit gains and loses",
       "fingerprint": "638c-b4b57fc73df8ac4c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 15,
+      "name": "test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: to_decide names the units that wait, the most serious first",
+      "fingerprint": "9bd6-1a3c0e67998a03e4"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
@@ -207,6 +219,12 @@
       "lines": 8,
       "name": "test_of_two_places_with_the_same_text_the_one_left_out_is_told: the places a link sent for a linked unit gains and loses",
       "fingerprint": "758f-62e8e16dff0eaec5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 13,
+      "name": "test_schema_returns_the_form_and_what_each_word_means: to_decide names the units that wait, the most serious first",
+      "fingerprint": "e89e-419b79e780d4a6fb"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
