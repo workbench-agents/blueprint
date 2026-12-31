@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "c1df5b50d020f7a9",
   "anchors": [
     {
@@ -29,20 +29,20 @@
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 8,
-      "name": "Mark: and the closed lists of marks and verdicts; Mark: each word with what it means",
-      "fingerprint": "249f-df8ede1348de3338"
+      "name": "Mark: each word with what it means; Mark: and the closed lists of marks and verdicts",
+      "fingerprint": "249f-c469d00b8674caf2"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 12,
-      "name": "Verdict: and the closed lists of marks and verdicts; Verdict: each word with what it means",
+      "name": "Verdict: each word with what it means; Verdict: and the closed lists of marks and verdicts",
       "fingerprint": "62a5-c8032308b8787963"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 25,
       "name": "the longer meanings: each word with what it means",
-      "fingerprint": "57a9-1698128fc72ebec4"
+      "fingerprint": "57a9-2d1e14769b384915"
     }
   ],
   "proofs": [
@@ -55,7 +55,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 22,
-      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: verify schema returns the schema of what verify judge takes; test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: each word with what it means",
+      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: each word with what it means; test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: verify schema returns the schema of what verify judge takes",
       "fingerprint": "e1ad-035dc8cf3339de53"
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "bbfaf4ee2c308f10",
   "anchors": [
     {
@@ -24,7 +24,7 @@
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 7,
       "name": "NEEDS_NO_TEST_ABOUT: a claim that needs no test is neither",
-      "fingerprint": "9454-f990238a556af4be"
+      "fingerprint": "9454-8070e8d406af2686"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
@@ -41,7 +41,7 @@
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 5,
-      "name": "else unproven; one they close in part is split in two",
+      "name": "one they close in part is split in two; else unproven",
       "fingerprint": "84e7-f3d0da3d35924e0e"
     },
     {
@@ -52,15 +52,15 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 1,
-      "name": "unlinked when tests that are not linked would close the gap",
-      "fingerprint": "c490-c490cf104794dbf6"
+      "lines": 5,
+      "name": "the note names the tests; unlinked when tests that are not linked would close the gap",
+      "fingerprint": "283b-ca17ae10cd8054f2"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 5,
-      "name": "unlinked when tests that are not linked would close the gap; the note names the tests",
-      "fingerprint": "283b-ca17ae10cd8054f2"
+      "lines": 1,
+      "name": "unlinked when tests that are not linked would close the gap",
+      "fingerprint": "c490-c490cf104794dbf6"
     }
   ],
   "proofs": [
@@ -73,7 +73,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 13,
-      "name": "test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: a unit with an unlinked claim is a wrong link; test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: and none of its claims is kept as unproven",
+      "name": "test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: and none of its claims is kept as unproven; test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: a unit with an unlinked claim is a wrong link",
       "fingerprint": "4b92-5635ea59173dbd8d"
     },
     {
@@ -85,7 +85,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 22,
-      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: unlinked when tests that are not linked would close the gap; test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: else unproven; test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: a claim that needs no test is neither",
+      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: a claim that needs no test is neither; test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: unlinked when tests that are not linked would close the gap; test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: else unproven",
       "fingerprint": "e1ad-035dc8cf3339de53"
     },
     {

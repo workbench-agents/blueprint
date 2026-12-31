@@ -466,6 +466,12 @@ def test_a_claim_that_needs_no_test_says_what_was_read_or_searched(linked, cli):
     assert "a claim that is needs_no_test needs a note" in reply["message"]
 
 
+def test_a_claim_that_no_code_could_carry_is_told_to_need_a_note_and_is_refused_without(linked, cli):
+    assert "The note says" in cli("verify", "schema")[1]["marks"]["not_code"]
+    reply = refused(cli, judged(cli, PROVEN, {"claim": "who may ask", "mark": "not_code"}))
+    assert "a claim that is not_code needs a note" in reply["message"]
+
+
 def test_a_verified_unit_judged_otherwise_is_implemented_again(linked, cli):
     judge(cli, judged(cli))
     [unit] = judge(cli, judged(cli, UNPROVEN))["units"]

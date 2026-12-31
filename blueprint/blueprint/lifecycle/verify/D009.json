@@ -1,7 +1,7 @@
 {
   "id": "D009",
   "title": "A plain break is a slip someone who edits the line could make",
-  "statement": "A plain break leaves a part out, turns it round, changes a named value or a character an ordinary value has, puts a neighbour in its place, handles one of several, does what should not happen or, for a claim about order, moves a line. A condition made up to spare the tests is none, nor a break of what only another unit settles.",
+  "statement": "A plain break leaves a part out, turns it round, changes a named value or an ordinary character, puts a neighbour in its place, stops a loop at one of several, makes a line already there do what should not happen or, for order, moves a line. A condition made up to spare the tests is none, nor is what another unit settles.",
   "why": "Without a bound, each new judgement finds one more break that no test holds, and judging never settles (#614). Who would make it tells a slip from a new rule, which verifiers could not tell apart. Delegated (U4), #615.",
   "of": "D007"
 }

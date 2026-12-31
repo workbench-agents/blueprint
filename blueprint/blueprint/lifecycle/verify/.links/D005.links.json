@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "703fa4a49d5173ee",
   "anchors": [
     {
@@ -12,7 +12,7 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "it sees the units, their code and their tests",
-      "fingerprint": "0e33-0e33b8d8c1756f96"
+      "fingerprint": "cf73-cf7328406ffb6bec"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",

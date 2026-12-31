@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "f6396ee9d3e4f391",
   "anchors": [
     {
@@ -24,13 +24,13 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "the user can start it for any unit that can be judged, a record or the whole tree",
-      "fingerprint": "0e33-0e33b8d8c1756f96"
+      "fingerprint": "cedd-cedd5f9f402dee82"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "the user can start it for any unit that can be judged, a record or the whole tree",
-      "fingerprint": "cedd-cedd5f9f402dee82"
+      "fingerprint": "cf73-cf7328406ffb6bec"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",

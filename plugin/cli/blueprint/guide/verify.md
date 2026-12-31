@@ -10,14 +10,14 @@ What to verify is what the skill `/blueprint:verify` was given.
 
 1. `blueprint verify schema` returns the form of a judgement and what each word in it means. Judge with those words.
 2. `blueprint verify show` names the units that wait, by record, and apart from them those judged before that have a claim with no proof, which wait again once sync links them anew. Take all that wait, a record at a time. When you were given units, skip this call and take those, also one that does not wait.
-3. `blueprint verify show <record> --unit D003 --unit D004` gives each unit, the wording of the units it cites, and its anchors and proofs with their text, each under an id. Take about five at a time.
+3. `blueprint verify show <record> --unit D003 --unit D004` gives each unit, the wording of the units it cites, and its anchors and proofs with their text, each under an id. Take about three at a time.
 
 ## 2. Judge each unit
 
 1. **Split** the title and the statement into claims: each thing that can be true or false by itself. "Only", "never", "every", "without" and a list that reads as complete are claims too. Each item of a list is a claim, and so is each case a sentence joins: "an anchor or a proof changed or was lost" is four. A title sums up its statement: judge what it adds, and call it broken only when the statement does not narrow it. Split before you look at the places.
 2. **For each claim, find the anchor that carries it.** A heading, a name, a comment or a call to the code that does it is not that code: open what is called and see. A claim of something absent needs no anchor.
    For a claim about all cases ("every", "only", "always", "never", "means"), look for the case that breaks it: list what the claim covers with a search, and read each. One is enough to break the claim, though every anchor looks right.
-   Before you call a claim broken, look for a unit that settles the case: in the unit's own record, its rejected approaches (R) too, with `blueprint record show <record> --format text`, and where a comment of the code names one. When one does, the claim holds, and the report says that the unit doesn't cite it.
+   Before you call a claim broken, look for a unit of any record that settles the case: in the unit's own, its rejected approaches (R) too, with `blueprint record show <record> --format text`, where a comment of the code names one, then by searching `blueprint/`, without `.links/`, which tells what others found. When one does, the claim holds.
 3. **For each claim, look for a proof.** Go through the code that carries it part by part: each condition, each value, each case, each thing it reads or gives. For each part, make up each plain break that makes the claim false. The changed code still loads, or it tells nothing. Follow the tests, line by line, with that change in place. Does an assertion fail, or the test hang or crash while it runs? Only then is it a proof. If a plain break leaves every test green, the claim is not proven: list the tests that catch some other way, and name in the note each way they miss. When the note is too short for all, split the claim. A test does not test the claim at all when:
    - the test puts a stand-in where the changed code is, or never reaches it;
    - it asserts something that stays true, such as an exit status that the broken case also gives;
@@ -29,20 +29,20 @@ What to verify is what the skill `/blueprint:verify` was given.
 
    Before you call a claim proven, compare what the tests set up with what the claim covers, and try the case they leave out: two where they have one, several at once where they have each alone, the field or the file they never fill, the thing gone where they only change it. It is a gap only when a plain break makes the claim false there.
 
-   A plain break is a slip that someone who edits that line could make without a thought of the tests. It leaves a part out, turns it round, gives a value the claim names another one, or puts a neighbour in its place, such as the other field. Where the claim is about several, it handles only the first or the last. For a claim that something does not happen, it makes that thing happen in one place the claim covers. It moves a line only for a claim about order, and changes a form or a character of a pattern only when the claim names it or an ordinary value has it.
+   A plain break is a slip that someone who edits that line could make without a thought of the tests. It leaves a part out, turns it round, gives a value the claim names another one, or puts a neighbour in its place, as the other field. Where a loop handles several, an indent, a `return` or `=` for `+=` leaves only the first or the last; a slice added to a list is no slip. For a claim that something does not happen, a line already there does it in one place the claim covers, as a write put above the refusal. Else it moves a line only for a claim about order, and changes a character of a pattern only when the claim names it or an ordinary value has it.
 
    A condition made up so that the tests' own case stays right is a new rule and no plain break: no test holds them all. So where the code has no condition, as for a badge that is always blue, one test proves the claim.
 
    Don't stop at the first gap: one left out comes back the next time. See whether each breaks a claim of another unit you were given too.
 
-   A break counts against a claim only when it makes false what the unit itself says. A detail that this unit only sums up or cites, and another settles, is judged there. Leave it out only when you can name that unit: one you were given, one this one cites, one of its record, or one a comment of the code names. What this unit states itself counts here, though another says it too.
+   A break counts only when it makes false what the unit says. A detail or an exception that another unit of any record settles is judged there, also when this one repeats it: leave it out when you can name that unit. What this unit decides is judged here.
 
    Where the code tells cases apart, one case of a claim about all of them, or a test that a thing happens when the claim is that nothing else does, tests the claim and does not prove it.
 
    Before you call a claim unproven, look once for a test that is not linked: search the tests for what they would call the code by, such as its command, its function or its message, and follow the likeliest with each break the proofs miss. When such tests catch all of them, the claim is only not linked, a mark of its own. When they catch some and no test the rest, split the claim, so that the part they catch goes back to sync. Name the tests in the note, with their file.
 4. **Use each place where it truly serves a claim, and only there.** A place that serves none is left out, and the command reports it. Don't find it a claim to be kind: a test of a neighbouring behaviour serves none.
 
-An anchor may be the text of a skill, a prompt or a rule: what an agent does is carried by the line that tells it so, and the order of a text by its headings. Such a claim holds once you have read the line, and one that something does not exist, such as a command, once you have searched and not found it: neither needs a test, and both have a mark of their own. What code never does on a path it has is no such claim: a slip could break it.
+An anchor may be the text of a skill, a prompt or a rule: what an agent does is carried by the line that tells it so, and the order of a text by its headings. Such a claim holds once you have read the line, and one that something does not exist, such as a command, once you have searched and not found it: neither needs a test, and both have their own mark. One that a slip in a line already there could break is no such claim.
 
 Read beyond the places as far as a claim needs it: what a test helper does, what the code calls. Don't go looking for better anchors, or for a second test of a claim that has its proof.
 
@@ -58,5 +58,5 @@ Your reply goes to a session that did not see your work. Give:
 2. the claims no test proves, one line each, those that would hurt most if they broke first, also those of a unit in `to_fix`. One whose test is only not linked goes under 1. Then, apart, those that need no test;
 3. the `table` of each reply, as it is;
 4. the units it recorded, those with `written` true: the command changed their links files, which are to be committed with the rest;
-5. each exception that another unit settles and the unit doesn't cite, with both names;
+5. each exception or detail that another unit settles and the unit doesn't cite, with both names;
 6. what you could not tell.
