@@ -442,6 +442,14 @@ def test_a_pinned_release_is_given_the_whole_call_fetched_before_or_not(tmp_path
     assert result.stdout.endswith(" blueprint record show auth --links\n")
 
 
+def test_a_refusal_of_a_pinned_release_fetched_before_is_not_asked_for_again_with_the_network(tmp_path):
+    log = tmp_path / "uvx.log"
+    result = with_fake_uvx(tmp_path, f'echo "offline=${{UV_OFFLINE-}}" >> "{log}"\necho refused\nexit 1')
+
+    assert (result.returncode, result.stdout) == (1, "refused\n")
+    assert log.read_text().splitlines() == ["offline=1"]
+
+
 def test_an_argument_with_spaces_and_a_backslash_reaches_a_pinned_release_and_comes_back_as_it_is(tmp_path):
     last = 'for word; do :; done; printf "%s\\n" "$word"'
     result = with_fake_uvx(tmp_path, last, "record", r"two  words\nhere")

@@ -90,6 +90,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 17,
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: It checks every unit before it removes any",
+      "fingerprint": "2616-f54511bfccbb588e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 9,
       "name": "test_remove_refuses_a_file_git_ignores: It refuses, as not_allowed_now, files git does not hold, as record remove does",
       "fingerprint": "f1fc-c5c1a54eaa604f1f"
@@ -123,6 +129,12 @@
       "lines": 13,
       "name": "test_remove_refuses_units_git_does_not_hold: It refuses, as not_allowed_now, files git does not hold, as record remove does",
       "fingerprint": "ecc5-a80318c4d658f02b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 5,
+      "name": "test_remove_waits_while_a_unit_left_behind_is_damaged: It checks every unit before it removes any",
+      "fingerprint": "4259-57ff5d2b76253a2a"
     }
   ],
   "references": {

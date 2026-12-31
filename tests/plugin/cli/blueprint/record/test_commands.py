@@ -276,6 +276,19 @@ def test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it(two_
     assert "citations" not in cli("record", "show", "billing")[1]
 
 
+def test_show_of_several_units_with_citations_names_every_unit_that_cites_each(two_records, cli):
+    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Hash", "why": "As [[D001]] says."})
+    for title in ("Bill", "Send"):
+        why = "As [[auth:D001]] and [[auth:D002]] say."
+        assert cli("unit", "create", "billing", "--kind", "C", stdin=UNIT | {"title": title, "why": why})[0] == 0
+    code, reply = cli("record", "show", "auth", "--unit", "D001", "--unit", "D002", "--citations")
+    assert code == 0, reply
+    assert reply["citations"] == {
+        "D001": {"cites": [], "cited_by": ["auth:D002", "billing:C001", "billing:C002"]},
+        "D002": {"cites": ["auth:D001"], "cited_by": ["billing:C001", "billing:C002"]},
+    }
+
+
 def test_what_a_damaged_unit_of_another_record_cites_still_counts(two_records, repo, cli):
     path = repo / "blueprint" / "blueprint" / "billing" / "D001.json"
     path.write_text(json.dumps({"id": "D001", "statement": "As [[auth:D001]] says."}))
@@ -653,6 +666,17 @@ def test_remove_refuses_a_record_that_holds_a_file_git_ignores(two_records, repo
     (folder / ".notes").unlink()
     (folder / "scratch" / "draft.md").unlink()
     assert cli("record", "remove", "auth")[0] == 0
+
+
+def test_remove_refuses_a_record_with_a_new_file_that_is_staged_or_a_ds_store_git_does_not_ignore(two_records, cli):
+    folder = two_records / "auth"
+    (folder / "notes.md").write_text("mine")
+    subprocess.run(["git", "add", "notes.md"], cwd=folder, check=True)
+    (folder / ".DS_Store").write_text("")
+    code, reply = cli("record", "remove", "auth")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "auth/notes.md" in reply["message"]
+    assert "auth/.DS_Store" in reply["message"]
 
 
 def test_every_step_of_a_removal_runs_under_its_locks(two_records, repo, cli, monkeypatch):

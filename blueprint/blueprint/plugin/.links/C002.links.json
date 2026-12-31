@@ -48,6 +48,12 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 6,
+      "name": "test_a_refusal_of_a_pinned_release_fetched_before_is_not_asked_for_again_with_the_network: the network is asked only when one is missing",
+      "fingerprint": "5dfe-64f725b127e6c4f1"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 7,
       "name": "test_an_index_the_user_set_is_not_asked_for_a_pinned_releases_packages: No index but PyPI is asked",
       "fingerprint": "c82b-3a27732d10cde267"
@@ -61,11 +67,5 @@
   ],
   "references": {
     "commands:D013": "443233294dd23050"
-  },
-  "unproven": [
-    {
-      "claim": "A cached release that answers with a refusal is not run again with the network",
-      "note": "bin/blueprint:86 with the exit status for the reply, `[ \"$status\" -ne 0 ]`: every refusal (exit 1) of a cached release runs a second time, online. P2 counts the runs of `status show`, which exits 0. In test_the_exit_status_of_a_pinned_release_is_passed_through the fake uvx answers alike both times and counts nothing. No test counts the runs of a refusal."
-    }
-  ]
+  }
 }

@@ -120,6 +120,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 8,
+      "name": "test_a_citation_of_a_unit_another_record_lacks_is_refused_though_the_citing_record_has_its_number: A unit is revised or repaired before it is linked",
+      "fingerprint": "cf4d-515937fac28bdae0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 16,
       "name": "test_a_citation_of_no_unit_is_fixed_by_revising_the_unit_and_then_it_links: A unit is revised or repaired before it is linked",
       "fingerprint": "af34-4b5682953b3a6a77"

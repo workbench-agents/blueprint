@@ -309,6 +309,16 @@ def test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are
     assert reply["records"] == {"auth": spread | {"stale": 2}, "billing": spread | {"stale": 1}}
 
 
+def test_a_reworded_unit_of_a_system_makes_none_of_the_units_beneath_stale_but_those_that_cite_it(linked, cli):
+    edit_record(linked, types=["system", "code"])
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    for number, fields in (("D001", {}), ("D002", {"title": "Bill", "why": "As [[auth:D001]] says."})):
+        assert cli("unit", "create", "billing", "--kind", "D", stdin=UNIT | fields)[0] == 0
+        assert cli("unit", "link", "billing", "--unit", number, stdin=LINK)[0] == 0
+    revised(linked, "D001")
+    assert stale(cli).keys() == {"auth:D001", "billing:D002"}
+
+
 def test_a_check_writes_no_lines_anew_for_a_unit_that_only_shifted(linked, cli):
     edit(linked, "src/login.py", "import os\n", "import os\nimport re\n")
     assert check(cli)["stale"] == []

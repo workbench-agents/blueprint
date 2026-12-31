@@ -4,47 +4,77 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 2,
+      "name": "the file is written whole: unit revise takes all the written fields of the unit and overwrites its file; the file is written whole: the unit keeps its number; the file is written whole: sending the same content twice changes nothing",
+      "fingerprint": "64db-8f9266c68d364ee4"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 4,
-      "name": "the checks of a new unit are run",
-      "fingerprint": "95d4-53065ea4a2051b7a"
+      "name": "the four checks create runs: the checks of a new unit are run",
+      "fingerprint": "5ef3-fa9c2168f9d3842c"
     },
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
-      "lines": 1,
-      "name": "unit revise takes all written fields and overwrites the file",
-      "fingerprint": "cdf1-cdf1da538dd6e496"
+      "lines": 2,
+      "name": "the unit and its fields: unit revise takes all the written fields of the unit and overwrites its file",
+      "fingerprint": "9f74-97b76ed2a54289df"
     },
     {
-      "file": "plugin/cli/blueprint/unit/revise.py",
-      "lines": 3,
-      "name": "unit revise takes all written fields and overwrites the file; sending the same content twice changes nothing",
-      "fingerprint": "8d7e-c041b75a00dd8b27"
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 2,
+      "name": "write_unit: unit revise takes all the written fields of the unit and overwrites its file",
+      "fingerprint": "9071-7159014184d8b851"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
-      "lines": 9,
-      "name": "sending the same content twice changes nothing",
-      "fingerprint": "c4bf-0cae3f380742e419"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 5,
-      "name": "the checks of a new unit are run",
+      "name": "test_revise_checks_of_like_create: the checks of a new unit are run",
       "fingerprint": "2f28-44cb1525c617c452"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
-      "lines": 8,
-      "name": "the checks of a new unit are run",
-      "fingerprint": "f47e-9d2209f7a5746d23"
+      "lines": 9,
+      "name": "test_revise_moves_a_unit_to_another_place_and_takes_its_place_away: unit revise takes all the written fields of the unit and overwrites its file",
+      "fingerprint": "c220-97e4d0103bff6817"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 11,
-      "name": "unit revise takes all written fields and overwrites the file; the unit keeps its number",
+      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: unit revise takes all the written fields of the unit and overwrites its file; test_revise_overwrites_the_unit_and_keeps_its_id: the unit keeps its number",
       "fingerprint": "9ca7-683ef5745f0d89f6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 8,
+      "name": "test_revise_refuses_a_title_another_unit_of_its_kind_has: the checks of a new unit are run",
+      "fingerprint": "f47e-9d2209f7a5746d23"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 6,
+      "name": "test_revise_writes_the_unit_it_belongs_to: unit revise takes all the written fields of the unit and overwrites its file",
+      "fingerprint": "1761-4535417e2ef266e7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 9,
+      "name": "test_revising_twice_changes_nothing: sending the same content twice changes nothing",
+      "fingerprint": "c4bf-0cae3f380742e419"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 26,
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: the checks of a new unit are run",
+      "fingerprint": "af34-0bab8ddcf948cc97"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 21,
+      "name": "test_a_place_the_record_does_not_allow_is_refused_with_the_places_it_allows: the checks of a new unit are run",
+      "fingerprint": "af34-884c5df939d070fe"
     }
   ],
   "references": {}
