@@ -71,5 +71,11 @@
       "fingerprint": "4022-2896244e5206dba5"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The rounded corners are applied, and the text is centred and scaled as on shields.io",
+      "note": "drawing.py:66-75. P6 looks for some words of the SVG only. Green with each of these left out: clip-path=\"url(#r)\" on the group (line 72: square corners), text-anchor=\"middle\" (73: every text starts at the middle of its box and runs into the next), transform=\"scale(.1)\" or font-size=\"110\" (74: text ten times too large, or tiny), a gradient stop (69-70: no shading). P4 and P5 read x and width only; no other test reads these attributes."
+    }
+  ]
 }
