@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "9ccd9c610fef6663",
   "anchors": [
     {
@@ -18,7 +18,7 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "links each planned unit it is given, once found in step, to its code and tests; after the code changes, takes each unit the stale check reports",
-      "fingerprint": "47f1-47f1a4832bd0b019"
+      "fingerprint": "4673-4673039e85782925"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",

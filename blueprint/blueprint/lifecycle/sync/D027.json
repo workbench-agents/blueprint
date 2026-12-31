@@ -1,0 +1,7 @@
+{
+  "id": "D027",
+  "title": "A system's unit never linked is judged only when asked for",
+  "statement": "Sync judges a unit of a system that was never linked only when the user names it or its record, or asks for all units. It links one that code or text of the system's own carries out ([[links:D042]]), leaves one that is a rule for the components unlinked, and counts those it left in its report.",
+  "why": "Most of a system's units are rules for the components beneath, whose own units carry them out, so taking them each time would cost much and link little. Without the count, one left out reads as one missed (#544). Delegated (U4).",
+  "of": "D002"
+}

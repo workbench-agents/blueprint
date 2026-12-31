@@ -33,6 +33,8 @@ class Report:
     # Of those, the places whose lines are in another file than the links file says (links:D040).
     moved: dict[str, list[Traced]]
     planned: list[str]
+    # The decisions and constraints of the systems that have no link, most of which need none (links:D042).
+    system_unlinked: list[str]
     # Every unit that another one cites, or belongs to.
     cited: set[str]
     owners: set[str]
@@ -93,8 +95,18 @@ def report_of(tree: Records) -> Report:
         intact={name: at_now(linked[name], places) for name, places in in_step.items()},
         moved={name: places for name, places in gone.items() if places},
         planned=sorted(planned),
+        system_unlinked=system_unlinked(records),
         cited=set().union(*cites.values()),
         owners=owners,
+    )
+
+
+def system_unlinked(records: dict[str, Loaded]) -> list[str]:
+    return sorted(
+        f"{short_name}:{number}"
+        for short_name, record in records.items()
+        if record.is_system
+        for number in links.planned(record.numbers, record.links.sound, system=False)
     )
 
 
