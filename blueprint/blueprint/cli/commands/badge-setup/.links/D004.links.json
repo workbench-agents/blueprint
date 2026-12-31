@@ -59,5 +59,11 @@
       "fingerprint": "f8dd-81a8f54587b1fb26"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "When the file is so already, setup writes nothing",
+      "note": "badge/commands.py line 109: `if not own:` for `if written:` writes the same file again on every call, and `written` stays false. test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back looks at the reply's `written` alone; it would need the file's st_mtime_ns too, as test_link.py lines 75-78 do for `unit link`. No other test runs setup twice and looks at the file."
+    }
+  ]
 }
