@@ -139,6 +139,15 @@ def test_a_unit_to_revise_keeps_its_proposal_and_what_showed_it_was_meant(linked
     assert unit["unmet"] == [{"claim": "x", "mark": "not_built"}]
 
 
+def test_a_linked_unit_not_in_step_is_told_which_claims_are_unmet_and_only_those_that_hold_as_not_proven(linked, cli):
+    proven = {"claim": "login checks", "mark": "holds", "anchors": [ANCHOR], "proofs": [PROOF]}
+    unmet = {"claim": "it logs", "mark": "differs"}
+    text = {"claim": "people like it", "mark": "not_code"}
+    [unit] = judge(cli, judged("auth:D001", proven, unmet, text))["units"]
+    assert (unit["not_proven"], unit["not_anchored"], unit["unmet"]) == ([], [], [unmet])
+    assert not {"gained", "lost"} & set(unit)
+
+
 def test_a_low_confidence_leaves_a_planned_unit_to_the_user(linked, cli):
     [unit] = judge(cli, judged(confidence="low"))["units"]
     assert unit["action"] == "ask"
@@ -262,7 +271,7 @@ def test_of_two_places_with_the_same_text_the_one_left_out_is_told(linked, cli):
 
 @pytest.mark.parametrize(
     ("lines", "lost"),
-    [([(4, 5), (8, 9)], 0), ([(1, 9)], 0), ([(4, 8), (8, 9)], 0), ([(4, 5)], 1), ([(4, 5), (9, 9)], 1)],
+    [([(4, 5), (8, 9)], 0), ([(1, 9)], 0), ([(4, 8), (8, 9)], 0), ([(4, 8)], 1), ([(4, 5), (9, 9)], 1)],
 )
 def test_a_place_whose_every_line_is_still_linked_is_not_lost(linked, cli, lines, lost):
     def anchored(*ranges: tuple[int, int]) -> dict:
@@ -296,6 +305,12 @@ def test_an_anchor_that_is_only_a_proof_now_is_lost(linked, cli):
     judge(cli, judged("auth:D001", test))
     [unit] = judge(cli, judged("auth:D001"))["units"]
     assert [(place["kind"], place["file"]) for place in unit["lost"]] == [("anchor", "tests/test_login.py")]
+
+
+def test_a_proof_that_is_only_an_anchor_now_is_lost(linked, cli):
+    test = {"claim": "x", "mark": "holds", "anchors": [ANCHOR, PROOF]}
+    [unit] = judge(cli, judged("auth:D001", test))["units"]
+    assert [(place["kind"], place["file"]) for place in unit["lost"]] == [("proof", "tests/test_login.py")]
 
 
 def test_a_proof_a_link_gains_is_told(linked, cli):
