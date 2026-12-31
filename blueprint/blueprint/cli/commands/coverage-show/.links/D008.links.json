@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "8211961fb000d491",
   "anchors": [
     {
@@ -21,6 +21,12 @@
       "lines": 3,
       "name": "test_an_entry_that_matches_no_file_is_refused_and_named: an entry of code or tests that matches no file git holds is not_found and named; test_an_entry_that_matches_no_file_is_refused_and_named: one of leave_out may match nothing",
       "fingerprint": "3a6e-20932b6dbd3802f1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 9,
+      "name": "test_only_text_that_git_holds_counts: an entry of code or tests that matches no file git holds is not_found and named",
+      "fingerprint": "c6b7-751c179dd59c9237"
     }
   ],
   "references": {}

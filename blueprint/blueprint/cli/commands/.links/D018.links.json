@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "2e1dbf399cfbd3fc",
   "anchors": [
     {
@@ -105,6 +105,12 @@
       "lines": 4,
       "name": "test_help_before_another_argument_is_an_unknown_flag: --help as the last argument lists those that start with the noun and the verb before it; test_help_before_another_argument_is_an_unknown_flag: an unknown flag is refused in any call that does not end with --help",
       "fingerprint": "2a9e-9b1850da83611f6d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 6,
+      "name": "test_help_is_given_where_the_settings_file_stops_every_command: in any folder, and it runs nothing",
+      "fingerprint": "fccb-60dee2bc2b294bfd"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",

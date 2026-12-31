@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "9705a0376b4244fe",
   "anchors": [
     {
@@ -75,6 +75,12 @@
       "lines": 6,
       "name": "test_a_repository_that_pins_no_release_is_refused: It reads the pin and the coverage table",
       "fingerprint": "0b49-207665f4461fa10d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 5,
+      "name": "test_a_repository_that_pins_only_another_tool_is_refused: It reads the pin and the coverage table",
+      "fingerprint": "0522-75a7560e33fb9c62"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "28b4e63ddfcfe469",
   "anchors": [
     {
@@ -115,6 +115,18 @@
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 5,
+      "name": "test_an_argument_with_spaces_and_a_backslash_reaches_a_pinned_release_and_comes_back_as_it_is: The reply is always one JSON envelope",
+      "fingerprint": "f4db-8ceecd712e803cd3"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 3,
+      "name": "test_an_argument_with_spaces_and_a_backslash_reaches_the_command_and_comes_back_as_it_is: The reply is always one JSON envelope",
+      "fingerprint": "9dcd-8e3840daad45d2a3"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 5,
       "name": "test_standard_input_reaches_a_pinned_release_fetched_before_or_not: Content goes in as JSON on standard input",
       "fingerprint": "12b7-e4f973c6d75fa2ea"
     },
@@ -207,6 +219,12 @@
       "lines": 5,
       "name": "test_the_judgement_can_be_in_a_file: Or, for sync judge and verify judge, in a file named with --from",
       "fingerprint": "86f2-79e2896913a9c96b"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 7,
+      "name": "test_on_another_system_it_says_so_and_names_both_problems_in_one_note: The reply is always one JSON envelope",
+      "fingerprint": "8054-49554ff8f3cb1c9d"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",

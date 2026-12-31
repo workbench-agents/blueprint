@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "dffb84a04c3fce64",
   "anchors": [
     {
@@ -73,8 +73,14 @@
     {
       "file": "tests/plugin/cli/blueprint/shared/test_args.py",
       "lines": 31,
-      "name": "test_arguments_have_one_spelling: a command takes at most one positional argument, the thing acted on; test_arguments_have_one_spelling: everything else is a long flag; test_arguments_have_one_spelling: a flag with a value is --name value; test_arguments_have_one_spelling: a switch is a bare --name",
+      "name": "test_arguments_have_one_spelling: a command takes at most one positional argument, the thing acted on; test_arguments_have_one_spelling: everything else is a long flag; test_arguments_have_one_spelling: a switch is a bare --name; test_arguments_have_one_spelling: a flag with a value is --name value",
       "fingerprint": "af34-59acd07f571594d0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_args.py",
+      "lines": 5,
+      "name": "test_two_switches_are_both_taken: a switch is a bare --name",
+      "fingerprint": "e7c5-db152c6feafb31d0"
     }
   ],
   "references": {}
