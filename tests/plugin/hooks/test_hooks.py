@@ -66,7 +66,7 @@ def test_the_warning_does_not_run_again_after_a_compaction():
 def test_the_registered_command_runs_the_hook_from_the_plugin_root(tmp_path):
     result = run_registered(group_running("SessionStart", "session-start.sh"), tmp_path, "{}")
     assert result.returncode == 0, result.stderr
-    assert "not usable yet" in json.loads(result.stdout)["systemMessage"]
+    assert "not ready for real work" in json.loads(result.stdout)["systemMessage"]
 
 
 @pytest.mark.parametrize("source", ["startup", "resume", "clear", "compact", "fork"])
