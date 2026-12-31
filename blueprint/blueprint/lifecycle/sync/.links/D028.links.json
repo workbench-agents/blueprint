@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 20,
-      "name": "check_own_changes: the CLI refuses the flag when anything but an edited test makes the impact high; check_own_changes: the CLI refuses the flag for a stale unit not reworded; check_own_changes: the CLI refuses the flag for a unit never linked",
+      "name": "check_own_changes: the CLI refuses the flag for a stale unit not reworded; check_own_changes: the CLI refuses the flag when anything but an edited test makes the impact high; check_own_changes: the CLI refuses the flag for a unit never linked",
       "fingerprint": "4b5d-b8b15ec8931fe4f1"
     },
     {
@@ -73,7 +73,7 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 15,
-      "name": "test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: linked again without asking when highly sure, though an edited test makes the impact high; test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: named with --own-change; test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: what the flag links is marked let_through in the reply and the table",
+      "name": "test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: linked again without asking when highly sure, though an edited test makes the impact high; test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: what the flag links is marked let_through in the reply and the table; test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: named with --own-change",
       "fingerprint": "9bd6-1a3c0e67998a03e4"
     },
     {
@@ -120,9 +120,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 11,
+      "name": "test_an_own_change_named_after_one_the_user_approved_is_checked_too: the CLI refuses the flag when anything but an edited test makes the impact high",
+      "fingerprint": "34ed-4c51698e0233ec3d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 8,
       "name": "test_an_own_change_that_leaves_out_a_test_it_had_waits_for_the_user: it waits when it has fewer tests than before",
       "fingerprint": "394c-a4a7bc248707f25a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 12,
+      "name": "test_an_own_change_with_one_test_fewer_waits_for_the_user_and_with_as_many_does_not: it waits when it has fewer tests than before",
+      "fingerprint": "722e-98e4196994cc7bb3"
     }
   ],
   "references": {

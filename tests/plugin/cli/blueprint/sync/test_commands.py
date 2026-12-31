@@ -304,6 +304,37 @@ def test_an_own_change_that_leaves_out_a_test_it_had_waits_for_the_user(linked, 
     assert (unit["action"], unit["impact"]["because"], unit["written"]) == ("ask", ["proof_changed"], False)
 
 
+TWO_TESTS = "def test_login():\n    assert login('ann')\n\n\ndef test_check():\n    assert check('ann')\n"
+SECOND = PROOF | {"start": 5, "end": 6}
+
+
+def test_an_own_change_with_one_test_fewer_waits_for_the_user_and_with_as_many_does_not(linked, cli):
+    (linked / "tests" / "test_login.py").write_text(TWO_TESTS)
+    commit(linked, "a second test")
+    claim = {"claim": "login checks", "mark": "holds", "anchors": [ANCHOR]}
+    both = judged("auth:D001", claim | {"proofs": [PROOF, SECOND]})
+    judge(cli, both, approved=OWN)
+    commit(linked, "link both")
+    reworded(linked, cli)
+    [unit] = judge(cli, judged("auth:D001", claim | {"proofs": [PROOF]}), own_change=OWN)["units"]
+    assert (unit["action"], unit["written"]) == ("ask", False)
+    [unit] = judge(cli, both, own_change=OWN)["units"]
+    assert (unit["action"], unit["written"]) == ("let_through", True)
+
+
+def test_an_own_change_named_after_one_the_user_approved_is_checked_too(linked, cli):
+    assert judge(cli, judged("auth:D002"))["units"][0]["action"] == "linked"
+    commit(linked, "link D002")
+    cites = UNIT | {"title": "Three", "why": "As [[D002]]."}
+    assert cli("unit", "create", "auth", "--kind", "R", stdin=cites)[0] == 0
+    reworded(linked, cli)
+    sent = {"units": [judged("auth:D001"), judged("auth:D002")]}
+    flags = ("--approved", "auth:D001", "--own-change", "auth:D001", "--own-change", "auth:D002")
+    code, reply = cli("sync", "judge", *flags, stdin=sent)
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "auth:D002 is high" in reply["message"]
+
+
 def test_only_a_unit_judged_in_step_can_be_an_own_change(linked, cli):
     reworded(linked, cli)
     sent = judged("auth:D001", {"claim": "x", "mark": "differs"})
@@ -420,6 +451,17 @@ def test_of_two_places_with_the_same_text_the_one_left_out_is_told(linked, cli):
     assert [place["file"] for place in unit["gained"]] == ["src/copy.py"]
     [unit] = judge(cli, judged("auth:D001"))["units"]
     assert [place["file"] for place in unit["lost"]] == ["src/copy.py"]
+
+
+CHECK = {"file": "src/login.py", "start": 8, "end": 9}
+
+
+@pytest.mark.parametrize("kept", [ANCHOR, CHECK])
+def test_a_place_kept_is_not_gained_wherever_it_stands_among_those_left_out(linked, cli, kept):
+    claim = {"claim": "x", "mark": "holds", "proofs": [PROOF]}
+    judge(cli, judged("auth:D001", claim | {"anchors": [ANCHOR, CHECK]}))
+    [unit] = judge(cli, judged("auth:D001", claim | {"anchors": [kept]}))["units"]
+    assert (unit["gained"], [place["kind"] for place in unit["lost"]]) == ([], ["anchor"])
 
 
 def test_the_same_text_sent_from_another_file_is_neither_gained_nor_lost(linked, cli):
