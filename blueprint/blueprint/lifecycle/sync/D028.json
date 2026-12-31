@@ -1,7 +1,7 @@
 {
   "id": "D028",
   "title": "A small change of the session's own is linked without asking",
-  "statement": "Sync links again without asking a small decision the session changed with its code ([[plugin:D019]]) and names with --own-change, when highly sure. The CLI refuses the flag when more than an edited test makes the impact high, and for a stale unit not reworded; it marks the rest let_through.",
-  "why": "Such a change nearly always edits a test, so it still waited for the user, who had left small ones to Claude (the user's decision, #606). The flag is the agent's word, so the CLI holds what the files tell. Cost, a reason that names the user, and wording of sync's own ([[C001]]) it cannot see. Delegated (U4).",
+  "statement": "Sync links again unasked, and marks so, a small decision the session changed ([[plugin:D019]]) and names with --own-change, when highly sure and with no fewer tests. The CLI refuses the flag when anything but an edited test makes the impact high, and for a unit never linked or stale but not reworded.",
+  "why": "Such a change nearly always edits a test, so it still waited for the user, who had left small ones to Claude (the user, #606). The flag is the agent's word, so the CLI holds what the files tell. Cost, a why that names the user, and wording of sync's own ([[C001]]) it can't see. Delegated (U4).",
   "of": "D006"
 }

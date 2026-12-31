@@ -231,9 +231,11 @@ def test_a_change_of_the_sessions_own_of_low_impact_is_told_apart_too(linked, cl
     assert (unit["action"], unit["impact"]["because"]) == ("let_through", [])
 
 
-def own_change_refused(cli, unit: str, why: str) -> None:
+def own_change_refused(cli, unit: str, why: str, *claims: dict) -> None:
+    # The whole call is: the unit sent beside it stays planned.
     before = cli("links", "check")[1]["stale"]
-    code, reply = cli("sync", "judge", "--own-change", unit, stdin={"units": [judged(unit), judged("auth:D002")]})
+    sent = {"units": [judged(unit, *claims), judged("auth:D002", *claims)]}
+    code, reply = cli("sync", "judge", "--own-change", unit, stdin=sent)
     assert (code, reply["error"]) == (1, "invalid_input")
     assert unit in reply["message"]
     assert why in reply["message"]
@@ -282,21 +284,39 @@ def test_an_own_change_is_refused_for_a_unit_whose_code_or_test_file_is_gone(lin
     (linked / "src" / "new.py").write_text("def enter():\n    return 1\n")
     commit(linked, "drop it")
     claim = {"claim": "x", "mark": "holds", "anchors": [{"file": "src/new.py", "start": 1, "end": 2}]}
-    code, reply = cli("sync", "judge", "--own-change", "auth:D001", stdin={"units": [judged("auth:D001", claim)]})
+    own_change_refused(cli, "auth:D001", why, claim)
+
+
+def test_an_own_change_is_refused_for_a_unit_never_linked(linked, cli):
+    code, reply = cli("sync", "judge", "--own-change", "auth:D002", stdin={"units": [judged("auth:D002")]})
     assert (code, reply["error"]) == (1, "invalid_input")
-    assert why in reply["message"]
+    assert "auth:D002 was never linked" in reply["message"]
+    assert state(linked, "D002") == "planned"
+
+
+def test_an_own_change_that_leaves_out_a_test_it_had_waits_for_the_user(linked, cli):
+    # The test is gone from a file that is still there, which reads as an edited test.
+    reworded(linked, cli)
+    (linked / "tests" / "test_login.py").write_text("def test_other():\n    assert True\n")
+    commit(linked, "drop the test")
+    bare = {"claim": "login checks", "mark": "holds", "anchors": [ANCHOR]}
+    [unit] = judge(cli, judged("auth:D001", bare), own_change=OWN)["units"]
+    assert (unit["action"], unit["impact"]["because"], unit["written"]) == ("ask", ["proof_changed"], False)
 
 
 def test_only_a_unit_judged_in_step_can_be_an_own_change(linked, cli):
     reworded(linked, cli)
     sent = judged("auth:D001", {"claim": "x", "mark": "differs"})
-    code, reply = cli("sync", "judge", "--own-change", "auth:D001", stdin={"units": [sent]})
+    code, reply = cli("sync", "judge", "--own-change", "auth:D001", stdin={"units": [judged("auth:D002"), sent]})
     assert (code, reply["error"]) == (1, "invalid_input")
     assert "--own-change names auth:D001" in reply["message"]
+    assert state(linked, "D002") == "planned"
 
 
 def test_a_unit_the_user_approved_is_linked_on_their_word_though_it_is_an_own_change_too(linked, cli):
     reworded(linked, cli)
+    # Refused with --own-change alone.
+    assert cli("unit", "revise", "auth", "--unit", "D002", stdin=UNIT | {"title": "Two", "why": "As [[D001]]."})[0] == 0
     [unit] = judge(cli, judged("auth:D001"), approved=OWN, own_change=OWN)["units"]
     assert (unit["action"], unit["written"]) == ("linked", True)
 

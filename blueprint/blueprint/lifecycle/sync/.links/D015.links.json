@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "75966bd1e537aece",
   "anchors": [
     {
@@ -22,9 +22,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 8,
+      "lines": 10,
       "name": "action_of: a claim with no proof does not hold back the link",
-      "fingerprint": "abfd-bc25bfc8cc8d9414"
+      "fingerprint": "abfd-ac9309e9aa10505c"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

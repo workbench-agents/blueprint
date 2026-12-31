@@ -41,6 +41,12 @@
       "fingerprint": "bd04-b367d4cd5622b7a0"
     },
     {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 3,
+      "name": "test_each_place_in_a_file_covers_its_lines: the CLI tells how much of the code no unit covers",
+      "fingerprint": "3b6b-c2318b244da52266"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 16,
       "name": "test_an_edited_anchor_makes_its_unit_stale: the CLI tells which units have changed code or tests",
@@ -48,9 +54,27 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread: the CLI tells which units have changed code or tests",
+      "fingerprint": "6596-e0262c4ea327a40a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "test_show_finds_no_unit_for_a_file_that_holds_only_its_tests_or_that_none_names: the CLI tells which units bind a file",
+      "fingerprint": "f8e4-98f20ea720882d89"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 4,
       "name": "test_show_returns_the_units_linked_to_code_in_the_file_with_title_and_statement: the CLI tells which units bind a file",
       "fingerprint": "c068-224c205a6d440c62"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 3,
+      "name": "test_whitespace_and_a_final_newline_count_as_a_change: the CLI tells which units have changed code or tests",
+      "fingerprint": "e904-964b13c5e39158fb"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",

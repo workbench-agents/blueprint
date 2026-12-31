@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "359e0771f03d0510",
   "anchors": [
     {
@@ -16,27 +16,21 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 4,
+      "lines": 6,
       "name": "action_of: it asks the user first otherwise",
-      "fingerprint": "504a-8ce04f581b9685b5"
+      "fingerprint": "504a-5d824fbc56c8df88"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 2,
-      "name": "action_of: linked before: one in step with a link is linked again alone when highly sure, and not stale or of low impact",
-      "fingerprint": "504a-eff3438d3eeb7d5a"
+      "lines": 4,
+      "name": "action_of: linked before: one in step with a link is linked again alone when highly sure, and not stale or of low impact; but for a small change of the session's own",
+      "fingerprint": "504a-2bd3b643919bf117"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 2,
       "name": "action_of: never linked: one never linked is linked without asking, unless the agent could not tell",
       "fingerprint": "abfd-512bfc120356b804"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 1,
-      "name": "but for a small change of the session's own",
-      "fingerprint": "d54e-d54e43bd62d40917"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
@@ -99,9 +93,15 @@
       "lines": 5,
       "name": "test_an_approval_links_the_unit_it_names_and_no_other_that_waits: it asks the user first otherwise",
       "fingerprint": "f5d0-192db84dbd19c36d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 8,
+      "name": "test_an_own_change_that_leaves_out_a_test_it_had_waits_for_the_user: but for a small change of the session's own",
+      "fingerprint": "394c-a4a7bc248707f25a"
     }
   ],
   "references": {
-    "sync:D028": "7fd21b56ff8c9c67"
+    "sync:D028": "b192146c6ee156ee"
   }
 }

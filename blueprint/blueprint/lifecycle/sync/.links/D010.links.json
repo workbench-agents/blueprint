@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "c52ac6409d415307",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "sync keeps the table in the pull request's description",
-      "fingerprint": "754a-754a67a42449cc91"
+      "fingerprint": "b37a-b37a945df6556d45"
     },
     {
       "file": "plugin/cli/blueprint/shared/markdown.py",

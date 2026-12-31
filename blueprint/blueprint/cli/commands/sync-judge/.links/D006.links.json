@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "bb81446a49530fa6",
   "anchors": [
     {
@@ -46,15 +46,15 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 8,
+      "lines": 10,
       "name": "the rule: who is asked is read from the confidence; the rule: from the impact, and from whether the unit is stale; the rule: from whether it was ever linked",
-      "fingerprint": "abfd-bc25bfc8cc8d9414"
+      "fingerprint": "abfd-ac9309e9aa10505c"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 9,
+      "lines": 11,
       "name": "who is asked is read from --own-change",
-      "fingerprint": "9808-07ee383449b65e64"
+      "fingerprint": "9808-1dfea2bc67f88c3e"
     }
   ],
   "proofs": [
@@ -91,7 +91,7 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 11,
-      "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: one that waits is linked with --approved and its name; test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: from the impact, and from whether the unit is stale",
+      "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: from the impact, and from whether the unit is stale; test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: one that waits is linked with --approved and its name",
       "fingerprint": "b8be-3c20d94bbc514230"
     },
     {
@@ -120,9 +120,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 6,
+      "lines": 7,
       "name": "test_only_a_unit_judged_in_step_can_be_an_own_change: --own-change is refused for a unit judged otherwise",
-      "fingerprint": "c0a4-fbbeb834a9463f2d"
+      "fingerprint": "c0a4-df93af959d3dc5c2"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
@@ -133,6 +133,6 @@
   ],
   "references": {
     "sync:D006": "359e0771f03d0510",
-    "sync:D028": "7fd21b56ff8c9c67"
+    "sync:D028": "b192146c6ee156ee"
   }
 }

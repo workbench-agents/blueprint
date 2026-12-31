@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "c29944ce3c9a97cc",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "judged only when the user names it or its record, or asks for all; one that its own code or text carries out is linked, a rule for the components is not",
-      "fingerprint": "b3d8-b3d891f465cc360f"
+      "fingerprint": "40d7-40d74cef41891a38"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",

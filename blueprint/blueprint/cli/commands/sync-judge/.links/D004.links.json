@@ -144,6 +144,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 15,
+      "name": "test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: to_decide names the units that wait, the most serious first",
+      "fingerprint": "9bd6-1a3c0e67998a03e4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 11,
       "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: each unit's impact, null if never linked; test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: whether its links were written",
       "fingerprint": "b8be-3c20d94bbc514230"
@@ -207,6 +213,12 @@
       "lines": 8,
       "name": "test_of_two_places_with_the_same_text_the_one_left_out_is_told: the places a link sent for a linked unit gains and loses",
       "fingerprint": "758f-62e8e16dff0eaec5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 13,
+      "name": "test_schema_returns_the_form_and_what_each_word_means: to_decide names the units that wait, the most serious first",
+      "fingerprint": "e89e-419b79e780d4a6fb"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",

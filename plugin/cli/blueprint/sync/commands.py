@@ -127,7 +127,9 @@ def action_of(judged: Judgement, found: Report, new: LinksFile | None, flags: Fl
         sure = judged.confidence is not Confidence.LOW
     else:
         little = judged.unit not in found.stale or not found.impact_of(judged.unit)
-        sure = judged.confidence is Confidence.HIGH and (little or own)
+        # A test taken out of a file that is still there reads as an edited one, but proves nothing any more.
+        lets = own and len(new.proofs) >= len(found.linked[judged.unit].proofs)
+        sure = judged.confidence is Confidence.HIGH and (little or lets)
     if not sure:
         return Action.ASK
     return Action.LET_THROUGH if own else Action.LINKED
@@ -139,13 +141,17 @@ def reworded(found: Report, unit: str) -> bool:
     return found.records[short_name].units.sound[number].wording != found.linked[unit].wording
 
 
-def check_own_changes(found: Report, own_change: list[str]) -> None:
+def check_own_changes(found: Report, flags: Flags) -> None:
     # The part of sync:D028 that the files can tell, as --own-change is the agent's word alone. A unit that is not stale
-    # need not be reworded, so that the same call can be sent again.
+    # need not be reworded, so that the same call can be sent again. The user's word settles it for one approved too.
     wrong = []
-    for name in own_change:
-        if matters := [why for why in found.impact_of(name) if why is not HighImpact.PROOF_CHANGED]:
-            wrong.append(f"the impact of {name} is high for more than an edited test ({', '.join(matters)})")
+    for name in flags.own_change:
+        if name in flags.approved:
+            continue
+        if found.never_linked(name):
+            wrong.append(f"{name} was never linked, and needs no flag")
+        elif matters := [why for why in found.impact_of(name) if why is not HighImpact.PROOF_CHANGED]:
+            wrong.append(f"the impact of {name} is high, and not for an edited test alone ({', '.join(matters)})")
         elif name in found.stale and not reworded(found, name):
             wrong.append(f"{name} was not reworded since it was linked")
     if wrong:
@@ -247,7 +253,7 @@ def judge(args: list[str]) -> dict[str, object]:
     root = repo.repo_root()
     with batch.judging(root, judged, "Nothing was linked.") as found:
         ready = prepared(found.records, judged)
-        check_own_changes(found, flags.own_change)
+        check_own_changes(found, flags)
         actions = {one.unit: action_of(one, found, ready.get(one.unit), flags) for one in judged}
         # Before the write, as what a unit's impact was is told, and a unit just linked was never linked until now.
         lines = report_table(judged, actions, found)

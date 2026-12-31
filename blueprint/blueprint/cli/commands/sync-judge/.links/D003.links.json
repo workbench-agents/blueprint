@@ -99,6 +99,12 @@
       "lines": 13,
       "name": "test_the_units_that_wait_are_named_with_the_most_serious_first: the judgement of one or more units goes in one JSON object",
       "fingerprint": "b7e7-63a0d4eaf5aff6b8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 14,
+      "name": "test_a_write_that_fails_names_every_unit_recorded_before_it_and_no_other: When a write itself fails, the refusal names the units linked before it",
+      "fingerprint": "1437-e223ffaa32671d70"
     }
   ],
   "references": {}

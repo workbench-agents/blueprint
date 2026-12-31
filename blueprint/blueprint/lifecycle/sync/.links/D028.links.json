@@ -1,24 +1,30 @@
 {
-  "state": "verified",
-  "wording": "7fd21b56ff8c9c67",
+  "state": "implemented",
+  "wording": "b192146c6ee156ee",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "a small decision the session changed with its code",
-      "fingerprint": "f143-f143484e374820bb"
+      "name": "a small decision the session changed",
+      "fingerprint": "5491-5491a03873309242"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 16,
-      "name": "check_own_changes: the CLI refuses the flag when more than an edited test makes the impact high; check_own_changes: the CLI refuses the flag for a stale unit not reworded",
-      "fingerprint": "3f5e-4832748cf1f57db7"
+      "lines": 20,
+      "name": "check_own_changes: the CLI refuses the flag when anything but an edited test makes the impact high; check_own_changes: the CLI refuses the flag for a stale unit not reworded; check_own_changes: the CLI refuses the flag for a unit never linked",
+      "fingerprint": "4b5d-b8b15ec8931fe4f1"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 9,
+      "lines": 2,
+      "name": "it waits when it has fewer tests than before",
+      "fingerprint": "bfe2-c1a0b23291062d42"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 11,
       "name": "linked again without asking when highly sure, though an edited test makes the impact high",
-      "fingerprint": "9808-07ee383449b65e64"
+      "fingerprint": "9808-1dfea2bc67f88c3e"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -35,8 +41,8 @@
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
-      "name": "the CLI refuses the flag when more than an edited test makes the impact high",
-      "fingerprint": "b849-b8493e0042586e15"
+      "name": "the CLI refuses the flag when anything but an edited test makes the impact high",
+      "fingerprint": "d5bf-d5bf17d1d8b53b68"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -73,19 +79,25 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 5,
-      "name": "test_an_own_change_is_refused_for_a_constraint: the CLI refuses the flag when more than an edited test makes the impact high",
+      "name": "test_an_own_change_is_refused_for_a_constraint: the CLI refuses the flag when anything but an edited test makes the impact high",
       "fingerprint": "d005-317ef1324fe0757e"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_an_own_change_is_refused_for_a_unit_never_linked: the CLI refuses the flag for a unit never linked",
+      "fingerprint": "7fae-781bd73e2dfbad7c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 4,
-      "name": "test_an_own_change_is_refused_for_a_unit_others_belong_to: the CLI refuses the flag when more than an edited test makes the impact high",
+      "name": "test_an_own_change_is_refused_for_a_unit_others_belong_to: the CLI refuses the flag when anything but an edited test makes the impact high",
       "fingerprint": "636f-e874427f6e83697f"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 4,
-      "name": "test_an_own_change_is_refused_for_a_unit_others_cite: the CLI refuses the flag when more than an edited test makes the impact high",
+      "name": "test_an_own_change_is_refused_for_a_unit_others_cite: the CLI refuses the flag when anything but an edited test makes the impact high",
       "fingerprint": "b6cc-b8afb6baa1a3a3e5"
     },
     {
@@ -102,9 +114,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 11,
-      "name": "test_an_own_change_is_refused_for_a_unit_whose_code_or_test_file_is_gone: the CLI refuses the flag when more than an edited test makes the impact high",
-      "fingerprint": "4919-a342e47a99359eb9"
+      "lines": 9,
+      "name": "test_an_own_change_is_refused_for_a_unit_whose_code_or_test_file_is_gone: the CLI refuses the flag when anything but an edited test makes the impact high",
+      "fingerprint": "4919-b3211dc43b2de6b7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 8,
+      "name": "test_an_own_change_that_leaves_out_a_test_it_had_waits_for_the_user: it waits when it has fewer tests than before",
+      "fingerprint": "394c-a4a7bc248707f25a"
     }
   ],
   "references": {

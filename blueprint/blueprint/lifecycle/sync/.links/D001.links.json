@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "9ccd9c610fef6663",
   "anchors": [
     {
@@ -40,9 +40,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 17,
+      "lines": 19,
       "name": "action_of: links it again, has its wording revised, or raises it with the user",
-      "fingerprint": "e500-0136e8c409b491e4"
+      "fingerprint": "e500-d769a8758d537309"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

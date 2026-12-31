@@ -84,7 +84,7 @@
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 6,
       "name": "sync judge: a command validates everything before it writes",
-      "fingerprint": "5bf3-507b03674ccc9d82"
+      "fingerprint": "5bf3-5483b69a840b7266"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
@@ -288,9 +288,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 4,
+      "name": "test_an_own_change_is_refused_for_a_unit_others_cite: sync judge, --own-change: a command validates everything before it writes",
+      "fingerprint": "b6cc-b8afb6baa1a3a3e5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 9,
       "name": "test_every_faulty_judgement_is_told_at_once_and_nothing_is_written: a command validates everything before it writes",
       "fingerprint": "9ccc-303fba056c6318de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 7,
+      "name": "test_only_a_unit_judged_in_step_can_be_an_own_change: sync judge, --own-change: a command validates everything before it writes",
+      "fingerprint": "c0a4-df93af959d3dc5c2"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
