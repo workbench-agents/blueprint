@@ -1,7 +1,7 @@
 {
   "id": "D011",
   "title": "A unit judged unproven waits no more until it is linked anew",
-  "statement": "`verify show` with no record names the units judged unproven apart from those that wait. One waits again once it is linked anew, such as after it went stale, or is judged broken or a wrong link. Named with `--unit`, it is shown to be judged anew, without what was found before.",
+  "statement": "`verify show` with no record names the units judged unproven apart from those that wait. One waits again once it is linked anew, but not by the very same link ([[links:D030]]), or is judged broken or a wrong link. Named with `--unit`, it is shown to be judged anew, without what was found before.",
   "why": "Judged again with nothing changed, it costs the same and finds the same. The list lets the gaps be counted, and `record show --links` gives the claims ([[record-show:D014]]). A verifier shown the old finding would be led by it. Delegated (U4), #552.",
   "topic": "interface",
   "section": "output"

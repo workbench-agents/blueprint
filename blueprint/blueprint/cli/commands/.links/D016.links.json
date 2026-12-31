@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "859ca89d6a872bf2",
   "anchors": [
     {
@@ -114,7 +114,7 @@
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 8,
       "name": "unit create: a command validates everything before it writes",
-      "fingerprint": "b955-af042b85c9ffdcb5"
+      "fingerprint": "d248-be922b774d5cf068"
     },
     {
       "file": "plugin/cli/blueprint/unit/link.py",
@@ -150,7 +150,7 @@
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 9,
       "name": "unit revise: a command validates everything before it writes",
-      "fingerprint": "3cff-c357b49e53517cb1"
+      "fingerprint": "3cff-6703c0991b4c4a45"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",

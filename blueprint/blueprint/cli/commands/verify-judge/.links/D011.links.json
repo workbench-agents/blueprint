@@ -1,11 +1,11 @@
 {
-  "state": "verified",
-  "wording": "c254ac65223f7f50",
+  "state": "implemented",
+  "wording": "3df25d13170c2c22",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 5,
-      "name": "one waits again once it is linked anew, such as after it went stale",
+      "name": "one waits again once it is linked anew; but not by the very same link",
       "fingerprint": "db3f-38c1fd4bd9d6725a"
     },
     {
@@ -61,7 +61,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 20,
-      "name": "test_an_unproven_unit_waits_again_once_it_is_linked_after_a_change: one waits again once it is linked anew, such as after it went stale",
+      "name": "test_an_unproven_unit_waits_again_once_it_is_linked_after_a_change: one waits again once it is linked anew",
       "fingerprint": "815d-7a8caec7f96d20a4"
     },
     {
@@ -72,12 +72,25 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 4,
+      "name": "test_sending_the_same_link_again_keeps_what_was_found_unproven: but not by the very same link",
+      "fingerprint": "236f-85c41b0e36564723"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
+      "name": "test_sync_keeps_what_was_found_unproven_only_for_the_same_link: but not by the very same link",
+      "fingerprint": "685e-e3d7c20b36e1eb1c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 14,
       "name": "test_what_was_found_unproven_is_dropped_once_the_unit_is_judged_otherwise: or is judged broken or a wrong link",
       "fingerprint": "af34-8452e8852e82738c"
     }
   ],
   "references": {
+    "links:D030": "53d0a6cf33110ff0",
     "record-show:D014": "419ae5b9346e26c9"
   }
 }

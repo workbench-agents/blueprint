@@ -1,24 +1,30 @@
 {
-  "state": "verified",
-  "wording": "65c5a61be27a1a08",
+  "state": "implemented",
+  "wording": "4fd827b6c8f08640",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/tree.py",
+      "lines": 9,
+      "name": "in_loop: it is refused when of names one that belongs to the unit, directly or through others",
+      "fingerprint": "a9b0-f96c7c739e9cb82f"
+    },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 1,
       "name": "create: the call: creating or revising is refused when the record has no unit that of names",
-      "fingerprint": "b955-b955d6d0590f9762"
+      "fingerprint": "d248-d24812c5a33ff7cd"
     },
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 1,
-      "name": "revise: the call: creating or revising is refused when the record has no unit that of names",
-      "fingerprint": "471a-471a95c51d4f1900"
+      "name": "revise: the call: creating or revising is refused when the record has no unit that of names; revise: the call: it is refused when of names one that belongs to the unit, directly or through others",
+      "fingerprint": "5ef3-5ef3d0466a716de4"
     },
     {
       "file": "plugin/cli/blueprint/unit/writing.py",
-      "lines": 9,
-      "name": "check_of: creating or revising is refused when the record has no unit that of names; check_of: it is refused when a unit names itself",
-      "fingerprint": "80c4-51189608f7a3c542"
+      "lines": 18,
+      "name": "check_of: creating or revising is refused when the record has no unit that of names; check_of: it is refused when a unit names itself; check_of: it is refused when of names one that belongs to the unit, directly or through others",
+      "fingerprint": "3db0-e5dca9c01bfac890"
     }
   ],
   "proofs": [
@@ -33,6 +39,12 @@
       "lines": 6,
       "name": "test_a_unit_cannot_belong_to_itself: it is refused when a unit names itself",
       "fingerprint": "1480-778c6a5ec7afa6c9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 10,
+      "name": "test_a_unit_cannot_belong_to_one_beneath_it: it is refused when of names one that belongs to the unit, directly or through others",
+      "fingerprint": "3ec9-5557458b7ad46d4d"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",

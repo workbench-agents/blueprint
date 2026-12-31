@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "34631c7921ad262f",
   "anchors": [
     {
@@ -42,7 +42,7 @@
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 9,
       "name": "unit revise: unit revise replaces a damaged unit whatever it holds, while others are damaged",
-      "fingerprint": "3cff-c357b49e53517cb1"
+      "fingerprint": "3cff-6703c0991b4c4a45"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",

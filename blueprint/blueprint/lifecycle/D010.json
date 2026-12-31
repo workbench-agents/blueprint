@@ -1,7 +1,7 @@
 {
   "id": "D010",
   "title": "The stale check also runs after a commit and a push, as a warning",
-  "statement": "A Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes, and only warns. It names the stale units and sends the agent to sync, not to link them by hand.",
+  "statement": "A Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes, and only warns; it does not see every form of the two commands ([[plugin:D012]]). It names the stale units and sends the agent to sync, not to link them by hand.",
   "why": "The agent hears of it at the commit that made a unit stale; a check before the command warns no sooner. The plugin cannot install git hooks in a user's clone; the hook was delegated (U4). Units linked by hand pass the gate with no one having judged them, as in seven pull requests (#642).",
   "topic": "conventions"
 }

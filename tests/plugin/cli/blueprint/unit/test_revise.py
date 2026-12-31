@@ -63,6 +63,18 @@ def test_a_unit_cannot_belong_to_itself(auth, cli):
     assert "of: D001 cannot belong to itself" in reply["message"]
 
 
+@pytest.mark.parametrize("last", ["D002", "D003"])
+def test_a_unit_cannot_belong_to_one_beneath_it(repo, auth, cli, last):
+    cli("unit", "create", "auth", "--kind", "D", stdin=titled("one"))
+    cli("unit", "create", "auth", "--kind", "D", stdin=titled("two", of="D001"))
+    cli("unit", "create", "auth", "--kind", "D", stdin=titled("three", of="D002"))
+    written = unit_file(repo, "D001").read_text()
+    code, reply = cli("unit", "revise", "auth", "--unit", "D001", stdin=titled("one", of=last))
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert f"of: {last} already belongs to D001" in reply["message"]
+    assert unit_file(repo, "D001").read_text() == written
+
+
 def test_revise_checks_of_like_create(auth, cli):
     cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
     code, reply = cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"of": "C001"})
@@ -101,6 +113,15 @@ def test_revise_repairs_each_of_several_damaged_units_and_keeps_its_id(repo, aut
     code, reply = cli("unit", "revise", "auth", "--unit", "D002", stdin=titled("also short"))
     assert (code, reply["status"]) == (0, "ok")
     assert list(cli("record", "show", "auth")[1]["units"]) == ["D001", "D002"]
+
+
+def test_a_title_a_damaged_unit_has_is_a_conflict_only_once_that_one_is_repaired(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    add_unit(repo, "D001", id="D001", title="one", why="")
+    add_unit(repo, "D002", id="D002", title="two")
+    assert cli("unit", "revise", "auth", "--unit", "D002", stdin=titled("one"))[0] == 0
+    code, reply = cli("unit", "revise", "auth", "--unit", "D001", stdin=titled("one"))
+    assert (code, reply["error"]) == (1, "conflict")
 
 
 @pytest.mark.parametrize(

@@ -630,6 +630,12 @@ def test_a_pin_file_that_names_no_release_is_an_environment_error(tmp_path, sour
     assert 'version = "1.2.3"' in reply["hint"]
 
 
+def test_help_too_is_refused_where_the_pin_names_no_release(tmp_path, source):
+    result = pinned(tmp_path, source, '[blueprint]\nversion = "latest"\n', "--help")
+
+    assert json.loads(result.stdout)["error"] == "environment"
+
+
 def test_a_pin_file_that_cannot_be_read_is_named_and_stays_quiet(tmp_path, source):
     pinned(tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', "status", "show", BLUEPRINT_RELEASE="bundled")
     pin = tmp_path / "repo" / ".workbench.toml"

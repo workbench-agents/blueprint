@@ -272,6 +272,14 @@ def test_gaps_since_a_commit_keeps_the_lines_changed_since_committed_or_not(link
     assert gaps(cli)["src/login.py"] == [(1, 2), (9, 10)]
 
 
+def test_gaps_since_a_commit_leaves_out_a_new_file_until_it_is_added_to_git(linked, cli):
+    start = commit(linked, "start")
+    (linked / "src" / "new.py").write_text("x = 1\n")
+    assert gaps(cli, "--since", start) == {}
+    git(linked, "add", "src/new.py")
+    assert gaps(cli, "--since", start) == {"src/new.py": [(1, 1)]}
+
+
 def test_gaps_since_a_commit_leaves_out_what_is_no_code(linked, cli):
     start = commit(linked, "start")
     add(linked, "tests/helper.py", "h = 1\n")
