@@ -336,6 +336,13 @@ def test_a_repository_that_pins_no_release_is_refused(hosted, cli):
     assert not (hosted / WORKFLOW).exists()
 
 
+def test_a_repository_that_pins_only_another_tool_is_refused(hosted, cli):
+    (hosted / ".workbench.toml").write_text('[caliper]\nversion = "1.0.0"\n')
+    code, reply = cli("badge", "setup")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert not (hosted / WORKFLOW).exists()
+
+
 def test_a_password_in_the_address_of_origin_is_not_repeated(hosted, cli):
     git(hosted, "remote", "set-url", "origin", "https://ann:s3cret@gitlab.com/acme/billing")
     assert "s3cret" not in json.dumps(cli("badge", "setup")[1])
