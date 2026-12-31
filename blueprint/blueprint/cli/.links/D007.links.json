@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "3d3d8377349dcc2b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 11,
+      "lines": 12,
       "name": "links check: where things stand is worked out from the files",
-      "fingerprint": "df89-1f7b9259c53098cf"
+      "fingerprint": "df89-7570a22337626756"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",

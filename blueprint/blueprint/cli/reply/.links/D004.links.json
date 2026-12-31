@@ -9,18 +9,6 @@
       "fingerprint": "9a0a-0bb8e233cedfe849"
     },
     {
-      "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 2,
-      "name": "badge setup, a workflow it keeps: what a command left undone in an ok reply is in its fields, such as own",
-      "fingerprint": "36d9-be3dbc86cf4c8553"
-    },
-    {
-      "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 1,
-      "name": "badge setup, own: what a command left undone in an ok reply is in its fields, such as own",
-      "fingerprint": "75d7-75d7c6de3690e03b"
-    },
-    {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 5,
       "name": "dispatch, an unknown command: each hint says what can be done instead",
@@ -43,6 +31,18 @@
       "lines": 3,
       "name": "main, a refusal: failed is the reply to a command that did not do what was asked",
       "fingerprint": "a7a8-e41f64bf9cedebcb"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 2,
+      "name": "badge setup, a workflow it keeps: what a command left undone in an ok reply is in its fields, such as own",
+      "fingerprint": "36d9-be3dbc86cf4c8553"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "badge setup, own: what a command left undone in an ok reply is in its fields, such as own",
+      "fingerprint": "a356-a3561801ed7fe35d"
     },
     {
       "file": "plugin/cli/blueprint/shared/args.py",

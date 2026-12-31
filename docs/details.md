@@ -32,12 +32,13 @@ A record is made of units: each decision, constraint or rejected approach is one
 | `blueprint sync judge` | Each judged unit with its verdict, linked when it is in step, and the table for the pull request. `blueprint sync schema` returns the form. |
 | `blueprint verify show` | The linked units that wait for a verifier and those with a claim no test proves, or each waiting unit of a record with the text of its code and tests. |
 | `blueprint verify judge` | Each judged link with its verdict, the proven units recorded as verified and the claims no test proves kept. `blueprint verify schema` returns the form. |
-| `blueprint links check` | Every unit whose code, tests or cited units changed since it was linked, why, and the commit to look from. |
+| `blueprint links check` | Every unit whose code, tests or cited units changed since it was linked, why, and the commit to look from; and the units never linked, those of a system apart. |
 | `blueprint links show` | The units linked to the code in one file, each with its title and statement. |
 | `blueprint coverage show` | How much of the code the units cover, and of the tests, in all and by file. |
 | `blueprint coverage gaps` | The stretches of code no unit covers, or with `--since` those a branch changed. |
 | `blueprint badge show` | The badges for a README, as SVG: how many units are planned, implemented, verified and stale, and the share of the code and tests they cover. |
 | `blueprint badge setup` | The GitHub workflow that updates the badges on each merge to the default branch, and the lines that show them in the README. |
+| `blueprint ci setup` | The GitHub workflow that fails a pull request when a record is invalid or a unit is stale. |
 | `blueprint unit remove` | Units no longer wanted, deleted in one call. |
 | `blueprint record show` | A record, as JSON or as text. |
 | `blueprint record validate` | What is wrong, in one record or in all of them. |

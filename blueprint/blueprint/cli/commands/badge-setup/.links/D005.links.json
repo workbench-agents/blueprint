@@ -18,7 +18,7 @@
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 1,
       "name": "setup: the reply: readme holds the line of the units badge",
-      "fingerprint": "75d7-75d7c6de3690e03b"
+      "fingerprint": "8f80-8f80ce4d5f4fd84a"
     },
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",
