@@ -79,6 +79,16 @@ def test_a_command_that_writes_reads_each_file_of_a_record_once(repo, cli, reads
     assert max(reads.values()) == 1, reads
 
 
+def test_the_wording_of_a_cited_unit_that_a_link_keeps_comes_from_the_same_reading(repo, cli, reads):
+    linked_repo(repo, cli)
+    cites = UNIT | {"title": "Hash them", "why": "As [[D001]] says."}
+    assert cli("unit", "revise", "auth", "--unit", "D002", stdin=cites)[0] == 0
+    reads.clear()
+    code, reply = cli("sync", "judge", stdin={"units": [IN_STEP]})
+    assert code == 0, reply
+    assert reads["auth/D001.json"] == 1
+
+
 @pytest.mark.parametrize("argv", [["show", "blueprint"], ["validate", "blueprint"], ["validate"]])
 def test_a_system_and_the_records_beneath_it_are_each_read_once(repo, cli, reads, argv):
     cli("tree", "init", stdin=SYSTEM)

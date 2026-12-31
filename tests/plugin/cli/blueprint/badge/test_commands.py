@@ -153,6 +153,15 @@ def test_a_badge_has_the_look_of_those_of_shields_io():
         assert look in picture
 
 
+def test_a_badge_is_cut_to_its_round_corners_and_shaded_and_its_texts_are_centred_and_scaled_down():
+    root = ET.fromstring(badge("units", [Part("1 stale", Colour.RED)]))
+    boxes, texts = root.findall(f"{SVG}g")
+    assert boxes.attrib["clip-path"] == "url(#r)"
+    assert len(root.findall(f"{SVG}linearGradient/{SVG}stop")) == 2
+    look = {"text-anchor": "middle", "font-size": "110", "transform": "scale(.1)"}
+    assert look.items() <= texts.attrib.items()
+
+
 def test_a_badge_needs_nothing_outside_its_file(linked, cli):
     svg = show(cli)["units"]["svg"]
     assert svg.count("//") == 1  # the name of the format, which no viewer fetches
