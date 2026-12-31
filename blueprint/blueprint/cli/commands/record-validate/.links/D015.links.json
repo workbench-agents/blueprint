@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "8b65794ad7759d8f",
   "anchors": [
     {
@@ -23,7 +23,7 @@
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 2,
-      "name": "of_issues: in a constraint, of is at fault when it names a unit that is no decision",
+      "name": "of_issues: in a constraint, of is at fault when it names a unit that is no decision; of_issues: of naming a unit that is no decision is at fault only in a constraint",
       "fingerprint": "2cab-f6aeccd370cde85f"
     },
     {
@@ -51,6 +51,12 @@
       "lines": 20,
       "name": "test_a_constraint_has_to_name_a_decision: in a constraint, of is at fault when it is missing; test_a_constraint_has_to_name_a_decision: in a constraint, of is at fault when it names a unit that is no decision; test_a_constraint_has_to_name_a_decision: each is of the kind reference",
       "fingerprint": "1a03-e6064a8783948b39"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 8,
+      "name": "test_a_decision_or_a_rejected_approach_may_belong_to_a_unit_that_is_no_decision: of naming a unit that is no decision is at fault only in a constraint",
+      "fingerprint": "e88a-0217149ea6005ef0"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",

@@ -224,6 +224,16 @@ def test_a_constraint_has_to_name_a_decision(repo, auth, cli):
         assert f"unit revise auth --unit {issue['unit']}" in issue["fix"]
 
 
+def test_a_decision_or_a_rejected_approach_may_belong_to_a_unit_that_is_no_decision(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 2, "R": 3})
+    add_unit(repo, "D001")
+    add_unit(repo, "C001", of="D001")
+    add_unit(repo, "D002", of="C001")
+    add_unit(repo, "R001", of="C001")
+    add_unit(repo, "R002", of="R001")
+    assert issues(cli) == []
+
+
 def test_a_constraint_with_a_topic_passes_once_revised_as_its_fix_says(repo, auth, cli):
     edit_record(repo, next_number={"D": 2, "C": 2, "R": 1})
     add_unit(repo, "D001")
