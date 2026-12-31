@@ -44,6 +44,12 @@
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 4,
       "name": "Of the other commands, only coverage gaps and badge show read what the table holds",
+      "fingerprint": "567e-8f0c03597d730224"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 4,
+      "name": "Of the other commands, only coverage gaps and badge show read what the table holds",
       "fingerprint": "864e-e392ec2090501dba"
     },
     {

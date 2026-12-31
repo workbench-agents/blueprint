@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "71bfd275bacd9ca6",
+  "wording": "ae28f832a0025e69",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",

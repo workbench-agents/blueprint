@@ -76,6 +76,12 @@
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 6,
+      "name": "A file it cannot read stops every command",
+      "fingerprint": "e307-1c2574089bb6abc7"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
       "lines": 12,
       "name": "A file it cannot read stops every command",
       "fingerprint": "4739-3d99f68c6a776521"
@@ -109,12 +115,6 @@
       "lines": 2,
       "name": "[blueprint] also holds two tables",
       "fingerprint": "b739-d09fc86c4fa36186"
-    },
-    {
-      "file": "plugin/cli/blueprint/repo/pin.py",
-      "lines": 6,
-      "name": "not TOML: A file it cannot read stops every command",
-      "fingerprint": "e307-1c2574089bb6abc7"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
@@ -219,6 +219,12 @@
       "lines": 5,
       "name": "A file it cannot read stops every command",
       "fingerprint": "b1a8-7692de4d46560378"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 8,
+      "name": "A file it cannot read stops every command",
+      "fingerprint": "61c1-54ebfad050b2cd65"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",

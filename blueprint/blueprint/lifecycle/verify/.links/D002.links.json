@@ -54,6 +54,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
+      "name": "names a unit whose link or code is wrong to the session that asked",
+      "fingerprint": "79a7-424c29a027167975"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 13,
       "name": "names a unit whose link or code is wrong to the session that asked",
       "fingerprint": "4b92-5635ea59173dbd8d"

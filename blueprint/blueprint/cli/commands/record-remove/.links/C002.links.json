@@ -48,6 +48,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
+      "name": "A file only deleted does not count, nor an ignored .DS_Store",
+      "fingerprint": "70af-772202eeef4df4b8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 13,
       "name": "A file only deleted does not count, nor an ignored .DS_Store",
       "fingerprint": "0824-faa87f67809fb309"
