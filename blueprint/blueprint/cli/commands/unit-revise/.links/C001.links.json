@@ -45,6 +45,12 @@
       "lines": 18,
       "name": "test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again: Such a unit is removed and created again; test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again: unit revise cannot change a unit's kind",
       "fingerprint": "1944-776f1c24b410b384"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 11,
+      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: unit revise cannot change a unit's kind",
+      "fingerprint": "9ca7-683ef5745f0d89f6"
     }
   ],
   "references": {}

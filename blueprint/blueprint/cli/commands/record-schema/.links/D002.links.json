@@ -41,6 +41,12 @@
       "fingerprint": "4adb-03a6a39bff4c3207"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 5,
+      "name": "test_with_a_type_named_the_schema_and_the_types_not_named_are_still_there: types maps each type's name to an object that holds its description",
+      "fingerprint": "dc99-dc66bf63f63316bf"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 6,
       "name": "test_a_section_two_types_require_is_one_section_with_one_description: a topic two named types share is described under each",
@@ -59,11 +65,5 @@
       "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "With --type, types still maps each type's name, also of a type not named",
-      "note": "Break: commands.py:71, `for name in named or TypeName`, so with --type a type not named is gone from `types`. P2 only looks at which types have topics, P3 and P6 name every type, P4 and P5 read the named ones. No other test calls it with --type and looks at the rest. Same gap as in record-schema:D001."
-    }
-  ]
+  "references": {}
 }

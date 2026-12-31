@@ -90,6 +90,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 8,
+      "name": "test_each_record_that_refers_to_the_one_to_remove_is_named: it names each file",
+      "fingerprint": "c63d-de1c08bff899d517"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 15,
       "name": "test_every_unit_and_links_file_of_every_other_record_is_searched_for_references: for a links file the hint says to link that unit again once it no longer cites them; test_every_unit_and_links_file_of_every_other_record_is_searched_for_references: it refuses, as not_allowed_now, while a unit of another record links to one of its units; test_every_unit_and_links_file_of_every_other_record_is_searched_for_references: it refuses while a links file names one in its references",
       "fingerprint": "d20d-ad3de3c468dafe87"
@@ -134,11 +140,5 @@
   "references": {
     "links:D012": "be7932ad211c3ee7",
     "unit:C003": "1005e5405131e4c6"
-  },
-  "unproven": [
-    {
-      "claim": "The same holds when the referring record is not the last by name, or when several refer: each file is named",
-      "note": "In every test, linked or not, one record refers and it is the last by name (billing after blueprint and auth, payments after billing). found = {} set inside the loop of references.py:35, or records[-1:], leaves all green: the top record's or an earlier record's reference is missed and the record is deleted. Missing: a test of record remove where two records refer, one before the last, and both files are named."
-    }
-  ]
+  }
 }
