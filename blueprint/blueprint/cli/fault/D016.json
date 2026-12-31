@@ -1,7 +1,7 @@
 {
   "id": "D016",
   "title": "Faulty files are the files a record is made of, and no others",
-  "statement": "It covers a unit file, `outline.json`, a links file and `record.json` that cannot be used as written, a counter too low included. An unreadable file ([[reply:D009]]), a settings file ([[plugin:D007]]) and a fault in a record whose files all fit ([[record-validate:D005]]) are not faulty files.",
+  "statement": "It covers a unit file, `outline.json`, a links file, `record.json` and a counter file that cannot be used as written, a counter too low included. An unreadable file ([[reply:D009]]), a settings file ([[plugin:D007]]) and a fault in a record whose files all fit ([[record-validate:D005]]) are not faulty files.",
   "why": "Each of those has another repair: the user fixes a path or a setting, and a sound file at fault is an issue like any other. Taken together, one rule would fit none of them. Delegated (U4).",
   "topic": "scope"
 }

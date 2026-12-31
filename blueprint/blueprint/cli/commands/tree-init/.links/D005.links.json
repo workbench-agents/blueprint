@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "1db1ecee520528fd",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/creation.py",
-      "lines": 23,
+      "lines": 22,
       "name": "create: it makes blueprint/ and writes record.json alone",
-      "fingerprint": "31a5-560956066ffa1699"
+      "fingerprint": "31a5-4267ea333bf744d5"
     },
     {
       "file": "plugin/cli/blueprint/record/creation.py",
@@ -37,11 +37,11 @@
     {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 8,
-      "name": "test_init_creates_the_top_record_and_replies_as_record_create: it makes blueprint/ and writes record.json alone; test_init_creates_the_top_record_and_replies_as_record_create: the reply gives the record and its folder",
-      "fingerprint": "3a9d-d9ef0d9ee1906e71"
+      "name": "test_init_creates_the_top_record_and_replies_as_record_create: the reply gives the record and its folder; test_init_creates_the_top_record_and_replies_as_record_create: it makes blueprint/ and writes record.json alone",
+      "fingerprint": "3a9d-f8eb348499c11f9f"
     }
   ],
   "references": {
-    "record-create:D004": "1f3bdaa65efc8791"
+    "record-create:D004": "ad20200a7cdf1325"
   }
 }

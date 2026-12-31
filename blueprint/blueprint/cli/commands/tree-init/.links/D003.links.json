@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "03d576b1b90ca4bf",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/creation.py",
-      "lines": 23,
+      "lines": 22,
       "name": "create: nothing is written",
-      "fingerprint": "31a5-560956066ffa1699"
+      "fingerprint": "31a5-4267ea333bf744d5"
     },
     {
       "file": "plugin/cli/blueprint/record/creation.py",

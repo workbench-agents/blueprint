@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "d50d3583a0c7b0dd",
   "anchors": [
     {
@@ -90,15 +90,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 17,
+      "lines": 14,
       "name": "test_a_created_record_is_returned_by_show: for a whole record, record carries state and unit_states",
-      "fingerprint": "d1a2-b72aa4cb8f49e452"
+      "fingerprint": "d1a2-d870ffc7c3860d5b"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 6,
+      "lines": 9,
       "name": "test_show_of_one_unit_reads_no_file_of_another: --unit leaves both out",
-      "fingerprint": "ab01-bd5178bc0dd242fd"
+      "fingerprint": "ab01-3b7928fe066020a1"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",

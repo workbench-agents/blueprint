@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "7a81c1c1de860972",
   "anchors": [
     {
@@ -68,7 +68,7 @@
       "file": "tests/github/workflows/test_stale_units.py",
       "lines": 30,
       "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: the pull request cannot merge while it is stale",
-      "fingerprint": "af34-adf3fa08ecde4a04"
+      "fingerprint": "af34-569335054afd3eeb"
     },
     {
       "file": "tests/github/workflows/test_stale_units.py",

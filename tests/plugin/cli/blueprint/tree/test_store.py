@@ -1,4 +1,3 @@
-import json
 import shutil
 from pathlib import Path
 
@@ -80,8 +79,7 @@ def test_a_name_two_records_hold_refuses_the_command(twice, cli, command):
 
 
 def test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name(twice, cli):
-    record = json.loads((twice[0] / "record.json").read_text())
-    (twice[0] / "record.json").write_text(json.dumps(record | {"next_number": {"D": 1, "C": 1, "R": 1}}))
+    (twice[0] / "next-D.json").unlink()
     (twice[1] / "D001.json").write_text("not json")
     code, reply = cli("record", "validate")
     assert code == 0, reply

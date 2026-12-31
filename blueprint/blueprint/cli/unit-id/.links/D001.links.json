@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "b5c1f75202a7be95",
   "anchors": [
     {
@@ -24,7 +24,7 @@
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 1,
       "name": "create: An id is a kind's letter, then the number, as in D003",
-      "fingerprint": "a288-a288f6fa761c7e06"
+      "fingerprint": "3bfd-3bfd02c346309322"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",

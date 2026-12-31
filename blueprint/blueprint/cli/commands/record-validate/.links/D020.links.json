@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "a9cc6105750c00e9",
   "anchors": [
     {
@@ -96,9 +96,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
-      "lines": 12,
+      "lines": 11,
       "name": "test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name: a fault outside every record's folder is on the top record; test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name: the top record is the record or records nearest to blueprint/",
-      "fingerprint": "638c-1b9ed9263d10af76"
+      "fingerprint": "638c-99af22a04bff0909"
     }
   ],
   "references": {}

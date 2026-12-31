@@ -1,12 +1,18 @@
 {
-  "state": "verified",
-  "wording": "948c45f77602005c",
+  "state": "implemented",
+  "wording": "ad6dd4af42f90c4a",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 2,
       "name": "create: record.json: a record is a folder that holds record.json",
       "fingerprint": "99ed-58fe753142f74ad9"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 3,
+      "name": "counter_file: it holds a counter file for each kind of unit it has had",
+      "fingerprint": "8ef3-7f830ed6295f4de8"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
@@ -38,7 +44,13 @@
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
       "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: a record is a folder that holds record.json",
-      "fingerprint": "e377-b39e58e8e84aa737"
+      "fingerprint": "e377-50cbfcd1289e7339"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 6,
+      "name": "test_a_unit_writes_the_counter_of_its_kind_alone: it holds a counter file for each kind of unit it has had",
+      "fingerprint": "9fec-60895184ea2d5998"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
@@ -47,5 +59,7 @@
       "fingerprint": "de81-0172a6666f3b1764"
     }
   ],
-  "references": {}
+  "references": {
+    "unit-id:D002": "3b21b2df86b1275f"
+  }
 }

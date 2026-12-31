@@ -1,18 +1,18 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "70e6b40a025db327",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 8,
-      "name": "take_number: the number is never handed out again after the unit is removed",
-      "fingerprint": "ba82-00939e6adbfb5710"
+      "lines": 2,
+      "name": "write_counter: the number is never handed out again after the unit is removed",
+      "fingerprint": "9b0a-31d7cc34a2123def"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 1,
+      "lines": 4,
       "name": "the one place a number is taken: the number is never handed out again after the unit is removed",
-      "fingerprint": "a288-a288f6fa761c7e06"
+      "fingerprint": "d3ae-ec2289825016d1fa"
     },
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
@@ -26,7 +26,7 @@
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 14,
       "name": "test_a_unit_whose_file_cannot_be_written_never_shares_its_number: the number is never handed out again after the unit is removed",
-      "fingerprint": "40a2-fa4ac61194cc44bf"
+      "fingerprint": "40a2-f91b077960943ebf"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
@@ -36,9 +36,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 17,
+      "lines": 19,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: the number is never handed out again after the unit is removed",
-      "fingerprint": "2616-f54511bfccbb588e"
+      "fingerprint": "2616-1030d525c38ec097"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",

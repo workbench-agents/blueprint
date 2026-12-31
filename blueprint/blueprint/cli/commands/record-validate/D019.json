@@ -1,7 +1,7 @@
 {
   "id": "D019",
   "title": "A structure issue is a fault of the tree",
-  "statement": "A `structure` issue is: in a record's folder, a folder without `record.json`, or a file that is not `record.json`, `outline.json` or a unit file, spelled just so; a record holding records that is no `system`; anything in `blueprint/` beside the top record; a duplicate name.",
+  "statement": "A `structure` issue is: in a record's folder, a folder without `record.json`, or a file that is not `record.json`, `outline.json`, a counter file or a unit file, spelled just so; a record holding records that is no `system`; anything in `blueprint/` beside the top record; a duplicate name.",
   "why": "Every folder in the tree is a record and holds only what a record is made of, so anything else is out of place. A short name is unique in the repository ([[record:D009]]).",
   "of": "D005"
 }

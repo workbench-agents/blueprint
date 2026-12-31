@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "ba621b98b5d15225",
   "anchors": [
     {
@@ -26,13 +26,13 @@
       "file": "tests/github/workflows/test_records.py",
       "lines": 14,
       "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: a fault record validate reports is refused, an empty required place of a partly built record too",
-      "fingerprint": "02ee-fcecf97e0dd6de7f"
+      "fingerprint": "02ee-6df03d20182ceec4"
     },
     {
       "file": "tests/github/workflows/test_stale_units.py",
       "lines": 30,
       "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: a unit links check calls stale is refused, and no planned, unproven or unverified one",
-      "fingerprint": "af34-adf3fa08ecde4a04"
+      "fingerprint": "af34-569335054afd3eeb"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",

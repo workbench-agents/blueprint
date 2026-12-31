@@ -1,11 +1,11 @@
 {
-  "state": "verified",
-  "wording": "9e574cbf2772783e",
+  "state": "implemented",
+  "wording": "e1a2ad17d2a3b7d0",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/structure.py",
       "lines": 2,
-      "name": "belongs: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
+      "name": "belongs: a file that is not record.json, outline.json, a counter file or a unit file, spelled just so, is one",
       "fingerprint": "6900-cd39f620f6b92d99"
     },
     {
@@ -23,7 +23,7 @@
     {
       "file": "plugin/cli/blueprint/record/structure.py",
       "lines": 7,
-      "name": "each entry: a folder is a record and a file belongs, or it is an issue: a folder without record.json in a record's folder is a structure issue; each entry: a folder is a record and a file belongs, or it is an issue: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
+      "name": "each entry: a folder is a record and a file belongs, or it is an issue: a folder without record.json in a record's folder is a structure issue; each entry: a folder is a record and a file belongs, or it is an issue: a file that is not record.json, outline.json, a counter file or a unit file, spelled just so, is one",
       "fingerprint": "97d6-cee623d7a689dd24"
     },
     {
@@ -65,14 +65,14 @@
     {
       "file": "plugin/cli/blueprint/record/structure.py",
       "lines": 8,
-      "name": "stray_file: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
+      "name": "stray_file: a file that is not record.json, outline.json, a counter file or a unit file, spelled just so, is one",
       "fingerprint": "20cb-ee22b52e4ae1a4da"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 2,
-      "name": "the names of the files: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
-      "fingerprint": "9776-84106c1bec443367"
+      "lines": 4,
+      "name": "the names of the files: a file that is not record.json, outline.json, a counter file or a unit file, spelled just so, is one",
+      "fingerprint": "9776-ca8efdc2dfa83987"
     }
   ],
   "proofs": [
@@ -90,9 +90,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "lines": 14,
-      "name": "test_a_file_that_is_no_part_of_the_record_is_a_structure_issue: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
-      "fingerprint": "e8d9-e5f11bca766c945f"
+      "lines": 17,
+      "name": "test_a_file_that_is_no_part_of_the_record_is_a_structure_issue: a file that is not record.json, outline.json, a counter file or a unit file, spelled just so, is one",
+      "fingerprint": "e8d9-7cf403dcf140f35c"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
@@ -103,7 +103,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 8,
-      "name": "test_a_link_is_a_structure_issue_whatever_it_points_at: a folder without record.json in a record's folder is a structure issue; test_a_link_is_a_structure_issue_whatever_it_points_at: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
+      "name": "test_a_link_is_a_structure_issue_whatever_it_points_at: a folder without record.json in a record's folder is a structure issue; test_a_link_is_a_structure_issue_whatever_it_points_at: a file that is not record.json, outline.json, a counter file or a unit file, spelled just so, is one",
       "fingerprint": "2dbd-3f97fae353057fc3"
     },
     {
@@ -139,25 +139,25 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 4,
-      "name": "test_what_a_merge_tool_leaves_beside_a_unit_file_is_a_structure_issue: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
+      "name": "test_what_a_merge_tool_leaves_beside_a_unit_file_is_a_structure_issue: a file that is not record.json, outline.json, a counter file or a unit file, spelled just so, is one",
       "fingerprint": "a839-9ded37070ac947d1"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 3,
-      "name": "test_a_built_record_that_covers_its_outline_is_valid: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
+      "name": "test_a_built_record_that_covers_its_outline_is_valid: a file that is not record.json, outline.json, a counter file or a unit file, spelled just so, is one",
       "fingerprint": "3055-0b830bd47ca2e38c"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 8,
-      "name": "test_a_decision_or_a_rejected_approach_may_belong_to_a_unit_that_is_no_decision: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
+      "name": "test_a_decision_or_a_rejected_approach_may_belong_to_a_unit_that_is_no_decision: a file that is not record.json, outline.json, a counter file or a unit file, spelled just so, is one",
       "fingerprint": "e88a-0217149ea6005ef0"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 9,
-      "name": "test_a_faulty_outline_is_an_issue_and_hides_places_and_coverage: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
+      "name": "test_a_faulty_outline_is_an_issue_and_hides_places_and_coverage: a file that is not record.json, outline.json, a counter file or a unit file, spelled just so, is one",
       "fingerprint": "5f27-f331f1d3abe88101"
     }
   ],

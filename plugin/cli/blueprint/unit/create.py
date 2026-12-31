@@ -55,7 +55,9 @@ def create(args: list[str]) -> dict[str, object]:
         check_place(folder, record, outline, new, None)
         check_title(folder, units, new, kind, None)
         # Taken only once every check passed, so a refused unit uses up no number.
-        number = f"{kind.value}{records.take_number(folder, record, kind):03}"
-        unit = UnitFile(id=number, **new.model_dump())
+        number = found.next_number(kind)
+        # Saved before the number is used, so a number that was handed out is never handed out again.
+        records.write_counter(folder, kind, number + 1)
+        unit = UnitFile(id=f"{kind.value}{number:03}", **new.model_dump())
         store.write_unit(folder, unit)
     return reply(folder, unit)

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "37701afe0335c6be",
   "anchors": [
     {
@@ -110,7 +110,7 @@
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 13,
       "name": "test_revising_a_unit_that_is_not_there_names_the_ones_that_are: an id no unit has is not_found, with the units there are",
-      "fingerprint": "3079-6915b723ede18c5d"
+      "fingerprint": "3079-f091f7dd793343f7"
     }
   ],
   "references": {}

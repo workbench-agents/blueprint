@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "8f2f2ad89e37fb1b",
   "anchors": [
     {
@@ -18,9 +18,9 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 17,
+      "lines": 19,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: the reply gives removed, the numbers in the order given; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: it gives folder, the record's full path",
-      "fingerprint": "2616-f54511bfccbb588e"
+      "fingerprint": "2616-1030d525c38ec097"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
@@ -30,6 +30,6 @@
     }
   ],
   "references": {
-    "commands:D012": "1f8cddd740fec7a6"
+    "commands:D012": "59b2d91668798d49"
   }
 }

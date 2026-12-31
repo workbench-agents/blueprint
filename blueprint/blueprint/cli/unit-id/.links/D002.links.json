@@ -1,38 +1,62 @@
 {
-  "state": "verified",
-  "wording": "26c8d63e813d0e11",
+  "state": "implemented",
+  "wording": "3b21b2df86b1275f",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/creation.py",
+      "file": "plugin/cli/blueprint/record/loaded.py",
       "lines": 5,
-      "name": "create: record.json stores the next free number for each kind",
-      "fingerprint": "44e0-4874162c114355eb"
+      "name": "next_number: The CLI hands out a unit's number from it",
+      "fingerprint": "0598-b0ff476bb6e6441f"
     },
     {
       "file": "plugin/cli/blueprint/record/model.py",
-      "lines": 10,
-      "name": "RecordFile.next_number: record.json stores the next free number for each kind",
-      "fingerprint": "e022-2e5375b2a68d7577"
+      "lines": 5,
+      "name": "CounterFile: Each kind has its next free number in a file of its own",
+      "fingerprint": "5f63-0155471e9681e8f1"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 5,
-      "name": "take_number: record.json stores the next free number for each kind; take_number: The CLI hands out a unit's number from it",
-      "fingerprint": "def9-388a75f7245d3aa0"
+      "lines": 3,
+      "name": "counter_file: Each kind has its next free number in a file of its own",
+      "fingerprint": "8ef3-7f830ed6295f4de8"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 6,
+      "name": "read_counter: A kind that never had a unit has no file, and its next number is 1",
+      "fingerprint": "accd-b6d788d6a87e1a2e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 2,
+      "name": "write_counter: Each kind has its next free number in a file of its own; write_counter: The CLI hands out a unit's number from it",
+      "fingerprint": "9b0a-31d7cc34a2123def"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 1,
+      "lines": 4,
       "name": "create: The CLI hands out a unit's number from it",
-      "fingerprint": "a288-a288f6fa761c7e06"
+      "fingerprint": "d3ae-ec2289825016d1fa"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "lines": 20,
-      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: record.json stores the next free number for each kind",
-      "fingerprint": "af34-c0bccd58a239af29"
+      "lines": 19,
+      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: Each kind has its next free number in a file of its own",
+      "fingerprint": "af34-5a04e3f1bc0c80e1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 6,
+      "name": "test_a_unit_writes_the_counter_of_its_kind_alone: Each kind has its next free number in a file of its own; test_a_unit_writes_the_counter_of_its_kind_alone: A kind that never had a unit has no file, and its next number is 1",
+      "fingerprint": "9fec-60895184ea2d5998"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 15,
+      "name": "test_branches_that_add_units_of_different_kinds_merge_without_a_conflict: Each kind has its next free number in a file of its own",
+      "fingerprint": "940a-412e3cb6bc577849"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
@@ -43,9 +67,11 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 5,
-      "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: record.json stores the next free number for each kind; test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: The CLI hands out a unit's number from it",
+      "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: Each kind has its next free number in a file of its own; test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: The CLI hands out a unit's number from it",
       "fingerprint": "d1c8-f1c81eb88a6d2f34"
     }
   ],
-  "references": {}
+  "references": {
+    "unit-id:R007": "20e89fec795eab27"
+  }
 }

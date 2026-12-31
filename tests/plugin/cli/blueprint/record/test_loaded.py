@@ -104,7 +104,10 @@ def test_show_of_one_unit_reads_no_file_of_another(repo, cli, reads):
     assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
     reads.clear()
     assert cli("record", "show", "auth", "--unit", "D001", "--links")[0] == 0
-    assert reads == {"auth/record.json": 1, "auth/D001.json": 1, ".links/D001.links.json": 1}
+    assert reads == {
+        "auth/record.json": 1, "auth/next-D.json": 1, "auth/next-R.json": 1, "auth/D001.json": 1,
+        ".links/D001.links.json": 1,
+    }  # fmt: skip
 
 
 @pytest.mark.parametrize(
@@ -121,14 +124,14 @@ def test_a_record_a_command_writes_to_is_read_only_once_it_is_locked(repo, cli, 
     linked_repo(repo, cli)
     held = []
 
-    def probed(read: Callable[[Path], object]) -> Callable[[Path], object]:
-        def call(path: Path) -> object:
+    def probed(read: Callable[..., object]) -> Callable[..., object]:
+        def call(path: Path, *rest: object) -> object:
             held.append(lock_is_held(repo / "blueprint" / "auth"))
-            return read(path)
+            return read(path, *rest)
 
         return call
 
-    for read in ("read_record", "unit_numbers", "read_unit"):
+    for read in ("read_record", "read_counter", "unit_numbers", "read_unit"):
         monkeypatch.setattr(loaded, read, probed(getattr(loaded, read)))
     monkeypatch.setattr(links, "read_links", probed(links.read_links))
     code, reply = cli(*argv, stdin=sent)

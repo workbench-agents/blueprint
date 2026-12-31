@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "3f7531334b15ae7c",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 3,
       "name": "create: write and reply: unit create returns the unit it wrote",
-      "fingerprint": "64db-58bb5c2f6c3c8b9b"
+      "fingerprint": "3bfd-9992fcbdbff1bc89"
     },
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
@@ -17,7 +17,7 @@
     {
       "file": "plugin/cli/blueprint/unit/writing.py",
       "lines": 2,
-      "name": "reply: unit create returns the unit it wrote; reply: unit revise returns the unit it wrote",
+      "name": "reply: unit revise returns the unit it wrote; reply: unit create returns the unit it wrote",
       "fingerprint": "6a6f-015934a386ec96fc"
     }
   ],

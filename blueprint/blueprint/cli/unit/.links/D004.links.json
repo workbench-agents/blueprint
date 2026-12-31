@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "390f9c3c2c995b1e",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 3,
+      "lines": 1,
       "name": "the id filled in and written: the CLI fills in the id",
-      "fingerprint": "a288-bc76b3fc267c9662"
+      "fingerprint": "3bfd-3bfd02c346309322"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
@@ -43,7 +43,7 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 21,
-      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: the CLI fills in the id; test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: the agent writes title, statement and why, and optionally of, topic and section",
+      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: the agent writes title, statement and why, and optionally of, topic and section; test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: the CLI fills in the id",
       "fingerprint": "af34-29ede7efc162737f"
     },
     {

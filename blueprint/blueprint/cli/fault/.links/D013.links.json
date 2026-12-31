@@ -1,23 +1,23 @@
 {
-  "state": "verified",
-  "wording": "1ca44eef1820ef01",
+  "state": "implemented",
+  "wording": "e87d8ecd5492958f",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",
       "lines": 1,
-      "name": "coverage, read: Only record.json has an unknown field named as one to remove",
+      "name": "coverage, read: Only record.json and a counter file have an unknown field named as one to remove",
       "fingerprint": "52d7-52d78b449c17a2b6"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 1,
-      "name": "read_record: Only record.json has an unknown field named as one to remove",
+      "name": "read_record: Only record.json and a counter file have an unknown field named as one to remove",
       "fingerprint": "344f-344fae9ebd046111"
     },
     {
       "file": "plugin/cli/blueprint/shared/reply.py",
       "lines": 1,
-      "name": "field_errors: Only record.json has an unknown field named as one to remove",
+      "name": "field_errors: Only record.json and a counter file have an unknown field named as one to remove",
       "fingerprint": "c9e8-c9e8e78668513415"
     },
     {
@@ -37,13 +37,19 @@
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 3,
-      "name": "test_an_unknown_field_of_the_table_is_not_said_to_be_one_to_remove: Only record.json has an unknown field named as one to remove",
+      "name": "test_an_unknown_field_of_the_table_is_not_said_to_be_one_to_remove: Only record.json and a counter file have an unknown field named as one to remove",
       "fingerprint": "d2cd-1c0c2a1a2c35d6c0"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 22,
+      "name": "test_a_counter_file_that_cannot_be_used_is_refused_and_validated_with_the_same_words: Only record.json and a counter file have an unknown field named as one to remove",
+      "fingerprint": "af34-cf4790d881d2120c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
       "lines": 9,
-      "name": "test_a_field_a_record_file_may_not_hold_is_to_be_removed_and_no_one_is_said_to_have_added_it: Only record.json has an unknown field named as one to remove",
+      "name": "test_a_field_a_record_file_may_not_hold_is_to_be_removed_and_no_one_is_said_to_have_added_it: Only record.json and a counter file have an unknown field named as one to remove",
       "fingerprint": "b208-bd556d7be49ebd58"
     },
     {
@@ -55,7 +61,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 10,
-      "name": "test_an_unknown_field_of_a_unit_an_outline_or_a_links_file_is_not_said_to_be_one_to_remove: Only record.json has an unknown field named as one to remove; test_an_unknown_field_of_a_unit_an_outline_or_a_links_file_is_not_said_to_be_one_to_remove: In a unit file, outline.json or a links file it is reported in the words of the model",
+      "name": "test_an_unknown_field_of_a_unit_an_outline_or_a_links_file_is_not_said_to_be_one_to_remove: Only record.json and a counter file have an unknown field named as one to remove; test_an_unknown_field_of_a_unit_an_outline_or_a_links_file_is_not_said_to_be_one_to_remove: In a unit file, outline.json or a links file it is reported in the words of the model",
       "fingerprint": "283b-e1a14fb85ba75046"
     }
   ],

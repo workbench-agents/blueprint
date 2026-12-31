@@ -1,0 +1,7 @@
+{
+  "id": "R007",
+  "title": "All counters in record.json",
+  "statement": "The next free number of every kind would be a field of `record.json`.",
+  "why": "Every new unit then rewrites the same few lines, so two branches that add units of different kinds to one record conflict there.",
+  "of": "D002"
+}

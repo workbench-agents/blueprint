@@ -8,6 +8,7 @@ import pytest
 
 from blueprint.shared import repo as repo_module
 from blueprint.unit.model import Kind
+from tests.plugin.cli.blueprint.links.support import git
 from tests.plugin.cli.blueprint.support import (
     CLI,
     NO_DATA,
@@ -15,9 +16,11 @@ from tests.plugin.cli.blueprint.support import (
     UNIT,
     add_unit,
     commit_all,
+    counter_file,
     edit_record,
     outline_file,
     parse_reply,
+    record_file,
     refused_as_damaged,
     unit_file,
 )
@@ -41,6 +44,31 @@ def test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone(
     assert counters(repo) == {"D": 4, "C": 2, "R": 2}
 
 
+@pytest.mark.parametrize("kinds", ["DC", "DR", "CR"])
+def test_branches_that_add_units_of_different_kinds_merge_without_a_conflict(repo, auth, cli, kinds):
+    for kind in "DCR":
+        cli("unit", "create", "auth", "--kind", kind, stdin=titled(kind, of=None if kind == "D" else "D001"))
+    commit_all(repo)
+    for kind in kinds:
+        git(repo, "checkout", "-q", "-b", kind, "HEAD" if kind == kinds[0] else f"{kinds[0]}~1")
+        code, reply = cli("unit", "create", "auth", "--kind", kind, stdin=titled(f"new {kind}", of="D001"))
+        assert code == 0, reply
+        commit_all(repo)
+    git(repo, "merge", "-q", "-m", "both", kinds[0])
+    code, shown = cli("record", "show", "auth")
+    assert code == 0, shown
+    assert {f"{kind}002" for kind in kinds} <= shown["units"].keys()
+    assert counters(repo) == {kind: 3 if kind in kinds else 2 for kind in "DCR"}
+
+
+def test_a_unit_writes_the_counter_of_its_kind_alone(repo, auth, cli):
+    before = record_file(repo).read_bytes()
+    cli("unit", "create", "auth", "--kind", "C", stdin=UNIT)
+    assert json.loads(counter_file(repo, "C").read_text()) == {"next_number": 2}
+    assert not counter_file(repo, "D").exists()
+    assert record_file(repo).read_bytes() == before
+
+
 def test_the_number_of_a_deleted_unit_is_not_handed_out_again(auth, cli):
     cli("unit", "create", "auth", "--kind", "D", stdin=titled("one"))
     cli("unit", "create", "auth", "--kind", "D", stdin=titled("two"))
@@ -59,7 +87,7 @@ def test_a_refused_create_writes_nothing_and_uses_up_no_number(repo, auth, cli, 
     code, _ = cli("unit", "create", "auth", "--kind", "D", stdin=unit)
     assert code == 1
     assert counters(repo) == before
-    assert sorted(path.name for path in auth.iterdir()) == ["D001.json", "record.json"]
+    assert sorted(path.name for path in auth.iterdir()) == ["D001.json", "next-D.json", "record.json"]
     _, reply = cli("unit", "create", "auth", "--kind", "D", stdin=titled("two"))
     assert reply["unit"]["id"] == "D002"
 
@@ -185,7 +213,7 @@ def test_a_unit_whose_file_cannot_be_written_never_shares_its_number(repo, auth,
     write = repo_module.write_json
 
     def fail_for_units(path: Path, data: object) -> None:
-        if path.name != "record.json":
+        if path.name != "next-D.json":
             raise OSError(13, "Permission denied", str(path))
         write(path, data)
 

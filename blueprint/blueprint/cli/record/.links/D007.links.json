@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "8a5c4cb0aa5f246a",
   "anchors": [
     {
@@ -42,20 +42,20 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 17,
+      "lines": 14,
       "name": "test_a_created_record_is_returned_by_show: record.json holds the name, short name, schema version and types; test_a_created_record_is_returned_by_show: its state is never stored",
-      "fingerprint": "d1a2-b72aa4cb8f49e452"
+      "fingerprint": "d1a2-d870ffc7c3860d5b"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
       "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: which record it sits under is where its folder is, and no field says it",
-      "fingerprint": "e377-b39e58e8e84aa737"
+      "fingerprint": "e377-50cbfcd1289e7339"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_model.py",
       "lines": 20,
-      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: its state is never stored; test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: which record it sits under is where its folder is, and no field says it",
+      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: which record it sits under is where its folder is, and no field says it; test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: its state is never stored",
       "fingerprint": "af34-cb1d87b61a1d49e7"
     },
     {
@@ -84,9 +84,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "lines": 20,
-      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: its state is never stored; test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: which record it sits under is where its folder is, and no field says it",
-      "fingerprint": "af34-c0bccd58a239af29"
+      "lines": 19,
+      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: which record it sits under is where its folder is, and no field says it; test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: its state is never stored",
+      "fingerprint": "af34-5a04e3f1bc0c80e1"
     }
   ],
   "references": {}

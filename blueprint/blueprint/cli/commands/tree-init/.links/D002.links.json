@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "c059b6713ce526ce",
   "anchors": [
     {
@@ -38,7 +38,7 @@
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 8,
       "name": "test_init_creates_the_top_record_and_replies_as_record_create: it makes the first record of a repository",
-      "fingerprint": "3a9d-d9ef0d9ee1906e71"
+      "fingerprint": "3a9d-f8eb348499c11f9f"
     }
   ],
   "references": {}

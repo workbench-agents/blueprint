@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5e39d3543acbe441",
   "anchors": [
     {
@@ -46,9 +46,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/model.py",
-      "lines": 3,
+      "lines": 2,
       "name": "RecordFile: The schema covers only the fields the agent writes",
-      "fingerprint": "2de0-bb396c46b75e2dbd"
+      "fingerprint": "2de0-76ecc43fa2a90fbe"
     },
     {
       "file": "plugin/cli/blueprint/shared/stdin.py",
@@ -96,9 +96,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 17,
+      "lines": 14,
       "name": "test_a_created_record_is_returned_by_show: The agent passes the field values back",
-      "fingerprint": "d1a2-b72aa4cb8f49e452"
+      "fingerprint": "d1a2-d870ffc7c3860d5b"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",

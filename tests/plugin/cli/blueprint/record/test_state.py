@@ -8,8 +8,8 @@ from tests.plugin.cli.blueprint.support import (
     COUNTERS,
     SYSTEM,
     UNIT,
+    edit_record,
     links_file,
-    record_file,
     refused_as_damaged,
     write_links,
 )
@@ -86,8 +86,7 @@ def test_a_system_has_no_state_while_the_file_of_a_record_beneath_it_cannot_be_u
 
 def test_a_system_has_a_state_while_a_counter_of_a_component_is_too_low(tree, repo, cli):
     units(cli, "auth", "D")
-    file = record_file(repo, "blueprint/auth")
-    file.write_text(json.dumps(json.loads(file.read_text()) | {"next_number": COUNTERS}))
+    edit_record(repo, "blueprint/auth", next_number=COUNTERS)
     assert states(cli, "blueprint") == ("planned", planned(1))
 
 

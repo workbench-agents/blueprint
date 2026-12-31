@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "6fb0e4ba42a0e5bc",
   "anchors": [
     {
@@ -36,7 +36,7 @@
       "file": "plugin/cli/blueprint/guide/records.md",
       "lines": 1,
       "name": "the rule: It tells Claude to change records only through the blueprint command",
-      "fingerprint": "97eb-97eb8d0917e4f39f"
+      "fingerprint": "be11-be11a5b1eecc5b9f"
     },
     {
       "file": "plugin/skills/records/SKILL.md",

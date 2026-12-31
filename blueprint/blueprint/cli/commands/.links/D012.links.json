@@ -1,6 +1,6 @@
 {
-  "state": "verified",
-  "wording": "1f8cddd740fec7a6",
+  "state": "implemented",
+  "wording": "59b2d91668798d49",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
@@ -22,21 +22,27 @@
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
-      "lines": 2,
-      "name": "record: the path given: a refusal about its record.json names the folder by its full path",
-      "fingerprint": "540e-905eaddbf5dc8617"
+      "lines": 8,
+      "name": "record: the path given: a refusal about its record.json or a counter file names the folder by its full path",
+      "fingerprint": "e05e-61568c83fcab0406"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 2,
-      "name": "counter_faults: a refusal about its record.json names the folder by its full path",
-      "fingerprint": "e1f5-5f26743f1bb86961"
+      "lines": 22,
+      "name": "counter_faults: a refusal about its record.json or a counter file names the folder by its full path",
+      "fingerprint": "c796-470f7acda0a6f7f1"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 29,
-      "name": "read_record: a refusal about its record.json names the folder by its full path",
-      "fingerprint": "fdcd-67eaacfe9051382c"
+      "lines": 10,
+      "name": "read_record: a refusal about its record.json or a counter file names the folder by its full path",
+      "fingerprint": "fdcd-93f5e96d72d08a9c"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 21,
+      "name": "read_stored: a refusal about its record.json or a counter file names the folder by its full path",
+      "fingerprint": "957d-97a2755f84ba3a22"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
@@ -67,7 +73,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 12,
-      "name": "test_a_reply_about_a_record_names_its_folder_in_full: a reply that returns a record names the record's folder by its full path; test_a_reply_about_a_record_names_its_folder_in_full: a refusal about its record.json names the folder by its full path",
+      "name": "test_a_reply_about_a_record_names_its_folder_in_full: a reply that returns a record names the record's folder by its full path; test_a_reply_about_a_record_names_its_folder_in_full: a refusal about its record.json or a counter file names the folder by its full path",
       "fingerprint": "6cc1-bb7ef0e5aa614d28"
     },
     {
@@ -80,13 +86,25 @@
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
       "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: a reply that returns a record names the record's folder by its full path",
-      "fingerprint": "e377-b39e58e8e84aa737"
+      "fingerprint": "e377-50cbfcd1289e7339"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 22,
+      "name": "test_a_counter_file_that_cannot_be_used_is_refused_and_validated_with_the_same_words: a refusal about its record.json or a counter file names the folder by its full path",
+      "fingerprint": "af34-cf4790d881d2120c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 5,
+      "name": "test_a_refusal_about_a_counter_names_its_file_by_its_full_path: a refusal about its record.json or a counter file names the folder by its full path",
+      "fingerprint": "597c-0ba3ee4e304c6040"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
       "lines": 10,
-      "name": "test_a_refusal_about_a_record_file_names_it_by_its_full_path: a refusal about its record.json names the folder by its full path",
-      "fingerprint": "5b3e-1d0acaea2f965625"
+      "name": "test_a_refusal_about_a_record_file_names_it_by_its_full_path: a refusal about its record.json or a counter file names the folder by its full path",
+      "fingerprint": "684a-abf1676b07c67141"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",

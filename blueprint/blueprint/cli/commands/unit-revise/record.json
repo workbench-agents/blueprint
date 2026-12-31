@@ -4,10 +4,5 @@
   "types": [
     "command"
   ],
-  "schema_version": 1,
-  "next_number": {
-    "D": 5,
-    "C": 2,
-    "R": 1
-  }
+  "schema_version": 1
 }

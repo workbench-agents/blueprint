@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "fdd282c486d9eb78",
   "anchors": [
     {
@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
-      "lines": 9,
+      "lines": 8,
       "name": "Loaded.record: a record file that names one is refused when it is loaded",
-      "fingerprint": "e05e-5aa6cc08f9849dc4"
+      "fingerprint": "e05e-61568c83fcab0406"
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
@@ -28,9 +28,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 10,
-      "name": "read_record: a record file that names one is refused when it is loaded",
-      "fingerprint": "ada5-cfdb0b7f3eb03ef5"
+      "lines": 8,
+      "name": "read_stored: a record file that names one is refused when it is loaded",
+      "fingerprint": "987d-2f613202a98bc3f6"
     },
     {
       "file": "plugin/cli/blueprint/shared/stdin.py",
@@ -54,15 +54,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "lines": 20,
+      "lines": 19,
       "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: a record file that names one is refused when it is loaded",
-      "fingerprint": "af34-c0bccd58a239af29"
+      "fingerprint": "af34-5a04e3f1bc0c80e1"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "lines": 25,
+      "lines": 28,
       "name": "test_no_write_to_a_record_goes_on_until_the_user_has_repaired_its_file: a record file that names one is refused when it is loaded",
-      "fingerprint": "af34-2a40190da17c8de2"
+      "fingerprint": "af34-e5b3dd7c846f9fe8"
     }
   ],
   "references": {}

@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "bd38321d8ef6410d",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/records.md",
       "lines": 1,
       "name": "nothing but the CLI writes it",
-      "fingerprint": "97eb-97eb8d0917e4f39f"
+      "fingerprint": "be11-be11a5b1eecc5b9f"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",

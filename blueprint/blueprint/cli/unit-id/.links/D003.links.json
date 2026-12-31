@@ -1,33 +1,33 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "b7fbb8a50280142a",
   "anchors": [
     {
-      "file": "plugin/cli/blueprint/record/creation.py",
-      "lines": 5,
-      "name": "create: Decisions, constraints and rejected approaches are numbered apart, each with its own counter",
-      "fingerprint": "44e0-4874162c114355eb"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/model.py",
-      "lines": 10,
-      "name": "RecordFile.next_number: Decisions, constraints and rejected approaches are numbered apart, each with its own counter",
-      "fingerprint": "e022-2e5375b2a68d7577"
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 3,
+      "name": "counter_file: Decisions, constraints and rejected approaches are numbered apart, each with its own counter",
+      "fingerprint": "8ef3-7f830ed6295f4de8"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 5,
-      "name": "take_number: Decisions, constraints and rejected approaches are numbered apart, each with its own counter",
-      "fingerprint": "def9-388a75f7245d3aa0"
+      "lines": 2,
+      "name": "write_counter: Decisions, constraints and rejected approaches are numbered apart, each with its own counter",
+      "fingerprint": "9b0a-31d7cc34a2123def"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 1,
+      "lines": 4,
       "name": "create: D003, C003 and R003 can exist together",
-      "fingerprint": "a288-a288f6fa761c7e06"
+      "fingerprint": "d3ae-ec2289825016d1fa"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 6,
+      "name": "test_a_unit_writes_the_counter_of_its_kind_alone: Decisions, constraints and rejected approaches are numbered apart, each with its own counter",
+      "fingerprint": "9fec-60895184ea2d5998"
+    },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 5,

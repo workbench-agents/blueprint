@@ -96,23 +96,23 @@ def test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none(r
     [
         ("{", "is not valid JSON"),
         (
-            json.dumps(AUTH | {"schema_version": 1, "next_number": {"D": 1, "C": 1, "R": 1}, "status": "planned"}),
+            json.dumps(AUTH | {"schema_version": 1, "status": "planned"}),
             "status",
         ),
-        (json.dumps(AUTH | {"schema_version": 1, "next_number": {"D": 1, "C": 1, "R": 1}, "short_name": "b"}), "'b'"),
+        (json.dumps(AUTH | {"schema_version": 1, "short_name": "b"}), "'b'"),
     ],
 )
 def test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked(repo, auth, cli, text, named):
     record_file(repo).write_text(text)
     add_unit(repo, "D001", title="")
-    first, second = issues(cli)
+    first, counter, second = issues(cli)
+    assert (counter["file"], counter["kind"]) == ("next-D.json", "counter")
     assert (first["file"], first["kind"]) == ("record.json", "record_file")
     assert named in first["problem"] + first["fix"]
     assert (
-        "The counters, outline.json, the units' places, the coverage and whether the record "
-        "may hold records were not checked" in first["fix"]
+        "outline.json, the units' places, the coverage and whether the record may "
+        "hold records were not checked" in first["fix"]
     )
-    # The counter is unknown, so D001 is no counter issue; its own fault is still found.
     assert (second["file"], second["unit"], second["kind"]) == ("D001.json", "D001", "unit_file")
 
 
@@ -120,18 +120,19 @@ def test_the_fix_of_a_record_file_that_does_not_fit_reads_as_separate_sentences(
     edit_record(repo, parent=None)
     [issue] = issues(cli)
     assert issue["kind"] == "record_file"
-    assert "To fix in it: parent: remove this field. The counters, outline.json" in issue["fix"]
+    assert "To fix in it: parent: remove this field. outline.json" in issue["fix"]
     assert "outside Blueprint" not in issue["fix"]
 
 
 def test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind(repo, auth, cli):
+    edit_record(repo, next_number={"D": 2})
     add_unit(repo, "D002")
     add_unit(repo, "R001")
     found = issues(cli)
     assert kinds(found) == ["counter", "counter"]
-    assert [issue["file"] for issue in found] == ["record.json", "record.json"]
-    assert "record.json was changed outside Blueprint: next_number.D has to be 3" in found[0]["fix"]
-    assert "next_number.R has to be 2" in found[1]["fix"]
+    assert [issue["file"] for issue in found] == ["next-D.json", "next-R.json"]
+    assert 'next-D.json was changed outside Blueprint: it has to hold {"next_number": 3}.' in found[0]["fix"]
+    assert 'removed outside Blueprint: it has to be there and hold {"next_number": 2}.' in found[1]["fix"]
 
 
 def test_a_counter_issue_has_the_words_record_show_refuses_the_record_with(repo, auth, cli):
@@ -544,12 +545,13 @@ def test_the_links_files_are_checked_while_the_record_file_is_faulty(repo, auth,
 
 
 def test_the_rest_of_the_record_is_checked_while_a_merge_left_its_record_file_in_conflict(repo, auth, cli):
-    record_file(repo).write_text('<<<<<<< HEAD\n  "next_number": {"D": 3},\n=======\n')
+    record_file(repo).write_text('<<<<<<< HEAD\n  "types": ["code"],\n=======\n')
     (repo / "blueprint" / "auth" / "record.json.orig").write_text("{")
     add_unit(repo, "D001", of="D009")
     add_unit(repo, "D002", why="As [[D009]] says.")
     assert [(issue["file"], issue["kind"]) for issue in issues(cli)] == [
         ("record.json", "record_file"),
+        ("next-D.json", "counter"),
         ("D001.json", "reference"),
         ("D002.json", "reference"),
         ("record.json.orig", "structure"),

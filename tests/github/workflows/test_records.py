@@ -40,7 +40,7 @@ def test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status(tmp
     (tmp_path / ".git").mkdir()
     folder = tmp_path / "blueprint" / "auth"
     folder.mkdir(parents=True)
-    record = AUTH | {"schema_version": 1, "next_number": {"D": 1, "C": 1, "R": 1}}
+    record = AUTH | {"schema_version": 1}
     (folder / "record.json").write_text(json.dumps(record))
     if not valid:
         (folder / "notes.md").write_text("")
@@ -57,7 +57,7 @@ def test_the_issues_of_every_invalid_record_are_printed_each_with_its_fix(tmp_pa
         record = AUTH | {"short_name": name, "types": ["system"], "schema_version": 1}
         (folder if name == "auth" else folder / name).mkdir(parents=True)
         path = (folder if name == "auth" else folder / name) / "record.json"
-        path.write_text(json.dumps(record | {"next_number": {"D": 1, "C": 1, "R": 1}}))
+        path.write_text(json.dumps(record))
         (path.parent / f"{name}.md").write_text("")
     result = checked(tmp_path, 0)
     assert result.returncode == 1, result.stdout + result.stderr
@@ -87,7 +87,7 @@ def test_a_record_the_cli_refuses_is_printed_with_the_refusal_and_the_others_wit
     for folder, name in ((top, "auth"), (top / "My folder", "mine"), (top / "last", "last")):
         folder.mkdir(parents=True)
         record = AUTH | {"short_name": name, "types": ["system"], "schema_version": 1}
-        (folder / "record.json").write_text(json.dumps(record | {"next_number": {"D": 1, "C": 1, "R": 1}}))
+        (folder / "record.json").write_text(json.dumps(record))
     shutil.copytree(top / "last", top / "group" / "billing")
     shutil.copytree(top / "last", top / "billing")
     (top / "last" / "notes.md").write_text("")

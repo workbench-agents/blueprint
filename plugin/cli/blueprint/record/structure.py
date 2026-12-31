@@ -12,8 +12,8 @@ from blueprint.tree.store import RECORD_FILE, RECORDS_FOLDER
 
 MOVE_OUT = f"Tell the user to move it out of {RECORDS_FOLDER}/ or remove it"
 HOLDS = (
-    f"a record's folder holds only {RECORD_FILE}, {OUTLINE_FILE}, its unit files, its {LINKS_FOLDER} folder and "
-    "the folders of its records"
+    f"a record's folder holds only {RECORD_FILE}, {OUTLINE_FILE}, its counter files, its unit files, its "
+    f"{LINKS_FOLDER} folder and the folders of its records"
 )
 
 

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "30f4e8a3d9684f53",
   "anchors": [
     {
@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 2,
+      "lines": 4,
       "name": "the next number: each unit is numbered",
-      "fingerprint": "a288-52d5fe4ebfa12486"
+      "fingerprint": "d3ae-ec2289825016d1fa"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
@@ -103,7 +103,7 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
       "lines": 7,
-      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: each unit is standalone: read, cited and revised without the rest; test_a_unit_file_holds_its_id_and_its_written_fields: each unit carries its justification",
+      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: each unit carries its justification; test_a_unit_file_holds_its_id_and_its_written_fields: each unit is standalone: read, cited and revised without the rest",
       "fingerprint": "de81-0172a6666f3b1764"
     }
   ],

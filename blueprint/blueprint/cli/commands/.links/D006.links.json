@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "c8857037e73674be",
   "anchors": [
     {
@@ -150,9 +150,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 17,
+      "lines": 14,
       "name": "test_a_created_record_is_returned_by_show: A command reads or writes a record",
-      "fingerprint": "d1a2-b72aa4cb8f49e452"
+      "fingerprint": "d1a2-d870ffc7c3860d5b"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
@@ -182,7 +182,7 @@
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 8,
       "name": "test_init_creates_the_top_record_and_replies_as_record_create: A command reads or writes the tree",
-      "fingerprint": "3a9d-d9ef0d9ee1906e71"
+      "fingerprint": "3a9d-f8eb348499c11f9f"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
@@ -204,9 +204,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 17,
+      "lines": 19,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: A command reads or writes a unit with its links",
-      "fingerprint": "2616-f54511bfccbb588e"
+      "fingerprint": "2616-1030d525c38ec097"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "4ee1a3518afad381",
   "anchors": [
     {
@@ -20,7 +20,7 @@
       "file": "tests/github/workflows/test_records.py",
       "lines": 14,
       "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: All that record validate reports sits in an ok reply, damaged files too",
-      "fingerprint": "02ee-fcecf97e0dd6de7f"
+      "fingerprint": "02ee-6df03d20182ceec4"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
@@ -62,7 +62,7 @@
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 23,
       "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: All that record validate reports sits in an ok reply, damaged files too",
-      "fingerprint": "af34-273cfb19c96733e8"
+      "fingerprint": "af34-1a44712efad06320"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
@@ -84,9 +84,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "lines": 8,
+      "lines": 9,
       "name": "test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind: All that record validate reports sits in an ok reply, damaged files too",
-      "fingerprint": "71ea-ac369357c25bcb4c"
+      "fingerprint": "71ea-49a9ab994fb7289b"
     }
   ],
   "references": {}

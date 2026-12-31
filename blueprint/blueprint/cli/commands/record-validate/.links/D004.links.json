@@ -1,6 +1,6 @@
 {
-  "state": "verified",
-  "wording": "4afca0d12af39d2b",
+  "state": "implemented",
+  "wording": "b42311d306cfc307",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/structure.py",
@@ -16,9 +16,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 17,
-      "name": "record_issues: a faulty record file: While record.json cannot be read, counters, outline, places and coverage are not reported, and the fix says so",
-      "fingerprint": "7f31-c15eee3822b18c10"
+      "lines": 14,
+      "name": "record_issues: a faulty record file: While record.json cannot be read, outline, places and coverage are not reported, and the fix says so",
+      "fingerprint": "7f31-283256bda1cabec9"
     }
   ],
   "proofs": [
@@ -37,8 +37,8 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 23,
-      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: While record.json cannot be read, counters, outline, places and coverage are not reported, and the fix says so",
-      "fingerprint": "af34-273cfb19c96733e8"
+      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: While record.json cannot be read, outline, places and coverage are not reported, and the fix says so",
+      "fingerprint": "af34-1a44712efad06320"
     }
   ],
   "references": {}

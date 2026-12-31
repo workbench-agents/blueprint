@@ -61,9 +61,19 @@ def record_file(repo: Path, short_name: str = "auth") -> Path:
     return repo / "blueprint" / short_name / "record.json"
 
 
-def edit_record(repo: Path, **changes: object) -> None:
-    path = record_file(repo)
-    path.write_text(json.dumps(json.loads(path.read_text()) | changes))
+def counter_file(repo: Path, kind: str, short_name: str = "auth") -> Path:
+    return repo / "blueprint" / short_name / f"next-{kind}.json"
+
+
+def edit_record(
+    repo: Path, record: str = "auth", /, *, next_number: dict[str, int] | None = None, **changes: object
+) -> None:
+    # next_number is the next free number of each kind it names, each in a file of its own.
+    for kind, number in (next_number or {}).items():
+        counter_file(repo, kind, record).write_text(json.dumps({"next_number": number}))
+    if changes:
+        path = record_file(repo, record)
+        path.write_text(json.dumps(json.loads(path.read_text()) | changes))
 
 
 UNIT = {"title": "Use passwords", "statement": "Users sign in with a password.", "why": "Nothing else is needed yet."}

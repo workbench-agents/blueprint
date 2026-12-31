@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "da9fc76844e30872",
   "anchors": [
     {
@@ -36,9 +36,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 17,
-      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: unit remove deletes units of a record, several in one call; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: with their links files; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: their numbers are never handed out again: the counters stay as they are",
-      "fingerprint": "2616-f54511bfccbb588e"
+      "lines": 19,
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: with their links files; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: unit remove deletes units of a record, several in one call; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: their numbers are never handed out again: the counters stay as they are",
+      "fingerprint": "2616-1030d525c38ec097"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

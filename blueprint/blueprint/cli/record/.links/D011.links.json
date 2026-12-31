@@ -1,12 +1,12 @@
 {
-  "state": "verified",
-  "wording": "5cf116c9c223430f",
+  "state": "implemented",
+  "wording": "9ce563dfe713d880",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/model.py",
-      "lines": 12,
+      "lines": 2,
       "name": "RecordFile: what record.json holds",
-      "fingerprint": "2de0-b907469cfcbaff3b"
+      "fingerprint": "2de0-76ecc43fa2a90fbe"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
@@ -32,7 +32,7 @@
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
       "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: what record.json holds",
-      "fingerprint": "e377-b39e58e8e84aa737"
+      "fingerprint": "e377-50cbfcd1289e7339"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
@@ -50,6 +50,7 @@
   "references": {
     "links:D009": "25b8770d9c9cb6b6",
     "outline:D001": "5585654bc41382a5",
+    "unit-id:D002": "3b21b2df86b1275f",
     "unit:D001": "3caf500a741e7d20"
   }
 }

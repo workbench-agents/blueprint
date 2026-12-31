@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "e9983d1786d6e7ef",
   "anchors": [
     {
@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 8,
-      "name": "take_number: the CLI takes a lock while it hands out a number",
-      "fingerprint": "ba82-00939e6adbfb5710"
+      "lines": 2,
+      "name": "write_counter: the CLI takes a lock while it hands out a number",
+      "fingerprint": "9b0a-31d7cc34a2123def"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
@@ -30,7 +30,7 @@
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 4,
       "name": "create: the number: the CLI takes a lock while it hands out a number",
-      "fingerprint": "d5f3-e86d77f8e725005f"
+      "fingerprint": "d3ae-ec2289825016d1fa"
     }
   ],
   "proofs": [

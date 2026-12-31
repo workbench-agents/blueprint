@@ -49,13 +49,10 @@ class NewRecord(BaseModel):
 
 class RecordFile(NewRecord):
     schema_version: int = Field(ge=1, le=SCHEMA_VERSION)
-    next_number: dict[Kind, Annotated[int, Field(ge=1)]]
 
-    @field_validator("next_number")
-    @classmethod
-    def every_kind_has_a_counter(cls, value: dict[Kind, int]) -> dict[Kind, int]:
-        missing = [kind.value for kind in Kind if kind not in value]
-        if missing:
-            msg = f"no counter for {', '.join(missing)}"
-            raise ValueError(msg)
-        return value
+
+class CounterFile(BaseModel):
+    # The next free number of one kind of unit (unit-id:D002).
+    model_config = ConfigDict(extra="forbid")
+
+    next_number: int = Field(ge=1)

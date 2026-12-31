@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5ee99dc872c6ec51",
   "anchors": [
     {
@@ -40,9 +40,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 12,
+      "lines": 14,
       "name": "record_issues: a faulty record file: A record file, outline, unit file or links file that cannot be parsed is an issue of that file",
-      "fingerprint": "7f31-9304b770dce2c207"
+      "fingerprint": "7f31-283256bda1cabec9"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
@@ -74,7 +74,7 @@
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 23,
       "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: A record file, outline, unit file or links file that cannot be parsed is an issue of that file; test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: The rest of the record is still checked as far as it can be",
-      "fingerprint": "af34-273cfb19c96733e8"
+      "fingerprint": "af34-1a44712efad06320"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
@@ -108,9 +108,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "lines": 11,
+      "lines": 12,
       "name": "test_the_rest_of_the_record_is_checked_while_a_merge_left_its_record_file_in_conflict: The rest of the record is still checked as far as it can be",
-      "fingerprint": "5121-eba3583374caf4c1"
+      "fingerprint": "5121-0cf7ac35d0d59564"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
@@ -120,7 +120,7 @@
     }
   ],
   "references": {
-    "record-validate:D004": "4afca0d12af39d2b",
+    "record-validate:D004": "b42311d306cfc307",
     "record-validate:D024": "d48bf885f7a51638"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "42237484d5da7493",
   "anchors": [
     {
@@ -50,7 +50,7 @@
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 8,
       "name": "test_a_lone_record_that_is_not_directly_in_the_records_folder_is_no_top_and_is_removed: it refuses the top record of the tree, the only record directly in blueprint/",
-      "fingerprint": "6860-631b6057cea199b2"
+      "fingerprint": "6860-9f0ceb8a5dfac3e2"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
@@ -74,7 +74,7 @@
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 14,
       "name": "test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it: it refuses the top record of the tree, the only record directly in blueprint/; test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it: a record misplaced beside it may be removed",
-      "fingerprint": "0d9a-6bccd25580222f7e"
+      "fingerprint": "0d9a-3ce275b29cb5b536"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",

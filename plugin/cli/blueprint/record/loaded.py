@@ -9,12 +9,11 @@ from blueprint.outline.model import Outline
 from blueprint.outline.store import outline_file, read_outline
 from blueprint.record.faults import refusal, refuse_damaged
 from blueprint.record.model import SYSTEM, RecordFile
-from blueprint.record.store import Fault, counter_faults, read_record
+from blueprint.record.store import Fault, counter_faults, read_counter, read_record
 from blueprint.shared.stored import Faulty
 from blueprint.topics.model import TypeName
 from blueprint.tree import store as tree
-from blueprint.tree.store import RECORD_FILE
-from blueprint.unit.model import UnitFile
+from blueprint.unit.model import Kind, UnitFile
 from blueprint.unit.store import Units, read_unit, unit_file, unit_numbers
 
 # The records as one command reads them: each file once, when it is first asked for, so a damaged one stops only a
@@ -70,10 +69,24 @@ class Loaded:
 
     @cached_property
     def stored(self) -> RecordFile | Fault:
-        # The units are listed before the record file is read: a unit's counter is saved before its file is written, so
+        return read_record(self.folder)
+
+    @cached_property
+    def counters(self) -> dict[Kind, int | Fault]:
+        # The units are listed before the counters are read: a unit's counter is saved before its file is written, so
         # a unit created meanwhile can never be seen with the counter from before it.
         _ = self.numbers
-        return read_record(self.folder)
+        return {kind: read_counter(self.folder, kind) for kind in Kind}
+
+    @property
+    def counter_faults(self) -> dict[Kind, Fault]:
+        return counter_faults(self.folder, self.counters, self.numbers)
+
+    def next_number(self, kind: Kind) -> int:
+        number = self.counters[kind]
+        if isinstance(number, Fault):
+            raise number.refusal()
+        return number
 
     @property
     def types(self) -> list[TypeName]:
@@ -86,7 +99,7 @@ class Loaded:
         # The record, or the refusal of one that cannot be used.
         if isinstance(self.stored, Fault):
             raise self.stored.refusal()
-        for fault in counter_faults(self.stored, self.numbers, self.folder / RECORD_FILE):
+        for fault in self.counter_faults.values():
             raise fault.refusal()
         return self.stored
 
