@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "41c85ff9eb4d36fc",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 8,
+      "lines": 9,
       "name": "Each stale unit is named as auth:D003, with its state",
-      "fingerprint": "9720-59ccdcfb7f407cab"
+      "fingerprint": "9720-43e30127f72e1af8"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
@@ -150,9 +150,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 13,
+      "lines": 15,
       "name": "test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are_checked: Each stale unit is named as auth:D003, with its state",
-      "fingerprint": "d0b5-60af4be3985ae43f"
+      "fingerprint": "d0b5-a4fd2f1a83b5e6ae"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
