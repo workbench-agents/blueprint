@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "7546a1292d3cf31f",
   "anchors": [
     {
@@ -183,6 +183,12 @@
       "lines": 9,
       "name": "test_the_table_has_a_row_for_each_unit: returns the table of the report",
       "fingerprint": "8e2c-769dea6c6d053acc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 13,
+      "name": "test_the_units_that_wait_are_named_with_the_most_serious_first: says what happens next",
+      "fingerprint": "b7e7-63a0d4eaf5aff6b8"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",

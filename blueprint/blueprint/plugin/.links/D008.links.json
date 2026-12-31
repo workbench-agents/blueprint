@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "a3bd41bbdd7840b4",
   "anchors": [
     {
@@ -96,6 +96,12 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 6,
+      "name": "test_a_pin_to_an_older_release_is_not_answered_by_the_newer_one_installed: A pin other than its own release runs as a package, which uvx installs",
+      "fingerprint": "814d-34759053171fd64f"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 7,
       "name": "test_a_pin_to_another_release_runs_that_release: A pin other than its own release runs as a package, which uvx installs; test_a_pin_to_another_release_runs_that_release: It is installed from the tag's commit, looked up once",
       "fingerprint": "abe0-7f8b99e6fe9c97f9"
@@ -165,6 +171,12 @@
       "lines": 9,
       "name": "test_the_text_of_a_skill_is_the_pinned_releases: A pin other than its own release runs as a package, which uvx installs",
       "fingerprint": "0f03-e6360f9d9f583958"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 5,
+      "name": "test_the_version_of_the_next_tool_is_not_taken_for_a_missing_pin: bin/blueprint reads [blueprint] in .workbench.toml at the git root",
+      "fingerprint": "863d-fee53ced486f5124"
     },
     {
       "file": "tests/plugin/hooks/test_records_note.py",

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "42897b1ab7472d5b",
   "anchors": [
     {
@@ -57,6 +57,18 @@
       "lines": 8,
       "name": "test_a_command_finds_a_record_nested_in_another_records_folder: and after a move of its record",
       "fingerprint": "bf09-68049be0f08d6b91"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 8,
+      "name": "test_each_link_between_two_pieces_of_code_is_checked_and_read: a command, a text and a links file name a unit by it",
+      "fingerprint": "b43b-07e7ad27c3a9ba25"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 43,
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: a command, a text and a links file name a unit by it",
+      "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",

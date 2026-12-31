@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5ae40aa0391dbd5b",
   "anchors": [
     {
@@ -48,9 +48,33 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 6,
+      "name": "test_a_record_that_is_a_system_among_other_types_holds_records: the top record need not be a system until a record is created under it",
+      "fingerprint": "e91f-b42410de896425ac"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 8,
       "name": "test_under_has_to_name_a_system: the top record need not be a system until a record is created under it",
       "fingerprint": "8475-7adcf7a3fd155793"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 6,
+      "name": "test_a_folder_above_the_top_record_is_a_structure_issue_of_the_top_record: refused as conflict once the tree has a record",
+      "fingerprint": "d583-9c4e56bf1d429733"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 10,
+      "name": "test_the_nearest_repository_is_the_one_also_when_its_git_is_a_file: tree init creates the top record in blueprint/<short_name>/",
+      "fingerprint": "dec7-9f9fac27ae1fa158"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 7,
+      "name": "test_the_repository_is_found_from_a_folder_inside_it: tree init creates the top record in blueprint/<short_name>/",
+      "fingerprint": "588c-cf10fc3fc4554dcd"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "8ad7f3535c459c68",
   "anchors": [
     {
@@ -33,6 +33,18 @@
       "lines": 9,
       "name": "test_an_extra_argument_is_refused: there is no argument and no flag",
       "fingerprint": "af34-0177c39b2bcb8e52"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 10,
+      "name": "test_the_nearest_repository_is_the_one_also_when_its_git_is_a_file: it is placed at the top of blueprint/",
+      "fingerprint": "dec7-9f9fac27ae1fa158"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 7,
+      "name": "test_the_repository_is_found_from_a_folder_inside_it: it is placed at the top of blueprint/",
+      "fingerprint": "588c-cf10fc3fc4554dcd"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",

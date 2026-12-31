@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "a684cdc577e7b27c",
   "anchors": [
     {
@@ -123,6 +123,12 @@
       "lines": 4,
       "name": "test_a_repository_without_records_is_not_checked: and the folder checked: the one git -C or a leading cd names, else the session's",
       "fingerprint": "295a-6230217b2316bfae"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 3,
+      "name": "test_a_second_git_c_is_followed_from_the_first: and the folder checked: the one git -C or a leading cd names, else the session's",
+      "fingerprint": "161e-b342b830c1d1b4ad"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
