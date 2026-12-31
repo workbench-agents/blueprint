@@ -119,5 +119,11 @@
       "fingerprint": "efd1-7390a18127225182"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The wrong ids of several units, and several of one unit, are all told",
+      "note": "commands.py:127, `wrong = [...]` for `wrong +=`: of two units that each name an id that is not there, only the last is told. In the same line, only the first of two unknown ids of one unit. No test catches either: P9, P10 and test_a_judgement_with_wrong_ids_alone_is_invalid (verify/test_commands.py) each send one unknown id, in one unit."
+    }
+  ]
 }

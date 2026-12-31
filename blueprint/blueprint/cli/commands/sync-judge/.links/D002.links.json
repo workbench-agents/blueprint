@@ -79,5 +79,11 @@
   ],
   "references": {
     "commands:D009": "5e39d3543acbe441"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "the schema gives the limit of a reason and of meant as sync judge holds them",
+      "note": "json_schema_extra writes the limit apart from within(), sync/model.py:89 and 125. CLAIM_LIMIT there, or no maxLength, makes the schema say another limit than the 300 sync judge takes. P1 asserts only the 160 of `claim`; test_model.py:65 and :73 see the check, not the schema; no test reads these two."
+    }
+  ]
 }

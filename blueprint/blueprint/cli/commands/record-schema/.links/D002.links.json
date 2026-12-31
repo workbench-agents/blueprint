@@ -59,5 +59,11 @@
       "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "With --type, types still maps each type's name, also of a type not named",
+      "note": "Break: commands.py:71, `for name in named or TypeName`, so with --type a type not named is gone from `types`. P2 only looks at which types have topics, P3 and P6 name every type, P4 and P5 read the named ones. No other test calls it with --type and looks at the rest. Same gap as in record-schema:D001."
+    }
+  ]
 }

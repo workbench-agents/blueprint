@@ -109,5 +109,11 @@
   ],
   "references": {
     "commands:D016": "859ca89d6a872bf2"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "It keeps the blank lines a file ends in",
+      "note": "P5 misses pin.py:41-43 written as `text.rstrip() + (\"\\n\\n\" + section)`, one gap in place of three: its files end in one line end or in none, so all give the same bytes as now. A file that ends in blank lines loses them. No other test has one: searched repo/test_commands.py and tests/plugin/bin."
+    }
+  ]
 }
