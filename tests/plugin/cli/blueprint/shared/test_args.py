@@ -63,3 +63,10 @@ def test_a_switch_takes_no_value_and_leaves_the_next_argument_alone():
     assert parse(["--all", "auth"], usage).switches == frozenset({"all"})
     assert parse(["--all", "auth"], usage).positional == "auth"
     assert parse(["auth"], usage).switches == frozenset()
+
+
+def test_two_switches_are_both_taken(repo, cli):
+    cli("tree", "init", stdin=AUTH)
+    code, reply = cli("record", "show", "auth", "--citations", "--links")
+    assert code == 0, reply
+    assert {"citations", "links"} <= set(reply)

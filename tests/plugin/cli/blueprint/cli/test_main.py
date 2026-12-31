@@ -67,6 +67,14 @@ def test_help_after_a_command_gives_its_usage_and_does_nothing(capsys, monkeypat
     assert not list(tmp_path.iterdir())
 
 
+@pytest.mark.parametrize("argv", [[], ["--help"], ["record", "show", "--help"]])
+def test_help_is_given_where_the_settings_file_stops_every_command(repo, cli, argv):
+    (repo / ".workbench.toml").write_text("not toml")
+    assert cli("status", "show")[1]["error"] == "environment"
+    code, reply = cli(*argv)
+    assert code == 0, reply
+
+
 @pytest.mark.parametrize("words", [["nope"], ["record", "nope"]])
 def test_help_after_an_unknown_command_is_refused(capsys, words):
     code, reply = run(capsys, *words, "--help")

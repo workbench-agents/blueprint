@@ -50,6 +50,11 @@ def test_a_refusal_exits_with_1(tmp_path):
     assert json.loads(result.stdout)["error"] == "unknown_command"
 
 
+def test_an_argument_with_spaces_and_a_backslash_reaches_the_command_and_comes_back_as_it_is(tmp_path):
+    result = blueprint("two  words", r"a\nb", path=os.environ["PATH"], cwd=tmp_path)
+    assert json.loads(result.stdout)["message"] == f"There is no command named {r'two  words a\nb'!r}."
+
+
 def test_without_uv_the_reply_is_an_environment_error():
     assert shutil.which("uv", path=SYSTEM_PATH) is None
     result = blueprint("status", "show", path=SYSTEM_PATH)
@@ -420,6 +425,13 @@ def test_a_pinned_release_is_given_the_whole_call_fetched_before_or_not(tmp_path
     result = with_fake_uvx(tmp_path, f'{answers} && echo "$*"', "record", "show", "auth", "--links")
 
     assert result.stdout.endswith(" blueprint record show auth --links\n")
+
+
+def test_an_argument_with_spaces_and_a_backslash_reaches_a_pinned_release_and_comes_back_as_it_is(tmp_path):
+    last = 'for word; do :; done; printf "%s\\n" "$word"'
+    result = with_fake_uvx(tmp_path, last, "record", r"two  words\nhere")
+
+    assert result.stdout == "two  words\\nhere\n"
 
 
 @pytest.mark.parametrize("answers", ['[ -n "${UV_OFFLINE-}" ]', '[ -z "${UV_OFFLINE-}" ]'], ids=["fetched", "new"])

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "903ce4905f19ef62",
   "anchors": [
     {
@@ -63,6 +63,18 @@
       "lines": 13,
       "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: units holds the counts of the four states as links check finds them, and the picture; test_the_units_badge_counts_each_state_on_a_colour_of_its_own: stale is red unless it is 0",
       "fingerprint": "4022-2896244e5206dba5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 8,
+      "name": "test_the_units_of_every_record_are_counted_each_one: units holds the counts of the four states as links check finds them, and the picture",
+      "fingerprint": "2bf8-b59676d402bf50e7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 7,
+      "name": "test_the_planned_units_of_every_record_are_listed: units holds the counts of the four states as links check finds them, and the picture",
+      "fingerprint": "1df4-9bc7854cd842e54f"
     }
   ],
   "references": {

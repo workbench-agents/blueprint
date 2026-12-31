@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5e39d3543acbe441",
   "anchors": [
     {
@@ -101,6 +101,12 @@
       "fingerprint": "d1a2-b72aa4cb8f49e452"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_a_record_of_a_command_is_created_alone_or_beside_another_type: The agent passes the field values back",
+      "fingerprint": "3f5c-33d03ec23873bd34"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_model.py",
       "lines": 20,
       "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: The agent passes the field values back",
@@ -125,6 +131,12 @@
       "fingerprint": "af34-2d0115b5cabbeeb7"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 9,
+      "name": "test_a_unit_is_placed_under_a_topic_and_a_section_and_the_place_is_stored: The agent passes the field values back",
+      "fingerprint": "12c5-9207f72a1e6c54e2"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 19,
       "name": "test_links_that_do_not_fit_the_schema_are_refused: The schema covers only the fields the agent writes",
@@ -147,6 +159,18 @@
       "lines": 12,
       "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: The schema covers only the fields the agent writes; test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: The CLI returns the schema of what is written, each field with its type and description",
       "fingerprint": "d7ea-20fc979487279bed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 9,
+      "name": "test_revise_moves_a_unit_to_another_place_and_takes_its_place_away: The agent passes the field values back",
+      "fingerprint": "c220-97e4d0103bff6817"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 6,
+      "name": "test_revise_writes_the_unit_it_belongs_to: The agent passes the field values back",
+      "fingerprint": "1761-4535417e2ef266e7"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_schema.py",

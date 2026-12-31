@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "de7271348b1c9ae6",
   "anchors": [
     {
@@ -111,6 +111,18 @@
       "lines": 4,
       "name": "test_a_refusal_exits_with_1: The noun, the verb and the rest of the call reach the program",
       "fingerprint": "8afd-678abd8b9edc10b1"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 5,
+      "name": "test_an_argument_with_spaces_and_a_backslash_reaches_a_pinned_release_and_comes_back_as_it_is: The noun, the verb and the rest of the call reach the program",
+      "fingerprint": "f4db-8ceecd712e803cd3"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 3,
+      "name": "test_an_argument_with_spaces_and_a_backslash_reaches_the_command_and_comes_back_as_it_is: The noun, the verb and the rest of the call reach the program",
+      "fingerprint": "9dcd-8e3840daad45d2a3"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",

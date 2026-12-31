@@ -56,6 +56,13 @@ def test_the_badges_are_drawn_by_the_release_the_repository_pins(drawn):
     assert "blueprint@blueprint--v1.2.3#subdirectory=plugin/cli blueprint badge show" in called
 
 
+def test_the_picture_alone_of_each_badge_is_handed_over(drawn):
+    _, output, _ = drawn(
+        {"units": {"svg": BADGES["units"], "stale": 0}, "spec": {"svg": BADGES["spec"], "share": 56}}, 0
+    )
+    assert json.loads(output.removeprefix("badges=")) == BADGES
+
+
 def test_a_pin_is_read_whatever_its_line_endings(drawn):
     _, _, called = drawn({"units": {"svg": BADGES["units"]}}, 0, '[blueprint]\r\nversion = "1.2.3"\r\n')
     assert called.startswith("1.2.3 ")

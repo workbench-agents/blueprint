@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "859ca89d6a872bf2",
   "anchors": [
     {
@@ -297,6 +297,12 @@
       "lines": 10,
       "name": "test_a_second_init_is_a_conflict_that_names_the_top_record: run a second time it is harmless or refused with a code that says why, and never does the work again",
       "fingerprint": "6c2f-4bd652d4f65590f4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 9,
+      "name": "test_create_never_writes_over_a_record_file_behind_a_symlinked_folder: a command validates everything before it writes",
+      "fingerprint": "f9be-48dd0b1fa1d7c5f7"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",

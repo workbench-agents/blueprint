@@ -110,6 +110,14 @@ def test_under_has_to_name_a_system(repo, cli):
     assert not any((repo / "blueprint").rglob("cli"))
 
 
+def test_a_record_that_is_a_system_among_other_types_holds_records(repo, cli):
+    cli("tree", "init", stdin=SYSTEM)
+    cli(*UNDER, stdin=AUTH | {"types": ["code", "system"]})
+    code, reply = cli("record", "create", "--under", "auth", stdin=CLI_RECORD)
+    assert code == 0, reply
+    assert cli("record", "validate", "auth")[1]["issues"] == []
+
+
 def test_an_unknown_record_with_no_tree_names_tree_init(repo, cli):
     code, reply = cli("record", "create", "--under", "blueprint", stdin=CLI_RECORD)
     assert (code, reply["error"]) == (1, "not_found")

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "8515234fa2d1c698",
   "anchors": [
     {
@@ -63,6 +63,12 @@
       "lines": 3,
       "name": "test_a_test_is_no_gap: tests are left out",
       "fingerprint": "7307-4ae269b550e6d0e4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 3,
+      "name": "test_each_place_in_a_file_covers_its_lines: both are counted as coverage show counts them",
+      "fingerprint": "3b6b-c2318b244da52266"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",

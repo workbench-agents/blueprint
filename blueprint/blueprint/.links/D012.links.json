@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "d11f4558843f2a26",
   "anchors": [
     {
@@ -45,6 +45,12 @@
       "lines": 43,
       "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: Where a unit is built is kept in its links file",
       "fingerprint": "3e3f-521dd846e82690fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 10,
+      "name": "test_linking_again_replaces_the_anchors_and_proofs_the_unit_had: Where a unit is built is kept in its links file",
+      "fingerprint": "8d30-779a80742a9efb53"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
