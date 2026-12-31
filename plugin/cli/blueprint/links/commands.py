@@ -28,6 +28,7 @@ def check(args: list[str]) -> dict[str, object]:
         "stale": [stale_unit(root, found, name, dirty) for name in found.stale],
         "moved": [{"unit": name, "places": [told(place) for place in places]} for name, places in found.moved.items()],
         "planned": found.planned,
+        "system_unlinked": found.system_unlinked,
         "records": {short_name: spread(found, short_name) for short_name in found.records},
     }
 
@@ -129,8 +130,8 @@ COMMANDS = [
     Command(
         "links",
         "check",
-        "Report every unit whose code, tests or cited units changed since it was linked, and why, with each "
-        "record's spread of states.",
+        "Report every unit whose code, tests or cited units changed since it was linked, and why, with the units "
+        "never linked and each record's spread of states.",
         check,
     ),
     Command(

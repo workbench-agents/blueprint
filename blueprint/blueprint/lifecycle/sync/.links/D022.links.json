@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "4be15cdfdeaa4535",
   "anchors": [
     {
@@ -30,7 +30,7 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "a stretch that decided nothing is only counted in the report, never kept nor linked",
-      "fingerprint": "a7c9-a7c9bf12adb7bf6e"
+      "fingerprint": "d0e9-d0e99012d08102b0"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",

@@ -61,6 +61,12 @@ def test_a_system_counts_the_components_beneath_it_at_any_depth_and_none_of_its_
     assert states(cli, "lifecycle") == ("planned", planned(2))
 
 
+def test_a_systems_state_says_that_it_is_of_the_components_beneath_it(tree, cli):
+    _, system = cli("record", "show", "lifecycle")
+    assert "of the components beneath it, not of its own units" in system["record"]["state_of"]
+    assert "state_of" not in cli("record", "show", "auth")[1]["record"]
+
+
 def test_a_system_with_nothing_beneath_it_is_planned(repo, cli):
     cli("tree", "init", stdin=SYSTEM)
     assert states(cli, "blueprint") == ("planned", planned(0))

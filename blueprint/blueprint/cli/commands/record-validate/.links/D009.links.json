@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "b917d32e397807f8",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 7,
       "name": "the command links check: check is kept for the stale check and the check of a pull request; no other command is named so",
-      "fingerprint": "4dc6-f65bd7d5a025350f"
+      "fingerprint": "4dc6-d530063a012f25db"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",

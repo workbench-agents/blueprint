@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "14772b01b8ec4c33",
   "anchors": [
     {
@@ -28,9 +28,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/report.py",
-      "lines": 42,
+      "lines": 43,
       "name": "report_of: the CLI tells which units have changed code or tests",
-      "fingerprint": "e075-cc076bf151ba96e3"
+      "fingerprint": "e075-080d0de8fbfc8651"
     }
   ],
   "proofs": [

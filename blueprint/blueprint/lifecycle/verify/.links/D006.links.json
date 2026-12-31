@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "f6396ee9d3e4f391",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "sync starts verify for the units it linked that were verified before and no longer are",
-      "fingerprint": "47f1-47f1a4832bd0b019"
+      "fingerprint": "4673-4673039e85782925"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",

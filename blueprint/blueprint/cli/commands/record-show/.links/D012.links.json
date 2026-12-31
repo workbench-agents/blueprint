@@ -1,6 +1,6 @@
 {
-  "state": "verified",
-  "wording": "1d4f13abc6e6954a",
+  "state": "implemented",
+  "wording": "d50d3583a0c7b0dd",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
@@ -46,9 +46,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "lines": 2,
-      "name": "State.fields: for a whole record, record carries state and unit_states",
-      "fingerprint": "66f2-f6b340d47a2a49e7"
+      "lines": 3,
+      "name": "State.fields: for a whole record, record carries state and unit_states; for a system, state_of says that the state and the counts are of the components beneath",
+      "fingerprint": "66f2-c751c3069592242f"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
@@ -70,9 +70,15 @@
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
+      "lines": 4,
+      "name": "for a system, state_of says that the state and the counts are of the components beneath",
+      "fingerprint": "623f-4c3d17b573d69671"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
       "lines": 12,
-      "name": "state_of: a system's counts are its components' summed; state_of: a system's state comes from those of the components beneath it",
-      "fingerprint": "7c54-4102fb182995e735"
+      "name": "state_of: a system's state comes from those of the components beneath it; state_of: a system's counts are its components' summed",
+      "fingerprint": "7c54-d6cc9781d963c8d6"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
@@ -111,6 +117,12 @@
       "lines": 12,
       "name": "test_a_system_is_built_only_when_every_record_beneath_it_is: a system's state comes from those of the components beneath it",
       "fingerprint": "af34-dd6c557c250d823c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 4,
+      "name": "test_a_systems_state_says_that_it_is_of_the_components_beneath_it: for a system, state_of says that the state and the counts are of the components beneath",
+      "fingerprint": "7d79-df25f4137199c641"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",

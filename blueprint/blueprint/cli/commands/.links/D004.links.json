@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "71bfd275bacd9ca6",
   "anchors": [
     {
@@ -36,7 +36,7 @@
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 16,
       "name": "links COMMANDS: The commands built are the ones listed",
-      "fingerprint": "977a-d60ec8270aea1137"
+      "fingerprint": "977a-fedc1e8ba69bd346"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
