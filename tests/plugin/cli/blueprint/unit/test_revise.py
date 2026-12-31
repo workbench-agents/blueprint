@@ -65,6 +65,15 @@ def test_revise_refuses_a_title_another_unit_of_its_kind_has(repo, auth, cli):
     assert unit_file(repo, "D002").read_text() == written
 
 
+def test_a_revised_title_is_compared_with_the_units_of_its_own_kind_alone(auth, cli):
+    for kind, title in (("D", "one"), ("C", "two"), ("C", "three")):
+        cli("unit", "create", "auth", "--kind", kind, stdin=titled(title))
+    code, reply = cli("unit", "revise", "auth", "--unit", "C002", stdin=titled("two"))
+    assert (code, reply["error"]) == (1, "conflict")
+    assert "C001" in reply["message"]
+    assert cli("unit", "revise", "auth", "--unit", "C002", stdin=titled("one"))[0] == 0
+
+
 def test_a_unit_cannot_belong_to_itself(auth, cli):
     cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
     code, reply = cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"of": "D001"})
