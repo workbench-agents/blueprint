@@ -119,5 +119,11 @@
       "fingerprint": "1433-87d05365d47ac21c"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "It refuses the same for a section declared after another",
+      "note": "commands.py:54: with only the first of old.declared_sections in `before`, a unit in the second is let go. P2 declares two but has units only in the first, retries; P3 declares one. No other test removes a declared section that holds a unit: searched declared_sections and `is left out` in tests. A unit in timeouts too in P2 would catch it."
+    }
+  ]
 }

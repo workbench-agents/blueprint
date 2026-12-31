@@ -121,5 +121,15 @@
   ],
   "references": {
     "lifecycle:D010": "9752597511741392"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "When its code or its tests are in several files, each that differs is named",
+      "note": "commands.py:41, taking only the first anchor or the first proof, leaves every test green: no test of uncommitted has a unit with two anchors or two proofs. One linked to two files, both edited, would do."
+    },
+    {
+      "claim": "A file its code went to, while the old one stays, is among its files",
+      "note": "commands.py:42 dropped leaves every test green. The tests with uncommitted rename the file, and lines 53-55 then give the new name as well. Lines split off to src/enter.py, not committed, in a unit stale by its test are not tried: test_lines_moved_to_another_file_are_listed_there_when_their_unit_is_stale (P11 of links:D033) commits first and does not read uncommitted."
+    }
+  ]
 }

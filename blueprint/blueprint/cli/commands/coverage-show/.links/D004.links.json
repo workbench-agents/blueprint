@@ -89,5 +89,11 @@
       "fingerprint": "fd93-f460137a6f350b61"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Every proof covers its lines of tests, when a unit has several or several units have one",
+      "note": "measure.py:102 has a loop of its own, apart from that of the anchors at 101. Taking links.proofs[:1], or the proofs of the first unit alone, leaves every test green: no test of coverage or badge shows a second proof that covers a line of a test. P5 and P3 have this case for anchors only."
+    }
+  ]
 }
