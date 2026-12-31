@@ -5,27 +5,51 @@
     {
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 3,
-      "name": "create: the id filled in",
+      "name": "the id filled in and written: the CLI fills in the id",
       "fingerprint": "a288-bc76b3fc267c9662"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",
       "lines": 20,
-      "name": "NewUnit",
+      "name": "NewUnit: the agent writes title, statement and why, and optionally of, topic and section",
       "fingerprint": "466a-b90b90b8a1e870a8"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 3,
+      "name": "UnitFile, the unit with its id: the CLI fills in the id",
+      "fingerprint": "bb81-4cd962fbd034beb0"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 8,
-      "name": "test_a_created_unit_is_returned_with_its_id_and_the_records_folder",
+      "name": "test_a_created_unit_is_returned_with_its_id_and_the_records_folder: the CLI fills in the id",
       "fingerprint": "87f9-ded22e29f1ee4e2e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 9,
+      "name": "test_a_unit_is_placed_under_a_topic_and_a_section_and_the_place_is_stored: the agent writes title, statement and why, and optionally of, topic and section",
+      "fingerprint": "12c5-9207f72a1e6c54e2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 11,
+      "name": "test_of_names_a_unit_that_is_in_the_record: the agent writes title, statement and why, and optionally of, topic and section",
+      "fingerprint": "f582-96d42b539abbdd65"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 21,
+      "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: the agent writes title, statement and why, and optionally of, topic and section; test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: the CLI fills in the id",
+      "fingerprint": "af34-29ede7efc162737f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 12,
-      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds",
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: the agent writes title, statement and why, and optionally of, topic and section",
       "fingerprint": "d7ea-20fc979487279bed"
     }
   ],

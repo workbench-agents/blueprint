@@ -4,35 +4,71 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
-      "lines": 9,
-      "name": "setup: the first pin",
-      "fingerprint": "d5c3-a8b47cec5dd91a48"
+      "lines": 1,
+      "name": "its own version: with the release that runs it",
+      "fingerprint": "3726-3726bed92e01469a"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
+      "lines": 1,
+      "name": "the path: the file is at the repository's root",
+      "fingerprint": "f644-f644e16fed629e8d"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/commands.py",
+      "lines": 4,
+      "name": "writes it when there is no pin: repo setup writes [blueprint] in .workbench.toml",
+      "fingerprint": "b8de-f26e6648bb0b7cb7"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 2,
+      "name": "the file and the section: repo setup writes [blueprint] in .workbench.toml",
+      "fingerprint": "7765-73d8e65904970fac"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
       "lines": 11,
-      "name": "with_pin",
+      "name": "with_pin: repo setup writes [blueprint] in .workbench.toml",
       "fingerprint": "0b3a-81507717a81a721d"
     },
     {
-      "file": "plugin/cli/blueprint/shared/repo.py",
-      "lines": 13,
-      "name": "write_text",
-      "fingerprint": "d311-cece8859ca873899"
+      "file": "plugin/cli/blueprint/status/release.py",
+      "lines": 11,
+      "name": "version: with the release that runs it",
+      "fingerprint": "352b-2fa2bf381b4b5986"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "the step that runs it: the skill init runs it",
+      "fingerprint": "b8ce-b8ce5372ad8aa8a9"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "lines": 21,
+      "name": "test_setup_adds_its_section_to_a_file_other_tools_share_and_changes_nothing_else: repo setup writes [blueprint] in .workbench.toml",
+      "fingerprint": "121c-e09597b6d47ecafe"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 8,
-      "name": "test_setup_from_a_folder_inside_the_repository_pins_its_root",
+      "name": "test_setup_from_a_folder_inside_the_repository_pins_its_root: the file is at the repository's root",
       "fingerprint": "8226-ac1c20288f4980db"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 9,
-      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it",
+      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it: repo setup writes [blueprint] in .workbench.toml; test_setup_pins_the_repository_to_the_release_that_runs_it: with the release that runs it",
       "fingerprint": "7b96-33df907613de5e85"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/status/test_release.py",
+      "lines": 8,
+      "name": "test_a_release_run_as_a_package_takes_its_version_from_the_launcher: with the release that runs it",
+      "fingerprint": "7731-30b09f9a6063b99a"
     }
   ],
   "references": {}
