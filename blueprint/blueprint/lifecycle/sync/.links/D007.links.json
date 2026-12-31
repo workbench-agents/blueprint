@@ -48,6 +48,18 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "high when a constraint, cited, owning, an anchor or a proof lost, or a proof changed",
+      "fingerprint": "6fc8-6552e26627797d47"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 5,
+      "name": "high when a constraint, cited, owning, an anchor or a proof lost, or a proof changed",
+      "fingerprint": "02e1-a04566cc7eb7cbd3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
       "name": "test_a_stale_unit_has_its_impact_with_why_it_is_high: low otherwise, decided by facts the CLI can count",
       "fingerprint": "338d-c0570ad7d7f65cf9"
