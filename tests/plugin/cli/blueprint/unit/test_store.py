@@ -24,6 +24,16 @@ def test_a_folder_named_like_a_unit_is_not_a_unit(repo, cli):
     assert reply["units"] == {}
 
 
+def test_a_file_whose_name_only_starts_like_a_unit_is_not_a_unit(repo, cli):
+    # As git mergetool leaves beside a unit file in conflict.
+    cli("tree", "init", stdin=AUTH)
+    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
+    (repo / "blueprint" / "auth" / "D001_BASE_4711.json").write_text("{}")
+    code, reply = cli("record", "show", "auth")
+    assert code == 0, reply
+    assert list(reply["units"]) == ["D001"]
+
+
 def test_a_unit_file_holds_its_id_and_its_written_fields(repo, cli):
     cli("tree", "init", stdin=AUTH)
     cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)

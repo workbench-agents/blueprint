@@ -1,12 +1,18 @@
 {
   "state": "verified",
-  "wording": "ccc1ca4ac003aad5",
+  "wording": "261e31da78703e43",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 4,
-      "name": "dispatch, around the command: this is done once, around every command",
+      "name": "dispatch, around the command: this is done once, around every command, apart from the two units it cites",
       "fingerprint": "31f6-1228ca62e61a4526"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/batch.py",
+      "lines": 6,
+      "name": "write, a links file: a file or a folder a command cannot read or write is answered failed with environment, and named",
+      "fingerprint": "3bef-38db0e70164ca080"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
@@ -43,14 +49,20 @@
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 16,
-      "name": "test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: this is done once, around every command; test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: a file or a folder a command cannot read or write is answered failed with environment, and named; test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: an error that names no file is a crash",
+      "name": "test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: a file or a folder a command cannot read or write is answered failed with environment, and named; test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: an error that names no file is a crash; test_an_error_of_a_file_is_a_refusal_when_it_names_the_file: this is done once, around every command, apart from the two units it cites",
       "fingerprint": "af34-93077e7163a15484"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 8,
-      "name": "test_a_settings_file_that_cannot_be_read_is_named_and_not_a_crash: this is done once, around every command",
+      "name": "test_a_settings_file_that_cannot_be_read_is_named_and_not_a_crash: this is done once, around every command, apart from the two units it cites",
       "fingerprint": "61c1-54ebfad050b2cd65"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_batch.py",
+      "lines": 8,
+      "name": "test_a_links_file_that_cannot_be_written_is_named_and_not_the_temporary_one: a file or a folder a command cannot read or write is answered failed with environment, and named",
+      "fingerprint": "abb6-d594747c23949460"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
@@ -84,6 +96,8 @@
     }
   ],
   "references": {
-    "reply:D006": "5e39ed320ec840a5"
+    "record-remove:D006": "6f837cd07961200a",
+    "reply:D006": "5e39ed320ec840a5",
+    "sync-judge:D003": "49840fd7ad6be45c"
   }
 }

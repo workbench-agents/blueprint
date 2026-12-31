@@ -56,6 +56,18 @@ def test_validate_without_a_name_checks_a_nested_record(nested, cli):
     assert list(reply["invalid"]) == ["auth"]
 
 
+def test_the_records_beneath_each_of_several_records_are_found(repo, cli):
+    cli("tree", "init", stdin=SYSTEM)
+    for system, component in (("access", "auth"), ("money", "billing")):
+        cli("record", "create", "--under", "blueprint", stdin=SYSTEM | {"short_name": system})
+        cli("record", "create", "--under", system, stdin=AUTH | {"short_name": component})
+    for system, component in (("access", "auth"), ("money", "billing")):
+        code, reply = cli("record", "show", component)
+        assert code == 0, reply
+        assert reply["folder"] == str(repo / "blueprint" / "blueprint" / system / component)
+    assert cli("record", "validate")[1]["checked"] == 5
+
+
 @pytest.mark.parametrize("command", COMMANDS)
 def test_a_name_two_records_hold_refuses_the_command(twice, cli, command):
     argv, stdin = COMMANDS[command]

@@ -114,6 +114,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 5,
+      "name": "test_another_finding_with_the_same_verdict_takes_the_place_of_the_first: one judged unproven keeps its unproven claims",
+      "fingerprint": "3509-cd31f726a186b4b1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 4,
       "name": "test_one_broken_claim_makes_a_unit_broken_though_another_is_proven: only a unit with no claim left to prove is recorded as verified",
       "fingerprint": "baad-3c82693360f5a5bd"

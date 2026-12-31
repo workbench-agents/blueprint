@@ -119,5 +119,11 @@
       "fingerprint": "9cf1-b1b8c48bb6d01411"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "So too where git is set to convert the text of a file before it compares",
+      "note": "history.py:65 `--no-textconv` left out: with a textconv set for *.py in .gitattributes and git's config, git numbers the lines of the converted text, so unchanged lines are returned (seen with git 2.43: hunk -3 for a change of line 4). P5 sets color, an external diff and both contexts, not this; no test names textconv."
+    }
+  ]
 }

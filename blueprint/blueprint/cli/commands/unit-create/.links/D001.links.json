@@ -72,6 +72,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 4,
+      "name": "test_the_refusal_of_a_kind_says_what_each_letter_stands_for: a missing or unknown kind is refused, with the three letters and what each means",
+      "fingerprint": "04c8-9a3dbf44cc39cf83"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 5,
       "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: unit create auth --kind D adds a unit of that kind",
       "fingerprint": "d1c8-f1c81eb88a6d2f34"

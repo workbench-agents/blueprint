@@ -111,6 +111,12 @@
       "lines": 8,
       "name": "test_a_command_finds_a_record_nested_in_another_records_folder: a record's folder may hold the folders of other records; test_a_command_finds_a_record_nested_in_another_records_folder: a record is found by its short name wherever it sits",
       "fingerprint": "bf09-68049be0f08d6b91"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 10,
+      "name": "test_the_records_beneath_each_of_several_records_are_found: a record is found by its short name wherever it sits",
+      "fingerprint": "6a06-43c5986c350c98d9"
     }
   ],
   "references": {}

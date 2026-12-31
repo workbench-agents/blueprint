@@ -65,6 +65,12 @@
       "fingerprint": "b104-ec901b20d8c62118"
     },
     {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 10,
+      "name": "test_the_tenth_place_is_named_by_its_id_like_the_others: a judgement names places by those ids, never by lines",
+      "fingerprint": "aa99-7ea88db3995aa7d9"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/verify/test_model.py",
       "lines": 22,
       "name": "test_a_judgement_that_contradicts_itself_is_refused: each proof with the change that would make it fail",

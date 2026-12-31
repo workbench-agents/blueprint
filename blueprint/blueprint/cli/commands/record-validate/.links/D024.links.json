@@ -48,6 +48,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 18,
+      "name": "test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer: none is checked while the unit's own file is damaged",
+      "fingerprint": "e98a-ac4f01f8003efb53"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 10,
       "name": "test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired: none is checked while the unit's own file is damaged",
       "fingerprint": "17d9-76e595957732bbcf"
@@ -69,6 +75,12 @@
       "lines": 11,
       "name": "test_a_links_file_without_its_unit_is_an_issue: a links file for a rejected approach or with no unit is a links issue",
       "fingerprint": "af34-f185f1e0fdfb6ecd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 15,
+      "name": "test_every_fault_in_the_links_folder_is_an_issue_that_names_its_file: one that does not fit its model is a links issue",
+      "fingerprint": "30e7-70fa5ef95a815773"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",

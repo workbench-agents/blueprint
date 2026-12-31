@@ -89,6 +89,12 @@
       "fingerprint": "d1a2-b72aa4cb8f49e452"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
+      "lines": 6,
+      "name": "test_show_of_one_unit_reads_no_file_of_another: --unit leaves both out",
+      "fingerprint": "ab01-bd5178bc0dd242fd"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "lines": 3,
       "name": "test_a_component_counts_its_decisions_and_constraints_and_no_rejected_approach: unit_states counts decisions and constraints planned, implemented and verified",

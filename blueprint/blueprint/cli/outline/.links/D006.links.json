@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
       "lines": 14,
-      "name": "Coverage.missing: a required topic or section with no unit is reported as missing; Coverage.missing: one with a mark is not reported as missing; Coverage.missing: one unit covers a topic or a required section",
+      "name": "Coverage.missing: one with a mark is not reported as missing; Coverage.missing: a required topic or section with no unit is reported as missing; Coverage.missing: one unit covers a topic or a required section",
       "fingerprint": "244f-76190013cc9b77a7"
     },
     {
@@ -31,6 +31,12 @@
       "lines": 10,
       "name": "coverage_issues: a required topic or section with no unit is reported as missing",
       "fingerprint": "1ddc-be8f359964ec9913"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 11,
+      "name": "required: a required topic or section with no unit is reported as missing",
+      "fingerprint": "8390-2163e852c375a996"
     }
   ],
   "proofs": [
@@ -78,6 +84,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 3,
+      "name": "test_a_unit_on_a_topic_alone_leaves_its_required_sections_missing: one unit covers a topic or a required section",
+      "fingerprint": "d4c1-13bb65699d442106"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 11,
       "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent: one unit covers a topic or a required section",
       "fingerprint": "b845-6d6d95c360d063b7"
@@ -93,6 +105,12 @@
       "lines": 19,
       "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none: a required topic or section with no unit is reported as missing",
       "fingerprint": "4d8f-b5dd89c937f8fcb2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 4,
+      "name": "test_a_command_beside_a_skill_lists_the_interface_sections_in_one_order: a required topic or section with no unit is reported as missing",
+      "fingerprint": "10f9-28384914164c7e87"
     }
   ],
   "references": {}

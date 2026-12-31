@@ -50,6 +50,11 @@ def test_a_refusal_exits_with_1(tmp_path):
     assert json.loads(result.stdout)["error"] == "unknown_command"
 
 
+def test_an_argument_with_spaces_and_a_backslash_reaches_the_command_and_comes_back_as_it_is(tmp_path):
+    result = blueprint("two  words", r"a\nb", path=os.environ["PATH"], cwd=tmp_path)
+    assert json.loads(result.stdout)["message"] == f"There is no command named {r'two  words a\nb'!r}."
+
+
 def test_without_uv_the_reply_is_an_environment_error():
     assert shutil.which("uv", path=SYSTEM_PATH) is None
     result = blueprint("status", "show", path=SYSTEM_PATH)
@@ -329,6 +334,21 @@ def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str) -
     assert pin_file.read(path) == "9.9.9"
 
 
+def test_a_pin_in_a_file_with_windows_line_ends_is_read(tmp_path: Path) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_bytes(pin_file.with_pin('[caliper]\r\nversion = "1.0.0"\r\n', "9.9.9").encode())
+
+    assert read_by_the_shell(path) == ["9.9.9", "section"]
+    assert pin_file.read(path) == "9.9.9"
+
+
+def test_a_pin_of_numbers_with_two_digits_is_read_whole(tmp_path: Path) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text('[blueprint]\nversion = "10.20.30"\n')
+
+    assert read_by_the_shell(path) == ["10.20.30", "section"]
+
+
 # TOML the shell reads otherwise, or not at all: the shell still finds the section, and Python refuses the file.
 @pytest.mark.parametrize(
     ("text", "shell"),
@@ -420,6 +440,13 @@ def test_a_pinned_release_is_given_the_whole_call_fetched_before_or_not(tmp_path
     result = with_fake_uvx(tmp_path, f'{answers} && echo "$*"', "record", "show", "auth", "--links")
 
     assert result.stdout.endswith(" blueprint record show auth --links\n")
+
+
+def test_an_argument_with_spaces_and_a_backslash_reaches_a_pinned_release_and_comes_back_as_it_is(tmp_path):
+    last = 'for word; do :; done; printf "%s\\n" "$word"'
+    result = with_fake_uvx(tmp_path, last, "record", r"two  words\nhere")
+
+    assert result.stdout == "two  words\\nhere\n"
 
 
 @pytest.mark.parametrize("answers", ['[ -n "${UV_OFFLINE-}" ]', '[ -z "${UV_OFFLINE-}" ]'], ids=["fetched", "new"])
@@ -571,6 +598,31 @@ def test_in_its_own_checkout_the_launcher_runs_its_own_cli_whatever_the_pin(tmp_
 
     assert json.loads(result.stdout)["version"] == OWN, result.stdout
     assert looked_up(checkout) == []
+
+
+def test_from_a_folder_below_its_own_checkouts_root_the_launcher_runs_its_own_cli_too(tmp_path):
+    checkout = tmp_path / "blueprint"
+    (checkout / ".git").mkdir(parents=True)
+    (checkout / "src").mkdir()
+    plugin = copied_plugin(checkout)
+    (checkout / ".workbench.toml").write_text('[blueprint]\nversion = "0.0.1"\n')
+
+    result = launch(plugin, checkout / "src")
+
+    assert json.loads(result.stdout)["version"] == OWN, result.stdout
+
+
+def test_in_its_own_checkout_reached_through_a_link_the_launcher_runs_its_own_cli_too(tmp_path):
+    checkout = tmp_path / "blueprint"
+    (checkout / ".git").mkdir(parents=True)
+    copied_plugin(checkout)
+    (checkout / ".workbench.toml").write_text('[blueprint]\nversion = "0.0.1"\n')
+    link = tmp_path / "link"
+    link.symlink_to(checkout)
+
+    result = launch(link / "plugin", link)
+
+    assert json.loads(result.stdout)["version"] == OWN, result.stdout
 
 
 def test_a_pin_to_a_release_that_does_not_exist_is_an_environment_error(tmp_path, source):

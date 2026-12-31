@@ -92,5 +92,26 @@ def test_every_stale_unit_is_printed_with_its_reasons_and_the_lines_that_changed
         assert f"::error file=b.py,line=1,endLine=2::{unit}: anchor lost (login)\n" in result.stdout
 
 
+def test_a_unit_that_a_stale_one_cites_is_printed_as_reworded_or_gone(tmp_path):
+    folder = tmp_path / "blueprint" / "auth"
+    folder.mkdir(parents=True)
+    record = AUTH | {"schema_version": 1, "next_number": {"D": 4, "C": 1, "R": 1}}
+    (folder / "record.json").write_text(json.dumps(record))
+    add_unit(tmp_path, "D001")
+    add_unit(tmp_path, "D002")
+    cited = {"auth:D002": "0" * 16, "auth:D003": "0" * 16}
+    write_links(tmp_path, "D001", json.dumps(LINKED_LINKS | {"references": cited}))
+    commit_all(tmp_path)
+    launcher = tmp_path / "plugin" / "bin" / "blueprint"
+    launcher.parent.mkdir(parents=True)
+    launcher.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{CLI / "run.py"}" "$@"\n')
+    launcher.chmod(0o755)
+
+    result = subprocess.run(["bash", "-e", "-c", script()], cwd=tmp_path, capture_output=True, text=True, check=False)
+
+    assert "\n  it cites auth:D002, which is reworded\n" in result.stdout, result.stdout + result.stderr
+    assert "\n  it cites auth:D003, which is gone\n" in result.stdout
+
+
 def test_the_check_runs_on_every_pull_request_and_on_each_push_to_main():
     assert "\non:\n  pull_request:\n  push:\n    branches: [main]\n\n" in WORKFLOW.read_text(encoding="utf-8")

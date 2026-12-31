@@ -3,6 +3,12 @@
   "wording": "53d0a6cf33110ff0",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/links/batch.py",
+      "lines": 14,
+      "name": "write: unit link and sync judge mark a unit implemented, a stale one too",
+      "fingerprint": "be20-93959b7b781abd27"
+    },
+    {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 7,
       "name": "prepared: the links file: unit link and sync judge mark a unit implemented, a stale one too",
@@ -35,9 +41,15 @@
       "fingerprint": "d81e-8412752cbc89d918"
     },
     {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 14,
+      "name": "test_a_write_that_fails_names_the_units_linked_before_it: unit link and sync judge mark a unit implemented, a stale one too",
+      "fingerprint": "cddd-dc5f3f6520b3a18b"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
-      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: Only verify judge marks a unit verified; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: unit link and sync judge mark a unit implemented, a stale one too",
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: unit link and sync judge mark a unit implemented, a stale one too; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: Only verify judge marks a unit verified",
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {

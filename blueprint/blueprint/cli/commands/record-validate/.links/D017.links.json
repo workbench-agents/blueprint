@@ -84,6 +84,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 10,
+      "name": "test_the_records_beneath_each_of_several_records_are_found: a record is any folder the walk finds with a record.json, at any depth",
+      "fingerprint": "6a06-43c5986c350c98d9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
       "lines": 6,
       "name": "test_validate_without_a_name_checks_a_nested_record: a record is any folder the walk finds with a record.json, at any depth",
       "fingerprint": "3e0f-3b53b9e1548ad98a"

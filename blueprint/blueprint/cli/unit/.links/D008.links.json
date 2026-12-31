@@ -37,7 +37,7 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 17,
-      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: any kind of unit can be removed; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: it is deleted with its links file and leaves no trace in the record",
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: it is deleted with its links file and leaves no trace in the record; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: any kind of unit can be removed",
       "fingerprint": "2616-f54511bfccbb588e"
     },
     {
@@ -45,6 +45,12 @@
       "lines": 18,
       "name": "test_the_kind_of_a_unit_changes_only_by_removing_it_and_creating_it_again: any kind of unit can be removed",
       "fingerprint": "1944-776f1c24b410b384"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 7,
+      "name": "test_the_links_file_of_every_unit_removed_goes_with_it: it is deleted with its links file and leaves no trace in the record",
+      "fingerprint": "ea5c-a5b4eaa31878ebc1"
     }
   ],
   "references": {

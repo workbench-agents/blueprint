@@ -89,6 +89,12 @@
       "fingerprint": "99c7-f2be2cbcd3b3c37a"
     },
     {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 4,
+      "name": "test_a_command_beside_a_skill_lists_the_interface_sections_in_one_order: a unit names only a topic the record's types require; test_a_command_beside_a_skill_lists_the_interface_sections_in_one_order: only a section the types require or the record declares",
+      "fingerprint": "10f9-28384914164c7e87"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 20,
       "name": "test_a_place_marked_not_applicable_takes_no_unit: a place marked not applicable is not allowed either; test_a_place_marked_not_applicable_takes_no_unit: the hint lists the places allowed",

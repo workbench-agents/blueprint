@@ -42,6 +42,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 10,
+      "name": "test_the_records_beneath_each_of_several_records_are_found: a command finds its folder by walking blueprint/ for folders that hold a record.json",
+      "fingerprint": "6a06-43c5986c350c98d9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
       "lines": 9,
       "name": "test_the_walk_skips_symlinked_and_dot_folders: it skips symlinked folders and folders whose name starts with a dot",
       "fingerprint": "bb81-7f9bbe7f45770e7e"

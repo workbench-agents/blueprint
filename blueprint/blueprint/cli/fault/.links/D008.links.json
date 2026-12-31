@@ -132,6 +132,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 10,
+      "name": "test_a_damaged_links_file_of_any_component_leaves_a_system_with_no_state: A damaged unit or links file stops record show",
+      "fingerprint": "834d-7e81374b967a3ca2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "lines": 13,
       "name": "those of a component: A damaged unit or links file stops record show",
       "fingerprint": "68ef-8cd7685e2dcc1c08"
@@ -180,9 +186,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 14,
-      "name": "test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal: A command is stopped only by a damaged file it reads",
-      "fingerprint": "af34-166490aa24a43d00"
+      "lines": 6,
+      "name": "test_a_damaged_links_file_does_not_stop_the_removal_of_another_unit: A command is stopped only by a damaged file it reads",
+      "fingerprint": "3693-645faa9f0410d4f0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

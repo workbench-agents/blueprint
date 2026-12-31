@@ -24,6 +24,12 @@
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 4,
+      "name": "test_a_file_linked_in_a_record_beneath_another_is_found: It searches the text of the links files for the path, and runs the command only when one names it",
+      "fingerprint": "f216-bd4fccb0f007c806"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 6,
       "name": "test_a_file_no_links_file_names_does_not_run_the_command: It searches the text of the links files for the path, and runs the command only when one names it",
       "fingerprint": "e6a8-4f28811ef23a7d9c"
@@ -33,6 +39,12 @@
       "lines": 2,
       "name": "test_a_file_whose_name_is_not_ascii_is_asked_about: or when the path is not plain ASCII",
       "fingerprint": "f7b7-3f3e5ff12f4846dc"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 6,
+      "name": "test_a_folder_above_the_repository_that_is_not_ascii_does_not_run_the_command: It searches the text of the links files for the path, and runs the command only when one names it",
+      "fingerprint": "9305-c49f71d7e84bfeaa"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
@@ -51,6 +63,12 @@
       "lines": 25,
       "name": "test_it_reads_the_reply_of_the_real_command: It searches the text of the links files for the path, and runs the command only when one names it",
       "fingerprint": "d9fc-d00ccb42df00f1cf"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 5,
+      "name": "test_a_path_with_quotes_backslashes_and_tabs_is_named_as_it_is: It searches the text of the links files for the path, and runs the command only when one names it",
+      "fingerprint": "573c-78f957d743fc81d1"
     }
   ],
   "references": {

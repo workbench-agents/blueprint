@@ -47,6 +47,12 @@
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 10,
+      "name": "test_linking_again_replaces_the_anchors_and_proofs_the_unit_had: Where a unit is built is kept in its links file",
+      "fingerprint": "8d30-779a80742a9efb53"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 21,
       "name": "test_a_field_the_caller_may_not_set_or_set_wrongly_is_refused: A unit has no field for where it is built",

@@ -8,7 +8,7 @@ from blueprint.cli.main import main
 from blueprint.shared.args import Usage
 from blueprint.shared.command import Command
 from blueprint.status.release import version
-from tests.plugin.cli.blueprint.support import FAILURE_KEYS, register, run
+from tests.plugin.cli.blueprint.support import AUTH, FAILURE_KEYS, register, run
 
 
 @pytest.mark.parametrize(
@@ -67,6 +67,14 @@ def test_help_after_a_command_gives_its_usage_and_does_nothing(capsys, monkeypat
     assert not list(tmp_path.iterdir())
 
 
+@pytest.mark.parametrize("argv", [[], ["--help"], ["record", "show", "--help"]])
+def test_help_is_given_where_the_settings_file_stops_every_command(repo, cli, argv):
+    (repo / ".workbench.toml").write_text("not toml")
+    assert cli("status", "show")[1]["error"] == "environment"
+    code, reply = cli(*argv)
+    assert code == 0, reply
+
+
 @pytest.mark.parametrize("words", [["nope"], ["record", "nope"]])
 def test_help_after_an_unknown_command_is_refused(capsys, words):
     code, reply = run(capsys, *words, "--help")
@@ -94,6 +102,13 @@ def test_a_bad_pin_at_the_root_stops_a_command_run_in_a_folder_below_it(repo, cl
     code, reply = cli("status", "show")
     assert (code, reply["error"]) == (1, "environment")
     assert str(repo / ".workbench.toml") in reply["message"]
+
+
+def test_a_command_stopped_by_the_settings_file_has_written_nothing(repo, cli):
+    (repo / ".workbench.toml").write_text("not toml")
+    code, reply = cli("tree", "init", stdin=AUTH)
+    assert (code, reply["error"]) == (1, "environment")
+    assert not (repo / "blueprint").exists()
 
 
 def test_every_flag_a_command_takes_is_in_its_usage():

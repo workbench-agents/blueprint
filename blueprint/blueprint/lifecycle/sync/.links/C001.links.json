@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "52b159026cd174e8",
   "anchors": [
     {
@@ -28,12 +28,6 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 9,
-      "name": "check_approved: only the verdict in step may be applied alone",
-      "fingerprint": "b403-69cb06d2be0c89a0"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 4,
       "name": "prepared: a unit in step alone: only the verdict in step may be applied alone",
       "fingerprint": "afe8-3546d143e6b64f63"
@@ -51,12 +45,6 @@
       "lines": 12,
       "name": "test_a_unit_not_in_step_is_not_linked: only the verdict in step may be applied alone",
       "fingerprint": "af34-839f65dd1e45d9e0"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 6,
-      "name": "test_only_a_unit_judged_in_step_can_be_approved: only the verdict in step may be applied alone",
-      "fingerprint": "4b40-05ff20e360b1f48a"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",

@@ -77,6 +77,12 @@
       "fingerprint": "b2e0-df81a640afc06bf9"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 19,
+      "name": "test_remove_looks_for_records_beneath_and_for_references_under_the_repositorys_lock: record remove holds the repository's lock while it checks and deletes",
+      "fingerprint": "585f-740d502d598f04f8"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 5,
       "name": "test_remove_holds_the_records_lock: as unit create, unit revise, unit remove and outline revise do",

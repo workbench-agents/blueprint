@@ -108,6 +108,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 6,
+      "name": "test_help_is_given_where_the_settings_file_stops_every_command: in any folder, and it runs nothing",
+      "fingerprint": "fccb-60dee2bc2b294bfd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 20,
       "name": "test_unknown_command_says_what_can_be_run: an unknown command is still refused",
       "fingerprint": "af34-c56c0505fa44b4a3"

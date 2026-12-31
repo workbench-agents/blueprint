@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "aaf31e17e8c7fa5b",
   "anchors": [
     {
@@ -28,6 +28,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 6,
+      "name": "test_a_repeated_setup_leaves_the_file_untouched: a file with that line is put as this release writes it, and not written when it is so",
+      "fingerprint": "5df9-9dfd3c85edacf0e9"
+    },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 8,

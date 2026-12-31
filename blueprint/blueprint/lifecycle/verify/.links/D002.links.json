@@ -23,7 +23,7 @@
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "looks for no better anchor; looks for a test only when the proofs do not hold a claim",
+      "name": "looks for a test only when the proofs do not hold a claim; looks for no better anchor",
       "fingerprint": "67a2-67a2585b3f020a5a"
     },
     {
@@ -52,6 +52,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 13,
+      "name": "test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: names a unit whose link or code is wrong to the session that asked",
+      "fingerprint": "4b92-5635ea59173dbd8d"
+    },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 14,

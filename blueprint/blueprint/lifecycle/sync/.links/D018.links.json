@@ -36,6 +36,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 7,
+      "name": "test_a_linked_unit_not_in_step_is_told_which_claims_are_unmet_and_only_those_that_hold_as_not_proven: a conflict is raised, not fixed",
+      "fingerprint": "0707-e378d3463d3b5dae"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 12,
       "name": "test_a_unit_not_in_step_is_not_linked: a conflict is raised, not fixed",
       "fingerprint": "af34-839f65dd1e45d9e0"

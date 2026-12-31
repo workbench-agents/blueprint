@@ -57,6 +57,28 @@ def test_a_judgement_that_does_not_fit_itself_is_refused(claims, fields, problem
         judged(*claims, **fields)
 
 
+def test_a_conflict_needs_no_new_wording_also_when_another_difference_was_meant():
+    # What the new wording is depends on what the user decides about the conflict.
+    assert judged(MEANT, DIFFERS).proposal is None
+
+
+@pytest.mark.parametrize("claim", [NOT_BUILT, NOT_CODE])
+def test_new_wording_is_refused_for_every_verdict_without_a_difference(claim):
+    with pytest.raises(ValidationError, match="it takes no proposal"):
+        judged(claim, proposal=PROPOSAL)
+
+
+@pytest.mark.parametrize("claim", [DIFFERS, NOT_CODE])
+def test_places_are_refused_for_every_mark_that_does_not_hold(claim):
+    with pytest.raises(ValidationError, match="anchors and proofs are for a claim that holds"):
+        judged(claim | {"anchors": [ANCHOR]})
+
+
+def test_a_proof_does_not_stand_in_for_the_anchor_of_a_unit_in_step():
+    with pytest.raises(ValidationError, match="at least one claim has an anchor"):
+        judged(HOLDS | {"anchors": [], "proofs": [ANCHOR]})
+
+
 def test_proofs_alone_are_refused_for_a_claim_that_does_not_hold():
     with pytest.raises(ValidationError, match="anchors and proofs are for a claim that holds"):
         judged(NOT_BUILT | {"proofs": [ANCHOR]})

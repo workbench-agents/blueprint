@@ -72,6 +72,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 6,
+      "name": "test_a_verified_unit_is_counted_apart_from_an_implemented_one: its state is computed from its units",
+      "fingerprint": "b07b-f6a878b4db19bd16"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
       "lines": 15,
       "name": "test_the_state_follows_the_counts: its state is computed from its units",
       "fingerprint": "af34-70056c2d4a79c54e"

@@ -299,6 +299,12 @@
       "fingerprint": "6c2f-4bd652d4f65590f4"
     },
     {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 9,
+      "name": "test_create_never_writes_over_a_record_file_behind_a_symlinked_folder: a command validates everything before it writes",
+      "fingerprint": "f9be-48dd0b1fa1d7c5f7"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 13,
       "name": "test_a_refused_create_writes_nothing_and_uses_up_no_number: a command validates everything before it writes",

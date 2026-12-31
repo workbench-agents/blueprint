@@ -130,8 +130,8 @@ class Judgement(OfUnit):
     )
     proposal: Wording | None = Field(
         default=None,
-        description="For a unit with a claim that differs: wording that would be true of the code. Needed when the "
-        "difference was meant.",
+        description="For a unit with a claim that differs: wording that would be true of the code. Needed when "
+        "every difference was meant.",
     )
 
     @model_validator(mode="after")

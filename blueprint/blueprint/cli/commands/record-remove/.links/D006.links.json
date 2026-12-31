@@ -72,15 +72,33 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 8,
+      "name": "test_one_unit_git_does_not_hold_keeps_the_others_too: record remove and unit remove check everything first",
+      "fingerprint": "ca60-a00fb6f01f3f234b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 17,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: then they delete the files one after the other",
       "fingerprint": "2616-f54511bfccbb588e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 6,
+      "name": "test_remove_refuses_a_links_file_git_does_not_hold: record remove and unit remove check everything first",
+      "fingerprint": "a036-1c041d1f859eabdd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 11,
       "name": "test_remove_refuses_a_unit_another_belongs_to_unless_both_go: record remove and unit remove check everything first",
       "fingerprint": "3fee-303ffc7a19dfe939"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 17,
+      "name": "test_remove_refuses_a_unit_named_elsewhere: record remove and unit remove check everything first",
+      "fingerprint": "cf97-42febee87ca5caee"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

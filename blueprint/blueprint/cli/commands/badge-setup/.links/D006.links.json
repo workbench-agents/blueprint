@@ -78,6 +78,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 5,
+      "name": "test_a_repository_that_pins_only_another_tool_is_refused: It reads the pin and the coverage table",
+      "fingerprint": "0522-75a7560e33fb9c62"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 7,
       "name": "test_any_address_of_a_repository_on_github_is_read: It reads the address of origin from git",
       "fingerprint": "af34-896d24a06f48be31"

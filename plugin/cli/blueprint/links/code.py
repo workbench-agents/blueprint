@@ -128,7 +128,7 @@ def left_out(content: Content, start: int) -> int | None:
             continue
         if line.lstrip().startswith(b"@"):
             first = number
-        elif not line.lstrip().startswith((b")", b"]", b"})", b"},")):
+        elif line.strip() == b"}" or not line.lstrip().startswith((b")", b"]", b"}")):
             break
     return first
 

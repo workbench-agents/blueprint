@@ -156,6 +156,12 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 6,
+      "name": "test_a_pin_in_a_file_with_windows_line_ends_is_read: version in [blueprint] is the release the repository uses",
+      "fingerprint": "cac8-2c65f520f6916893"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 20,
       "name": "test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
       "fingerprint": "af34-d7553b14340b35b6"
@@ -189,6 +195,12 @@
       "lines": 8,
       "name": "test_a_bad_pin_at_the_root_stops_a_command_run_in_a_folder_below_it: The settings are .workbench.toml at the repository's root",
       "fingerprint": "193a-280620179ab228a8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 5,
+      "name": "test_a_command_stopped_by_the_settings_file_has_written_nothing: A file it cannot read stops every command",
+      "fingerprint": "b1a8-7692de4d46560378"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",

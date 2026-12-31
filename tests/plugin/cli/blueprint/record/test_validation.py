@@ -510,6 +510,19 @@ def test_the_links_files_are_checked_while_the_record_file_is_faulty(repo, auth,
     ]
 
 
+def test_the_rest_of_the_record_is_checked_while_a_merge_left_its_record_file_in_conflict(repo, auth, cli):
+    record_file(repo).write_text('<<<<<<< HEAD\n  "next_number": {"D": 3},\n=======\n')
+    (repo / "blueprint" / "auth" / "record.json.orig").write_text("{")
+    add_unit(repo, "D001", of="D009")
+    add_unit(repo, "D002", why="As [[D009]] says.")
+    assert [(issue["file"], issue["kind"]) for issue in issues(cli)] == [
+        ("record.json", "record_file"),
+        ("D001.json", "reference"),
+        ("D002.json", "reference"),
+        ("record.json.orig", "structure"),
+    ]
+
+
 @pytest.mark.parametrize("unit", ["D001", "R001"])
 def test_a_faulty_unit_leaves_its_links_file_unchecked_until_it_is_repaired(repo, auth, cli, unit):
     add_unit(repo, unit)

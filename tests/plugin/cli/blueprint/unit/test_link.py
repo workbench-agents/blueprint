@@ -65,6 +65,16 @@ def test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited
     assert [issue for issue in validated["issues"] if issue["kind"] == "links"] == []
 
 
+def test_each_of_several_proofs_is_kept_with_its_lines_and_fingerprint(code, cli):
+    first, last = TEST.splitlines(keepends=True)
+    file = "tests/test_login.py"
+    proofs = [{"file": file, "start": 1, "end": 2}, {"file": file, "start": 2, "end": 2}]
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": proofs})
+    assert code_ == 0, reply
+    kept = [(proof["file"], proof["lines"], proof["fingerprint"]) for proof in linked(code, "D001")["proofs"]]
+    assert sorted(kept) == [(file, 1, code_fingerprint(last)), (file, 2, code_fingerprint(first + last))]
+
+
 def three_folder(repo: Path) -> Path:
     return repo / "blueprint" / "auth"
 
@@ -301,12 +311,45 @@ def test_a_decorator_over_several_lines_is_seen_however_it_ends_and_from_an_empt
     assert "leave out the decorators above them: start at line 1" in reply["message"]
 
 
+def test_a_decorator_that_ends_in_a_call_on_its_cases_is_seen(code, cli):
+    test = "@pytest.mark.parametrize('a', {\n    1: 2,\n}.items())\ndef test_one(a):\n    assert a\n"
+    (code / "tests" / "test_login.py").write_text(test)
+    place = {"file": "tests/test_login.py", "start": 4, "end": 5}
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [place]})
+    assert (code_, reply["error"]) == (1, "invalid_input")
+    assert "leave out the decorators above them: start at line 1" in reply["message"]
+
+
+@pytest.mark.parametrize(
+    ("text", "start"),
+    [
+        ("@Nested inner class Login {\n    @Test fun one() {\n    }\n}\n", 2),
+        ("@Test fun one() {\n}\nfun two() {\n}\n", 3),
+    ],
+)
+def test_a_line_that_begins_with_an_at_sign_and_opens_other_code_is_no_decorator_of_the_test(code, cli, text, start):
+    # As in Kotlin: the class around the test, and the test before it.
+    (code / "tests" / "test_login.py").write_text(text)
+    place = {"file": "tests/test_login.py", "start": start, "end": start + 1}
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [place]})
+    assert code_ == 0, reply
+
+
 def test_a_proof_that_ends_halfway_through_the_body_before_an_empty_line_is_refused(code, cli):
     (code / "tests" / "test_login.py").write_text("def test_one():\n    a = login('ann')\n\n    assert a\n")
     place = {"file": "tests/test_login.py", "start": 1, "end": 2}
     code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [place]})
     assert (code_, reply["error"]) == (1, "invalid_input")
     assert "lines 1 to 2 end before the test does: line 4 is still part of it" in reply["message"]
+
+
+def test_a_whole_proof_that_starts_at_an_empty_line_is_linked_also_when_another_test_follows(code, cli):
+    one = "    def test_one(self):\n        assert login('ann')\n"
+    two = "    def test_two(self):\n        assert login('bob')\n"
+    (code / "tests" / "test_login.py").write_text(f"class TestLogin:\n\n{one}\n{two}")
+    place = {"file": "tests/test_login.py", "start": 2, "end": 4}
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [place]})
+    assert code_ == 0, reply
 
 
 def test_a_tracked_file_deleted_from_the_working_tree_is_refused(code, cli):

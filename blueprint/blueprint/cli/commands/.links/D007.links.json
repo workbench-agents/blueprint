@@ -114,6 +114,18 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 5,
+      "name": "test_an_argument_with_spaces_and_a_backslash_reaches_a_pinned_release_and_comes_back_as_it_is: The noun, the verb and the rest of the call reach the program",
+      "fingerprint": "f4db-8ceecd712e803cd3"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 3,
+      "name": "test_an_argument_with_spaces_and_a_backslash_reaches_the_command_and_comes_back_as_it_is: The noun, the verb and the rest of the call reach the program",
+      "fingerprint": "9dcd-8e3840daad45d2a3"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 15,
       "name": "test_the_bundled_cli_runs_with_no_lookup: It runs, with uv, the bundled program or the release the repository pins",
       "fingerprint": "af34-5d76c06b89fb25b9"
@@ -141,6 +153,12 @@
       "lines": 9,
       "name": "test_the_text_of_a_skill_is_the_pinned_releases: The noun, the verb and the rest of the call reach the program",
       "fingerprint": "0f03-e6360f9d9f583958"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 10,
+      "name": "test_the_users_uv_settings_do_not_stop_the_cli: uv fetches what it needs on first run",
+      "fingerprint": "af34-f7c4735577dac53e"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",

@@ -129,6 +129,12 @@ def test_a_missing_or_unknown_kind_is_refused_with_the_three_letters_and_their_m
     assert Kind.described() in reply["hint"]
 
 
+def test_the_refusal_of_a_kind_says_what_each_letter_stands_for(auth, cli):
+    _, reply = cli("unit", "create", "auth", stdin=UNIT)
+    for told in ("D: A decision", "C: A constraint", "R: A rejected approach"):
+        assert told in reply["hint"]
+
+
 def test_of_names_a_unit_that_is_in_the_record(auth, cli):
     cli("unit", "create", "auth", "--kind", "D", stdin=titled("one"))
     code, reply = cli("unit", "create", "auth", "--kind", "R", stdin=titled("two", of="D002"))

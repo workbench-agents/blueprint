@@ -23,7 +23,7 @@
     {
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 11,
-      "name": "outline_blocks: then a block per place that holds units, headed Topic: or Section:; outline_blocks: then the units with no topic; outline_blocks: last the misplaced units with their children",
+      "name": "outline_blocks: then the units with no topic; outline_blocks: then a block per place that holds units, headed Topic: or Section:; outline_blocks: last the misplaced units with their children",
       "fingerprint": "5417-4e881743ff755e71"
     },
     {
@@ -55,7 +55,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_text.py",
       "lines": 45,
-      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: after the heading come Missing: and Not applicable:; test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: then a block per place that holds units, headed Topic: or Section:; test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: then the units with no topic",
+      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: then the units with no topic; test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: after the heading come Missing: and Not applicable:; test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: then a block per place that holds units, headed Topic: or Section:",
       "fingerprint": "99c7-f2be2cbcd3b3c37a"
     },
     {
@@ -63,6 +63,12 @@
       "lines": 48,
       "name": "test_units_are_a_tree_ordered_by_kind_then_number: then the units with no topic",
       "fingerprint": "653f-0006b40047fcc08f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 14,
+      "name": "test_what_is_not_applicable_is_shown_when_nothing_is_missing: after the heading come Missing: and Not applicable:",
+      "fingerprint": "2e13-0495facbdd77e079"
     }
   ],
   "references": {}

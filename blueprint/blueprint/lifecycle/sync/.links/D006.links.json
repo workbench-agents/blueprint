@@ -43,13 +43,13 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 8,
-      "name": "test_a_constraint_waits_for_the_user_only_when_it_is_stale: one in step with a link is linked again alone when highly sure, and not stale or of low impact; test_a_constraint_waits_for_the_user_only_when_it_is_stale: it asks the user first otherwise",
+      "name": "test_a_constraint_waits_for_the_user_only_when_it_is_stale: it asks the user first otherwise; test_a_constraint_waits_for_the_user_only_when_it_is_stale: one in step with a link is linked again alone when highly sure, and not stale or of low impact",
       "fingerprint": "8ee9-d4bd1ec1000ca51b"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 5,
-      "name": "test_a_linked_unit_that_is_not_stale_is_linked_anew_only_when_the_agent_is_sure: one in step with a link is linked again alone when highly sure, and not stale or of low impact; test_a_linked_unit_that_is_not_stale_is_linked_anew_only_when_the_agent_is_sure: it asks the user first otherwise",
+      "name": "test_a_linked_unit_that_is_not_stale_is_linked_anew_only_when_the_agent_is_sure: it asks the user first otherwise; test_a_linked_unit_that_is_not_stale_is_linked_anew_only_when_the_agent_is_sure: one in step with a link is linked again alone when highly sure, and not stale or of low impact",
       "fingerprint": "8b9d-5863d6195160f586"
     },
     {
@@ -67,7 +67,7 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: one in step with a link is linked again alone when highly sure, and not stale or of low impact; test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: it asks the user first otherwise",
+      "name": "test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: it asks the user first otherwise; test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: one in step with a link is linked again alone when highly sure, and not stale or of low impact",
       "fingerprint": "53a8-0ff30a86ea41e26c"
     },
     {
@@ -81,6 +81,12 @@
       "lines": 4,
       "name": "test_a_unit_that_is_not_stale_waits_for_the_user_when_the_agent_is_not_sure: it asks the user first otherwise",
       "fingerprint": "bc18-9ab6a56e80492597"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_an_approval_links_the_unit_it_names_and_no_other_that_waits: it asks the user first otherwise",
+      "fingerprint": "f5d0-192db84dbd19c36d"
     }
   ],
   "references": {}

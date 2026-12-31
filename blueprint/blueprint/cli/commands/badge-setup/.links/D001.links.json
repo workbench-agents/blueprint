@@ -60,8 +60,14 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 8,
+      "name": "test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back: setup writes one GitHub workflow",
+      "fingerprint": "e15c-e7e4a91ff314831c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 11,
-      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: setup writes one GitHub workflow; test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: it runs on each commit to the default branch; test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: the README shows them from that branch",
+      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: setup writes one GitHub workflow; test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: the README shows them from that branch; test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: it runs on each commit to the default branch",
       "fingerprint": "f8dd-81a8f54587b1fb26"
     },
     {
@@ -93,6 +99,12 @@
       "lines": 3,
       "name": "test_the_first_run_starts_the_branch: it writes them to the branch badges",
       "fingerprint": "72ec-6a38466c8f022b96"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
+      "lines": 5,
+      "name": "test_the_picture_alone_of_each_badge_is_handed_over: it draws the badges of badge show",
+      "fingerprint": "f672-d58fc6713a3ccac5"
     }
   ],
   "references": {}

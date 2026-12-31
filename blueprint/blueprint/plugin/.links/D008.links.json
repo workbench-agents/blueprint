@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "a3bd41bbdd7840b4",
   "anchors": [
     {
@@ -78,6 +78,18 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 6,
+      "name": "test_a_pin_in_a_file_with_windows_line_ends_is_read: bin/blueprint reads [blueprint] in .workbench.toml at the git root",
+      "fingerprint": "cac8-2c65f520f6916893"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 5,
+      "name": "test_a_pin_of_numbers_with_two_digits_is_read_whole: bin/blueprint reads [blueprint] in .workbench.toml at the git root",
+      "fingerprint": "7a0f-f89f895e2dc3e67b"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 9,
       "name": "test_a_pin_to_a_release_that_does_not_exist_is_an_environment_error: It is installed from the tag's commit, looked up once",
       "fingerprint": "064e-b4361cab53be2775"
@@ -102,9 +114,21 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 10,
+      "name": "test_from_a_folder_below_its_own_checkouts_root_the_launcher_runs_its_own_cli_too: With no pin, its own release, its own checkout or BLUEPRINT_RELEASE=bundled, its own CLI runs",
+      "fingerprint": "72ff-8cebbe8ee6b294db"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 19,
       "name": "test_from_a_git_hook_git_is_never_pointed_at_the_users_repository: Git's repository variables are cleared for it",
       "fingerprint": "1ba3-cbc0140a24da3af7"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 11,
+      "name": "test_in_its_own_checkout_reached_through_a_link_the_launcher_runs_its_own_cli_too: With no pin, its own release, its own checkout or BLUEPRINT_RELEASE=bundled, its own CLI runs",
+      "fingerprint": "5f11-93c3e40831191716"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",

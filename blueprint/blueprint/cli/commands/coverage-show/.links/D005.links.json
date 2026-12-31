@@ -42,6 +42,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 3,
+      "name": "test_each_place_in_a_file_covers_its_lines: only the places of units that are not stale cover lines",
+      "fingerprint": "3b6b-c2318b244da52266"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 6,
       "name": "test_lines_that_shifted_or_moved_are_covered_where_they_are_now: they cover the lines their code is at now",
       "fingerprint": "2bd9-3395072cfe28a8ee"

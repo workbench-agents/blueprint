@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "e97dfe0034cbb8b2",
   "anchors": [
     {
@@ -63,6 +63,12 @@
       "lines": 20,
       "name": "test_a_mark_on_a_place_that_has_units_is_a_conflict: it refuses a mark that covers a unit's place which the old outline's marks did not cover",
       "fingerprint": "af34-0f0c1995f39b3691"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 6,
+      "name": "test_a_mark_on_units_is_a_conflict_also_when_a_mark_on_none_follows: it refuses a mark that covers a unit's place which the old outline's marks did not cover",
+      "fingerprint": "4e62-efc5089b24db1deb"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",

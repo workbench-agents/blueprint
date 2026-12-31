@@ -38,6 +38,15 @@ def test_a_name_that_starts_with_a_dot_is_skipped(repo, auth, cli):
     assert issues(cli) == []
 
 
+def test_a_fault_beside_a_links_folder_is_reported(repo, auth, cli):
+    # Its name starts with a dot, so it is skipped, and it comes before what is reported.
+    folder = repo / "blueprint" / "auth"
+    (folder / ".links").mkdir()
+    (folder / "README.md").write_text("")
+    (folder / "drafts").mkdir()
+    assert list(structure(issues(cli))) == ["README.md", "drafts"]
+
+
 def test_a_folder_without_a_record_file_is_a_structure_issue_and_what_it_holds_is_not(repo, auth, cli):
     folder = repo / "blueprint" / "auth"
     (folder / "drafts" / "old").mkdir(parents=True)
@@ -140,6 +149,16 @@ def test_two_records_with_one_short_name_are_each_reported_and_the_name_is_refus
     assert reply["invalid"] == {"auth": {"issues": 2, "kinds": {"structure": 2}}}
     code, refused = cli("record", "validate", "auth")
     assert (code, refused["error"]) == (1, "conflict")
+
+
+def test_each_of_several_names_two_records_hold_is_reported(repo, cli):
+    cli("tree", "init", stdin=SYSTEM)
+    top = repo / "blueprint" / "blueprint"
+    cli("record", "create", "--under", "blueprint", stdin=SYSTEM | {"short_name": "old"})
+    for name in ("auth", "billing"):
+        cli("record", "create", "--under", "blueprint", stdin=AUTH | {"short_name": name})
+        shutil.copytree(top / name, top / "old" / name)
+    assert validated(cli)["invalid"] == {name: {"issues": 2, "kinds": {"structure": 2}} for name in ("auth", "billing")}
 
 
 def test_structure_issues_come_last_in_a_records_list(repo, auth, cli):

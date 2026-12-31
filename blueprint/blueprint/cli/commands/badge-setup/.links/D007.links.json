@@ -48,6 +48,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 5,
+      "name": "test_a_repository_that_pins_only_another_tool_is_refused: No pin is refused, with what to do first",
+      "fingerprint": "0522-75a7560e33fb9c62"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 17,
       "name": "test_a_repository_whose_place_on_github_is_not_known_is_refused: A default branch not known or not plainly named is refused, with what to do first; test_a_repository_whose_place_on_github_is_not_known_is_refused: No origin on github.com is refused, with what to do first; test_a_repository_whose_place_on_github_is_not_known_is_refused: Nothing is written then",
       "fingerprint": "af34-65e0604bce1cebc0"

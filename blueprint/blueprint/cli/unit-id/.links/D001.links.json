@@ -66,6 +66,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 8,
+      "name": "test_each_link_between_two_pieces_of_code_is_checked_and_read: A reference is a wikilink, [[D003]] inside the record and [[auth:D003]] from another",
+      "fingerprint": "b43b-07e7ad27c3a9ba25"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 5,
       "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: An id is a kind's letter, then the number, as in D003",
       "fingerprint": "d1c8-f1c81eb88a6d2f34"

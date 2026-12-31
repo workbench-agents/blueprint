@@ -29,6 +29,12 @@
       "fingerprint": "87f9-ded22e29f1ee4e2e"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 9,
+      "name": "test_a_unit_is_placed_under_a_topic_and_a_section_and_the_place_is_stored: unit create returns the unit it wrote",
+      "fingerprint": "12c5-9207f72a1e6c54e2"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 11,
       "name": "test_revise_overwrites_the_unit_and_keeps_its_id: unit revise returns the unit it wrote",

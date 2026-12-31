@@ -205,6 +205,13 @@ def test_a_wrong_approval_links_no_unit_of_the_judgement(linked, cli):
     assert state(linked, "D002") == "planned"
 
 
+def test_an_approval_links_the_unit_it_names_and_no_other_that_waits(linked, cli):
+    waiting = [judged(unit, confidence="low") for unit in ("auth:D001", "auth:D002")]
+    reply = judge(cli, *waiting, approved=("auth:D002",))
+    assert [(unit["action"], unit["written"]) for unit in reply["units"]] == [("ask", False), ("linked", True)]
+    assert reply["to_decide"] == ["auth:D001"]
+
+
 @pytest.mark.parametrize(("confidence", "action"), [("high", "linked"), ("medium", "ask")])
 def test_a_linked_unit_that_is_not_stale_is_linked_anew_only_when_the_agent_is_sure(linked, cli, confidence, action):
     # Else a link is replaced on an inference. A unit never linked has none to lose.
@@ -275,6 +282,14 @@ def test_of_two_places_with_the_same_text_the_one_left_out_is_told(linked, cli):
     assert [place["file"] for place in unit["gained"]] == ["src/copy.py"]
     [unit] = judge(cli, judged("auth:D001"))["units"]
     assert [place["file"] for place in unit["lost"]] == ["src/copy.py"]
+
+
+def test_the_same_text_sent_from_another_file_is_neither_gained_nor_lost(linked, cli):
+    (linked / "src/copy.py").write_text((linked / "src/login.py").read_text())
+    commit(linked, "copy login")
+    copy = {"claim": "x", "mark": "holds", "anchors": [ANCHOR | {"file": "src/copy.py"}], "proofs": [PROOF]}
+    [unit] = judge(cli, judged("auth:D001", copy))["units"]
+    assert (unit["gained"], unit["lost"]) == ([], [])
 
 
 @pytest.mark.parametrize(

@@ -36,6 +36,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 6,
+      "name": "test_a_record_that_is_a_system_among_other_types_holds_records: a component's record sits in the system's folder",
+      "fingerprint": "e91f-b42410de896425ac"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 8,
       "name": "test_under_has_to_name_a_system: a component's record sits in the system's folder",
       "fingerprint": "8475-7adcf7a3fd155793"

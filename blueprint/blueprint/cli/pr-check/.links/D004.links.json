@@ -42,6 +42,12 @@
   "proofs": [
     {
       "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 19,
+      "name": "test_a_unit_that_a_stale_one_cites_is_printed_as_reworded_or_gone: it prints each stale unit with its reasons and lines",
+      "fingerprint": "9b73-887306e0381acda4"
+    },
+    {
+      "file": "tests/github/workflows/test_stale_units.py",
       "lines": 29,
       "name": "test_every_stale_unit_is_printed_with_its_reasons_and_the_lines_that_changed_or_were_lost: it prints each stale unit with its reasons and lines",
       "fingerprint": "b6dd-f406dbe821db2102"

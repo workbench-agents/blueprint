@@ -66,6 +66,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 11,
+      "name": "test_a_crash_still_answers_when_there_is_no_home_folder_to_save_in: after a crash no traceback is printed",
+      "fingerprint": "6018-48b3cf19ad755d2e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 8,
       "name": "test_a_crash_whose_details_cannot_be_saved_prints_no_traceback: after a crash no traceback is printed",
       "fingerprint": "5c15-4797d99b09ea777d"

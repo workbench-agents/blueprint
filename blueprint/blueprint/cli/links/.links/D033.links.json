@@ -90,6 +90,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 13,
+      "name": "test_a_file_renamed_on_a_branch_after_linking_is_lost_after_a_squash_merge: when not found, the lines it had at the baseline, if it was there",
+      "fingerprint": "5437-b29f6d6e484f68bf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 6,
       "name": "test_a_moved_place_of_a_stale_unit_is_listed_under_its_new_name: each place not intact with its state and where it is now",
       "fingerprint": "93da-170cbd43632147f1"
@@ -111,6 +117,12 @@
       "lines": 9,
       "name": "test_a_shallow_clone_is_refused_when_one_or_two_lines_are_not_in_their_file: its baseline",
       "fingerprint": "c482-e126b7b4c4a2021d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 15,
+      "name": "test_a_stale_unit_names_each_of_its_files_and_the_one_its_code_went_to: files not committed",
+      "fingerprint": "47f9-66c2a2004aeaf6ee"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
