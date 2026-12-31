@@ -1,101 +1,77 @@
 {
   "state": "implemented",
-  "wording": "ccb34edf1cc2f1ff",
+  "wording": "3df57b28a38e3aba",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/batch.py",
       "lines": 5,
-      "name": "sync judge, verify judge: A command that locks a record reads it only once it holds the lock",
+      "name": "sync judge, verify judge: It is read only once the lock is held, by a command that locks the record",
       "fingerprint": "6014-cf45b45e2a424b5c"
     },
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 3,
-      "name": "content_of: A file a unit is linked to may be read again, as code",
+      "name": "content_of: Another reading takes only the text of a file",
       "fingerprint": "2499-8ffae86efc3975ea"
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 1,
-      "name": "write: A unit's links file may be read again to see whether a write would change it",
+      "name": "write: Another reading takes only the text of a file",
       "fingerprint": "7d7e-7d7e896cf81c8efa"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
       "lines": 2,
-      "name": "outline revise: A command that locks a record reads it only once it holds the lock",
+      "name": "outline revise: It is read only once the lock is held, by a command that locks the record",
       "fingerprint": "5290-30e6424ddcf7b43f"
     },
     {
       "file": "plugin/cli/blueprint/outline/store.py",
       "lines": 1,
-      "name": "what a damaged outline holds: A damaged file may be read again, as text",
+      "name": "what a damaged outline holds: Another reading takes only the text of a file",
       "fingerprint": "1e5f-1e5f08c40fbb632d"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 4,
-      "name": "show of some units: A file is read when it is first needed, and one not needed is not",
-      "fingerprint": "1569-33d23cce53da7551"
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
       "lines": 110,
-      "name": "Records, Loaded: Each file of a record is read at most once, when first needed",
+      "name": "Records, Loaded: What a record holds comes from one reading of each of its files",
       "fingerprint": "ebee-937b2ad8decc1f58"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/loaded.py",
-      "lines": 4,
-      "name": "a links file: A file is read when it is first needed, and one not needed is not",
-      "fingerprint": "0982-b810443df00b0b45"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/loaded.py",
-      "lines": 4,
-      "name": "a unit: A file is read when it is first needed, and one not needed is not",
-      "fingerprint": "ec4d-cd4cd5bb705652c4"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/loaded.py",
-      "lines": 4,
-      "name": "one Loaded for each folder: No other file of a record is read again",
-      "fingerprint": "272f-ba38dfe34512e92b"
     },
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
       "lines": 5,
-      "name": "what a damaged unit cites: A damaged file may be read again, as text",
+      "name": "what a damaged unit cites: Another reading takes only the text of a file",
       "fingerprint": "ed97-11880f6bfee901b3"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 2,
-      "name": "unit create: A command that locks a record reads it only once it holds the lock",
+      "name": "unit create: It is read only once the lock is held, by a command that locks the record",
       "fingerprint": "5290-b37719946fbf1010"
     },
     {
       "file": "plugin/cli/blueprint/unit/link.py",
       "lines": 2,
-      "name": "unit link: A command that locks a record reads it only once it holds the lock",
+      "name": "unit link: It is read only once the lock is held, by a command that locks the record",
       "fingerprint": "5290-2cfbffd6b4380384"
     },
     {
       "file": "plugin/cli/blueprint/unit/references.py",
       "lines": 1,
-      "name": "what a damaged links file refers to: A damaged file may be read again, as text",
+      "name": "what a damaged links file refers to: Another reading takes only the text of a file",
       "fingerprint": "b72b-b72bbef5bc048683"
     },
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
       "lines": 2,
-      "name": "unit remove: A command that locks a record reads it only once it holds the lock",
+      "name": "unit remove: It is read only once the lock is held, by a command that locks the record",
       "fingerprint": "b380-1622f19ef2938fed"
     },
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 2,
-      "name": "unit revise: A command that locks a record reads it only once it holds the lock",
+      "name": "unit revise: It is read only once the lock is held, by a command that locks the record",
       "fingerprint": "5290-b37719946fbf1010"
     }
   ],
@@ -103,61 +79,55 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_batch.py",
       "lines": 13,
-      "name": "test_a_record_is_read_only_once_it_is_locked: A command that locks a record reads it only once it holds the lock",
+      "name": "test_a_record_is_read_only_once_it_is_locked: It is read only once the lock is held, by a command that locks the record",
       "fingerprint": "bef6-868bc93eabdbd458"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_batch.py",
+      "lines": 15,
+      "name": "test_every_record_judged_is_locked_before_any_is_read: It is read only once the lock is held, by a command that locks the record",
+      "fingerprint": "bef6-4286895f462ff50b"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_what_a_damaged_unit_of_another_record_cites_still_counts: A damaged file may be read again, as text",
+      "name": "test_what_a_damaged_unit_of_another_record_cites_still_counts: Another reading takes only the text of a file",
       "fingerprint": "a9eb-5b17f12abe4f9414"
     },
     {
-      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 13,
-      "name": "test_with_unit_no_file_but_those_of_the_units_asked_for_is_read: A file is read when it is first needed, and one not needed is not",
-      "fingerprint": "69ef-b59ad47d29cc18e4"
-    },
-    {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 18,
-      "name": "test_a_command_reads_each_file_of_a_record_once: Each file of a record is read at most once, when first needed; test_a_command_reads_each_file_of_a_record_once: No other file of a record is read again",
-      "fingerprint": "af34-dd1b98d196b666a7"
+      "lines": 21,
+      "name": "test_a_command_reads_each_file_of_a_record_once: What a record holds comes from one reading of each of its files",
+      "fingerprint": "af34-b3ef11ed21d025df"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
       "lines": 17,
-      "name": "test_a_command_that_writes_reads_each_file_of_a_record_once: Each file of a record is read at most once, when first needed; test_a_command_that_writes_reads_each_file_of_a_record_once: No other file of a record is read again",
+      "name": "test_a_command_that_writes_reads_each_file_of_a_record_once: What a record holds comes from one reading of each of its files",
       "fingerprint": "af34-de8ca507befb3740"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
       "lines": 26,
-      "name": "test_a_record_a_command_writes_to_is_read_only_once_it_is_locked: A command that locks a record reads it only once it holds the lock",
+      "name": "test_a_record_a_command_writes_to_is_read_only_once_it_is_locked: It is read only once the lock is held, by a command that locks the record",
       "fingerprint": "af34-16615fa724292c73"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
       "lines": 8,
-      "name": "test_a_system_and_the_records_beneath_it_are_each_read_once: Each file of a record is read at most once, when first needed",
+      "name": "test_a_system_and_the_records_beneath_it_are_each_read_once: What a record holds comes from one reading of each of its files",
       "fingerprint": "d943-b098af288b1c4b33"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
       "lines": 6,
-      "name": "test_show_of_one_unit_reads_no_file_of_another: A file is read when it is first needed, and one not needed is not",
-      "fingerprint": "ab01-bd5178bc0dd242fd"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 6,
-      "name": "test_the_outline_is_read_once: Each file of a record is read at most once, when first needed",
+      "name": "test_the_outline_is_read_once: What a record holds comes from one reading of each of its files",
       "fingerprint": "cd83-01a1b1a76816caed"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 7,
-      "name": "test_a_repeated_link_writes_nothing: A unit's links file may be read again to see whether a write would change it",
+      "name": "test_a_repeated_link_writes_nothing: Another reading takes only the text of a file",
       "fingerprint": "35c8-67a9a3f643c5e6ea"
     }
   ],

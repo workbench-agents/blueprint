@@ -1,4 +1,5 @@
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -133,6 +134,11 @@ def test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out(lin
     reply = show(cli)
     assert files(reply["code"]) == {"src/login.py": (2, 5)}
     assert files(reply["tests"]) == {"src/deep/login_test.go": (0, 2)}
+
+
+def test_tests_that_are_all_left_out_still_have_their_share(linked, cli):
+    name(linked, 'code = ["src"]\ntests = ["tests"]\nleave_out = ["tests"]\n')
+    assert show(cli)["tests"] == {"share": 0, "covered": 0, "lines": 0, "files": []}
 
 
 def test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not(linked, cli):
@@ -316,6 +322,17 @@ def test_gaps_since_a_commit_of_another_history_is_refused(linked, cli):
     other = git(linked, "commit-tree", "HEAD^{tree}", "-m", "unrelated")
     code, reply = cli("coverage", "gaps", "--since", other)
     assert (code, reply["error"]) == (1, "not_found")
+
+
+@pytest.mark.parametrize("since", ["HEAD", "nowhere"])
+def test_gaps_since_any_name_is_refused_in_a_shallow_clone(linked, tmp_path, cli, monkeypatch, since):
+    commit(linked, "start")
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{linked}", str(clone)], check=True)
+    monkeypatch.chdir(clone)
+    code, reply = cli("coverage", "gaps", "--since", since)
+    assert (code, reply["error"]) == (1, "environment")
+    assert "git fetch --unshallow" in reply["hint"]
 
 
 def test_gaps_with_no_code_named_is_refused_as_show_is(linked, cli):

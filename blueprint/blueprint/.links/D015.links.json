@@ -54,6 +54,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 8,
+      "name": "test_one_unit_git_does_not_hold_keeps_the_others_too: Git holds what is deleted",
+      "fingerprint": "ca60-a00fb6f01f3f234b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 17,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: A unit that is replaced is deleted from the record",
       "fingerprint": "2616-f54511bfccbb588e"
@@ -83,11 +89,5 @@
       "fingerprint": "9ca7-683ef5745f0d89f6"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "git holds what a removal deletes, else it is refused: several units, where one before the last is not committed",
-      "note": "remove.py:68 with files[-1:] deletes a changed D002 when the call is --unit D002 --unit R001, and no test sees it: P4 removes one unit with one file, and in P5 and P6 the file at fault is the last. Searched the tests for unit remove and uncommitted. A test that removes two units, the first changed and not committed, would hold it."
-    }
-  ]
+  "references": {}
 }

@@ -39,6 +39,9 @@ def reads(monkeypatch) -> Counter[str]:
         ["record", "validate"],
         ["unit", "remove", "auth", "--unit", "R001"],
         ["links", "check"],
+        ["links", "show", "src/login.py"],
+        ["badge", "show"],
+        ["verify", "show"],
         ["verify", "show", "auth"],
     ],
 )

@@ -4,7 +4,15 @@ import pytest
 
 from blueprint.record.state import RecordState, UnitState, combined, computed, unit_states
 from tests.plugin.cli.blueprint.links.support import LINK, linked_repo
-from tests.plugin.cli.blueprint.support import SYSTEM, UNIT, links_file, refused_as_damaged, write_links
+from tests.plugin.cli.blueprint.support import (
+    COUNTERS,
+    SYSTEM,
+    UNIT,
+    links_file,
+    record_file,
+    refused_as_damaged,
+    write_links,
+)
 
 UNDER = ("record", "create", "--under")
 
@@ -68,6 +76,13 @@ def test_a_system_has_no_state_while_the_file_of_a_record_beneath_it_cannot_be_u
     assert cli("record", "show", "blueprint", "--unit", "D001")[0] == 0
     code, reply = cli("record", "validate", "blueprint")
     assert (code, reply["issues"]) == (0, [])
+
+
+def test_a_system_has_a_state_while_a_counter_of_a_component_is_too_low(tree, repo, cli):
+    units(cli, "auth", "D")
+    file = record_file(repo, "blueprint/auth")
+    file.write_text(json.dumps(json.loads(file.read_text()) | {"next_number": COUNTERS}))
+    assert states(cli, "blueprint") == ("planned", planned(1))
 
 
 def test_a_damaged_links_file_of_any_component_leaves_a_system_with_no_state(tree, repo, cli):
