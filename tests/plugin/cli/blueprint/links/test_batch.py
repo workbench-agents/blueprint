@@ -7,7 +7,7 @@ from blueprint.record import loaded
 from blueprint.record.model import RecordFile
 from blueprint.record.store import Fault
 from tests.plugin.cli.blueprint.links.support import linked_repo
-from tests.plugin.cli.blueprint.support import AUTH, COUNTERS, edit_record, lock_is_held, record_file
+from tests.plugin.cli.blueprint.support import AUTH, COUNTERS, edit_record, links_file, lock_is_held, record_file
 
 CLAIM = {"claim": "login checks"}
 # What each command that judges many units takes for one unit.
@@ -75,3 +75,13 @@ def test_a_record_with_a_counter_too_low_is_not_judged(repo, cli, noun, judged):
     edit_record(repo, next_number=COUNTERS)
     code, reply = cli(noun, "judge", stdin={"units": [{"unit": "auth:D001"} | judged]})
     assert (code, reply["error"]) == (1, "conflict"), reply
+
+
+def test_a_links_file_that_cannot_be_written_is_named_and_not_the_temporary_one(repo, cli):
+    file = links_file(linked_repo(repo, cli), "D002")
+    file.mkdir()
+    holds = CLAIM | {"mark": "holds", "anchors": [{"file": "src/login.py", "start": 4, "end": 5}]}
+    code, reply = cli("sync", "judge", stdin={"units": [{"unit": "auth:D002"} | SYNC | {"claims": [holds]}]})
+    assert (code, reply["error"]) == (1, "environment"), reply
+    assert str(file) in reply["message"]
+    assert ".tmp" not in reply["message"]

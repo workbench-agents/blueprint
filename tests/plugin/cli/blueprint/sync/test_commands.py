@@ -205,6 +205,13 @@ def test_a_wrong_approval_links_no_unit_of_the_judgement(linked, cli):
     assert state(linked, "D002") == "planned"
 
 
+def test_an_approval_links_the_unit_it_names_and_no_other_that_waits(linked, cli):
+    waiting = [judged(unit, confidence="low") for unit in ("auth:D001", "auth:D002")]
+    reply = judge(cli, *waiting, approved=("auth:D002",))
+    assert [(unit["action"], unit["written"]) for unit in reply["units"]] == [("ask", False), ("linked", True)]
+    assert reply["to_decide"] == ["auth:D001"]
+
+
 @pytest.mark.parametrize(("confidence", "action"), [("high", "linked"), ("medium", "ask")])
 def test_a_linked_unit_that_is_not_stale_is_linked_anew_only_when_the_agent_is_sure(linked, cli, confidence, action):
     # Else a link is replaced on an inference. A unit never linked has none to lose.
