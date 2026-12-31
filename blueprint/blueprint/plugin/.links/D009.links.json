@@ -78,7 +78,7 @@
       "file": "plugin/hooks/release-note.sh",
       "lines": 9,
       "name": "the steps: Claude gets the steps to move it in a PR of its own, never unasked",
-      "fingerprint": "51a8-d0b535a6761c180d"
+      "fingerprint": "51a8-1c756f764a4bd5d5"
     },
     {
       "file": "plugin/lib/common.sh",
@@ -163,7 +163,7 @@
     {
       "file": "tests/plugin/hooks/test_release_note.py",
       "lines": 15,
-      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: In a repository pinned behind the newest blueprint--v* tag, the user sees one line; test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: Claude gets the steps to move it in a PR of its own, never unasked",
+      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: Claude gets the steps to move it in a PR of its own, never unasked; test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
       "fingerprint": "b18c-b4c54e2f852dbc46"
     },
     {
@@ -189,6 +189,12 @@
       "lines": 3,
       "name": "test_outside_a_pinned_repo_nothing_is_asked_or_said: In a repository pinned behind the newest blueprint--v* tag, the user sees one line",
       "fingerprint": "2749-fd4fb580dd97a372"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 5,
+      "name": "test_the_agent_is_told_to_bring_the_check_of_the_records_up_to_date_too: Claude gets the steps to move it in a PR of its own, never unasked",
+      "fingerprint": "22c2-b528e1d14198f05e"
     },
     {
       "file": "tests/plugin/hooks/test_release_note.py",

@@ -367,3 +367,4 @@ def test_a_password_in_the_address_of_origin_is_not_repeated(hosted, cli):
 def test_setup_refuses_an_extra_argument(hosted, cli):
     code, reply = cli("badge", "setup", "now")
     assert (code, reply["error"]) == (1, "invalid_input")
+    assert not (hosted / WORKFLOW).exists()

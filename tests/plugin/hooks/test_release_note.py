@@ -100,6 +100,13 @@ def test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_m
     assert "ask the user once whether its README should show Blueprint's badges" in context
 
 
+def test_the_agent_is_told_to_bring_the_check_of_the_records_up_to_date_too(bin_dir, repo):
+    reply = run(bin_dir, repo, FAKE_TAGS="0.3.0")
+    assert reply is not None
+    context = reply["hookSpecificOutput"]["additionalContext"]
+    assert "has .github/workflows/blueprint-records.yml, run blueprint ci setup" in context
+
+
 @pytest.mark.parametrize("tags", ["", "0.1.0 0.2.0", "0.1.9"])
 def test_a_repo_at_or_ahead_of_the_newest_release_is_not_told(bin_dir, repo, tags):
     assert run(bin_dir, repo, FAKE_TAGS=tags) is None

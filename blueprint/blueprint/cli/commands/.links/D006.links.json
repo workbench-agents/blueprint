@@ -1,12 +1,18 @@
 {
   "state": "verified",
-  "wording": "5e6b45636c8be3d0",
+  "wording": "c8857037e73674be",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 16,
-      "name": "badge COMMANDS: A command writes the repository's pin or badges' workflow; badge COMMANDS: A command reports where the units stand",
+      "name": "badge COMMANDS: A command writes the repository's pin or workflows; badge COMMANDS: A command reports where the units stand",
       "fingerprint": "977a-328143635d083c83"
+    },
+    {
+      "file": "plugin/cli/blueprint/ci/commands.py",
+      "lines": 8,
+      "name": "ci COMMANDS: A command writes the repository's pin or workflows",
+      "fingerprint": "977a-9c791f2de44221bc"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
@@ -41,7 +47,7 @@
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
       "lines": 8,
-      "name": "repo COMMANDS: A command writes the repository's pin or badges' workflow",
+      "name": "repo COMMANDS: A command writes the repository's pin or workflows",
       "fingerprint": "977a-5151ade6c87b908e"
     },
     {
@@ -85,7 +91,7 @@
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 11,
-      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: A command writes the repository's pin or badges' workflow",
+      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: A command writes the repository's pin or workflows",
       "fingerprint": "f8dd-81a8f54587b1fb26"
     },
     {
@@ -93,6 +99,12 @@
       "lines": 13,
       "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: A command reports where the units stand",
       "fingerprint": "4022-2896244e5206dba5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 9,
+      "name": "test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: A command writes the repository's pin or workflows",
+      "fingerprint": "f621-5ca445962117b2bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
@@ -151,7 +163,7 @@
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 9,
-      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it: A command writes the repository's pin or badges' workflow",
+      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it: A command writes the repository's pin or workflows",
       "fingerprint": "7b96-33df907613de5e85"
     },
     {

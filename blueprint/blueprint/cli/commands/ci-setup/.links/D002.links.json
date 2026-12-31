@@ -1,0 +1,83 @@
+{
+  "state": "verified",
+  "wording": "734246927cb705bc",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/ci/commands.py",
+      "lines": 1,
+      "name": "SETUP: It takes no argument",
+      "fingerprint": "250e-250ee50d704a37c0"
+    },
+    {
+      "file": "plugin/cli/blueprint/ci/commands.py",
+      "lines": 1,
+      "name": "setup: It takes no argument",
+      "fingerprint": "8e3f-8e3ff3a240c41613"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 18,
+      "name": "default_branch: It reads the address of the remote origin and its default branch from git",
+      "fingerprint": "231a-44187aa9f991a7cb"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 11,
+      "name": "on_github: It reads the address of the remote origin and its default branch from git",
+      "fingerprint": "b5e7-33a9cee6422e8b9b"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "write, the branch: It reads the address of the remote origin and its default branch from git",
+      "fingerprint": "86d9-86d9a14b7f5c60f3"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "write, the pin: It reads the pin in .workbench.toml",
+      "fingerprint": "2e76-2e76895d0cae7deb"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 6,
+      "name": "test_a_name_with_dots_dashes_and_slashes_is_read_whole: It reads the address of the remote origin and its default branch from git",
+      "fingerprint": "18f9-3145aa732286c8fa"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 7,
+      "name": "test_any_address_of_a_repository_on_github_is_read: It reads the address of the remote origin and its default branch from git",
+      "fingerprint": "af34-896d24a06f48be31"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 6,
+      "name": "test_a_repository_that_pins_no_release_is_refused: It reads the pin in .workbench.toml",
+      "fingerprint": "0b49-8b063b3c92c475aa"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 13,
+      "name": "test_a_repository_whose_place_on_github_is_not_known_is_refused: It reads the address of the remote origin and its default branch from git",
+      "fingerprint": "af34-1d6d2ff1a18a8bb7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 4,
+      "name": "test_setup_refuses_an_extra_argument: It takes no argument",
+      "fingerprint": "42c4-6d5d5990ddb8f342"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 9,
+      "name": "test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: It reads the address of the remote origin and its default branch from git",
+      "fingerprint": "f621-5ca445962117b2bf"
+    }
+  ],
+  "references": {
+    "badge-setup:D006": "9705a0376b4244fe"
+  }
+}
