@@ -40,9 +40,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 14,
+      "lines": 17,
       "name": "action_of: links it again, has its wording revised, or raises it with the user",
-      "fingerprint": "1865-e3b23e4dacfb9d0d"
+      "fingerprint": "e500-0136e8c409b491e4"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -54,7 +54,7 @@
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
       "name": "judge: only what is linked is written: links each planned unit it is given, once found in step, to its code and tests",
-      "fingerprint": "137e-137ee3e28e5eeb86"
+      "fingerprint": "3add-3adddda2f7e50cf9"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",

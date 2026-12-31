@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5994dd9718046564",
   "anchors": [
     {
@@ -68,13 +68,13 @@
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 13,
       "name": "test_schema_returns_the_form_and_what_each_word_means: the words of a judgement and what each means come from sync schema",
-      "fingerprint": "e89e-704e07004a44a183"
+      "fingerprint": "e89e-419b79e780d4a6fb"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 38,
+      "lines": 39,
       "name": "test_the_schema_says_of_each_word_its_own_meaning_and_that_one_unit_at_least_is_sent: the words of a judgement and what each means come from sync schema",
-      "fingerprint": "b46b-2817fb647f618ad8"
+      "fingerprint": "b46b-498c39ed5ddd8151"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",

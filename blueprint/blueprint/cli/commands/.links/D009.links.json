@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5e39d3543acbe441",
   "anchors": [
     {
@@ -122,7 +122,7 @@
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 13,
       "name": "test_schema_returns_the_form_and_what_each_word_means: The CLI returns the schema of what is written, each field with its type and description",
-      "fingerprint": "e89e-704e07004a44a183"
+      "fingerprint": "e89e-419b79e780d4a6fb"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",

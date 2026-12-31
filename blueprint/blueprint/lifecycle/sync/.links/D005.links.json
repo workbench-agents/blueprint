@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "be1db3b5ea42ffbb",
   "anchors": [
     {
@@ -24,7 +24,7 @@
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
       "name": "judge: only what is linked is written: only a unit in step is linked",
-      "fingerprint": "137e-137ee3e28e5eeb86"
+      "fingerprint": "3add-3adddda2f7e50cf9"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -86,7 +86,7 @@
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 13,
       "name": "test_schema_returns_the_form_and_what_each_word_means: one agent marks each claim of a unit; test_schema_returns_the_form_and_what_each_word_means: it says how sure it is: high, medium or low; test_schema_returns_the_form_and_what_each_word_means: the verdicts are in step, revise, conflict, not built and not code",
-      "fingerprint": "e89e-704e07004a44a183"
+      "fingerprint": "e89e-419b79e780d4a6fb"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",

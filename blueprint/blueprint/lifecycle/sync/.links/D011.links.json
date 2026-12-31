@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "7a81c1c1de860972",
   "anchors": [
     {
@@ -54,7 +54,7 @@
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
       "name": "judge: only what is linked is written: a stale unit sync raises stays stale",
-      "fingerprint": "137e-137ee3e28e5eeb86"
+      "fingerprint": "3add-3adddda2f7e50cf9"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "859ca89d6a872bf2",
   "anchors": [
     {
@@ -76,15 +76,15 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 1,
+      "lines": 2,
       "name": "sync judge, the approvals: a command validates everything before it writes",
-      "fingerprint": "4978-4978bebca813d5aa"
+      "fingerprint": "fccf-02b3c62fe7d0166c"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 5,
+      "lines": 6,
       "name": "sync judge: a command validates everything before it writes",
-      "fingerprint": "5bf3-b5d7fa74a6ea3c2e"
+      "fingerprint": "5bf3-507b03674ccc9d82"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
@@ -390,9 +390,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
-      "lines": 11,
+      "lines": 13,
       "name": "test_revising_a_unit_that_is_not_there_names_the_ones_that_are: a command validates everything before it writes",
-      "fingerprint": "3079-026df62cd8441a1a"
+      "fingerprint": "3079-6915b723ede18c5d"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",

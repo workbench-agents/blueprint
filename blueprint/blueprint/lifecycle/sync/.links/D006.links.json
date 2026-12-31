@@ -1,6 +1,6 @@
 {
-  "state": "verified",
-  "wording": "e76b677ff12af6e7",
+  "state": "implemented",
+  "wording": "359e0771f03d0510",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
@@ -16,21 +16,27 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 3,
+      "lines": 4,
       "name": "action_of: it asks the user first otherwise",
-      "fingerprint": "504a-fff0f90c6e0269c4"
+      "fingerprint": "504a-8ce04f581b9685b5"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 2,
       "name": "action_of: linked before: one in step with a link is linked again alone when highly sure, and not stale or of low impact",
-      "fingerprint": "504a-fb1f0d7a2c334085"
+      "fingerprint": "504a-eff3438d3eeb7d5a"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 2,
       "name": "action_of: never linked: one never linked is linked without asking, unless the agent could not tell",
       "fingerprint": "abfd-512bfc120356b804"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "but for a small change of the session's own",
+      "fingerprint": "d54e-d54e43bd62d40917"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
@@ -57,6 +63,12 @@
       "lines": 6,
       "name": "test_a_low_confidence_leaves_a_planned_unit_to_the_user: one never linked is linked without asking, unless the agent could not tell",
       "fingerprint": "e24d-623d76d8f8e04606"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 15,
+      "name": "test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: but for a small change of the session's own",
+      "fingerprint": "9bd6-1a3c0e67998a03e4"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
@@ -89,5 +101,7 @@
       "fingerprint": "f5d0-192db84dbd19c36d"
     }
   ],
-  "references": {}
+  "references": {
+    "sync:D028": "7fd21b56ff8c9c67"
+  }
 }

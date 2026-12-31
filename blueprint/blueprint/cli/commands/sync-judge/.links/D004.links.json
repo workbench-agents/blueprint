@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "ea6bd0791623962c",
   "anchors": [
     {
@@ -102,7 +102,7 @@
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 5,
       "name": "to_decide: to_decide names the units that wait, the most serious first",
-      "fingerprint": "a13d-9ead63f110aa95dc"
+      "fingerprint": "a13d-af54a42413953fdd"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

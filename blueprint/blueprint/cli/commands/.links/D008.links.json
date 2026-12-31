@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "28b4e63ddfcfe469",
   "anchors": [
     {
@@ -54,7 +54,7 @@
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 6,
       "name": "sync JUDGE usage: Or, for sync judge and verify judge, in a file named with --from",
-      "fingerprint": "f12b-d2d8d9d6e82e6661"
+      "fingerprint": "f12b-bbbff46bda93e425"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

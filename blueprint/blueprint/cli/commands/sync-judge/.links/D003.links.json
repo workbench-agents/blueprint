@@ -90,9 +90,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 38,
+      "lines": 39,
       "name": "test_the_schema_says_of_each_word_its_own_meaning_and_that_one_unit_at_least_is_sent: the judgement of one or more units goes in one JSON object",
-      "fingerprint": "b46b-2817fb647f618ad8"
+      "fingerprint": "b46b-498c39ed5ddd8151"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
@@ -101,11 +101,5 @@
       "fingerprint": "b7e7-63a0d4eaf5aff6b8"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "it names all the units linked before the failed write, and no other",
-      "note": "P5 has one unit before the failure and none after it. batch.py:63 with join(new) for join(written) also names units not linked, and P5 passes, as its text only has to start with auth:D001. Naming only the first or the last of `written` passes too. No other test reads this message."
-    }
-  ]
+  "references": {}
 }
