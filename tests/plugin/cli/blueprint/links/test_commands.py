@@ -273,6 +273,9 @@ def test_a_damaged_file_a_command_does_not_read_does_not_stop_it(linked, cli):
         assert cli(*command)[0] == 0
     assert cli("outline", "revise", "auth", stdin={})[0] == 0
     write_links(linked, "D001", "{")
+    assert cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Pepper them"})[0] == 0
+    commit(linked, "D003")
+    assert cli("unit", "remove", "auth", "--unit", "D003")[0] == 0
     assert cli("unit", "revise", "auth", "--unit", "D002", stdin=UNIT | {"title": "Salt them"})[0] == 0
     assert cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})[0] == 0
 

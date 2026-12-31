@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "1539098a6f9f4cd2",
   "anchors": [
     {
@@ -84,9 +84,9 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 11,
-      "name": "test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again: Linked again before another unit is removed",
-      "fingerprint": "f304-8b692cebb5fdf101"
+      "lines": 17,
+      "name": "test_every_unit_and_links_file_of_every_other_record_is_searched_for_references: Linked again before another unit is removed",
+      "fingerprint": "d20d-5ff26cdf3327605a"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "1b4c89eee59fd28b",
   "anchors": [
     {
@@ -24,7 +24,7 @@
       "file": "plugin/bin/blueprint",
       "lines": 5,
       "name": "the release it runs: version in [blueprint] is the release the repository uses",
-      "fingerprint": "a600-763fbac5c95c56c8"
+      "fingerprint": "a600-02eb411c879ce5bd"
     },
     {
       "file": "plugin/bin/blueprint",

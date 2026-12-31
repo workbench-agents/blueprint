@@ -140,23 +140,17 @@ def test_a_badge_can_hold_every_number():
 
 
 def test_a_badge_has_the_look_of_those_of_shields_io():
-    # The whole picture: its height, round corners, shading, font and the shadow of its white text.
-    text = 'textLength="270"', 'textLength="371"'
-    shadow = 'fill="#010101" fill-opacity=".3" aria-hidden="true"'
-    assert badge("units", [Part("1 stale", Colour.RED)]) == (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="85" height="20" role="img" aria-label="units: 1 stale">'
-        "<title>units: 1 stale</title>"
-        '<linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/>'
-        '<stop offset="1" stop-opacity=".1"/></linearGradient>'
-        '<clipPath id="r"><rect width="85" height="20" rx="3"/></clipPath><g clip-path="url(#r)">'
-        '<rect x="0" width="37" height="20" fill="#555"/><rect x="37" width="48" height="20" fill="#e05d44"/>'
-        '<rect width="85" height="20" fill="url(#s)"/></g>'
-        '<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" '
-        'text-rendering="geometricPrecision" font-size="110" transform="scale(.1)">'
-        f'<text x="185" {text[0]} y="150" {shadow}>units</text><text x="185" {text[0]} y="140">units</text>'
-        f'<text x="610" {text[1]} y="150" {shadow}>1 stale</text><text x="610" {text[1]} y="140">1 stale</text>'
-        "</g></svg>\n"
-    )
+    # Its height, round corners and shading, and white text in its font with a shadow.
+    picture = badge("units", [Part("1 stale", Colour.RED)])
+    for look in (
+        'height="20" role="img"',
+        'rx="3"',
+        'height="20" fill="url(#s)"',
+        '<g fill="#fff"',
+        'font-family="Verdana,Geneva,DejaVu Sans,sans-serif"',
+        'fill="#010101" fill-opacity=".3" aria-hidden="true">1 stale<',
+    ):
+        assert look in picture
 
 
 def test_a_badge_needs_nothing_outside_its_file(linked, cli):

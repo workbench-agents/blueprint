@@ -62,26 +62,21 @@ def test_a_conflict_needs_no_new_wording_also_when_another_difference_was_meant(
     assert judged(MEANT, DIFFERS).proposal is None
 
 
-@pytest.mark.parametrize("claim", [NOT_BUILT, NOT_CODE])
-def test_new_wording_is_refused_for_every_verdict_without_a_difference(claim):
-    with pytest.raises(ValidationError, match="it takes no proposal"):
-        judged(claim, proposal=PROPOSAL)
-
-
-@pytest.mark.parametrize("claim", [DIFFERS, NOT_CODE])
-def test_places_are_refused_for_every_mark_that_does_not_hold(claim):
-    with pytest.raises(ValidationError, match="anchors and proofs are for a claim that holds"):
-        judged(claim | {"anchors": [ANCHOR]})
-
-
-def test_a_proof_does_not_stand_in_for_the_anchor_of_a_unit_in_step():
-    with pytest.raises(ValidationError, match="at least one claim has an anchor"):
-        judged(HOLDS | {"anchors": [], "proofs": [ANCHOR]})
-
-
-def test_proofs_alone_are_refused_for_a_claim_that_does_not_hold():
-    with pytest.raises(ValidationError, match="anchors and proofs are for a claim that holds"):
-        judged(NOT_BUILT | {"proofs": [ANCHOR]})
+@pytest.mark.parametrize(
+    ("claim", "fields", "problem"),
+    [
+        (NOT_BUILT, {"proposal": PROPOSAL}, "it takes no proposal"),
+        (NOT_CODE, {"proposal": PROPOSAL}, "it takes no proposal"),
+        (DIFFERS | {"anchors": [ANCHOR]}, {}, "anchors and proofs are for a claim that holds"),
+        (NOT_CODE | {"anchors": [ANCHOR]}, {}, "anchors and proofs are for a claim that holds"),
+        (NOT_BUILT | {"proofs": [ANCHOR]}, {}, "anchors and proofs are for a claim that holds"),
+        (HOLDS | {"anchors": [], "proofs": [ANCHOR]}, {}, "at least one claim has an anchor"),
+        (DIFFERS | {"meant": "x" * 301}, {"proposal": PROPOSAL}, "at most 300 characters"),
+    ],
+)
+def test_a_field_that_does_not_fit_the_mark_of_its_claim_or_is_too_long_is_refused(claim, fields, problem):
+    with pytest.raises(ValidationError, match=problem):
+        judged(claim, **fields)
 
 
 def test_every_text_over_its_limit_is_told_with_the_limit_and_its_length():
@@ -92,29 +87,18 @@ def test_every_text_over_its_limit_is_told_with_the_limit_and_its_length():
         assert expected in told
 
 
-def test_what_shows_that_a_difference_was_meant_is_refused_right_over_its_limit():
-    with pytest.raises(ValidationError, match="at most 300 characters"):
-        judged(DIFFERS | {"meant": "x" * 301}, proposal=PROPOSAL)
-
-
 def test_each_name_of_a_place_that_is_too_long_is_told_beside_the_other_fields():
-    long = [ANCHOR | {"name": "x" * 161}, ANCHOR | {"name": "x" * 170}]
+    long = [ANCHOR | {"name": "x" * 161}, ANCHOR | {"start": 0, "name": "x" * 170}]
     with pytest.raises(ValidationError) as refused:
         judged(HOLDS | {"mark": "maybe", "anchors": long, "proofs": long[:1]})
     told = [".".join(str(part) for part in error["loc"]) for error in refused.value.errors()]
     assert told == [
         "claims.0.mark",
         "claims.0.anchors.0.name",
+        "claims.0.anchors.1.start",
         "claims.0.anchors.1.name",
         "claims.0.proofs.0.name",
     ]
-
-
-def test_a_name_that_is_too_long_is_told_beside_the_other_fields_of_its_place():
-    with pytest.raises(ValidationError) as refused:
-        judged(HOLDS | {"anchors": [ANCHOR | {"start": 0, "name": "x" * 170}]})
-    told = [".".join(str(part) for part in error["loc"]) for error in refused.value.errors()]
-    assert told == ["claims.0.anchors.0.start", "claims.0.anchors.0.name"]
 
 
 def test_a_place_is_named_after_every_claim_it_carries():

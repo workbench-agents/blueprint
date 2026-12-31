@@ -1,6 +1,12 @@
+import contextlib
+import io
+import json
+import shutil
 import subprocess
 from pathlib import Path
+from unittest.mock import patch
 
+from blueprint.cli.main import main
 from tests.plugin.cli.blueprint.support import AUTH, UNIT
 
 GIT = ["git", "-c", "user.name=T", "-c", "user.email=t@example.com"]
@@ -23,21 +29,31 @@ def commit(repo: Path, message: str) -> str:
 
 
 def linked_repo(repo: Path, cli) -> Path:
-    # auth with D001 linked to login and its test, D002 planned, and R001; all committed.
+    # auth with D001 linked to login and its test, D002 planned, and R001; all committed. A copy of the one conftest.py
+    # has built, so a test may change it.
+    shutil.copytree(cli.linked, repo, dirs_exist_ok=True)
+    return repo
+
+
+def build_linked_repo(repo: Path) -> None:
     git(repo, "init", "-q")
-    cli("tree", "init", stdin=AUTH)
-    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
-    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Hash them"})
-    cli("unit", "create", "auth", "--kind", "R", stdin=UNIT | {"title": "Plain text"})
+    answered("tree", "init", stdin=AUTH)
+    answered("unit", "create", "auth", "--kind", "D", stdin=UNIT)
+    answered("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Hash them"})
+    answered("unit", "create", "auth", "--kind", "R", stdin=UNIT | {"title": "Plain text"})
     (repo / "src").mkdir()
     (repo / "src" / "login.py").write_text(LOGIN)
     (repo / "tests").mkdir()
     (repo / "tests" / "test_login.py").write_text(TEST)
     commit(repo, "code")
-    code, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)
-    assert code == 0, reply
+    answered("unit", "link", "auth", "--unit", "D001", stdin=LINK)
     commit(repo, "link")
-    return repo
+
+
+def answered(*argv: str, stdin: object) -> None:
+    # What the fixture cli does, for a fixture that outlives a test.
+    with patch("sys.stdin", io.StringIO(json.dumps(stdin))), contextlib.redirect_stdout(io.StringIO()) as out:
+        assert main(list(argv)) == 0, out.getvalue()
 
 
 def edit(repo: Path, path: str, old: str, new: str) -> None:
