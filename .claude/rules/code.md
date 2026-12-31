@@ -20,7 +20,7 @@ Blueprint's own architecture, conventions and how its plugin is tested. The tool
 - When the program stops without a reply (uv cannot fetch a dependency, the process is killed), the launcher answers `environment` in its place.
 - pydantic validates what comes in from outside; replies and internal values are dataclasses; a closed set of names is a `StrEnum`.
 - **Why:** the caller is an agent, which acts on a code and a hint and is thrown off by free text or a traceback (the CLI's records `reply` and `cli`). One command that hands over damaged files keeps every other one free of them (`fault`).
-- **Enforced by:** `cli/test_main.py`, `cli/test_crash.py` and `shared/test_reply.py` in `tests/plugin/cli/blueprint/`, and `tests/plugin/bin/test_blueprint.py`, for the envelope, the statuses, the error codes, a crash and a missing reply. That a command stops at a damaged file — the tests of each command that reads one. That a command never prints or exits — nothing (judgement).
+- **Enforced by:** `cli/test_main.py`, `cli/test_crash.py` and `shared/test_reply.py` in `tests/plugin/cli/blueprint/`, and `tests/plugin/bin/test_blueprint.py`, for the envelope, the statuses, the error codes, a crash and a missing reply. That a command stops at a damaged file — the tests of each command that needs one. That a command never prints or exits — nothing (judgement).
 
 ## C3. Behaviour is tested through the command
 
