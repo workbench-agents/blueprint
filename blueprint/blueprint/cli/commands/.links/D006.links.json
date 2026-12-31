@@ -5,225 +5,225 @@
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 16,
-      "name": "badge COMMANDS: A command writes the repository's pin or workflows; badge COMMANDS: A command reports where the units stand",
+      "name": "A command writes the repository's pin or workflows; A command reports where the units stand",
       "fingerprint": "977a-328143635d083c83"
     },
     {
       "file": "plugin/cli/blueprint/ci/commands.py",
       "lines": 8,
-      "name": "ci COMMANDS: A command writes the repository's pin or workflows",
+      "name": "A command writes the repository's pin or workflows",
       "fingerprint": "977a-9c791f2de44221bc"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
       "lines": 15,
-      "name": "coverage COMMANDS: A command reports where the units stand",
+      "name": "A command reports where the units stand",
       "fingerprint": "977a-1ef52bb034999a2b"
     },
     {
       "file": "plugin/cli/blueprint/guide/commands.py",
       "lines": 1,
-      "name": "guide COMMANDS: A command reports what can be done or sent, and how",
+      "name": "A command reports what can be done or sent, and how",
       "fingerprint": "b915-b915d1b8174fe60a"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 16,
-      "name": "links COMMANDS: A command reports where the units stand; links COMMANDS: A command reads or writes a unit with its links",
+      "name": "A command reports where the units stand; A command reads or writes a unit with its links",
       "fingerprint": "977a-fedc1e8ba69bd346"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
       "lines": 9,
-      "name": "outline COMMANDS: A command reports what can be done or sent, and how; outline COMMANDS: A command reads or writes an outline",
+      "name": "A command reports what can be done or sent, and how; A command reads or writes an outline",
       "fingerprint": "977a-ee6dc01dea488fd7"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 34,
-      "name": "record COMMANDS: A command reports what can be done or sent, and how; record COMMANDS: A command reads or writes a record",
+      "name": "A command reports what can be done or sent, and how; A command reads or writes a record",
       "fingerprint": "977a-482fc67d1e8103bd"
     },
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
       "lines": 8,
-      "name": "repo COMMANDS: A command writes the repository's pin or workflows",
+      "name": "A command writes the repository's pin or workflows",
       "fingerprint": "977a-5151ade6c87b908e"
     },
     {
       "file": "plugin/cli/blueprint/status/commands.py",
       "lines": 1,
-      "name": "status COMMANDS: A command reports what can be done or sent, and how",
+      "name": "A command reports what can be done or sent, and how",
       "fingerprint": "ed7e-ed7e0dd60d8a6d42"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 14,
-      "name": "sync COMMANDS: A command reports what can be done or sent, and how; sync COMMANDS: A command reads or writes a unit with its links",
+      "name": "A command reports what can be done or sent, and how; A command reads or writes a unit with its links",
       "fingerprint": "977a-21ec2db57061ff41"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
       "lines": 2,
-      "name": "the type command: A command's record holds what it takes, what it returns and how it fails",
+      "name": "A command's record holds what it takes, what it returns and how it fails",
       "fingerprint": "9453-f6396eb9482ec073"
     },
     {
       "file": "plugin/cli/blueprint/tree/commands.py",
       "lines": 8,
-      "name": "tree COMMANDS: A command reads or writes the tree",
+      "name": "A command reads or writes the tree",
       "fingerprint": "977a-5b127ca669f50ce4"
     },
     {
       "file": "plugin/cli/blueprint/unit/commands.py",
       "lines": 22,
-      "name": "unit COMMANDS: A command reports what can be done or sent, and how; unit COMMANDS: A command reads or writes a unit with its links",
+      "name": "A command reports what can be done or sent, and how; A command reads or writes a unit with its links",
       "fingerprint": "977a-b3885caa62d9d27d"
     },
     {
       "file": "plugin/cli/blueprint/verify/commands.py",
-      "lines": 21,
-      "name": "verify COMMANDS: A command reports where the units stand; verify COMMANDS: A command reports what can be done or sent, and how; verify COMMANDS: A command reads or writes a unit with its links",
-      "fingerprint": "977a-00ca96ac84f21d9f"
+      "lines": 28,
+      "name": "A command reports where the units stand; A command reports what can be done or sent, and how; A command reads or writes a unit with its links",
+      "fingerprint": "977a-65673854993103a8"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "lines": 11,
-      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: A command writes the repository's pin or workflows",
-      "fingerprint": "f8dd-81a8f54587b1fb26"
+      "lines": 13,
+      "name": "A command reports where the units stand",
+      "fingerprint": "4022-2896244e5206dba5"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "lines": 13,
-      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: A command reports where the units stand",
-      "fingerprint": "4022-2896244e5206dba5"
+      "lines": 11,
+      "name": "A command writes the repository's pin or workflows",
+      "fingerprint": "f8dd-81a8f54587b1fb26"
     },
     {
       "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
       "lines": 9,
-      "name": "test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: A command writes the repository's pin or workflows",
+      "name": "A command writes the repository's pin or workflows",
       "fingerprint": "f621-5ca445962117b2bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "lines": 7,
-      "name": "test_every_field_of_a_schema_has_a_type_and_a_description: A command reports what can be done or sent, and how",
-      "fingerprint": "a324-30d8e3f26e120fac"
+      "lines": 4,
+      "name": "A command reports what can be done or sent, and how",
+      "fingerprint": "99fa-070414ea82d7746e"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "lines": 4,
-      "name": "test_status_show_and_an_unknown_command_name_every_command_as_next: A command reports what can be done or sent, and how",
-      "fingerprint": "99fa-070414ea82d7746e"
+      "lines": 7,
+      "name": "A command reports what can be done or sent, and how",
+      "fingerprint": "a324-30d8e3f26e120fac"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 17,
-      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: A command reports where the units stand",
+      "name": "A command reports where the units stand",
       "fingerprint": "bd04-b367d4cd5622b7a0"
     },
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
       "lines": 4,
-      "name": "test_a_guide_is_shown_and_every_command_it_names_exists: A command reports what can be done or sent, and how",
+      "name": "A command reports what can be done or sent, and how",
       "fingerprint": "b1f3-d2f0f951a8498575"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 8,
-      "name": "test_nothing_changed_reports_no_stale_unit_and_lists_the_planned_ones_and_the_spread: A command reports where the units stand",
-      "fingerprint": "6596-e0262c4ea327a40a"
+      "lines": 4,
+      "name": "A command reads or writes a unit with its links",
+      "fingerprint": "c068-224c205a6d440c62"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
-      "lines": 4,
-      "name": "test_show_returns_the_units_linked_to_code_in_the_file_with_title_and_statement: A command reads or writes a unit with its links",
-      "fingerprint": "c068-224c205a6d440c62"
+      "lines": 8,
+      "name": "A command reports where the units stand",
+      "fingerprint": "6596-e0262c4ea327a40a"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 7,
-      "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder: A command reads or writes an outline",
+      "name": "A command reads or writes an outline",
       "fingerprint": "ddf8-3a19b3690b71b091"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 14,
-      "name": "test_a_created_record_is_returned_by_show: A command reads or writes a record",
-      "fingerprint": "d1a2-d870ffc7c3860d5b"
+      "name": "A command reads or writes a record",
+      "fingerprint": "38c5-694558318a0f414d"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 14,
-      "name": "test_remove_deletes_the_records_folder_and_a_repeat_finds_nothing: A command reads or writes a record",
-      "fingerprint": "38c5-694558318a0f414d"
+      "name": "A command reads or writes a record",
+      "fingerprint": "d1a2-d870ffc7c3860d5b"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 9,
-      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it: A command writes the repository's pin or workflows",
+      "name": "A command writes the repository's pin or workflows",
       "fingerprint": "7b96-33df907613de5e85"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: A command reads or writes a unit with its links",
+      "name": "A command reads or writes a unit with its links",
       "fingerprint": "d81e-8412752cbc89d918"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 5,
-      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: A command's record holds what it takes, what it returns and how it fails",
+      "name": "A command's record holds what it takes, what it returns and how it fails",
       "fingerprint": "7f83-4b15684afb9c2640"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 8,
-      "name": "test_init_creates_the_top_record_and_replies_as_record_create: A command reads or writes the tree",
+      "name": "A command reads or writes the tree",
       "fingerprint": "3a9d-f8eb348499c11f9f"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
       "lines": 6,
-      "name": "test_validate_without_a_name_checks_a_nested_record: A command reads or writes a record",
+      "name": "A command reads or writes a record",
       "fingerprint": "3e0f-3b53b9e1548ad98a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 8,
-      "name": "test_a_created_unit_is_returned_with_its_id_and_the_records_folder: A command reads or writes a unit with its links",
+      "name": "A command reads or writes a unit with its links",
       "fingerprint": "87f9-ded22e29f1ee4e2e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
-      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: A command reads or writes a unit with its links",
+      "name": "A command reads or writes a unit with its links",
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 19,
-      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: A command reads or writes a unit with its links",
+      "name": "A command reads or writes a unit with its links",
       "fingerprint": "2616-1030d525c38ec097"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 11,
-      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: A command reads or writes a unit with its links",
+      "name": "A command reads or writes a unit with its links",
       "fingerprint": "9ca7-683ef5745f0d89f6"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
-      "name": "test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing: A command reads or writes a unit with its links",
+      "name": "A command reads or writes a unit with its links",
       "fingerprint": "f3eb-f3faf13ebe50de7e"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 6,
-      "name": "test_show_names_the_units_that_wait_and_no_planned_stale_or_verified_one: A command reports where the units stand",
+      "name": "A command reports where the units stand",
       "fingerprint": "0dc7-02cf9955108abae7"
     }
   ],

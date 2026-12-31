@@ -1,257 +1,288 @@
 {
   "state": "verified",
-  "wording": "4d506fac492a4bc8",
+  "wording": "946e8469d4061636",
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
       "lines": 4,
-      "name": "the launcher: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
+      "name": "A [blueprint] that it cannot read as a pin stops every command",
       "fingerprint": "498c-02b26c24462dd45d"
     },
     {
       "file": "plugin/bin/blueprint",
       "lines": 2,
-      "name": "the launcher: A file it cannot read stops every command",
+      "name": "A file it cannot read stops every command",
       "fingerprint": "577d-4a420e4221db9b09"
     },
     {
       "file": "plugin/bin/blueprint",
+      "lines": 3,
+      "name": "The settings are .workbench.toml at the repository's root",
+      "fingerprint": "6200-fb421641fdd80470"
+    },
+    {
+      "file": "plugin/bin/blueprint",
       "lines": 1,
-      "name": "the pin: version in [blueprint] is the release the repository uses",
+      "name": "version in [blueprint] is the release the repository uses",
       "fingerprint": "af34-af348bb57acccbdd"
     },
     {
       "file": "plugin/bin/blueprint",
       "lines": 5,
-      "name": "the release it runs: version in [blueprint] is the release the repository uses",
+      "name": "version in [blueprint] is the release the repository uses",
       "fingerprint": "a600-02eb411c879ce5bd"
-    },
-    {
-      "file": "plugin/bin/blueprint",
-      "lines": 3,
-      "name": "the root: The settings are .workbench.toml at the repository's root",
-      "fingerprint": "6200-fb421641fdd80470"
-    },
-    {
-      "file": "plugin/cli/blueprint/cli/main.py",
-      "lines": 2,
-      "name": "dispatch, help: help may still answer",
-      "fingerprint": "6c39-959e3d6eaa7443a8"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 4,
-      "name": "dispatch: A file it cannot read stops every command; dispatch: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
+      "name": "A file it cannot read stops every command; A [blueprint] that it cannot read as a pin stops every command",
       "fingerprint": "31f6-1228ca62e61a4526"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 5,
-      "name": "refuse_bad_settings: The settings are .workbench.toml at the repository's root",
+      "name": "The settings are .workbench.toml at the repository's root",
       "fingerprint": "ada5-aa05d2561c014938"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 2,
+      "name": "help may still answer",
+      "fingerprint": "6c39-959e3d6eaa7443a8"
     },
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",
       "lines": 1,
-      "name": "read: [blueprint] also holds the table coverage",
+      "name": "[blueprint] also holds two tables",
       "fingerprint": "3c14-3c14ed9cff58bdf9"
     },
     {
       "file": "plugin/cli/blueprint/repo/commands.py",
       "lines": 1,
-      "name": "setup: The settings are .workbench.toml at the repository's root",
+      "name": "The settings are .workbench.toml at the repository's root",
       "fingerprint": "f644-f644e16fed629e8d"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
-      "lines": 2,
-      "name": "COVERAGE: [blueprint] also holds the table coverage",
-      "fingerprint": "b739-d09fc86c4fa36186"
-    },
-    {
-      "file": "plugin/cli/blueprint/repo/pin.py",
-      "lines": 4,
-      "name": "Release: version in [blueprint] is the release the repository uses",
-      "fingerprint": "ccd3-ba11e8e42ef22274"
-    },
-    {
-      "file": "plugin/cli/blueprint/repo/pin.py",
       "lines": 6,
-      "name": "WRITTEN: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
+      "name": "A [blueprint] that it cannot read as a pin stops every command",
       "fingerprint": "4ab9-69055919ab7abbc0"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
       "lines": 19,
-      "name": "read: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
-      "fingerprint": "b350-45b104792b75914b"
-    },
-    {
-      "file": "plugin/cli/blueprint/repo/pin.py",
-      "lines": 4,
-      "name": "section: The file has a section per workbench tool, and Blueprint ignores the others",
-      "fingerprint": "5668-4cdd050bd919c92d"
+      "name": "A [blueprint] that it cannot read as a pin stops every command",
+      "fingerprint": "b350-397b595291cd4471"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
       "lines": 6,
-      "name": "section: not TOML: A file it cannot read stops every command",
+      "name": "A file it cannot read stops every command",
       "fingerprint": "e307-1c2574089bb6abc7"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
       "lines": 12,
-      "name": "text_of: A file it cannot read stops every command",
+      "name": "A file it cannot read stops every command",
       "fingerprint": "4739-3d99f68c6a776521"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 4,
+      "name": "The file has a section per workbench tool, and Blueprint ignores the others",
+      "fingerprint": "5668-4cdd050bd919c92d"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
       "lines": 2,
-      "name": "the file and its section: The settings are .workbench.toml at the repository's root",
+      "name": "The settings are .workbench.toml at the repository's root",
       "fingerprint": "7765-73d8e65904970fac"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 1,
+      "name": "[blueprint] also holds two tables",
+      "fingerprint": "ddf1-ddf1a1b7221104a5"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 1,
+      "name": "[blueprint] also holds two tables",
+      "fingerprint": "ff26-ff26dd37ed49dd87"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 2,
+      "name": "[blueprint] also holds two tables",
+      "fingerprint": "b739-d09fc86c4fa36186"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 4,
+      "name": "version in [blueprint] is the release the repository uses",
+      "fingerprint": "ccd3-ba11e8e42ef22274"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
       "lines": 11,
-      "name": "with_pin: version in [blueprint] is the release the repository uses",
+      "name": "version in [blueprint] is the release the repository uses",
       "fingerprint": "0b3a-81507717a81a721d"
     },
     {
-      "file": "plugin/lib/pin.sh",
+      "file": "plugin/cli/blueprint/verify/settings.py",
       "lines": 1,
-      "name": "SETTINGS: The settings are .workbench.toml at the repository's root",
-      "fingerprint": "1b78-1b78c6d257bc5d26"
+      "name": "[blueprint] also holds two tables",
+      "fingerprint": "e921-e921ef148ff80d50"
     },
     {
       "file": "plugin/lib/pin.sh",
       "lines": 5,
-      "name": "has_section: The file has a section per workbench tool, and Blueprint ignores the others",
+      "name": "The file has a section per workbench tool, and Blueprint ignores the others",
       "fingerprint": "6e50-f57425eaf13932ef"
     },
     {
       "file": "plugin/lib/pin.sh",
       "lines": 5,
-      "name": "pin_of: The file has a section per workbench tool, and Blueprint ignores the others",
+      "name": "The file has a section per workbench tool, and Blueprint ignores the others",
       "fingerprint": "8c41-bfe242a5eeb46dac"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "lines": 1,
+      "name": "The settings are .workbench.toml at the repository's root",
+      "fingerprint": "1b78-1b78c6d257bc5d26"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 5,
-      "name": "test_a_list_that_names_the_tool_is_not_its_section: The file has a section per workbench tool, and Blueprint ignores the others",
-      "fingerprint": "dfd5-8f7f10bf2c9670e5"
-    },
-    {
-      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 7,
-      "name": "test_a_pin_file_below_the_repository_root_is_not_read: The settings are .workbench.toml at the repository's root",
-      "fingerprint": "01c3-90a66f19fd94b46e"
-    },
-    {
-      "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 13,
-      "name": "test_a_pin_file_that_cannot_be_read_is_named_and_stays_quiet: A file it cannot read stops every command",
-      "fingerprint": "00d4-48bb2fd22d17f268"
-    },
-    {
-      "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 7,
-      "name": "test_a_pin_file_that_names_no_release_is_an_environment_error: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
+      "name": "A [blueprint] that it cannot read as a pin stops every command",
       "fingerprint": "cf58-1882b470b564b63a"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 6,
-      "name": "test_a_pin_in_a_file_with_windows_line_ends_is_read: version in [blueprint] is the release the repository uses",
-      "fingerprint": "cac8-2c65f520f6916893"
-    },
-    {
-      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 20,
-      "name": "test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
+      "name": "A [blueprint] that it cannot read as a pin stops every command",
       "fingerprint": "af34-d7553b14340b35b6"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 7,
-      "name": "test_a_pin_to_another_release_runs_that_release: version in [blueprint] is the release the repository uses",
-      "fingerprint": "abe0-7f8b99e6fe9c97f9"
+      "lines": 13,
+      "name": "A file it cannot read stops every command",
+      "fingerprint": "00d4-48bb2fd22d17f268"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 15,
-      "name": "test_the_bundled_cli_runs_with_no_lookup: The file has a section per workbench tool, and Blueprint ignores the others",
-      "fingerprint": "af34-5d76c06b89fb25b9"
+      "lines": 5,
+      "name": "The file has a section per workbench tool, and Blueprint ignores the others",
+      "fingerprint": "863d-fee53ced486f5124"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 5,
+      "name": "The file has a section per workbench tool, and Blueprint ignores the others",
+      "fingerprint": "dfd5-8f7f10bf2c9670e5"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 11,
-      "name": "test_the_pin_is_blueprints_own_among_the_other_tools_sections: The file has a section per workbench tool, and Blueprint ignores the others",
+      "name": "The file has a section per workbench tool, and Blueprint ignores the others",
       "fingerprint": "af34-3cdd7fdae1387ade"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 5,
-      "name": "test_the_version_of_the_next_tool_is_not_taken_for_a_missing_pin: The file has a section per workbench tool, and Blueprint ignores the others",
-      "fingerprint": "863d-fee53ced486f5124"
+      "lines": 15,
+      "name": "The file has a section per workbench tool, and Blueprint ignores the others",
+      "fingerprint": "af34-5d76c06b89fb25b9"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "The settings are .workbench.toml at the repository's root",
+      "fingerprint": "01c3-90a66f19fd94b46e"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 6,
+      "name": "version in [blueprint] is the release the repository uses",
+      "fingerprint": "cac8-2c65f520f6916893"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "version in [blueprint] is the release the repository uses",
+      "fingerprint": "abe0-7f8b99e6fe9c97f9"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
-      "lines": 8,
-      "name": "test_a_bad_pin_at_the_root_stops_a_command_run_in_a_folder_below_it: The settings are .workbench.toml at the repository's root",
-      "fingerprint": "193a-280620179ab228a8"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 5,
-      "name": "test_a_command_stopped_by_the_settings_file_has_written_nothing: A file it cannot read stops every command",
+      "name": "A file it cannot read stops every command",
       "fingerprint": "b1a8-7692de4d46560378"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 8,
+      "name": "A file it cannot read stops every command",
+      "fingerprint": "61c1-54ebfad050b2cd65"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 8,
+      "name": "The settings are .workbench.toml at the repository's root",
+      "fingerprint": "193a-280620179ab228a8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 6,
-      "name": "test_help_is_given_where_the_settings_file_stops_every_command: help may still answer",
+      "name": "help may still answer",
       "fingerprint": "fccb-60dee2bc2b294bfd"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 8,
-      "name": "test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out: [blueprint] also holds the table coverage",
+      "name": "[blueprint] also holds two tables",
       "fingerprint": "b359-14654df75b6f54c7"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 27,
-      "name": "test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named: A file it cannot read stops every command; test_a_settings_file_that_cannot_be_read_stops_every_command_and_is_named: A [blueprint], even a quoted one, that it cannot read as a pin stops every command",
+      "name": "A file it cannot read stops every command; A [blueprint] that it cannot read as a pin stops every command",
       "fingerprint": "af34-88d8037acdb4a2b6"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 21,
-      "name": "test_setup_adds_its_section_to_a_file_other_tools_share_and_changes_nothing_else: The file has a section per workbench tool, and Blueprint ignores the others",
+      "name": "The file has a section per workbench tool, and Blueprint ignores the others",
       "fingerprint": "121c-e09597b6d47ecafe"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 8,
-      "name": "test_setup_from_a_folder_inside_the_repository_pins_its_root: The settings are .workbench.toml at the repository's root",
+      "name": "The settings are .workbench.toml at the repository's root",
       "fingerprint": "8226-ac1c20288f4980db"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 9,
-      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it: version in [blueprint] is the release the repository uses",
-      "fingerprint": "7b96-33df907613de5e85"
+      "name": "[blueprint] also holds two tables",
+      "fingerprint": "a2df-c2283c20d2140fc1"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
-      "lines": 8,
-      "name": "test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command: [blueprint] also holds the table coverage",
-      "fingerprint": "d207-f0334bfd354fd6a6"
+      "lines": 9,
+      "name": "version in [blueprint] is the release the repository uses",
+      "fingerprint": "7b96-33df907613de5e85"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 6,
+      "name": "[blueprint] also holds two tables",
+      "fingerprint": "7eed-0d85af70b2a2aa1c"
     }
   ],
   "references": {
-    "coverage-show:D002": "cc4de20d1c483ddc"
+    "coverage-show:D002": "cc4de20d1c483ddc",
+    "verify-try:D002": "d1c816e341105aaf"
   }
 }

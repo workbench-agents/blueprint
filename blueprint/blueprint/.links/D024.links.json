@@ -5,49 +5,49 @@
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "the skill sync: every decision and constraint needs a proof; the skill sync: a proof tests the record: it fails when a claim of the unit stops being true",
+      "name": "every decision and constraint needs a proof; a proof tests the record: it fails when a claim of the unit stops being true",
       "fingerprint": "4721-47216db962e77b1c"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "the skill verify: a proof tests the record: it fails when a claim of the unit stops being true",
-      "fingerprint": "b573-b573e83b452e284a"
+      "name": "a proof tests the record: it fails when a claim of the unit stops being true",
+      "fingerprint": "c78e-c78e9f86c3513a39"
     },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 7,
-      "name": "linkable: a rejected approach is not linked, so it needs none",
+      "name": "a rejected approach is not linked, so it needs none",
       "fingerprint": "a980-d2e8a32d7e47c501"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 1,
-      "name": "LINKED_KINDS: a rejected approach is not linked, so it needs none",
+      "name": "a rejected approach is not linked, so it needs none",
       "fingerprint": "f6ca-f6ca90894aaa12e7"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 4,
-      "name": "NewLinks: proofs may be left out: one linked without any is reported as a gap",
+      "name": "proofs may be left out: one linked without any is reported as a gap",
       "fingerprint": "91a6-0832d9f6c0b532df"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
-      "name": "sync judge: one linked without any is reported as a gap",
+      "name": "one linked without any is reported as a gap",
       "fingerprint": "8f04-8f04b4601e0e0970"
     },
     {
       "file": "plugin/cli/blueprint/unit/link.py",
       "lines": 1,
-      "name": "unit link: one linked without any is reported as a gap",
+      "name": "one linked without any is reported as a gap",
       "fingerprint": "fa5e-fa5e3683b88358c5"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 1,
-      "name": "verdict_of: a claim with no proof keeps its unit from verified: every decision and constraint needs a proof",
+      "name": "a claim with no proof keeps its unit from verified: every decision and constraint needs a proof",
       "fingerprint": "7705-7705aa6828a12274"
     }
   ],
@@ -55,31 +55,31 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "test_each_claim_with_no_proof_or_no_anchor_is_named: one linked without any is reported as a gap",
+      "name": "one linked without any is reported as a gap",
       "fingerprint": "96d2-bfdb956925ff108e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 4,
-      "name": "test_a_rejected_approach_is_not_linked: a rejected approach is not linked, so it needs none",
+      "name": "a rejected approach is not linked, so it needs none",
       "fingerprint": "a9c7-9ef379ecc9c05872"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 4,
-      "name": "test_a_unit_linked_with_no_proof_is_implemented_and_reported_as_a_gap: one linked without any is reported as a gap",
+      "name": "one linked without any is reported as a gap",
       "fingerprint": "5ab3-ca34c2df3c04f4c7"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 43,
-      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: one linked without any is reported as a gap",
+      "name": "one linked without any is reported as a gap",
       "fingerprint": "3e3f-521dd846e82690fd"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 8,
-      "name": "test_a_unit_with_a_claim_no_test_proves_stays_implemented: every decision and constraint needs a proof",
+      "name": "every decision and constraint needs a proof",
       "fingerprint": "79a7-424c29a027167975"
     }
   ],

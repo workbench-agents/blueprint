@@ -1,0 +1,8 @@
+{
+  "id": "D002",
+  "title": "The repository says how its tests run",
+  "statement": "The table [blueprint.verify] of .workbench.toml holds `test`, a shell command that takes the tests' names after it, and when wanted `setup`, one that installs what the tests use. Setup runs once a call, in the copy. No other command reads what the table holds.",
+  "why": "Blueprint works in any language and cannot tell. A copy holds nothing git ignores, so no installed package. Copying those would not do: one can point back to the repository, and its tests would then run the unbroken code. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}

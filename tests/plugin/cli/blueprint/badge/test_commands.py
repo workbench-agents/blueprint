@@ -251,6 +251,12 @@ def test_the_spec_line_is_given_once_the_repository_names_its_code(hosted, cli):
     assert setup(cli)["readme"] == [UNITS_LINE, SPEC_LINE]
 
 
+def test_setup_does_not_read_what_the_coverage_table_holds(hosted, cli):
+    with (hosted / ".workbench.toml").open("a") as settings:
+        settings.write("\n[blueprint.coverage]\ncode = []\n")
+    assert setup(cli)["readme"] == [UNITS_LINE, SPEC_LINE]
+
+
 def test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back(hosted, cli):
     setup(cli)
     path = hosted / WORKFLOW

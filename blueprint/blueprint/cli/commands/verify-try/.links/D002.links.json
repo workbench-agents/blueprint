@@ -1,0 +1,63 @@
+{
+  "state": "implemented",
+  "wording": "d1c816e341105aaf",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/repo/pin.py",
+      "lines": 1,
+      "name": "no other command reads what the table holds",
+      "fingerprint": "ff26-ff26dd37ed49dd87"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/settings.py",
+      "lines": 6,
+      "name": "test is a shell command that takes the names after it",
+      "fingerprint": "07c8-99eb2a50bb42f0a1"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 11,
+      "name": "setup, when wanted, runs once a call, in the copy",
+      "fingerprint": "b140-ae240a3952777859"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 1,
+      "name": "test is a shell command that takes the names after it",
+      "fingerprint": "f47c-f47cb305f4181545"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "lines": 9,
+      "name": "no other command reads what the table holds",
+      "fingerprint": "a2df-c2283c20d2140fc1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 7,
+      "name": "setup, when wanted, runs once a call, in the copy",
+      "fingerprint": "9b08-58bd8d07ceae0c9c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 4,
+      "name": "test is a shell command that takes the names after it",
+      "fingerprint": "6f01-f155df6afc20ba2f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 6,
+      "name": "test is a shell command that takes the names after it",
+      "fingerprint": "7eed-0d85af70b2a2aa1c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 10,
+      "name": "test is a shell command that takes the names after it",
+      "fingerprint": "4459-1a2f9b4b86d5b72d"
+    }
+  ],
+  "references": {}
+}

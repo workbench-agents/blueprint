@@ -1,0 +1,69 @@
+{
+  "state": "implemented",
+  "wording": "808e4cf059bb25a7",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 7,
+      "name": "a changed file is newer than all that the setup built",
+      "fingerprint": "1d6c-cab84a6d8ffaafd1"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 2,
+      "name": "each run starts from the copy as it was after the setup, home and temporary folder included",
+      "fingerprint": "f8eb-0ced1a45c46d6202"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 5,
+      "name": "each run starts from the copy as it was after the setup, home and temporary folder included",
+      "fingerprint": "0555-71120ad3d24f944f"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 5,
+      "name": "what a run left running is stopped",
+      "fingerprint": "f89a-e3743c02cdc9dc39"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 6,
+      "name": "each run starts from the copy as it was after the setup, home and temporary folder included",
+      "fingerprint": "192d-82b26167ee436527"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 6,
+      "name": "a changed file is newer than all that the setup built",
+      "fingerprint": "a5ab-ec0324ea515f48fc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 7,
+      "name": "each run starts from the copy as it was after the setup, home and temporary folder included",
+      "fingerprint": "9b08-58bd8d07ceae0c9c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 10,
+      "name": "each run starts from the copy as it was after the setup, home and temporary folder included",
+      "fingerprint": "4459-1a2f9b4b86d5b72d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 18,
+      "name": "each run starts from the copy as it was after the setup, home and temporary folder included",
+      "fingerprint": "0121-1b487cb392180466"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 10,
+      "name": "what a run left running is stopped",
+      "fingerprint": "a056-0ee70db0ec9426aa"
+    }
+  ],
+  "references": {}
+}

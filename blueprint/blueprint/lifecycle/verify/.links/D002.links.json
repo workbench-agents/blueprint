@@ -12,7 +12,7 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "edits no code, no link and no wording",
-      "fingerprint": "3f1b-3f1b364b25012ae3"
+      "fingerprint": "b158-b1587536889ab799"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -54,14 +54,20 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
+      "name": "names a unit whose link or code is wrong to the session that asked",
+      "fingerprint": "79a7-424c29a027167975"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 13,
-      "name": "test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: names a unit whose link or code is wrong to the session that asked",
+      "name": "names a unit whose link or code is wrong to the session that asked",
       "fingerprint": "4b92-5635ea59173dbd8d"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 14,
-      "name": "test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: names a unit whose link or code is wrong to the session that asked",
+      "name": "names a unit whose link or code is wrong to the session that asked",
       "fingerprint": "af34-62d153db2bdc756d"
     }
   ],

@@ -1,0 +1,8 @@
+{
+  "id": "D011",
+  "title": "verify schema returns the form of the breaks too",
+  "statement": "`verify schema` returns in `try` the schema of what `verify try` takes, and each result with what it means.",
+  "why": "Each list has one home, as in [[verify-judge:D004]]. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}

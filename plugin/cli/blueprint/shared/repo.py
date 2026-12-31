@@ -4,7 +4,7 @@ import os
 import shlex
 import shutil
 import subprocess
-from collections.abc import Collection, Generator
+from collections.abc import Collection, Generator, Mapping
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -78,11 +78,11 @@ def write_text(path: Path, text: str, *, keep_mode: bool = False) -> None:
         temporary.unlink(missing_ok=True)
 
 
-def git(root: Path, *args: str, failed: str = "", allowed: Collection[int] = (0,)) -> bytes:
+def git(
+    root: Path, *args: str, failed: str = "", allowed: Collection[int] = (0,), env: Mapping[str, str] = os.environ
+) -> bytes:
     # What git answers, or a refusal that opens with failed: what git could not do, when its command's name says little.
-    result = subprocess.run(
-        ["git", *args], cwd=root, capture_output=True, env=os.environ | {"LC_ALL": "C"}, check=False
-    )
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True, env={**env, "LC_ALL": "C"}, check=False)
     if result.returncode not in allowed:
         raise RefusalError(
             ErrorCode.ENVIRONMENT,

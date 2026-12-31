@@ -5,6 +5,7 @@ from blueprint.links import batch
 from blueprint.links.model import LinksFile, UnitState, Unproven
 from blueprint.links.report import Report, report
 from blueprint.record import store as records
+from blueprint.repo import pin
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
 from blueprint.shared.command import Command
@@ -13,6 +14,8 @@ from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.stdin import read_model
 from blueprint.tree import store as tree
 from blueprint.unit import store
+from blueprint.verify import settings, trial
+from blueprint.verify.breaks import Breaks, Result
 from blueprint.verify.model import Claim, Mark, Verdict, Verification, Verifications, verdict_of
 from blueprint.verify.seen import Linked, shown
 
@@ -27,12 +30,21 @@ JUDGE = Usage(
     "blueprint verify judge [--from <file>], with the judgement of each unit as JSON in the file, or on standard input",
     singles=frozenset({"from"}),
 )
+TRY = Usage(
+    "blueprint verify try [--from <file>], with the breaks as JSON in the file, or on standard input",
+    singles=frozenset({"from"}),
+)
 COLUMNS = ("Unit", "Verdict", "What is missing or wrong")
 
 
 def schema(args: list[str]) -> dict[str, object]:
     parse(args, SCHEMA)
-    return {"schema": Verifications.model_json_schema(), "marks": Mark.table(), "verdicts": Verdict.table()}
+    return {
+        "schema": Verifications.model_json_schema(),
+        "marks": Mark.table(),
+        "verdicts": Verdict.table(),
+        "try": {"schema": Breaks.model_json_schema(), "results": Result.table()},
+    }
 
 
 def waiting(found: Report) -> dict[str, list[str]]:
@@ -149,6 +161,13 @@ def judge(args: list[str]) -> dict[str, object]:
     return {"units": units, "to_fix": to_fix(verdicts), "table": table(COLUMNS, rows)}
 
 
+def try_(args: list[str]) -> dict[str, object]:
+    file = parse(args, TRY).singles.get("from")
+    breaks = read_model(Breaks, SCHEMA.text, trial.REFUSED, "'s `try`", file=file).breaks
+    root = repo.repo_root()
+    return {"breaks": trial.tried(root, settings.read(root / pin.PIN_FILE), breaks)}
+
+
 def idle_of(judged: Verification, found: Report) -> list[str]:
     # The places no claim uses: each was linked for something it does not carry or prove.
     return [id_ for id_ in Linked(found.intact[judged.unit]).places if id_ not in judged.used]
@@ -197,7 +216,8 @@ COMMANDS = [
     Command(
         "verify",
         "schema",
-        "Return the schema of the JSON that `verify judge` takes, and what each mark and verdict means.",
+        "Return the schema of the JSON that `verify judge` takes, what each mark and verdict means, and in `try` the "
+        "same for `verify try`.",
         schema,
     ),
     Command(
@@ -206,6 +226,12 @@ COMMANDS = [
         "Return the units that wait for a verifier and those with an unproven claim, or for one record each unit that "
         "waits, with the text of its linked code and tests.",
         show,
+    ),
+    Command(
+        "verify",
+        "try",
+        "Make each break in a throwaway copy of the repository, run the tests named, and return whether they fail.",
+        try_,
     ),
     Command(
         "verify",

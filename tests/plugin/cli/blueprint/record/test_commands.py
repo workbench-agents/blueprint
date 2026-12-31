@@ -758,6 +758,17 @@ def test_a_file_whose_deletion_is_staged_does_not_stop_the_removal(two_records, 
     assert code == 0, reply
 
 
+@pytest.mark.parametrize("file", ["notes.md", "D001.json"])
+def test_remove_refuses_a_file_that_is_staged_and_then_deleted(two_records, cli, file):
+    # Only the index has what was staged.
+    (two_records / "auth" / file).write_text("mine")
+    subprocess.run(["git", "add", file], cwd=two_records / "auth", check=True)
+    (two_records / "auth" / file).unlink()
+    code, reply = cli("record", "remove", "auth")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert f"auth/{file}" in reply["message"]
+
+
 def test_remove_refuses_a_record_with_a_new_file_that_is_staged_or_a_ds_store_git_does_not_ignore(two_records, cli):
     folder = two_records / "auth"
     (folder / "notes.md").write_text("mine")

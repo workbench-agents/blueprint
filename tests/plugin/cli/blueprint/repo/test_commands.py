@@ -159,13 +159,18 @@ def test_the_hint_gives_the_whole_form_of_a_pin(repo, cli):
     (repo / ".workbench.toml").write_text("[blueprint]\n")
     hint = cli("repo", "setup")[1]["hint"]
     form = ("the header [blueprint] must be on a line of its own", "one key below it", 'version = "x.y.z"')
-    assert [part for part in (*form, "nothing else but the table [blueprint.coverage]") if part not in hint] == []
+    assert [
+        part
+        for part in (*form, "nothing else but the tables [blueprint.coverage] and [blueprint.verify]")
+        if part not in hint
+    ] == []
 
 
-def test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command(repo, cli):
-    # What it holds is for `coverage show` alone to refuse.
+@pytest.mark.parametrize("table", ["coverage", "verify"])
+def test_the_table_of_another_command_stands_beside_the_pin_and_stops_none(repo, cli, table):
+    # What it holds is for the command that reads it alone to refuse.
     path = repo / ".workbench.toml"
-    path.write_text(f'[blueprint]\nversion = "{OWN}"\n\n[blueprint.coverage]\nwrong = 1\n')
+    path.write_text(f'[blueprint]\nversion = "{OWN}"\n\n[blueprint.{table}]\nwrong = 1\n')
 
     code, reply = cli("repo", "setup")
 

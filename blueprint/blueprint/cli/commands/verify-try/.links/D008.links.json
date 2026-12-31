@@ -1,0 +1,57 @@
+{
+  "state": "implemented",
+  "wording": "42117b0ee7e5e99f",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 1,
+      "name": "deleted when it is stopped by a signal a program can answer",
+      "fingerprint": "0445-0445dc2cb0f89695"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 1,
+      "name": "deleted when it is stopped by a signal a program can answer",
+      "fingerprint": "0f6b-0f6be4db0f5b27a5"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 6,
+      "name": "deleted when the call ends or is refused",
+      "fingerprint": "0a83-90b2976dfe37cbe6"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 17,
+      "name": "deleted when the call ends or is refused",
+      "fingerprint": "561f-6a41049ff7b2c60e"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 19,
+      "name": "deleted when it is stopped by a signal a program can answer",
+      "fingerprint": "87ed-2a4b4dc38abfede4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 3,
+      "name": "deleted when the call ends or is refused",
+      "fingerprint": "088f-e03f084c9d0bdd8b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 5,
+      "name": "deleted when the call ends or is refused",
+      "fingerprint": "f3de-d4e2f7b33c0a68ad"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 6,
+      "name": "deleted when the call ends or is refused",
+      "fingerprint": "7eed-0d85af70b2a2aa1c"
+    }
+  ],
+  "references": {}
+}

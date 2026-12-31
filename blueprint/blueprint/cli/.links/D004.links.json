@@ -5,81 +5,81 @@
     {
       "file": "plugin/bin/blueprint",
       "lines": 1,
-      "name": "the bundled CLI is run: the CLI is a program bundled with the plugin",
+      "name": "the CLI is a program bundled with the plugin",
       "fingerprint": "4b6e-4b6e92dea7225740"
     },
     {
       "file": "plugin/cli/blueprint/guide/records.md",
       "lines": 1,
-      "name": "records change only through the command: it owns the bookkeeping of records",
+      "name": "it owns the bookkeeping of records",
       "fingerprint": "be11-be11a5b1eecc5b9f"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "sync: you judge, the command does the rest: the skills that call it do the judgement work",
+      "name": "you judge, the command does the rest: the skills that call it do the judgement work",
       "fingerprint": "3a0d-3a0ddb4dcc2fa391"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "verify: you judge, the command does the rest: the skills that call it do the judgement work",
-      "fingerprint": "3f1b-3f1b364b25012ae3"
+      "name": "you judge, the command does the rest: the skills that call it do the judgement work",
+      "fingerprint": "b158-b1587536889ab799"
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 12,
-      "name": "links check: it owns their anchors",
+      "name": "it owns their anchors",
       "fingerprint": "df89-7570a22337626756"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 7,
-      "name": "validate, the issues: it owns their checks",
+      "name": "it owns their checks",
       "fingerprint": "6fc4-689a9a20ec9b5471"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 2,
-      "name": "write_counter: it owns the bookkeeping of records",
+      "name": "it owns the bookkeeping of records",
       "fingerprint": "9b0a-31d7cc34a2123def"
     },
     {
       "file": "plugin/cli/run.py",
       "lines": 3,
-      "name": "run.py: the CLI is a program bundled with the plugin",
+      "name": "the CLI is a program bundled with the plugin",
       "fingerprint": "c0fe-e9a1e967332d4fd5"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 15,
-      "name": "test_the_bundled_cli_runs_with_no_lookup: the CLI is a program bundled with the plugin",
-      "fingerprint": "af34-5d76c06b89fb25b9"
+      "lines": 4,
+      "name": "the CLI is a program bundled with the plugin",
+      "fingerprint": "cbeb-87c51f46ada54e3b"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
-      "lines": 4,
-      "name": "test_the_command_runs_by_name_from_any_folder: the CLI is a program bundled with the plugin",
-      "fingerprint": "cbeb-87c51f46ada54e3b"
+      "lines": 15,
+      "name": "the CLI is a program bundled with the plugin",
+      "fingerprint": "af34-5d76c06b89fb25b9"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 16,
-      "name": "test_an_edited_anchor_makes_its_unit_stale: it owns their anchors",
+      "name": "it owns their anchors",
       "fingerprint": "334c-47a606dd2b494177"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 15,
-      "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order: it owns their checks",
+      "name": "it owns their checks",
       "fingerprint": "7fd6-2f3673331ea2df7b"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 5,
-      "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: it owns the bookkeeping of records",
+      "name": "it owns the bookkeeping of records",
       "fingerprint": "d1c8-f1c81eb88a6d2f34"
     }
   ],

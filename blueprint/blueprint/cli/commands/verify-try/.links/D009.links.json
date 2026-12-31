@@ -1,0 +1,45 @@
+{
+  "state": "implemented",
+  "wording": "6e715b678d3159d1",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/settings.py",
+      "lines": 6,
+      "name": "a table of another form is refused as environment",
+      "fingerprint": "987d-3c50fd8da9ea0291"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/settings.py",
+      "lines": 19,
+      "name": "with no table it is refused as not_allowed_now, and the hint says to judge by reading and what to tell the user",
+      "fingerprint": "3207-8ac61fee177ca043"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 11,
+      "name": "a setup that fails is refused as environment with what it printed",
+      "fingerprint": "b140-ae240a3952777859"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 5,
+      "name": "a setup that fails is refused as environment with what it printed",
+      "fingerprint": "f3de-d4e2f7b33c0a68ad"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 4,
+      "name": "a table of another form is refused as environment",
+      "fingerprint": "6f01-f155df6afc20ba2f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 5,
+      "name": "with no table it is refused as not_allowed_now, and the hint says to judge by reading and what to tell the user",
+      "fingerprint": "7471-56e0a169dc37f299"
+    }
+  ],
+  "references": {}
+}

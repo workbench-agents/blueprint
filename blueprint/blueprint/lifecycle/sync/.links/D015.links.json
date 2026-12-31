@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "a claim, or a case of one, with no proof is reported",
-      "fingerprint": "474a-474ae5addeb820d3"
+      "fingerprint": "5554-5554d3f2c65131cc"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
@@ -23,19 +23,19 @@
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 10,
-      "name": "action_of: a claim with no proof does not hold back the link",
+      "name": "a claim with no proof does not hold back the link",
       "fingerprint": "abfd-ac9309e9aa10505c"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
-      "name": "shown: not_proven: a claim, or a case of one, with no proof is reported",
+      "name": "not_proven: a claim, or a case of one, with no proof is reported",
       "fingerprint": "8f04-8f04b4601e0e0970"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 3,
-      "name": "Judgement: an anchor is all a unit in step needs: a claim with no proof does not hold back the link",
+      "name": "an anchor is all a unit in step needs: a claim with no proof does not hold back the link",
       "fingerprint": "77f4-533e16296f0d572b"
     }
   ],
@@ -43,13 +43,13 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 15,
-      "name": "test_a_unit_that_is_not_stale_is_linked_whatever_depends_on_it_and_what_its_link_gains_and_loses_is_told: a claim with no proof does not hold back the link",
+      "name": "a claim with no proof does not hold back the link",
       "fingerprint": "af34-35e7402781a746e7"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "test_each_claim_with_no_proof_or_no_anchor_is_named: a claim, or a case of one, with no proof is reported; test_each_claim_with_no_proof_or_no_anchor_is_named: a claim with no proof does not hold back the link",
+      "name": "a claim, or a case of one, with no proof is reported; a claim with no proof does not hold back the link",
       "fingerprint": "96d2-bfdb956925ff108e"
     }
   ],

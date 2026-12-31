@@ -1,0 +1,29 @@
+{
+  "state": "implemented",
+  "wording": "f03c5a7c23c5f4d8",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/breaks.py",
+      "lines": 5,
+      "name": "verify schema returns in try the schema of what verify try takes, and each result with what it means",
+      "fingerprint": "f069-899e7e230728ea28"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 1,
+      "name": "verify schema returns in try the schema of what verify try takes, and each result with what it means",
+      "fingerprint": "b2c5-b2c54711111c845d"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 4,
+      "name": "verify schema returns in try the schema of what verify try takes, and each result with what it means",
+      "fingerprint": "ed85-becf1233376e0cb2"
+    }
+  ],
+  "references": {
+    "verify-judge:D004": "c1df5b50d020f7a9"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "state": "implemented",
+  "wording": "c3b8d5029ad1e88b",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 7,
+      "name": "each comes with the end of what the run printed",
+      "fingerprint": "2afb-e0cb8785e33bd1af"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 2,
+      "name": "caught when they fail or are stopped and pass without it",
+      "fingerprint": "cfcd-59583deca7b370de"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 1,
+      "name": "fails_anyway when they fail without it too, with the output of both runs",
+      "fingerprint": "57e4-57e43a2e350348ca"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 2,
+      "name": "missed when its tests pass",
+      "fingerprint": "73d1-a0bddbbedf3f2139"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 4,
+      "name": "caught when they fail or are stopped and pass without it",
+      "fingerprint": "f563-7b050b439b2c7ee5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 6,
+      "name": "caught when they fail or are stopped and pass without it",
+      "fingerprint": "0ebe-25ad40f336aa1fcd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 4,
+      "name": "each comes with the end of what the run printed",
+      "fingerprint": "e4bd-3c060e9aeeb78703"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 5,
+      "name": "fails_anyway when they fail without it too, with the output of both runs",
+      "fingerprint": "c3c7-4fb5c93013a2d3e7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 6,
+      "name": "missed when its tests pass; caught when they fail or are stopped and pass without it; each comes with the end of what the run printed",
+      "fingerprint": "7eed-0d85af70b2a2aa1c"
+    }
+  ],
+  "references": {}
+}

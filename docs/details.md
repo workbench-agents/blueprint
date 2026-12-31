@@ -16,6 +16,7 @@ Paste these into Claude Code:
 - A repository pins the Blueprint release it uses in the section `[blueprint]` of `.workbench.toml`, the file the workbench's tools share, which `blueprint repo setup` (or the skill `/blueprint:init`) writes. The `blueprint` command runs that release there, whatever release of the plugin is installed; what the skills say to do comes from that release too, while the hooks, the skill `/blueprint:init` and the line that tells Claude when to use a skill are the installed plugin's. When a newer release is out, the session start says so, and Claude knows how to move the repository to it in a PR of its own.
 - Before Claude reads or edits a file, the plugin shows it the units linked to that file's code, each once in a session. It blocks nothing.
 - `blueprint coverage show` counts the files a repository names in the table `[blueprint.coverage]` of `.workbench.toml`: `code`, and when wanted `tests` and `leave_out`, each a list of files, folders or git patterns such as `*_test.go`. Every line that is not blank counts. The repository has to pin a release that has the command: an older one refuses the table.
+- `blueprint verify try` breaks the code on purpose and runs the tests, in a throwaway copy of the repository with an empty home folder. A repository says how its tests run in the table `[blueprint.verify]` of `.workbench.toml`: `test`, the command that runs the tests named after it, such as `uv run pytest -q`, and, when a fresh clone needs it, `setup`, the command that installs what they use, such as `uv sync`. Broken code finds nothing of yours through the copy, the home folder or the environment. It is no sandbox: code that names one of your folders in full still reaches it. Without the table, the skill verify judges by reading alone.
 - The plugin installs from the `release` branch, which holds the latest release; what each release changed is in its [notes](https://github.com/workbench-agents/blueprint/releases).
 
 ## The commands
@@ -31,6 +32,7 @@ A record is made of units: each decision, constraint or rejected approach is one
 | `blueprint unit link` | A unit tied to the lines of code and tests that carry it out, checked and fingerprinted. |
 | `blueprint sync judge` | Each judged unit with its verdict, linked when it is in step, and the table for the pull request. `blueprint sync schema` returns the form. |
 | `blueprint verify show` | The linked units that wait for a verifier and those with a claim no test proves, or each waiting unit of a record with the text of its code and tests. |
+| `blueprint verify try` | For each break you name, whether the tests fail because of it. |
 | `blueprint verify judge` | Each judged link with its verdict, the proven units recorded as verified and the claims no test proves kept. `blueprint verify schema` returns the form. |
 | `blueprint links check` | Every unit whose code, tests or cited units changed since it was linked, why, and the commit to look from; and the units never linked, those of a system apart. |
 | `blueprint links show` | The units linked to the code in one file, each with its title and statement. |

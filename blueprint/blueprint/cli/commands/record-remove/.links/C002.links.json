@@ -5,100 +5,106 @@
     {
       "file": "plugin/cli/blueprint/record/removal.py",
       "lines": 7,
-      "name": "remove: record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
+      "name": "record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
       "fingerprint": "6d08-9b5dc826c1b268fb"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "lines": 12,
-      "name": "changed: record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
-      "fingerprint": "d3b5-15483b9af1decb95"
-    },
-    {
-      "file": "plugin/cli/blueprint/shared/repo.py",
-      "lines": 12,
-      "name": "git: Outside a working git repository it is environment",
-      "fingerprint": "a6a4-68542cb9ac789b3a"
-    },
-    {
-      "file": "plugin/cli/blueprint/shared/repo.py",
-      "lines": 8,
-      "name": "repo_root: Outside a working git repository it is environment",
-      "fingerprint": "b2e2-dc349d734574170f"
-    },
-    {
-      "file": "plugin/cli/blueprint/shared/repo.py",
       "lines": 1,
-      "name": "uncommitted: A file only deleted does not count, nor an ignored .DS_Store",
+      "name": "A file only deleted does not count, nor an ignored .DS_Store",
       "fingerprint": "762f-762fe0c2543f9b51"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 8,
+      "name": "Outside a working git repository it is environment",
+      "fingerprint": "b2e2-dc349d734574170f"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 12,
+      "name": "Outside a working git repository it is environment",
+      "fingerprint": "93ff-f23a877ba5436e55"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
       "lines": 11,
-      "name": "uncommitted: record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
+      "name": "record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
       "fingerprint": "9e2e-14ffa6df8cc4a029"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 12,
+      "name": "record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
+      "fingerprint": "d3b5-15483b9af1decb95"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 5,
-      "name": "test_a_file_git_does_not_hold_in_another_record_does_not_stop_the_removal: record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
-      "fingerprint": "5de9-348c857e52b08978"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 4,
-      "name": "test_a_file_whose_deletion_is_staged_does_not_stop_the_removal: A file only deleted does not count, nor an ignored .DS_Store",
+      "name": "A file only deleted does not count, nor an ignored .DS_Store",
       "fingerprint": "5ad0-3455d107ac254afd"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 7,
-      "name": "test_remove_outside_a_working_git_repository_is_refused: Outside a working git repository it is environment",
-      "fingerprint": "f8c2-88c1f680c7c5189f"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 20,
-      "name": "test_remove_refuses_a_record_that_holds_a_file_git_ignores: record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them; test_remove_refuses_a_record_that_holds_a_file_git_ignores: A file only deleted does not count, nor an ignored .DS_Store",
-      "fingerprint": "07d0-52e1dddc110f15c0"
+      "lines": 9,
+      "name": "A file only deleted does not count, nor an ignored .DS_Store",
+      "fingerprint": "70af-772202eeef4df4b8"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 13,
-      "name": "test_remove_refuses_a_record_that_holds_another: A file only deleted does not count, nor an ignored .DS_Store",
+      "name": "A file only deleted does not count, nor an ignored .DS_Store",
       "fingerprint": "0824-faa87f67809fb309"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 9,
-      "name": "test_remove_refuses_a_record_with_a_new_file_that_is_staged_or_a_ds_store_git_does_not_ignore: record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them; test_remove_refuses_a_record_with_a_new_file_that_is_staged_or_a_ds_store_git_does_not_ignore: A file only deleted does not count, nor an ignored .DS_Store",
-      "fingerprint": "98ba-486a924204f652a8"
+      "lines": 7,
+      "name": "Outside a working git repository it is environment",
+      "fingerprint": "f8c2-88c1f680c7c5189f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 5,
+      "name": "record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
+      "fingerprint": "5de9-348c857e52b08978"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 12,
-      "name": "test_remove_refuses_a_record_with_files_git_does_not_hold: record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
+      "name": "record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
       "fingerprint": "ecc5-b9e31342fb367f97"
     },
     {
-      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
-      "lines": 11,
-      "name": "test_a_rename_that_is_not_staged_counts_once_by_its_new_path: record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
-      "fingerprint": "aa7c-4e06d37231dad65d"
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
+      "name": "record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them; A file only deleted does not count, nor an ignored .DS_Store",
+      "fingerprint": "98ba-486a924204f652a8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 20,
+      "name": "record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them; A file only deleted does not count, nor an ignored .DS_Store",
+      "fingerprint": "07d0-52e1dddc110f15c0"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
       "lines": 7,
-      "name": "test_a_staged_rename_counts_once_by_its_new_path: record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
+      "name": "Outside a working git repository it is environment",
+      "fingerprint": "3618-99ae28250f086614"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 7,
+      "name": "record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
       "fingerprint": "1d06-e64d317fd4de8663"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
-      "lines": 7,
-      "name": "test_outside_a_git_repository_is_an_environment_error: Outside a working git repository it is environment",
-      "fingerprint": "3618-99ae28250f086614"
+      "lines": 11,
+      "name": "record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
+      "fingerprint": "aa7c-4e06d37231dad65d"
     }
   ],
   "references": {

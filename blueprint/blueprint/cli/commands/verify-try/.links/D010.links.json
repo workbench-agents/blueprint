@@ -1,0 +1,51 @@
+{
+  "state": "implemented",
+  "wording": "5a45b9dfbe17ce8d",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 19,
+      "name": "each edit names a file by its path from the root and text that stands there once",
+      "fingerprint": "830e-4b5403865e4bd9c6"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 1,
+      "name": "the edits of a break are made one after the other",
+      "fingerprint": "8e55-8e5596272f2648ec"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 2,
+      "name": "when one does not, or the file is a link or ignored, no break is tried, and each fault is named",
+      "fingerprint": "7881-e5eb7c6b5a2861fb"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 16,
+      "name": "when one does not, or the file is a link or ignored, no break is tried, and each fault is named",
+      "fingerprint": "beb1-c924d8f928759c3e"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 20,
+      "name": "each edit names a file by its path from the root and text that stands there once; when one does not, or the file is a link or ignored, no break is tried, and each fault is named",
+      "fingerprint": "1a61-ff3417c3967d83ca"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 3,
+      "name": "the edits of a break are made one after the other",
+      "fingerprint": "ba92-4c5bfd53c7dd20d0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 16,
+      "name": "the edits of a break are made one after the other",
+      "fingerprint": "f476-c14af41f37d5c9fb"
+    }
+  ],
+  "references": {}
+}

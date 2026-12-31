@@ -1,0 +1,8 @@
+{
+  "id": "D006",
+  "title": "A result says what the tests did with the break and without it",
+  "statement": "A break is `missed` when its tests pass, `caught` when they fail or are stopped and pass without it, and `fails_anyway` when they fail without it too. Each comes with the end of what the run printed, the last with that of both runs.",
+  "why": "Blueprint cannot tell in every language a failed assertion from code that no longer loads, so the agent reads it. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

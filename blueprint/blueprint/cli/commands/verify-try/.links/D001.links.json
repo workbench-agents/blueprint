@@ -1,0 +1,53 @@
+{
+  "state": "implemented",
+  "wording": "d724646ad00403ab",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/breaks.py",
+      "lines": 10,
+      "name": "takes breaks, each some edits and the tests that should catch it",
+      "fingerprint": "e35e-1cff42d7cd8a00c5"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 5,
+      "name": "returns what came of each, and no verdict on a unit",
+      "fingerprint": "72a5-b3cd4899f7bb4b72"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 6,
+      "name": "makes each in a throwaway copy and runs those tests there",
+      "fingerprint": "192d-82b26167ee436527"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 10,
+      "name": "makes each in a throwaway copy and runs those tests there",
+      "fingerprint": "4459-1a2f9b4b86d5b72d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 14,
+      "name": "makes each in a throwaway copy and runs those tests there",
+      "fingerprint": "3add-268dbbb95657e868"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 15,
+      "name": "takes breaks, each some edits and the tests that should catch it",
+      "fingerprint": "af34-b4bcc5cdab2aa0b5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 6,
+      "name": "takes breaks, each some edits and the tests that should catch it; makes each in a throwaway copy and runs those tests there; returns what came of each, and no verdict on a unit",
+      "fingerprint": "7eed-0d85af70b2a2aa1c"
+    }
+  ],
+  "references": {
+    "verify:D003": "c3a6877d76352219"
+  }
+}

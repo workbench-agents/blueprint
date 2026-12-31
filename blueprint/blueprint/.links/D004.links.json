@@ -5,51 +5,51 @@
     {
       "file": "plugin/.claude-plugin/plugin.json",
       "lines": 1,
-      "name": "the manifest: Blueprint is a plugin for Claude Code",
+      "name": "Blueprint is a plugin for Claude Code",
       "fingerprint": "d79e-d79eb82910b19541"
     },
     {
       "file": "plugin/bin/blueprint",
       "lines": 1,
-      "name": "the launcher runs the CLI beside it: A bundled CLI owns the bookkeeping",
+      "name": "A bundled CLI owns the bookkeeping",
       "fingerprint": "4b6e-4b6e92dea7225740"
     },
     {
       "file": "plugin/cli/blueprint/guide/records.md",
       "lines": 1,
-      "name": "the skill records: A bundled CLI owns the bookkeeping",
+      "name": "A bundled CLI owns the bookkeeping",
       "fingerprint": "be11-be11a5b1eecc5b9f"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "the skill sync: Skills do the judgement work",
+      "name": "Skills do the judgement work",
       "fingerprint": "3a0d-3a0ddb4dcc2fa391"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "the skill verify: Skills do the judgement work",
-      "fingerprint": "3f1b-3f1b364b25012ae3"
+      "name": "Skills do the judgement work",
+      "fingerprint": "b158-b1587536889ab799"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 6,
-      "name": "test_standard_input_reaches_the_command: A bundled CLI owns the bookkeeping",
+      "name": "A bundled CLI owns the bookkeeping",
       "fingerprint": "0a28-4272a2fea479fab3"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 15,
-      "name": "test_the_bundled_cli_runs_with_no_lookup: A bundled CLI owns the bookkeeping",
+      "name": "A bundled CLI owns the bookkeeping",
       "fingerprint": "af34-5d76c06b89fb25b9"
     },
     {
       "file": "tests/plugin/cli/blueprint/status/test_commands.py",
       "lines": 2,
-      "name": "test_the_plugin_manifest_names_the_plugin: Blueprint is a plugin for Claude Code",
+      "name": "Blueprint is a plugin for Claude Code",
       "fingerprint": "160c-90a8c3986197e24c"
     }
   ],

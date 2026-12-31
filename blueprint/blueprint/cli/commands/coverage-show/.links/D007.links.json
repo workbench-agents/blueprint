@@ -5,37 +5,37 @@
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 1,
-      "name": "badge show reads it: Of the other commands, only coverage gaps and badge show read what the table holds",
+      "name": "Of the other commands, only coverage gaps and badge show read what the table holds",
       "fingerprint": "c507-c5071fdb92dd69ef"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
       "lines": 1,
-      "name": "gaps reads it: Of the other commands, only coverage gaps and badge show read what the table holds",
+      "name": "Of the other commands, only coverage gaps and badge show read what the table holds",
       "fingerprint": "6424-6424d2f8162b408d"
     },
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",
-      "lines": 2,
-      "name": "badge setup asks only whether it is there: Of the other commands, only coverage gaps and badge show read what the table holds",
-      "fingerprint": "c31c-f6f2a371def87462"
-    },
-    {
-      "file": "plugin/cli/blueprint/coverage/settings.py",
       "lines": 9,
-      "name": "read, a table it cannot use: A table of another form is refused as environment, with the field at fault",
+      "name": "A table of another form is refused as environment, with the field at fault",
       "fingerprint": "ada5-ed93306e0c512f61"
     },
     {
       "file": "plugin/cli/blueprint/coverage/settings.py",
+      "lines": 2,
+      "name": "Of the other commands, only coverage gaps and badge show read what the table holds",
+      "fingerprint": "c31c-f6f2a371def87462"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/settings.py",
       "lines": 11,
-      "name": "read, no table: With no table, coverage show is refused as not_allowed_now, and the hint says what to add",
+      "name": "With no table, coverage show is refused as not_allowed_now, and the hint says what to add",
       "fingerprint": "3c14-c65fffaf4d9d7b20"
     },
     {
       "file": "plugin/cli/blueprint/repo/pin.py",
       "lines": 4,
-      "name": "Release: Of the other commands, only coverage gaps and badge show read what the table holds",
+      "name": "Of the other commands, only coverage gaps and badge show read what the table holds",
       "fingerprint": "ccd3-ba11e8e42ef22274"
     }
   ],
@@ -43,44 +43,44 @@
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 4,
-      "name": "test_a_coverage_table_that_cannot_be_used_is_refused: Of the other commands, only coverage gaps and badge show read what the table holds",
+      "name": "Of the other commands, only coverage gaps and badge show read what the table holds",
+      "fingerprint": "567e-8f0c03597d730224"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 4,
+      "name": "Of the other commands, only coverage gaps and badge show read what the table holds",
       "fingerprint": "864e-e392ec2090501dba"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 11,
-      "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: Of the other commands, only coverage gaps and badge show read what the table holds",
+      "name": "Of the other commands, only coverage gaps and badge show read what the table holds",
       "fingerprint": "f8dd-81a8f54587b1fb26"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
-      "lines": 11,
-      "name": "test_a_repository_that_does_not_name_its_code_is_told_how: With no table, coverage show is refused as not_allowed_now, and the hint says what to add",
-      "fingerprint": "528d-acd7730a17424e00"
+      "lines": 4,
+      "name": "A table of another form is refused as environment, with the field at fault",
+      "fingerprint": "2065-aa5a339086f43edb"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 14,
-      "name": "test_a_table_that_cannot_be_used_is_refused_with_its_field: A table of another form is refused as environment, with the field at fault",
+      "name": "A table of another form is refused as environment, with the field at fault",
       "fingerprint": "af34-4a297509c4d22f9f"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 4,
-      "name": "test_an_empty_entry_among_the_tests_or_what_is_left_out_is_refused_with_its_field: A table of another form is refused as environment, with the field at fault",
-      "fingerprint": "2065-aa5a339086f43edb"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
-      "lines": 4,
-      "name": "test_gaps_with_no_code_named_is_refused_as_show_is: Of the other commands, only coverage gaps and badge show read what the table holds",
+      "name": "Of the other commands, only coverage gaps and badge show read what the table holds",
       "fingerprint": "2fc8-0e18b4131f50530d"
     },
     {
-      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
-      "lines": 8,
-      "name": "test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command: Of the other commands, only coverage gaps and badge show read what the table holds",
-      "fingerprint": "d207-f0334bfd354fd6a6"
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 11,
+      "name": "With no table, coverage show is refused as not_allowed_now, and the hint says what to add",
+      "fingerprint": "528d-acd7730a17424e00"
     }
   ],
   "references": {}

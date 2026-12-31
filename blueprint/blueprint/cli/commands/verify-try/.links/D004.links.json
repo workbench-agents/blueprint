@@ -1,0 +1,87 @@
+{
+  "state": "implemented",
+  "wording": "d80654bc3aa75464",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 5,
+      "name": "holds what git does and each file changed or not yet added, with what was deleted gone",
+      "fingerprint": "7dee-c7212783fe1eb5d4"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 7,
+      "name": "holds what git does and each file changed or not yet added, with what was deleted gone",
+      "fingerprint": "0527-a15222d799c5fff0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 21,
+      "name": "holds what git does and each file changed or not yet added, with what was deleted gone",
+      "fingerprint": "9c3c-07b016e761fa548e"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 1,
+      "name": "the repository itself is not changed",
+      "fingerprint": "1f5a-1f5ae6c011ad2eb7"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 1,
+      "name": "the repository itself is not changed",
+      "fingerprint": "4539-4539b6309429a0d3"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 1,
+      "name": "what git ignores is left out, and so is what a submodule holds",
+      "fingerprint": "a145-a1456b7e4b73a114"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 2,
+      "name": "what git ignores is left out, and so is what a submodule holds",
+      "fingerprint": "550f-d4c0de804ae12085"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 9,
+      "name": "holds what git does and each file changed or not yet added, with what was deleted gone",
+      "fingerprint": "7d73-1308f554d03433e0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 12,
+      "name": "holds what git does and each file changed or not yet added, with what was deleted gone",
+      "fingerprint": "a9ef-c0542d7f5e47ac13"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 14,
+      "name": "holds what git does and each file changed or not yet added, with what was deleted gone; what git ignores is left out, and so is what a submodule holds; the repository itself is not changed",
+      "fingerprint": "3add-268dbbb95657e868"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 3,
+      "name": "the repository itself is not changed",
+      "fingerprint": "1dda-fcaca8b0031e2667"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 8,
+      "name": "the repository itself is not changed",
+      "fingerprint": "de61-98ff54d667c7cf7b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 9,
+      "name": "the repository itself is not changed",
+      "fingerprint": "657a-2cc0a04f56497c6c"
+    }
+  ],
+  "references": {}
+}
