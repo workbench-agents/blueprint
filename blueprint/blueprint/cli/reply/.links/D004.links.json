@@ -5,7 +5,7 @@
     {
       "file": "plugin/bin/blueprint",
       "lines": 5,
-      "name": "refuse: failed is the reply to a command that did not do what was asked; refuse: it carries error, message and hint",
+      "name": "refuse: failed is the reply to a command that did not do what was asked; refuse: it carries error, message and hint; refuse: each hint says what can be done instead",
       "fingerprint": "9a0a-0bb8e233cedfe849"
     },
     {
@@ -91,8 +91,26 @@
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 7,
+      "name": "test_a_pin_file_that_names_no_release_is_an_environment_error: each hint says what can be done instead",
+      "fingerprint": "cf58-1882b470b564b63a"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_a_pin_to_a_release_that_does_not_exist_is_an_environment_error: each hint says what can be done instead",
+      "fingerprint": "064e-b4361cab53be2775"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
       "name": "test_a_tab_in_a_path_keeps_the_refusal_json: it carries error, message and hint",
       "fingerprint": "84c6-08192d8343c8997f"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 26,
+      "name": "test_when_something_the_launcher_needs_fails_the_hint_says_what_can_be_done: each hint says what can be done instead",
+      "fingerprint": "af34-932849e31ea47dd4"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
@@ -169,11 +187,5 @@
   ],
   "references": {
     "badge-setup:D004": "aaf31e17e8c7fa5b"
-  },
-  "unproven": [
-    {
-      "claim": "Each hint of the launcher says what can be done instead",
-      "note": "bin/blueprint refuses in 8 places. The hint is asserted for no uv (P1) and, in tests not linked, for a pin that names no release and one not found (test_blueprint.py:621, 633). Leave out the second argument of refuse at line 25 (release before the package), 44 (unreadable settings), 92 and 113 (no reply) or 99 (unreadable lock): the hint is empty and every test stays green, as they read only the error or the message. P13 reads Python alone."
-    }
-  ]
+  }
 }

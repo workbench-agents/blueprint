@@ -5,14 +5,8 @@
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 21,
-      "name": "revise: it changes what a unit says or where it sits; revise: the unit keeps its number, so what names it still leads to it",
+      "name": "revise: it changes what a unit says or where it sits; revise: the unit keeps its number, so what names it still leads to it; revise: it repairs a damaged one",
       "fingerprint": "6b7a-8d6c0c996a1b6de2"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/store.py",
-      "lines": 10,
-      "name": "revise_fix: it repairs a damaged one",
-      "fingerprint": "305f-14c4c14e5a03d06b"
     }
   ],
   "proofs": [
