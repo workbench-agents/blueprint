@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5744f9cba6e6b3af",
   "anchors": [
     {
@@ -64,9 +64,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "lines": 2,
+      "lines": 4,
       "name": "lines count from 1",
-      "fingerprint": "451e-8e097dbbec138ba0"
+      "fingerprint": "580e-0e32a22e73ec8a8c"
     }
   ],
   "proofs": [

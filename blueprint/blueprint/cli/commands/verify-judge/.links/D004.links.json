@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "c1df5b50d020f7a9",
   "anchors": [
     {
@@ -30,7 +30,7 @@
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 8,
       "name": "Mark: each word with what it means; Mark: and the closed lists of marks and verdicts",
-      "fingerprint": "249f-c469d00b8674caf2"
+      "fingerprint": "249f-9123107ab6fe9916"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
@@ -40,9 +40,9 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 25,
+      "lines": 34,
       "name": "the longer meanings: each word with what it means",
-      "fingerprint": "57a9-2d1e14769b384915"
+      "fingerprint": "57a9-0254ca0e063361dd"
     }
   ],
   "proofs": [

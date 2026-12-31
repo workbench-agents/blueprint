@@ -11,7 +11,7 @@ from blueprint.sync.model import Mark as SyncMark
 NOTE_LIMIT = 500
 PROVEN_ABOUT = (
     "A proof would fail if the claim stopped being true, in any plain way, and an anchor carries the claim, unless it "
-    "is of something absent."
+    "is of something absent or of what the tests check."
 )
 UNLINKED_ABOUT = (
     "The linked code does what the claim says, and there is a plain way for it to stop that no proof would catch, but "
@@ -24,11 +24,20 @@ UNPROVEN_ABOUT = (
     "you cannot tell."
 )
 NEEDS_NO_TEST_ABOUT = (
-    "The claim holds, and no test is worth asking for: only a text for an agent carries it, and an anchor is the line "
-    "that says it; or it says that something does not exist, such as a command, a flag or a call to a model, and only "
-    "a deliberate addition would end that. The note says which line was read, or what was searched and not found. A "
-    "claim that a linked test proves is proven, and one that a slip in a line already there could break is none, such "
-    "as 'a refusal writes nothing'."
+    "The claim holds, and no test is worth asking for: only a text carries it, for an agent or for people, and an "
+    "anchor is the line that says it; or it says that something does not exist, such as a command, a flag or a call to "
+    "a model, and only a deliberate addition would end that. The note says which line was read, or what was searched "
+    "and not found. A claim that a linked test proves is proven; a test that holds only a part of the text can be "
+    "named here. One that a slip in a line already there could break is no such claim, such as 'a refusal writes "
+    "nothing'."
+)
+UNANCHORED_ABOUT = (
+    "Code could carry the claim, and none of the anchors does, whether or not its test is linked. It names no anchor; "
+    "what an anchor does carry is a claim of its own."
+)
+NOT_CODE_ABOUT = (
+    f"{SyncMark.NOT_CODE.about} It names no anchor and no proof, so one that a linked line of text says is "
+    "needs_no_test instead. The note says which."
 )
 WRONG_LINK_ABOUT = (
     "A claim has no anchor though code could carry it, or its test is not linked, or a linked place serves no claim. "
@@ -41,9 +50,9 @@ class Mark(DescribedEnum):
     UNLINKED = "unlinked", UNLINKED_ABOUT
     UNPROVEN = "unproven", UNPROVEN_ABOUT
     NEEDS_NO_TEST = "needs_no_test", NEEDS_NO_TEST_ABOUT
-    UNANCHORED = "unanchored", "Code could carry the claim, and none of the anchors does."
+    UNANCHORED = "unanchored", UNANCHORED_ABOUT
     BROKEN = "broken", "The linked code does something else than the claim says."
-    NOT_CODE = "not_code", f"{SyncMark.NOT_CODE.about} The note says which."
+    NOT_CODE = "not_code", NOT_CODE_ABOUT
 
 
 class Verdict(DescribedEnum):

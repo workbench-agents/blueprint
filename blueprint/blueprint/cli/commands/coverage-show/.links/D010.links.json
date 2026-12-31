@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "f818a50ab7c6df91",
   "anchors": [
     {
@@ -28,9 +28,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
-      "lines": 9,
+      "lines": 10,
       "name": "check_full_history: Any name in a shallow clone is refused as environment",
-      "fingerprint": "69cf-85b8acc99a40d7f5"
+      "fingerprint": "69cf-98b029e805b16376"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
