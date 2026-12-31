@@ -593,6 +593,18 @@ def test_in_its_own_checkout_the_launcher_runs_its_own_cli_whatever_the_pin(tmp_
     assert looked_up(checkout) == []
 
 
+def test_from_a_folder_below_its_own_checkouts_root_the_launcher_runs_its_own_cli_too(tmp_path):
+    checkout = tmp_path / "blueprint"
+    (checkout / ".git").mkdir(parents=True)
+    (checkout / "src").mkdir()
+    plugin = copied_plugin(checkout)
+    (checkout / ".workbench.toml").write_text('[blueprint]\nversion = "0.0.1"\n')
+
+    result = launch(plugin, checkout / "src")
+
+    assert json.loads(result.stdout)["version"] == OWN, result.stdout
+
+
 def test_a_pin_to_a_release_that_does_not_exist_is_an_environment_error(tmp_path, source):
     result = pinned(tmp_path, source, '[blueprint]\nversion = "1.2.3"\n')
 
