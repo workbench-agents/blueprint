@@ -123,6 +123,18 @@
       "lines": 7,
       "name": "test_status_is_the_first_name_of_every_reply: every call is answered with one JSON object",
       "fingerprint": "e4db-63223045788da4c2"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 8,
+      "name": "test_without_uv_it_says_how_to_install_it: every call is answered with one JSON object",
+      "fingerprint": "f84b-12df94d32df47836"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 5,
+      "name": "test_a_path_with_quotes_backslashes_and_tabs_is_named_as_it_is: every call is answered with one JSON object",
+      "fingerprint": "573c-78f957d743fc81d1"
     }
   ],
   "references": {}

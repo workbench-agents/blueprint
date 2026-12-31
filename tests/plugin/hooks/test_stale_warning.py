@@ -48,10 +48,11 @@ def repo(tmp_path: Path) -> Path:
 
 
 def note(hook: Path, cwd: Path, command: str, env: dict[str, str] | None = None) -> str | None:
+    # Claude Code writes its event with no space after a colon.
     event = {"tool_name": "Bash", "tool_input": {"command": command}, "tool_response": {"command": "ls"}}
     result = subprocess.run(
         [hook], check=False, cwd=cwd, env=env or {"PATH": SYSTEM_PATH, "HOME": str(cwd.parent)},
-        input=json.dumps(event), capture_output=True, text=True, timeout=30,
+        input=json.dumps(event, separators=(",", ":")), capture_output=True, text=True, timeout=30,
     )  # fmt: skip
     assert (result.returncode, result.stderr) == (0, "")
     if not result.stdout:
