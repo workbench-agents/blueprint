@@ -197,6 +197,22 @@ def test_a_unit_whose_file_cannot_be_written_never_shares_its_number(repo, auth,
     assert reply["unit"]["id"] == "D002"
 
 
+def test_a_unit_whose_write_stops_halfway_is_not_there(repo, auth, cli, monkeypatch):
+    write = Path.write_bytes
+
+    def disk_full(path: Path, data: bytes) -> int:
+        if "D001" in path.name:
+            write(path, data[:10])
+            raise OSError(28, "No space left on device")
+        return write(path, data)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "write_bytes", disk_full)
+        code, reply = cli("unit", "create", "auth", "--kind", "D", stdin=UNIT)
+    assert (code, reply["error"]) == (1, "environment")
+    assert not list(auth.rglob("*D001*"))
+
+
 CREATE_FIVE = """
 import io, json, sys
 from blueprint.cli.main import main
