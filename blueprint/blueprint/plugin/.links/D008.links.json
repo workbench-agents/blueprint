@@ -155,5 +155,11 @@
       "fingerprint": "a7b6-0ac2ef49fd2d40dd"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "In its own checkout, called from a folder below the root, its own CLI runs",
+      "note": "bin/blueprint:42 cd \"$top/plugin\" to cd plugin: every test stays green, as P12, the only test of the own checkout with another pin, runs at the root, and the pinned() tests have no folder plugin. From src/ of the checkout the pinned release would then run. A run of P12's launcher from a folder below the checkout's root would prove it."
+    }
+  ]
 }
