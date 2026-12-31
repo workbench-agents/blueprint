@@ -34,12 +34,6 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
-      "lines": 11,
-      "name": "in_file: a link in backticks is an example and is not read",
-      "fingerprint": "fd3c-57eea2964de021dd"
-    },
-    {
-      "file": "plugin/cli/blueprint/unit/citations.py",
       "lines": 24,
       "name": "problems: a link in backticks is an example and is not read; problems: create and revise refuse a link that names no unit or is malformed",
       "fingerprint": "3b37-3a63c6acb26b0234"
@@ -120,6 +114,6 @@
     }
   ],
   "references": {
-    "unit:D007": "65c5a61be27a1a08"
+    "unit:D007": "4fd827b6c8f08640"
   }
 }

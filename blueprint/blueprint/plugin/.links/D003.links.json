@@ -61,7 +61,7 @@
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
       "lines": 4,
-      "name": "test_a_guide_is_shown_and_every_command_it_names_exists: It tells how to add and revise a unit, and the other changes; test_a_guide_is_shown_and_every_command_it_names_exists: It says how to read records through the CLI",
+      "name": "test_a_guide_is_shown_and_every_command_it_names_exists: It says how to read records through the CLI; test_a_guide_is_shown_and_every_command_it_names_exists: It tells how to add and revise a unit, and the other changes",
       "fingerprint": "b1f3-d2f0f951a8498575"
     },
     {

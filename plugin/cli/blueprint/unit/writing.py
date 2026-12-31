@@ -3,6 +3,7 @@ from pathlib import Path
 from blueprint.outline.model import Outline
 from blueprint.outline.places import applied
 from blueprint.record.model import RecordFile
+from blueprint.record.tree import in_loop
 from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.unit import citations
 from blueprint.unit.model import Kind, NewUnit, UnitFile
@@ -14,10 +15,19 @@ def done(number: str | None) -> str:
     return "created" if number is None else "revised"
 
 
-def check_of(folder: Path, present: list[str], new: NewUnit, number: str | None) -> None:
-    if new.of is None or (new.of in present and new.of != number):
+def check_of(folder: Path, units: Units, new: NewUnit, number: str | None) -> None:
+    present = units.numbers
+    if new.of is None:
         return
-    problem = f"{number} cannot belong to itself" if new.of == number else f"{folder} has no unit {new.of}"
+    if new.of == number:
+        problem = f"{number} cannot belong to itself"
+    elif new.of not in present:
+        problem = f"{folder} has no unit {new.of}"
+    elif number and in_loop(number, units.sound | {number: UnitFile(id=number, **new.model_dump())}):
+        # No unit belongs to a new one yet, so only a revise can close a loop.
+        problem = f"{new.of} already belongs to {number}, directly or through other units"
+    else:
+        return
     raise RefusalError(
         ErrorCode.INVALID_INPUT,
         f"The unit was not {done(number)}. of: {problem}.",

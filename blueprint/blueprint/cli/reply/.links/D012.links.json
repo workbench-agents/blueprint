@@ -42,6 +42,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 11,
+      "name": "test_a_later_crash_leaves_the_report_of_an_earlier_one: one file for each crash, which only the user can read",
+      "fingerprint": "5007-f928de214647f30e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
       "lines": 9,
       "name": "test_the_report_is_saved_in_the_home_folder_when_no_state_folder_is_set: in blueprint/crashes of XDG_STATE_HOME, or of ~/.local/state",
       "fingerprint": "e165-005ee7c05cfebd84"

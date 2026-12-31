@@ -1,37 +1,85 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "5ae40aa0391dbd5b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/creation.py",
-      "lines": 11,
-      "name": "top_folder",
-      "fingerprint": "d246-cd540b1a7e307332"
+      "lines": 8,
+      "name": "any record there is: refused as conflict once the tree has a record",
+      "fingerprint": "b0f0-ca2b86e932d3cbd2"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 5,
+      "name": "created, which both run: from the same JSON as record create, and it replies as it does",
+      "fingerprint": "16ef-e743a6831baad68b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 1,
+      "name": "in blueprint/: tree init creates the top record in blueprint/<short_name>/",
+      "fingerprint": "e3bd-e3bd2aedee3a1c2f"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 1,
+      "name": "the top record's folder is its short name: tree init creates the top record in blueprint/<short_name>/",
+      "fingerprint": "3185-3185497952fe60fe"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 2,
+      "name": "the write: tree init creates the top record in blueprint/<short_name>/",
+      "fingerprint": "99ed-58fe753142f74ad9"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 9,
+      "name": "under_folder: the top record need not be a system until a record is created under it",
+      "fingerprint": "99d1-e6b558b935f6624c"
     },
     {
       "file": "plugin/cli/blueprint/tree/commands.py",
-      "lines": 16,
-      "name": "init",
-      "fingerprint": "16d2-c442149ad89e2da0"
+      "lines": 3,
+      "name": "init: tree init creates the top record in blueprint/<short_name>/",
+      "fingerprint": "eabc-b62aac5f64f6637c"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 8,
+      "name": "test_under_has_to_name_a_system: the top record need not be a system until a record is created under it",
+      "fingerprint": "8475-7adcf7a3fd155793"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 5,
+      "name": "test_a_file_in_the_records_folder_is_not_a_tree: refused as conflict once the tree has a record",
+      "fingerprint": "cf3c-630e5f2f879641aa"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 10,
-      "name": "test_a_second_init_is_a_conflict_that_names_the_top_record",
+      "name": "test_a_second_init_is_a_conflict_that_names_the_top_record: refused as conflict once the tree has a record",
       "fingerprint": "6c2f-4bd652d4f65590f4"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 8,
-      "name": "test_init_creates_the_top_record_and_replies_as_record_create",
+      "name": "test_init_creates_the_top_record_and_replies_as_record_create: tree init creates the top record in blueprint/<short_name>/; test_init_creates_the_top_record_and_replies_as_record_create: from the same JSON as record create, and it replies as it does",
       "fingerprint": "3a9d-d9ef0d9ee1906e71"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 6,
+      "name": "test_init_refuses_a_record_it_cannot_read: from the same JSON as record create, and it replies as it does",
+      "fingerprint": "950b-446140962f46f1cc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 4,
-      "name": "test_the_top_record_need_not_be_a_system",
+      "name": "test_the_top_record_need_not_be_a_system: the top record need not be a system until a record is created under it",
       "fingerprint": "e368-dc8572a58ff211e3"
     }
   ],

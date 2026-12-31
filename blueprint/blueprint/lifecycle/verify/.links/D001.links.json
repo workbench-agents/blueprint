@@ -1,6 +1,6 @@
 {
   "state": "verified",
-  "wording": "69ed00ef92fd06e5",
+  "wording": "98cdc5d7b11f6211",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -33,10 +33,22 @@
       "fingerprint": "52aa-669d04e251f318f6"
     },
     {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 3,
+      "name": "idle_of: unless one of its places serves no claim",
+      "fingerprint": "bb24-cafefab911ddcaa6"
+    },
+    {
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 7,
       "name": "a unit whose every claim is proven, or needs no test, is then verified, and no other",
       "fingerprint": "22f6-f0de3c856db8fc11"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 2,
+      "name": "verdict_of: unless one of its places serves no claim",
+      "fingerprint": "1f1e-5f3a6e9300e7567a"
     }
   ],
   "proofs": [
@@ -55,7 +67,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 16,
-      "name": "test_a_place_any_claim_uses_is_not_idle: a unit whose every claim is proven, or needs no test, is then verified, and no other",
+      "name": "test_a_place_any_claim_uses_is_not_idle: a unit whose every claim is proven, or needs no test, is then verified, and no other; test_a_place_any_claim_uses_is_not_idle: unless one of its places serves no claim",
       "fingerprint": "430b-0b00aeb155ec2bde"
     },
     {
@@ -78,6 +90,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 14,
+      "name": "test_a_unit_whose_link_or_code_is_wrong_is_to_be_fixed: unless one of its places serves no claim",
+      "fingerprint": "af34-62d153db2bdc756d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 8,
       "name": "test_a_unit_with_a_claim_no_test_proves_stays_implemented: a unit whose every claim is proven, or needs no test, is then verified, and no other",
       "fingerprint": "79a7-424c29a027167975"
@@ -91,6 +109,7 @@
   ],
   "references": {
     "blueprint:D026": "f3b1ef072468f1a4",
+    "verify-judge:D006": "805b916460a2f615",
     "verify:D015": "2c0e490e4f37796f"
   }
 }

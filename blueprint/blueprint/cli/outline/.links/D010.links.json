@@ -13,14 +13,32 @@
       "lines": 20,
       "name": "Coverage.outline: it lists the topics and sections with the units in each",
       "fingerprint": "a385-ff888eadee733e2b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 20,
+      "name": "cover, each unit in its place: it lists the topics and sections with the units in each",
+      "fingerprint": "5782-bc76e4d61377300b"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 6,
+      "name": "test_a_declared_section_is_in_the_outline_and_never_missing: a required place with neither a unit nor a mark shows as a gap",
+      "fingerprint": "448e-0aa03b8556a9ed6f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 8,
       "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections: a required place with neither a unit nor a mark shows as a gap",
       "fingerprint": "5cd6-11fca999261098a7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 7,
+      "name": "test_a_mark_on_a_section_is_carried_by_the_section: a required place with neither a unit nor a mark shows as a gap",
+      "fingerprint": "a9af-36d208a9ff3830ad"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
@@ -30,9 +48,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 3,
+      "name": "test_a_unit_on_a_topic_alone_leaves_its_required_sections_missing: a required place with neither a unit nor a mark shows as a gap",
+      "fingerprint": "d4c1-13bb65699d442106"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 11,
       "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent: it lists the topics and sections with the units in each",
       "fingerprint": "b845-6d6d95c360d063b7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 7,
+      "name": "test_the_units_of_one_place_are_listed_by_kind_and_number: it lists the topics and sections with the units in each",
+      "fingerprint": "793a-f77268eed1cd11fd"
     }
   ],
   "references": {}

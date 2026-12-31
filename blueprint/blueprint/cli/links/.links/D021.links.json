@@ -46,9 +46,9 @@
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "lines": 7,
-      "name": "those the working tree or the index has otherwise than HEAD",
-      "fingerprint": "d3b5-17cb876e673ffebf"
+      "lines": 12,
+      "name": "changed: those the working tree or the index has otherwise than HEAD",
+      "fingerprint": "d3b5-15483b9af1decb95"
     }
   ],
   "proofs": [
@@ -126,6 +126,6 @@
     }
   ],
   "references": {
-    "lifecycle:D010": "9752597511741392"
+    "lifecycle:D010": "22026b3524a0ccc8"
   }
 }

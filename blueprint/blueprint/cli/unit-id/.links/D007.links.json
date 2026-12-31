@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "42897b1ab7472d5b",
   "anchors": [
     {
@@ -7,6 +7,12 @@
       "lines": 1,
       "name": "REFERENCE_PATTERN: a command, a text and a links file name a unit by it",
       "fingerprint": "1f06-1f066e8d7a58484c"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/store.py",
+      "lines": 2,
+      "name": "links_file: a command, a text and a links file name a unit by it",
+      "fingerprint": "9565-840c8ffdd6d98b62"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
@@ -24,7 +30,7 @@
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 21,
       "name": "revise: it leads to the same unit after a rewording or a move in the outline",
-      "fingerprint": "6b7a-7076ff43a24ea052"
+      "fingerprint": "6b7a-8d6c0c996a1b6de2"
     },
     {
       "file": "plugin/cli/blueprint/unit/store.py",
@@ -39,6 +45,12 @@
       "lines": 11,
       "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: a command, a text and a links file name a unit by it",
       "fingerprint": "5b11-50382924d3aeface"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for: a command, a text and a links file name a unit by it",
+      "fingerprint": "3bc9-ba0bdfa3d9d1871c"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",

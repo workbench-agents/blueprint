@@ -8,19 +8,15 @@ from tests.plugin.cli.blueprint.unit.support import ANCHORED, titled
 
 
 @pytest.mark.parametrize("verb", ["revise", "link"])
-@pytest.mark.parametrize("flags", [[], ["--unit", "D1"], ["--unit", "D001.01"], ["--unit", "../record"]])
+@pytest.mark.parametrize(
+    "flags", [[], ["--unit", "D1"], ["--unit", "D001.1"], ["--unit", "D001.01"], ["--unit", "../record"]]
+)
 def test_a_missing_or_malformed_unit_number_is_refused(auth, cli, flags, verb):
     code, reply = cli("unit", verb, "auth", *flags, stdin=UNIT)
     assert code == 1
     assert reply["error"] == "invalid_input"
     if flags:
         assert reply["hint"] == f"A unit number is {UNIT_NUMBER_SHAPE}."
-
-
-def test_a_unit_number_that_holds_its_parents_is_refused(auth, cli):
-    code, reply = cli("unit", "revise", "auth", "--unit", "D001.1", stdin=UNIT)
-    assert (code, reply["error"]) == (1, "invalid_input")
-    assert reply["hint"] == f"A unit number is {UNIT_NUMBER_SHAPE}."
 
 
 @pytest.mark.parametrize("verb", ["create", "revise", "link"])

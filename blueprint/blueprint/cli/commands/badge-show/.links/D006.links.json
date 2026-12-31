@@ -1,44 +1,68 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "6813c41774017ce1",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 1,
-      "name": "SHOW: no argument and no flag",
+      "name": "SHOW: It takes no argument and no flag",
       "fingerprint": "de72-de72f7f5535505f7"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 5,
-      "name": "show: no argument and no flag; show: it reads the records, their code and the coverage table",
+      "name": "show: It reads the records and the code they are linked to",
       "fingerprint": "6aca-a19216f675bed530"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
+      "lines": 1,
+      "name": "show: It takes no argument and no flag",
+      "fingerprint": "a5a2-a5a27ccc5a05641b"
+    },
+    {
+      "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 9,
-      "name": "spec: it reads the records, their code and the coverage table",
+      "name": "spec: It reads the table [blueprint.coverage] of .workbench.toml",
       "fingerprint": "5913-92347997675353a9"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/settings.py",
+      "lines": 2,
+      "name": "named: It reads the table [blueprint.coverage] of .workbench.toml",
+      "fingerprint": "c31c-f6f2a371def87462"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 8,
+      "name": "test_a_stale_unit_counts_as_stale_alone_and_in_red: It reads the records and the code they are linked to",
+      "fingerprint": "6757-17a15e481e05cae3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 3,
-      "name": "test_an_extra_argument_is_refused: no argument and no flag",
+      "name": "test_an_extra_argument_is_refused: It takes no argument and no flag",
       "fingerprint": "5de1-312459eccd202b7a"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 14,
-      "name": "test_the_spec_badge_is_there_once_the_repository_names_its_code: it reads the records, their code and the coverage table",
+      "name": "test_the_spec_badge_is_there_once_the_repository_names_its_code: It reads the table [blueprint.coverage] of .workbench.toml",
       "fingerprint": "0ad5-1d2b64b639484840"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 13,
-      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: it reads the records, their code and the coverage table",
+      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: It reads the records and the code they are linked to",
       "fingerprint": "4022-2896244e5206dba5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 6,
+      "name": "test_every_command_refuses_an_unknown_flag: It takes no argument and no flag",
+      "fingerprint": "f307-aab9896b49956bed"
     }
   ],
   "references": {}

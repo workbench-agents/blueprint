@@ -30,7 +30,7 @@ def revise(args: list[str]) -> dict[str, object]:
         store.check_present(folder, found.numbers, number)
         # Other damaged units do not stop it: after a limit is lowered several are repaired, one by one.
         outline = found.sound_outline({})
-        check_of(folder, units.numbers, new, number)
+        check_of(folder, units, new, number)
         check_links(root, folder, units.numbers, new, number)
         check_place(folder, record, outline, new, number)
         check_title(folder, units, new, Kind(number[0]), number)

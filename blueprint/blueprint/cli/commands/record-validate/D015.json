@@ -2,6 +2,6 @@
   "id": "D015",
   "title": "A faulty of is a reference issue",
   "statement": "`of` is at fault when it names no unit of the record, names the unit itself, or leads back to the unit through other units; in a constraint, also when it is missing or names a unit that is no decision. Each is of the kind `reference`.",
-  "why": "A merge can leave any of the first three, and the write does not check for a loop of several units. That a constraint names its decision ([[blueprint:D033]]) is then checked, not left to judgement (#300).",
+  "why": "A merge can leave any of the first three, though the write refuses each ([[unit:D007]]). That a constraint names its decision ([[blueprint:D033]]) is checked here, not left to judgement (#300).",
   "of": "D005"
 }
