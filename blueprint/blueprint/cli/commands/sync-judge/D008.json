@@ -1,8 +1,8 @@
 {
   "id": "D008",
   "title": "A judgement that contradicts itself is refused",
-  "statement": "`sync judge` refuses a judgement whose parts do not fit: a difference that was meant with no new wording, new wording with no difference, a unit in step with no anchor, places for a claim that does not hold, and a unit judged twice.",
-  "why": "Each is a slip of the agent that would otherwise end in a wrong link or an empty question to the user. Delegated (U4).",
+  "statement": "`sync judge` refuses a judgement whose parts do not fit: a unit to revise with no new wording, new wording with no difference, a unit in step with no anchor, places for a claim that does not hold, and a unit judged twice.",
+  "why": "Each is a slip of the agent that would otherwise end in a wrong link or an empty question to the user. A conflict needs no new wording, also when another of its differences was meant: what it would say depends on what the user decides. Delegated (U4).",
   "topic": "interface",
   "section": "failure"
 }

@@ -57,6 +57,11 @@ def test_a_judgement_that_does_not_fit_itself_is_refused(claims, fields, problem
         judged(*claims, **fields)
 
 
+def test_a_conflict_needs_no_new_wording_also_when_another_difference_was_meant():
+    # What the new wording is depends on what the user decides about the conflict.
+    assert judged(MEANT, DIFFERS).proposal is None
+
+
 @pytest.mark.parametrize("claim", [NOT_BUILT, NOT_CODE])
 def test_new_wording_is_refused_for_every_verdict_without_a_difference(claim):
     with pytest.raises(ValidationError, match="it takes no proposal"):
