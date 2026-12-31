@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "1b59ea1c35b7d19e",
   "anchors": [
     {
@@ -28,12 +28,24 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 5,
+      "name": "named: the name of an anchor or a proof says the claim it carries",
+      "fingerprint": "4ab4-e2a60c335c53741c"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 16,
       "name": "places: the name of an anchor or a proof says the claim it carries",
-      "fingerprint": "a9b1-ce5d98bf9bac161c"
+      "fingerprint": "a9b1-0377d6b583fc5f99"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 9,
+      "name": "test_a_name_that_holds_the_claim_already_is_kept_as_it_is: the name of an anchor or a proof says the claim it carries",
+      "fingerprint": "4723-b085af0e34341da5"
+    },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,

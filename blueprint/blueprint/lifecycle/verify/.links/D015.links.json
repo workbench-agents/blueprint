@@ -1,18 +1,18 @@
 {
-  "state": "verified",
-  "wording": "2c0e490e4f37796f",
+  "state": "implemented",
+  "wording": "82c1210e99947d28",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "a claim only a text tells an agent holds with no test once verify has read the line; a claim that something does not exist holds with no test once verify searched for it; a claim that a slip in a line already there could break is none",
-      "fingerprint": "ab95-ab957cce2c0c3e02"
+      "name": "a claim only a text tells, for an agent or for people, holds with no test once verify has read the line; a claim that something does not exist holds with no test once verify searched for it; a claim that a slip in a line already there could break is none",
+      "fingerprint": "66c4-66c4eaaa96c41688"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 7,
-      "name": "a claim only a text tells an agent holds with no test once verify has read the line; a claim that something does not exist holds with no test once verify searched for it; a claim that a slip in a line already there could break is none",
-      "fingerprint": "9454-8070e8d406af2686"
+      "lines": 8,
+      "name": "a claim only a text tells, for an agent or for people, holds with no test once verify has read the line; a claim that something does not exist holds with no test once verify searched for it; a claim that a slip in a line already there could break is none",
+      "fingerprint": "9454-8adb39036b31ac97"
     }
   ],
   "proofs": [],

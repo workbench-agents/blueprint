@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5e39d3543acbe441",
   "anchors": [
     {
@@ -28,9 +28,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "lines": 22,
+      "lines": 24,
       "name": "NewPlace: The schema covers only the fields the agent writes",
-      "fingerprint": "c97c-8887bf68e273548a"
+      "fingerprint": "c97c-122a2adf5be097d5"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "c9a35ad579e330f2",
   "anchors": [
     {
@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 16,
+      "lines": 22,
       "name": "changed_places: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of the same kind sent; changed_places: a place that was edited, or with a line that no place sent holds, is lost",
-      "fingerprint": "ea74-aa5b6bf975e3c630"
+      "fingerprint": "ea74-e9e89e3f8064fa1c"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -38,7 +38,7 @@
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
       "name": "a place that was edited, or with a line that no place sent holds, is lost",
-      "fingerprint": "6e06-d98cdca7d3820779"
+      "fingerprint": "6e06-67d544cd914b22eb"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
