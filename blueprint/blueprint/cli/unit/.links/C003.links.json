@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "1005e5405131e4c6",
   "anchors": [
     {
@@ -108,9 +108,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 17,
+      "lines": 19,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: a unit removed in the same call does not count",
-      "fingerprint": "2616-f54511bfccbb588e"
+      "fingerprint": "2616-1030d525c38ec097"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

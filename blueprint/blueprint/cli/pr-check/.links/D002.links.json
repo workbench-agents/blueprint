@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "19884b71d60c29bd",
   "anchors": [
     {
@@ -14,7 +14,7 @@
       "file": "tests/github/workflows/test_records.py",
       "lines": 14,
       "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: the check reads valid in the reply of record validate, never the exit status",
-      "fingerprint": "02ee-fcecf97e0dd6de7f"
+      "fingerprint": "02ee-6df03d20182ceec4"
     }
   ],
   "references": {}

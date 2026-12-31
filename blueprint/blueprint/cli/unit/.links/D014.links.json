@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "d02213bdb5c37f7c",
   "anchors": [
     {
@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 25,
+      "lines": 27,
       "name": "create: a refused create changes no file and uses up no number",
-      "fingerprint": "e401-54a2c92cfd1636e3"
+      "fingerprint": "e401-4c50c0567da502f3"
     },
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
@@ -50,7 +50,7 @@
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 13,
       "name": "test_a_refused_create_writes_nothing_and_uses_up_no_number: a refused create changes no file and uses up no number",
-      "fingerprint": "af34-a08ddd8613335712"
+      "fingerprint": "af34-8b17bc79c0db7e50"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
@@ -92,12 +92,12 @@
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 13,
       "name": "test_revising_a_unit_that_is_not_there_names_the_ones_that_are: a refused revise changes no file",
-      "fingerprint": "3079-6915b723ede18c5d"
+      "fingerprint": "3079-f091f7dd793343f7"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
       "lines": 26,
-      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: the refusal says what is wrong; test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: a refused create changes no file and uses up no number; test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: a refused revise changes no file",
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: the refusal says what is wrong; test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: a refused revise changes no file; test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: a refused create changes no file and uses up no number",
       "fingerprint": "af34-0bab8ddcf948cc97"
     },
     {

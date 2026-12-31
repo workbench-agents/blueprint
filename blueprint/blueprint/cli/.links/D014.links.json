@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "3df57b28a38e3aba",
   "anchors": [
     {
@@ -34,9 +34,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
-      "lines": 110,
+      "lines": 124,
       "name": "Records, Loaded: What a record holds comes from one reading of each of its files",
-      "fingerprint": "ebee-937b2ad8decc1f58"
+      "fingerprint": "ebee-9928ef8eb89dbb1c"
     },
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
@@ -110,7 +110,7 @@
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
       "lines": 27,
       "name": "test_a_record_a_command_writes_to_is_read_only_once_it_is_locked: It is read only once the lock is held, by a command that locks the record",
-      "fingerprint": "af34-537f00656a098495"
+      "fingerprint": "af34-911dfe89a01a9c7a"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",

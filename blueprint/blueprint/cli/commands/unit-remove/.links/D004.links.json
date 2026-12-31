@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "9cce2b0c81827fc3",
   "anchors": [
     {
@@ -68,7 +68,7 @@
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
       "lines": 27,
       "name": "test_a_record_a_command_writes_to_is_read_only_once_it_is_locked: It does so under the record's own lock",
-      "fingerprint": "af34-537f00656a098495"
+      "fingerprint": "af34-911dfe89a01a9c7a"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
@@ -96,9 +96,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 17,
+      "lines": 19,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: It checks every unit before it removes any",
-      "fingerprint": "2616-f54511bfccbb588e"
+      "fingerprint": "2616-1030d525c38ec097"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

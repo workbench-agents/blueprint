@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 8,
-      "name": "take_number: the number is saved before the file is written, and never handed out again",
-      "fingerprint": "ba82-00939e6adbfb5710"
+      "lines": 2,
+      "name": "write_counter: the number is saved before the file is written, and never handed out again",
+      "fingerprint": "9b0a-31d7cc34a2123def"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
@@ -22,9 +22,9 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 25,
+      "lines": 27,
       "name": "create: the number is saved before the file is written, and never handed out again",
-      "fingerprint": "e401-54a2c92cfd1636e3"
+      "fingerprint": "e401-4c50c0567da502f3"
     }
   ],
   "proofs": [
@@ -37,8 +37,8 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 14,
-      "name": "test_a_unit_whose_file_cannot_be_written_never_shares_its_number: the number is saved before the file is written, and never handed out again; test_a_unit_whose_file_cannot_be_written_never_shares_its_number: no unit is there after it, and the same call makes it under the next number",
-      "fingerprint": "40a2-fa4ac61194cc44bf"
+      "name": "test_a_unit_whose_file_cannot_be_written_never_shares_its_number: no unit is there after it, and the same call makes it under the next number; test_a_unit_whose_file_cannot_be_written_never_shares_its_number: the number is saved before the file is written, and never handed out again",
+      "fingerprint": "40a2-f91b077960943ebf"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "6f837cd07961200a",
   "anchors": [
     {
@@ -56,7 +56,7 @@
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 14,
       "name": "test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it: record remove and unit remove check everything first",
-      "fingerprint": "0d9a-6bccd25580222f7e"
+      "fingerprint": "0d9a-3ce275b29cb5b536"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
@@ -78,9 +78,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 17,
+      "lines": 19,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: then they delete the files one after the other",
-      "fingerprint": "2616-f54511bfccbb588e"
+      "fingerprint": "2616-1030d525c38ec097"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

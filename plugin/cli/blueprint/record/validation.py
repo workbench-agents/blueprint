@@ -1,6 +1,7 @@
 import re
 from dataclasses import dataclass
 from enum import StrEnum
+from pathlib import Path
 
 from blueprint.links import store as links
 from blueprint.links.model import LINKS_FILE, LINKS_FOLDER
@@ -19,7 +20,9 @@ from blueprint.unit.model import NUMBER_PATTERN, Kind, UnitFile
 from blueprint.unit.store import Units, revise_fix
 
 UNIT_FILE = re.compile(rf"{NUMBER_PATTERN}\.json")
-RECORD_FILES = frozenset({store.RECORD_FILE, outlines.OUTLINE_FILE})
+RECORD_FILES = frozenset(
+    {store.RECORD_FILE, outlines.OUTLINE_FILE, *(store.counter_file(Path(), kind).name for kind in Kind)}
+)
 AGAIN = "validate again after the repair"
 
 
@@ -224,6 +227,18 @@ def links_issues(record: Loaded) -> list[Issue]:
     return found
 
 
+def counter_issues(record: Loaded) -> list[Issue]:
+    return [
+        Issue(
+            file=store.counter_file(record.folder, kind).name,
+            kind=IssueKind.COUNTER,
+            problem=fault.problem,
+            fix=fault.fix,
+        )
+        for kind, fault in record.counter_faults.items()
+    ]
+
+
 def record_issues(record: Loaded) -> list[Issue]:
     stored = record.stored
     if not isinstance(stored, RecordFile):
@@ -232,15 +247,12 @@ def record_issues(record: Loaded) -> list[Issue]:
                 file=store.RECORD_FILE,
                 kind=IssueKind.RECORD_FILE,
                 problem=stored.problem,
-                fix=f"{stored.fix} The counters, {outlines.OUTLINE_FILE}, the units' places, the coverage "
+                fix=f"{stored.fix} {outlines.OUTLINE_FILE}, the units' places, the coverage "
                 f"and whether the record may hold records were not checked; {AGAIN}.",
-            )
+            ),
+            *counter_issues(record),
         ]
-    counters = [
-        Issue(file=store.RECORD_FILE, kind=IssueKind.COUNTER, problem=fault.problem, fix=fault.fix)
-        for fault in store.counter_faults(stored, record.numbers, record.folder / store.RECORD_FILE)
-    ]
-    return counters + outline_issues(record)
+    return counter_issues(record) + outline_issues(record)
 
 
 def issues_of(record: Loaded) -> list[Issue]:

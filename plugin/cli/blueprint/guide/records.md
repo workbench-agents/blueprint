@@ -1,8 +1,8 @@
 # Working with Blueprint records
 
-A repository that uses Blueprint keeps its design in records, in the `blueprint/` folder at its root. Each record is a folder with a `record.json` and one JSON file per unit, such as `D003.json`, and sometimes an `outline.json`. A unit is one decision (`D`), constraint (`C`) or rejected approach (`R`), with a title, a statement and a why.
+A repository that uses Blueprint keeps its design in records, in the `blueprint/` folder at its root. Each record is a folder with a `record.json` and one JSON file per unit, such as `D003.json`, a file with the next free number of each kind it has used, such as `next-D.json`, and sometimes an `outline.json`. A unit is one decision (`D`), constraint (`C`) or rejected approach (`R`), with a title, a statement and a why.
 
-**Records change only through the `blueprint` command.** Never edit, write or delete their files by hand, with an editor tool or with the shell. The command numbers units from the record's own counter, keeps their ids, checks every field and where the unit goes, and refuses what would break the record. A hand edit skips all of that.
+**Records change only through the `blueprint` command.** Never edit, write or delete their files by hand, with an editor tool or with the shell. The command numbers units from the record's own counters, keeps their ids, checks every field and where the unit goes, and refuses what would break the record. A hand edit skips all of that.
 
 ## Look before you change
 

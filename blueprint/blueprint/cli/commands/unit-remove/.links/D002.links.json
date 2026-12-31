@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "4f7412d58455027e",
   "anchors": [
     {
@@ -48,9 +48,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 17,
+      "lines": 19,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: It takes the record's short name, and each unit with --unit, the flag repeated; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: A repeat removes nothing; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: A number given twice counts once",
-      "fingerprint": "2616-f54511bfccbb588e"
+      "fingerprint": "2616-1030d525c38ec097"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

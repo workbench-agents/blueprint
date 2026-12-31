@@ -21,7 +21,10 @@ def test_a_file_that_is_no_part_of_the_record_is_a_structure_issue(repo, auth, c
     found = issues(cli)
     assert kinds(found) == ["structure"] * 6
     assert list(structure(found)) == ["D0001.json", "D1.json", "README.md", "d001.json", "loop", "notes.json"]
-    assert "outline.json, its unit files, its .links folder and the folders of its records" in found[1]["problem"]
+    assert (
+        "outline.json, its counter files, its unit files, its .links folder and the folders of its records"
+        in found[1]["problem"]
+    )
     assert found[1]["fix"].startswith(
         "When it is one of these under a wrong name, such as another case, tell the user to"
     )

@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/creation.py",
-      "lines": 23,
+      "lines": 22,
       "name": "create: a short name of the tree is a conflict that gives its folder, also for the same record; create: so is a record.json the walk does not see; create: a conflict leaves no new folder or file",
-      "fingerprint": "31a5-560956066ffa1699"
+      "fingerprint": "31a5-4267ea333bf744d5"
     }
   ],
   "proofs": [
@@ -53,7 +53,5 @@
       "fingerprint": "a495-b96ce32315a0594e"
     }
   ],
-  "references": {
-    "unit-id:C001": "70e6b40a025db327"
-  }
+  "references": {}
 }

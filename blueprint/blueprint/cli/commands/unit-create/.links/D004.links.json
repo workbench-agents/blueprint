@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 8,
-      "name": "take_number: it adds one unit, with the next number of its kind",
-      "fingerprint": "ba82-00939e6adbfb5710"
+      "lines": 2,
+      "name": "write_counter: it adds one unit, with the next number of its kind",
+      "fingerprint": "9b0a-31d7cc34a2123def"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 25,
+      "lines": 27,
       "name": "create: it adds one unit, with the next number of its kind",
-      "fingerprint": "e401-54a2c92cfd1636e3"
+      "fingerprint": "e401-4c50c0567da502f3"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",

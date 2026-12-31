@@ -3,15 +3,17 @@ from pathlib import Path
 
 from tests.plugin.cli.blueprint.support import (
     UNIT,
+    counter_file,
     fingerprint,
     links_file,
-    record_file,
     unit_file,
 )
 
 
 def counters(repo: Path) -> dict[str, int]:
-    return json.loads(record_file(repo).read_text())["next_number"]
+    # A kind with no file has given out no number.
+    files = {kind: counter_file(repo, kind) for kind in "DCR"}
+    return {kind: json.loads(path.read_text())["next_number"] if path.exists() else 1 for kind, path in files.items()}
 
 
 def titled(title: str, **fields: object) -> dict[str, object]:

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "96b90e9f8f390389",
   "anchors": [
     {
@@ -12,7 +12,7 @@
       "file": "plugin/cli/blueprint/guide/records.md",
       "lines": 1,
       "name": "records change only through the command: it owns the bookkeeping of records",
-      "fingerprint": "97eb-97eb8d0917e4f39f"
+      "fingerprint": "be11-be11a5b1eecc5b9f"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
@@ -40,9 +40,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 8,
-      "name": "take_number: it owns the bookkeeping of records",
-      "fingerprint": "ba82-00939e6adbfb5710"
+      "lines": 2,
+      "name": "write_counter: it owns the bookkeeping of records",
+      "fingerprint": "9b0a-31d7cc34a2123def"
     },
     {
       "file": "plugin/cli/run.py",

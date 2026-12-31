@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "11dd7b88f913ca64",
   "anchors": [
     {
@@ -44,19 +44,19 @@
       "file": "tests/github/workflows/test_stale_units.py",
       "lines": 19,
       "name": "test_a_unit_that_a_stale_one_cites_is_printed_as_reworded_or_gone: it prints each stale unit with its reasons and lines",
-      "fingerprint": "9b73-887306e0381acda4"
+      "fingerprint": "9b73-d83d62cef62cd1ce"
     },
     {
       "file": "tests/github/workflows/test_stale_units.py",
       "lines": 29,
       "name": "test_every_stale_unit_is_printed_with_its_reasons_and_the_lines_that_changed_or_were_lost: it prints each stale unit with its reasons and lines",
-      "fingerprint": "b6dd-f406dbe821db2102"
+      "fingerprint": "b6dd-89312a08f624b58f"
     },
     {
       "file": "tests/github/workflows/test_stale_units.py",
       "lines": 30,
       "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: it passes only when the reply is ok and names no stale unit; test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: it prints each stale unit with its reasons and lines",
-      "fingerprint": "af34-adf3fa08ecde4a04"
+      "fingerprint": "af34-569335054afd3eeb"
     },
     {
       "file": "tests/github/workflows/test_stale_units.py",

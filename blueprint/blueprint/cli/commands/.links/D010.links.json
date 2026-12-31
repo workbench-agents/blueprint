@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "6dab0b47dc81ea27",
   "anchors": [
     {
@@ -24,9 +24,9 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 17,
+      "lines": 14,
       "name": "test_a_created_record_is_returned_by_show: A record's computed state sits inside record",
-      "fingerprint": "d1a2-b72aa4cb8f49e452"
+      "fingerprint": "d1a2-d870ffc7c3860d5b"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",

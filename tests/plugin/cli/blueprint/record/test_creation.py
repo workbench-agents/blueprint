@@ -71,7 +71,7 @@ def test_a_record_is_created_in_the_folder_of_the_record_it_goes_under(repo, cli
     folder = repo / "blueprint" / "blueprint" / "lifecycle" / "cli"
     assert reply["folder"] == str(folder)
     assert (folder / "record.json").is_file()
-    assert set(reply["record"]) == {"name", "short_name", "types", "schema_version", "next_number"}
+    assert set(reply["record"]) == {"name", "short_name", "types", "schema_version"}
 
 
 def test_under_is_required_and_its_hint_names_tree_init_when_there_is_no_tree(repo, cli):

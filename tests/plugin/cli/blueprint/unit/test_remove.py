@@ -46,7 +46,9 @@ def test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbe
     assert code == 0, reply
     assert reply["removed"] == ["D002", "R001"]
     assert reply["folder"] == str(three)
-    assert sorted(path.name for path in three.glob("*.json")) == ["D001.json", "record.json"]
+    assert sorted(path.name for path in three.glob("*.json")) == [
+        "D001.json", "next-D.json", "next-R.json", "record.json",
+    ]  # fmt: skip
     assert not links_file(repo, "D002").exists()
     assert [path.name for path in (repo / "blueprint").iterdir()] == ["auth"]
     assert counters(repo) == {"D": 3, "C": 1, "R": 2}

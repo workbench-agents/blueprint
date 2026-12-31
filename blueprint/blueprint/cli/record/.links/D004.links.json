@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "0179180ec8691cc4",
   "anchors": [
     {
@@ -30,7 +30,7 @@
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 6,
       "name": "read_record: another name is refused: one folder per record, named by its short name",
-      "fingerprint": "c454-90956ec4cb788e6e"
+      "fingerprint": "609a-a15da8ece6a2aa25"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
@@ -74,13 +74,13 @@
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
       "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: a record's folder may hold the folders of other records; test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: one folder per record, named by its short name",
-      "fingerprint": "e377-b39e58e8e84aa737"
+      "fingerprint": "e377-50cbfcd1289e7339"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "lines": 20,
+      "lines": 19,
       "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: one folder per record, named by its short name",
-      "fingerprint": "af34-c0bccd58a239af29"
+      "fingerprint": "af34-5a04e3f1bc0c80e1"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
@@ -104,7 +104,7 @@
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 8,
       "name": "test_init_creates_the_top_record_and_replies_as_record_create: records live in blueprint/ at the root of the repository",
-      "fingerprint": "3a9d-d9ef0d9ee1906e71"
+      "fingerprint": "3a9d-f8eb348499c11f9f"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",

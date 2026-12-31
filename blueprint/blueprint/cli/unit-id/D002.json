@@ -1,7 +1,7 @@
 {
   "id": "D002",
-  "title": "The next free number of each kind is kept in record.json",
-  "statement": "`record.json` stores the next free number for each kind of unit, and the CLI hands out a unit's number from it.",
-  "why": "The number of a removed unit is then never handed out again.",
+  "title": "The next free number of each kind is kept in a file of its own",
+  "statement": "A record's `next-D.json`, `next-C.json` and `next-R.json` each hold the next free number of one kind of unit, and the CLI hands out a unit's number from it. A kind that never had a unit has no file, and its next number is 1.",
+  "why": "The number of a removed unit is then never handed out again, and two branches that add units of different kinds to one record do not conflict ([[R007]]). The user's decision, #183.",
   "topic": "data"
 }

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "26d0b2238873401d",
   "anchors": [
     {
@@ -20,7 +20,7 @@
       "file": "tests/github/workflows/test_records.py",
       "lines": 21,
       "name": "test_a_record_the_cli_refuses_is_printed_with_the_refusal_and_the_others_with_their_issues: A record the CLI refuses, as a folder whose name is no short name, is printed with that refusal, and the others still are",
-      "fingerprint": "f028-0b0a97af522398b2"
+      "fingerprint": "f028-e79c86438b7f901a"
     },
     {
       "file": "tests/github/workflows/test_records.py",
@@ -38,13 +38,13 @@
       "file": "tests/github/workflows/test_records.py",
       "lines": 14,
       "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: it fails and prints what it got when there is no reply it can read",
-      "fingerprint": "02ee-fcecf97e0dd6de7f"
+      "fingerprint": "02ee-6df03d20182ceec4"
     },
     {
       "file": "tests/github/workflows/test_records.py",
       "lines": 17,
       "name": "test_the_issues_of_every_invalid_record_are_printed_each_with_its_fix: it fails and prints the issues of each invalid record, with their fix",
-      "fingerprint": "1afa-325dd77356461ff5"
+      "fingerprint": "1afa-47ffac74bb2e9eb0"
     },
     {
       "file": "tests/github/workflows/test_records.py",

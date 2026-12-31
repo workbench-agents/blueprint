@@ -1,7 +1,7 @@
 {
   "id": "D002",
-  "title": "A damaged record.json is repaired by hand",
-  "statement": "When `record.json` cannot be used, a command that needs it answers `failed`; one that counts units, such as `links check`, needs that of every record it counts, but not its counters. `record validate` reports the fault as part of its answer, and the user repairs it by hand.",
+  "title": "A damaged record.json or counter file is repaired by hand",
+  "statement": "When `record.json` or a counter file ([[unit-id:D002]]) cannot be used, a command that needs it answers `failed`; one that counts units, such as `links check`, needs the `record.json` of every record it counts, but no counter. `record validate` reports the fault in its answer, and the user repairs it by hand.",
   "why": "Nothing of a record can be read without the file that says what the record is. Whether it is a system decides which of its units count ([[links:D042]]), and a wrong number looks as good as a right one.",
   "topic": "interface",
   "section": "failure"

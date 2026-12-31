@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "325699bdb8e34f8c",
   "anchors": [
     {
@@ -32,7 +32,7 @@
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 23,
       "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: The issues are one list, not grouped",
-      "fingerprint": "af34-273cfb19c96733e8"
+      "fingerprint": "af34-1a44712efad06320"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",

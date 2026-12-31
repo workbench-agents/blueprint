@@ -1,11 +1,11 @@
 {
-  "state": "verified",
-  "wording": "c64e3656b2a43f35",
+  "state": "implemented",
+  "wording": "a2ea34e2410943f1",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/batch.py",
       "lines": 5,
-      "name": "sync judge, verify judge: A command that needs record.json answers failed when it cannot be used",
+      "name": "sync judge, verify judge: A command that needs record.json or a counter answers failed when it cannot be used",
       "fingerprint": "2e88-b8ed7198c4abceb1"
     },
     {
@@ -17,7 +17,7 @@
     {
       "file": "plugin/cli/blueprint/outline/commands.py",
       "lines": 1,
-      "name": "outline revise: A command that needs record.json answers failed when it cannot be used",
+      "name": "outline revise: A command that needs record.json or a counter answers failed when it cannot be used",
       "fingerprint": "e9be-e9be349dff967fa3"
     },
     {
@@ -29,32 +29,26 @@
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 1,
-      "name": "record create --under: A command that needs record.json answers failed when it cannot be used",
+      "name": "record create --under: A command that needs record.json or a counter answers failed when it cannot be used",
       "fingerprint": "bdee-bdeea432b24d86f7"
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
-      "lines": 14,
-      "name": "types, record: A command that needs record.json answers failed when it cannot be used",
-      "fingerprint": "f3d0-13e7c41b5f243dd7"
+      "lines": 8,
+      "name": "record: A command that needs record.json or a counter answers failed when it cannot be used",
+      "fingerprint": "e05e-61568c83fcab0406"
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",
       "lines": 5,
-      "name": "types: One that counts units does not need its counters",
+      "name": "types: One that counts units needs no counter",
       "fingerprint": "f3d0-ed8ef5e88c42e340"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 9,
+      "lines": 22,
       "name": "counter_faults: The user repairs it by hand",
-      "fingerprint": "b41d-ce119a588fee864f"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/store.py",
-      "lines": 12,
-      "name": "read_record: does not fit: The user repairs it by hand",
-      "fingerprint": "f023-fff428c56070ef60"
+      "fingerprint": "c796-470f7acda0a6f7f1"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
@@ -63,27 +57,39 @@
       "fingerprint": "f023-0ae79e61626e59cd"
     },
     {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 8,
+      "name": "read_stored: does not fit: The user repairs it by hand",
+      "fingerprint": "987d-2f613202a98bc3f6"
+    },
+    {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 17,
+      "lines": 10,
+      "name": "counter_issues: Record validate reports the fault as part of its answer",
+      "fingerprint": "9287-cd0a8b98e5f0b693"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 14,
       "name": "record_issues: Record validate reports the fault as part of its answer",
-      "fingerprint": "7f31-c15eee3822b18c10"
+      "fingerprint": "7f31-283256bda1cabec9"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 1,
-      "name": "unit create: A command that needs record.json answers failed when it cannot be used",
+      "name": "unit create: A command that needs record.json or a counter answers failed when it cannot be used",
       "fingerprint": "a585-a585d192f298bbeb"
     },
     {
       "file": "plugin/cli/blueprint/unit/link.py",
       "lines": 1,
-      "name": "unit link: A command that needs record.json answers failed when it cannot be used",
+      "name": "unit link: A command that needs record.json or a counter answers failed when it cannot be used",
       "fingerprint": "d59b-d59b47b90650918c"
     },
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 1,
-      "name": "unit revise: A command that needs record.json answers failed when it cannot be used",
+      "name": "unit revise: A command that needs record.json or a counter answers failed when it cannot be used",
       "fingerprint": "a585-a585d192f298bbeb"
     }
   ],
@@ -91,13 +97,13 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_batch.py",
       "lines": 6,
-      "name": "test_a_record_with_a_counter_too_low_is_not_judged: A command that needs record.json answers failed when it cannot be used",
+      "name": "test_a_record_with_a_counter_too_low_is_not_judged: A command that needs record.json or a counter answers failed when it cannot be used",
       "fingerprint": "bef6-3c2b9ed5e9039d5f"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_batch.py",
       "lines": 9,
-      "name": "test_every_record_that_cannot_be_used_is_named_at_once: A command that needs record.json answers failed when it cannot be used",
+      "name": "test_every_record_that_cannot_be_used_is_named_at_once: A command that needs record.json or a counter answers failed when it cannot be used",
       "fingerprint": "bef6-3287c1be13d24ecd"
     },
     {
@@ -109,7 +115,7 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
-      "name": "test_units_are_counted_while_a_counter_is_too_low: One that counts units does not need its counters",
+      "name": "test_units_are_counted_while_a_counter_is_too_low: One that counts units needs no counter",
       "fingerprint": "3d02-c26422ad4254ac28"
     },
     {
@@ -121,14 +127,14 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 7,
-      "name": "record create --under: A command that needs record.json answers failed when it cannot be used",
+      "name": "record create --under: A command that needs record.json or a counter answers failed when it cannot be used",
       "fingerprint": "c4b5-b9ac0c9c89e11107"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
-      "lines": 5,
-      "name": "test_a_system_has_a_state_while_a_counter_of_a_component_is_too_low: One that counts units does not need its counters",
-      "fingerprint": "79b1-d4f0826252456487"
+      "lines": 4,
+      "name": "test_a_system_has_a_state_while_a_counter_of_a_component_is_too_low: One that counts units needs no counter",
+      "fingerprint": "79b1-95c3adcb0d43daca"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
@@ -139,41 +145,48 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
       "lines": 7,
-      "name": "test_a_counter_at_or_below_an_existing_unit_is_a_conflict: A command that needs record.json answers failed when it cannot be used",
-      "fingerprint": "91c9-cad919c7fbdc474a"
+      "name": "test_a_counter_at_or_below_an_existing_unit_is_a_conflict: A command that needs record.json or a counter answers failed when it cannot be used",
+      "fingerprint": "91c9-c07d8c194eff24e8"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "lines": 20,
-      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: A command that needs record.json answers failed when it cannot be used",
-      "fingerprint": "af34-c0bccd58a239af29"
+      "lines": 22,
+      "name": "test_a_counter_file_that_cannot_be_used_is_refused_and_validated_with_the_same_words: A command that needs record.json or a counter answers failed when it cannot be used; test_a_counter_file_that_cannot_be_used_is_refused_and_validated_with_the_same_words: Record validate reports the fault as part of its answer",
+      "fingerprint": "af34-cf4790d881d2120c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 19,
+      "name": "test_a_malformed_record_file_is_refused_with_a_hint_naming_the_field: A command that needs record.json or a counter answers failed when it cannot be used",
+      "fingerprint": "af34-5a04e3f1bc0c80e1"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
       "lines": 8,
-      "name": "test_a_record_file_that_is_not_a_json_object_is_refused: A command that needs record.json answers failed when it cannot be used",
+      "name": "test_a_record_file_that_is_not_a_json_object_is_refused: A command that needs record.json or a counter answers failed when it cannot be used",
       "fingerprint": "1cee-1351c102aa145821"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "lines": 25,
-      "name": "the commands that write to the record: A command that needs record.json answers failed when it cannot be used; each fault is told to the user: The user repairs it by hand",
-      "fingerprint": "af34-2a40190da17c8de2"
+      "lines": 28,
+      "name": "the commands that write to the record: A command that needs record.json or a counter answers failed when it cannot be used; each fault is told to the user: The user repairs it by hand",
+      "fingerprint": "af34-e5b3dd7c846f9fe8"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 23,
       "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: Record validate reports the fault as part of its answer",
-      "fingerprint": "af34-273cfb19c96733e8"
+      "fingerprint": "af34-1a44712efad06320"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "lines": 8,
+      "lines": 9,
       "name": "test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind: Record validate reports the fault as part of its answer",
-      "fingerprint": "71ea-ac369357c25bcb4c"
+      "fingerprint": "71ea-49a9ab994fb7289b"
     }
   ],
   "references": {
-    "links:D042": "4a52de04ee58c07a"
+    "links:D042": "4a52de04ee58c07a",
+    "unit-id:D002": "3b21b2df86b1275f"
   }
 }

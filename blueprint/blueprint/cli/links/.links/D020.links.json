@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "d415cb177a2e815b",
   "anchors": [
     {
@@ -74,7 +74,7 @@
       "file": "tests/github/workflows/test_records.py",
       "lines": 14,
       "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: apart from the check of a pull request, which validates the records",
-      "fingerprint": "02ee-fcecf97e0dd6de7f"
+      "fingerprint": "02ee-6df03d20182ceec4"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",

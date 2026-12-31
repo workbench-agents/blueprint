@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "859ca89d6a872bf2",
   "anchors": [
     {
@@ -112,9 +112,9 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 8,
+      "lines": 10,
       "name": "unit create: a command validates everything before it writes",
-      "fingerprint": "d248-be922b774d5cf068"
+      "fingerprint": "d248-0a5d5642bfe4b88f"
     },
     {
       "file": "plugin/cli/blueprint/unit/link.py",
@@ -260,7 +260,7 @@
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 14,
       "name": "test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it: a command validates everything before it writes",
-      "fingerprint": "0d9a-6bccd25580222f7e"
+      "fingerprint": "0d9a-3ce275b29cb5b536"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
@@ -288,9 +288,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_store.py",
-      "lines": 25,
+      "lines": 28,
       "name": "test_no_write_to_a_record_goes_on_until_the_user_has_repaired_its_file: a command validates everything before it writes",
-      "fingerprint": "af34-2a40190da17c8de2"
+      "fingerprint": "af34-e5b3dd7c846f9fe8"
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
@@ -350,7 +350,7 @@
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 13,
       "name": "test_a_refused_create_writes_nothing_and_uses_up_no_number: a command validates everything before it writes",
-      "fingerprint": "af34-a08ddd8613335712"
+      "fingerprint": "af34-8b17bc79c0db7e50"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
@@ -390,9 +390,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 17,
+      "lines": 19,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: run a second time it is harmless or refused with a code that says why, and never does the work again",
-      "fingerprint": "2616-f54511bfccbb588e"
+      "fingerprint": "2616-1030d525c38ec097"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
@@ -434,7 +434,7 @@
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 13,
       "name": "test_revising_a_unit_that_is_not_there_names_the_ones_that_are: a command validates everything before it writes",
-      "fingerprint": "3079-6915b723ede18c5d"
+      "fingerprint": "3079-f091f7dd793343f7"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",

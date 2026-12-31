@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "59e3c7cf29d4a119",
   "anchors": [
     {
@@ -28,9 +28,9 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
-      "lines": 3,
+      "lines": 1,
       "name": "create: the unit written: unit create auth --kind D adds a unit of that kind",
-      "fingerprint": "a288-bc76b3fc267c9662"
+      "fingerprint": "3bfd-3bfd02c346309322"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",

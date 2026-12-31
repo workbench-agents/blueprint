@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "0475f4af018b4c50",
   "anchors": [
     {
@@ -43,7 +43,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 17,
-      "name": "test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised: With no name every record is checked; test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised: It answers valid, checked, and for each invalid record only its number of issues and the count by kind; test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised: detail names the call that returns one record's issues",
+      "name": "test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised: It answers valid, checked, and for each invalid record only its number of issues and the count by kind; test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised: detail names the call that returns one record's issues; test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised: With no name every record is checked",
       "fingerprint": "31a3-555e126e145b5a0d"
     },
     {
@@ -54,9 +54,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",
-      "lines": 12,
-      "name": "test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name: With no name every record is checked; test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name: It answers valid, checked, and for each invalid record only its number of issues and the count by kind",
-      "fingerprint": "638c-1b9ed9263d10af76"
+      "lines": 11,
+      "name": "test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name: It answers valid, checked, and for each invalid record only its number of issues and the count by kind; test_validate_without_a_name_sums_the_issues_of_both_records_of_a_duplicated_name: With no name every record is checked",
+      "fingerprint": "638c-99af22a04bff0909"
     }
   ],
   "references": {}

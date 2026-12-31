@@ -40,7 +40,7 @@ def script() -> str:
 def test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read(tmp_path, links, exit_status, said):
     folder = tmp_path / "blueprint" / "auth"
     folder.mkdir(parents=True)
-    record = AUTH | {"schema_version": 1, "next_number": {"D": 2, "C": 1, "R": 1}}
+    record = AUTH | {"schema_version": 1}
     (folder / "record.json").write_text(json.dumps(record))
     add_unit(tmp_path, "D001")
     (tmp_path / "a.py").write_text("edited = True\n")
@@ -64,7 +64,7 @@ def test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read(tmp_path, 
 def test_every_stale_unit_is_printed_with_its_reasons_and_the_lines_that_changed_or_were_lost(tmp_path):
     folder = tmp_path / "blueprint" / "auth"
     folder.mkdir(parents=True)
-    record = AUTH | {"schema_version": 1, "next_number": {"D": 3, "C": 1, "R": 1}}
+    record = AUTH | {"schema_version": 1}
     (folder / "record.json").write_text(json.dumps(record))
     code = "def login(user):\n    return check(user)\n"
     anchor = {"file": "a.py", "lines": 2, "fingerprint": code_fingerprint(code), "name": "login"}
@@ -95,7 +95,7 @@ def test_every_stale_unit_is_printed_with_its_reasons_and_the_lines_that_changed
 def test_a_unit_that_a_stale_one_cites_is_printed_as_reworded_or_gone(tmp_path):
     folder = tmp_path / "blueprint" / "auth"
     folder.mkdir(parents=True)
-    record = AUTH | {"schema_version": 1, "next_number": {"D": 4, "C": 1, "R": 1}}
+    record = AUTH | {"schema_version": 1}
     (folder / "record.json").write_text(json.dumps(record))
     add_unit(tmp_path, "D001")
     add_unit(tmp_path, "D002")

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "0debf857e47d267d",
   "anchors": [
     {
@@ -42,9 +42,9 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
-      "lines": 14,
+      "lines": 17,
       "name": "test_a_file_that_is_no_part_of_the_record_is_a_structure_issue: an issue in a record's folder names the entry in file, a folder's name too",
-      "fingerprint": "e8d9-e5f11bca766c945f"
+      "fingerprint": "e8d9-7cf403dcf140f35c"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",

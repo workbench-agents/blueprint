@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "9403c99a14268210",
   "anchors": [
     {
@@ -30,6 +30,6 @@
     }
   ],
   "references": {
-    "commands:D012": "1f8cddd740fec7a6"
+    "commands:D012": "59b2d91668798d49"
   }
 }

@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "7635fea28c752eeb",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/records.md",
       "lines": 1,
       "name": "the skill records: design decisions are kept in records",
-      "fingerprint": "5c39-5c39fa057ac5f863"
+      "fingerprint": "16b7-16b70db51a267c16"
     },
     {
       "file": "plugin/cli/blueprint/record/model.py",
@@ -16,9 +16,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/model.py",
-      "lines": 12,
+      "lines": 2,
       "name": "RecordFile: design decisions are kept in records",
-      "fingerprint": "2de0-b907469cfcbaff3b"
+      "fingerprint": "2de0-76ecc43fa2a90fbe"
     },
     {
       "file": "plugin/cli/blueprint/record/model.py",
@@ -43,8 +43,8 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 9,
-      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: design decisions are kept in records; test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: one record model serves every kind of thing that is designed",
-      "fingerprint": "e377-b39e58e8e84aa737"
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: one record model serves every kind of thing that is designed; test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: design decisions are kept in records",
+      "fingerprint": "e377-50cbfcd1289e7339"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_model.py",

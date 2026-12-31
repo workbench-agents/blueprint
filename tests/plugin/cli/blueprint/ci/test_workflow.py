@@ -39,7 +39,7 @@ def project(tmp_path) -> Path:
     root = tmp_path / "project"
     folder = root / "blueprint" / "auth"
     folder.mkdir(parents=True)
-    record = AUTH | {"schema_version": 1, "next_number": {"D": 1, "C": 1, "R": 1}}
+    record = AUTH | {"schema_version": 1}
     (folder / "record.json").write_text(json.dumps(record))
     (root / "a.py").write_text("edited = True\n")
     (root / ".workbench.toml").write_text('[caliper]\nversion = "9.9.9"\n\n[blueprint]\nversion = "1.2.3"\n')
@@ -75,7 +75,7 @@ def check(root: Path, records: str = REAL, links: str = REAL) -> tuple[int, str,
 
 
 def link(project: Path, links: str) -> None:
-    record = AUTH | {"schema_version": 1, "next_number": {"D": 2, "C": 1, "R": 1}}
+    record = AUTH | {"schema_version": 1}
     (project / "blueprint" / "auth" / "record.json").write_text(json.dumps(record))
     add_unit(project, "D001")
     write_links(project, "D001", links)

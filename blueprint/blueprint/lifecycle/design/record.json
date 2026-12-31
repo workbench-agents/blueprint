@@ -4,10 +4,5 @@
   "types": [
     "skill"
   ],
-  "schema_version": 1,
-  "next_number": {
-    "D": 17,
-    "C": 1,
-    "R": 9
-  }
+  "schema_version": 1
 }

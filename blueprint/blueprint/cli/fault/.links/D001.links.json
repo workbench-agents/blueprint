@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "d1460e6895dd3194",
   "anchors": [
     {
@@ -94,9 +94,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
-      "lines": 10,
+      "lines": 14,
       "name": "record_issues: record.json: Another fault may hide it",
-      "fingerprint": "2c82-3f73338b8771ec0d"
+      "fingerprint": "7f31-283256bda1cabec9"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",
@@ -306,7 +306,7 @@
     }
   ],
   "references": {
-    "record-validate:D004": "4afca0d12af39d2b",
+    "record-validate:D004": "b42311d306cfc307",
     "record-validate:D024": "d48bf885f7a51638"
   }
 }

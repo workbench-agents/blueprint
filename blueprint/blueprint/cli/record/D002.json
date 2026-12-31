@@ -1,7 +1,7 @@
 {
   "id": "D002",
   "title": "A record is a folder of JSON: one file per unit, plus record.json",
-  "statement": "A record is a folder that holds one JSON file for each unit, and `record.json`.",
+  "statement": "A record is a folder that holds one JSON file for each unit, `record.json`, and a counter file for each kind of unit it has had ([[unit-id:D002]]).",
   "why": "One unit can be referenced and read without parsing the rest, and a unit's history is the git log of its file.",
   "topic": "data"
 }

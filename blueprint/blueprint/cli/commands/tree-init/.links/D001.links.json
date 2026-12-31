@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5ae40aa0391dbd5b",
   "anchors": [
     {
@@ -92,7 +92,7 @@
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 8,
       "name": "test_init_creates_the_top_record_and_replies_as_record_create: tree init creates the top record in blueprint/<short_name>/; test_init_creates_the_top_record_and_replies_as_record_create: from the same JSON as record create, and it replies as it does",
-      "fingerprint": "3a9d-d9ef0d9ee1906e71"
+      "fingerprint": "3a9d-f8eb348499c11f9f"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",

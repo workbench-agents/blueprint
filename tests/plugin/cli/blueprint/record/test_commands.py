@@ -13,7 +13,6 @@ from blueprint.tree import store as tree
 from blueprint.unit.model import UNIT_NUMBER_SHAPE
 from tests.plugin.cli.blueprint.support import (
     AUTH,
-    COUNTERS,
     LINKED_LINKS,
     SYSTEM,
     UNIT,
@@ -35,10 +34,7 @@ from tests.plugin.cli.blueprint.support import (
 def test_a_created_record_is_returned_by_show(repo, cli):
     code, created = cli("tree", "init", stdin=AUTH)
     assert code == 0, created
-    expected = AUTH | {
-        "schema_version": 1,
-        "next_number": COUNTERS,
-    }
+    expected = AUTH | {"schema_version": 1}
     assert created["record"] == expected
     assert json.loads(record_file(repo).read_text()) == expected
 
@@ -664,7 +660,7 @@ def test_remove_names_every_record_inside_the_one_it_refuses(two_records, cli):
 def test_a_lone_record_that_is_not_directly_in_the_records_folder_is_no_top_and_is_removed(repo, cli):
     folder = repo / "blueprint" / "stray" / "auth"
     folder.mkdir(parents=True)
-    (folder / "record.json").write_text(json.dumps(AUTH | {"schema_version": 1, "next_number": COUNTERS}))
+    (folder / "record.json").write_text(json.dumps(AUTH | {"schema_version": 1}))
     commit_all(repo)
     code, reply = cli("record", "remove", "auth")
     assert code == 0, reply
@@ -698,7 +694,7 @@ def test_remove_refuses_the_top_record_but_not_one_misplaced_beside_it(repo, cli
     assert (repo / "blueprint" / "blueprint").is_dir()
 
     (repo / "blueprint" / "auth").mkdir()
-    record_file(repo).write_text(json.dumps(AUTH | {"schema_version": 1, "next_number": COUNTERS}))
+    record_file(repo).write_text(json.dumps(AUTH | {"schema_version": 1}))
     commit_all(repo)
     code, beside = cli("record", "remove", "auth")
     assert code == 0, beside

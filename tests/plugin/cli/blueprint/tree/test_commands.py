@@ -1,6 +1,6 @@
 import json
 
-from tests.plugin.cli.blueprint.support import AUTH, COUNTERS, SYSTEM
+from tests.plugin.cli.blueprint.support import AUTH, SYSTEM
 
 
 def test_init_creates_the_top_record_and_replies_as_record_create(repo, cli):
@@ -8,7 +8,7 @@ def test_init_creates_the_top_record_and_replies_as_record_create(repo, cli):
     assert code == 0, reply
     folder = repo / "blueprint" / "blueprint"
     assert reply["folder"] == str(folder)
-    expected = SYSTEM | {"schema_version": 1, "next_number": COUNTERS}
+    expected = SYSTEM | {"schema_version": 1}
     assert reply["record"] == expected
     assert json.loads((folder / "record.json").read_text()) == expected
 

@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "3caf500a741e7d20",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/creation.py",
-      "lines": 5,
+      "lines": 4,
       "name": "create: the version written: the schema version in record.json covers the folder",
-      "fingerprint": "44e0-4874162c114355eb"
+      "fingerprint": "44e0-6531c70924f956a6"
     },
     {
       "file": "plugin/cli/blueprint/record/model.py",
@@ -50,7 +50,7 @@
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 8,
       "name": "test_init_creates_the_top_record_and_replies_as_record_create: the schema version in record.json covers the folder",
-      "fingerprint": "3a9d-d9ef0d9ee1906e71"
+      "fingerprint": "3a9d-f8eb348499c11f9f"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
@@ -61,7 +61,7 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_store.py",
       "lines": 7,
-      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: the file holds id, title, statement and why; test_a_unit_file_holds_its_id_and_its_written_fields: it holds of, topic and section when the unit has them; test_a_unit_file_holds_its_id_and_its_written_fields: the schema version in record.json covers the folder",
+      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: the schema version in record.json covers the folder; test_a_unit_file_holds_its_id_and_its_written_fields: the file holds id, title, statement and why; test_a_unit_file_holds_its_id_and_its_written_fields: it holds of, topic and section when the unit has them",
       "fingerprint": "de81-0172a6666f3b1764"
     }
   ],

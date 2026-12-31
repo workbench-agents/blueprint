@@ -7,7 +7,6 @@ from blueprint.shared.reply import ErrorCode, RefusalError
 from blueprint.shared.stdin import read_model
 from blueprint.tree import store as tree
 from blueprint.tree.store import RECORD_FILE, RECORDS_FOLDER
-from blueprint.unit.model import Kind
 
 SCHEMA_COMMAND = "blueprint record schema"
 
@@ -41,7 +40,6 @@ def create(root: Path, new: NewRecord, under: str | None) -> tuple[RecordFile, P
     record = RecordFile(
         **new.model_dump(),
         schema_version=SCHEMA_VERSION,
-        next_number=dict.fromkeys(Kind, 1),
     )
     with repo.locked(root):
         folder = (top_folder(root) if under is None else under_folder(root, under)) / new.short_name
