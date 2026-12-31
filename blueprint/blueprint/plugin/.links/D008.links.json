@@ -161,5 +161,15 @@
       "fingerprint": "a7b6-0ac2ef49fd2d40dd"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "A pin whose last number has two digits, as 0.2.10, is read too",
+      "note": "pin.sh:14: the third `[0-9]+` written as `[0-9]` leaves `version = \"0.2.10\"` unread, so the launcher refuses a good pin. Every pin a test gives the shell has a last number of one digit (9.9.9, 1.2.3, 0.0.1, OWN 0.19.0, 0.2.9 in tests/plugin/hooks/test_release_note.py, where 0.2.10 is only the newest release). A first number of two digits is not tried either."
+    },
+    {
+      "claim": "In its own checkout reached through a symlinked folder: its own CLI too",
+      "note": "Line 42: the second `pwd -P` without its -P gives the path with the link, which differs from the git root's, so the pinned release runs in place of the checkout's code (tried in a scratch copy: it looks up 0.0.1). P12 and P13 run in a folder with no link on its path; the two symlink tests of tests/plugin/bin/test_blueprint.py link the launcher itself, not the checkout."
+    }
+  ]
 }

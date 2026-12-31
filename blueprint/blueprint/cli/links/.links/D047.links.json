@@ -71,5 +71,11 @@
       "fingerprint": "b80d-e4b118ea1a04009f"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "deeper than its first line, where that is the first that is not empty",
+      "note": "In cut_off (code.py:138) `if line.strip()` can be dropped, or content.cut(...)[0] taken, with every test green: an empty line has depth 1. A proof that starts at the empty line above a method and ends with it is then refused when another method follows, and one cut off in a body indented by one tab is linked. No proof of cut_off starts at an empty line; the only such case, P4's last, runs to the end of the file."
+    }
+  ]
 }
