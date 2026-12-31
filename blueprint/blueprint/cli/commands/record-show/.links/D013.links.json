@@ -43,7 +43,13 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 11,
-      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: With --citations, record show adds citations: for each unit shown, cites and cited_by; test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: cited_by holds the units anywhere in the tree, with --unit too; test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: Each as auth:D003; test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: Without the switch the reply is unchanged",
+      "name": "test_show_of_several_units_with_citations_names_every_unit_that_cites_each: With --citations, record show adds citations: for each unit shown, cites and cited_by; test_show_of_several_units_with_citations_names_every_unit_that_cites_each: cited_by holds the units anywhere in the tree, with --unit too",
+      "fingerprint": "e1e1-df73388a9ccab03c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: With --citations, record show adds citations: for each unit shown, cites and cited_by; test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: Each as auth:D003; test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: cited_by holds the units anywhere in the tree, with --unit too; test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: Without the switch the reply is unchanged",
       "fingerprint": "5b11-50382924d3aeface"
     },
     {

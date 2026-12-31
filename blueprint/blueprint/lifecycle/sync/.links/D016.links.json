@@ -41,6 +41,12 @@
       "fingerprint": "d81e-8412752cbc89d918"
     },
     {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 8,
+      "name": "test_of_two_places_with_the_same_text_the_one_left_out_is_told: the name of an anchor or a proof says the claim it carries",
+      "fingerprint": "758f-62e8e16dff0eaec5"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 20,
       "name": "test_a_judgement_that_does_not_fit_itself_is_refused: in a few words",
