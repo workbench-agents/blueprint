@@ -44,7 +44,7 @@
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 6,
       "name": "test_a_folder_above_the_repository_that_is_not_ascii_does_not_run_the_command: It searches the text of the links files for the path, and runs the command only when one names it",
-      "fingerprint": "9305-c49f71d7e84bfeaa"
+      "fingerprint": "9305-8c1ada160184033f"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
@@ -74,11 +74,5 @@
   "references": {
     "plugin:D015": "dbb1df5f24b2065a",
     "record:D003": "01f7b804b0fd04d6"
-  },
-  "unproven": [
-    {
-      "claim": "Nor for one with a space in its path, which is plain ASCII",
-      "note": "linked-units.sh:41 drops ' -~' from the path and asks the command when anything is left. With '!-~', the printable characters without the space, each unlinked file with a space in its path runs the command. The unlinked files of the tests (login.pyi, login.py, gone/x.py, outside.py, unlinked.py, App.ts) have none, and P6's path with a space is linked. An unlinked 'src/a b.py' in P3 would prove it."
-    }
-  ]
+  }
 }

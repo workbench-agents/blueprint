@@ -42,9 +42,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
-      "lines": 20,
+      "lines": 23,
       "name": "test_a_later_crash_leaves_the_report_of_an_earlier_one: one file for each crash, which only the user can read",
-      "fingerprint": "af34-85bc1cbef5d44c97"
+      "fingerprint": "af34-83ed354b7373a480"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
@@ -53,11 +53,5 @@
       "fingerprint": "e165-005ee7c05cfebd84"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Each crash writes one text file, a file of its own",
-      "note": "The name is `{now:%Y%m%dT%H%M%S}-{pid}.txt`. P3 goes through the second, minute, hour, day and process number, not the month or the year: with %m or %Y dropped, a crash of the same process number a month or a year later to the second overwrites the earlier report and every test stays green. Two more cases in P3 (2026-02-01 and 2027-01-01, at 12:00:00) prove it. Rare in use."
-    }
-  ]
+  "references": {}
 }

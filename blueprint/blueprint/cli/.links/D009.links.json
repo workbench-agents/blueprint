@@ -41,6 +41,18 @@
       "fingerprint": "9173-bd2acee20433aa10"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 10,
+      "name": "test_two_records_with_one_short_name_are_each_reported_and_the_name_is_refused: All that record validate reports sits in an ok reply, damaged files too",
+      "fingerprint": "c506-fc559bece11229d4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 11,
+      "name": "test_units_whose_of_form_a_loop_are_all_shown_at_the_top_with_their_of: A misplaced unit or an empty required place sits in an ok reply",
+      "fingerprint": "66a1-b281eaf02c7a9133"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 18,
       "name": "test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer: All that record validate reports sits in an ok reply, damaged files too",
@@ -63,6 +75,18 @@
       "lines": 7,
       "name": "test_a_record_folder_whose_name_is_no_short_name_is_invalid_in_the_summary: All that record validate reports sits in an ok reply, damaged files too",
       "fingerprint": "0c30-0023eb2ef646ed25"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 17,
+      "name": "test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_when_shown: A misplaced unit or an empty required place sits in an ok reply",
+      "fingerprint": "3927-deafdfcfe23ee2e8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 8,
+      "name": "test_a_unit_at_or_above_its_counter_is_an_issue_for_each_kind: All that record validate reports sits in an ok reply, damaged files too",
+      "fingerprint": "71ea-ac369357c25bcb4c"
     }
   ],
   "references": {}

@@ -91,10 +91,13 @@ def test_the_report_is_saved_in_the_home_folder_when_no_state_folder_is_set(caps
         (datetime(2026, 1, 1, 12, 1, 0, tzinfo=UTC), 1),
         (datetime(2026, 1, 1, 13, 0, 0, tzinfo=UTC), 1),
         (datetime(2026, 1, 2, 12, 0, 0, tzinfo=UTC), 1),
+        (datetime(2026, 2, 1, 12, 0, 0, tzinfo=UTC), 1),
+        (datetime(2027, 1, 1, 12, 0, 0, tzinfo=UTC), 1),
     ],
 )
 def test_a_later_crash_leaves_the_report_of_an_earlier_one(capsys, monkeypatch, tmp_path, second):
-    # Another process in the same second, and the same process number a second, a minute, an hour and a day later.
+    # Another process in the same second, and the same process number a second, a minute, an hour, a day, a month and a
+    # year later.
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path))
     register(monkeypatch, Command("test", "crash", "crashes", crashing))
     for at, process in ((datetime(2026, 1, 1, 12, 0, 0, tzinfo=UTC), 1), second):

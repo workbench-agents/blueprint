@@ -10,9 +10,9 @@
     },
     {
       "file": ".github/workflows/records.yml",
-      "lines": 6,
-      "name": "the loop: it fails and prints what it got when there is no reply it can read; the loop: it fails and prints the issues of each invalid record, with their fix; the loop: A record the CLI refuses, as a folder whose name is no short name, is printed with that refusal, and the others still are",
-      "fingerprint": "5bba-a55d96aa7907aa1b"
+      "lines": 7,
+      "name": "the loop, and the failure after it: it fails and prints what it got when there is no reply it can read; the loop, and the failure after it: it fails and prints the issues of each invalid record, with their fix; the loop, and the failure after it: A record the CLI refuses, as a folder whose name is no short name, is printed with that refusal, and the others still are",
+      "fingerprint": "5bba-d64b0052b9ab5b28"
     }
   ],
   "proofs": [
