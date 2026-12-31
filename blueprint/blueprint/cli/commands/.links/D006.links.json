@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5e6b45636c8be3d0",
   "anchors": [
     {
@@ -24,7 +24,7 @@
       "file": "plugin/cli/blueprint/links/commands.py",
       "lines": 16,
       "name": "links COMMANDS: A command reports where the units stand; links COMMANDS: A command reads or writes a unit with its links",
-      "fingerprint": "977a-d60ec8270aea1137"
+      "fingerprint": "977a-fedc1e8ba69bd346"
     },
     {
       "file": "plugin/cli/blueprint/outline/commands.py",

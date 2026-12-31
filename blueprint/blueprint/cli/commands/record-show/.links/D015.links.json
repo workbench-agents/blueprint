@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "3df5c8e091eaef35",
   "anchors": [
     {
@@ -24,7 +24,7 @@
       "file": "plugin/cli/blueprint/record/state.py",
       "lines": 12,
       "name": "state_of: The state of a record is computed from the links files",
-      "fingerprint": "7c54-4102fb182995e735"
+      "fingerprint": "7c54-d6cc9781d963c8d6"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",

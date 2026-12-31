@@ -1,0 +1,22 @@
+{
+  "state": "implemented",
+  "wording": "c29944ce3c9a97cc",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "judged only when the user names it or its record, or asks for all; one that its own code or text carries out is linked, a rule for the components is not",
+      "fingerprint": "b3d8-b3d891f465cc360f"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "those left are counted in the report",
+      "fingerprint": "d0e9-d0e99012d08102b0"
+    }
+  ],
+  "proofs": [],
+  "references": {
+    "links:D042": "4a52de04ee58c07a"
+  }
+}
