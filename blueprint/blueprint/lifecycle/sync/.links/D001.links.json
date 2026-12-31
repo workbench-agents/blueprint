@@ -1,6 +1,6 @@
 {
-  "state": "verified",
-  "wording": "96c5600e841d254e",
+  "state": "implemented",
+  "wording": "9ccd9c610fef6663",
   "anchors": [
     {
       "file": ".github/workflows/stale-units.yml",
@@ -11,13 +11,13 @@
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "links each planned unit it is given to its code and tests",
+      "name": "links each planned unit it is given, once found in step, to its code and tests",
       "fingerprint": "4a9a-4a9a5ab295946f42"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
-      "name": "links each planned unit it is given to its code and tests; after the code changes, takes each unit the stale check reports",
+      "name": "links each planned unit it is given, once found in step, to its code and tests; after the code changes, takes each unit the stale check reports",
       "fingerprint": "47f1-47f1a4832bd0b019"
     },
     {
@@ -35,7 +35,7 @@
     {
       "file": "plugin/cli/blueprint/links/batch.py",
       "lines": 14,
-      "name": "write: links each planned unit it is given to its code and tests",
+      "name": "write: links each planned unit it is given, once found in step, to its code and tests",
       "fingerprint": "be20-93959b7b781abd27"
     },
     {
@@ -47,19 +47,19 @@
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 2,
-      "name": "action_of: never linked: links each planned unit it is given to its code and tests",
+      "name": "action_of: never linked: links each planned unit it is given, once found in step, to its code and tests",
       "fingerprint": "abfd-512bfc120356b804"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
-      "name": "judge: only what is linked is written: links each planned unit it is given to its code and tests",
+      "name": "judge: only what is linked is written: links each planned unit it is given, once found in step, to its code and tests",
       "fingerprint": "137e-137ee3e28e5eeb86"
     },
     {
       "file": "plugin/skills/sync/SKILL.md",
       "lines": 1,
-      "name": "description: links each planned unit it is given to its code and tests",
+      "name": "description: links each planned unit it is given, once found in step, to its code and tests",
       "fingerprint": "c609-c60961eb691237a5"
     }
   ],
@@ -73,13 +73,13 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: links each planned unit it is given to its code and tests",
+      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: links each planned unit it is given, once found in step, to its code and tests",
       "fingerprint": "d81e-8412752cbc89d918"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 5,
-      "name": "test_a_proof_a_link_gains_is_told: links each planned unit it is given to its code and tests",
+      "name": "test_a_proof_a_link_gains_is_told: links each planned unit it is given, once found in step, to its code and tests",
       "fingerprint": "638c-b4b57fc73df8ac4c"
     },
     {
@@ -91,7 +91,7 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 12,
-      "name": "test_a_unit_not_in_step_is_not_linked: links it again, has its wording revised, or raises it with the user",
+      "name": "test_a_unit_not_in_step_is_not_linked: links each planned unit it is given, once found in step, to its code and tests; test_a_unit_not_in_step_is_not_linked: links it again, has its wording revised, or raises it with the user",
       "fingerprint": "af34-839f65dd1e45d9e0"
     },
     {
@@ -103,7 +103,7 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 14,
-      "name": "test_a_write_that_fails_names_the_units_linked_before_it: links each planned unit it is given to its code and tests",
+      "name": "test_a_write_that_fails_names_the_units_linked_before_it: links each planned unit it is given, once found in step, to its code and tests",
       "fingerprint": "cddd-dc5f3f6520b3a18b"
     },
     {
@@ -119,5 +119,7 @@
       "fingerprint": "b7e7-63a0d4eaf5aff6b8"
     }
   ],
-  "references": {}
+  "references": {
+    "sync:D005": "be1db3b5ea42ffbb"
+  }
 }

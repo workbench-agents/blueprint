@@ -1,12 +1,18 @@
 {
-  "state": "verified",
-  "wording": "19ed29d8d236edf2",
+  "state": "implemented",
+  "wording": "1e0ae13b6a5cb942",
   "anchors": [
     {
       "file": ".github/workflows/stale-units.yml",
       "lines": 19,
       "name": "the step that refuses stale units: the stale check refuses it",
       "fingerprint": "6bed-b04baccd9d7b16c9"
+    },
+    {
+      "file": "plugin/hooks/records-note.sh",
+      "lines": 1,
+      "name": "the note: a unit the change builds or alters is linked sooner",
+      "fingerprint": "d666-d666d5ed90651490"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
@@ -17,7 +23,7 @@
     {
       "file": "plugin/skills/sync/SKILL.md",
       "lines": 2,
-      "name": "when to use it: the stale check refuses it; when to use it: the session in charge runs sync when the pull request is ready to merge",
+      "name": "when to use it: the stale check refuses it; when to use it: the session in charge runs sync on the stale units when the pull request is ready to merge",
       "fingerprint": "1cad-9d8fc5d05004572f"
     }
   ],
@@ -29,11 +35,19 @@
       "fingerprint": "af34-adf3fa08ecde4a04"
     },
     {
+      "file": "tests/plugin/hooks/test_records_note.py",
+      "lines": 5,
+      "name": "test_claude_is_told_to_link_what_it_builds: a unit the change builds or alters is linked sooner",
+      "fingerprint": "b6fe-3d3d15d0b7a25f94"
+    },
+    {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 24,
       "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a warning after a commit or a push does not start it, and more commits may come first",
       "fingerprint": "af34-a0911c0e6819455a"
     }
   ],
-  "references": {}
+  "references": {
+    "plugin:D017": "5c01689b3d7e1424"
+  }
 }

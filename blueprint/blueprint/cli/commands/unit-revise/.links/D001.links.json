@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 4,
       "name": "the checks of a new unit are run",
-      "fingerprint": "471a-422fffe28a81484a"
+      "fingerprint": "95d4-53065ea4a2051b7a"
     },
     {
       "file": "plugin/cli/blueprint/unit/revise.py",

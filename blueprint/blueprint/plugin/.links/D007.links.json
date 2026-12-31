@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "1b4c89eee59fd28b",
+  "wording": "4d506fac492a4bc8",
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
@@ -31,6 +31,12 @@
       "lines": 3,
       "name": "the root: The settings are .workbench.toml at the repository's root",
       "fingerprint": "6200-fb421641fdd80470"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 2,
+      "name": "dispatch, help: help may still answer",
+      "fingerprint": "6c39-959e3d6eaa7443a8"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
@@ -201,6 +207,12 @@
       "lines": 5,
       "name": "test_a_command_stopped_by_the_settings_file_has_written_nothing: A file it cannot read stops every command",
       "fingerprint": "b1a8-7692de4d46560378"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 6,
+      "name": "test_help_is_given_where_the_settings_file_stops_every_command: help may still answer",
+      "fingerprint": "fccb-60dee2bc2b294bfd"
     },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",

@@ -1,7 +1,7 @@
 {
   "id": "D004",
   "title": "A failed reply carries a code, a message and a hint",
-  "statement": "`failed` is the reply to a command that did not do what was asked. It carries `error`, `message` and `hint`, and each hint says what can be done instead. After `internal` the state is unknown.",
+  "statement": "`failed` is the reply to a command that did not do what was asked. It carries `error`, `message` and `hint`, and each hint says what can be done instead. After `internal` the state is unknown. What a command left undone in an `ok` reply is in its fields, such as `own` ([[badge-setup:D004]]).",
   "why": "The agent acts on a code and a hint, not on free text.",
   "topic": "interface",
   "section": "failure"

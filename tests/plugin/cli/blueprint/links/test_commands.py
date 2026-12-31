@@ -280,6 +280,12 @@ def test_a_damaged_file_a_command_does_not_read_does_not_stop_it(linked, cli):
     assert cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})[0] == 0
 
 
+@pytest.mark.parametrize("unit", ["R001", "D009"])
+def test_a_damaged_links_file_with_no_unit_to_belong_to_does_not_stop_the_check(linked, cli, unit):
+    write_links(linked, unit, "{")
+    assert check(cli)["stale"] == []
+
+
 def test_the_damaged_files_of_every_record_are_named_with_the_command_for_each(linked, cli):
     edit_record(linked, types=["system", "code"])
     cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})

@@ -1,6 +1,6 @@
 {
-  "state": "verified",
-  "wording": "9752597511741392",
+  "state": "implemented",
+  "wording": "22026b3524a0ccc8",
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
@@ -17,7 +17,7 @@
     {
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 8,
-      "name": "only after a commit or a push: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "name": "only after a commit or a push: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes; the plain forms only: it does not see every form of the two commands",
       "fingerprint": "58bf-fc8edbc164308ae0"
     },
     {
@@ -101,5 +101,7 @@
       "fingerprint": "af34-4db7528b6c552109"
     }
   ],
-  "references": {}
+  "references": {
+    "plugin:D012": "a684cdc577e7b27c"
+  }
 }

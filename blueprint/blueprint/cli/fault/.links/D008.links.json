@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "75bce9e3614cf688",
+  "wording": "419836d457da16c5",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/commands.py",
@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/links/report.py",
       "lines": 12,
-      "name": "every record: Any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "every record: any damaged unit of the tree, or links file of a decision or constraint, stops links check, sync judge and verify",
       "fingerprint": "3746-0d50c35349ea9e82"
     },
     {
@@ -45,6 +45,18 @@
       "fingerprint": "9b68-9b68059c14d01eef"
     },
     {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 3,
+      "name": "linked: any damaged unit of the tree, or links file of a decision or constraint, stops links check, sync judge and verify",
+      "fingerprint": "e05e-fb6518791a301565"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/loaded.py",
+      "lines": 15,
+      "name": "links: any damaged unit of the tree, or links file of a decision or constraint, stops links check, sync judge and verify",
+      "fingerprint": "948e-fb1fb9d2c1738140"
+    },
+    {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 2,
       "name": "record validate: Of may name a damaged unit",
@@ -70,22 +82,22 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/writing.py",
-      "lines": 9,
+      "lines": 18,
       "name": "unit create, unit revise: Of may name a damaged unit",
-      "fingerprint": "80c4-51189608f7a3c542"
+      "fingerprint": "3db0-e5dca9c01bfac890"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
-      "name": "a system's links file: Any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "a system's links file: any damaged unit of the tree, or links file of a decision or constraint, stops links check, sync judge and verify",
       "fingerprint": "86a6-18fd8d0e0e17d1c6"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 5,
-      "name": "links check: Any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "links check: any damaged unit of the tree, or links file of a decision or constraint, stops links check, sync judge and verify",
       "fingerprint": "9bb7-2977d01fd37c9ac9"
     },
     {
@@ -97,7 +109,7 @@
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 6,
-      "name": "of any record: Any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "of any record: any damaged unit of the tree, or links file of a decision or constraint, stops links check, sync judge and verify",
       "fingerprint": "d116-74a154b512719d3f"
     },
     {
@@ -105,6 +117,12 @@
       "lines": 13,
       "name": "test_a_damaged_file_a_command_does_not_read_does_not_stop_it: A command is stopped only by a damaged file it reads",
       "fingerprint": "0d67-314d90125a4124db"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "test_a_damaged_links_file_with_no_unit_to_belong_to_does_not_stop_the_check: any damaged unit of the tree, or links file of a decision or constraint, stops links check, sync judge and verify",
+      "fingerprint": "a46f-426566c2e99d01da"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
@@ -157,7 +175,7 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 10,
-      "name": "sync judge: Any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "sync judge: any damaged unit of the tree, or links file of a decision or constraint, stops links check, sync judge and verify",
       "fingerprint": "29e0-29d025179fc9acbb"
     },
     {
@@ -193,13 +211,13 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 5,
-      "name": "verify judge: Any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "verify judge: any damaged unit of the tree, or links file of a decision or constraint, stops links check, sync judge and verify",
       "fingerprint": "fe9f-388f62b0cab064b2"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 4,
-      "name": "verify show: Any damaged unit or links file of the tree stops links check, sync judge and verify",
+      "name": "verify show: any damaged unit of the tree, or links file of a decision or constraint, stops links check, sync judge and verify",
       "fingerprint": "9b27-5e573a351d0002aa"
     }
   ],
