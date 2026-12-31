@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "1539098a6f9f4cd2",
   "anchors": [
     {
@@ -23,8 +23,8 @@
     {
       "file": "plugin/cli/blueprint/links/store.py",
       "lines": 6,
-      "name": "Linked again before another unit is removed; A fault no command can repair is left to the user",
-      "fingerprint": "0677-a41d79cf02d64d4a"
+      "name": "RELINK: Linked again before another unit is removed; RELINK: A fault no command can repair is left to the user",
+      "fingerprint": "0677-453eb4b5c28d1c1d"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
@@ -147,6 +147,12 @@
       "lines": 3,
       "name": "test_a_damaged_unit_is_repaired_before_it_is_linked: A unit is revised or repaired before it is linked",
       "fingerprint": "fc5b-fc0f241b29657a73"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 11,
+      "name": "test_a_links_file_whose_unit_has_no_code_any_more_is_removed_by_the_user_and_then_the_unit_it_names: A fault no command can repair is left to the user",
+      "fingerprint": "0c29-dc890ffc95c79a12"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",

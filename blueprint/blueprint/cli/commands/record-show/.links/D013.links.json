@@ -28,12 +28,24 @@
     },
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 11,
+      "name": "in_file: cited_by holds the units anywhere in the tree, with --unit too",
+      "fingerprint": "fd3c-57eea2964de021dd"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
       "lines": 10,
       "name": "of_units: With --citations, record show adds citations: for each unit shown, cites and cited_by",
       "fingerprint": "6c23-977b3bf13df7ad11"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 6,
+      "name": "test_a_unit_file_a_merge_left_in_conflict_still_stops_the_removal_of_what_it_cites: cited_by holds the units anywhere in the tree, with --unit too",
+      "fingerprint": "ea61-067ca723bc94eb74"
+    },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 3,

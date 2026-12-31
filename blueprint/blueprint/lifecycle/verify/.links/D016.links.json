@@ -42,6 +42,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 14,
+      "name": "test_a_write_that_fails_names_every_unit_recorded_before_it_and_no_other: a write that fails names the units written before it",
+      "fingerprint": "1437-e223ffaa32671d70"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 15,
       "name": "test_a_write_that_fails_names_the_units_recorded_before_it: a write that fails names the units written before it",
       "fingerprint": "cb01-18fdb11a4eb1c5d7"
@@ -65,11 +71,5 @@
       "fingerprint": "0dc7-02cf9955108abae7"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "it names all the units written before it, and only those",
-      "note": "P5 has one unit written before the failure and looks for the start of the list alone: `join(new)` in place of `join(written)`, which names D002 too, or only the first of several written, stays green. The same test of sync judge (sync/test_commands.py:385-398) misses both too."
-    }
-  ]
+  "references": {}
 }

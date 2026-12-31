@@ -104,6 +104,28 @@ def test_asking_for_a_unit_that_is_not_there_names_it_and_the_ones_that_are(repo
     assert "D001" in reply["hint"]
 
 
+def test_every_unit_asked_for_that_is_not_there_is_named_and_every_one_that_is(repo, cli):
+    cli("tree", "init", stdin=AUTH)
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    for unit in ("D001", "D002"):
+        add_unit(repo, unit)
+    code, reply = cli("record", "show", "auth", "--unit", "D007", "--unit", "D001", "--unit", "D008")
+    assert (code, reply["error"]) == (1, "not_found")
+    assert reply["message"].endswith("has no unit D007, D008.")
+    assert reply["hint"] == "Its units: D001, D002."
+
+
+def test_a_unit_asked_for_twice_is_shown_once(repo, cli):
+    cli("tree", "init", stdin=AUTH)
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    for unit in ("D001", "D002"):
+        add_unit(repo, unit)
+    asked = ("--unit", "D002", "--unit", "D001", "--unit", "D002")
+    code, reply = cli("record", "show", "auth", *asked, "--format", "text")
+    assert code == 0, reply
+    assert (reply["text"].count("unit D002"), reply["text"].count("unit D001")) == (1, 1)
+
+
 @pytest.mark.parametrize("unit", ["D1", "X001", "../record", "D001.json", "d001", "D0001", "D\u0660\u0660\u0661"])
 def test_a_malformed_unit_number_is_refused(repo, cli, unit):
     cli("tree", "init", stdin=AUTH)

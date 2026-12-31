@@ -22,6 +22,12 @@
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 8,
+      "name": "repo_root: Outside a working git repository it is environment",
+      "fingerprint": "b2e2-dc349d734574170f"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
       "lines": 1,
       "name": "uncommitted: A file only deleted does not count, nor an ignored .DS_Store",
       "fingerprint": "762f-762fe0c2543f9b51"
@@ -75,6 +81,12 @@
       "lines": 7,
       "name": "test_a_staged_rename_counts_once_by_its_new_path: record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
       "fingerprint": "1d06-e64d317fd4de8663"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 7,
+      "name": "test_outside_a_git_repository_is_an_environment_error: Outside a working git repository it is environment",
+      "fingerprint": "3618-99ae28250f086614"
     }
   ],
   "references": {

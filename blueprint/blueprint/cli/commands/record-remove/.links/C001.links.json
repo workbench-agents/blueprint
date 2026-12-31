@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "50aaef8f79de21ca",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/store.py",
       "lines": 6,
       "name": "RELINK: for a links file the hint says to link that unit again once it no longer cites them",
-      "fingerprint": "0677-a41d79cf02d64d4a"
+      "fingerprint": "0677-453eb4b5c28d1c1d"
     },
     {
       "file": "plugin/cli/blueprint/record/removal.py",
