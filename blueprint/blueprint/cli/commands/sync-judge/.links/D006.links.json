@@ -1,30 +1,36 @@
 {
   "state": "implemented",
-  "wording": "15782db498130fd6",
+  "wording": "bb81446a49530fa6",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 2,
-      "name": "approved: one that waits is linked with --approved and its name",
-      "fingerprint": "843d-490b9689985cbba8"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
-      "name": "before anything is linked: --approved is refused for a unit judged otherwise",
-      "fingerprint": "4978-4978bebca813d5aa"
+      "name": "--own-change is refused for a unit judged otherwise",
+      "fingerprint": "9e3d-9e3d89c0a1a7edf1"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 9,
-      "name": "check_approved: --approved is refused for a unit judged otherwise",
-      "fingerprint": "b403-69cb06d2be0c89a0"
+      "name": "--own-change is refused for a unit judged otherwise; check_in_step: --approved is refused for a unit judged otherwise",
+      "fingerprint": "ec07-3f520dc520ad2d2a"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 2,
+      "name": "approved: one that waits is linked with --approved and its name",
+      "fingerprint": "97f0-691c01f9b6f2a3ed"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 2,
+      "name": "before anything is linked: --approved is refused for a unit judged otherwise",
+      "fingerprint": "fccf-02b3c62fe7d0166c"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 1,
       "name": "each by its own name: one that waits is linked with --approved and its name",
-      "fingerprint": "5bdb-5bdbb2bcd44d4d93"
+      "fingerprint": "326b-326b252edfe5e121"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -40,9 +46,15 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 6,
+      "lines": 10,
       "name": "the rule: who is asked is read from the confidence; the rule: from the impact, and from whether the unit is stale; the rule: from whether it was ever linked",
-      "fingerprint": "abfd-e0c65050b6cd75c3"
+      "fingerprint": "abfd-ac9309e9aa10505c"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 11,
+      "name": "who is asked is read from --own-change",
+      "fingerprint": "9808-1dfea2bc67f88c3e"
     }
   ],
   "proofs": [
@@ -75,6 +87,12 @@
       "lines": 6,
       "name": "test_a_low_confidence_leaves_a_planned_unit_to_the_user: from whether it was ever linked",
       "fingerprint": "e24d-623d76d8f8e04606"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 15,
+      "name": "test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart: who is asked is read from --own-change",
+      "fingerprint": "9bd6-1a3c0e67998a03e4"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
@@ -114,12 +132,19 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 7,
+      "name": "test_only_a_unit_judged_in_step_can_be_an_own_change: --own-change is refused for a unit judged otherwise",
+      "fingerprint": "c0a4-df93af959d3dc5c2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 6,
       "name": "test_only_a_unit_judged_in_step_can_be_approved: --approved is refused for a unit judged otherwise",
       "fingerprint": "4b40-05ff20e360b1f48a"
     }
   ],
   "references": {
-    "sync:D006": "e76b677ff12af6e7"
+    "sync:D006": "359e0771f03d0510",
+    "sync:D028": "b192146c6ee156ee"
   }
 }

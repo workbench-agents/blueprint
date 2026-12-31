@@ -59,6 +59,16 @@ def test_every_record_that_cannot_be_used_is_named_at_once(repo, cli, noun, judg
 
 
 @pytest.mark.parametrize(("noun", "judged"), [("sync", SYNC), ("verify", VERIFY)])
+def test_the_hint_says_what_to_do_about_each_record_that_cannot_be_used(repo, cli, noun, judged):
+    linked_repo(repo, cli)
+    record_file(repo).write_text("{")
+    hints = [cli("record", "show", name)[1]["hint"] for name in ("auth", "nobody")]
+    units = [{"unit": unit} | judged for unit in ("nobody:D001", "auth:D001")]
+    _, reply = cli(noun, "judge", stdin={"units": units})
+    assert sorted(hints, key=reply["hint"].index) == hints
+
+
+@pytest.mark.parametrize(("noun", "judged"), [("sync", SYNC), ("verify", VERIFY)])
 def test_a_name_two_records_hold_is_a_conflict_also_beside_another_fault(repo, cli, noun, judged):
     linked_repo(repo, cli)
     folder = record_file(repo).parent

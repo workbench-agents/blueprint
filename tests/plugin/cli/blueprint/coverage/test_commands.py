@@ -208,6 +208,11 @@ def test_a_table_that_cannot_be_used_is_refused_with_its_field(linked, cli, tabl
     assert f"[blueprint.coverage] in {linked / '.workbench.toml'} cannot be used: {field}: " in reply["message"]
 
 
+def test_an_unknown_field_of_the_table_is_not_said_to_be_one_to_remove(linked, cli):
+    name(linked, 'code = ["src"]\nomit = ["x"]\n')
+    assert "omit: Extra inputs are not permitted" in refused(cli, "environment")["message"]
+
+
 @pytest.mark.parametrize("field", ["tests", "leave_out"])
 def test_an_empty_entry_among_the_tests_or_what_is_left_out_is_refused_with_its_field(linked, cli, field):
     name(linked, f'code = ["src"]\n{field} = [""]\n')

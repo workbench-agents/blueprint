@@ -307,6 +307,12 @@ def test_one_missing_unit_removes_none(three, cli):
     assert (three / "R001.json").is_file()
 
 
+def test_the_units_named_for_a_missing_one_include_a_damaged_one(three, cli):
+    (three / "R001.json").write_text("{")
+    _, reply = cli("unit", "remove", "auth", "--unit", "D009")
+    assert (reply["error"], reply["hint"]) == ("not_found", "Its units: D001, D002, R001.")
+
+
 def test_a_missing_unit_named_before_one_that_is_there_is_not_found(three, cli):
     code, reply = cli("unit", "remove", "auth", "--unit", "D009", "--unit", "R001")
     assert (code, reply["error"]) == (1, "not_found")
