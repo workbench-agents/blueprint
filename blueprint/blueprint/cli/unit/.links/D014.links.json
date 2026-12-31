@@ -12,13 +12,37 @@
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 25,
       "name": "create: a refused create changes no file and uses up no number",
-      "fingerprint": "e401-d42163947b4de20c"
+      "fingerprint": "e401-54a2c92cfd1636e3"
     },
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 21,
       "name": "revise: a refused revise changes no file",
-      "fingerprint": "6b7a-7076ff43a24ea052"
+      "fingerprint": "6b7a-8d6c0c996a1b6de2"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/writing.py",
+      "lines": 11,
+      "name": "check_links: the refusal says what is wrong",
+      "fingerprint": "2bba-86fff667c6fa34f2"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/writing.py",
+      "lines": 18,
+      "name": "check_of: the refusal says what is wrong",
+      "fingerprint": "3db0-e5dca9c01bfac890"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/writing.py",
+      "lines": 13,
+      "name": "check_place: the refusal says what is wrong",
+      "fingerprint": "cb91-9d942848c764c901"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/writing.py",
+      "lines": 15,
+      "name": "check_title: the refusal says what is wrong",
+      "fingerprint": "60da-2b0b528ae68130b1"
     }
   ],
   "proofs": [
@@ -35,6 +59,12 @@
       "fingerprint": "2f8c-9c97600253aa37b9"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 11,
+      "name": "test_of_names_a_unit_that_is_in_the_record: the refusal says what is wrong",
+      "fingerprint": "f582-96d42b539abbdd65"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 5,
       "name": "test_every_failing_field_is_named_at_once: the refusal says what is wrong",
@@ -48,15 +78,27 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 10,
+      "name": "test_a_unit_cannot_belong_to_one_beneath_it: the refusal says what is wrong",
+      "fingerprint": "3ec9-5557458b7ad46d4d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 8,
-      "name": "test_revise_refuses_a_title_another_unit_of_its_kind_has: a refused revise changes no file",
+      "name": "test_revise_refuses_a_title_another_unit_of_its_kind_has: a refused revise changes no file; test_revise_refuses_a_title_another_unit_of_its_kind_has: the refusal says what is wrong",
       "fingerprint": "f47e-9d2209f7a5746d23"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
       "lines": 26,
-      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: a refused revise changes no file",
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: a refused create changes no file and uses up no number; test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: a refused revise changes no file; test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: the refusal says what is wrong",
       "fingerprint": "af34-0bab8ddcf948cc97"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 21,
+      "name": "test_a_place_the_record_does_not_allow_is_refused_with_the_places_it_allows: a refused revise changes no file; test_a_place_the_record_does_not_allow_is_refused_with_the_places_it_allows: the refusal says what is wrong",
+      "fingerprint": "af34-884c5df939d070fe"
     }
   ],
   "references": {}

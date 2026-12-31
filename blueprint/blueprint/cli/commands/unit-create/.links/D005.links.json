@@ -5,33 +5,39 @@
     {
       "file": "plugin/cli/blueprint/record/store.py",
       "lines": 8,
-      "name": "take_number: the number is saved before the file is written",
+      "name": "take_number: the number is saved before the file is written, and never handed out again",
       "fingerprint": "ba82-00939e6adbfb5710"
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
       "lines": 13,
-      "name": "file_errors_refused: the call fails as environment and hands out nothing when the save fails",
+      "name": "file_errors_refused: a write that fails is answered as environment",
       "fingerprint": "561f-14e98ee98782bd65"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 13,
+      "name": "write_text: no unit is there after it, and the same call makes it under the next number",
+      "fingerprint": "d311-cece8859ca873899"
     },
     {
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 25,
-      "name": "create: the number is saved before the file is written",
-      "fingerprint": "e401-d42163947b4de20c"
+      "name": "create: the number is saved before the file is written, and never handed out again",
+      "fingerprint": "e401-54a2c92cfd1636e3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 10,
-      "name": "test_a_save_that_fails_hands_out_nothing: the call fails as environment and hands out nothing when the save fails",
+      "name": "test_a_save_that_fails_hands_out_nothing: a write that fails is answered as environment",
       "fingerprint": "49d6-abc1c5fdee38c200"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 14,
-      "name": "test_a_unit_whose_file_cannot_be_written_never_shares_its_number: the number is saved before the file is written",
+      "name": "test_a_unit_whose_file_cannot_be_written_never_shares_its_number: the number is saved before the file is written, and never handed out again; test_a_unit_whose_file_cannot_be_written_never_shares_its_number: no unit is there after it, and the same call makes it under the next number",
       "fingerprint": "40a2-fa4ac61194cc44bf"
     }
   ],
