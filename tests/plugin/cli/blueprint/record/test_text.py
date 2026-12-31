@@ -307,3 +307,11 @@ def test_titles_of_units_named_with_unit_are_flat_in_the_order_asked(auth, cli):
     assert text(cli, "--titles", "--unit", "C001", "--unit", "D001") == (
         "auth: Sign-in\n\nC001 Slow hashing\nD001 Passwords"
     )
+
+
+def test_titles_of_units_whose_of_is_missing_or_a_loop_are_at_the_top_without_it(auth, repo, cli):
+    edit_record(repo, next_number={"D": 4, "C": 1, "R": 1})
+    add_unit(repo, "D001", of="C009")
+    add_unit(repo, "D002", of="D003")
+    add_unit(repo, "D003", of="D002")
+    assert text(cli, "--titles").endswith("No topic\n\nD001 unit D001\nD002 unit D002\nD003 unit D003")
