@@ -163,5 +163,11 @@
   ],
   "references": {
     "badge-setup:D004": "aaf31e17e8c7fa5b"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "Each hint says what can be done instead",
+      "note": "The hints of the launcher without uv, a crash, an unknown command and the arguments are caught. No test reads those of many other refusals: with the hint replaced by a repeat of the message all stay green in record/removal.py:32 (top record), links/history.py:55 (no such commit), sync/commands.py:128 (--approved), verify/commands.py:87 and 130, links/batch.py:61. Tests of some others are not linked, as in badge/test_commands.py and unit/test_link.py."
+    }
+  ]
 }

@@ -145,5 +145,11 @@
   ],
   "references": {
     "record:D009": "2e72272fc04e0a7c"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "A unit file is spelled just so: nothing follows .json, as in D001.json.orig",
+      "note": "structure.py:50 with match for fullmatch takes D001.json.orig, D001.json.bak and D001.json~ for unit files, so nothing reports them, and every test stays green: P2's names all fail at the start of the pattern. test_validation.py:504 has record.json.orig, which goes through RECORD_FILES, and line 489 a .orig in .links, which goes through LINKS_FILE. A file D001.json.orig among P2's names would prove it."
+    }
+  ]
 }
