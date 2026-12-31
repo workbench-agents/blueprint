@@ -3,6 +3,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -713,6 +714,18 @@ def test_a_control_character_in_a_path_keeps_the_refusal_json(tmp_path, source):
     result = pinned(odd, source, '[blueprint]\nversion = "latest"\n')
 
     assert "odd??dir" in json.loads(result.stdout)["message"]
+
+
+@pytest.mark.skipif(sys.platform == "darwin", reason="macOS has no file name that is not UTF-8")
+def test_a_byte_in_a_path_that_is_not_utf_8_keeps_the_refusal_json(tmp_path):
+    odd = tmp_path / os.fsdecode(b"\xc3\xa9\xffdir")
+    (odd / ".git").mkdir(parents=True)
+    (odd / ".workbench.toml").write_text('[blueprint]\nversion = "latest"\n')
+    env = {name: value for name, value in os.environ.items() if name != "BLUEPRINT_RELEASE"}
+
+    result = subprocess.run([BIN / "blueprint", "status", "show"], cwd=odd, env=env, capture_output=True, check=False)
+
+    assert "/édir/.workbench.toml names no" in json.loads(result.stdout.decode("utf-8"))["message"]
 
 
 @pytest.mark.skipif(
