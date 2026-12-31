@@ -1,25 +1,37 @@
 {
   "state": "implemented",
-  "wording": "7eb920bf409601ef",
+  "wording": "9ba0792b70967f5d",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/stale.py",
-      "lines": 7,
-      "name": "a revised unit makes the units that cite it stale",
-      "fingerprint": "3276-455ff443e2b76288"
+      "lines": 2,
+      "name": "its own wording: and the unit itself when it is linked",
+      "fingerprint": "85a0-3939160540f607bd"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/stale.py",
+      "lines": 3,
+      "name": "the cited units reworded since: a reworded unit makes the units that cite it stale",
+      "fingerprint": "a922-a5c8a46c2bc0c408"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 10,
-      "name": "test_a_reworded_cited_unit_makes_the_unit_stale",
+      "name": "test_a_reworded_cited_unit_makes_the_unit_stale: a reworded unit makes the units that cite it stale",
       "fingerprint": "6fe0-046729cf60aa6e49"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: and the unit itself when it is linked",
+      "fingerprint": "0c1e-4d8113df1eb8d209"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 11,
-      "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised",
+      "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised: a reworded unit makes the units that cite it stale",
       "fingerprint": "2817-35c46fb62074ffa5"
     }
   ],
