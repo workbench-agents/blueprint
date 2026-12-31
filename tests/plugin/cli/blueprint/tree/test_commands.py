@@ -44,3 +44,16 @@ def test_init_refuses_a_record_it_cannot_read(repo, cli):
     assert reply["error"] == "invalid_input"
     assert "components:" in reply["message"]
     assert not (repo / "blueprint").exists()
+
+
+def test_each_misplaced_top_record_is_named_and_nothing_is_written(repo, cli):
+    for name in ("auth", "billing"):
+        (repo / "blueprint" / name).mkdir(parents=True)
+        (repo / "blueprint" / name / "record.json").write_text("{}")
+    code, reply = cli("tree", "init", stdin=SYSTEM)
+    assert (code, reply["error"]) == (1, "conflict")
+    assert str(repo / "blueprint" / "auth") in reply["message"]
+    assert str(repo / "blueprint" / "billing") in reply["message"]
+    assert not (repo / "blueprint" / "blueprint").exists()
+    for name in ("auth", "billing"):
+        assert (repo / "blueprint" / name / "record.json").read_text() == "{}"

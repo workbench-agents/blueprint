@@ -1,6 +1,6 @@
 {
   "state": "verified",
-  "wording": "24686e1d87760ae3",
+  "wording": "1f8e5367970f36e8",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/outline/places.py",
@@ -31,6 +31,12 @@
       "lines": 10,
       "name": "coverage_issues: a required topic or section with no unit is reported as missing",
       "fingerprint": "1ddc-be8f359964ec9913"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 2,
+      "name": "outline_issues: record validate reports it only once the record is no longer planned",
+      "fingerprint": "4ffc-ce634d5330d24849"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
@@ -103,7 +109,7 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 19,
-      "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none: a required topic or section with no unit is reported as missing",
+      "name": "test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none: a required topic or section with no unit is reported as missing; test_a_built_record_names_each_place_nothing_covers_and_a_planned_one_none: record validate reports it only once the record is no longer planned",
       "fingerprint": "4d8f-b5dd89c937f8fcb2"
     },
     {
@@ -113,5 +119,7 @@
       "fingerprint": "10f9-28384914164c7e87"
     }
   ],
-  "references": {}
+  "references": {
+    "record-validate:D014": "2f617b6a6dded93a"
+  }
 }

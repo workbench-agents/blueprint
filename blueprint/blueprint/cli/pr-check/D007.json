@@ -1,0 +1,7 @@
+{
+  "id": "D007",
+  "title": "The checks of a pull request are the last look before main",
+  "statement": "Two checks look at each pull request as it stands, whoever wrote it and with what tool: one refuses records with a fault, the other stale units. They need nothing from the session that made the change.",
+  "why": "The hooks and the skills run only where the plugin does, and an agent can pass over what they say. Only a check of the result sees every change that reaches main ([[D001]]). Delegated (U4).",
+  "topic": "purpose"
+}

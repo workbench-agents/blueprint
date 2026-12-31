@@ -1,0 +1,7 @@
+{
+  "id": "D002",
+  "title": "tree init starts a repository's tree, once",
+  "statement": "`tree init` makes the first record of a repository, the one every other record sits beneath. The skill init runs it with the user, and it is not used again while the tree has a record.",
+  "why": "The first record names the whole that is designed, which is the user's to say, so it is a step of its own and not a side effect of the first `record create`. Delegated (U4).",
+  "topic": "purpose"
+}

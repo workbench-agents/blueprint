@@ -1,0 +1,60 @@
+{
+  "state": "verified",
+  "wording": "92de0b5ba0cc045f",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "lines": 28,
+      "name": "NewRecord: a type adds no field to a unit or a record",
+      "fingerprint": "ab1c-dfaa6047bb30b8b2"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 1,
+      "name": "REQUIRED_SECTIONS: it covers the types, the topics and the required sections",
+      "fingerprint": "63c9-63c92fa09aaf52bb"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 30,
+      "name": "TYPES: it covers the types, the topics and the required sections",
+      "fingerprint": "cad5-9bd78ffaced70c88"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 37,
+      "name": "NewUnit: a type adds no field to a unit or a record",
+      "fingerprint": "466a-c3da2399c3c89cf8"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "lines": 7,
+      "name": "test_the_schema_holds_only_the_fields_the_caller_writes: a type adds no field to a unit or a record",
+      "fingerprint": "2219-0536ad3a96d3e100"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 5,
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: it covers the types, the topics and the required sections",
+      "fingerprint": "7f83-4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 9,
+      "name": "test_the_topics_are_one_list_in_reading_order_each_described_once: it covers the types, the topics and the required sections",
+      "fingerprint": "ae91-9f0999d2ec53ba4c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 12,
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: a type adds no field to a unit or a record",
+      "fingerprint": "d7ea-20fc979487279bed"
+    }
+  ],
+  "references": {
+    "outline:D001": "5585654bc41382a5",
+    "outline:D006": "1f8e5367970f36e8"
+  }
+}

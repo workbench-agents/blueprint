@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "9ddf8be4a3ac459f",
+  "wording": "a2fdbeb9a9049618",
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
@@ -33,6 +33,18 @@
       "fingerprint": "a7a8-e41f64bf9cedebcb"
     },
     {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 2,
+      "name": "badge setup, a workflow it keeps: what a command left undone in an ok reply is in its fields, such as own",
+      "fingerprint": "36d9-be3dbc86cf4c8553"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "badge setup, own: what a command left undone in an ok reply is in its fields, such as own",
+      "fingerprint": "a356-a3561801ed7fe35d"
+    },
+    {
       "file": "plugin/cli/blueprint/shared/args.py",
       "lines": 2,
       "name": "refusal of an argument: each hint says what can be done instead",
@@ -55,6 +67,12 @@
       "lines": 8,
       "name": "to_json, a failure: it carries error, message and hint",
       "fingerprint": "4b18-f7f8cd1226c25f24"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 2,
+      "name": "sync judge, a unit it does not link: what a command left undone in an ok reply is in its fields, such as own",
+      "fingerprint": "e9bc-d82d85a510f2f06e"
     },
     {
       "file": "plugin/lib/common.sh",
@@ -81,6 +99,18 @@
       "lines": 9,
       "name": "test_without_uv_the_reply_is_an_environment_error: failed is the reply to a command that did not do what was asked; test_without_uv_the_reply_is_an_environment_error: it carries error, message and hint; test_without_uv_the_reply_is_an_environment_error: each hint says what can be done instead",
       "fingerprint": "ebf2-eecae580847a377d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 3,
+      "name": "test_a_workflow_with_the_mark_is_not_told_as_the_repositorys_own: what a command left undone in an ok reply is in its fields, such as own",
+      "fingerprint": "f81d-f6ff43eaef4084b6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 7,
+      "name": "test_a_workflow_without_the_mark_is_the_repositorys_own_and_kept: what a command left undone in an ok reply is in its fields, such as own",
+      "fingerprint": "fb5b-b78b0ea07703b9ce"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
@@ -120,16 +150,24 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
+      "lines": 11,
+      "name": "test_no_refusal_anywhere_has_a_hint_that_is_empty_or_only_repeats_its_message: each hint says what can be done instead",
+      "fingerprint": "b720-302a3fcf3c415a8c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "lines": 7,
       "name": "test_status_is_the_first_name_of_every_reply: failed is the reply to a command that did not do what was asked",
       "fingerprint": "e4db-63223045788da4c2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 6,
+      "name": "test_a_low_confidence_leaves_a_planned_unit_to_the_user: what a command left undone in an ok reply is in its fields, such as own",
+      "fingerprint": "e24d-623d76d8f8e04606"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Each other hint says what can be done instead",
-      "note": "Read all the hints: each does. But those of shared/repo.py:21, :29 (no repository) and :44 (an error of a file), and shared/stdin.py:18 have no test: with another refusal's hint in their place, or message and hint swapped at repo.py:20-21 or :28-29, all stay green, as test_repo.py:31 and :57 read only the error code, test_repo.py:40 and test_crash.py:190 only code and message, and test_stdin.py:43 and :52 the same. P10 has a hint of its own."
-    }
-  ]
+  "references": {
+    "badge-setup:D004": "aaf31e17e8c7fa5b"
+  }
 }

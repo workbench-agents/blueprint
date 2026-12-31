@@ -1,0 +1,13 @@
+{
+  "declared_sections": [],
+  "not_applicable": [
+    {
+      "topic": "interface",
+      "reason": "The CLI has no interface apart from its components: `commands` holds how it is called, `reply` what every answer holds and how it fails, and each command's record the rest."
+    },
+    {
+      "topic": "data",
+      "reason": "What the CLI stores is held once, by the record of what it belongs to: the record, the unit, the outline, the links, the reply for a crash report, and `repo setup` and `badge setup` for the files they write."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "state": "verified",
+  "wording": "8ad7f3535c459c68",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 5,
+      "name": "created: the record comes as JSON, in the form record create takes",
+      "fingerprint": "16ef-e743a6831baad68b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 11,
+      "name": "top_folder: it is placed at the top of blueprint/",
+      "fingerprint": "d246-cd540b1a7e307332"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/commands.py",
+      "lines": 1,
+      "name": "INIT: there is no argument and no flag",
+      "fingerprint": "16d2-16d2efc11a17c14b"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/commands.py",
+      "lines": 3,
+      "name": "init: there is no argument and no flag",
+      "fingerprint": "eabc-b62aac5f64f6637c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
+      "name": "test_an_extra_argument_is_refused: there is no argument and no flag",
+      "fingerprint": "af34-0177c39b2bcb8e52"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 8,
+      "name": "test_init_creates_the_top_record_and_replies_as_record_create: the record comes as JSON, in the form record create takes",
+      "fingerprint": "3a9d-d9ef0d9ee1906e71"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 6,
+      "name": "test_init_refuses_a_record_it_cannot_read: the record comes as JSON, in the form record create takes",
+      "fingerprint": "950b-446140962f46f1cc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 4,
+      "name": "test_the_top_record_need_not_be_a_system: it is placed at the top of blueprint/",
+      "fingerprint": "e368-dc8572a58ff211e3"
+    }
+  ],
+  "references": {}
+}

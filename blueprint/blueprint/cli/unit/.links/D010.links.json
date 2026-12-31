@@ -1,6 +1,6 @@
 {
   "state": "verified",
-  "wording": "72453b4710122756",
+  "wording": "dbd222694ac0b98d",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/create.py",
@@ -29,7 +29,7 @@
     {
       "file": "plugin/cli/blueprint/unit/writing.py",
       "lines": 15,
-      "name": "check_title: a create with a title a unit of that kind has is a conflict that names that unit; check_title: so is a revise",
+      "name": "check_title: a create with a title a unit of that kind has is a conflict that names that unit; check_title: so is a revise; check_title: a damaged unit's title is not compared",
       "fingerprint": "60da-2b0b528ae68130b1"
     }
   ],
@@ -72,6 +72,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 7,
+      "name": "test_a_title_a_damaged_unit_has_is_a_conflict_only_once_that_one_is_repaired: a damaged unit's title is not compared",
+      "fingerprint": "f50c-2ebffc6931bcbc10"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 8,
       "name": "test_revise_refuses_a_title_another_unit_of_its_kind_has: so is a revise",
       "fingerprint": "f47e-9d2209f7a5746d23"
@@ -83,5 +89,7 @@
       "fingerprint": "c4bf-0cae3f380742e419"
     }
   ],
-  "references": {}
+  "references": {
+    "fault:D008": "419836d457da16c5"
+  }
 }

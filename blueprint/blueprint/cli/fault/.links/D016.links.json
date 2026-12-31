@@ -1,0 +1,91 @@
+{
+  "state": "implemented",
+  "wording": "06c3eb0324051751",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 8,
+      "name": "refuse_bad_settings: a settings file is not one",
+      "fingerprint": "12f8-67ec76168f8d8b5e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 15,
+      "name": "counter_faults: a unit file, outline.json, a links file and record.json that cannot be used are covered, a counter too low included",
+      "fingerprint": "d9f4-bad19fa6d4c73261"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 29,
+      "name": "read_record: a unit file, outline.json, a links file and record.json that cannot be used are covered, a counter too low included",
+      "fingerprint": "fdcd-67eaacfe9051382c"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 24,
+      "name": "of_issues: what is wrong with a record whose files all fit is not one",
+      "fingerprint": "0c76-cad0f76ac39e4242"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 13,
+      "name": "file_errors_refused: a file the system cannot read is not one",
+      "fingerprint": "561f-14e98ee98782bd65"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/stored.py",
+      "lines": 7,
+      "name": "read: a unit file, outline.json, a links file and record.json that cannot be used are covered, a counter too low included",
+      "fingerprint": "14e3-1f9f4b6131549c5f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 8,
+      "name": "test_a_settings_file_that_cannot_be_read_is_named_and_not_a_crash: a settings file is not one",
+      "fingerprint": "61c1-54ebfad050b2cd65"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_store.py",
+      "lines": 6,
+      "name": "test_a_folder_in_place_of_the_outline_is_neither_a_damaged_outline_nor_a_missing_one: a file the system cannot read is not one",
+      "fingerprint": "ae70-c8654a8fc2c439d2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 7,
+      "name": "test_a_counter_at_or_below_an_existing_unit_is_a_conflict: a unit file, outline.json, a links file and record.json that cannot be used are covered, a counter too low included",
+      "fingerprint": "91c9-cad919c7fbdc474a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 18,
+      "name": "test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer: a unit file, outline.json, a links file and record.json that cannot be used are covered, a counter too low included",
+      "fingerprint": "e98a-ac4f01f8003efb53"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 23,
+      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: a unit file, outline.json, a links file and record.json that cannot be used are covered, a counter too low included",
+      "fingerprint": "af34-273cfb19c96733e8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 17,
+      "name": "test_a_structure_issue_and_a_faulty_of_are_reported_when_validated_and_not_when_shown: what is wrong with a record whose files all fit is not one",
+      "fingerprint": "3927-deafdfcfe23ee2e8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 6,
+      "name": "test_a_file_state_blueprint_cannot_use_is_not_reported_as_a_bug: a file the system cannot read is not one",
+      "fingerprint": "3194-d2c4dd384cc51568"
+    }
+  ],
+  "references": {
+    "plugin:D007": "4d506fac492a4bc8",
+    "record-validate:D005": "7c2d00ca77f26863",
+    "reply:D009": "261e31da78703e43"
+  }
+}

@@ -41,27 +41,22 @@ def reads(monkeypatch) -> Counter[str]:
         ["links", "check"],
         ["links", "show", "src/login.py"],
         ["badge", "show"],
+        ["coverage", "show"],
+        ["coverage", "gaps"],
         ["verify", "show"],
         ["verify", "show", "auth"],
     ],
 )
 def test_a_command_reads_each_file_of_a_record_once(repo, cli, reads, argv):
     linked_repo(repo, cli)
-    reads.clear()
-    code, reply = cli(*argv)
-    assert code == 0, reply
-    assert {"auth/D001.json", ".links/D001.links.json"} <= reads.keys()
-    assert max(reads.values()) == 1, reads
-
-
-@pytest.mark.parametrize("argv", [["badge", "show"], ["coverage", "show"], ["coverage", "gaps"]])
-def test_measuring_the_code_reads_no_file_of_a_record_again(repo, cli, reads, argv):
-    linked_repo(repo, cli)
+    # With an outline, and the code named, which badge show and coverage measure.
+    assert cli("outline", "revise", "auth", stdin={"declared_sections": [], "not_applicable": [NO_DATA]})[0] == 0
     (repo / ".workbench.toml").write_text('[blueprint]\nversion = "0.1.0"\n\n[blueprint.coverage]\ncode = ["src"]\n')
     reads.clear()
     code, reply = cli(*argv)
     assert code == 0, reply
-    assert "auth/D001.json" in reads
+    assert {"auth/D001.json", ".links/D001.links.json"} <= reads.keys()
+    assert argv[0] != "record" or "auth/outline.json" in reads
     assert max(reads.values()) == 1, reads
 
 
@@ -84,6 +79,16 @@ def test_a_command_that_writes_reads_each_file_of_a_record_once(repo, cli, reads
     assert max(reads.values()) == 1, reads
 
 
+def test_the_wording_of_a_cited_unit_that_a_link_keeps_comes_from_the_same_reading(repo, cli, reads):
+    linked_repo(repo, cli)
+    cites = UNIT | {"title": "Hash them", "why": "As [[D001]] says."}
+    assert cli("unit", "revise", "auth", "--unit", "D002", stdin=cites)[0] == 0
+    reads.clear()
+    code, reply = cli("sync", "judge", stdin={"units": [IN_STEP]})
+    assert code == 0, reply
+    assert reads["auth/D001.json"] == 1
+
+
 @pytest.mark.parametrize("argv", [["show", "blueprint"], ["validate", "blueprint"], ["validate"]])
 def test_a_system_and_the_records_beneath_it_are_each_read_once(repo, cli, reads, argv):
     cli("tree", "init", stdin=SYSTEM)
@@ -92,14 +97,6 @@ def test_a_system_and_the_records_beneath_it_are_each_read_once(repo, cli, reads
     code, reply = cli("record", *argv)
     assert code == 0, reply
     assert reads == {"blueprint/record.json": 1, "auth/record.json": 1}
-
-
-def test_the_outline_is_read_once(repo, cli, reads):
-    cli("tree", "init", stdin=AUTH)
-    assert cli("outline", "revise", "auth", stdin={"declared_sections": [], "not_applicable": [NO_DATA]})[0] == 0
-    reads.clear()
-    assert cli("record", "show", "auth")[0] == 0
-    assert reads["auth/outline.json"] == 1
 
 
 def test_show_of_one_unit_reads_no_file_of_another(repo, cli, reads):

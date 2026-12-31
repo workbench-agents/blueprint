@@ -1,0 +1,51 @@
+{
+  "state": "verified",
+  "wording": "4250b819d9fe2896",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 8,
+      "name": "refuse_bad_settings: it takes no record or standard input, and needs no repository",
+      "fingerprint": "12f8-67ec76168f8d8b5e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 1,
+      "name": "SCHEMA: --type is given once for each type",
+      "fingerprint": "9446-94463841ae6c3eaf"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 9,
+      "name": "chosen_types: one given twice counts once",
+      "fingerprint": "1a55-50db15aed58fe43b"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 10,
+      "name": "schema: it takes no record or standard input, and needs no repository",
+      "fingerprint": "5099-a314c7ba80d5caf9"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 5,
+      "name": "test_a_type_named_twice_counts_once_and_no_repository_is_needed: one given twice counts once; test_a_type_named_twice_counts_once_and_no_repository_is_needed: it takes no record or standard input, and needs no repository",
+      "fingerprint": "40be-ff334ef63926c5db"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
+      "name": "test_an_extra_argument_is_refused: it takes no record or standard input, and needs no repository",
+      "fingerprint": "af34-0177c39b2bcb8e52"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
+      "name": "test_type_adds_the_topics_and_sections_of_the_types_named_only: --type is given once for each type",
+      "fingerprint": "4adb-03a6a39bff4c3207"
+    }
+  ],
+  "references": {}
+}

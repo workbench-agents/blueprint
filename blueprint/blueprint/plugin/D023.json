@@ -1,0 +1,7 @@
+{
+  "id": "D023",
+  "title": "What the hooks and the launcher keep is in the user's cache",
+  "statement": "Blueprint's folder of the user's cache holds the bundled CLI's environments and compiled files, the commit of a pinned tag, the newest release and what a session was shown. A pinned release is in uv's cache. Nothing goes in the plugin's folder or a repository. What is deleted is made anew.",
+  "why": "Claude Code manages the plugin's folder, which may be read-only, and a repository holds only what its people review. A cache is where a user expects what can go at any time. Delegated (U4).",
+  "topic": "data"
+}

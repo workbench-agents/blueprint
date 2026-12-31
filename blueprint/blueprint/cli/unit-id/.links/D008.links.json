@@ -1,0 +1,47 @@
+{
+  "state": "verified",
+  "wording": "563dc01257c3d691",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 24,
+      "name": "problems: the short name stands before it only from outside",
+      "fingerprint": "3b37-3a63c6acb26b0234"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 1,
+      "name": "NUMBER_PATTERN: it holds the kind and the number alone",
+      "fingerprint": "1cff-1cff1f46b854983f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: the short name stands before it only from outside",
+      "fingerprint": "5b11-50382924d3aeface"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 10,
+      "name": "test_a_missing_or_malformed_unit_number_is_refused: it holds the kind and the number alone",
+      "fingerprint": "774b-815b52865fe89f96"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 3,
+      "name": "test_any_other_spelling_is_not_a_unit_number: it holds the kind and the number alone",
+      "fingerprint": "4351-ed3d45db73a37401"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 26,
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: the short name stands before it only from outside",
+      "fingerprint": "af34-0bab8ddcf948cc97"
+    }
+  ],
+  "references": {
+    "unit-revise:C001": "c4a2129b61bfc632"
+  }
+}

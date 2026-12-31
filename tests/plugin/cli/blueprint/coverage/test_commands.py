@@ -240,16 +240,11 @@ def gaps(cli, *args: str) -> dict[str, list[tuple[int, int]]]:
 def test_gaps_gives_each_run_of_lines_no_unit_covers_over_the_blank_ones(linked, cli):
     # login, lines 4 and 5, is linked; check, at 8 and 9, is not, and neither is the import.
     assert gaps(cli) == {"src/login.py": [(1, 1), (8, 9)]}
-    add(linked, "src/none.py", "x = 1\n\n\ny = 2\n")
-    assert gaps(cli)["src/none.py"] == [(1, 4)]
-    link(cli, anchors=[("src/login.py", 1, 9), ("src/none.py", 1, 4)])
-    assert gaps(cli) == {}
-
-
-def test_gaps_goes_through_the_lines_of_a_file_in_order(linked, cli):
     # Python gives the set of these four numbers as 8, 1, 4, 5.
     add(linked, "src/none.py", "a = 1\n\n\nb = 4\nc = 5\n\n\nd = 8\n")
     assert gaps(cli)["src/none.py"] == [(1, 8)]
+    link(cli, anchors=[("src/login.py", 1, 9), ("src/none.py", 1, 8)])
+    assert gaps(cli) == {}
 
 
 def test_gaps_counts_the_lines_that_are_not_blank(linked, cli):
@@ -275,6 +270,14 @@ def test_gaps_since_a_commit_keeps_the_lines_changed_since_committed_or_not(link
     assert gaps(cli, "--since", start) == {"src/login.py": [(2, 2), (10, 10)], "src/new.py": [(1, 1)]}
     # Its code only shifted, so the unit still covers it, and what the edit left as it was is not returned.
     assert gaps(cli)["src/login.py"] == [(1, 2), (9, 10)]
+
+
+def test_gaps_since_a_commit_leaves_out_a_new_file_until_it_is_added_to_git(linked, cli):
+    start = commit(linked, "start")
+    (linked / "src" / "new.py").write_text("x = 1\n")
+    assert gaps(cli, "--since", start) == {}
+    git(linked, "add", "src/new.py")
+    assert gaps(cli, "--since", start) == {"src/new.py": [(1, 1)]}
 
 
 def test_gaps_since_a_commit_leaves_out_what_is_no_code(linked, cli):
@@ -321,6 +324,15 @@ def test_what_git_is_set_to_print_changes_no_gap(linked, cli):
     git(linked, "config", "diff.interHunkContext", "9")
     edit(linked, "src/login.py", "import os\n", "import re\n")
     assert gaps(cli, "--since", start) == {"src/login.py": [(1, 1), (9, 9)]}
+
+
+@pytest.mark.parametrize("attribute", ["-diff", "binary", "diff=shorter"])
+def test_what_gitattributes_says_of_the_diff_of_a_file_changes_no_gap(linked, cli, attribute):
+    (linked / ".gitattributes").write_text(f"*.py {attribute}\n")
+    git(linked, "config", "diff.shorter.textconv", "tail -n +3")
+    start = commit(linked, "start")
+    edit(linked, "src/login.py", "    return True", "    return False")
+    assert gaps(cli, "--since", start) == {"src/login.py": [(9, 9)]}
 
 
 def test_a_rename_is_seen_and_the_file_after_it_too_when_git_is_set_to_look_for_none(linked, cli):

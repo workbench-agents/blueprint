@@ -1,0 +1,9 @@
+{
+  "declared_sections": [],
+  "not_applicable": [
+    {
+      "topic": "data",
+      "reason": "Nothing about a damaged file is stored: it stays as it is until it is repaired, and what is wrong with it is found each time it is read (D001, R004)."
+    }
+  ]
+}

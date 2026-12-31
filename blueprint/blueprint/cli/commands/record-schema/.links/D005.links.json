@@ -1,0 +1,39 @@
+{
+  "state": "implemented",
+  "wording": "c0178da132a3c3e0",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 9,
+      "name": "chosen_types: it is refused as invalid_input, each unknown name named",
+      "fingerprint": "1a55-50db15aed58fe43b"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/described.py",
+      "lines": 16,
+      "name": "DescribedEnum: the hint lists every type with its description",
+      "fingerprint": "9e68-a1e2e58146feba09"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_an_unknown_type_is_refused_with_the_types: it is refused as invalid_input, each unknown name named",
+      "fingerprint": "6561-74428e71e231bd46"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 4,
+      "name": "test_every_unknown_type_is_named_in_one_refusal: it is refused as invalid_input, each unknown name named",
+      "fingerprint": "b561-822ff00f7ecb562c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_described.py",
+      "lines": 2,
+      "name": "test_the_description_of_the_set_names_each_member_with_its_own: the hint lists every type with its description",
+      "fingerprint": "8fc3-78439738333e07be"
+    }
+  ],
+  "references": {}
+}

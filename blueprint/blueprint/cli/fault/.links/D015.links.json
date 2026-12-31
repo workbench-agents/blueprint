@@ -1,0 +1,41 @@
+{
+  "state": "verified",
+  "wording": "7ba11b9ac953b079",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 2,
+      "name": "it is repaired in an order, and its text is kept",
+      "fingerprint": "4538-18c2f19035693480"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/faults.py",
+      "lines": 10,
+      "name": "refusal: the commands that need a damaged file stop",
+      "fingerprint": "e8aa-a47e64331a53d5b4"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 13,
+      "name": "Issue: one command returns what a damaged file holds",
+      "fingerprint": "bd18-c546c76aabc98d94"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 17,
+      "name": "test_show_names_the_damaged_files_it_needs_in_the_order_they_are_repaired_in: the commands that need a damaged file stop",
+      "fingerprint": "dad3-9597e5c233610588"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 28,
+      "name": "test_a_unit_file_that_does_not_fit_the_model_is_returned_as_damaged_by_validate_alone: one command returns what a damaged file holds",
+      "fingerprint": "af34-45c0a71feedc848f"
+    }
+  ],
+  "references": {
+    "unit:D003": "efea7b532138596a"
+  }
+}

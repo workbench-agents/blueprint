@@ -1,0 +1,63 @@
+{
+  "state": "implemented",
+  "wording": "37701afe0335c6be",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 10,
+      "name": "wanted_units: an id no unit has is not_found, with the units there are",
+      "fingerprint": "efbb-7e6c9fc2b5383ef9"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 7,
+      "name": "delete: an id no unit has is not_found, with the units there are",
+      "fingerprint": "c0fe-88455a4fb9d3e313"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 8,
+      "name": "check_numbers: what is no id is invalid_input, with the form",
+      "fingerprint": "d9b7-2e3efa88374cc56a"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 8,
+      "name": "check_present: an id no unit has is not_found, with the units there are",
+      "fingerprint": "aaed-b32486c6fa7e0cfd"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_a_malformed_unit_number_is_refused: what is no id is invalid_input, with the form",
+      "fingerprint": "0743-d402de0c8acaaa0f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
+      "name": "test_asking_for_a_unit_that_is_not_there_names_it_and_the_ones_that_are: an id no unit has is not_found, with the units there are",
+      "fingerprint": "12c9-f691d975bdba679e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_commands.py",
+      "lines": 10,
+      "name": "test_a_missing_or_malformed_unit_number_is_refused: what is no id is invalid_input, with the form",
+      "fingerprint": "774b-815b52865fe89f96"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 6,
+      "name": "test_one_missing_unit_removes_none: an id no unit has is not_found, with the units there are",
+      "fingerprint": "9a4e-7d04236207021d89"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 13,
+      "name": "test_revising_a_unit_that_is_not_there_names_the_ones_that_are: an id no unit has is not_found, with the units there are",
+      "fingerprint": "3079-6915b723ede18c5d"
+    }
+  ],
+  "references": {}
+}

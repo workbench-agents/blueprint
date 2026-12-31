@@ -1,0 +1,14 @@
+{
+  "declared_sections": [],
+  "not_applicable": [
+    {
+      "topic": "interface",
+      "section": "failure",
+      "reason": "The types are a list the CLI holds, so nothing about them can fail. A type that is not in it is refused by the command it was given to (D010), and a topic the record's types do not require by the outline."
+    },
+    {
+      "topic": "data",
+      "reason": "The types and topics are held in the CLI (D001) and stored in no repository. What a record, a unit or an outline keeps of them is only their names, and the format of each is in its own record."
+    }
+  ]
+}

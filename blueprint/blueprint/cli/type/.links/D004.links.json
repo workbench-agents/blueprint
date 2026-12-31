@@ -1,38 +1,104 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "cf3ee2ced607786b",
   "anchors": [
     {
+      "file": "plugin/cli/blueprint/outline/model.py",
+      "lines": 6,
+      "name": "DeclaredSection: a record may declare further sections under a topic, each with a name and a description",
+      "fingerprint": "46a1-93480e7341498677"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/model.py",
+      "lines": 4,
+      "name": "declared_sections: a record may declare further sections under a topic, each with a name and a description",
+      "fingerprint": "a384-d871873a809ec06c"
+    },
+    {
       "file": "plugin/cli/blueprint/outline/places.py",
-      "lines": 7,
-      "name": "applied",
-      "fingerprint": "b28d-925a0a7fabadd2da"
+      "lines": 2,
+      "name": "added to the types' own: a record may declare further sections under a topic, each with a name and a description",
+      "fingerprint": "006f-e66096d01ee0a9e7"
     },
     {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "lines": 31,
-      "name": "Section, the required sections",
-      "fingerprint": "f69a-9a7f60a8b595d24c"
+      "lines": 4,
+      "name": "Section: under a topic a type may require sections, each with a description",
+      "fingerprint": "f69a-fbe3bc735c6830bb"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 11,
+      "name": "required: a section two types require is one section, by name",
+      "fingerprint": "8390-2163e852c375a996"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 25,
+      "name": "the sections: under a topic a type may require sections, each with a description",
+      "fingerprint": "6f69-ef679d8e347c77d0"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 30,
+      "name": "what each type requires: under a topic a type may require sections, each with a description",
+      "fingerprint": "cad5-9bd78ffaced70c88"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
-      "lines": 21,
-      "name": "test_applied_adds_the_declared_sections_and_a_mark_on_a_topic_covers_its_sections",
-      "fingerprint": "1fb5-54acf688dcb7f632"
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 7,
+      "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder: a record may declare further sections under a topic, each with a name and a description",
+      "fingerprint": "ddf8-3a19b3690b71b091"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_store.py",
+      "lines": 7,
+      "name": "test_an_outline_file_that_does_not_fit_the_model_is_faulty: a record may declare further sections under a topic, each with a name and a description",
+      "fingerprint": "877b-981c7e788829cf84"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 6,
+      "name": "test_a_declared_section_is_in_the_outline_and_never_missing: a record may declare further sections under a topic, each with a name and a description",
+      "fingerprint": "448e-0aa03b8556a9ed6f"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 5,
-      "name": "test_a_section_two_types_require_is_one_place",
+      "name": "test_a_section_two_types_require_is_one_place: a section two types require is one section, by name",
       "fingerprint": "a5c8-e19aaef3051a80b5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 9,
+      "name": "test_a_faulty_outline_is_an_issue_and_hides_places_and_coverage: a record may declare further sections under a topic, each with a name and a description",
+      "fingerprint": "5f27-f331f1d3abe88101"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 6,
-      "name": "test_a_section_two_types_require_is_one_section_with_one_description",
+      "name": "test_a_section_two_types_require_is_one_section_with_one_description: a section two types require is one section, by name",
       "fingerprint": "c880-7569b83a493a4fea"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 5,
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: under a topic a type may require sections, each with a description",
+      "fingerprint": "7f83-4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 12,
+      "name": "test_each_type_topic_and_section_says_what_was_decided: under a topic a type may require sections, each with a description",
+      "fingerprint": "9f6b-1629d4ad4cac2ba6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 7,
+      "name": "test_each_of_several_declared_sections_is_a_place: a record may declare further sections under a topic, each with a name and a description",
+      "fingerprint": "de20-39abe96909cf52fe"
     }
   ],
   "references": {}

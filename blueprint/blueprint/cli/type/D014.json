@@ -1,0 +1,7 @@
+{
+  "id": "D014",
+  "title": "Types say which questions, not how a record answers them",
+  "statement": "This record covers the types, the topics and the sections a type requires. A section of a record's own, a mark, and whether a place is covered belong to the outline ([[outline:D001]], [[outline:D006]]). A type adds no field to a unit or a record.",
+  "why": "The list is one for all repositories and changes with a release; an answer is one record's and changes with its design. Delegated (U4).",
+  "topic": "scope"
+}

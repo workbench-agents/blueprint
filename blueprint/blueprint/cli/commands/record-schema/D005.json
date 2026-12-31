@@ -1,0 +1,8 @@
+{
+  "id": "D005",
+  "title": "A type there is none of is refused with those there are",
+  "statement": "A name given with `--type` that is no type is refused as `invalid_input`. The refusal names each such name, and its hint lists every type with its description.",
+  "why": "The agent picks the right one from the refusal. A reply that left the unknown name out would read as a type that requires nothing. Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

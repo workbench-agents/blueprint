@@ -1,0 +1,13 @@
+{
+  "name": "ci setup",
+  "short_name": "ci-setup",
+  "types": [
+    "command"
+  ],
+  "schema_version": 1,
+  "next_number": {
+    "D": 8,
+    "C": 1,
+    "R": 1
+  }
+}

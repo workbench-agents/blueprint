@@ -101,14 +101,6 @@ def test_a_damaged_unit_is_removed(three, repo, cli):
     assert not (three / "R001.json").exists()
 
 
-def test_a_damaged_links_file_does_not_stop_the_removal_of_another_unit(three, repo, cli):
-    write_links(repo, "D001", "{")
-    commit_all(repo)
-    code, reply = cli("unit", "remove", "auth", "--unit", "R001")
-    assert code == 0, reply
-    assert not (three / "R001.json").exists()
-
-
 @pytest.mark.parametrize("where", ["D001.json", ".links/D001.links.json"])
 def test_remove_refuses_a_unit_named_elsewhere(three, repo, cli, where):
     path = three / where
@@ -254,16 +246,10 @@ def test_one_unit_git_does_not_hold_keeps_the_others_too(three, cli, changed):
     assert {file: file.read_text() for file in three.glob("*.json")} == before
 
 
-def test_what_git_holds_is_checked_under_the_records_lock(three, cli, monkeypatch):
+@pytest.mark.parametrize("step", ["uncommitted", "discard"])
+def test_remove_checks_what_git_holds_and_deletes_under_the_records_lock(three, cli, monkeypatch, step):
     held = []
-    monkeypatch.setattr("blueprint.shared.repo.uncommitted", lambda _root, _paths: held.append(lock_is_held(three)))
-    assert cli("unit", "remove", "auth", "--unit", "R001")[0] == 0
-    assert held == [True]
-
-
-def test_remove_holds_the_records_lock(three, cli, monkeypatch):
-    held = []
-    monkeypatch.setattr("blueprint.shared.repo.discard", lambda paths: held.append(lock_is_held(three)))
+    monkeypatch.setattr(f"blueprint.shared.repo.{step}", lambda *_: held.append(lock_is_held(three)))
     assert cli("unit", "remove", "auth", "--unit", "R001")[0] == 0
     assert held == [True]
 

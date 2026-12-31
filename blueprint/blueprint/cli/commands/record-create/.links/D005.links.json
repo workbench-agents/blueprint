@@ -1,0 +1,53 @@
+{
+  "state": "implemented",
+  "wording": "d3487ca35e17eef6",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 23,
+      "name": "create: a short name of the tree is a conflict that gives its folder, also for the same record; create: so is a record.json the walk does not see; create: a conflict leaves no new folder or file",
+      "fingerprint": "31a5-560956066ffa1699"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 7,
+      "name": "test_a_name_a_record_elsewhere_in_the_tree_holds_is_refused: a short name of the tree is a conflict that gives its folder, also for the same record; test_a_name_a_record_elsewhere_in_the_tree_holds_is_refused: a conflict leaves no new folder or file",
+      "fingerprint": "f8a1-566a7590953b2f8d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 6,
+      "name": "test_a_name_held_elsewhere_in_the_tree_is_refused_with_the_folder_that_has_it: a short name of the tree is a conflict that gives its folder, also for the same record",
+      "fingerprint": "4776-bfebc5bbff0ab49f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 10,
+      "name": "test_creating_the_same_record_twice_is_a_conflict: a short name of the tree is a conflict that gives its folder, also for the same record",
+      "fingerprint": "af20-792ad9a9cb3cf9fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 9,
+      "name": "test_create_never_writes_over_a_record_file_behind_a_symlinked_folder: so is a record.json the walk does not see",
+      "fingerprint": "f9be-48dd0b1fa1d7c5f7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 12,
+      "name": "test_create_never_writes_over_a_record_file_whose_folder_differs_in_case: so is a record.json the walk does not see",
+      "fingerprint": "16d7-fc440c23c6996b03"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 5,
+      "name": "test_create_refuses_a_name_a_nested_record_holds: a short name of the tree is a conflict that gives its folder, also for the same record",
+      "fingerprint": "a495-b96ce32315a0594e"
+    }
+  ],
+  "references": {
+    "unit-id:C001": "70e6b40a025db327"
+  }
+}

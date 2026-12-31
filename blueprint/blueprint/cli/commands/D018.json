@@ -1,7 +1,7 @@
 {
   "id": "D018",
   "title": "--help, and no command at all, list the commands",
-  "statement": "`blueprint` alone lists every command with its usage, and the release. `--help` as the last argument lists those that start with the noun and the verb before it, in any folder, and runs nothing. Both answer `ok`. An unknown command is still refused, and so is an unknown flag in any other call. Delegated (level's U4).",
-  "why": "`--help` is the first thing an agent or a person tries on a command they do not know; an error there reads as a broken tool. caliper and level answer the same way (#597).",
+  "statement": "`blueprint` alone lists every command with its usage, and the release. `--help` as the last argument lists those that start with the noun and the verb before it, in any folder but one whose pin cannot be read, and runs nothing. Both answer `ok`. An unknown command is still refused, and so is an unknown flag in any other call.",
+  "why": "`--help` is the first thing an agent or a person tries on a command they do not know; an error there reads as a broken tool. caliper and level answer the same way (#597). Delegated (level's U4).",
   "topic": "conventions"
 }

@@ -1,0 +1,9 @@
+{
+  "declared_sections": [],
+  "not_applicable": [
+    {
+      "topic": "data",
+      "reason": "The checks store nothing: they read the records and the code of the pull request, and what they find is in the output of their run."
+    }
+  ]
+}

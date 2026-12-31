@@ -1,0 +1,57 @@
+{
+  "state": "implemented",
+  "wording": "c81f97d7d10ef666",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "lines": 3,
+      "name": "crash_dir: in blueprint/crashes of XDG_STATE_HOME, or of ~/.local/state",
+      "fingerprint": "1212-db6a43b8315628f7"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/crash.py",
+      "lines": 21,
+      "name": "save: one file for each crash, which only the user can read",
+      "fingerprint": "31c7-ef969a0d9068afcb"
+    },
+    {
+      "file": "plugin/cli/blueprint/cli/main.py",
+      "lines": 16,
+      "name": "internal_error: when it cannot be written the reply says so and still answers",
+      "fingerprint": "c155-05d3a20a759f35fc"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 22,
+      "name": "test_a_crash_is_an_internal_error_with_the_details_in_a_file: in blueprint/crashes of XDG_STATE_HOME, or of ~/.local/state; test_a_crash_is_an_internal_error_with_the_details_in_a_file: one file for each crash, which only the user can read",
+      "fingerprint": "1284-2caa01b877aef6de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 11,
+      "name": "test_a_crash_still_answers_when_the_details_cannot_be_saved: when it cannot be written the reply says so and still answers",
+      "fingerprint": "449a-4778b1b6f521d251"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 11,
+      "name": "test_a_crash_still_answers_when_there_is_no_home_folder_to_save_in: when it cannot be written the reply says so and still answers",
+      "fingerprint": "6018-48b3cf19ad755d2e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 11,
+      "name": "test_a_later_crash_leaves_the_report_of_an_earlier_one: one file for each crash, which only the user can read",
+      "fingerprint": "5007-f928de214647f30e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 9,
+      "name": "test_the_report_is_saved_in_the_home_folder_when_no_state_folder_is_set: in blueprint/crashes of XDG_STATE_HOME, or of ~/.local/state",
+      "fingerprint": "e165-005ee7c05cfebd84"
+    }
+  ],
+  "references": {}
+}

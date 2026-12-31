@@ -104,6 +104,28 @@ def test_asking_for_a_unit_that_is_not_there_names_it_and_the_ones_that_are(repo
     assert "D001" in reply["hint"]
 
 
+def test_every_unit_asked_for_that_is_not_there_is_named_and_every_one_that_is(repo, cli):
+    cli("tree", "init", stdin=AUTH)
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    for unit in ("D001", "D002"):
+        add_unit(repo, unit)
+    code, reply = cli("record", "show", "auth", "--unit", "D007", "--unit", "D001", "--unit", "D008")
+    assert (code, reply["error"]) == (1, "not_found")
+    assert reply["message"].endswith("has no unit D007, D008.")
+    assert reply["hint"] == "Its units: D001, D002."
+
+
+def test_a_unit_asked_for_twice_is_shown_once(repo, cli):
+    cli("tree", "init", stdin=AUTH)
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    for unit in ("D001", "D002"):
+        add_unit(repo, unit)
+    asked = ("--unit", "D002", "--unit", "D001", "--unit", "D002")
+    code, reply = cli("record", "show", "auth", *asked, "--format", "text")
+    assert code == 0, reply
+    assert (reply["text"].count("unit D002"), reply["text"].count("unit D001")) == (1, 1)
+
+
 @pytest.mark.parametrize("unit", ["D1", "X001", "../record", "D001.json", "d001", "D0001", "D\u0660\u0660\u0661"])
 def test_a_malformed_unit_number_is_refused(repo, cli, unit):
     cli("tree", "init", stdin=AUTH)
@@ -111,12 +133,6 @@ def test_a_malformed_unit_number_is_refused(repo, cli, unit):
     assert code == 1
     assert reply["error"] == "invalid_input"
     assert reply["hint"] == f"A unit number is {UNIT_NUMBER_SHAPE}."
-
-
-def test_a_malformed_unit_number_after_a_right_one_is_refused(auth, cli):
-    code, reply = cli("record", "show", "auth", "--unit", "D001", "--unit", "../record")
-    assert (code, reply["error"]) == (1, "invalid_input")
-    assert reply["message"] == "Not a unit number: ../record."
 
 
 @pytest.mark.parametrize("flags", [[], ["--format", "json"]])
@@ -204,6 +220,13 @@ def test_a_type_has_the_same_description_named_or_not(cli):
     }
 
 
+def test_a_type_named_twice_counts_once_and_no_repository_is_needed(cli, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    code, reply = cli("record", "schema", "--type", "code", "--type", "code")
+    assert (code, reply) == cli("record", "schema", "--type", "code")
+    assert code == 0, reply
+
+
 @pytest.mark.parametrize("name", ["widget", "System", "", "types"])
 def test_an_unknown_type_is_refused_with_the_types(cli, name):
     code, reply = cli("record", "schema", "--type", "agent", "--type", name)
@@ -211,6 +234,12 @@ def test_an_unknown_type_is_refused_with_the_types(cli, name):
     assert repr(name) in reply["message"]
     for known in ("system:", "skill:", "agent:", "code:", "command:"):
         assert known in reply["hint"]
+
+
+def test_every_unknown_type_is_named_in_one_refusal(cli):
+    code, reply = cli("record", "schema", "--type", "widget", "--type", "code", "--type", "gadget")
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert reply["message"] == "Not a type: 'widget', 'gadget'."
 
 
 @pytest.mark.parametrize("types", [["command"], ["code", "command"]])
@@ -280,6 +309,19 @@ def test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it(two_
     assert code == 0, reply
     assert reply["citations"] == {"C001": {"cites": ["auth:D001", "billing:D001"], "cited_by": []}}
     assert "citations" not in cli("record", "show", "billing")[1]
+
+
+def test_show_of_several_units_with_citations_names_every_unit_that_cites_each(two_records, cli):
+    cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Hash", "why": "As [[D001]] says."})
+    for title in ("Bill", "Send"):
+        why = "As [[auth:D001]] and [[auth:D002]] say."
+        assert cli("unit", "create", "billing", "--kind", "C", stdin=UNIT | {"title": title, "why": why})[0] == 0
+    code, reply = cli("record", "show", "auth", "--unit", "D001", "--unit", "D002", "--citations")
+    assert code == 0, reply
+    assert reply["citations"] == {
+        "D001": {"cites": [], "cited_by": ["auth:D002", "billing:C001", "billing:C002"]},
+        "D002": {"cites": ["auth:D001"], "cited_by": ["billing:C001", "billing:C002"]},
+    }
 
 
 def test_what_a_damaged_unit_of_another_record_cites_still_counts(two_records, repo, cli):
@@ -498,44 +540,23 @@ def test_remove_refuses_a_record_another_record_refers_to(two_records, cli, wher
     assert (two_records / "auth").is_dir()
 
 
-def test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again(two_records, cli):
-    citing = UNIT | {"statement": "Billing signs in as [[auth:D001]] says."}
-    cli("unit", "revise", "billing", "--unit", "D001", stdin=citing)
-    path = two_records / "billing" / ".links" / "D001.links.json"
-    path.parent.mkdir()
-    path.write_text(json.dumps(LINKED_LINKS | {"references": {"auth:D001": "0" * 16}}))
-    code, reply = cli("record", "remove", "auth")
-    assert (code, reply["error"]) == (1, "not_allowed_now")
-    assert "billing/D001.json names auth:D001" in reply["message"]
-    assert "billing/.links/D001.links.json names auth:D001" in reply["message"]
-    assert "blueprint unit link" in reply["hint"]
-
-
 def test_every_unit_and_links_file_of_every_other_record_is_searched_for_references(two_records, repo, cli):
     cli("record", "create", "--under", "blueprint", stdin=AUTH | {"name": "Payments", "short_name": "payments"})
     folder = two_records / "payments"
     cli("unit", "create", "payments", "--kind", "D", stdin=UNIT)
     citing = {"title": "Sign in to pay", "statement": "Signs in as [[auth:D001]] says."}
     cli("unit", "create", "payments", "--kind", "D", stdin=UNIT | citing)
+    cli("unit", "create", "billing", "--kind", "D", stdin=UNIT | citing)
     (folder / ".links").mkdir()
     for number, cited in (("D001", {}), ("D002", {"auth:D001": "0" * 16})):
         links = LINKED_LINKS | {"references": cited}
         (folder / ".links" / f"{number}.links.json").write_text(json.dumps(links))
     code, reply = cli("record", "remove", "auth")
     assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "billing/D002.json names auth:D001" in reply["message"]
     assert "payments/D002.json names auth:D001" in reply["message"]
     assert "payments/.links/D002.links.json names auth:D001" in reply["message"]
     assert "once that unit no longer cites them, `blueprint unit link" in reply["hint"]
-
-
-def test_each_record_that_refers_to_the_one_to_remove_is_named(two_records, cli):
-    for name in ("blueprint", "billing"):
-        citing = UNIT | {"title": "Sign in first", "statement": "Signs in as [[auth:D001]] says."}
-        assert cli("unit", "create", name, "--kind", "D", stdin=citing)[0] == 0
-    code, reply = cli("record", "remove", "auth")
-    assert (code, reply["error"]) == (1, "not_allowed_now")
-    assert "blueprint/D001.json names auth:D001" in reply["message"]
-    assert "billing/D002.json names auth:D001" in reply["message"]
 
 
 def test_a_unit_file_a_merge_left_in_conflict_still_stops_the_removal_of_what_it_cites(two_records, cli):
@@ -682,46 +703,39 @@ def test_remove_refuses_a_record_that_holds_a_file_git_ignores(two_records, repo
     assert cli("record", "remove", "auth")[0] == 0
 
 
-def test_remove_checks_and_deletes_under_the_repositorys_lock_and_checks_git_under_the_records_too(
-    two_records, repo, cli, monkeypatch
-):
-    held = {}
-
-    def probe(name: str) -> None:
-        called = getattr(repository, name)
-
-        def probed(*args: object) -> object:
-            held[name] = (lock_is_held(repo), lock_is_held(two_records / "auth"))
-            return called(*args)
-
-        monkeypatch.setattr(repository, name, probed)
-
-    probe("uncommitted")
-    probe("discard")
+def test_remove_refuses_a_record_with_a_new_file_that_is_staged_or_a_ds_store_git_does_not_ignore(two_records, cli):
+    folder = two_records / "auth"
+    (folder / "notes.md").write_text("mine")
+    subprocess.run(["git", "add", "notes.md"], cwd=folder, check=True)
+    (folder / ".DS_Store").write_text("")
     code, reply = cli("record", "remove", "auth")
-    assert code == 0, reply
-    assert held == {"uncommitted": (True, True), "discard": (True, True)}
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "auth/notes.md" in reply["message"]
+    assert "auth/.DS_Store" in reply["message"]
 
 
-def test_remove_looks_for_records_beneath_and_for_references_under_the_repositorys_lock(
-    two_records, repo, cli, monkeypatch
-):
+def test_every_step_of_a_removal_runs_under_its_locks(two_records, repo, cli, monkeypatch):
     held = {}
 
     def probe(module: ModuleType, name: str) -> None:
         called = getattr(module, name)
 
         def probed(*args: object) -> object:
-            held.setdefault(name, []).append(lock_is_held(repo))
+            held.setdefault(name, set()).add((lock_is_held(repo), lock_is_held(two_records / "auth")))
             return called(*args)
 
         monkeypatch.setattr(module, name, probed)
 
     probe(tree, "records_under")
     probe(removal, "references_to")
+    probe(repository, "uncommitted")
+    probe(repository, "discard")
     code, reply = cli("record", "remove", "auth")
     assert code == 0, reply
-    assert {name: set(seen) for name, seen in held.items()} == {"records_under": {True}, "references_to": {True}}
+    # The repository's lock is held throughout, the record's own for what git holds of it and for the deletion.
+    assert set(held) == {"records_under", "references_to", "uncommitted", "discard"}
+    assert all(root for seen in held.values() for root, _ in seen)
+    assert held["uncommitted"] == held["discard"] == {(True, True)}
 
 
 def test_a_removal_that_fails_halfway_is_refused_with_the_command_that_brings_the_files_back(

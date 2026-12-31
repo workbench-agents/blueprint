@@ -1,0 +1,71 @@
+{
+  "state": "verified",
+  "wording": "14772b01b8ec4c33",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 8,
+      "name": "measure: the CLI tells how much of the code no unit covers",
+      "fingerprint": "26c9-835f95607f307d3e"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/commands.py",
+      "lines": 16,
+      "name": "show: the CLI tells which units bind a file",
+      "fingerprint": "6aca-b7357aab9f116ec7"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 1,
+      "name": "LINKED_KINDS: it is of a decision or a constraint",
+      "fingerprint": "f6ca-f6ca90894aaa12e7"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 11,
+      "name": "NewLinks: a link names the lines of code and of tests",
+      "fingerprint": "0640-4ad4f22d8ed23025"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 42,
+      "name": "report_of: the CLI tells which units have changed code or tests",
+      "fingerprint": "e075-cc076bf151ba96e3"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 17,
+      "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: the CLI tells how much of the code no unit covers",
+      "fingerprint": "bd04-b367d4cd5622b7a0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 16,
+      "name": "test_an_edited_anchor_makes_its_unit_stale: the CLI tells which units have changed code or tests",
+      "fingerprint": "334c-47a606dd2b494177"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 4,
+      "name": "test_show_returns_the_units_linked_to_code_in_the_file_with_title_and_statement: the CLI tells which units bind a file",
+      "fingerprint": "c068-224c205a6d440c62"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 4,
+      "name": "test_a_rejected_approach_is_not_linked: it is of a decision or a constraint",
+      "fingerprint": "a9c7-9ef379ecc9c05872"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 43,
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: a link names the lines of code and of tests",
+      "fingerprint": "3e3f-521dd846e82690fd"
+    }
+  ],
+  "references": {
+    "blueprint:D008": "7bf3ad93da6c7f5e"
+  }
+}

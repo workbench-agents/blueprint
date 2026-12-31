@@ -1,0 +1,9 @@
+{
+  "declared_sections": [],
+  "not_applicable": [
+    {
+      "topic": "interface",
+      "reason": "A record is reached only through commands: `tree init`, and `record create`, `show`, `validate` and `remove`. The record of each holds what goes in, what comes out and how it fails."
+    }
+  ]
+}

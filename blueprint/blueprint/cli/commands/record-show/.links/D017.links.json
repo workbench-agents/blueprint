@@ -1,0 +1,47 @@
+{
+  "state": "verified",
+  "wording": "cf509cf07ed9620a",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 3,
+      "name": "Format: for an agent as JSON, for a user as text",
+      "fingerprint": "7cdf-394cfa3339d706f6"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 7,
+      "name": "SHOW: what a unit cites and where its code is are asked of it too",
+      "fingerprint": "605f-4f90322664cef254"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 45,
+      "name": "show: it returns a record or some of its units",
+      "fingerprint": "6aca-7a4c5d555609aa5a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 3,
+      "name": "test_citations_and_links_are_each_returned_only_when_asked_for: what a unit cites and where its code is are asked of it too",
+      "fingerprint": "ae5f-bd04924470387873"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 19,
+      "name": "test_show_returns_all_units_or_only_the_ones_asked_for: it returns a record or some of its units",
+      "fingerprint": "e062-5176038e18c73ae4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 6,
+      "name": "test_the_text_format_replaces_the_units_with_text: for an agent as JSON, for a user as text",
+      "fingerprint": "f7a4-0e1a56e9c3fad7c7"
+    }
+  ],
+  "references": {
+    "record:D003": "01f7b804b0fd04d6"
+  }
+}

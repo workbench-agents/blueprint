@@ -1,0 +1,45 @@
+{
+  "state": "implemented",
+  "wording": "4ea3d4af4c113031",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "lines": 38,
+      "name": "revise: the reply gives outline, both lists as written, and folder",
+      "fingerprint": "6b7a-92b8405a886d7937"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/model.py",
+      "lines": 2,
+      "name": "Outline.stored: the reply gives outline, both lists as written, and folder",
+      "fingerprint": "f7a8-a3bc14419e82df31"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/store.py",
+      "lines": 2,
+      "name": "write_outline: it writes outline.json alone, also when both lists are empty",
+      "fingerprint": "a6c0-bdda1b8915fda7f0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 8,
+      "name": "test_revise_repairs_a_damaged_outline_while_units_are_damaged: it writes outline.json alone, also when both lists are empty",
+      "fingerprint": "349f-bd1506d061118bbb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 5,
+      "name": "test_revise_replaces_the_outline_and_what_is_left_out_is_gone: the reply gives outline, both lists as written, and folder",
+      "fingerprint": "9f15-940305d28bd8c4bb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 7,
+      "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder: the reply gives outline, both lists as written, and folder",
+      "fingerprint": "ddf8-3a19b3690b71b091"
+    }
+  ],
+  "references": {}
+}

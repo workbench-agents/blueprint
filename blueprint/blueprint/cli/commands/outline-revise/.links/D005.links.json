@@ -1,0 +1,33 @@
+{
+  "state": "verified",
+  "wording": "1be05317c5cc9eeb",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/outline/commands.py",
+      "lines": 38,
+      "name": "revise: it declares sections and marks required places, with the reason",
+      "fingerprint": "6b7a-92b8405a886d7937"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/store.py",
+      "lines": 2,
+      "name": "write_outline: it changes no unit",
+      "fingerprint": "a6c0-bdda1b8915fda7f0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 9,
+      "name": "test_a_damaged_outline_is_replaced_whatever_sits_in_it_and_validate_reports_what_lost_its_place: it changes no unit",
+      "fingerprint": "c23c-29e79b110ba49613"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 7,
+      "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder: it declares sections and marks required places, with the reason",
+      "fingerprint": "ddf8-3a19b3690b71b091"
+    }
+  ],
+  "references": {}
+}
