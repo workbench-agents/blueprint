@@ -311,6 +311,30 @@ def test_a_decorator_over_several_lines_is_seen_however_it_ends_and_from_an_empt
     assert "leave out the decorators above them: start at line 1" in reply["message"]
 
 
+def test_a_decorator_that_ends_in_a_call_on_its_cases_is_seen(code, cli):
+    test = "@pytest.mark.parametrize('a', {\n    1: 2,\n}.items())\ndef test_one(a):\n    assert a\n"
+    (code / "tests" / "test_login.py").write_text(test)
+    place = {"file": "tests/test_login.py", "start": 4, "end": 5}
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [place]})
+    assert (code_, reply["error"]) == (1, "invalid_input")
+    assert "leave out the decorators above them: start at line 1" in reply["message"]
+
+
+@pytest.mark.parametrize(
+    ("text", "start"),
+    [
+        ("@Nested inner class Login {\n    @Test fun one() {\n    }\n}\n", 2),
+        ("@Test fun one() {\n}\nfun two() {\n}\n", 3),
+    ],
+)
+def test_a_line_that_begins_with_an_at_sign_and_opens_other_code_is_no_decorator_of_the_test(code, cli, text, start):
+    # As in Kotlin: the class around the test, and the test before it.
+    (code / "tests" / "test_login.py").write_text(text)
+    place = {"file": "tests/test_login.py", "start": start, "end": start + 1}
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [place]})
+    assert code_ == 0, reply
+
+
 def test_a_proof_that_ends_halfway_through_the_body_before_an_empty_line_is_refused(code, cli):
     (code / "tests" / "test_login.py").write_text("def test_one():\n    a = login('ann')\n\n    assert a\n")
     place = {"file": "tests/test_login.py", "start": 1, "end": 2}

@@ -1,7 +1,7 @@
 {
   "id": "D047",
   "title": "A proof that is not the whole of its test is refused",
-  "statement": "The CLI refuses a proof that starts below a decorator, a line that begins with @, right above it, or that ends where the next line that is not empty stands deeper than its first one. It names the line to start at, or the one left out. An anchor may be a part.",
+  "statement": "The CLI refuses a proof that starts below a decorator, a line right above it that begins with @ and is as deep, or that ends where the next line that is not empty stands deeper than its first one. It names the line to start at, or the one left out. An anchor may be a part.",
   "why": "A decorator holds the cases of a parametrized test, or skips it, and the last line may hold the assertion, so a link without it stays intact when that changes. 2 of 1,022 proofs began too late, 3 of 1,557 ended too soon. Widening one unasked would write what was not sent. Delegated (U4).",
   "of": "D011"
 }
