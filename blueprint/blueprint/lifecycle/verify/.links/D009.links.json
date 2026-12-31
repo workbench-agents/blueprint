@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "2c75e0e52ca7d377",
   "anchors": [
     {
@@ -12,7 +12,7 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "a plain break is a slip someone who edits the line could make; leaves a part out, turns it round, puts a neighbour in its place, stops a loop at one of several, makes a line already there do what should not happen; moves a line only for a claim about order; changes a named value or an ordinary character",
-      "fingerprint": "524e-524ea383f7080821"
+      "fingerprint": "0eeb-0eebbedff333c14c"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",

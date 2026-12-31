@@ -1,33 +1,46 @@
 {
-  "state": "verified",
-  "wording": "509d0da3fa704b7d",
+  "state": "implemented",
+  "wording": "c3a6877d76352219",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "makes no such change and runs no test; may run the code as it is, in a scratch folder outside the repository with a throwaway home folder",
-      "fingerprint": "3f1b-3f1b364b25012ae3"
+      "name": "makes up the breaks of a claim by reading",
+      "fingerprint": "c78e-c78e9f86c3513a39"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "names the change that would break a claim; follows the test with it by reading",
-      "fingerprint": "b573-b573e83b452e284a"
+      "name": "runs broken code in no other way; code as it is it may run apart from the user's files",
+      "fingerprint": "b158-b1587536889ab799"
     },
     {
-      "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 3,
-      "name": "names the change that would break a claim",
-      "fingerprint": "2923-67cd26033c7ea6c6"
-    }
-  ],
-  "proofs": [
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "tries them with verify try, and judges by what the tests did",
+      "fingerprint": "3c32-3c322c30c13c5600"
+    },
     {
-      "file": "tests/plugin/cli/blueprint/verify/test_model.py",
-      "lines": 22,
-      "name": "test_a_judgement_that_contradicts_itself_is_refused: names the change that would break a claim",
-      "fingerprint": "af34-6c0d2f53aadb6f1c"
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "tries them with verify try, and judges by what the tests did",
+      "fingerprint": "8460-8460bf19d33cbe72"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 5,
+      "name": "tries them with verify try, and judges by what the tests did",
+      "fingerprint": "ed01-9179ff00fa628455"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "where that is refused it follows the tests by reading and says so",
+      "fingerprint": "7682-768236360321d62f"
     }
   ],
-  "references": {}
+  "proofs": [],
+  "references": {
+    "verify-try:D001": "d724646ad00403ab"
+  }
 }

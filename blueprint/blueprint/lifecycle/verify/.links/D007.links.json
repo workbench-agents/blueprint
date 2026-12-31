@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "01b73864551abc39",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "proven only when, for every plain one, a test fails, hangs or crashes; goes through the code that carries each claim part by part, and makes up the changes that make it false; follows the tests with each change",
-      "fingerprint": "b573-b573e83b452e284a"
+      "fingerprint": "c78e-c78e9f86c3513a39"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
