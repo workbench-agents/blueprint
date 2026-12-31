@@ -1,7 +1,7 @@
 {
   "id": "D012",
   "title": "After a commit or a push, Claude is told which units are stale",
-  "statement": "After the agent's git commit or push, a failed one too, a hook runs links check and tells Claude the folder and its stale units, 20 at most by name. The folder is git -C's or a leading cd's, else the session's. It sees git with -C, -c or --name options only. It blocks nothing, and is silent with no such folder or no answer.",
-  "why": "Warns as in [[lifecycle:D010]]. A commit may land before its command fails, and agents often work in a worktree the session is not in. No pattern reads all of the shell: rare forms go unseen. Only the CLI can tell what is stale, so uv is needed (the user's decision, #320; [[D005]]). Delegated (U4).",
+  "statement": "After the agent's git commit or push, a failed one too, a hook runs links check and tells Claude the folder and its stale units, 20 at most by name. The folder is git -C's or a leading cd's, else the session's. Other forms than git with -C, -c or --name options may go unseen. It is silent with no such folder or no answer.",
+  "why": "Warns as in [[lifecycle:D010]], and holds nothing up ([[D022]]). A commit may land before its command fails, and agents often work in a worktree the session is not in. No pattern reads all of the shell. Only the CLI can tell what is stale, so uv is needed (the user's decision, #320; [[D005]]). Delegated (U4).",
   "topic": "interface"
 }

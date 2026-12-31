@@ -30,6 +30,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 6,
+      "name": "test_a_place_kept_is_not_gained_wherever_it_stands_among_those_left_out: a place is not lost when a new one with the same text is sent for it from another file",
+      "fingerprint": "6c2a-796014632695c8a3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 12,
       "name": "test_a_place_whose_every_line_is_still_linked_is_not_lost: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of its kind sent; test_a_place_whose_every_line_is_still_linked_is_not_lost: any other is lost, also one with a line put inside it",
       "fingerprint": "af34-14376be8d23f942f"
