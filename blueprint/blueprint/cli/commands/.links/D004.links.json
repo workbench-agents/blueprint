@@ -46,9 +46,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 33,
+      "lines": 34,
       "name": "record COMMANDS: The commands built are the ones listed",
-      "fingerprint": "977a-eb3ad804657fc520"
+      "fingerprint": "977a-482fc67d1e8103bd"
     },
     {
       "file": "plugin/cli/blueprint/repo/commands.py",

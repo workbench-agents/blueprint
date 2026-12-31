@@ -28,9 +28,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 1,
+      "lines": 5,
       "name": "show, the units: a unit in a place its record does not allow is still returned",
-      "fingerprint": "82a5-82a59c50384b007b"
+      "fingerprint": "0606-31acfbe962383a8e"
     },
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
@@ -54,7 +54,7 @@
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 3,
       "name": "outline_blocks, misplaced: a unit in a place its record does not allow is still returned",
-      "fingerprint": "57fd-3ae8cdb9e9659f98"
+      "fingerprint": "57fd-34b93802075d99c0"
     },
     {
       "file": "plugin/cli/blueprint/record/validation.py",

@@ -265,3 +265,53 @@ def test_a_misplaced_units_children_are_shown_with_it(auth, repo, cli):
     start = lines.index("Misplaced: their place is not in the outline")
     assert lines[start + 2 :][:1] == ["D001 unit D001"]
     assert "  C001 unit C001" in lines[start:]
+
+
+def test_titles_are_a_line_for_each_unit_under_the_gaps_and_places_of_the_whole_text(auth, repo, cli):
+    cli("outline", "revise", "auth", stdin={"declared_sections": [], "not_applicable": [NO_DATA]})
+    placed(cli, "D", "Private lists", topic="purpose")
+    placed(cli, "D", "Shared lists", topic="purpose")
+    placed(cli, "C", "By invitation", of="D001")
+    placed(cli, "R", "Magic links", of="C001")
+    placed(cli, "D", "Passwords")
+    edit_record(repo, next_number={"D": 5, "C": 2, "R": 2})
+    add_unit(repo, "D004", topic="flow")
+    assert text(cli, "--titles") == (
+        "auth: Sign-in (planned)\n"
+        "\n"
+        "Missing: scope, interface, interface / failure\n"
+        "\n"
+        "Not applicable:\n"
+        "  data: It stores nothing.\n"
+        "\n"
+        "Topic: purpose\n"
+        "\n"
+        "D001 Private lists\n"
+        "  C001 By invitation\n"
+        "    R001 Magic links\n"
+        "D002 Shared lists\n"
+        "\n"
+        "No topic\n"
+        "\n"
+        "D003 Passwords\n"
+        "\n"
+        "Misplaced: their place is not in the outline\n"
+        "\n"
+        "D004 unit D004"
+    )
+
+
+def test_titles_of_units_named_with_unit_are_flat_in_the_order_asked(auth, cli):
+    made(cli, "D", "Passwords")
+    made(cli, "C", "Slow hashing", of="D001")
+    assert text(cli, "--titles", "--unit", "C001", "--unit", "D001") == (
+        "auth: Sign-in\n\nC001 Slow hashing\nD001 Passwords"
+    )
+
+
+def test_titles_of_units_whose_of_is_missing_or_a_loop_are_at_the_top_without_it(auth, repo, cli):
+    edit_record(repo, next_number={"D": 4, "C": 1, "R": 1})
+    add_unit(repo, "D001", of="C009")
+    add_unit(repo, "D002", of="D003")
+    add_unit(repo, "D003", of="D002")
+    assert text(cli, "--titles").endswith("No topic\n\nD001 unit D001\nD002 unit D002\nD003 unit D003")

@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 6,
+      "lines": 7,
       "name": "show: A misplaced unit or an empty required place sits in an ok reply",
-      "fingerprint": "165c-39c246a0dff37e9b"
+      "fingerprint": "165c-ab26f9bf4ff8566a"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",

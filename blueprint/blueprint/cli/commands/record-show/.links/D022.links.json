@@ -1,0 +1,54 @@
+{
+  "state": "implemented",
+  "wording": "4cf57540d8c0ea0e",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 2,
+      "name": "flat_text: titles: no Of: line, where D005 and D009 have one",
+      "fingerprint": "98a7-4e3829eda509d6b8"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 2,
+      "name": "title_line: a unit is its number and title on one line; title_line: a unit with an of is indented as in D005",
+      "fingerprint": "cb67-3c8c505a02f829f8"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 8,
+      "name": "tree: the walk: a unit with an of is indented as in D005",
+      "fingerprint": "f494-0d43be5a3ae0aa97"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 2,
+      "name": "tree: titles: no blank line between the units of a place; tree: titles: no Of: line, where D005 and D009 have one",
+      "fingerprint": "98a7-6ad1b595d0e20358"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 32,
+      "name": "test_titles_are_a_line_for_each_unit_under_the_gaps_and_places_of_the_whole_text: a unit is its number and title on one line; test_titles_are_a_line_for_each_unit_under_the_gaps_and_places_of_the_whole_text: no blank line between the units of a place; test_titles_are_a_line_for_each_unit_under_the_gaps_and_places_of_the_whole_text: a unit with an of is indented as in D005",
+      "fingerprint": "1721-2e3ea78370a87cd8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 6,
+      "name": "test_titles_of_units_named_with_unit_are_flat_in_the_order_asked: a unit is its number and title on one line; test_titles_of_units_named_with_unit_are_flat_in_the_order_asked: no Of: line, where D005 and D009 have one",
+      "fingerprint": "478d-77b51e7f0a2aac54"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 6,
+      "name": "test_titles_of_units_whose_of_is_missing_or_a_loop_are_at_the_top_without_it: no blank line between the units of a place; test_titles_of_units_whose_of_is_missing_or_a_loop_are_at_the_top_without_it: no Of: line, where D005 and D009 have one",
+      "fingerprint": "9ba2-e10d922bad3af795"
+    }
+  ],
+  "references": {
+    "record-show:D005": "6d00b0935cfa824a",
+    "record-show:D009": "c027071c69f6c243"
+  }
+}

@@ -16,9 +16,9 @@
     },
     {
       "file": "plugin/cli/blueprint/guide/records.md",
-      "lines": 9,
+      "lines": 8,
       "name": "look before you change: It says how to read records through the CLI",
-      "fingerprint": "e124-4352c60c8dd591f7"
+      "fingerprint": "e124-fafd7783fcf02a0f"
     },
     {
       "file": "plugin/cli/blueprint/guide/records.md",

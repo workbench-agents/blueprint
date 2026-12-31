@@ -24,19 +24,19 @@
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 11,
       "name": "outline_blocks: a record is shown by its outline",
-      "fingerprint": "5417-4e881743ff755e71"
+      "fingerprint": "e9df-f542f94b053cadbf"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 3,
       "name": "outline_text: the gaps, what is missing and what is marked not applicable, come before the units",
-      "fingerprint": "915a-dfb5226efe7cf120"
+      "fingerprint": "1ac4-17bc93289b30ced3"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "lines": 15,
+      "lines": 17,
       "name": "tree: inside each place: decisions, constraints, rejected approaches, each by number",
-      "fingerprint": "8c22-b001ca44890adff0"
+      "fingerprint": "b20f-a2456c07aa6ccd14"
     },
     {
       "file": "plugin/cli/blueprint/record/tree.py",

@@ -1,0 +1,7 @@
+{
+  "id": "D021",
+  "title": "In JSON the titles are a field of their own",
+  "statement": "With `--titles`, `titles` maps each unit's number to its title, and takes the place of `units`.",
+  "why": "`units` then holds whole units in every reply that has it. Delegated (U4), #148.",
+  "of": "D020"
+}

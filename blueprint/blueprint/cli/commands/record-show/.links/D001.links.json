@@ -22,33 +22,33 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 1,
+      "lines": 5,
       "name": "show: the units as stored: record show returns units as JSON",
-      "fingerprint": "82a5-82a59c50384b007b"
+      "fingerprint": "0606-31acfbe962383a8e"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
       "name": "show: units asked for, as text or JSON: --format text returns the same units as plain text, in one field, in place of the JSON",
-      "fingerprint": "90cd-90cd64c6478a6b8d"
+      "fingerprint": "94f6-94f6d9065c1bd081"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 5,
       "name": "show: whole record, as text or JSON: --format text returns the same units as plain text, in one field, in place of the JSON",
-      "fingerprint": "6229-77f7a7a837ece1e3"
+      "fingerprint": "6229-49258e0e569d62a4"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "lines": 9,
+      "lines": 11,
       "name": "outline_blocks: --format text returns the same units as plain text, in one field, in place of the JSON",
-      "fingerprint": "5d9e-be0ac7989ba9d371"
+      "fingerprint": "e9df-f542f94b053cadbf"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "lines": 14,
+      "lines": 17,
       "name": "tree: --format text returns the same units as plain text, in one field, in place of the JSON",
-      "fingerprint": "ade6-81cf9559719d1e0a"
+      "fingerprint": "b20f-a2456c07aa6ccd14"
     },
     {
       "file": "plugin/cli/blueprint/record/tree.py",

@@ -24,7 +24,7 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 9,
       "name": "show: with --unit: --unit leaves both out",
-      "fingerprint": "1569-23fc2512bf68c0e3"
+      "fingerprint": "1569-6b657c8e0b30df36"
     },
     {
       "file": "plugin/cli/blueprint/record/loaded.py",

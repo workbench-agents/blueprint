@@ -23,14 +23,14 @@
     {
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 11,
-      "name": "outline_blocks: then the units with no topic; outline_blocks: then a block per place that holds units, headed Topic: or Section:; outline_blocks: last the misplaced units with their children",
-      "fingerprint": "5417-4e881743ff755e71"
+      "name": "outline_blocks: last the misplaced units with their children; outline_blocks: then the units with no topic; outline_blocks: then a block per place that holds units, headed Topic: or Section:",
+      "fingerprint": "e9df-f542f94b053cadbf"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 3,
       "name": "outline_text: after the heading come Missing: and Not applicable:",
-      "fingerprint": "915a-dfb5226efe7cf120"
+      "fingerprint": "1ac4-17bc93289b30ced3"
     }
   ],
   "proofs": [
