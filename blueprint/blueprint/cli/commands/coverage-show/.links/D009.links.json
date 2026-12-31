@@ -97,5 +97,11 @@
   ],
   "references": {
     "sync:D021": "bda8d9366270858d"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "With --since too, a changed line that a unit covers is not returned",
+      "note": "commands.py:49 `missing = changed[file]` for `&=` returns every changed line, covered or blank, and all tests stay green: no test links a unit to a changed line and then runs --since, and none asserts `lines` where a blank line was added (test_every_line_added_to_a_renamed_file... asserts the stretches only)."
+    }
+  ]
 }
