@@ -84,6 +84,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 15,
+      "name": "test_a_stale_unit_names_each_of_its_files_and_the_one_its_code_went_to: names its code, tests and unit files, and no others",
+      "fingerprint": "47f9-66c2a2004aeaf6ee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 8,
       "name": "test_a_stale_unit_names_its_baseline_and_none_of_its_files_when_the_change_is_committed: names the baseline of each stale unit, from which git log names the commits; test_a_stale_unit_names_its_baseline_and_none_of_its_files_when_the_change_is_committed: those the working tree or the index has otherwise than HEAD",
       "fingerprint": "afee-92a61fb3a71df05c"
@@ -121,15 +127,5 @@
   ],
   "references": {
     "lifecycle:D010": "9752597511741392"
-  },
-  "unproven": [
-    {
-      "claim": "When its code or its tests are in several files, each that differs is named",
-      "note": "commands.py:41, taking only the first anchor or the first proof, leaves every test green: no test of uncommitted has a unit with two anchors or two proofs. One linked to two files, both edited, would do."
-    },
-    {
-      "claim": "A file its code went to, while the old one stays, is among its files",
-      "note": "commands.py:42 dropped leaves every test green. The tests with uncommitted rename the file, and lines 53-55 then give the new name as well. Lines split off to src/enter.py, not committed, in a unit stale by its test are not tried: test_lines_moved_to_another_file_are_listed_there_when_their_unit_is_stale (P11 of links:D033) commits first and does not read uncommitted."
-    }
-  ]
+  }
 }

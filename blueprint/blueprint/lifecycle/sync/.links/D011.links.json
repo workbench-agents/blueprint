@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "7a81c1c1de860972",
   "anchors": [
     {
@@ -7,6 +7,12 @@
       "lines": 19,
       "name": "the step that refuses stale units: the pull request cannot merge while it is stale",
       "fingerprint": "6bed-b04baccd9d7b16c9"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "lines": 2,
+      "name": "the trigger: the pull request cannot merge while it is stale",
+      "fingerprint": "e96d-0468ed62e5bbca9f"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
@@ -25,6 +31,18 @@
       "lines": 1,
       "name": "until it is revised or the code fixed, and returned to implemented",
       "fingerprint": "b9f1-b9f1613d44def504"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 2,
+      "name": "a verified state is kept for the same link alone: until it is revised or the code fixed, and returned to implemented",
+      "fingerprint": "a066-65a00fda52211561"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/linking.py",
+      "lines": 1,
+      "name": "the state a link gives: until it is revised or the code fixed, and returned to implemented",
+      "fingerprint": "69e0-69e0d4ffaf9ebc43"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -53,6 +71,12 @@
       "fingerprint": "af34-adf3fa08ecde4a04"
     },
     {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 2,
+      "name": "test_the_check_runs_on_every_pull_request_and_on_each_push_to_main: the pull request cannot merge while it is stale",
+      "fingerprint": "5bf0-5089bb6cb3bedda3"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 8,
       "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: until it is revised or the code fixed, and returned to implemented",
@@ -69,6 +93,24 @@
       "lines": 12,
       "name": "test_a_unit_not_in_step_is_not_linked: a stale unit sync raises stays stale",
       "fingerprint": "af34-839f65dd1e45d9e0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 8,
+      "name": "test_a_unit_to_revise_keeps_its_proposal_and_what_showed_it_was_meant: a stale unit sync raises stays stale",
+      "fingerprint": "1544-ec663133b4d0d86c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 43,
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: until it is revised or the code fixed, and returned to implemented",
+      "fingerprint": "3e3f-521dd846e82690fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 12,
+      "name": "test_a_verified_unit_linked_to_anything_else_is_implemented_again: until it is revised or the code fixed, and returned to implemented",
+      "fingerprint": "af34-02d13a401e87dfc9"
     }
   ],
   "references": {

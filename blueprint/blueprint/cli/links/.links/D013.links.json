@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "1118762ee993f4c3",
   "anchors": [
     {
@@ -35,7 +35,7 @@
     {
       "file": "plugin/cli/blueprint/record/validation.py",
       "lines": 7,
-      "name": "every links file has its unit; a rejected approach has none",
+      "name": "a rejected approach has none; every links file has its unit",
       "fingerprint": "bef1-54a4f6c2402bd922"
     },
     {
@@ -55,13 +55,13 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 11,
-      "name": "test_a_links_file_without_its_unit_is_an_issue: every links file has its unit; test_a_links_file_without_its_unit_is_an_issue: a rejected approach has none",
+      "name": "test_a_links_file_without_its_unit_is_an_issue: a rejected approach has none; test_a_links_file_without_its_unit_is_an_issue: every links file has its unit",
       "fingerprint": "af34-f185f1e0fdfb6ecd"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 11,
-      "name": "test_a_new_unit_has_no_links_file_and_is_planned: not when it is created; test_a_new_unit_has_no_links_file_and_is_planned: a decision or constraint with none is planned, but for a system's",
+      "name": "test_a_new_unit_has_no_links_file_and_is_planned: a decision or constraint with none is planned, but for a system's; test_a_new_unit_has_no_links_file_and_is_planned: not when it is created",
       "fingerprint": "c683-7b074f5b9b3067a8"
     },
     {
@@ -81,6 +81,12 @@
       "lines": 17,
       "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: every links file has its unit",
       "fingerprint": "2616-f54511bfccbb588e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 7,
+      "name": "test_the_links_file_of_every_unit_removed_goes_with_it: every links file has its unit",
+      "fingerprint": "ea5c-a5b4eaa31878ebc1"
     }
   ],
   "references": {
