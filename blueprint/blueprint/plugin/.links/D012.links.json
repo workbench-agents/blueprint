@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "a684cdc577e7b27c",
   "anchors": [
     {
@@ -72,7 +72,7 @@
       "file": "plugin/lib/common.sh",
       "lines": 1,
       "name": "json: and the folder checked: the one git -C or a leading cd names, else the session's",
-      "fingerprint": "7105-71059a935c2958a8"
+      "fingerprint": "4edf-4edf7626c67e234c"
     },
     {
       "file": "plugin/lib/common.sh",

@@ -672,6 +672,13 @@ def test_remove_refuses_a_record_with_files_git_does_not_hold(two_records, cli, 
     assert (folder / "record.json").is_file()
 
 
+def test_a_file_git_does_not_hold_in_another_record_does_not_stop_the_removal(two_records, cli):
+    (two_records / "billing" / "notes.md").write_text("a draft")
+    code, reply = cli("record", "remove", "auth")
+    assert code == 0, reply
+    assert (two_records / "billing" / "notes.md").read_text() == "a draft"
+
+
 def test_remove_outside_a_working_git_repository_is_refused(repo, cli):
     cli("tree", "init", stdin=SYSTEM)
     cli("record", "create", "--under", "blueprint", stdin=AUTH)

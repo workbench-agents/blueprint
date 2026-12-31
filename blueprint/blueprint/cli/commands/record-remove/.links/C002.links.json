@@ -42,6 +42,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 5,
+      "name": "test_a_file_git_does_not_hold_in_another_record_does_not_stop_the_removal: record remove refuses, as not_allowed_now, while its folder holds files untracked, changed, staged or ignored by git, and names them",
+      "fingerprint": "5de9-348c857e52b08978"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
       "name": "test_remove_outside_a_working_git_repository_is_refused: Outside a working git repository it is environment",
       "fingerprint": "f8c2-88c1f680c7c5189f"

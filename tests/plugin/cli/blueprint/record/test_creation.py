@@ -38,6 +38,15 @@ def test_a_name_held_elsewhere_in_the_tree_is_refused_with_the_folder_that_has_i
     assert reply["message"].endswith(f" in {repo / 'blueprint' / 'blueprint' / 'auth'}.")
 
 
+def test_a_name_whose_folder_holds_a_record_file_the_walk_skips_is_refused_with_that_folder(repo, cli):
+    cli("tree", "init", stdin=SYSTEM)
+    top = repo / "blueprint" / "blueprint"
+    (top / "auth").symlink_to(top, target_is_directory=True)
+    _, reply = cli("record", "create", "--under", "blueprint", stdin=AUTH)
+    assert reply["error"] == "conflict"
+    assert f"already exists in {top / 'auth'}." in reply["message"]
+
+
 def test_the_place_and_the_name_of_a_new_record_are_checked_under_the_lock_of_the_repository(repo, cli, monkeypatch):
     cli("tree", "init", stdin=SYSTEM)
     held = []
