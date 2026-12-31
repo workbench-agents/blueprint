@@ -4,12 +4,6 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/structure.py",
-      "lines": 7,
-      "name": "a folder is a record, or an issue; a file belongs, or is one: a folder without record.json in a record's folder is a structure issue; a folder is a record, or an issue; a file belongs, or is one: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
-      "fingerprint": "97d6-cee623d7a689dd24"
-    },
-    {
-      "file": "plugin/cli/blueprint/record/structure.py",
       "lines": 2,
       "name": "belongs: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
       "fingerprint": "6900-cd39f620f6b92d99"
@@ -25,6 +19,12 @@
       "lines": 8,
       "name": "duplicate: a duplicate name is one",
       "fingerprint": "e9bf-cc82e4e48bcc2f7c"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 7,
+      "name": "each entry: a folder is a record and a file belongs, or it is an issue: a folder without record.json in a record's folder is a structure issue; each entry: a folder is a record and a file belongs, or it is an issue: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
+      "fingerprint": "97d6-cee623d7a689dd24"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
@@ -131,6 +131,12 @@
       "fingerprint": "ae4d-4e74ffea6345617a"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 4,
+      "name": "test_what_a_merge_tool_leaves_beside_a_unit_file_is_a_structure_issue: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
+      "fingerprint": "a839-9ded37070ac947d1"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 3,
       "name": "test_a_built_record_that_covers_its_outline_is_valid: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
@@ -145,11 +151,5 @@
   ],
   "references": {
     "record:D009": "2e72272fc04e0a7c"
-  },
-  "unproven": [
-    {
-      "claim": "A unit file is spelled just so: nothing follows .json, as in D001.json.orig",
-      "note": "structure.py:50 with match for fullmatch takes D001.json.orig, D001.json.bak and D001.json~ for unit files, so nothing reports them, and every test stays green: P2's names all fail at the start of the pattern. test_validation.py:504 has record.json.orig, which goes through RECORD_FILES, and line 489 a .orig in .links, which goes through LINKS_FILE. A file D001.json.orig among P2's names would prove it."
-    }
-  ]
+  }
 }

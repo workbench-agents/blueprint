@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "4fd827b6c8f08640",
   "anchors": [
     {
@@ -17,13 +17,13 @@
     {
       "file": "plugin/cli/blueprint/unit/revise.py",
       "lines": 1,
-      "name": "revise: the call: creating or revising is refused when the record has no unit that of names; revise: the call: it is refused when of names one that belongs to the unit, directly or through others",
+      "name": "revise: the call: it is refused when of names one that belongs to the unit, directly or through others; revise: the call: creating or revising is refused when the record has no unit that of names",
       "fingerprint": "5ef3-5ef3d0466a716de4"
     },
     {
       "file": "plugin/cli/blueprint/unit/writing.py",
       "lines": 18,
-      "name": "check_of: creating or revising is refused when the record has no unit that of names; check_of: it is refused when a unit names itself; check_of: it is refused when of names one that belongs to the unit, directly or through others",
+      "name": "check_of: it is refused when of names one that belongs to the unit, directly or through others; check_of: creating or revising is refused when the record has no unit that of names; check_of: it is refused when a unit names itself",
       "fingerprint": "3db0-e5dca9c01bfac890"
     }
   ],
@@ -53,5 +53,7 @@
       "fingerprint": "2f28-44cb1525c617c452"
     }
   ],
-  "references": {}
+  "references": {
+    "fault:D008": "419836d457da16c5"
+  }
 }

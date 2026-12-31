@@ -29,6 +29,18 @@
       "fingerprint": "af34-8ef784edb92dc52b"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 10,
+      "name": "test_a_system_has_no_state_while_the_file_of_a_record_beneath_it_cannot_be_used: All that record validate reports sits in an ok reply, damaged files too",
+      "fingerprint": "ddb1-941942b1f6c37f34"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 5,
+      "name": "test_a_record_file_that_cannot_be_read_hides_whether_the_record_may_hold_records: All that record validate reports sits in an ok reply, damaged files too",
+      "fingerprint": "9173-bd2acee20433aa10"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 18,
       "name": "test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer: All that record validate reports sits in an ok reply, damaged files too",

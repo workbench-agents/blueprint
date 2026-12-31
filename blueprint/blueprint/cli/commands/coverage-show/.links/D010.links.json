@@ -36,7 +36,7 @@
       "file": "plugin/cli/blueprint/links/history.py",
       "lines": 2,
       "name": "how git prints a change: with --since, only lines added or edited since are returned, uncommitted ones too",
-      "fingerprint": "5f2e-7a13682c1054b9b8"
+      "fingerprint": "1916-6a2fae7860e91dbd"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
@@ -123,6 +123,18 @@
       "lines": 9,
       "name": "test_what_git_is_set_to_print_changes_no_gap: with --since, only lines added or edited since are returned, uncommitted ones too",
       "fingerprint": "9cf1-b1b8c48bb6d01411"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 7,
+      "name": "test_what_gitattributes_says_of_the_diff_of_a_file_changes_no_gap: with --since, only lines added or edited since are returned, uncommitted ones too",
+      "fingerprint": "07b0-5ea516bcbd5d845f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 7,
+      "name": "test_a_git_setting_does_not_change_where_a_renamed_place_is_found: no unchanged line of a renamed file is returned",
+      "fingerprint": "67f8-c830903549ba07bb"
     }
   ],
   "references": {}
