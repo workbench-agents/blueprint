@@ -1,0 +1,8 @@
+{
+  "id": "D020",
+  "title": "--titles returns the number and title of each unit, and nothing else of it",
+  "statement": "With `--titles`, `record show` returns each unit's number and title in place of the unit. The outline, the gaps and the misplaced units stay as they are without it. `detail` names the call that returns a unit in full.",
+  "why": "An agent sees what a record covers without loading it, then asks for the units that matter. Delegated (U4), #148.",
+  "topic": "interface",
+  "section": "output"
+}

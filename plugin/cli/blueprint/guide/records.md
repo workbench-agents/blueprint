@@ -7,6 +7,7 @@ A repository that uses Blueprint keeps its design in records, in the `blueprint/
 ## Look before you change
 
 - `blueprint status show`: what can be done now.
+- `blueprint record show <record> --titles --format text`: what a record covers, as its outline with the number and title of each unit. Start here in a record you don't know, then read the units that matter with `--unit`.
 - `blueprint record show <record> --format text`: a record's units and outline, readable. Leave out `--format text` for JSON; add `--unit D003` for one unit. In a pull request description, put the text inside a code fence.
 - `blueprint record validate`: every record, as a summary.
 - `blueprint record show <record> --unit D003 --citations`: what the unit cites and which units cite it, anywhere in the tree.

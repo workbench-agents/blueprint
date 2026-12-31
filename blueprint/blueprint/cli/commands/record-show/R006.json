@@ -1,0 +1,7 @@
+{
+  "id": "R006",
+  "title": "A format for titles",
+  "statement": "Titles would be asked for with a value of `--format`.",
+  "why": "A format is a translation of the same units ([[D001]]), and this leaves most of each unit out. It would also come in one shape only, not as JSON and as text.",
+  "of": "D020"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "D022",
+  "title": "In the text a title is one line",
+  "statement": "With `--titles`, the text gives a unit as its number and title on one line, with no blank line between units. A unit with an `of` is indented as in [[D005]], and no `Of:` line is shown.",
+  "why": "The indent shows what belongs to what at no cost in words. Delegated (U4), #148.",
+  "of": "D020"
+}

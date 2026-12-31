@@ -41,11 +41,12 @@ class Format(StrEnum):
 
 NOT_LINKED = {"state": UnitState.PLANNED.value, "anchors": [], "proofs": []}
 SHOW = Usage(
-    f"blueprint record show <short_name> [--unit <number>]... [--format {'|'.join(Format)}] [--citations] [--links]",
+    f"blueprint record show <short_name> [--unit <number>]... [--titles] [--format {'|'.join(Format)}] [--citations] "
+    "[--links]",
     positional="short_name",
     lists=frozenset({"unit"}),
     singles=frozenset({"format"}),
-    switches=frozenset({"citations", "links"}),
+    switches=frozenset({"citations", "links", "titles"}),
 )
 REMOVE = Usage("blueprint record remove <short_name>", positional="short_name")
 VALIDATE = Usage(
@@ -140,6 +141,7 @@ def show(args: list[str]) -> dict[str, object]:
     store.check_short_name(short_name)
     shape = chosen_format(parsed.singles.get("format", Format.JSON))
     flat = bool(parsed.lists["unit"])
+    titles = "titles" in parsed.switches
     root = repo.repo_root()
     found = Records(root).find(short_name)
     record = found.record
@@ -148,12 +150,16 @@ def show(args: list[str]) -> dict[str, object]:
     units = found.units_of(asked)
     fields: dict[str, object] = record.model_dump(mode="json")
     shown: dict[str, object] = {"record": fields, "folder": str(found.folder)}
-    stored = {"units": {number: unit.stored() for number, unit in units.sound.items()}}
+    stored = (
+        {"titles": {number: unit.title for number, unit in units.sound.items()}}
+        if titles
+        else {"units": {number: unit.stored() for number, unit in units.sound.items()}}
+    )
     if flat:
         # The state of a system is read from every record beneath it, so a call about some units skips it.
         unread = found.damaged_links(found.links_of(asked)) if "links" in parsed.switches else []
         refuse_damaged(root, {short_name: found.damaged_units(units) + unread})
-        shown |= {"text": flat_text(record, units.sound)} if shape is Format.TEXT else stored
+        shown |= {"text": flat_text(record, units.sound, titles)} if shape is Format.TEXT else stored
     else:
         outline = found.sound_outline(damaged_in_view(found))
         state = state_of(found)
@@ -162,10 +168,12 @@ def show(args: list[str]) -> dict[str, object]:
         coverage = cover(applied(record.types, outline), units.sound)
         shown |= coverage.misplaced_fields(short_name)
         shown |= (
-            {"text": outline_text(record, state.state, coverage)}
+            {"text": outline_text(record, state.state, coverage, titles)}
             if shape is Format.TEXT
             else stored | coverage.outline_fields()
         )
+    if titles:
+        shown["detail"] = f"`blueprint record show {short_name} --unit <number>` returns a unit in full."
     if "citations" in parsed.switches:
         # Both directions at once, for every unit shown; what cites a unit is read from the whole tree.
         shown["citations"] = citations.of_units(found, asked)
@@ -244,8 +252,9 @@ COMMANDS = [
     Command(
         "record",
         "show",
-        "Return a record: all its units, or the ones named with --unit, as JSON or as text; --citations adds what "
-        "each unit cites and what cites it, --links its state, code and tests.",
+        "Return a record: all its units, or the ones named with --unit, as JSON or as text; --titles gives only their "
+        "numbers and titles, --citations adds what each unit cites and what cites it, --links its state, code and "
+        "tests.",
         show,
     ),
     Command(
