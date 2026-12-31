@@ -108,6 +108,12 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 10,
+      "name": "test_from_a_folder_below_its_own_checkouts_root_the_launcher_runs_its_own_cli_too: With no pin, its own release, its own checkout or BLUEPRINT_RELEASE=bundled, its own CLI runs",
+      "fingerprint": "72ff-8cebbe8ee6b294db"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 19,
       "name": "test_from_a_git_hook_git_is_never_pointed_at_the_users_repository: Git's repository variables are cleared for it",
       "fingerprint": "1ba3-cbc0140a24da3af7"
@@ -155,11 +161,5 @@
       "fingerprint": "a7b6-0ac2ef49fd2d40dd"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "In its own checkout, called from a folder below the root, its own CLI runs",
-      "note": "bin/blueprint:42 cd \"$top/plugin\" to cd plugin: every test stays green, as P12, the only test of the own checkout with another pin, runs at the root, and the pinned() tests have no folder plugin. From src/ of the checkout the pinned release would then run. A run of P12's launcher from a folder below the checkout's root would prove it."
-    }
-  ]
+  "references": {}
 }
