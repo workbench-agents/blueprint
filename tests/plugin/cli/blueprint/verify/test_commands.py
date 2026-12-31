@@ -138,6 +138,14 @@ def test_show_gives_the_wording_of_the_units_it_cites(linked, cli):
     assert unit["cites"] == {"auth:D001": {"title": UNIT["title"], "statement": UNIT["statement"]}}
 
 
+def test_show_gives_the_wording_of_each_of_several_units_it_cites(linked, cli):
+    fields = UNIT | {"title": "Two", "statement": "As [[D001]] and [[R001]]."}
+    assert cli("unit", "revise", "auth", "--unit", "D002", stdin=fields)[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
+    [unit] = show(cli, "auth", "--unit", "D002")["units"]
+    assert list(unit["cites"]) == ["auth:D001", "auth:R001"]
+
+
 def test_show_gives_the_wording_of_a_unit_cited_in_another_record(linked, cli):
     record = linked / "blueprint" / "auth" / "record.json"
     record.write_text(json.dumps(json.loads(record.read_text()) | {"types": ["system", "code"]}))
@@ -155,6 +163,14 @@ def test_show_finds_code_that_shifted_and_code_that_moved_to_another_file(linked
     [unit] = show(cli, "auth")["units"]
     assert unit["anchors"]["A1"] == {"at": "src/login.py:5-6", "text": "def login(user):\n    return check(user)\n"}
     assert unit["proofs"]["P1"] == {"at": "tests/test_signin.py:1-2", "text": TEST}
+
+
+def test_show_gives_the_text_of_a_place_that_is_not_utf_8(linked, cli):
+    (linked / "src" / "login.py").write_bytes(b"name = '\xe9'\n")
+    link = {"anchors": [{"file": "src/login.py", "start": 1, "end": 1}]}
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=link)[0] == 0
+    [unit] = show(cli, "auth", "--unit", "D002")["units"]
+    assert unit["anchors"]["A1"]["text"] == "name = '\ufffd'\n"
 
 
 @pytest.mark.parametrize(

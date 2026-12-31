@@ -1,85 +1,85 @@
 {
-  "state": "verified",
-  "wording": "c9a35ad579e330f2",
+  "state": "implemented",
+  "wording": "1ec5fcf25a8cecee",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 13,
-      "name": "beyond: a place whose text is sent from another file is not lost",
+      "name": "beyond: a place is not lost when a new one with the same text is sent for it from another file",
       "fingerprint": "98aa-65edf796f09d37f5"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 16,
-      "name": "changed_places: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of the same kind sent; changed_places: a place that was edited, or with a line that no place sent holds, is lost",
-      "fingerprint": "ea74-aa5b6bf975e3c630"
+      "lines": 22,
+      "name": "changed_places: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of its kind sent; changed_places: any other is lost, also one with a line put inside it",
+      "fingerprint": "ea74-e9e89e3f8064fa1c"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 10,
-      "name": "kept_places: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of the same kind sent",
+      "name": "kept_places: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of its kind sent",
       "fingerprint": "cdd1-a21103805d9ef5cc"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 12,
-      "name": "lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of the same kind sent; a place that was edited, or with a line that no place sent holds, is lost",
+      "name": "still_linked: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of its kind sent; still_linked: any other is lost, also one with a line put inside it",
       "fingerprint": "b644-646541ba0b3bfbd4"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 4,
-      "name": "a place that was edited, or with a line that no place sent holds, is lost",
-      "fingerprint": "3e67-0d724d6fba5e11e5"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 7,
-      "name": "a place that was edited, or with a line that no place sent holds, is lost",
-      "fingerprint": "6e06-d98cdca7d3820779"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 8,
-      "name": "a place that was edited, or with a line that no place sent holds, is lost",
-      "fingerprint": "758f-62e8e16dff0eaec5"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 5,
-      "name": "lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of the same kind sent",
-      "fingerprint": "f66a-985f3c6b5e80d8f8"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 6,
-      "name": "lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of the same kind sent",
-      "fingerprint": "6774-37ce76e3760085a3"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 12,
-      "name": "lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of the same kind sent; a place that was edited, or with a line that no place sent holds, is lost",
+      "name": "test_a_place_whose_every_line_is_still_linked_is_not_lost: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of its kind sent; test_a_place_whose_every_line_is_still_linked_is_not_lost: any other is lost, also one with a line put inside it",
       "fingerprint": "af34-14376be8d23f942f"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 4,
+      "name": "test_a_proof_that_is_only_an_anchor_now_is_lost: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of its kind sent; test_a_proof_that_is_only_an_anchor_now_is_lost: any other is lost, also one with a line put inside it",
+      "fingerprint": "3e67-0d724d6fba5e11e5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 6,
+      "name": "test_a_proof_whose_every_line_is_in_a_wider_one_is_not_lost: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of its kind sent",
+      "fingerprint": "6774-37ce76e3760085a3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 15,
-      "name": "test_a_unit_that_is_not_stale_is_linked_whatever_depends_on_it_and_what_its_link_gains_and_loses_is_told: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of the same kind sent",
+      "name": "test_a_unit_that_is_not_stale_is_linked_whatever_depends_on_it_and_what_its_link_gains_and_loses_is_told: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of its kind sent",
       "fingerprint": "af34-35e7402781a746e7"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "test_a_widened_place_of_a_stale_unit_is_not_lost_when_its_file_was_renamed: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of the same kind sent",
+      "name": "test_a_widened_place_of_a_stale_unit_is_not_lost_when_its_file_was_renamed: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of its kind sent",
       "fingerprint": "b22b-f97b5133cb29ab2f"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_an_anchor_that_is_only_a_proof_now_is_lost: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of its kind sent",
+      "fingerprint": "f66a-985f3c6b5e80d8f8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 7,
+      "name": "test_edited_lines_are_a_place_gained_and_one_lost: any other is lost, also one with a line put inside it",
+      "fingerprint": "6e06-67d544cd914b22eb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 8,
+      "name": "test_of_two_places_with_the_same_text_the_one_left_out_is_told: a place is not lost when a new one with the same text is sent for it from another file; test_of_two_places_with_the_same_text_the_one_left_out_is_told: any other is lost, also one with a line put inside it",
+      "fingerprint": "758f-62e8e16dff0eaec5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 6,
-      "name": "test_the_same_text_sent_from_another_file_is_neither_gained_nor_lost: a place whose text is sent from another file is not lost",
+      "name": "test_the_same_text_sent_from_another_file_is_neither_gained_nor_lost: a place is not lost when a new one with the same text is sent for it from another file",
       "fingerprint": "42fc-f847acdd4b5adadb"
     }
   ],

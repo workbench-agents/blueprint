@@ -22,9 +22,9 @@
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
-      "lines": 7,
+      "lines": 8,
       "name": "NEEDS_NO_TEST_ABOUT: a claim that needs no test is neither",
-      "fingerprint": "9454-8070e8d406af2686"
+      "fingerprint": "9454-8adb39036b31ac97"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
@@ -91,7 +91,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 22,
-      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: unlinked when tests that are not linked would close the gap; test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: else unproven; test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: a claim that needs no test is neither",
+      "name": "test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: a claim that needs no test is neither; test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: unlinked when tests that are not linked would close the gap; test_the_schema_says_of_each_word_its_own_meaning_and_how_long_a_text_may_be: else unproven",
       "fingerprint": "e1ad-035dc8cf3339de53"
     },
     {

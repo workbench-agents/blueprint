@@ -3,6 +3,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -175,6 +176,16 @@ def test_nothing_is_written_into_a_writable_plugin(tmp_path):
     assert sorted(plugin.rglob("*")) == files
 
 
+def test_a_run_writes_only_the_environment_and_the_compiled_files_and_only_in_the_cache(tmp_path):
+    plugin = copied_plugin(tmp_path)
+
+    result = launch(plugin, tmp_path)
+
+    assert json.loads(result.stdout)["status"] == "ok", result.stderr
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["cache", "plugin"]
+    assert sorted(p.name for p in (tmp_path / "cache" / "blueprint").iterdir()) == ["env", "pycache"]
+
+
 def test_a_relative_cache_home_is_ignored(tmp_path):
     plugin = copied_plugin(tmp_path)
     files = sorted(plugin.rglob("*"))
@@ -292,6 +303,14 @@ def test_a_pin_to_another_release_runs_that_release(tmp_path, source):
     assert (tmp_path / "cache" / "blueprint" / "blueprint--v9.9.9").read_text().strip() == git(
         "rev-parse", "blueprint--v9.9.9", cwd=source
     )
+
+
+def test_a_pin_to_an_older_release_is_not_answered_by_the_newer_one_installed(tmp_path, source):
+    git("tag", "blueprint--v0.0.1", cwd=source)
+
+    result = pinned(tmp_path, source, '[blueprint]\nversion = "0.0.1"\n')
+
+    assert json.loads(result.stdout)["version"] == "0.0.1", result.stdout + result.stderr
 
 
 @pytest.mark.parametrize(
@@ -659,6 +678,34 @@ def test_a_pin_file_that_cannot_be_read_is_named_and_stays_quiet(tmp_path, sourc
     assert not result.stderr
 
 
+@pytest.mark.parametrize(
+    ("fails", "version", "env", "hint"),
+    [
+        ("uv", OWN, {"BLUEPRINT_PINNED": "9.9.9"}, "has to move to a newer release"),
+        ("cat", OWN, {}, "that file has to be readable"),
+        ("uvx", "9.9.9", {}, "the first run of a pinned release needs network access"),
+        ("cksum", OWN, {}, "tell the user to reinstall Blueprint"),
+        ("uv", OWN, {}, "the first run needs network access"),
+    ],
+    ids=["a release from before the package", "settings", "a pinned release", "the lock", "the bundled CLI"],
+)
+def test_when_something_the_launcher_needs_fails_the_hint_says_what_can_be_done(tmp_path, fails, version, env, hint):
+    commit = tmp_path / "cache" / "blueprint" / "blueprint--v9.9.9"
+    commit.parent.mkdir(parents=True)
+    commit.write_text("0123456789abcdef\n")
+    fake = tmp_path / "fake" / fails
+    fake.parent.mkdir()
+    fake.write_text("#!/bin/sh\nexit 1\n")
+    fake.chmod(0o755)
+
+    path = f"{fake.parent}:{os.environ['PATH']}"
+    result = pinned(tmp_path, tmp_path, f'[blueprint]\nversion = "{version}"\n', PATH=path, **env)
+
+    reply = json.loads(result.stdout)
+    assert (result.returncode, reply["error"]) == (1, "environment")
+    assert hint in reply["hint"]
+
+
 def test_a_tab_in_a_path_keeps_the_refusal_json(tmp_path, source):
     odd = tmp_path / "odd\tdir"
     odd.mkdir()
@@ -675,6 +722,18 @@ def test_a_control_character_in_a_path_keeps_the_refusal_json(tmp_path, source):
     result = pinned(odd, source, '[blueprint]\nversion = "latest"\n')
 
     assert "odd??dir" in json.loads(result.stdout)["message"]
+
+
+@pytest.mark.skipif(sys.platform == "darwin", reason="macOS has no file name that is not UTF-8")
+def test_a_byte_in_a_path_that_is_not_utf_8_keeps_the_refusal_json(tmp_path):
+    odd = tmp_path / os.fsdecode(b"\xc3\xa9\xffdir")
+    (odd / ".git").mkdir(parents=True)
+    (odd / ".workbench.toml").write_text('[blueprint]\nversion = "latest"\n')
+    env = {name: value for name, value in os.environ.items() if name != "BLUEPRINT_RELEASE"}
+
+    result = subprocess.run([BIN / "blueprint", "status", "show"], cwd=odd, env=env, capture_output=True, check=False)
+
+    assert "/édir/.workbench.toml names no" in json.loads(result.stdout.decode("utf-8"))["message"]
 
 
 @pytest.mark.skipif(

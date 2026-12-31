@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "7a1ab1dad03ed0cb",
   "anchors": [
     {
@@ -12,15 +12,33 @@
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 16,
       "name": "each anchor and proof is named after the claim it was sent under; after both when two claims share it",
-      "fingerprint": "a9b1-ce5d98bf9bac161c"
+      "fingerprint": "a9b1-0377d6b583fc5f99"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 5,
+      "name": "named: each anchor and proof is named after the claim it was sent under",
+      "fingerprint": "4ab4-e2a60c335c53741c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 9,
+      "name": "test_a_name_that_holds_the_claim_already_is_kept_as_it_is: each anchor and proof is named after the claim it was sent under",
+      "fingerprint": "4723-b085af0e34341da5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
       "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: each anchor and proof is named after the claim it was sent under",
       "fingerprint": "d81e-8412752cbc89d918"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 5,
+      "name": "test_a_name_that_only_ends_with_the_words_of_the_claim_gets_the_claim_too: each anchor and proof is named after the claim it was sent under",
+      "fingerprint": "9407-48b15728dd5125a0"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",

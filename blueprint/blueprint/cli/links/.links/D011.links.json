@@ -64,15 +64,15 @@
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
-      "lines": 6,
-      "name": "the agent gives each anchor's and proof's file, lines and optional name",
-      "fingerprint": "d9a4-209f73c9c2068db9"
-    },
-    {
-      "file": "plugin/cli/blueprint/links/model.py",
       "lines": 7,
       "name": "the agent gives each anchor's and proof's file, lines and optional name",
       "fingerprint": "5d58-98bc234e7e181426"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 8,
+      "name": "the agent gives each anchor's and proof's file, lines and optional name",
+      "fingerprint": "d9a4-438564699e14d28f"
     },
     {
       "file": "plugin/cli/blueprint/links/store.py",

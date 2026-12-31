@@ -107,6 +107,13 @@ def test_setup_adds_its_section_to_a_file_other_tools_share_and_changes_nothing_
     }
 
 
+def test_setup_keeps_the_blank_lines_a_file_ends_in(repo, cli):
+    path = repo / ".workbench.toml"
+    path.write_text(OTHERS + "\n\n")
+    assert cli("repo", "setup")[0] == 0
+    assert path.read_text().startswith(OTHERS + "\n\n")
+
+
 @pytest.mark.parametrize(
     ("text", "says"),
     [
@@ -146,6 +153,13 @@ def test_the_hint_says_how_a_pin_is_moved_and_which_form_it_must_have(repo, cli,
     _, reply = cli("repo", "setup")
 
     assert says in reply["hint"]
+
+
+def test_the_hint_gives_the_whole_form_of_a_pin(repo, cli):
+    (repo / ".workbench.toml").write_text("[blueprint]\n")
+    hint = cli("repo", "setup")[1]["hint"]
+    form = ("the header [blueprint] must be on a line of its own", "one key below it", 'version = "x.y.z"')
+    assert [part for part in (*form, "nothing else but the table [blueprint.coverage]") if part not in hint] == []
 
 
 def test_the_table_of_what_coverage_counts_stands_beside_the_pin_and_stops_no_command(repo, cli):

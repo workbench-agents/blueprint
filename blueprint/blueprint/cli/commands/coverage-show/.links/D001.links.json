@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "fd9fedf6eca298cf",
   "anchors": [
     {
@@ -75,6 +75,12 @@
       "lines": 3,
       "name": "test_each_place_in_a_file_covers_its_lines: Every place counts: several in one file, and those of the units of every record",
       "fingerprint": "3b6b-c2318b244da52266"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 3,
+      "name": "test_tests_that_are_all_left_out_still_have_their_share: coverage show returns the share of the lines that units are linked to",
+      "fingerprint": "fd93-f460137a6f350b61"
     }
   ],
   "references": {}

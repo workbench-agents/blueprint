@@ -35,6 +35,18 @@
       "fingerprint": "af34-0177c39b2bcb8e52"
     },
     {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 10,
+      "name": "test_the_nearest_repository_is_the_one_also_when_its_git_is_a_file: it is placed at the top of blueprint/",
+      "fingerprint": "dec7-9f9fac27ae1fa158"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 7,
+      "name": "test_the_repository_is_found_from_a_folder_inside_it: it is placed at the top of blueprint/",
+      "fingerprint": "588c-cf10fc3fc4554dcd"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 8,
       "name": "test_init_creates_the_top_record_and_replies_as_record_create: the record comes as JSON, in the form record create takes",

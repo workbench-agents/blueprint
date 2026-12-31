@@ -45,6 +45,12 @@
       "lines": 3,
       "name": "test_any_other_spelling_is_not_a_unit_number: a capital letter and a number from 1, padded to three digits and no further",
       "fingerprint": "4351-ed3d45db73a37401"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 26,
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: another spelling is never read as the id it looks like",
+      "fingerprint": "af34-0bab8ddcf948cc97"
     }
   ],
   "references": {}

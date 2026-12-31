@@ -8,7 +8,7 @@ import pytest
 
 HOOK = Path(__file__).parents[3] / "plugin" / "hooks" / "requirements.sh"
 # The system tools the hook uses, and nothing else, so a uv the machine happens to have never reaches it.
-SYSTEM_TOOLS = ("sh", "dirname", "sed", "awk")
+SYSTEM_TOOLS = ("sh", "dirname", "sed", "awk", "iconv")
 
 
 def tool(folder: Path, name: str, text: str) -> None:

@@ -6,13 +6,13 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "it asks the user first otherwise",
-      "fingerprint": "8aba-8aba0ee546e168f0"
+      "fingerprint": "d926-d9261439fc1cf2c7"
     },
     {
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "it asks the user first otherwise",
-      "fingerprint": "d926-d9261439fc1cf2c7"
+      "fingerprint": "f1f7-f1f7111a6a03dc4c"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

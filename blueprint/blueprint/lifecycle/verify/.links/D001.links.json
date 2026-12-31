@@ -12,13 +12,13 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "what needs no test: a unit whose every claim is proven, or needs no test, is then verified, and no other",
-      "fingerprint": "ab95-ab957cce2c0c3e02"
+      "fingerprint": "66c4-66c4eaaa96c41688"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "whether the anchors carry each claim",
-      "fingerprint": "2f0b-2f0bdafe78bcde44"
+      "fingerprint": "d06b-d06b72c2a1f21494"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -110,6 +110,6 @@
   "references": {
     "blueprint:D026": "f3b1ef072468f1a4",
     "verify-judge:D006": "805b916460a2f615",
-    "verify:D015": "2c0e490e4f37796f"
+    "verify:D015": "82c1210e99947d28"
   }
 }

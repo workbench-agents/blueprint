@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "42071e7cbb8aef06",
   "anchors": [
     {
@@ -84,6 +84,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "lines": 5,
+      "name": "test_the_hint_gives_the_whole_form_of_a_pin: When only [blueprint] is wrong, the hint gives the form it must have",
+      "fingerprint": "5f6e-fadf84f3008a92ee"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 10,
       "name": "test_the_hint_says_how_a_pin_is_moved_and_which_form_it_must_have: The hint says a move is a change to the version line in a PR of its own; test_the_hint_says_how_a_pin_is_moved_and_which_form_it_must_have: When only [blueprint] is wrong, the hint gives the form it must have",
       "fingerprint": "af34-ae22354c3233ed88"
@@ -91,11 +97,5 @@
   ],
   "references": {
     "plugin:D009": "f8d35c5e25a6fbaf"
-  },
-  "unproven": [
-    {
-      "claim": "The hint gives the rest of the form: the header on a line of its own, one key, one more table",
-      "note": "P5 looks only for `on a line that starts version = \"x.y.z\"`, and P1 and P4 only at the message. \"the header must be on a line of its own\", \"with one key below it\" or the table coverage left out of pin.py:86-88 leaves every test green. Searched tests/plugin for these words: none."
-    }
-  ]
+  }
 }

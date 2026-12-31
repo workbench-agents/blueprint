@@ -44,8 +44,10 @@ def repo(tmp_path: Path) -> Path:
 
 
 def run(hook: Path, tmp_path: Path, event: str, **fields: object) -> str:
+    # Claude Code writes its event with no space after a colon.
+    text = json.dumps({"session_id": "s-1"} | fields, ensure_ascii=False, separators=(",", ":"))
     result = subprocess.run(
-        [hook, event], check=False, cwd=tmp_path, input=json.dumps({"session_id": "s-1"} | fields, ensure_ascii=False),
+        [hook, event], check=False, cwd=tmp_path, input=text,
         env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)}, capture_output=True, text=True, timeout=30,
     )  # fmt: skip
     assert (result.returncode, result.stderr) == (0, "")
@@ -180,7 +182,7 @@ def test_a_file_linked_in_a_record_beneath_another_is_found(hook, repo, tmp_path
 def test_a_folder_above_the_repository_that_is_not_ascii_does_not_run_the_command(hook, repo, tmp_path):
     (tmp_path / "é").mkdir()
     moved = repo.rename(tmp_path / "é" / "repo")
-    assert note(hook, tmp_path, moved / "src" / "unlinked.py") is None
+    assert note(hook, tmp_path, moved / "src" / "not linked.py") is None
     assert not (tmp_path / "ran").exists()
     assert note(hook, tmp_path, moved / "src" / "login.py")
 
@@ -219,6 +221,10 @@ def test_a_file_whose_name_is_not_ascii_is_asked_about(hook, repo, tmp_path):
 @pytest.mark.parametrize("fields", [{"session_id": "../../x"}, {"session_id": ""}, {"agent_id": "a/b"}])
 def test_an_id_that_could_name_another_file_is_not_used(hook, repo, tmp_path, fields):
     assert note(hook, tmp_path, repo / "src" / "login.py", **fields) is None
+
+
+def test_a_tool_call_that_names_no_file_is_let_through(hook, repo, tmp_path):
+    assert not run(hook, tmp_path, "PreToolUse", tool_input={})
 
 
 def test_many_units_stay_within_what_claude_code_passes_on_and_keep_their_titles(hook, repo, tmp_path):

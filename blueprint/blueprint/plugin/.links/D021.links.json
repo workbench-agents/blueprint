@@ -12,7 +12,7 @@
       "file": "plugin/lib/common.sh",
       "lines": 1,
       "name": "json: It searches the text of the links files for the path, and runs the command only when one names it",
-      "fingerprint": "7105-71059a935c2958a8"
+      "fingerprint": "4edf-4edf7626c67e234c"
     }
   ],
   "proofs": [
@@ -44,7 +44,7 @@
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 6,
       "name": "test_a_folder_above_the_repository_that_is_not_ascii_does_not_run_the_command: It searches the text of the links files for the path, and runs the command only when one names it",
-      "fingerprint": "9305-c49f71d7e84bfeaa"
+      "fingerprint": "9305-8c1ada160184033f"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",

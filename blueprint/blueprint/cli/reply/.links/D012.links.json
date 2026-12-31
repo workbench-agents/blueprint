@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "c81f97d7d10ef666",
   "anchors": [
     {
@@ -42,9 +42,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
-      "lines": 11,
+      "lines": 23,
       "name": "test_a_later_crash_leaves_the_report_of_an_earlier_one: one file for each crash, which only the user can read",
-      "fingerprint": "5007-f928de214647f30e"
+      "fingerprint": "af34-83ed354b7373a480"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",

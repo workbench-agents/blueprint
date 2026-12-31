@@ -18,7 +18,7 @@
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 4,
       "name": "proven only when, for every plain one, a test fails, hangs or crashes",
-      "fingerprint": "57a9-825bedb4f70333f9"
+      "fingerprint": "57a9-b8d76eb7c5cf99f1"
     }
   ],
   "proofs": [],

@@ -59,6 +59,18 @@
       "fingerprint": "bf09-68049be0f08d6b91"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 8,
+      "name": "test_each_link_between_two_pieces_of_code_is_checked_and_read: a command, a text and a links file name a unit by it",
+      "fingerprint": "b43b-07e7ad27c3a9ba25"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 43,
+      "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: a command, a text and a links file name a unit by it",
+      "fingerprint": "3e3f-521dd846e82690fd"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 9,
       "name": "test_revise_moves_a_unit_to_another_place_and_takes_its_place_away: it leads to the same unit after a rewording or a move in the outline",

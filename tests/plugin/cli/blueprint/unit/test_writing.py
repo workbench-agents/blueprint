@@ -78,3 +78,12 @@ def test_a_link_that_names_no_unit_is_refused_and_nothing_is_written(billing, re
     assert problem in reply["message"]
     assert "[[auth:D003]]" in reply["hint"]
     assert {path: path.read_bytes() for path in billing.parent.rglob("*") if path.is_file()} == before
+
+
+def test_each_of_several_wrong_links_is_named_at_once(auth, cli):
+    code, reply = cli(
+        "unit", "create", "auth", "--kind", "D", stdin=UNIT | {"statement": "[[D008]]", "why": "[[D009]]"}
+    )
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "[[D008]]" in reply["message"]
+    assert "[[D009]]" in reply["message"]

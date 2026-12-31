@@ -16,9 +16,9 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 16,
+      "lines": 22,
       "name": "changed_places: the places a link sent for a linked unit gains and loses",
-      "fingerprint": "ea74-aa5b6bf975e3c630"
+      "fingerprint": "ea74-e9e89e3f8064fa1c"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -212,7 +212,7 @@
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
       "name": "test_edited_lines_are_a_place_gained_and_one_lost: the places a link sent for a linked unit gains and loses",
-      "fingerprint": "6e06-d98cdca7d3820779"
+      "fingerprint": "6e06-67d544cd914b22eb"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
@@ -249,6 +249,12 @@
       "lines": 13,
       "name": "test_the_units_that_wait_are_named_with_the_most_serious_first: to_decide names the units that wait, the most serious first",
       "fingerprint": "b7e7-63a0d4eaf5aff6b8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 14,
+      "name": "test_two_places_of_one_name_are_told_apart_by_where_their_lines_are_now: the places a link sent for a linked unit gains and loses",
+      "fingerprint": "5d84-96f9bb6a64bb0a26"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",

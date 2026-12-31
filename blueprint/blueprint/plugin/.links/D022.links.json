@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "d9dfc37015676e5b",
   "anchors": [
     {
@@ -60,6 +60,12 @@
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 6,
+      "name": "test_a_file_no_links_file_names_does_not_run_the_command: the hook of a file about to be touched refuses nothing, and says nothing with no answer",
+      "fingerprint": "e6a8-4f28811ef23a7d9c"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 9,
       "name": "test_a_file_the_command_answered_for_is_not_asked_about_again_and_one_it_did_not_is: the hook of a file about to be touched refuses nothing, and says nothing with no answer",
       "fingerprint": "f43a-82b8b1ddada2f307"
@@ -67,8 +73,44 @@
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
       "lines": 4,
+      "name": "test_a_file_whose_units_were_all_shown_brings_no_note: the hook of a file about to be touched refuses nothing, and says nothing with no answer",
+      "fingerprint": "f0b9-18c806b257f50579"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 2,
+      "name": "test_a_tool_call_that_names_no_file_is_let_through: the hook of a file about to be touched refuses nothing, and says nothing with no answer",
+      "fingerprint": "9bab-aece50c51fd342a7"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 9,
+      "name": "test_after_a_compaction_the_session_is_shown_it_again_and_its_subagents_are_not: the hook of a file about to be touched refuses nothing, and says nothing with no answer",
+      "fingerprint": "2464-fe305e648432e966"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 3,
+      "name": "test_an_id_that_could_name_another_file_is_not_used: the hook of a file about to be touched refuses nothing, and says nothing with no answer",
+      "fingerprint": "59d7-a5482d8b767e71df"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 7,
+      "name": "test_claude_is_shown_the_units_of_the_file_it_is_about_to_touch: the hook of a file about to be touched refuses nothing, and says nothing with no answer",
+      "fingerprint": "e855-9d4a8f87c4a72acf"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 4,
       "name": "test_without_units_in_the_answer_it_says_nothing: the hook of a file about to be touched refuses nothing, and says nothing with no answer",
       "fingerprint": "8dd2-c7d0a5ba19019596"
+    },
+    {
+      "file": "tests/plugin/hooks/test_records_note.py",
+      "lines": 4,
+      "name": "test_a_folder_outside_any_repository_gets_no_note: the two notes of a session start refuse nothing",
+      "fingerprint": "5a5b-8479af78e4e174c9"
     },
     {
       "file": "tests/plugin/hooks/test_records_note.py",
@@ -90,9 +132,39 @@
     },
     {
       "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 5,
+      "name": "test_a_pin_file_below_the_repository_root_is_not_read: the note of a newer release says nothing with no network or cache",
+      "fingerprint": "d03c-ab134ed63ccdbd20"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 15,
+      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: the note of a newer release says nothing with no network or cache",
+      "fingerprint": "b18c-b4c54e2f852dbc46"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
       "lines": 4,
       "name": "test_offline_it_says_nothing_and_asks_again_only_the_next_day: the note of a newer release says nothing with no network or cache",
       "fingerprint": "57d0-fff0c0e4cd557255"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 3,
+      "name": "test_outside_a_pinned_repo_nothing_is_asked_or_said: the note of a newer release says nothing with no network or cache",
+      "fingerprint": "2749-fd4fb580dd97a372"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 5,
+      "name": "test_without_git_it_says_nothing: the note of a newer release says nothing with no network or cache",
+      "fingerprint": "dbe5-d1ae51681a180ad5"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 5,
+      "name": "test_with_uv_on_a_supported_system_it_says_nothing: the check of what is missing fails no session",
+      "fingerprint": "39b2-f821f8297eb263a8"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
@@ -105,6 +177,36 @@
       "lines": 7,
       "name": "test_claude_is_told_the_same_in_its_context: the two notes of a session start refuse nothing",
       "fingerprint": "d525-835dcff2516069cd"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 8,
+      "name": "test_a_folder_it_cannot_enter_is_not_guessed_at: the stale warning blocks no command, and says nothing with no answer",
+      "fingerprint": "af34-ecfde257aacd877b"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 4,
+      "name": "test_a_repository_without_records_is_not_checked: the stale warning blocks no command, and says nothing with no answer",
+      "fingerprint": "295a-6230217b2316bfae"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 24,
+      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: the stale warning blocks no command, and says nothing with no answer",
+      "fingerprint": "af34-a0911c0e6819455a"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 4,
+      "name": "test_after_any_other_command_nothing_is_checked: the stale warning blocks no command, and says nothing with no answer",
+      "fingerprint": "77a6-3c1c55c2a0c9b06f"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 4,
+      "name": "test_with_no_stale_unit_it_says_nothing: the stale warning blocks no command, and says nothing with no answer",
+      "fingerprint": "e8ef-1a143ff5f8a99c9d"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "e6ca25059afd2e7c",
   "anchors": [
     {
@@ -48,9 +48,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "test_show_gives_the_text_of_a_place_that_is_not_utf_8: each anchor and proof with its lines now and their text",
+      "fingerprint": "dea0-6ccd232238be93cc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 9,
       "name": "test_show_gives_the_wording_of_a_unit_cited_in_another_record: and those of the units it cites",
       "fingerprint": "ee48-7c6df2212c167587"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "test_show_gives_the_wording_of_each_of_several_units_it_cites: and those of the units it cites",
+      "fingerprint": "8f8a-7e03a1fccf1af8f7"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
@@ -68,11 +80,5 @@
   "references": {
     "links:D041": "c71cd4ed98a57c46",
     "sync:D016": "1b59ea1c35b7d19e"
-  },
-  "unproven": [
-    {
-      "claim": "When a unit cites several, it gives the wording of each",
-      "note": "commands.py:101: cites only the first or the last of linked.links.references leaves every test green. The two tests that read `cites` (test_show_gives_the_wording_of_the_units_it_cites and test_show_gives_the_wording_of_a_unit_cited_in_another_record) have one cited unit. test_what_was_seen_changes_with_each_unit_cited has two, but reads only `seen`, which seen.py makes from the links file, not from `cites`."
-    }
-  ]
+  }
 }

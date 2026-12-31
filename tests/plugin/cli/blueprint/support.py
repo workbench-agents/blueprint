@@ -120,9 +120,10 @@ NO_DATA = {"topic": "data", "reason": "It stores nothing."}
 
 def lock_is_held(folder: Path) -> bool:
     # flock belongs to an open file description, so a second open in this process meets a lock it holds itself.
+    # It asks for a shared lock, which only an exclusive one keeps out: a shared one would let two writers in.
     handle = os.open(folder, os.O_RDONLY)
     try:
-        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(handle, fcntl.LOCK_SH | fcntl.LOCK_NB)
     except BlockingIOError:
         return True
     finally:

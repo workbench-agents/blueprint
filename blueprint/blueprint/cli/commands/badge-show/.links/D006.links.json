@@ -59,10 +59,22 @@
       "fingerprint": "4022-2896244e5206dba5"
     },
     {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 8,
+      "name": "test_the_units_of_every_record_are_counted_each_one: It reads the records and the code they are linked to",
+      "fingerprint": "2bf8-b59676d402bf50e7"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 6,
       "name": "test_every_command_refuses_an_unknown_flag: It takes no argument and no flag",
       "fingerprint": "f307-aab9896b49956bed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 7,
+      "name": "test_the_planned_units_of_every_record_are_listed: It reads the records and the code they are linked to",
+      "fingerprint": "1df4-9bc7854cd842e54f"
     }
   ],
   "references": {}

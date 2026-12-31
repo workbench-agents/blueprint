@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "a72ede5340d40ffa",
   "anchors": [
     {
@@ -96,8 +96,14 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "lines": 5,
+      "name": "test_setup_keeps_the_blank_lines_a_file_ends_in: It changes no other byte",
+      "fingerprint": "f2f3-5a5e25153292bb34"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 9,
-      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it: The file is made when missing; test_setup_pins_the_repository_to_the_release_that_runs_it: It replies with file, version and written",
+      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it: It replies with file, version and written; test_setup_pins_the_repository_to_the_release_that_runs_it: The file is made when missing",
       "fingerprint": "7b96-33df907613de5e85"
     },
     {
@@ -109,11 +115,5 @@
   ],
   "references": {
     "commands:D016": "859ca89d6a872bf2"
-  },
-  "unproven": [
-    {
-      "claim": "It keeps the blank lines a file ends in",
-      "note": "P5 misses pin.py:41-43 written as `text.rstrip() + (\"\\n\\n\" + section)`, one gap in place of three: its files end in one line end or in none, so all give the same bytes as now. A file that ends in blank lines loses them. No other test has one: searched repo/test_commands.py and tests/plugin/bin."
-    }
-  ]
+  }
 }

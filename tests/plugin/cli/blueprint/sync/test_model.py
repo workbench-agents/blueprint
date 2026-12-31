@@ -106,3 +106,10 @@ def test_a_place_is_named_after_every_claim_it_carries():
     found = places(judged(first, HOLDS | {"claim": "two"}).claims)
     assert [(place.key, place.name) for place in found["anchors"]] == [(("a.py", 1, 2), "login: one; two")]
     assert [place.name for place in found["proofs"]] == ["one"]
+
+
+def test_a_name_that_only_ends_with_the_words_of_the_claim_gets_the_claim_too():
+    claim = HOLDS | {"claim": "it refuses", "anchors": [ANCHOR | {"name": "login: when idle it refuses"}]}
+    assert [place.name for place in places(judged(claim).claims)["anchors"]] == [
+        "login: when idle it refuses: it refuses"
+    ]

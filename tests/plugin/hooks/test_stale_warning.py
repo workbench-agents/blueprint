@@ -48,10 +48,11 @@ def repo(tmp_path: Path) -> Path:
 
 
 def note(hook: Path, cwd: Path, command: str, env: dict[str, str] | None = None) -> str | None:
+    # Claude Code writes its event with no space after a colon.
     event = {"tool_name": "Bash", "tool_input": {"command": command}, "tool_response": {"command": "ls"}}
     result = subprocess.run(
         [hook], check=False, cwd=cwd, env=env or {"PATH": SYSTEM_PATH, "HOME": str(cwd.parent)},
-        input=json.dumps(event), capture_output=True, text=True, timeout=30,
+        input=json.dumps(event, separators=(",", ":")), capture_output=True, text=True, timeout=30,
     )  # fmt: skip
     assert (result.returncode, result.stderr) == (0, "")
     if not result.stdout:
@@ -159,6 +160,11 @@ def test_a_folder_it_cannot_enter_is_not_guessed_at(hook, repo, tmp_path, comman
 def test_the_leading_cd_and_each_git_c_are_followed_in_turn(hook, repo, tmp_path, command):
     other = repository(tmp_path / "other")
     assert f"stale units in {other}: " in (note(hook, repo, command.format(other=other)) or "")
+
+
+def test_a_second_git_c_is_followed_from_the_first(hook, repo, tmp_path):
+    other = repository(tmp_path / "other")
+    assert f"stale units in {other}: " in (note(hook, repo, "git -C .. -C other push") or "")
 
 
 def test_a_cd_that_does_not_lead_the_command_is_not_followed(hook, repo, tmp_path):

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "26d0b2238873401d",
   "anchors": [
     {
@@ -10,9 +10,9 @@
     },
     {
       "file": ".github/workflows/records.yml",
-      "lines": 6,
-      "name": "the loop: it fails and prints the issues of each invalid record, with their fix; the loop: A record the CLI refuses, as a folder whose name is no short name, is printed with that refusal, and the others still are",
-      "fingerprint": "5bba-a55d96aa7907aa1b"
+      "lines": 7,
+      "name": "the loop, and the failure after it: it fails and prints what it got when there is no reply it can read; the loop, and the failure after it: it fails and prints the issues of each invalid record, with their fix; the loop, and the failure after it: A record the CLI refuses, as a folder whose name is no short name, is printed with that refusal, and the others still are",
+      "fingerprint": "5bba-d64b0052b9ab5b28"
     }
   ],
   "proofs": [
@@ -45,6 +45,12 @@
       "lines": 17,
       "name": "test_the_issues_of_every_invalid_record_are_printed_each_with_its_fix: it fails and prints the issues of each invalid record, with their fix",
       "fingerprint": "1afa-325dd77356461ff5"
+    },
+    {
+      "file": "tests/github/workflows/test_records.py",
+      "lines": 10,
+      "name": "test_what_the_cli_said_of_a_record_is_printed_when_it_is_no_json_and_the_others_still_are: it fails and prints what it got when there is no reply it can read",
+      "fingerprint": "3aa2-32577fa2f9a2e70c"
     }
   ],
   "references": {

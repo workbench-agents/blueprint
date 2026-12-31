@@ -37,8 +37,32 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 15,
+      "name": "test_every_fault_in_the_links_folder_is_an_issue_that_names_its_file: it checks the files on disk and gives each fault with its fix",
+      "fingerprint": "30e7-70fa5ef95a815773"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 15,
       "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order: it checks the files on disk and gives each fault with its fix",
       "fingerprint": "7fd6-2f3673331ea2df7b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 7,
+      "name": "test_every_unit_of_a_circle_that_follows_sound_ones_is_reported: it checks the files on disk and gives each fault with its fix",
+      "fingerprint": "e3f4-34e1299213606cc1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 4,
+      "name": "test_every_unit_with_a_faulty_link_to_another_record_is_reported: it checks the files on disk and gives each fault with its fix",
+      "fingerprint": "65aa-aa6801b69ba93b09"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 17,
+      "name": "test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised: the check of a pull request runs it on every record",
+      "fingerprint": "31a3-555e126e145b5a0d"
     }
   ],
   "references": {

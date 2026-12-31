@@ -443,6 +443,14 @@ def test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for(linke
     assert cli("record", "show", "auth", "--unit", "R001", "--links")[1]["links"] == {}
 
 
+@pytest.mark.parametrize("flags", [[], ["--format", "text"], ["--unit", "D001"]])
+def test_show_changes_no_file(linked, cli, flags):
+    (linked / "src" / "login.py").write_text(f"import os\n{CHECK}{LOGIN}")
+    before = {path: path.read_bytes() for path in linked.rglob("*") if path.is_file()}
+    assert cli("record", "show", "auth", "--citations", "--links", *flags)[0] == 0
+    assert {path: path.read_bytes() for path in linked.rglob("*") if path.is_file()} == before
+
+
 def test_show_with_links_tells_a_verified_unit_from_an_implemented_one(linked, cli):
     write_links(linked, "D001", json.dumps(LINKED | {"state": "verified"}))
     assert cli("record", "show", "auth", "--links")[1]["links"]["D001"] == SHOWN | {"state": "verified"}
@@ -708,6 +716,13 @@ def test_remove_refuses_a_record_with_files_git_does_not_hold(two_records, cli, 
     assert reply["error"] == "not_allowed_now"
     assert ("notes.md" if change == "untracked" else "D001.json") in reply["message"]
     assert (folder / "record.json").is_file()
+
+
+def test_a_file_git_does_not_hold_in_another_record_does_not_stop_the_removal(two_records, cli):
+    (two_records / "billing" / "notes.md").write_text("a draft")
+    code, reply = cli("record", "remove", "auth")
+    assert code == 0, reply
+    assert (two_records / "billing" / "notes.md").read_text() == "a draft"
 
 
 def test_remove_outside_a_working_git_repository_is_refused(repo, cli):

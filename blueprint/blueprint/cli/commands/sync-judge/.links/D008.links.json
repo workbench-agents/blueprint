@@ -1,6 +1,6 @@
 {
   "state": "verified",
-  "wording": "3d015042d92e6353",
+  "wording": "38c5dfea07fa7da5",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/model.py",
@@ -11,26 +11,26 @@
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 3,
-      "name": "a unit in step with no anchor is refused",
-      "fingerprint": "77f4-533e16296f0d572b"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 3,
-      "name": "a unit to revise with no new wording is refused",
-      "fingerprint": "8180-8d3e18bd8b79cd51"
-    },
-    {
-      "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 3,
-      "name": "new wording with no difference is refused",
+      "name": "a unit with what its verdict does not take is refused",
       "fingerprint": "d5ea-0af66b30afa169aa"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 3,
-      "name": "places for a claim that does not hold are refused",
-      "fingerprint": "d020-12b977043ae761a0"
+      "name": "a unit without what its verdict needs is refused",
+      "fingerprint": "77f4-533e16296f0d572b"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 3,
+      "name": "a unit without what its verdict needs is refused",
+      "fingerprint": "8180-8d3e18bd8b79cd51"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/model.py",
+      "lines": 6,
+      "name": "fits_its_mark: a claim with what its mark does not take is refused",
+      "fingerprint": "4b79-f1537ebe883b2f06"
     }
   ],
   "proofs": [
@@ -43,25 +43,25 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 3,
-      "name": "test_a_conflict_needs_no_new_wording_also_when_another_difference_was_meant: a unit to revise with no new wording is refused",
+      "name": "test_a_conflict_needs_no_new_wording_also_when_another_difference_was_meant: a unit without what its verdict needs is refused",
       "fingerprint": "172e-6beaf6755c1e7757"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 15,
-      "name": "test_a_field_that_does_not_fit_the_mark_of_its_claim_or_is_too_long_is_refused: places for a claim that does not hold are refused; test_a_field_that_does_not_fit_the_mark_of_its_claim_or_is_too_long_is_refused: new wording with no difference is refused; test_a_field_that_does_not_fit_the_mark_of_its_claim_or_is_too_long_is_refused: a unit in step with no anchor is refused",
+      "name": "test_a_field_that_does_not_fit_the_mark_of_its_claim_or_is_too_long_is_refused: a unit without what its verdict needs is refused; test_a_field_that_does_not_fit_the_mark_of_its_claim_or_is_too_long_is_refused: a unit with what its verdict does not take is refused; test_a_field_that_does_not_fit_the_mark_of_its_claim_or_is_too_long_is_refused: a claim with what its mark does not take is refused",
       "fingerprint": "af34-f1be0295cac6c54d"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 20,
-      "name": "test_a_judgement_that_does_not_fit_itself_is_refused: places for a claim that does not hold are refused; test_a_judgement_that_does_not_fit_itself_is_refused: a unit to revise with no new wording is refused; test_a_judgement_that_does_not_fit_itself_is_refused: new wording with no difference is refused; test_a_judgement_that_does_not_fit_itself_is_refused: a unit in step with no anchor is refused",
+      "name": "test_a_judgement_that_does_not_fit_itself_is_refused: a unit without what its verdict needs is refused; test_a_judgement_that_does_not_fit_itself_is_refused: a unit with what its verdict does not take is refused; test_a_judgement_that_does_not_fit_itself_is_refused: a claim with what its mark does not take is refused",
       "fingerprint": "af34-2d0115b5cabbeeb7"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 16,
-      "name": "test_the_verdict_follows_from_the_marks_and_from_what_was_meant: a unit in step with no anchor is refused",
+      "name": "test_the_verdict_follows_from_the_marks_and_from_what_was_meant: a unit without what its verdict needs is refused",
       "fingerprint": "af34-3e8979691b82a580"
     }
   ],

@@ -1,11 +1,11 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "a2fdbeb9a9049618",
   "anchors": [
     {
       "file": "plugin/bin/blueprint",
       "lines": 5,
-      "name": "refuse: failed is the reply to a command that did not do what was asked; refuse: it carries error, message and hint",
+      "name": "refuse: failed is the reply to a command that did not do what was asked; refuse: it carries error, message and hint; refuse: each hint says what can be done instead",
       "fingerprint": "9a0a-0bb8e233cedfe849"
     },
     {
@@ -31,6 +31,12 @@
       "lines": 3,
       "name": "main, a refusal: failed is the reply to a command that did not do what was asked",
       "fingerprint": "a7a8-e41f64bf9cedebcb"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/batch.py",
+      "lines": 1,
+      "name": "together: each hint says what can be done instead",
+      "fingerprint": "863b-863b5ee7cc180233"
     },
     {
       "file": "plugin/cli/blueprint/repo/workflow.py",
@@ -78,7 +84,7 @@
       "file": "plugin/lib/common.sh",
       "lines": 1,
       "name": "json, the text in the launcher reply: it carries error, message and hint",
-      "fingerprint": "7105-71059a935c2958a8"
+      "fingerprint": "4edf-4edf7626c67e234c"
     }
   ],
   "proofs": [
@@ -91,8 +97,26 @@
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 7,
+      "name": "test_a_pin_file_that_names_no_release_is_an_environment_error: each hint says what can be done instead",
+      "fingerprint": "cf58-1882b470b564b63a"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_a_pin_to_a_release_that_does_not_exist_is_an_environment_error: each hint says what can be done instead",
+      "fingerprint": "064e-b4361cab53be2775"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
       "name": "test_a_tab_in_a_path_keeps_the_refusal_json: it carries error, message and hint",
       "fingerprint": "84c6-08192d8343c8997f"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 26,
+      "name": "test_when_something_the_launcher_needs_fails_the_hint_says_what_can_be_done: each hint says what can be done instead",
+      "fingerprint": "af34-932849e31ea47dd4"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
@@ -135,6 +159,12 @@
       "lines": 20,
       "name": "test_unknown_command_says_what_can_be_run: each hint says what can be done instead",
       "fingerprint": "af34-c56c0505fa44b4a3"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_batch.py",
+      "lines": 8,
+      "name": "test_the_hint_says_what_to_do_about_each_record_that_cannot_be_used: each hint says what can be done instead",
+      "fingerprint": "bef6-d13e53bb4b508181"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_args.py",

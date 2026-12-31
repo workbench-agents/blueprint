@@ -43,7 +43,9 @@ class NewPlace(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     file: File = Field(description="The file, by its path from the repository root with /, as in src/auth/login.py.")
-    start: Annotated[int, Field(ge=1)] = Field(description="The first line, counted from 1.")
+    start: Annotated[int, Field(ge=1)] = Field(
+        description="The first line, counted from 1. The lines from start to end stand only once in the file."
+    )
     end: Annotated[int, Field(ge=1)] = Field(description="The last line, included: the same as start for one line.")
     name: Annotated[str, Field(min_length=1)] | None = Field(
         default=None, description="What the lines are, such as the function or the test they hold."

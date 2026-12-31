@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "d3487ca35e17eef6",
   "anchors": [
     {
@@ -21,6 +21,12 @@
       "lines": 6,
       "name": "test_a_name_held_elsewhere_in_the_tree_is_refused_with_the_folder_that_has_it: a short name of the tree is a conflict that gives its folder, also for the same record",
       "fingerprint": "4776-bfebc5bbff0ab49f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 7,
+      "name": "test_a_name_whose_folder_holds_a_record_file_the_walk_skips_is_refused_with_that_folder: so is a record.json the walk does not see",
+      "fingerprint": "566d-03048313c439c0bb"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",

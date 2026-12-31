@@ -16,7 +16,8 @@ def check_full_history(root: Path) -> None:
     if git(root, "rev-parse", "--is-shallow-repository").strip() == b"true":
         raise RefusalError(
             ErrorCode.ENVIRONMENT,
-            "This clone is shallow, so the commits the links files were last written in may be missing from it.",
+            "This clone is shallow, so the commits to compare with may be missing from it. `links check` "
+            "needs them only once a unit is stale or its code moved, so it can have answered here before.",
             "Fetch the whole history, with `git fetch --unshallow`, or in CI with a checkout of fetch-depth 0, then "
             "run the check again.",
         )
@@ -71,7 +72,9 @@ def changed_lines(root: Path, base: str, among: Collection[str]) -> dict[str, se
     found: dict[str, set[int]] = {}
     for was, now in changes(root, base).items():
         if now is not None and now in among:
-            hunks = git(root, "--literal-pathspecs", "diff", *RENAMES, *PLAIN, base, "--", *{was, now})
+            # A renamed file is compared with what it was: its old path can be a folder now, and would name all in it.
+            before = base if was == now else f"{base}:{was}"
+            hunks = git(root, "--literal-pathspecs", "diff", *PLAIN, before, "--", now)
             found[now] = {
                 line
                 for start, count in HUNK.findall(hunks)

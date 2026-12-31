@@ -48,6 +48,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 10,
+      "name": "test_a_fault_in_a_nested_records_folder_is_reported_on_that_record_alone: The top of a branch, a record with records beneath it, is of type system",
+      "fingerprint": "ed80-4c8326c24e6e62bf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 8,
       "name": "test_a_record_that_holds_records_and_is_no_system_is_a_structure_issue: The top of a branch, a record with records beneath it, is of type system",
       "fingerprint": "36dc-d863371e60eb79f0"

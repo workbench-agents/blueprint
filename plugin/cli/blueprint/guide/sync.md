@@ -30,14 +30,14 @@ Do this for a stale unit as for a planned one. Never just move the old ranges: t
 
 **The places you send:**
 
-- An anchor is the smallest run of whole statements that would have to change for the claim to change. A proof is a whole test function, with its decorators.
+- An anchor is the smallest run of whole statements that would have to change for the claim to change. It stands once in its file: when the same lines stand there twice, take in a line beside them. A proof is a whole test function, with its decorators.
 - Send the source, not a copy made from it: the template, not the file it is written to. When the source is in another repository, send the copy here.
 
 New wording says what was decided, never how the code does it, and changes as little as makes it true.
 
 ## 3. Send the judgement
 
-Write the JSON, one or more units, to a temporary file, and run `blueprint sync judge --from /full/path/judgement.json`. The reply gives each unit its verdict, its impact and what happens next. Units in step are linked, unless the reply says that the user is asked first. For a unit that had a link, `gained` and `lost` name the places the new one adds and leaves out: look at each lost one again, and put it back when it still carries a claim, or catches a break no other proof does. Lines that were edited are in both, and need nothing. `not_anchored` also names claims about an absence, which need none.
+Write the JSON, one or more units, to a temporary file, and run `blueprint sync judge --from /full/path/judgement.json`. The reply gives each unit its verdict, its impact and what happens next. Units in step are linked, unless the reply says that the user is asked first. For a unit that had a link, `gained` and `lost` name the places the new one adds and leaves out: look at each lost one again, and put it back when it still carries a claim, or catches a break no other proof does. One edited and linked again is in both, with no line numbers in `lost`, and needs nothing. `not_anchored` also names claims about an absence, which need none.
 
 **A small decision this session changed itself.** When you changed a small decision and reworded its unit on your own judgement, along with the code, name the unit with `--own-change <record>:D003`, each time you send it. It is then linked without asking though a test of it was edited, and the reply and the table say that it was linked as your own change. Leave the flag out for a unit you did not reword, for wording that sync proposed, for a decision that is costly to change back or whose reason says that the user made it, and when you can't tell who changed it: the command can't see all of these. It refuses the flag, or leaves the unit waiting, where the files show that it does not fit, and says why: such a unit is the user's to decide, like any other.
 

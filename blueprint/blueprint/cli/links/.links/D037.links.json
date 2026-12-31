@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
-      "lines": 9,
+      "lines": 10,
       "name": "refuses a shallow clone for lines not found in their file; says to fetch the whole history",
-      "fingerprint": "69cf-85b8acc99a40d7f5"
+      "fingerprint": "69cf-98b029e805b16376"
     },
     {
       "file": "plugin/cli/blueprint/links/stale.py",

@@ -61,8 +61,14 @@
     {
       "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
       "lines": 9,
-      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it: repo setup writes [blueprint] in .workbench.toml; test_setup_pins_the_repository_to_the_release_that_runs_it: with the release that runs it",
+      "name": "test_setup_pins_the_repository_to_the_release_that_runs_it: with the release that runs it; test_setup_pins_the_repository_to_the_release_that_runs_it: repo setup writes [blueprint] in .workbench.toml",
       "fingerprint": "7b96-33df907613de5e85"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 10,
+      "name": "test_the_nearest_repository_is_the_one_also_when_its_git_is_a_file: the file is at the repository's root",
+      "fingerprint": "dec7-9f9fac27ae1fa158"
     },
     {
       "file": "tests/plugin/cli/blueprint/status/test_release.py",

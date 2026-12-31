@@ -4,7 +4,7 @@ from pathlib import Path
 
 from blueprint.shared import repo as repo_module
 from tests.plugin.cli.blueprint.record.support import issues, kinds, validated
-from tests.plugin.cli.blueprint.support import AUTH, SYSTEM, add_unit, record_file
+from tests.plugin.cli.blueprint.support import AUTH, SYSTEM, add_unit, edit_record, record_file
 
 
 def structure(found: list[dict]) -> dict[str | None, str]:
@@ -26,6 +26,16 @@ def test_a_file_that_is_no_part_of_the_record_is_a_structure_issue(repo, auth, c
         "When it is one of these under a wrong name, such as another case, tell the user to"
     )
     assert "move it out of blueprint/ or remove it" in found[1]["fix"]
+
+
+def test_a_link_is_a_structure_issue_whatever_it_points_at(repo, auth, cli):
+    edit_record(repo, types=["system", "code"])
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    folder = repo / "blueprint" / "auth"
+    (folder / "D005.json").symlink_to(folder / "billing", target_is_directory=True)
+    (folder / "D006.json").symlink_to(folder / "gone.json")
+    (folder / "payments").symlink_to(folder / "billing", target_is_directory=True)
+    assert list(structure(issues(cli))) == ["D005.json", "D006.json", "payments"]
 
 
 def test_what_a_merge_tool_leaves_beside_a_unit_file_is_a_structure_issue(repo, auth, cli):

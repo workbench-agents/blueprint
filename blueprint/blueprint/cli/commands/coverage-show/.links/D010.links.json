@@ -16,9 +16,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
-      "lines": 12,
+      "lines": 14,
       "name": "changed_lines: with --since, only lines added or edited since are returned, uncommitted ones too; changed_lines: no unchanged line of a renamed file is returned",
-      "fingerprint": "f2c7-679b4641f224efb8"
+      "fingerprint": "f2c7-737355a31e31b6e1"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
@@ -28,9 +28,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
-      "lines": 9,
+      "lines": 10,
       "name": "check_full_history: Any name in a shallow clone is refused as environment",
-      "fingerprint": "69cf-85b8acc99a40d7f5"
+      "fingerprint": "69cf-98b029e805b16376"
     },
     {
       "file": "plugin/cli/blueprint/links/history.py",
@@ -58,6 +58,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 9,
+      "name": "test_a_file_renamed_into_a_folder_of_its_old_name_keeps_to_its_own_changed_lines: no unchanged line of a renamed file is returned",
+      "fingerprint": "62c2-2e26716950454269"
+    },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 7,

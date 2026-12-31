@@ -12,6 +12,7 @@ HOOK = Path(__file__).parents[3] / "plugin" / "hooks" / "release-note.sh"
 # The system tools the hook uses, and nothing else: git is a fake each test sets up.
 SYSTEM_TOOLS = (
     "sh", "sed", "awk", "tr", "head", "tail", "sort", "dirname", "pwd", "find", "mkdir", "touch", "rm", "sleep",
+    "iconv",
 )  # fmt: skip
 
 GIT = """#!/bin/sh

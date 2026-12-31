@@ -1,3 +1,4 @@
+import re
 from typing import Annotated
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -170,6 +171,13 @@ def verdict_of(claims: list[Claim]) -> Verdict:
     return Verdict.IN_STEP if Mark.HOLDS in marks else Verdict.NOT_CODE
 
 
+def named(name: str | None, claim: str) -> str:
+    # A name read from the link the unit had, and sent again, holds the claim already.
+    if name and re.search(rf"(^|: |; ){re.escape(claim)}($|; )", name):
+        return name
+    return f"{name}: {claim}" if name else claim
+
+
 def places(claims: list[Claim]) -> dict[str, list[NewPlace]]:
     # The anchors and the proofs of the unit, each named after its claim, or after both when two claims share it.
     found: dict[str, dict[tuple[str, int, int], list[str]]] = {"anchors": {}, "proofs": {}}
@@ -177,7 +185,7 @@ def places(claims: list[Claim]) -> dict[str, list[NewPlace]]:
         for kind, sent in (("anchors", claim.anchors), ("proofs", claim.proofs)):
             for place in sent:
                 names = found[kind].setdefault(place.key, [])
-                name = f"{place.name}: {claim.claim}" if place.name else claim.claim
+                name = named(place.name, claim.claim)
                 if name not in names:
                     names.append(name)
     return {

@@ -6,6 +6,7 @@ import pytest
 from blueprint.outline import store
 from blueprint.outline.model import Outline
 from tests.plugin.cli.blueprint.support import (
+    AUTH,
     NO_DATA,
     RETRIES,
     add_unit,
@@ -22,6 +23,15 @@ def test_revise_writes_the_whole_outline_and_returns_it_with_the_folder(repo, au
     assert code == 0, reply
     assert reply["outline"] == outline
     assert reply["folder"] == str(repo / "blueprint" / "auth")
+    assert json.loads(outline_file(repo).read_text()) == outline
+
+
+def test_several_sections_of_one_topic_are_declared_and_marked_together(repo, cli):
+    cli("tree", "init", stdin=AUTH | {"types": ["skill"]})
+    marks = [{"topic": "interface", "section": name, "reason": "Not here."} for name in ("trigger", "failure")]
+    outline = {"declared_sections": [RETRIES, RETRIES | {"section": "timeouts"}], "not_applicable": marks}
+    code, reply = cli("outline", "revise", "auth", stdin=outline)
+    assert code == 0, reply
     assert json.loads(outline_file(repo).read_text()) == outline
 
 

@@ -103,6 +103,18 @@ def test_a_record_the_cli_refuses_is_printed_with_the_refusal_and_the_others_wit
     assert "notes.md is no part of the record" in printed["last"]
 
 
+def test_what_the_cli_said_of_a_record_is_printed_when_it_is_no_json_and_the_others_still_are(tmp_path):
+    launcher = tmp_path / "plugin" / "bin" / "blueprint"
+    launcher.parent.mkdir(parents=True)
+    whole = json.dumps({"status": "ok", "valid": False, "invalid": {"auth": {}, "billing": {}}})
+    launcher.write_text(f'#!/bin/sh\n[ -n "$3" ] && echo "no JSON for $3" || echo \'{whole}\'\n')
+    launcher.chmod(0o755)
+    result = subprocess.run(["bash", "-e", "-c", script()], cwd=tmp_path, capture_output=True, text=True, check=False)
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "no JSON for auth" in result.stdout
+    assert "no JSON for billing" in result.stdout
+
+
 def test_a_refusal_of_the_whole_check_is_printed_with_its_error_and_its_hint(tmp_path):
     # No git repository, so the CLI refuses before it reads a record.
     result = checked(tmp_path, 1)
