@@ -214,6 +214,12 @@ def test_an_unknown_type_is_refused_with_the_types(cli, name):
         assert known in reply["hint"]
 
 
+def test_every_unknown_type_is_named_in_one_refusal(cli):
+    code, reply = cli("record", "schema", "--type", "widget", "--type", "code", "--type", "gadget")
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert reply["message"] == "Not a type: 'widget', 'gadget'."
+
+
 @pytest.mark.parametrize("types", [["command"], ["code", "command"]])
 def test_a_record_of_a_command_is_created_alone_or_beside_another_type(repo, cli, types):
     cli("tree", "init", stdin=SYSTEM)

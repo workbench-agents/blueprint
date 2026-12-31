@@ -26,6 +26,16 @@ def test_revise_overwrites_the_unit_and_keeps_its_id(repo, auth, cli):
     assert counters(repo) == before
 
 
+def test_revise_changes_no_file_but_the_units_own(repo, auth, cli):
+    cli("unit", "create", "auth", "--kind", "D", stdin=titled("one"))
+    cli("unit", "create", "auth", "--kind", "D", stdin=titled("two", of="D001", why="As [[D001]] says."))
+    before = {path: path.read_bytes() for path in auth.parent.rglob("*") if path.is_file()}
+    code, reply = cli("unit", "revise", "auth", "--unit", "D001", stdin=titled("one, reworded"))
+    assert code == 0, reply
+    after = {path: path.read_bytes() for path in auth.parent.rglob("*") if path.is_file()}
+    assert {path for path in before | after if before.get(path) != after.get(path)} == {unit_file(repo, "D001")}
+
+
 def test_revise_writes_the_unit_it_belongs_to(repo, auth, cli):
     cli("unit", "create", "auth", "--kind", "D", stdin=titled("one"))
     cli("unit", "create", "auth", "--kind", "D", stdin=titled("two"))

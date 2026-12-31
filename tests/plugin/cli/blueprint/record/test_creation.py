@@ -30,6 +30,14 @@ def test_a_name_a_record_elsewhere_in_the_tree_holds_is_refused(repo, cli):
     assert not (repo / "blueprint" / "blueprint" / "lifecycle" / "auth").exists()
 
 
+def test_a_name_held_elsewhere_in_the_tree_is_refused_with_the_folder_that_has_it(repo, cli):
+    cli("tree", "init", stdin=SYSTEM)
+    cli(*UNDER, stdin=AUTH)
+    cli(*UNDER, stdin=SYSTEM | {"short_name": "lifecycle"})
+    _, reply = cli("record", "create", "--under", "lifecycle", stdin=AUTH)
+    assert reply["message"].endswith(f" in {repo / 'blueprint' / 'blueprint' / 'auth'}.")
+
+
 def test_the_place_and_the_name_of_a_new_record_are_checked_under_the_lock_of_the_repository(repo, cli, monkeypatch):
     cli("tree", "init", stdin=SYSTEM)
     held = []
