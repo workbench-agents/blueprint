@@ -23,8 +23,9 @@ def judged(unit: str = "auth:D002", *claims: dict, **fields: object) -> dict:
     return {"unit": unit, "confidence": "high", "reason": "Read.", "claims": list(claims)} | fields
 
 
-def judge(cli, *units: dict, approved: tuple[str, ...] = ()) -> dict:
+def judge(cli, *units: dict, approved: tuple[str, ...] = (), own_change: tuple[str, ...] = ()) -> dict:
     flags = [word for name in approved for word in ("--approved", name)]
+    flags += [word for name in own_change for word in ("--own-change", name)]
     code, reply = cli("sync", "judge", *flags, stdin={"units": list(units)})
     assert code == 0, reply
     return reply
@@ -44,7 +45,7 @@ def test_schema_returns_the_form_and_what_each_word_means(cli):
     assert set(reply["marks"]) == {"holds", "differs", "not_built", "not_code"}
     assert list(reply["verdicts"]) == ["conflict", "revise", "not_built", "in_step", "not_code"]
     assert set(reply["confidence"]) == {"high", "medium", "low"}
-    assert set(reply["actions"]) == {"linked", "ask", "raise"}
+    assert set(reply["actions"]) == {"linked", "let_through", "ask", "raise"}
     assert set(reply["high_impact"]) == {
         "constraint", "cited", "owns", "anchor_lost", "proof_lost", "proof_changed",
     }  # fmt: skip
@@ -73,6 +74,7 @@ def test_the_schema_says_of_each_word_its_own_meaning_and_that_one_unit_at_least
         },
         "actions": {
             "linked": "is linked to the places sent",
+            "let_through": "linked without asking though its impact is high",
             "ask": "ask the user",
             "raise": "the user decides what changes",
         },
@@ -181,6 +183,107 @@ def test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_appro
     [unit] = judge(cli, judged("auth:D001"), approved=("auth:D001",))["units"]
     assert (unit["action"], unit["written"]) == ("linked", True)
     assert cli("links", "check")[1]["stale"] == []
+
+
+def change_test(repo: Path) -> None:
+    edit(repo, "tests/test_login.py", "login('ann')", "login('bob')")
+    commit(repo, "change the test")
+
+
+def reworded(repo: Path, cli, unit: str = "D001") -> None:
+    # The session changed the decision, its code and its test.
+    sent = UNIT | {"statement": "Changed by the session."}
+    assert cli("unit", "revise", "auth", "--unit", unit, stdin=sent)[0] == 0
+    make_stale(repo)
+    change_test(repo)
+
+
+OWN = ("auth:D001",)
+
+
+def test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart(linked, cli):
+    reworded(linked, cli)
+    [unit] = judge(cli, judged("auth:D001"))["units"]
+    assert (unit["action"], unit["impact"]["because"]) == ("ask", ["proof_changed"])
+    reply = judge(cli, judged("auth:D001"), judged("auth:D002"), own_change=OWN)
+    assert [(unit["action"], unit["written"]) for unit in reply["units"]] == [("let_through", True), ("linked", True)]
+    assert reply["to_decide"] == []
+    rows = reply["table"].splitlines()[2:]
+    assert ["own" in row.rpartition("without asking")[2] for row in rows] == [True, False]
+    assert cli("links", "check")[1]["stale"] == []
+    [again] = judge(cli, judged("auth:D001"), own_change=OWN)["units"]
+    assert (again["action"], again["written"]) == ("linked", False)
+
+
+def test_a_change_of_the_sessions_own_whose_test_is_gone_is_let_through_too(linked, cli):
+    reworded(linked, cli)
+    git(linked, "rm", "-q", "tests/test_login.py")
+    commit(linked, "drop the test")
+    bare = {"claim": "login checks", "mark": "holds", "anchors": [ANCHOR]}
+    [unit] = judge(cli, judged("auth:D001", bare), own_change=OWN)["units"]
+    assert (unit["action"], unit["impact"]["because"]) == ("let_through", ["proof_lost"])
+
+
+@pytest.mark.parametrize("confidence", ["medium", "low"])
+def test_a_change_of_the_sessions_own_waits_for_the_user_when_the_agent_is_not_sure(linked, cli, confidence):
+    reworded(linked, cli)
+    reply = judge(cli, judged("auth:D001", confidence=confidence), own_change=OWN)
+    assert (reply["units"][0]["action"], reply["to_decide"]) == ("ask", ["auth:D001"])
+
+
+def test_a_change_of_the_sessions_own_of_low_impact_is_linked_as_any_other(linked, cli):
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"statement": "Changed."})[0] == 0
+    [unit] = judge(cli, judged("auth:D001"), own_change=OWN)["units"]
+    assert (unit["action"], unit["impact"]["because"]) == ("linked", [])
+
+
+def own_change_refused(cli, unit: str, why: str) -> None:
+    before = cli("links", "check")[1]["stale"]
+    code, reply = cli("sync", "judge", "--own-change", unit, stdin={"units": [judged(unit), judged("auth:D002")]})
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert f"{unit} {why}" in reply["message"]
+    assert "--approved" in reply["hint"]
+    after = cli("links", "check")[1]
+    assert (after["stale"], "auth:D002" in after["planned"]) == (before, True)
+
+
+def test_an_own_change_is_refused_for_a_unit_others_cite(linked, cli):
+    reworded(linked, cli)
+    assert cli("unit", "revise", "auth", "--unit", "D002", stdin=UNIT | {"title": "Two", "why": "As [[D001]]."})[0] == 0
+    own_change_refused(cli, "auth:D001", "is not a small decision (cited)")
+
+
+def test_an_own_change_is_refused_for_a_unit_others_belong_to(linked, cli):
+    reworded(linked, cli)
+    assert cli("unit", "create", "auth", "--kind", "R", stdin=UNIT | {"title": "Three", "of": "D001"})[0] == 0
+    own_change_refused(cli, "auth:D001", "is not a small decision (owns)")
+
+
+def test_an_own_change_is_refused_for_a_constraint(linked, cli):
+    assert cli("unit", "create", "auth", "--kind", "C", stdin=UNIT | {"title": "Only here"})[0] == 0
+    assert judge(cli, judged("auth:C001"))["units"][0]["action"] == "linked"
+    reworded(linked, cli, "C001")
+    own_change_refused(cli, "auth:C001", "is not a small decision (constraint)")
+
+
+def test_an_own_change_is_refused_for_a_unit_that_was_not_reworded(linked, cli):
+    make_stale(linked)
+    change_test(linked)
+    own_change_refused(cli, "auth:D001", "was not reworded since it was linked")
+
+
+def test_only_a_unit_judged_in_step_can_be_an_own_change(linked, cli):
+    reworded(linked, cli)
+    sent = judged("auth:D001", {"claim": "x", "mark": "differs"})
+    code, reply = cli("sync", "judge", "--own-change", "auth:D001", stdin={"units": [sent]})
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "--own-change names auth:D001" in reply["message"]
+
+
+def test_a_unit_the_user_approved_is_linked_on_their_word_though_it_is_an_own_change_too(linked, cli):
+    reworded(linked, cli)
+    [unit] = judge(cli, judged("auth:D001"), approved=OWN, own_change=OWN)["units"]
+    assert (unit["action"], unit["written"]) == ("linked", True)
 
 
 def test_a_linked_unit_to_be_reworded_waits_for_the_user_however_sure_the_judgement(linked, cli):

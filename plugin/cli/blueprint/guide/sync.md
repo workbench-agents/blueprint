@@ -39,6 +39,8 @@ New wording says what was decided, never how the code does it, and changes as li
 
 Write the JSON, one or more units, to a temporary file, and run `blueprint sync judge --from /full/path/judgement.json`. The reply gives each unit its verdict, its impact and what happens next. Units in step are linked, unless the reply says that the user is asked first. For a unit that had a link, `gained` and `lost` name the places the new one adds and leaves out: look at each lost one again, and put it back when it still carries a claim, or catches a break no other proof does. Lines that were edited are in both, and need nothing. `not_anchored` also names claims about an absence, which need none.
 
+**A small decision this session changed itself.** When you changed a small decision and reworded its unit on your own judgement, along with the code, name the unit with `--own-change <record>:D003`. It is then linked without asking, also when a test of it changed. Leave the flag out for wording that sync proposed, for a decision that is costly to change back or whose reason says that the user made it, and when you can't tell who changed it. The command refuses it for a constraint, for a unit that others cite or belong to, and for one that was not reworded: without it, such a unit waits for the user like any other.
+
 Did what you read break a unit you were not asked about, or settle something that no unit records, such as a new rule? Name it to the user with its lines, and write no unit for it: only the user knows why it was decided.
 
 **Then have the units verified that were so before.** When some of those you linked were `verified` before and are not any more, start the skill `blueprint:verify` with the names of those. For the others, start it only when the user asks: it costs far more than sync. It judges the links in a context of its own, without what you know of them: don't tell it what you think. Judge each unit in its `to_fix` again, with what it found, and send that. Do this once: what is still wrong after it goes in the report.
@@ -56,7 +58,7 @@ Read each stretch with the code around it, which may hold the decision though a 
 ## 5. Report
 
 1. **What the user has to decide**, one item each, in the order of the reply's `to_decide`: a conflict, with what the unit says, what the code does and where, and both ways out; a unit to revise, with its new wording, and any rule or doc that still says the old thing; a unit not built, with what is missing; a unit in step that waits for their word, why, and what its link gains and loses; then the units you propose, ready to be written. A linked unit that was neither stale nor moved is listed nowhere once this report is gone: say so when it is untrue, and offer to file an issue for it.
-2. **The table** of the reply. In a pull request, put it in the description.
+2. **The table** of the reply. In a pull request, put it in the description. Name each unit that was `let_through`, with its old wording and its new.
 3. **The claims with no proof**, from the verifier's report for the units it judged and from the reply for the others. Add each case of a claim you found no test for, as the reply names only a claim with no proof at all. Then any old link that was wrong. Say how many units you linked no verifier has judged. Say whether you ran the proofs. Run them only in an environment that is already set up. Never break code to test a proof, unless in a copy with a throwaway home folder.
 4. **How many stretches of uncovered code held no decision.**
 

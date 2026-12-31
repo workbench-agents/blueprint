@@ -15,6 +15,9 @@ class HighImpact(DescribedEnum):
     PROOF_CHANGED = "proof_changed", "A test that proves it was edited."
 
 
+# What a unit is, or what depends on it, and not what became of its places.
+OF_THE_UNIT = frozenset({HighImpact.CONSTRAINT, HighImpact.CITED, HighImpact.OWNS})
+
 BY_REASON = {
     Reason.ANCHOR_LOST: HighImpact.ANCHOR_LOST,
     Reason.PROOF_LOST: HighImpact.PROOF_LOST,

@@ -1,0 +1,7 @@
+{
+  "id": "D027",
+  "title": "A small change of the session's own is linked without asking",
+  "statement": "Sync links again without asking a stale unit in step of high impact that the session changed with its code ([[plugin:D019]]) and names with --own-change, when highly sure. The CLI refuses the flag for a constraint, a unit others cite or belong to, and a stale one not reworded. Reply and table tell it apart.",
+  "why": "Such a change nearly always changes a test too, so it still waited for the user, who had left small ones to Claude. --own-change is the agent's word, so what makes a decision small is held to facts the CLI reads. The user's decision, #606; the flag, and that an unsure judgement still waits, delegated (U4).",
+  "of": "D006"
+}

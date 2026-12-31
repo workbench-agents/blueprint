@@ -1,11 +1,12 @@
+from dataclasses import dataclass
 from pathlib import Path
 
 from blueprint.links import batch, linking
 from blueprint.links.code import content_of, located
-from blueprint.links.impact import HighImpact, level
+from blueprint.links.impact import OF_THE_UNIT, HighImpact, level
 from blueprint.links.model import LinksFile, NewLinks, NewPlace, Place
 from blueprint.links.report import Report
-from blueprint.links.stale import Kind
+from blueprint.links.stale import Kind, Reason
 from blueprint.record.loaded import Loaded
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
@@ -26,12 +27,20 @@ from blueprint.sync.model import (
 
 SCHEMA = Usage("blueprint sync schema")
 JUDGE = Usage(
-    "blueprint sync judge [--approved <short_name>:<number>]... [--from <file>], with the judgement of each unit as "
-    "JSON in the file, or on standard input",
-    lists=frozenset({"approved"}),
+    "blueprint sync judge [--approved <short_name>:<number>]... [--own-change <short_name>:<number>]... "
+    "[--from <file>], with the judgement of each unit as JSON in the file, or on standard input",
+    lists=frozenset({"approved", "own-change"}),
     singles=frozenset({"from"}),
 )
+LINKS = frozenset({Action.LINKED, Action.LET_THROUGH})
 COLUMNS = ("Unit", "Verdict", "Sure", "Impact", "Reason", "What happens")
+
+
+@dataclass(frozen=True)
+class Flags:
+    # The units named with each flag: approved on the user's word, own_change on the agent's (sync:D027).
+    approved: list[str]
+    own_change: list[str]
 
 
 def schema(args: list[str]) -> dict[str, object]:
@@ -105,30 +114,49 @@ def changed_places(judged: Judgement, found: Report, new: LinksFile) -> dict[str
     }
 
 
-def action_of(judged: Judgement, found: Report, new: LinksFile | None, approved: bool) -> Action:
+def action_of(judged: Judgement, found: Report, new: LinksFile | None, flags: Flags) -> Action:
     # A unit in step that was never linked is linked when the agent could tell at all; one with a link that a wrong one
     # would replace, only when it is sure and nothing changed since, or little depends on the unit (sync:D006). new is
     # what a unit in step would be linked to.
     if new is None:
         return Action.RAISE
-    if approved:
+    if judged.unit in flags.approved:
         return Action.LINKED
     if found.never_linked(judged.unit):
-        sure = judged.confidence is not Confidence.LOW
-    else:
-        little = judged.unit not in found.stale or not found.impact_of(judged.unit)
-        sure = judged.confidence is Confidence.HIGH and little
-    return Action.LINKED if sure else Action.ASK
+        return Action.ASK if judged.confidence is Confidence.LOW else Action.LINKED
+    if judged.confidence is not Confidence.HIGH:
+        return Action.ASK
+    if judged.unit not in found.stale or not found.impact_of(judged.unit):
+        return Action.LINKED
+    return Action.LET_THROUGH if judged.unit in flags.own_change else Action.ASK
 
 
-def check_approved(judged: list[Judgement], approved: list[str]) -> None:
-    in_step = {one.unit for one in judged if verdict_of(one.claims) is Verdict.IN_STEP}
-    wrong = [name for name in approved if name not in in_step]
+def check_own_changes(found: Report, own_change: list[str]) -> None:
+    # The rule of sync:D027, each part a fact read from the files, as --own-change is the agent's word alone. A unit
+    # that is not stale needs no flag, and is let be, so that the same call can be sent again.
+    wrong = []
+    for name in own_change:
+        if matters := [why for why in found.impact_of(name) if why in OF_THE_UNIT]:
+            wrong.append(f"{name} is not a small decision ({', '.join(matters)})")
+        elif name in found.stale and Reason.UNIT_REVISED not in found.stale[name].reasons:
+            wrong.append(f"{name} was not reworded since it was linked")
     if wrong:
         raise RefusalError(
             ErrorCode.INVALID_INPUT,
-            f"Nothing was linked. --approved names {', '.join(wrong)}, which is not among the units judged in step.",
-            "Name with --approved only a unit that is in step in the judgement sent, once the user agreed to link it.",
+            f"Nothing was linked. --own-change does not fit: {'; '.join(wrong)}.",
+            "Send the judgement again without --own-change for these. One that waits then is linked with --approved, "
+            "once the user agreed.",
+        )
+
+
+def check_in_step(judged: list[Judgement], flag: str, named: list[str], hint: str) -> None:
+    in_step = {one.unit for one in judged if verdict_of(one.claims) is Verdict.IN_STEP}
+    wrong = [name for name in named if name not in in_step]
+    if wrong:
+        raise RefusalError(
+            ErrorCode.INVALID_INPUT,
+            f"Nothing was linked. {flag} names {', '.join(wrong)}, which is not among the units judged in step.",
+            f"Name with {flag} only a unit that is in step in the judgement sent, {hint}.",
         )
 
 
@@ -176,7 +204,12 @@ def shown(judged: Judgement, action: Action, found: Report, new: LinksFile | Non
     return fields
 
 
-HAPPENS = {Action.LINKED: "linked", Action.ASK: "waits for the user", Action.RAISE: "the user decides"}
+HAPPENS = {
+    Action.LINKED: "linked",
+    Action.LET_THROUGH: "linked without asking, a small change of the session's own",
+    Action.ASK: "waits for the user",
+    Action.RAISE: "the user decides",
+}
 
 
 def report_table(judged: list[Judgement], actions: dict[str, Action], found: Report) -> str:
@@ -193,22 +226,24 @@ def report_table(judged: list[Judgement], actions: dict[str, Action], found: Rep
 def to_decide(judged: list[Judgement], actions: dict[str, Action]) -> list[str]:
     # The units that wait for the user, in the order of the verdicts.
     order = list(Verdict)
-    waiting = [one for one in judged if actions[one.unit] is not Action.LINKED]
+    waiting = [one for one in judged if actions[one.unit] not in LINKS]
     return [one.unit for one in sorted(waiting, key=lambda one: order.index(verdict_of(one.claims)))]
 
 
 def judge(args: list[str]) -> dict[str, object]:
     parsed = parse(args, JUDGE)
-    approved = parsed.lists["approved"]
+    flags = Flags(approved=parsed.lists["approved"], own_change=parsed.lists["own-change"])
     judged = read_model(Judgements, SCHEMA.text, "Nothing was linked.", file=parsed.singles.get("from")).units
-    check_approved(judged, approved)
+    check_in_step(judged, "--approved", flags.approved, "once the user agreed to link it")
+    check_in_step(judged, "--own-change", flags.own_change, "whose small change the session made itself")
     root = repo.repo_root()
     with batch.judging(root, judged, "Nothing was linked.") as found:
         ready = prepared(found.records, judged)
-        actions = {one.unit: action_of(one, found, ready.get(one.unit), one.unit in approved) for one in judged}
+        check_own_changes(found, flags.own_change)
+        actions = {one.unit: action_of(one, found, ready.get(one.unit), flags) for one in judged}
         # Before the write, as what a unit's impact was is told, and a unit just linked was never linked until now.
         lines = report_table(judged, actions, found)
-        written = batch.write(found, {name: new for name, new in ready.items() if actions[name] is Action.LINKED})
+        written = batch.write(found, {name: new for name, new in ready.items() if actions[name] in LINKS})
         units = [
             shown(one, actions[one.unit], found, ready.get(one.unit), written.get(one.unit, False)) for one in judged
         ]

@@ -21,6 +21,11 @@ ASK_ABOUT = (
     "the unit's name once they agree."
 )
 
+LET_THROUGH_ABOUT = (
+    "The unit is linked without asking though its impact is high, as --own-change says that the session made this "
+    "small change itself. Name it to the user in the report."
+)
+
 
 class Mark(DescribedEnum):
     HOLDS = "holds", "The code does what the claim says, or the thing it says is absent was looked for and not found."
@@ -49,6 +54,7 @@ class Verdict(DescribedEnum):
 
 class Action(DescribedEnum):
     LINKED = "linked", "The unit is linked to the places sent."
+    LET_THROUGH = "let_through", LET_THROUGH_ABOUT
     ASK = "ask", ASK_ABOUT
     RAISE = "raise", "The unit is not linked, and the user decides what changes. A stale unit stays stale until then."
 
