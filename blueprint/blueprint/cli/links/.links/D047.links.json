@@ -23,7 +23,7 @@
     {
       "file": "plugin/cli/blueprint/links/code.py",
       "lines": 13,
-      "name": "refuses a proof that ends where the next line that is not empty stands deeper than its first one, and names that line; refuses a proof that starts below a decorator, a line right above it that begins with @ and is as deep, and names the line to start at",
+      "name": "refuses a proof that starts below a decorator, a line right above it that begins with @ and is as deep, and names the line to start at; refuses a proof that ends where the next line that is not empty stands deeper than its first one, and names that line",
       "fingerprint": "9c09-ffdabc5bca7f608a"
     }
   ],
@@ -61,8 +61,14 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 17,
-      "name": "test_a_proof_that_leaves_out_its_decorators_is_refused_with_the_line_it_starts_at: an anchor may be a part; test_a_proof_that_leaves_out_its_decorators_is_refused_with_the_line_it_starts_at: refuses a proof that starts below a decorator, a line right above it that begins with @ and is as deep, and names the line to start at",
+      "name": "test_a_proof_that_leaves_out_its_decorators_is_refused_with_the_line_it_starts_at: refuses a proof that starts below a decorator, a line right above it that begins with @ and is as deep, and names the line to start at; test_a_proof_that_leaves_out_its_decorators_is_refused_with_the_line_it_starts_at: an anchor may be a part",
       "fingerprint": "af34-4061f46a78089535"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 7,
+      "name": "test_a_whole_proof_that_starts_at_an_empty_line_is_linked_also_when_another_test_follows: refuses a proof that ends where the next line that is not empty stands deeper than its first one, and names that line",
+      "fingerprint": "f092-85b688efc89b6528"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
@@ -71,11 +77,5 @@
       "fingerprint": "b80d-e4b118ea1a04009f"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "deeper than its first line, where that is the first that is not empty",
-      "note": "In cut_off (code.py:138) `if line.strip()` can be dropped, or content.cut(...)[0] taken, with every test green: an empty line has depth 1. A proof that starts at the empty line above a method and ends with it is then refused when another method follows, and one cut off in a body indented by one tab is linked. No proof of cut_off starts at an empty line; the only such case, P4's last, runs to the end of the file."
-    }
-  ]
+  "references": {}
 }

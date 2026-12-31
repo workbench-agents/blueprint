@@ -84,6 +84,12 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 5,
+      "name": "test_a_pin_of_numbers_with_two_digits_is_read_whole: bin/blueprint reads [blueprint] in .workbench.toml at the git root",
+      "fingerprint": "7a0f-f89f895e2dc3e67b"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 9,
       "name": "test_a_pin_to_a_release_that_does_not_exist_is_an_environment_error: It is installed from the tag's commit, looked up once",
       "fingerprint": "064e-b4361cab53be2775"
@@ -117,6 +123,12 @@
       "lines": 19,
       "name": "test_from_a_git_hook_git_is_never_pointed_at_the_users_repository: Git's repository variables are cleared for it",
       "fingerprint": "1ba3-cbc0140a24da3af7"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 11,
+      "name": "test_in_its_own_checkout_reached_through_a_link_the_launcher_runs_its_own_cli_too: With no pin, its own release, its own checkout or BLUEPRINT_RELEASE=bundled, its own CLI runs",
+      "fingerprint": "5f11-93c3e40831191716"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
@@ -161,15 +173,5 @@
       "fingerprint": "a7b6-0ac2ef49fd2d40dd"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "A pin whose last number has two digits, as 0.2.10, is read too",
-      "note": "pin.sh:14: the third `[0-9]+` written as `[0-9]` leaves `version = \"0.2.10\"` unread, so the launcher refuses a good pin. Every pin a test gives the shell has a last number of one digit (9.9.9, 1.2.3, 0.0.1, OWN 0.19.0, 0.2.9 in tests/plugin/hooks/test_release_note.py, where 0.2.10 is only the newest release). A first number of two digits is not tried either."
-    },
-    {
-      "claim": "In its own checkout reached through a symlinked folder: its own CLI too",
-      "note": "Line 42: the second `pwd -P` without its -P gives the path with the link, which differs from the git root's, so the pinned release runs in place of the checkout's code (tried in a scratch copy: it looks up 0.0.1). P12 and P13 run in a folder with no link on its path; the two symlink tests of tests/plugin/bin/test_blueprint.py link the launcher itself, not the checkout."
-    }
-  ]
+  "references": {}
 }

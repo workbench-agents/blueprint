@@ -342,6 +342,13 @@ def test_a_pin_in_a_file_with_windows_line_ends_is_read(tmp_path: Path) -> None:
     assert pin_file.read(path) == "9.9.9"
 
 
+def test_a_pin_of_numbers_with_two_digits_is_read_whole(tmp_path: Path) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text('[blueprint]\nversion = "10.20.30"\n')
+
+    assert read_by_the_shell(path) == ["10.20.30", "section"]
+
+
 # TOML the shell reads otherwise, or not at all: the shell still finds the section, and Python refuses the file.
 @pytest.mark.parametrize(
     ("text", "shell"),
@@ -601,6 +608,19 @@ def test_from_a_folder_below_its_own_checkouts_root_the_launcher_runs_its_own_cl
     (checkout / ".workbench.toml").write_text('[blueprint]\nversion = "0.0.1"\n')
 
     result = launch(plugin, checkout / "src")
+
+    assert json.loads(result.stdout)["version"] == OWN, result.stdout
+
+
+def test_in_its_own_checkout_reached_through_a_link_the_launcher_runs_its_own_cli_too(tmp_path):
+    checkout = tmp_path / "blueprint"
+    (checkout / ".git").mkdir(parents=True)
+    copied_plugin(checkout)
+    (checkout / ".workbench.toml").write_text('[blueprint]\nversion = "0.0.1"\n')
+    link = tmp_path / "link"
+    link.symlink_to(checkout)
+
+    result = launch(link / "plugin", link)
 
     assert json.loads(result.stdout)["version"] == OWN, result.stdout
 

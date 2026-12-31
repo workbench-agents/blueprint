@@ -343,6 +343,15 @@ def test_a_proof_that_ends_halfway_through_the_body_before_an_empty_line_is_refu
     assert "lines 1 to 2 end before the test does: line 4 is still part of it" in reply["message"]
 
 
+def test_a_whole_proof_that_starts_at_an_empty_line_is_linked_also_when_another_test_follows(code, cli):
+    one = "    def test_one(self):\n        assert login('ann')\n"
+    two = "    def test_two(self):\n        assert login('bob')\n"
+    (code / "tests" / "test_login.py").write_text(f"class TestLogin:\n\n{one}\n{two}")
+    place = {"file": "tests/test_login.py", "start": 2, "end": 4}
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [place]})
+    assert code_ == 0, reply
+
+
 def test_a_tracked_file_deleted_from_the_working_tree_is_refused(code, cli):
     (code / "src" / "login.py").unlink()
     code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED)
