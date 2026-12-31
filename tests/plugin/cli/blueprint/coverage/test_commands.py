@@ -299,6 +299,17 @@ def test_lines_removed_or_moved_with_a_renamed_file_are_no_change(linked, cli):
     assert gaps(cli, "--since", start) == {}
 
 
+def test_a_file_renamed_into_a_folder_of_its_old_name_keeps_to_its_own_changed_lines(linked, cli):
+    add(linked, "src/tool", "".join(f"line {number}\n" for number in range(20)))
+    start = commit(linked, "start")
+    git(linked, "mv", "src/tool", "src/main")
+    (linked / "src" / "tool").mkdir()
+    git(linked, "mv", "src/main", "src/tool/main")
+    add(linked, "src/tool/lib", "a = 1\nb = 2\nc = 3\n")
+    edit(linked, "src/tool/main", "line 9\n", "line nine\n")
+    assert gaps(cli, "--since", start) == {"src/tool/lib": [(1, 3)], "src/tool/main": [(10, 10)]}
+
+
 def test_every_line_added_to_a_renamed_file_is_a_change_and_none_beside_one_removed(linked, cli):
     start = commit(linked, "start")
     git(linked, "mv", "src/login.py", "src/signin.py")

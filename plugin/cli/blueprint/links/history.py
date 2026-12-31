@@ -72,7 +72,9 @@ def changed_lines(root: Path, base: str, among: Collection[str]) -> dict[str, se
     found: dict[str, set[int]] = {}
     for was, now in changes(root, base).items():
         if now is not None and now in among:
-            hunks = git(root, "--literal-pathspecs", "diff", *RENAMES, *PLAIN, base, "--", *{was, now})
+            # A renamed file is compared with what it was: its old path can be a folder now, and would name all in it.
+            before = base if was == now else f"{base}:{was}"
+            hunks = git(root, "--literal-pathspecs", "diff", *PLAIN, before, "--", now)
             found[now] = {
                 line
                 for start, count in HUNK.findall(hunks)

@@ -165,6 +165,14 @@ def test_show_finds_code_that_shifted_and_code_that_moved_to_another_file(linked
     assert unit["proofs"]["P1"] == {"at": "tests/test_signin.py:1-2", "text": TEST}
 
 
+def test_show_gives_the_text_of_a_place_that_is_not_utf_8(linked, cli):
+    (linked / "src" / "login.py").write_bytes(b"name = '\xe9'\n")
+    link = {"anchors": [{"file": "src/login.py", "start": 1, "end": 1}]}
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=link)[0] == 0
+    [unit] = show(cli, "auth", "--unit", "D002")["units"]
+    assert unit["anchors"]["A1"]["text"] == "name = '\ufffd'\n"
+
+
 @pytest.mark.parametrize(
     ("unit", "why"),
     [
