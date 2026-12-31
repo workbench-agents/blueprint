@@ -126,16 +126,16 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 7,
+      "name": "test_remove_refuses_a_unit_named_in_a_file_that_comes_after_its_own: a unit anywhere in the tree that links to it stops the removal",
+      "fingerprint": "1f22-fc4ae7dcbeed1ab2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 5,
       "name": "test_remove_waits_while_a_unit_left_behind_is_damaged: a unit left behind that names it in of stops the removal",
       "fingerprint": "4259-57ff5d2b76253a2a"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "It still counts when the file that refers to it sorts after a file removed in the call",
-      "note": "references.py:43: `break` for `continue` stops the search of the record at the first removed file, so removing D001 while D002 links to it, or while D001 has a links file, goes through and leaves a dangling link. Every test (unit/test_remove.py, test_create.py:356-368, test_link.py:456-468) removes R001 or D002, which sort after the file that cites, or has the citing file in another record."
-    }
-  ]
+  "references": {}
 }

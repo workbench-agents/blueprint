@@ -216,6 +216,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 6,
+      "name": "test_the_same_text_sent_from_another_file_is_neither_gained_nor_lost: the places a link sent for a linked unit gains and loses",
+      "fingerprint": "42fc-f847acdd4b5adadb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 9,
       "name": "test_the_table_has_a_row_for_each_unit: table is the report's",
       "fingerprint": "8e2c-769dea6c6d053acc"
@@ -247,11 +253,5 @@
   ],
   "references": {
     "sync:D010": "c52ac6409d415307"
-  },
-  "unproven": [
-    {
-      "claim": "the same text sent from another file is neither gained nor lost",
-      "note": "commands.py:61: return `elsewhere` without the pass over the other files (in_its_file=False). A place whose text is sent from another file is then told as gained and lost, though links:D030 calls it the same link. All tests of gained/lost stay green: P9's renamed file is already renamed in kept_places, P12 has the copy in its own file. Case missing: lines lost with their file after a squash merge, or a copy sent in place of the original, exact text; expect gained == lost == []."
-    }
-  ]
+  }
 }

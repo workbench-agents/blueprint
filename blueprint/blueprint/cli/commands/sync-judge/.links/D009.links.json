@@ -1,7 +1,13 @@
 {
-  "state": "verified",
-  "wording": "e04ccc6998c723bb",
+  "state": "implemented",
+  "wording": "c9a35ad579e330f2",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 13,
+      "name": "beyond: a place whose text is sent from another file is not lost",
+      "fingerprint": "98aa-65edf796f09d37f5"
+    },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 16,
@@ -69,7 +75,15 @@
       "lines": 7,
       "name": "test_a_widened_place_of_a_stale_unit_is_not_lost_when_its_file_was_renamed: lost leaves out a place that still stands together and whose every line, but for empty ones, is in places of the same kind sent",
       "fingerprint": "b22b-f97b5133cb29ab2f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 6,
+      "name": "test_the_same_text_sent_from_another_file_is_neither_gained_nor_lost: a place whose text is sent from another file is not lost",
+      "fingerprint": "42fc-f847acdd4b5adadb"
     }
   ],
-  "references": {}
+  "references": {
+    "links:D030": "53d0a6cf33110ff0"
+  }
 }
