@@ -63,7 +63,9 @@ def of(new: str, old: str = "locked=yes", name: str = "one", tests: tuple[str, .
 
 
 def files(repo: Path) -> dict[str, bytes]:
-    return {str(path): path.read_bytes() for path in repo.rglob("*") if path.is_file()}
+    # A commit leaves git's own upkeep running for a moment, which holds this lock.
+    held = repo / ".git" / "objects" / "maintenance.lock"
+    return {str(path): path.read_bytes() for path in repo.rglob("*") if path != held and path.is_file()}
 
 
 def test_a_break_is_caught_by_a_test_that_fails_with_it_and_missed_by_one_that_passes(cli, tested):
