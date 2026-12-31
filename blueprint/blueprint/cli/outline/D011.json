@@ -1,0 +1,7 @@
+{
+  "id": "D011",
+  "title": "The outline covers places, not which places a type asks for",
+  "statement": "It covers the sections a record declares, its not-applicable marks, where a unit sits and what covers a place. Which topics and sections are required comes from the record's types ([[type:D001]]), and an outline adds none: it can only mark one as not applicable.",
+  "why": "What a kind of thing must answer is the same in every repository; what one record adds or sets aside is its own. Kept apart, a new release can ask more of a type without touching any outline. Delegated (U4).",
+  "topic": "scope"
+}

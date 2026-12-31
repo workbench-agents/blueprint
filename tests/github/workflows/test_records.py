@@ -46,3 +46,33 @@ def test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status(tmp
     assert result.returncode == (0 if valid else 1), result.stdout + result.stderr
     assert ("All 1 records are valid." in result.stdout) == valid
     assert ("notes.md is no part of the record" in result.stdout) == (not valid)
+
+
+def test_the_issues_of_every_invalid_record_are_printed_each_with_its_fix(tmp_path):
+    (tmp_path / ".git").mkdir()
+    folder = tmp_path / "blueprint" / "auth"
+    for name in ("auth", "billing"):
+        record = AUTH | {"short_name": name, "types": ["system"], "schema_version": 1}
+        (folder if name == "auth" else folder / name).mkdir(parents=True)
+        path = (folder if name == "auth" else folder / name) / "record.json"
+        path.write_text(json.dumps(record | {"next_number": {"D": 1, "C": 1, "R": 1}}))
+        (path.parent / f"{name}.md").write_text("")
+    result = checked(tmp_path, 0)
+    assert result.returncode == 1, result.stdout + result.stderr
+    for name in ("auth", "billing"):
+        _, found, issues = result.stdout.partition(f"::group::Issues of {name}\n")
+        assert found, result.stdout
+        [issue] = json.loads(issues.partition("::endgroup::")[0])
+        assert f"{name}.md is no part of the record" in issue["problem"]
+        assert issue["fix"]
+
+
+@pytest.mark.parametrize("answer", ["no JSON", '{"status": "failed", "message": "it stopped"}'])
+def test_an_answer_that_cannot_be_used_fails_the_check_and_is_printed(tmp_path, answer):
+    launcher = tmp_path / "plugin" / "bin" / "blueprint"
+    launcher.parent.mkdir(parents=True)
+    launcher.write_text(f"#!/bin/sh\nprintf '%s\\n' '{answer}'\n")
+    launcher.chmod(0o755)
+    result = subprocess.run(["bash", "-e", "-c", script()], cwd=tmp_path, capture_output=True, text=True, check=False)
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert ("no JSON" if answer == "no JSON" else "it stopped") in result.stdout

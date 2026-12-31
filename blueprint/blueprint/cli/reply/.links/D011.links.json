@@ -1,0 +1,53 @@
+{
+  "state": "implemented",
+  "wording": "5ec8123bf87f3be0",
+  "anchors": [
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 5,
+      "name": "the launcher answers in the same form",
+      "fingerprint": "9a0a-0bb8e233cedfe849"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/reply.py",
+      "lines": 6,
+      "name": "Failure: the status, the failure's fields and what is next are shared",
+      "fingerprint": "f69a-63775344ed1ca80c"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/reply.py",
+      "lines": 5,
+      "name": "check_fields: a command's fields may not take a name of the envelope",
+      "fingerprint": "9e66-b8fc7a98daab650e"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/reply.py",
+      "lines": 15,
+      "name": "to_json: the status, the failure's fields and what is next are shared",
+      "fingerprint": "c267-130377d729fa7f42"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_the_launchers_own_reply_starts_with_status_and_names_no_next_command: the launcher answers in the same form",
+      "fingerprint": "1f2d-33335ef70dbb6253"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
+      "lines": 9,
+      "name": "test_a_command_cannot_overwrite_the_envelope: a command's fields may not take a name of the envelope",
+      "fingerprint": "b485-8b0f8462648ab886"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
+      "lines": 10,
+      "name": "test_every_refusal_code_uses_the_failure_envelope: the status, the failure's fields and what is next are shared",
+      "fingerprint": "3aa1-eb17521e544fdfb0"
+    }
+  ],
+  "references": {
+    "commands:D010": "6dab0b47dc81ea27"
+  }
+}

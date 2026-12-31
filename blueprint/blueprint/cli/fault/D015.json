@@ -1,0 +1,7 @@
+{
+  "id": "D015",
+  "title": "A damaged file is reported in one place and repaired, never worked around",
+  "statement": "This record decides what happens when a file of a record cannot be used as written: which command returns what it holds, which commands stop, in what order it is repaired, and that its text is kept.",
+  "why": "A bad merge or a lowered limit can damage a file long after it was written ([[unit:D003]]). Were each command to answer that its own way, an agent would meet as many repairs as commands. Delegated (U4).",
+  "topic": "purpose"
+}

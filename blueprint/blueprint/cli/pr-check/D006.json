@@ -1,0 +1,8 @@
+{
+  "id": "D006",
+  "title": "The check of the records prints every issue with its fix",
+  "statement": "When a record is invalid, the check fails and prints the issues of each invalid record, each with its fix, as `record validate` gives them. When the CLI refuses or gives no reply it can read, the check fails and prints what it got.",
+  "why": "Whoever reads the failed run can repair the record from it, without running the command first. An answer that cannot be read may hide a fault, so it never passes. Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

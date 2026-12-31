@@ -1,0 +1,8 @@
+{
+  "id": "D004",
+  "title": "tree init takes the top record as JSON, and no place",
+  "statement": "The record comes as JSON on standard input, in the form `record create` takes. There is no argument and no flag: the record is always placed at the top of `blueprint/` in the repository the command runs in.",
+  "why": "The top record has nothing to sit beneath, so there is no place to name. One form for every record is learned once. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}

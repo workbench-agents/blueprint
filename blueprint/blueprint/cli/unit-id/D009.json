@@ -1,0 +1,7 @@
+{
+  "id": "D009",
+  "title": "An id has one spelling",
+  "statement": "An id is a capital letter and a number from 1, padded with zeros to three digits and no further: `D007`, `D042`, `D1000`. `D7`, `d007`, `D0007` and `D000` are no ids. The CLI never reads one of them as the id it looks like.",
+  "why": "Two spellings would be two file names for one unit, and a search for one would miss the other. Delegated (U4).",
+  "topic": "interface"
+}

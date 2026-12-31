@@ -1,0 +1,8 @@
+{
+  "id": "D010",
+  "title": "A misspelt id is told apart from one no unit has",
+  "statement": "A number given with `--unit` that is no id is refused as `invalid_input`, and the hint gives the form of one. A well-formed one that no unit of the record has is refused as `not_found`, and the hint lists the units there are.",
+  "why": "The first is a slip in the call; the second may be a unit since removed or one of another record, and the list shows which. Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

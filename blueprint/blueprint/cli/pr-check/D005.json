@@ -1,0 +1,7 @@
+{
+  "id": "D005",
+  "title": "The checks refuse what the CLI can tell, and judge nothing",
+  "statement": "They refuse a fault `record validate` reports, an empty required place of a record partly built among them, and a unit `links check` calls stale. A planned unit, one with no proof and one no verifier judged pass. Whether a unit is well written or a link is right is not theirs to say.",
+  "why": "The CLI calls no model ([[cli:D006]]), so a check gives the same answer each time and needs no key. Refusing a unit not yet built or judged would hold back work done in steps. Delegated (U4).",
+  "topic": "scope"
+}

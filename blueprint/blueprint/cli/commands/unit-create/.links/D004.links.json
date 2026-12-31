@@ -1,0 +1,47 @@
+{
+  "state": "implemented",
+  "wording": "85474e1aa7c3ac6c",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 8,
+      "name": "take_number: it adds one unit, with the next number of its kind",
+      "fingerprint": "ba82-00939e6adbfb5710"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 25,
+      "name": "create: it adds one unit, with the next number of its kind",
+      "fingerprint": "e401-d42163947b4de20c"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 8,
+      "name": "repeated: it adds one unit, with the next number of its kind",
+      "fingerprint": "49ed-5c487e18ec0a817b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 8,
+      "name": "test_a_created_unit_is_returned_with_its_id_and_the_records_folder: it adds one unit, with the next number of its kind",
+      "fingerprint": "87f9-ded22e29f1ee4e2e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 7,
+      "name": "test_a_repeated_create_returns_the_unit_and_writes_nothing: it adds one unit, with the next number of its kind",
+      "fingerprint": "f6f0-1f0d467ce1fa2d59"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 5,
+      "name": "test_two_units_of_one_kind_get_different_numbers_and_each_kind_counts_alone: it adds one unit, with the next number of its kind",
+      "fingerprint": "d1c8-f1c81eb88a6d2f34"
+    }
+  ],
+  "references": {
+    "unit-create:D003": "3a756ee5acbea6fd"
+  }
+}

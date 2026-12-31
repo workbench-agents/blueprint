@@ -204,6 +204,13 @@ def test_a_type_has_the_same_description_named_or_not(cli):
     }
 
 
+def test_a_type_named_twice_counts_once_and_no_repository_is_needed(cli, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    code, reply = cli("record", "schema", "--type", "code", "--type", "code")
+    assert (code, reply) == cli("record", "schema", "--type", "code")
+    assert code == 0, reply
+
+
 @pytest.mark.parametrize("name", ["widget", "System", "", "types"])
 def test_an_unknown_type_is_refused_with_the_types(cli, name):
     code, reply = cli("record", "schema", "--type", "agent", "--type", name)

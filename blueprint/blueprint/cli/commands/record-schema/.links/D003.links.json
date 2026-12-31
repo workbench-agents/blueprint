@@ -1,0 +1,47 @@
+{
+  "state": "implemented",
+  "wording": "a5d0459b4502156e",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 1,
+      "name": "an agent is told to read it before it creates a record",
+      "fingerprint": "1b4c-1b4cf79d8c3de543"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 10,
+      "name": "schema: it tells what record create and tree init take",
+      "fingerprint": "5099-a314c7ba80d5caf9"
+    },
+    {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 6,
+      "name": "TypeName: it tells what each type is for",
+      "fingerprint": "bdcb-e9baecba5ceb324c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 6,
+      "name": "test_the_schema_lists_every_type_with_its_description_alone: it tells what each type is for",
+      "fingerprint": "2449-b23eb67b99289181"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_model.py",
+      "lines": 7,
+      "name": "test_the_schema_holds_only_the_fields_the_caller_writes: it tells what record create and tree init take",
+      "fingerprint": "2219-0536ad3a96d3e100"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 12,
+      "name": "test_each_type_topic_and_section_says_what_was_decided: it tells what each type is for",
+      "fingerprint": "9f6b-1629d4ad4cac2ba6"
+    }
+  ],
+  "references": {
+    "type:D001": "5d7ceaa32952afc5"
+  }
+}

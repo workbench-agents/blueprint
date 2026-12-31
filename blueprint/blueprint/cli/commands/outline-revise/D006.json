@@ -1,0 +1,8 @@
+{
+  "id": "D006",
+  "title": "outline revise returns the outline as it is now stored",
+  "statement": "The reply gives `outline`, both lists as they were written, and `folder`, the record's full path. The one file it writes is the record's `outline.json`, also when both lists are empty.",
+  "why": "The call replaces the whole outline, so the caller sees whether a list it left out is now empty. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

@@ -1,0 +1,63 @@
+{
+  "state": "implemented",
+  "wording": "42897b1ab7472d5b",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/model.py",
+      "lines": 1,
+      "name": "REFERENCE_PATTERN: a command, a text and a links file name a unit by it",
+      "fingerprint": "1f06-1f066e8d7a58484c"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 19,
+      "name": "find: and after a move of its record",
+      "fingerprint": "f2dd-54caf710d3105d5d"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 1,
+      "name": "TARGET: a command, a text and a links file name a unit by it",
+      "fingerprint": "5d57-5d5755c2c8361c64"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 21,
+      "name": "revise: it leads to the same unit after a rewording or a move in the outline",
+      "fingerprint": "6b7a-7076ff43a24ea052"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 2,
+      "name": "unit_file: a command, a text and a links file name a unit by it",
+      "fingerprint": "ac3d-09ab70c042fa2551"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: a command, a text and a links file name a unit by it",
+      "fingerprint": "5b11-50382924d3aeface"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 8,
+      "name": "test_a_command_finds_a_record_nested_in_another_records_folder: and after a move of its record",
+      "fingerprint": "bf09-68049be0f08d6b91"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 9,
+      "name": "test_revise_moves_a_unit_to_another_place_and_takes_its_place_away: it leads to the same unit after a rewording or a move in the outline",
+      "fingerprint": "c220-97e4d0103bff6817"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 11,
+      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: it leads to the same unit after a rewording or a move in the outline",
+      "fingerprint": "9ca7-683ef5745f0d89f6"
+    }
+  ],
+  "references": {}
+}

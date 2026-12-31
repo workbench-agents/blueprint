@@ -1,0 +1,10 @@
+{
+  "declared_sections": [],
+  "not_applicable": [
+    {
+      "topic": "interface",
+      "section": "failure",
+      "reason": "The outline is changed only through `outline revise`, whose record holds what is refused. A damaged outline.json is in the record `fault`, and a unit's place that is refused in C002 here."
+    }
+  ]
+}

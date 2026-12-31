@@ -1,0 +1,8 @@
+{
+  "id": "D005",
+  "title": "A write that fails costs a number, and never hands one out twice",
+  "statement": "The next number is saved before the unit's file is written. When that write fails, the call fails as `environment`, no unit is there, and the number is not handed out again: the same call, sent again, makes the unit under the next one.",
+  "why": "The other order could hand out one number twice, and a link would then lead to the wrong unit ([[unit-id:C001]]). A gap in the numbers costs nothing. Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

@@ -1,0 +1,48 @@
+{
+  "state": "implemented",
+  "wording": "1f3bdaa65efc8791",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 23,
+      "name": "create: record.json is the only file written",
+      "fingerprint": "31a5-560956066ffa1699"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 5,
+      "name": "created: the reply gives record, as record.json holds it, and folder",
+      "fingerprint": "16ef-e743a6831baad68b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 12,
+      "name": "test_a_reply_about_a_record_names_its_folder_in_full: the reply gives record, as record.json holds it, and folder",
+      "fingerprint": "6cc1-bb7ef0e5aa614d28"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 9,
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: the reply gives record, as record.json holds it, and folder",
+      "fingerprint": "e377-b39e58e8e84aa737"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 8,
+      "name": "test_init_creates_the_top_record_and_replies_as_record_create: the reply gives record, as record.json holds it, and folder",
+      "fingerprint": "3a9d-d9ef0d9ee1906e71"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 13,
+      "name": "test_a_refused_create_writes_nothing_and_uses_up_no_number: record.json is the only file written",
+      "fingerprint": "af34-a08ddd8613335712"
+    }
+  ],
+  "references": {
+    "links:D013": "1118762ee993f4c3",
+    "outline:D001": "5585654bc41382a5"
+  }
+}
