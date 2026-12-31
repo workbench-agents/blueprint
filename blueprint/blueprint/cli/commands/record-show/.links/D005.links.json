@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "lines": 2,
+      "lines": 4,
       "name": "flat_text: the heading is the short name and name, then the computed state for a whole record; flat_text: A unit asked for by name is at the top with an Of: line",
-      "fingerprint": "9fa3-3550c03c54029940"
+      "fingerprint": "5507-b823d3dcbbc9c1d7"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
@@ -16,27 +16,27 @@
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "lines": 9,
+      "lines": 11,
       "name": "outline_blocks: a unit with an of sits one level under that unit, except in D009",
-      "fingerprint": "5d9e-be0ac7989ba9d371"
+      "fingerprint": "e9df-f542f94b053cadbf"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 3,
       "name": "outline_text: the heading is the short name and name, then the computed state for a whole record",
-      "fingerprint": "915a-dfb5226efe7cf120"
+      "fingerprint": "1ac4-17bc93289b30ced3"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "lines": 15,
+      "lines": 17,
       "name": "tree: a unit with an of sits one level under that unit, except in D009",
-      "fingerprint": "8c22-b001ca44890adff0"
+      "fingerprint": "b20f-a2456c07aa6ccd14"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "lines": 6,
+      "lines": 10,
       "name": "unit_lines: a unit is its id and title on one line, then its statement, then its reason after Why:, the last two indented",
-      "fingerprint": "b16a-0aa57afbfd376108"
+      "fingerprint": "cb67-821e641c4eb5c32c"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",

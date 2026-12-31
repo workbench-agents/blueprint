@@ -24,7 +24,7 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 5,
       "name": "record show --unit: Record show --unit returns a healthy unit",
-      "fingerprint": "1569-0b21a996228dda74"
+      "fingerprint": "1569-42459c6ce8479f68"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",

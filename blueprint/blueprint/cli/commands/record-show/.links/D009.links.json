@@ -12,19 +12,19 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 1,
       "name": "show: units asked for, as text or JSON: with --unit only the units named are shown",
-      "fingerprint": "90cd-90cd64c6478a6b8d"
+      "fingerprint": "94f6-94f6d9065c1bd081"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "lines": 2,
+      "lines": 4,
       "name": "flat_text: they are shown flat; flat_text: one that has an of carries a line Of: D001",
-      "fingerprint": "9fa3-3550c03c54029940"
+      "fingerprint": "5507-b823d3dcbbc9c1d7"
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "lines": 6,
+      "lines": 10,
       "name": "unit_lines: one that has an of carries a line Of: D001",
-      "fingerprint": "b16a-0aa57afbfd376108"
+      "fingerprint": "cb67-821e641c4eb5c32c"
     }
   ],
   "proofs": [

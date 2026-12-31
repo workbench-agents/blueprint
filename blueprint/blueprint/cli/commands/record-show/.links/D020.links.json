@@ -1,0 +1,81 @@
+{
+  "state": "implemented",
+  "wording": "394c1f87a3da56e9",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 2,
+      "name": "show: detail: detail names the call that returns a unit in full",
+      "fingerprint": "98a7-78a6571d63c51ae5"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 7,
+      "name": "show: the coverage: the outline, the gaps and the misplaced units stay as without it",
+      "fingerprint": "165c-ab26f9bf4ff8566a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 5,
+      "name": "show: the titles in place of the units: --titles gives each unit's number and title in place of the unit, and nothing else of it",
+      "fingerprint": "0606-31acfbe962383a8e"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 2,
+      "name": "flat_text: titles: --titles gives each unit's number and title in place of the unit, and nothing else of it",
+      "fingerprint": "98a7-4e3829eda509d6b8"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 11,
+      "name": "outline_blocks: the outline, the gaps and the misplaced units stay as without it",
+      "fingerprint": "e9df-f542f94b053cadbf"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 3,
+      "name": "outline_text: the outline, the gaps and the misplaced units stay as without it",
+      "fingerprint": "1ac4-17bc93289b30ced3"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/text.py",
+      "lines": 2,
+      "name": "tree: titles: --titles gives each unit's number and title in place of the unit, and nothing else of it",
+      "fingerprint": "98a7-6ad1b595d0e20358"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 5,
+      "name": "test_titles_as_text_replace_the_units_and_name_the_call_for_one_in_full: detail names the call that returns a unit in full",
+      "fingerprint": "181f-723337bc61a046c4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 15,
+      "name": "test_titles_gives_the_outline_with_numbers_and_titles_and_nothing_else_of_the_units: --titles gives each unit's number and title in place of the unit, and nothing else of it; test_titles_gives_the_outline_with_numbers_and_titles_and_nothing_else_of_the_units: the outline, the gaps and the misplaced units stay as without it; test_titles_gives_the_outline_with_numbers_and_titles_and_nothing_else_of_the_units: detail names the call that returns a unit in full",
+      "fingerprint": "70b5-096d6da16ed0a9ce"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
+      "name": "test_titles_of_the_units_asked_for_are_given_with_the_other_flags: --titles gives each unit's number and title in place of the unit, and nothing else of it",
+      "fingerprint": "5183-dac8859ea5f41ac9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 32,
+      "name": "test_titles_are_a_line_for_each_unit_under_the_gaps_and_places_of_the_whole_text: --titles gives each unit's number and title in place of the unit, and nothing else of it; test_titles_are_a_line_for_each_unit_under_the_gaps_and_places_of_the_whole_text: the outline, the gaps and the misplaced units stay as without it",
+      "fingerprint": "1721-2e3ea78370a87cd8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 6,
+      "name": "test_titles_of_units_named_with_unit_are_flat_in_the_order_asked: --titles gives each unit's number and title in place of the unit, and nothing else of it",
+      "fingerprint": "478d-77b51e7f0a2aac54"
+    }
+  ],
+  "references": {}
+}

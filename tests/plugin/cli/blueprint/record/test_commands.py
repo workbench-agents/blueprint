@@ -154,6 +154,44 @@ def test_the_text_format_replaces_the_units_with_text(repo, cli):
     assert reply["text"] == "auth: Sign-in (planned)\n\nMissing: purpose, scope, interface, interface / failure, data"
 
 
+FULL_UNIT = "`blueprint record show auth --unit <number>` returns a unit in full."
+
+
+def test_titles_gives_the_outline_with_numbers_and_titles_and_nothing_else_of_the_units(auth, repo, cli):
+    edit_record(repo, next_number={"D": 3, "C": 2, "R": 1})
+    add_unit(repo, "D001", topic="purpose")
+    add_unit(repo, "D002", topic="flow")
+    add_unit(repo, "C001", of="D001")
+    whole = cli("record", "show", "auth")[1]
+    code, reply = cli("record", "show", "auth", "--titles")
+    assert code == 0, reply
+    assert reply.pop("titles") == {"C001": "unit C001", "D001": "unit D001", "D002": "unit D002"}
+    assert reply.pop("detail") == FULL_UNIT
+    # The gaps and the misplaced units are there as without the flag.
+    del whole["units"]
+    assert reply == whole
+    assert reply["missing"]
+    assert list(reply["misplaced"]) == ["D002"]
+
+
+def test_titles_of_the_units_asked_for_are_given_with_the_other_flags(auth, repo, cli):
+    edit_record(repo, next_number={"D": 3, "C": 1, "R": 1})
+    add_unit(repo, "D001")
+    add_unit(repo, "D002")
+    code, reply = cli("record", "show", "auth", "--unit", "D002", "--titles", "--citations", "--links")
+    assert code == 0, reply
+    assert set(reply) == {"status", "record", "folder", "titles", "detail", "citations", "links", "next"}
+    assert reply["titles"] == {"D002": "unit D002"}
+    assert list(reply["citations"]) == list(reply["links"]) == ["D002"]
+
+
+def test_titles_as_text_replace_the_units_and_name_the_call_for_one_in_full(auth, cli):
+    code, reply = cli("record", "show", "auth", "--titles", "--format", "text")
+    assert code == 0, reply
+    assert set(reply) == {"status", "record", "folder", "size", "text", "detail", "next"}
+    assert reply["detail"] == FULL_UNIT
+
+
 @pytest.mark.parametrize("shape", ["xml", "JSON", "markdown", ""])
 def test_an_unknown_format_is_refused_with_the_list(repo, cli, shape):
     cli("tree", "init", stdin=AUTH)
