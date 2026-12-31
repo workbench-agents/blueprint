@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "75986261162fbc79",
   "anchors": [
     {
@@ -39,6 +39,12 @@
       "lines": 9,
       "name": "test_type_adds_the_topics_and_sections_of_the_types_named_only: a type named with --type also gets topics there, each with its description and its sections; test_type_adds_the_topics_and_sections_of_the_types_named_only: without --type the reply has detail, naming the call with --type",
       "fingerprint": "4adb-03a6a39bff4c3207"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 5,
+      "name": "test_with_a_type_named_the_schema_and_the_types_not_named_are_still_there: types maps each type's name to an object that holds its description",
+      "fingerprint": "dc99-dc66bf63f63316bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",

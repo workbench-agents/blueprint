@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "f0c41a2e6fda9321",
   "anchors": [
     {
@@ -117,6 +117,12 @@
       "lines": 10,
       "name": "test_what_was_seen_changes_with_each_unit_cited: made from its wording, that of the units it cites, and its code and tests",
       "fingerprint": "efd1-7390a18127225182"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 5,
+      "name": "the faults of all units are told at once",
+      "fingerprint": "54c9-511cc6b3e87164ed"
     }
   ],
   "references": {}

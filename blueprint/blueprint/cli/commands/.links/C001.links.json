@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "b1f1f2e1c58bed12",
   "anchors": [
     {
@@ -57,6 +57,12 @@
       "lines": 4,
       "name": "test_help_after_arguments_gives_the_usage_too: Unless --help ends the call",
       "fingerprint": "75a2-c0147495e262ee70"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_main.py",
+      "lines": 4,
+      "name": "test_help_before_another_argument_is_an_unknown_flag: Unless --help ends the call",
+      "fingerprint": "2a9e-9b1850da83611f6d"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_args.py",

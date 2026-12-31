@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "9752597511741392",
   "anchors": [
     {
@@ -48,9 +48,21 @@
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 8,
+      "name": "test_a_folder_it_cannot_enter_is_not_guessed_at: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "fingerprint": "af34-ecfde257aacd877b"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 24,
       "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it names the stale units; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it sends the agent to sync, not to link them by hand; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it only warns",
       "fingerprint": "af34-a0911c0e6819455a"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 9,
+      "name": "test_after_a_failed_command_the_note_answers_that_event: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "fingerprint": "2946-7a82c4702466d5e9"
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
@@ -75,6 +87,18 @@
       "lines": 5,
       "name": "test_many_stale_units_are_named_up_to_twenty: it names the stale units",
       "fingerprint": "2c13-23a8ca4552a2fe71"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 13,
+      "name": "test_the_leading_cd_and_each_git_c_are_followed_in_turn: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "fingerprint": "af34-f5db7eac6a5ff198"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 20,
+      "name": "test_the_repository_the_command_worked_in_is_the_one_checked: a Claude Code hook in the plugin runs the stale check after the agent commits and after it pushes",
+      "fingerprint": "af34-4db7528b6c552109"
     }
   ],
   "references": {}

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "861c0c8a0b610fa8",
   "anchors": [
     {
@@ -34,6 +34,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 6,
+      "name": "test_a_faulty_of_is_reported_after_units_that_are_sound: of is at fault when it names no unit of the record",
+      "fingerprint": "2ce7-06aef8bf188ba01c"
+    },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 6,

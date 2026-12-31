@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "5bd229a829036a65",
   "anchors": [
     {
@@ -18,7 +18,7 @@
       "file": "plugin/cli/blueprint/verify/model.py",
       "lines": 7,
       "name": "a claim that holds and needs no test is marked needs_no_test; its note says which line was read, or what was searched and not found",
-      "fingerprint": "9454-f990238a556af4be"
+      "fingerprint": "9454-8070e8d406af2686"
     },
     {
       "file": "plugin/cli/blueprint/verify/model.py",
@@ -78,6 +78,6 @@
     }
   ],
   "references": {
-    "verify:D015": "16c527ff5f5fa7f9"
+    "verify:D015": "2c0e490e4f37796f"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "9cce2b0c81827fc3",
   "anchors": [
     {
@@ -66,6 +66,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 9,
+      "name": "test_none_of_several_units_is_removed_while_one_of_them_is_named_elsewhere: It checks every unit before it removes any",
+      "fingerprint": "db1a-71491ff448b9f9dc"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 6,
       "name": "test_one_missing_unit_removes_none: It checks every unit before it removes any",
       "fingerprint": "9a4e-7d04236207021d89"
@@ -99,6 +105,18 @@
       "lines": 11,
       "name": "test_remove_refuses_a_unit_another_belongs_to_unless_both_go: It checks every unit before it removes any",
       "fingerprint": "3fee-303ffc7a19dfe939"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 9,
+      "name": "test_remove_refuses_a_unit_another_record_names: It checks every unit before it removes any",
+      "fingerprint": "042e-6c47170610987a81"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 17,
+      "name": "test_remove_refuses_a_unit_named_elsewhere: It checks every unit before it removes any",
+      "fingerprint": "cf97-42febee87ca5caee"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

@@ -81,13 +81,19 @@
       "lines": 3,
       "name": "test_each_place_in_a_file_covers_its_lines: The reply holds code, whose lines anchors cover, and tests, whose lines proofs cover",
       "fingerprint": "3b6b-c2318b244da52266"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 4,
+      "name": "test_each_proof_of_a_unit_covers_its_lines_of_the_tests: The reply holds code, whose lines anchors cover, and tests, whose lines proofs cover",
+      "fingerprint": "e4c9-9393001ba6063be4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 3,
+      "name": "test_tests_that_are_all_left_out_still_have_their_share: Each has its share, rounded down, and its lines, covered and in all",
+      "fingerprint": "fd93-f460137a6f350b61"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "A side whose files have no line that counts still has its share and lines",
-      "note": "Every test has a line that counts on each side named. measure.py:44 \"// lines\" for \"// max(lines, 1)\" makes show crash (internal) for tests = [\"tests\"] with only empty files, or all of them in leave_out; measure.py:99 \"in_tests or None\" gives null in the second case though tests are named. Both leave every test green. One test with tests = leave_out = [\"tests\"] that asserts share, covered and lines 0 catches both."
-    }
-  ]
+  "references": {}
 }

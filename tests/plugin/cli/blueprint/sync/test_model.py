@@ -80,7 +80,19 @@ def test_each_name_of_a_place_that_is_too_long_is_told_beside_the_other_fields()
     with pytest.raises(ValidationError) as refused:
         judged(HOLDS | {"mark": "maybe", "anchors": long, "proofs": long[:1]})
     told = [".".join(str(part) for part in error["loc"]) for error in refused.value.errors()]
-    assert told == ["claims.0.mark", "claims.0.anchors.0", "claims.0.anchors.1", "claims.0.proofs.0"]
+    assert told == [
+        "claims.0.mark",
+        "claims.0.anchors.0.name",
+        "claims.0.anchors.1.name",
+        "claims.0.proofs.0.name",
+    ]
+
+
+def test_a_name_that_is_too_long_is_told_beside_the_other_fields_of_its_place():
+    with pytest.raises(ValidationError) as refused:
+        judged(HOLDS | {"anchors": [ANCHOR | {"start": 0, "name": "x" * 170}]})
+    told = [".".join(str(part) for part in error["loc"]) for error in refused.value.errors()]
+    assert told == ["claims.0.anchors.0.start", "claims.0.anchors.0.name"]
 
 
 def test_a_place_is_named_after_every_claim_it_carries():

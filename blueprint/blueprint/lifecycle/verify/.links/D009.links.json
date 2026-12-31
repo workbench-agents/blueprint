@@ -1,6 +1,6 @@
 {
-  "state": "implemented",
-  "wording": "503239d4488621c1",
+  "state": "verified",
+  "wording": "2c75e0e52ca7d377",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -11,14 +11,14 @@
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "a plain break is a slip someone who edits the line could make; leaves a part out, turns it round, puts a neighbour in its place, handles one of several, or does what should not happen; moves a line only for a claim about order; changes a named value or a character an ordinary value has",
-      "fingerprint": "f2b3-f2b30066bb5d3a6a"
+      "name": "a plain break is a slip someone who edits the line could make; leaves a part out, turns it round, puts a neighbour in its place, stops a loop at one of several, makes a line already there do what should not happen; moves a line only for a claim about order; changes a named value or an ordinary character",
+      "fingerprint": "2437-2437939846008a75"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "nor a break of what only another unit settles",
-      "fingerprint": "a672-a6726498f0483ede"
+      "name": "nor is what another unit settles",
+      "fingerprint": "8b51-8b5185b0cdece6c2"
     }
   ],
   "proofs": [],

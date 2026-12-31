@@ -132,12 +132,6 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 12,
-      "name": "test_a_place_whose_every_line_is_still_linked_is_not_lost: the places a link sent for a linked unit gains and loses",
-      "fingerprint": "af34-39d224463a84fbab"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
       "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: each unit's impact, null if never linked; test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: whether its links were written",
       "fingerprint": "d81e-8412752cbc89d918"
@@ -231,9 +225,33 @@
       "lines": 13,
       "name": "test_the_units_that_wait_are_named_with_the_most_serious_first: to_decide names the units that wait, the most serious first",
       "fingerprint": "b7e7-63a0d4eaf5aff6b8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 4,
+      "name": "the places a link sent for a linked unit gains and loses",
+      "fingerprint": "3e67-0d724d6fba5e11e5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 12,
+      "name": "the places a link sent for a linked unit gains and loses",
+      "fingerprint": "af34-14376be8d23f942f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 7,
+      "name": "the places a link sent for a linked unit gains and loses; the claims that hold with no proof or no anchor; the claims that are unmet, and the proposal",
+      "fingerprint": "0707-e378d3463d3b5dae"
     }
   ],
   "references": {
     "sync:D010": "c52ac6409d415307"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "the same text sent from another file is neither gained nor lost",
+      "note": "commands.py:61: return `elsewhere` without the pass over the other files (in_its_file=False). A place whose text is sent from another file is then told as gained and lost, though links:D030 calls it the same link. All tests of gained/lost stay green: P9's renamed file is already renamed in kept_places, P12 has the copy in its own file. Case missing: lines lost with their file after a squash merge, or a copy sent in place of the original, exact text; expect gained == lost == []."
+    }
+  ]
 }

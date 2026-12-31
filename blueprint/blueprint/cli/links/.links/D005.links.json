@@ -1,32 +1,38 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "cb42dc642a87d99b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 1,
-      "name": "a proof is anchored by its file, number of lines and fingerprint like the code",
+      "name": "A proof is anchored in the same way as the code, by its file, number of lines and fingerprint",
       "fingerprint": "1e9e-1e9e936961f78c6c"
     },
     {
       "file": "plugin/cli/blueprint/links/model.py",
       "lines": 4,
-      "name": "a proof is anchored by its file, number of lines and fingerprint like the code",
+      "name": "A proof is anchored in the same way as the code, by its file, number of lines and fingerprint",
       "fingerprint": "91a6-0832d9f6c0b532df"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 43,
-      "name": "A proof is anchored in the same way as the code",
-      "fingerprint": "3e3f-521dd846e82690fd"
+      "lines": 5,
+      "name": "A proof is anchored in the same way as the code, by its file, number of lines and fingerprint",
+      "fingerprint": "4b3e-65dcad686921ff62"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 5,
-      "name": "a proof is anchored by its file, number of lines and fingerprint like the code",
-      "fingerprint": "4b3e-65dcad686921ff62"
+      "lines": 43,
+      "name": "A proof is anchored in the same way as the code, by its file, number of lines and fingerprint",
+      "fingerprint": "3e3f-521dd846e82690fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 16,
+      "name": "test_a_place_any_claim_uses_is_not_idle: A proof is anchored in the same way as the code, by its file, number of lines and fingerprint",
+      "fingerprint": "430b-0b00aeb155ec2bde"
     }
   ],
   "references": {

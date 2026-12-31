@@ -7,7 +7,7 @@ from blueprint.record import loaded
 from blueprint.record.model import RecordFile
 from blueprint.record.store import Fault
 from tests.plugin.cli.blueprint.links.support import linked_repo
-from tests.plugin.cli.blueprint.support import COUNTERS, edit_record, lock_is_held, record_file
+from tests.plugin.cli.blueprint.support import AUTH, COUNTERS, edit_record, lock_is_held, record_file
 
 CLAIM = {"claim": "login checks"}
 # What each command that judges many units takes for one unit.
@@ -28,6 +28,23 @@ def test_a_record_is_read_only_once_it_is_locked(repo, cli, monkeypatch, noun, j
     monkeypatch.setattr(loaded, "read_record", probed)
     cli(noun, "judge", stdin={"units": [{"unit": "auth:D001"} | judged]})
     assert held == [True]
+
+
+@pytest.mark.parametrize(("noun", "judged"), [("sync", SYNC), ("verify", VERIFY)])
+def test_every_record_judged_is_locked_before_any_is_read(repo, cli, monkeypatch, noun, judged):
+    edit_record(linked_repo(repo, cli), types=["system", "code"])
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    folders = [record_file(repo).parent, record_file(repo).parent / "billing"]
+    held = []
+    read = loaded.read_record
+
+    def probed(folder: Path) -> RecordFile | Fault:
+        held.append([lock_is_held(each) for each in folders])
+        return read(folder)
+
+    monkeypatch.setattr(loaded, "read_record", probed)
+    cli(noun, "judge", stdin={"units": [{"unit": unit} | judged for unit in ("auth:D001", "billing:D001")]})
+    assert held == [[True, True], [True, True]]
 
 
 @pytest.mark.parametrize(("noun", "judged"), [("sync", SYNC), ("verify", VERIFY)])

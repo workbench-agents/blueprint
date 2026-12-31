@@ -94,6 +94,22 @@ def test_the_command_runs_through_a_symlink(tmp_path):
     assert json.loads(result.stdout)["status"] == "ok"
 
 
+def test_the_command_runs_through_a_relative_link_to_a_link(tmp_path):
+    for folder in ("bin", "opt"):
+        (tmp_path / folder).mkdir()
+    (tmp_path / "opt" / "blueprint").symlink_to(BIN / "blueprint")
+    (tmp_path / "bin" / "blueprint").symlink_to("../opt/blueprint")
+    result = subprocess.run(
+        [tmp_path / "bin" / "blueprint", "status", "show"],
+        check=False,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["status"] == "ok"
+
+
 def copied_plugin(tmp_path: Path) -> Path:
     plugin = tmp_path / "plugin"
     shutil.copytree(BIN.parent, plugin, ignore=shutil.ignore_patterns("__pycache__", ".venv"))
@@ -341,6 +357,13 @@ def test_a_list_that_names_the_tool_is_not_its_section(tmp_path: Path) -> None:
     path.write_text('[other]\nx = [\n["blueprint"],\n]\nversion = "8.8.8"\n')
 
     assert read_by_the_shell(path) == []
+
+
+def test_the_version_of_the_next_tool_is_not_taken_for_a_missing_pin(tmp_path: Path) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text('[blueprint]\n\n[caliper]\nversion = "9.9.9"\n')
+
+    assert read_by_the_shell(path) == ["section"]
 
 
 def spy_on(tmp_path: Path, name: str, line: str) -> Path:

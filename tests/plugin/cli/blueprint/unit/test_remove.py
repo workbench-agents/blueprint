@@ -58,6 +58,15 @@ def test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbe
     assert valid["valid"], valid
 
 
+def test_the_links_file_of_every_unit_removed_goes_with_it(three, repo, cli):
+    for number in ("D001", "D002"):
+        write_links(repo, number, json.dumps(LINKED_LINKS))
+    commit_all(repo)
+    code, reply = cli("unit", "remove", "auth", "--unit", "D001", "--unit", "R001", "--unit", "D002")
+    assert code == 0, reply
+    assert not list(three.glob(".links/*.json"))
+
+
 def test_the_units_removed_are_named_in_the_order_given(three, repo, cli):
     commit_all(repo)
     _, reply = cli("unit", "remove", "auth", "--unit", "R001", "--unit", "D002")
@@ -109,6 +118,17 @@ def test_remove_refuses_a_unit_named_elsewhere(three, repo, cli, where):
     assert reply["error"] == "not_allowed_now"
     assert f"auth/{where} names auth:R001" in reply["message"]
     assert ("blueprint unit link" in reply["hint"]) == where.startswith(".links")
+
+
+@pytest.mark.parametrize("numbers", [("R001", "D002"), ("D002", "R001")])
+def test_none_of_several_units_is_removed_while_one_of_them_is_named_elsewhere(three, repo, cli, numbers):
+    path = three / "D001.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"statement": "As [[R001]] says."}))
+    commit_all(repo)
+    code, reply = cli("unit", "remove", "auth", *(word for number in numbers for word in ("--unit", number)))
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "auth/D001.json names auth:R001" in reply["message"]
+    assert all((three / f"{number}.json").is_file() for number in numbers)
 
 
 def test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again(three, repo, cli):

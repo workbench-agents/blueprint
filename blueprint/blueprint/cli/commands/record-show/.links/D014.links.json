@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "419ae5b9346e26c9",
   "anchors": [
     {
@@ -87,6 +87,12 @@
       "lines": 7,
       "name": "test_show_with_links_returns_the_state_code_and_tests_of_each_unit_that_has_links: and anchors and proofs at their lines now; test_show_with_links_returns_the_state_code_and_tests_of_each_unit_that_has_links: it holds each decision's and constraint's state; test_show_with_links_returns_the_state_code_and_tests_of_each_unit_that_has_links: record show returns links with --links and only then",
       "fingerprint": "ee2c-e87e22d120e2be26"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 3,
+      "name": "test_show_with_links_tells_a_verified_unit_from_an_implemented_one: it holds each decision's and constraint's state",
+      "fingerprint": "8784-5e00a72b81954995"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",

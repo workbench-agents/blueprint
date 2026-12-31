@@ -1,7 +1,7 @@
 {
   "id": "D014",
-  "title": "A command reads each file of a record once",
-  "statement": "A command reads each file of a record at most once, when it first needs it, and one that locks a record only once it holds the lock. Only these may be read again: a damaged file, as text; a unit's links file, to see whether a write would change it; and a file a unit is linked to, as code.",
+  "title": "A command takes a record from one reading of its files",
+  "statement": "What a command takes a record to hold comes from one reading of each of its files, made once it holds the lock when it locks the record. Another reading takes only a file's text, as of a damaged file, one about to be written, or one read as code.",
   "why": "Every step of a command then works from the same record, and a step that needs a file does not decide anew what a damaged one means. The user's decision, #636.",
   "topic": "scope"
 }

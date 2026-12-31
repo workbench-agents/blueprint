@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "50aaef8f79de21ca",
   "anchors": [
     {
@@ -87,6 +87,12 @@
       "lines": 6,
       "name": "test_a_unit_file_a_merge_left_in_conflict_still_stops_the_removal_of_what_it_cites: it refuses, as not_allowed_now, while a unit of another record links to one of its units",
       "fingerprint": "ea61-067ca723bc94eb74"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 8,
+      "name": "test_each_record_that_refers_to_the_one_to_remove_is_named: it names each file",
+      "fingerprint": "c63d-de1c08bff899d517"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",

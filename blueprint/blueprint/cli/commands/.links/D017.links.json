@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "6ce1b40b2063de91",
   "anchors": [
     {
@@ -162,6 +162,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 4,
+      "name": "test_a_malformed_unit_number_after_a_right_one_is_refused: every value that becomes a file or folder name is matched before use",
+      "fingerprint": "4822-400787087e103258"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
       "name": "test_a_malformed_unit_number_is_refused: every value that becomes a file or folder name is matched before use; test_a_malformed_unit_number_is_refused: it is matched against a pattern with no path separator, no leading dot and no control character; test_a_malformed_unit_number_is_refused: otherwise it is refused as invalid_input",
       "fingerprint": "0743-d402de0c8acaaa0f"
@@ -233,11 +239,5 @@
       "fingerprint": "42ac-a3719517a570a64d"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Of several unit numbers in one call, each is matched",
-      "note": "Every test of a malformed number gives one --unit. check_numbers (unit/store.py:43) made to look at numbers[:1] leaves all green: record show auth --unit D001 --unit ../record is then not_found, and so with unit remove and verify show."
-    }
-  ]
+  "references": {}
 }

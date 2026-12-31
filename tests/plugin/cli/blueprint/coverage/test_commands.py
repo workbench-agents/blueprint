@@ -1,4 +1,5 @@
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -105,6 +106,12 @@ def test_each_place_in_a_file_covers_its_lines(linked, cli):
     assert files(show(cli)["code"]) == {"src/login.py": (5, 5)}
 
 
+def test_each_proof_of_a_unit_covers_its_lines_of_the_tests(linked, cli):
+    add(linked, "tests/test_more.py", "a = 1\nb = 2\nc = 3\n")
+    link(cli, anchors=[("src/login.py", 1, 1)], proofs=[("tests/test_more.py", 1, 1), ("tests/test_more.py", 3, 3)])
+    assert files(show(cli)["tests"]) == {"tests/test_login.py": (2, 2), "tests/test_more.py": (2, 3)}
+
+
 def test_only_text_that_git_holds_counts(linked, cli):
     add(linked, "src/icon.png", b"\x89PNG\n\0\0\nx\n")
     add(linked, "src/__init__.py", "")
@@ -133,6 +140,11 @@ def test_a_pattern_names_tests_beside_the_code_and_leave_out_takes_files_out(lin
     reply = show(cli)
     assert files(reply["code"]) == {"src/login.py": (2, 5)}
     assert files(reply["tests"]) == {"src/deep/login_test.go": (0, 2)}
+
+
+def test_tests_that_are_all_left_out_still_have_their_share(linked, cli):
+    name(linked, 'code = ["src"]\ntests = ["tests"]\nleave_out = ["tests"]\n')
+    assert show(cli)["tests"] == {"share": 0, "covered": 0, "lines": 0, "files": []}
 
 
 def test_a_linked_file_outside_what_is_named_is_told_and_one_left_out_is_not(linked, cli):
@@ -305,6 +317,24 @@ def test_what_git_is_set_to_print_changes_no_gap(linked, cli):
     assert gaps(cli, "--since", start) == {"src/login.py": [(1, 1), (9, 9)]}
 
 
+def test_a_rename_is_seen_and_the_file_after_it_too_when_git_is_set_to_look_for_none(linked, cli):
+    start = commit(linked, "start")
+    git(linked, "config", "diff.renames", "false")
+    git(linked, "mv", "src/login.py", "src/signin.py")
+    edit(linked, "src/signin.py", "    return True", "    return False")
+    add(linked, "src/zone.py", "z = 1\n")
+    assert gaps(cli, "--since", start) == {"src/signin.py": [(9, 9)], "src/zone.py": [(1, 1)]}
+
+
+def test_a_file_whose_name_reads_as_a_pattern_keeps_to_its_own_changed_lines(linked, cli):
+    for file in ("src/[id].py", "src/i.py"):
+        add(linked, file, "a = 1\nb = 2\n")
+    start = commit(linked, "start")
+    edit(linked, "src/[id].py", "a = 1", "a = 3")
+    edit(linked, "src/i.py", "b = 2", "b = 3")
+    assert gaps(cli, "--since", start) == {"src/[id].py": [(1, 1)], "src/i.py": [(2, 2)]}
+
+
 @pytest.mark.parametrize("since", ["nowhere", "HEAD:src/login.py"])
 def test_gaps_since_what_is_no_commit_is_refused(linked, cli, since):
     commit(linked, "start")
@@ -316,6 +346,17 @@ def test_gaps_since_a_commit_of_another_history_is_refused(linked, cli):
     other = git(linked, "commit-tree", "HEAD^{tree}", "-m", "unrelated")
     code, reply = cli("coverage", "gaps", "--since", other)
     assert (code, reply["error"]) == (1, "not_found")
+
+
+@pytest.mark.parametrize("since", ["HEAD", "nowhere"])
+def test_gaps_since_any_name_is_refused_in_a_shallow_clone(linked, tmp_path, cli, monkeypatch, since):
+    commit(linked, "start")
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{linked}", str(clone)], check=True)
+    monkeypatch.chdir(clone)
+    code, reply = cli("coverage", "gaps", "--since", since)
+    assert (code, reply["error"]) == (1, "environment")
+    assert "git fetch --unshallow" in reply["hint"]
 
 
 def test_gaps_with_no_code_named_is_refused_as_show_is(linked, cli):

@@ -50,6 +50,9 @@ def stale_unit(root: Path, found: Report, name: str, dirty: set[str]) -> dict[st
     short_name, _, number = name.partition(":")
     history.check_full_history(root)  # a unit stale by its wording alone was not checked for it yet
     baseline = history.last_written(root, links_path(root, found.records[short_name].folder, number))
+    if baseline is not None and any(not (root / file).exists() for file in files):
+        # A file renamed since has its new name too, also when the linked lines were edited and so not found in it.
+        files |= {now for was, now in history.changes(root, baseline).items() if was in files and now is not None}
     cited = [{"unit": of, "gone": gone} for of, gone in unit.cited.items()]
     return (
         {"unit": name, "state": kept.state.value}

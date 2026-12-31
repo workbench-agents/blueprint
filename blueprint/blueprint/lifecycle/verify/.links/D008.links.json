@@ -12,11 +12,11 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "unless a unit settles it",
-      "fingerprint": "86ee-86ee282a406822b4"
+      "fingerprint": "15ea-15ea8bea1c836009"
     }
   ],
   "proofs": [],
   "references": {
-    "verify:D012": "7fa6d4e38a604340"
+    "verify:D012": "24faaf8c56f850e7"
   }
 }

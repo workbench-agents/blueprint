@@ -101,5 +101,11 @@
       "fingerprint": "b7e7-63a0d4eaf5aff6b8"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "it names all the units linked before the failed write, and no other",
+      "note": "P5 has one unit before the failure and none after it. batch.py:63 with join(new) for join(written) also names units not linked, and P5 passes, as its text only has to start with auth:D001. Naming only the first or the last of `written` passes too. No other test reads this message."
+    }
+  ]
 }

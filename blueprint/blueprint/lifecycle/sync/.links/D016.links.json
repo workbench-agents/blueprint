@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "1b59ea1c35b7d19e",
   "anchors": [
     {
@@ -16,15 +16,15 @@
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 7,
-      "name": "in a few words",
-      "fingerprint": "2104-5795880be9206ff7"
+      "lines": 9,
+      "name": "ClaimPlace: in a few words",
+      "fingerprint": "4f14-05bb72211e6cc746"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 9,
+      "lines": 7,
       "name": "in a few words",
-      "fingerprint": "1595-572bb25b1f617840"
+      "fingerprint": "2104-5795880be9206ff7"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
@@ -54,9 +54,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "lines": 6,
+      "lines": 11,
       "name": "test_each_name_of_a_place_that_is_too_long_is_told_beside_the_other_fields: in a few words",
-      "fingerprint": "6ddb-b2946c1f337f4356"
+      "fingerprint": "6ddb-1ab74ef4be4354c6"
     }
   ],
   "references": {}

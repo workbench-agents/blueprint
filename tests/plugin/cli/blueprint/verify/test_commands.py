@@ -466,6 +466,12 @@ def test_a_claim_that_needs_no_test_says_what_was_read_or_searched(linked, cli):
     assert "a claim that is needs_no_test needs a note" in reply["message"]
 
 
+def test_a_claim_that_no_code_could_carry_is_told_to_need_a_note_and_is_refused_without(linked, cli):
+    assert "The note says" in cli("verify", "schema")[1]["marks"]["not_code"]
+    reply = refused(cli, judged(cli, PROVEN, {"claim": "who may ask", "mark": "not_code"}))
+    assert "a claim that is not_code needs a note" in reply["message"]
+
+
 def test_a_verified_unit_judged_otherwise_is_implemented_again(linked, cli):
     judge(cli, judged(cli))
     [unit] = judge(cli, judged(cli, UNPROVEN))["units"]
@@ -727,6 +733,13 @@ def test_the_faults_of_the_units_after_one_that_is_refused_are_told_too(linked, 
     assert "auth:D002 is not as `verify show` gave it" in reply["message"]
     assert "auth:D001 has no A7" in reply["message"]
     assert "A9" not in reply["message"]
+
+
+def test_every_wrong_id_of_every_unit_is_told_at_once(linked, cli):
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
+    first, second = PROVEN | {"anchors": ["A7", "A8"]}, PROVEN | {"anchors": ["A9"]}
+    reply = refused(cli, judged(cli, first), judged(cli, second, unit="D002"))
+    assert all(told in reply["message"] for told in ("D001 has no A7", "D001 has no A8", "D002 has no A9"))
 
 
 def test_a_judgement_sent_again_still_holds_once_it_was_recorded(linked, cli):

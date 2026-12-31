@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "11dd7b88f913ca64",
   "anchors": [
     {
@@ -42,9 +42,9 @@
   "proofs": [
     {
       "file": "tests/github/workflows/test_stale_units.py",
-      "lines": 24,
-      "name": "test_every_stale_unit_is_printed_with_its_reasons_and_the_lines_that_changed: it prints each stale unit with its reasons and lines",
-      "fingerprint": "55ac-9d6fbfda8aca42cf"
+      "lines": 29,
+      "name": "test_every_stale_unit_is_printed_with_its_reasons_and_the_lines_that_changed_or_were_lost: it prints each stale unit with its reasons and lines",
+      "fingerprint": "b6dd-f406dbe821db2102"
     },
     {
       "file": "tests/github/workflows/test_stale_units.py",
@@ -61,15 +61,5 @@
   ],
   "references": {
     "lifecycle:D009": "66c4ff4d42353e8e"
-  },
-  "unproven": [
-    {
-      "claim": "It prints the lines of a place that was lost",
-      "note": "In both tests a.py stands, so its place is changed, never lost. With `or .state == \"lost\"` dropped at stale-units.yml:39, a unit whose file was deleted is printed without its lines and every test stays green."
-    },
-    {
-      "claim": "It prints the lines of every changed place of a unit",
-      "note": "Each unit of the tests has one anchor and no proof. .places[] made .places[0] at stale-units.yml:39 prints the first alone and leaves every test green."
-    }
-  ]
+  }
 }

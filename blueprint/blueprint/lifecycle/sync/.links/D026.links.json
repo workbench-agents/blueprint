@@ -1,0 +1,14 @@
+{
+  "state": "verified",
+  "wording": "d705d516d34e96fa",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/sync.md",
+      "lines": 1,
+      "name": "for a break no linked test catches, sync reads the names of all tests in the files it links; then it searches the others, those of other commands that use the code too",
+      "fingerprint": "3115-3115a5befc14e694"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

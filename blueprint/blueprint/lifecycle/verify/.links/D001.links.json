@@ -12,7 +12,7 @@
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
       "name": "what needs no test: a unit whose every claim is proven, or needs no test, is then verified, and no other",
-      "fingerprint": "64c4-64c42d5ec6125754"
+      "fingerprint": "ab95-ab957cce2c0c3e02"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
@@ -91,6 +91,6 @@
   ],
   "references": {
     "blueprint:D026": "f3b1ef072468f1a4",
-    "verify:D015": "16c527ff5f5fa7f9"
+    "verify:D015": "2c0e490e4f37796f"
   }
 }

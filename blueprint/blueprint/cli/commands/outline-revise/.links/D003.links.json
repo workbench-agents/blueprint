@@ -78,9 +78,21 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 7,
+      "name": "test_a_unit_holds_its_declared_section_whichever_of_them_it_is: it refuses the removal of a declared section a unit sits in",
+      "fingerprint": "995c-dafdf5a304d9a502"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 21,
       "name": "test_a_unit_whose_place_is_not_in_the_outline_does_not_block_it: it holds the units only to what it changes",
       "fingerprint": "af34-b911de3209381207"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 9,
+      "name": "test_each_mark_and_each_unit_is_looked_at_for_a_conflict: it refuses a mark that covers a unit's place which the old outline's marks did not cover; test_each_mark_and_each_unit_is_looked_at_for_a_conflict: it refuses the removal of a declared section a unit sits in",
+      "fingerprint": "8c65-5c93306d45430c38"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
@@ -113,15 +125,5 @@
       "fingerprint": "1433-87d05365d47ac21c"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "So is such a mark when it is not the first in the list",
-      "note": "commands.py:47: 'return found' indented into the loop, or only the first mark looked at. Every test that expects a conflict sends one mark (P1, P6, test_a_mark_the_outline_adds_is_held_to_a_unit_already_there), so all stay green. Run as it is, the code refuses the second mark."
-    },
-    {
-      "claim": "So is it when a unit outside that section is looked at first",
-      "note": "commands.py:57-58: 'break' for 'continue' stops at the first unit with no section or in a section that stays, and the units after it lose theirs. P2 has only units in the removed section; no other test expects this conflict. Run as it is, the code is right with D001 in interface and D002 in retries."
-    }
-  ]
+  "references": {}
 }

@@ -1,0 +1,7 @@
+{
+  "id": "D026",
+  "title": "The tests of other commands are searched for a proof too",
+  "statement": "For a break that no linked test catches, sync reads the names of all tests in the files it links, then searches the others, those of other commands that use the code too.",
+  "why": "Of 90 breaks caught only by a test that was not linked, 40 were caught in a file the unit was linked to already, and 50 in another. Delegated (U4).",
+  "of": "D015"
+}
