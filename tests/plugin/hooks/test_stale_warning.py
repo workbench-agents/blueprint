@@ -189,6 +189,10 @@ def test_a_cd_claude_code_has_already_followed_is_not_followed_again(hook, repo)
     assert f"stale units in {repo}: " in told
 
 
+def test_a_followed_cd_is_known_by_its_name_with_a_slash_at_the_end_too(hook, repo):
+    assert f"stale units in {repo}: " in (note(hook, repo / "blueprint", "cd blueprint/ && git push") or "")
+
+
 def test_cdpath_puts_nothing_before_the_note(hook, repo):
     env = {"PATH": SYSTEM_PATH, "CDPATH": str(repo)}
     told = note(hook, repo, "cd blueprint && git push", env)
@@ -201,6 +205,16 @@ def test_a_path_with_quotes_backslashes_and_tabs_is_named_as_it_is(hook, tmp_pat
     told = note(hook, odd, "git push")
     assert told is not None
     assert f"stale units in {odd}: " in told
+
+
+def test_without_iconv_the_folder_and_the_units_are_told_all_the_same(hook, repo, tmp_path):
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    for tool in ("sh", "dirname", "grep", "sed", "head", "find", "cut", "wc", "tr", "awk", "cat"):
+        (tools / tool).symlink_to(shutil.which(tool, path=SYSTEM_PATH))
+    told = note(hook, repo, "git push", {"PATH": str(tools)})
+    assert told is not None
+    assert f"stale units in {repo}: auth:D001. " in told
 
 
 def test_each_of_several_stale_units_is_named(hook, repo, tmp_path):
