@@ -1,8 +1,8 @@
 {
   "id": "D006",
   "title": "Only a unit in step is linked, and the user is asked by a fixed rule",
-  "statement": "Who is asked is [[sync:D006]]: the CLI reads it from the confidence, from the impact, and from whether the unit is stale and was ever linked. One that waits is linked with --approved and its name, refused for a unit judged otherwise.",
-  "why": "A rule in code cannot be talked round. --approved is the user's word, given by the agent, as the CLI sees no user. Delegated (U4).",
+  "statement": "Who is asked is [[sync:D006]]: the CLI reads it from the confidence, the impact, whether the unit is stale and was ever linked, and --own-change ([[sync:D028]]). One that waits is linked with --approved and its name. Either flag is refused for a unit judged otherwise than in step.",
+  "why": "A rule in code cannot be talked round. --approved is the user's word, given by the agent, as the CLI sees no user; --own-change is the agent's own, so it has a name of its own and lifts less. Delegated (U4).",
   "topic": "interface",
   "section": "output"
 }

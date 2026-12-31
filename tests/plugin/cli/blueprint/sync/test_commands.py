@@ -23,8 +23,9 @@ def judged(unit: str = "auth:D002", *claims: dict, **fields: object) -> dict:
     return {"unit": unit, "confidence": "high", "reason": "Read.", "claims": list(claims)} | fields
 
 
-def judge(cli, *units: dict, approved: tuple[str, ...] = ()) -> dict:
+def judge(cli, *units: dict, approved: tuple[str, ...] = (), own_change: tuple[str, ...] = ()) -> dict:
     flags = [word for name in approved for word in ("--approved", name)]
+    flags += [word for name in own_change for word in ("--own-change", name)]
     code, reply = cli("sync", "judge", *flags, stdin={"units": list(units)})
     assert code == 0, reply
     return reply
@@ -44,7 +45,7 @@ def test_schema_returns_the_form_and_what_each_word_means(cli):
     assert set(reply["marks"]) == {"holds", "differs", "not_built", "not_code"}
     assert list(reply["verdicts"]) == ["conflict", "revise", "not_built", "in_step", "not_code"]
     assert set(reply["confidence"]) == {"high", "medium", "low"}
-    assert set(reply["actions"]) == {"linked", "ask", "raise"}
+    assert set(reply["actions"]) == {"linked", "let_through", "ask", "raise"}
     assert set(reply["high_impact"]) == {
         "constraint", "cited", "owns", "anchor_lost", "proof_lost", "proof_changed",
     }  # fmt: skip
@@ -73,6 +74,7 @@ def test_the_schema_says_of_each_word_its_own_meaning_and_that_one_unit_at_least
         },
         "actions": {
             "linked": "is linked to the places sent",
+            "let_through": "small decision the session changed itself",
             "ask": "ask the user",
             "raise": "the user decides what changes",
         },
@@ -183,6 +185,173 @@ def test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_appro
     assert cli("links", "check")[1]["stale"] == []
 
 
+def change_test(repo: Path) -> None:
+    edit(repo, "tests/test_login.py", "login('ann')", "login('bob')")
+    commit(repo, "change the test")
+
+
+def reworded(repo: Path, cli, unit: str = "D001") -> None:
+    # The session changed the decision, its code and its test.
+    sent = UNIT | {"statement": "Changed by the session."}
+    assert cli("unit", "revise", "auth", "--unit", unit, stdin=sent)[0] == 0
+    make_stale(repo)
+    change_test(repo)
+
+
+OWN = ("auth:D001",)
+
+
+def test_a_small_change_of_the_sessions_own_is_linked_without_asking_and_told_apart(linked, cli):
+    reworded(linked, cli)
+    [unit] = judge(cli, judged("auth:D001"))["units"]
+    assert (unit["action"], unit["impact"]["because"]) == ("ask", ["proof_changed"])
+    reply = judge(cli, judged("auth:D001"), judged("auth:D002"), own_change=OWN)
+    assert [(unit["action"], unit["written"]) for unit in reply["units"]] == [("let_through", True), ("linked", True)]
+    assert reply["to_decide"] == []
+    rows = reply["table"].splitlines()[2:]
+    assert [row.split(" | ")[-1].strip(" |") for row in rows] == [
+        "linked, a small change of the session's own",
+        "linked",
+    ]
+    assert cli("links", "check")[1]["stale"] == []
+    [again] = judge(cli, judged("auth:D001"), own_change=OWN)["units"]
+    assert (again["action"], again["written"]) == ("let_through", False)
+
+
+@pytest.mark.parametrize("confidence", ["medium", "low"])
+def test_a_change_of_the_sessions_own_waits_for_the_user_when_the_agent_is_not_sure(linked, cli, confidence):
+    reworded(linked, cli)
+    reply = judge(cli, judged("auth:D001", confidence=confidence), own_change=OWN)
+    assert (reply["units"][0]["action"], reply["to_decide"]) == ("ask", ["auth:D001"])
+
+
+def test_a_change_of_the_sessions_own_of_low_impact_is_told_apart_too(linked, cli):
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"statement": "Changed."})[0] == 0
+    [unit] = judge(cli, judged("auth:D001"), own_change=OWN)["units"]
+    assert (unit["action"], unit["impact"]["because"]) == ("let_through", [])
+
+
+def own_change_refused(cli, unit: str, why: str, *claims: dict) -> None:
+    # The whole call is: the unit sent beside it stays planned.
+    before = cli("links", "check")[1]["stale"]
+    sent = {"units": [judged(unit, *claims), judged("auth:D002", *claims)]}
+    code, reply = cli("sync", "judge", "--own-change", unit, stdin=sent)
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert unit in reply["message"]
+    assert why in reply["message"]
+    assert "--approved" in reply["hint"]
+    after = cli("links", "check")[1]
+    assert (after["stale"], "auth:D002" in after["planned"]) == (before, True)
+
+
+def test_an_own_change_is_refused_for_a_unit_others_cite(linked, cli):
+    reworded(linked, cli)
+    assert cli("unit", "revise", "auth", "--unit", "D002", stdin=UNIT | {"title": "Two", "why": "As [[D001]]."})[0] == 0
+    own_change_refused(cli, "auth:D001", "(cited)")
+
+
+def test_an_own_change_is_refused_for_a_unit_others_belong_to(linked, cli):
+    reworded(linked, cli)
+    assert cli("unit", "create", "auth", "--kind", "R", stdin=UNIT | {"title": "Three", "of": "D001"})[0] == 0
+    own_change_refused(cli, "auth:D001", "(owns)")
+
+
+def test_an_own_change_is_refused_for_a_constraint(linked, cli):
+    assert cli("unit", "create", "auth", "--kind", "C", stdin=UNIT | {"title": "Only here"})[0] == 0
+    assert judge(cli, judged("auth:C001"))["units"][0]["action"] == "linked"
+    reworded(linked, cli, "C001")
+    own_change_refused(cli, "auth:C001", "(constraint)")
+
+
+def test_an_own_change_is_refused_for_a_unit_that_was_not_reworded(linked, cli):
+    make_stale(linked)
+    change_test(linked)
+    own_change_refused(cli, "auth:D001", "was not reworded since it was linked")
+
+
+def test_an_own_change_is_refused_for_a_unit_that_only_cites_another(linked, cli):
+    make_stale(linked)
+    change_test(linked)
+    assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"why": "As [[D002]]."})[0] == 0
+    own_change_refused(cli, "auth:D001", "was not reworded since it was linked")
+
+
+@pytest.mark.parametrize(("file", "why"), [("src/login.py", "(anchor_lost)"), ("tests/test_login.py", "(proof_lost)")])
+def test_an_own_change_is_refused_for_a_unit_whose_code_or_test_file_is_gone(linked, cli, file, why):
+    reworded(linked, cli)
+    git(linked, "rm", "-q", file)
+    (linked / "src").mkdir(exist_ok=True)
+    (linked / "src" / "new.py").write_text("def enter():\n    return 1\n")
+    commit(linked, "drop it")
+    claim = {"claim": "x", "mark": "holds", "anchors": [{"file": "src/new.py", "start": 1, "end": 2}]}
+    own_change_refused(cli, "auth:D001", why, claim)
+
+
+def test_an_own_change_is_refused_for_a_unit_never_linked(linked, cli):
+    code, reply = cli("sync", "judge", "--own-change", "auth:D002", stdin={"units": [judged("auth:D002")]})
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "auth:D002 was never linked" in reply["message"]
+    assert state(linked, "D002") == "planned"
+
+
+def test_an_own_change_that_leaves_out_a_test_it_had_waits_for_the_user(linked, cli):
+    # The test is gone from a file that is still there, which reads as an edited test.
+    reworded(linked, cli)
+    (linked / "tests" / "test_login.py").write_text("def test_other():\n    assert True\n")
+    commit(linked, "drop the test")
+    bare = {"claim": "login checks", "mark": "holds", "anchors": [ANCHOR]}
+    [unit] = judge(cli, judged("auth:D001", bare), own_change=OWN)["units"]
+    assert (unit["action"], unit["impact"]["because"], unit["written"]) == ("ask", ["proof_changed"], False)
+
+
+TWO_TESTS = "def test_login():\n    assert login('ann')\n\n\ndef test_check():\n    assert check('ann')\n"
+SECOND = PROOF | {"start": 5, "end": 6}
+
+
+def test_an_own_change_with_one_test_fewer_waits_for_the_user_and_with_as_many_does_not(linked, cli):
+    (linked / "tests" / "test_login.py").write_text(TWO_TESTS)
+    commit(linked, "a second test")
+    claim = {"claim": "login checks", "mark": "holds", "anchors": [ANCHOR]}
+    both = judged("auth:D001", claim | {"proofs": [PROOF, SECOND]})
+    judge(cli, both, approved=OWN)
+    commit(linked, "link both")
+    reworded(linked, cli)
+    [unit] = judge(cli, judged("auth:D001", claim | {"proofs": [PROOF]}), own_change=OWN)["units"]
+    assert (unit["action"], unit["written"]) == ("ask", False)
+    [unit] = judge(cli, both, own_change=OWN)["units"]
+    assert (unit["action"], unit["written"]) == ("let_through", True)
+
+
+def test_an_own_change_named_after_one_the_user_approved_is_checked_too(linked, cli):
+    assert judge(cli, judged("auth:D002"))["units"][0]["action"] == "linked"
+    commit(linked, "link D002")
+    cites = UNIT | {"title": "Three", "why": "As [[D002]]."}
+    assert cli("unit", "create", "auth", "--kind", "R", stdin=cites)[0] == 0
+    reworded(linked, cli)
+    sent = {"units": [judged("auth:D001"), judged("auth:D002")]}
+    flags = ("--approved", "auth:D001", "--own-change", "auth:D001", "--own-change", "auth:D002")
+    code, reply = cli("sync", "judge", *flags, stdin=sent)
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "auth:D002 is high" in reply["message"]
+
+
+def test_only_a_unit_judged_in_step_can_be_an_own_change(linked, cli):
+    reworded(linked, cli)
+    sent = judged("auth:D001", {"claim": "x", "mark": "differs"})
+    code, reply = cli("sync", "judge", "--own-change", "auth:D001", stdin={"units": [judged("auth:D002"), sent]})
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "--own-change names auth:D001" in reply["message"]
+    assert state(linked, "D002") == "planned"
+
+
+def test_a_unit_the_user_approved_is_linked_on_their_word_though_it_is_an_own_change_too(linked, cli):
+    reworded(linked, cli)
+    # Refused with --own-change alone.
+    assert cli("unit", "revise", "auth", "--unit", "D002", stdin=UNIT | {"title": "Two", "why": "As [[D001]]."})[0] == 0
+    [unit] = judge(cli, judged("auth:D001"), approved=OWN, own_change=OWN)["units"]
+    assert (unit["action"], unit["written"]) == ("linked", True)
+
+
 def test_a_linked_unit_to_be_reworded_waits_for_the_user_however_sure_the_judgement(linked, cli):
     meant = {"claim": "x", "mark": "differs", "meant": "y"}
     reply = judge(cli, judged("auth:D001", meant, proposal={"statement": "New."}))
@@ -282,6 +451,17 @@ def test_of_two_places_with_the_same_text_the_one_left_out_is_told(linked, cli):
     assert [place["file"] for place in unit["gained"]] == ["src/copy.py"]
     [unit] = judge(cli, judged("auth:D001"))["units"]
     assert [place["file"] for place in unit["lost"]] == ["src/copy.py"]
+
+
+CHECK = {"file": "src/login.py", "start": 8, "end": 9}
+
+
+@pytest.mark.parametrize("kept", [ANCHOR, CHECK])
+def test_a_place_kept_is_not_gained_wherever_it_stands_among_those_left_out(linked, cli, kept):
+    claim = {"claim": "x", "mark": "holds", "proofs": [PROOF]}
+    judge(cli, judged("auth:D001", claim | {"anchors": [ANCHOR, CHECK]}))
+    [unit] = judge(cli, judged("auth:D001", claim | {"anchors": [kept]}))["units"]
+    assert (unit["gained"], [place["kind"] for place in unit["lost"]]) == ([], ["anchor"])
 
 
 def test_the_same_text_sent_from_another_file_is_neither_gained_nor_lost(linked, cli):

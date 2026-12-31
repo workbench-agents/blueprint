@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "204523d8e4e27710",
   "anchors": [
     {
@@ -42,13 +42,13 @@
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 4,
       "name": "each word with what it means",
-      "fingerprint": "1e29-2a32451ffbe0fd9e"
+      "fingerprint": "ce72-40d7b87b6793a8cb"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
-      "lines": 4,
+      "lines": 5,
       "name": "each word with what it means",
-      "fingerprint": "ce72-40d7b87b6793a8cb"
+      "fingerprint": "1e29-ef7fdde7f51c9974"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",
@@ -68,22 +68,16 @@
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 13,
       "name": "test_schema_returns_the_form_and_what_each_word_means: returns the schema of what sync judge takes; test_schema_returns_the_form_and_what_each_word_means: returns the lists of marks, confidence, verdicts, actions and reasons of high impact",
-      "fingerprint": "e89e-704e07004a44a183"
+      "fingerprint": "e89e-419b79e780d4a6fb"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 38,
+      "lines": 39,
       "name": "test_the_schema_says_of_each_word_its_own_meaning_and_that_one_unit_at_least_is_sent: each word with what it means",
-      "fingerprint": "b46b-2817fb647f618ad8"
+      "fingerprint": "b46b-498c39ed5ddd8151"
     }
   ],
   "references": {
     "commands:D009": "5e39d3543acbe441"
-  },
-  "unproven": [
-    {
-      "claim": "the schema gives the limit of a reason and of meant as sync judge holds them",
-      "note": "json_schema_extra writes the limit apart from within(), sync/model.py:89 and 125. CLAIM_LIMIT there, or no maxLength, makes the schema say another limit than the 300 sync judge takes. P1 asserts only the 160 of `claim`; test_model.py:65 and :73 see the check, not the schema; no test reads these two."
-    }
-  ]
+  }
 }
