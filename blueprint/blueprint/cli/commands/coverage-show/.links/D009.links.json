@@ -97,5 +97,11 @@
   ],
   "references": {
     "sync:D021": "bda8d9366270858d"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "Each run has its first and last line whatever lines the file has: they are gone through in order",
+      "note": "commands.py:27: `for line in among`, with sorted() dropped, leaves every test green: a set of the few low numbers in each test's file comes out in order by chance. A file with lines 1, 4, 5 and 8 not blank gives 8, 1, 4, 5, so gaps returns the run 8 to 5 in place of 1 to 8. No test of coverage/test_commands.py, linked or not, has such a file."
+    }
+  ]
 }
