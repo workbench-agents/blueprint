@@ -42,6 +42,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 6,
+      "name": "test_a_name_with_dots_dashes_and_slashes_is_read_whole: It reads the address of the remote origin and its default branch from git",
+      "fingerprint": "18f9-3145aa732286c8fa"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 7,
       "name": "test_any_address_of_a_repository_on_github_is_read: It reads the address of the remote origin and its default branch from git",
       "fingerprint": "af34-896d24a06f48be31"
@@ -68,7 +74,7 @@
       "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
       "lines": 9,
       "name": "test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: It reads the address of the remote origin and its default branch from git",
-      "fingerprint": "f621-2031eed2a5030daa"
+      "fingerprint": "f621-5ca445962117b2bf"
     }
   ],
   "references": {

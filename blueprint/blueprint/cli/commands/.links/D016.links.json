@@ -185,10 +185,22 @@
       "fingerprint": "af34-65e0604bce1cebc0"
     },
     {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 4,
+      "name": "test_setup_refuses_an_extra_argument: a command validates everything before it writes",
+      "fingerprint": "42c4-7ebee8e08288b684"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
       "lines": 10,
       "name": "test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back, of ci setup: run a second time it is harmless or refused with a code that says why, and never does the work again",
       "fingerprint": "e15c-7424b2fd83f536f1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 4,
+      "name": "test_setup_refuses_an_extra_argument: a command validates everything before it writes",
+      "fingerprint": "42c4-6d5d5990ddb8f342"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
@@ -213,6 +225,12 @@
       "lines": 31,
       "name": "test_what_the_types_do_not_require_is_refused_and_nothing_is_written: a command validates everything before it writes",
       "fingerprint": "af34-ef218b296918470a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
+      "name": "test_an_extra_argument_is_refused: a command validates everything before it writes",
+      "fingerprint": "af34-0177c39b2bcb8e52"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
@@ -285,6 +303,12 @@
       "lines": 12,
       "name": "test_a_repeat_changes_nothing: run a second time it is harmless or refused with a code that says why, and never does the work again",
       "fingerprint": "6656-47a4aa2d92d4b083"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/repo/test_commands.py",
+      "lines": 6,
+      "name": "test_unexpected_arguments_are_invalid_input: a command validates everything before it writes",
+      "fingerprint": "eec8-a11d1d2179298eac"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",

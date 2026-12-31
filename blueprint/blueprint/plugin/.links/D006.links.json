@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "8b41d56ed7ac68c6",
   "anchors": [
     {
@@ -36,7 +36,7 @@
       "file": "plugin/skills/init/SKILL.md",
       "lines": 1,
       "name": "the check on GitHub: It asks before it adds the check of ci-setup:D001",
-      "fingerprint": "4258-425868cb84d43e56"
+      "fingerprint": "1f84-1f841a213365fd99"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
@@ -72,9 +72,9 @@
     },
     {
       "file": "tests/plugin/skills/init/test_skill.py",
-      "lines": 7,
+      "lines": 8,
       "name": "test_the_skill_asks_about_the_check_and_adds_none_on_a_no: It asks before it adds the check of ci-setup:D001",
-      "fingerprint": "a198-39e1360c8937b237"
+      "fingerprint": "a198-0ccef5754114ba15"
     },
     {
       "file": "tests/plugin/skills/init/test_skill.py",
@@ -90,6 +90,6 @@
     }
   ],
   "references": {
-    "ci-setup:D001": "97bfb6b1719f6b8d"
+    "ci-setup:D001": "0107d0f9b966beec"
   }
 }

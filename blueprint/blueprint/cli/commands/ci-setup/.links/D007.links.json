@@ -10,23 +10,29 @@
     },
     {
       "file": "plugin/cli/blueprint/ci/workflow.yml",
-      "lines": 15,
+      "lines": 16,
       "name": "the records: When the pinned release cannot be fetched or gives no answer, the run fails and says so",
-      "fingerprint": "16b1-9161b5c197529710"
+      "fingerprint": "16b1-097fefe4faddebdd"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
-      "lines": 8,
-      "name": "test_a_links_file_that_cannot_be_read_fails_it: When a check is refused, as for a damaged links file, the run fails and says so",
-      "fingerprint": "4610-6497352517c132e5"
+      "lines": 5,
+      "name": "test_a_links_file_that_cannot_be_read_fails_it_alone: When a check is refused, as for a damaged links file, the run fails and says so",
+      "fingerprint": "3ce0-a47b995bc5fe362d"
     },
     {
       "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
-      "lines": 5,
-      "name": "test_no_answer_from_the_command_fails_it: When the pinned release cannot be fetched or gives no answer, the run fails and says so",
-      "fingerprint": "b339-d2f59e65049cd33d"
+      "lines": 6,
+      "name": "test_no_answer_to_the_first_check_fails_it_and_the_second_is_made: When the pinned release cannot be fetched or gives no answer, the run fails and says so",
+      "fingerprint": "7294-06326d2fa4c413d1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 6,
+      "name": "test_no_answer_to_the_second_check_fails_it: When the pinned release cannot be fetched or gives no answer, the run fails and says so",
+      "fingerprint": "4d83-2c24974714be840e"
     }
   ],
   "references": {}

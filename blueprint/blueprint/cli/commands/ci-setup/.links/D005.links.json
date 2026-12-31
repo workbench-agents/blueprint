@@ -29,6 +29,12 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 8,
+      "name": "test_a_workflow_that_names_the_mark_further_down_is_kept_too: A file without the line is kept, and own is true",
+      "fingerprint": "aa46-6f06192c930cc0c6"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
       "lines": 10,
       "name": "test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back: With that line, setup puts the file as this release writes it, and writes nothing when it is so already",
@@ -44,7 +50,7 @@
       "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
       "lines": 9,
       "name": "test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: The workflow's first line says Blueprint wrote it",
-      "fingerprint": "f621-2031eed2a5030daa"
+      "fingerprint": "f621-5ca445962117b2bf"
     }
   ],
   "references": {

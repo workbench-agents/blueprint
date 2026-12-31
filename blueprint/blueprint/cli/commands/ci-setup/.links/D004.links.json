@@ -6,7 +6,7 @@
       "file": "plugin/cli/blueprint/ci/workflow.yml",
       "lines": 6,
       "name": "each invalid record: It prints the issues of every invalid record, or the CLI's refusal to give them",
-      "fingerprint": "dbb2-b4b93f666762d035"
+      "fingerprint": "20d1-c86d3ffad6ee27bf"
     },
     {
       "file": "plugin/cli/blueprint/ci/workflow.yml",
@@ -28,23 +28,41 @@
     },
     {
       "file": "plugin/cli/blueprint/ci/workflow.yml",
-      "lines": 15,
+      "lines": 16,
       "name": "the records: A run makes the second check also when the first failed",
-      "fingerprint": "16b1-9161b5c197529710"
+      "fingerprint": "16b1-097fefe4faddebdd"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
-      "lines": 10,
-      "name": "test_a_stale_unit_fails_it_with_its_reasons_and_its_lines: It prints each stale unit with its reasons and the lines that changed",
-      "fingerprint": "90dc-0d560f7921d62901"
+      "lines": 16,
+      "name": "test_a_stale_unit_alone_fails_it_with_its_reasons_and_the_lines_that_changed_or_were_lost: It prints each stale unit with its reasons and the lines that changed",
+      "fingerprint": "e7ed-84712f31fa7b5190"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 6,
+      "name": "test_a_unit_that_a_stale_one_cites_is_printed_as_reworded_or_gone: It prints each stale unit with its reasons and the lines that changed",
+      "fingerprint": "2b7d-534e0f3313d922da"
     },
     {
       "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
       "lines": 7,
       "name": "test_an_invalid_record_fails_it_and_the_links_are_still_checked: A run makes the second check also when the first failed",
       "fingerprint": "3cef-80298a74701aef11"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 8,
+      "name": "test_an_invalid_record_whose_folder_has_a_space_is_asked_about_whole: It prints the issues of every invalid record, or the CLI's refusal to give them",
+      "fingerprint": "7943-ab6e9dd64ac4dd89"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 6,
+      "name": "test_no_answer_to_the_first_check_fails_it_and_the_second_is_made: A run makes the second check also when the first failed",
+      "fingerprint": "7294-06326d2fa4c413d1"
     },
     {
       "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",

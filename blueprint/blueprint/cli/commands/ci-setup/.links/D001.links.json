@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "97bfb6b1719f6b8d",
+  "wording": "0107d0f9b966beec",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/ci/commands.py",
@@ -22,20 +22,20 @@
     },
     {
       "file": "plugin/cli/blueprint/ci/workflow.yml",
-      "lines": 15,
+      "lines": 16,
       "name": "the records: It fails when a record is invalid",
-      "fingerprint": "16b1-9161b5c197529710"
+      "fingerprint": "16b1-097fefe4faddebdd"
     },
     {
       "file": "plugin/cli/blueprint/ci/workflow.yml",
-      "lines": 4,
-      "name": "the trigger: It runs on every pull request and on each commit to the default branch",
-      "fingerprint": "e96d-6b9604ce93a8c4aa"
+      "lines": 5,
+      "name": "the trigger: It runs on every pull request, in a merge queue and on each commit to the default branch",
+      "fingerprint": "e96d-ef76bae4950b64e1"
     },
     {
       "file": "plugin/cli/blueprint/repo/workflow.py",
       "lines": 1,
-      "name": "write, the branch: It runs on every pull request and on each commit to the default branch",
+      "name": "write, the branch: It runs on every pull request, in a merge queue and on each commit to the default branch",
       "fingerprint": "86d9-86d9a14b7f5c60f3"
     },
     {
@@ -49,8 +49,8 @@
     {
       "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
       "lines": 9,
-      "name": "test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: It writes one GitHub workflow into the repository; test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: It runs on every pull request and on each commit to the default branch",
-      "fingerprint": "f621-2031eed2a5030daa"
+      "name": "test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: It writes one GitHub workflow into the repository; test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: It runs on every pull request, in a merge queue and on each commit to the default branch",
+      "fingerprint": "f621-5ca445962117b2bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
@@ -60,9 +60,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
-      "lines": 10,
-      "name": "test_a_stale_unit_fails_it_with_its_reasons_and_its_lines: It fails when an implemented or verified unit is stale",
-      "fingerprint": "90dc-0d560f7921d62901"
+      "lines": 16,
+      "name": "test_a_stale_unit_alone_fails_it_with_its_reasons_and_the_lines_that_changed_or_were_lost: It fails when an implemented or verified unit is stale",
+      "fingerprint": "e7ed-84712f31fa7b5190"
     },
     {
       "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
@@ -77,11 +77,5 @@
       "fingerprint": "08f5-e432d1defc3d03fd"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "It fails when an implemented or verified unit is stale",
-      "note": "Drop failed=1 at ci/workflow.yml:56 and every test stays green while a stale unit passes the check (tried: exit 0). In P5 the record is invalid too: AUTH is of type code and D001 covers none of its topics, so the first check has set failed=1 already and status 1 proves nothing of the second. A record that is valid with one stale unit would prove it. tests/github/workflows/test_stale_units.py runs another workflow."
-    }
-  ]
+  "references": {}
 }

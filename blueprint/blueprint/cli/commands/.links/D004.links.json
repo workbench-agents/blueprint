@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "71bfd275bacd9ca6",
   "anchors": [
     {
@@ -92,7 +92,7 @@
       "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
       "lines": 9,
       "name": "test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: The commands built are the ones listed",
-      "fingerprint": "f621-2031eed2a5030daa"
+      "fingerprint": "f621-5ca445962117b2bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",

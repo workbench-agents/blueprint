@@ -24,16 +24,16 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 8,
+      "name": "test_the_pin_is_read_whatever_its_line_endings_and_under_an_indented_header: The workflow holds no Blueprint version: it reads the pin on each run and checks with that release",
+      "fingerprint": "af34-979d87eb99be73b9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
       "lines": 5,
       "name": "test_with_no_pin_it_fails_and_fetches_nothing: With no pin it fails",
       "fingerprint": "4772-61e5cab6ade40fd3"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "It reads the pin in .workbench.toml on each run",
-      "note": "Leave out tr -d '\\r' at ci/workflow.yml:29, or make $1 == there $0 ==, and all tests stay green: a pin in a file with CRLF, which repo setup keeps, or under an indented header or one with a comment, is then not read and each run fails. badge/test_workflow.py:66-73 tests both, but for the badges' own copy of the line. The same two tests are missing in ci/test_workflow.py."
-    }
-  ]
+  "references": {}
 }
