@@ -59,6 +59,11 @@ def test_claude_is_told_the_same_in_its_context():
     assert "a new version may break the records" in output["additionalContext"]
 
 
+def test_claude_is_told_that_no_skill_guides_a_design_yet():
+    context = session_start()["hookSpecificOutput"]["additionalContext"]
+    assert "no skill guides a design session yet" in context
+
+
 def test_the_version_is_read_from_the_manifest_when_the_hook_runs(plugin_copy):
     manifest = plugin_copy / ".claude-plugin" / "plugin.json"
     manifest.write_text(manifest.read_text(encoding="utf-8").replace(manifest_version(PLUGIN), "7.8.9-rc.1"))
