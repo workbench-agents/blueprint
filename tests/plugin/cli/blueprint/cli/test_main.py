@@ -224,10 +224,11 @@ def test_a_command_given_a_malformed_name_or_number_refuses_it(auth, cli, argv, 
 
 
 @pytest.mark.parametrize("command", [("record", "show"), ("unit", "remove"), ("verify", "show")])
-def test_a_command_asked_for_a_unit_that_is_not_there_names_the_ones_that_are(repo, auth, cli, command):
+@pytest.mark.parametrize("asked", [("--unit", "D007"), ("--unit", "D001", "--unit", "D007")])
+def test_a_command_asked_for_a_unit_that_is_not_there_names_the_ones_that_are(repo, auth, cli, command, asked):
     add_unit(repo, "D001")
     edit_record(repo, next_number=COUNTERS | {"D": 2})
-    code, reply = cli(*command, "auth", "--unit", "D007")
+    code, reply = cli(*command, "auth", *asked)
     assert (code, reply["error"]) == (1, "not_found"), reply
     assert "D007" in reply["message"]
     assert "D001" in reply["hint"]

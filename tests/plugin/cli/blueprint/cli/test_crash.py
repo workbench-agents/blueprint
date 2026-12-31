@@ -72,8 +72,11 @@ def test_the_bug_form_is_one_blueprints_repository_has():
     assert "\nname: Bug report\n" in f"\n{form.read_text()}"
 
 
-def test_the_report_is_saved_in_the_home_folder_when_no_state_folder_is_set(capsys, monkeypatch, tmp_path):
+@pytest.mark.parametrize("state_home", [None, ""])
+def test_the_report_is_saved_in_the_home_folder_when_no_state_folder_is_set(capsys, monkeypatch, tmp_path, state_home):
     monkeypatch.delenv("XDG_STATE_HOME", raising=False)
+    if state_home is not None:
+        monkeypatch.setenv("XDG_STATE_HOME", state_home)
     monkeypatch.setenv("HOME", str(tmp_path))
     register(monkeypatch, Command("test", "crash", "crashes", crashing))
 

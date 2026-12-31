@@ -42,6 +42,13 @@ def test_revise_replaces_the_outline_and_what_is_left_out_is_gone(repo, auth, cl
     assert json.loads(outline_file(repo).read_text()) == {"declared_sections": [RETRIES], "not_applicable": []}
 
 
+def test_lists_left_out_are_written_and_returned_as_empty(repo, auth, cli):
+    code, reply = cli("outline", "revise", "auth", stdin={})
+    assert code == 0, reply
+    assert reply["outline"] == {"declared_sections": [], "not_applicable": []}
+    assert json.loads(outline_file(repo).read_text()) == reply["outline"]
+
+
 def test_revising_twice_changes_nothing(repo, auth, cli):
     outline = {"declared_sections": [RETRIES], "not_applicable": [NO_DATA]}
     _, first = cli("outline", "revise", "auth", stdin=outline)

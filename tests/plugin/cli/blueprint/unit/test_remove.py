@@ -216,6 +216,7 @@ def test_a_links_folder_that_cannot_be_read_stops_a_removal(three, billing, cli,
 def test_a_reference_from_a_unit_removed_with_it_does_not_count(three, repo, cli):
     path = three / "D002.json"
     path.write_text(json.dumps(json.loads(path.read_text()) | {"statement": "Unlike [[R001]]."}))
+    write_links(repo, "D002", json.dumps(LINKED_LINKS | {"references": {"auth:R001": "0" * 16}}))
     commit_all(repo)
     code, reply = cli("unit", "remove", "auth", "--unit", "D002", "--unit", "R001")
     assert code == 0, reply

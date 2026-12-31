@@ -36,6 +36,13 @@ def test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the
     assert set(after) - set(before) == {f"?? {WORKFLOW}"}
 
 
+def test_setup_from_a_folder_inside_the_repository_writes_where_github_looks(hosted, cli, monkeypatch):
+    (hosted / "docs").mkdir()
+    monkeypatch.chdir(hosted / "docs")
+    assert setup(cli)["file"] == str(hosted / WORKFLOW)
+    assert (hosted / WORKFLOW).is_file()
+
+
 def test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back(hosted, cli):
     setup(cli)
     path = hosted / WORKFLOW

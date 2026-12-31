@@ -756,6 +756,12 @@ def test_remove_refuses_a_record_that_holds_a_file_git_ignores(two_records, repo
     assert cli("record", "remove", "auth")[0] == 0
 
 
+def test_a_file_whose_deletion_is_staged_does_not_stop_the_removal(two_records, cli):
+    subprocess.run(["git", "rm", "-q", "D001.json"], cwd=two_records / "auth", check=True)
+    code, reply = cli("record", "remove", "auth")
+    assert code == 0, reply
+
+
 def test_remove_refuses_a_record_with_a_new_file_that_is_staged_or_a_ds_store_git_does_not_ignore(two_records, cli):
     folder = two_records / "auth"
     (folder / "notes.md").write_text("mine")
