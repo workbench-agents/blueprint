@@ -187,5 +187,11 @@
   ],
   "references": {
     "badge-setup:D004": "aaf31e17e8c7fa5b"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "A refusal of sync judge or verify judge gives the hint of each fault it joins",
+      "note": "links/batch.py:24: with refusal.message for refusal.hint the hint only repeats the message. P16 passes, as the names dict and dict.fromkeys are not in the message. The tests that reach it, in links/test_batch.py and sync/test_commands.py (records not there, faulty judgements), read the code and the message, never the hint."
+    }
+  ]
 }

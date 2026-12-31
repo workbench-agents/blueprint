@@ -107,5 +107,11 @@
       "fingerprint": "3079-6915b723ede18c5d"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "the hint of unit remove lists the units there are, the damaged ones too",
+      "note": "No test has a damaged unit in the record when unit remove misses one: `units.sound` for `units.numbers` in unit/remove.py:45 leaves the damaged ones out of the list, and every test stays green (P2, P8 and the other not_found cases of tests/.../unit/test_remove.py have sound units only). The other commands list the names of the files, so they have no such slip."
+    }
+  ]
 }
