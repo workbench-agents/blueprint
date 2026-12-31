@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "33fd39c6a4b83321",
   "anchors": [
     {
@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/text.py",
-      "lines": 5,
+      "lines": 6,
       "name": "tree: the walk: A unit with an of may itself be named, so units form a tree of any depth",
-      "fingerprint": "5438-7f01ea93929e8f86"
+      "fingerprint": "f494-06e08af8f2fd691c"
     },
     {
       "file": "plugin/cli/blueprint/record/tree.py",

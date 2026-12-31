@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "efa99cca1e4c9c06",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 7,
       "name": "show: the coverage: beside the record and its units, each required topic and section with the units that cover it",
-      "fingerprint": "165c-fa297645c61d641d"
+      "fingerprint": "165c-ab26f9bf4ff8566a"
     },
     {
       "file": "plugin/cli/blueprint/record/coverage.py",
@@ -55,13 +55,13 @@
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 8,
-      "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections: or its mark and reason; test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections: or that it has neither",
+      "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections: or that it has neither; test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections: or its mark and reason",
       "fingerprint": "5cd6-11fca999261098a7"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 7,
-      "name": "test_a_mark_on_a_section_is_carried_by_the_section: or its mark and reason; test_a_mark_on_a_section_is_carried_by_the_section: or that it has neither",
+      "name": "test_a_mark_on_a_section_is_carried_by_the_section: or that it has neither; test_a_mark_on_a_section_is_carried_by_the_section: or its mark and reason",
       "fingerprint": "a9af-36d208a9ff3830ad"
     },
     {
