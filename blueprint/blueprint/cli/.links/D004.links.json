@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "96b90e9f8f390389",
   "anchors": [
     {
@@ -28,9 +28,9 @@
     },
     {
       "file": "plugin/cli/blueprint/links/commands.py",
-      "lines": 11,
+      "lines": 12,
       "name": "links check: it owns their anchors",
-      "fingerprint": "df89-1f7b9259c53098cf"
+      "fingerprint": "df89-7570a22337626756"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
