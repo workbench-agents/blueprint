@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "4a52de04ee58c07a",
   "anchors": [
     {
@@ -31,6 +31,12 @@
       "lines": 1,
       "name": "a system's unit with no links file is not counted as planned",
       "fingerprint": "fcf2-fcf2a3fe1bd6b6fa"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "lines": 3,
+      "name": "components: a system's unit with no links file is not counted as planned",
+      "fingerprint": "d23a-7eae75183ba06f7e"
     }
   ],
   "proofs": [
@@ -45,6 +51,12 @@
       "lines": 14,
       "name": "test_a_system_shows_the_links_of_the_units_that_have_them: a system's unit with no links file is not counted as planned",
       "fingerprint": "8874-75c8ed958be94672"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 7,
+      "name": "test_a_system_counts_the_components_beneath_it_at_any_depth_and_none_of_its_systems_units: a system's unit with no links file is not counted as planned",
+      "fingerprint": "017a-b189d4b6e81bcddb"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",

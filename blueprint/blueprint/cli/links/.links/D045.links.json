@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "716f83ccfe1afdfa",
   "anchors": [
     {
@@ -36,6 +36,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "test_a_claim_that_needs_no_test_does_not_hold_a_unit_back: the links file keeps each unproven claim with what is missing, as unproven",
+      "fingerprint": "c419-3b05ef5d11b4be4f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 13,
       "name": "test_a_claim_whose_test_is_not_linked_makes_the_link_wrong_and_keeps_nothing_as_unproven: only when the link is found right",
       "fingerprint": "4b92-5635ea59173dbd8d"
@@ -43,7 +49,7 @@
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 7,
-      "name": "test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: left out when there is none; test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: the links file keeps each unproven claim with what is missing, as unproven",
+      "name": "test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: the links file keeps each unproven claim with what is missing, as unproven; test_a_unit_judged_unproven_waits_no_more_and_its_unproven_claims_can_be_read: left out when there is none",
       "fingerprint": "afa5-caa75a152e58ea70"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "6dc87d48aef1412d",
   "anchors": [
     {
@@ -57,6 +57,12 @@
       "lines": 9,
       "name": "test_each_stale_unit_has_the_impact_of_its_own_whichever_record_it_is_in: links check returns the impact of each stale unit; test_each_stale_unit_has_the_impact_of_its_own_whichever_record_it_is_in: why it is high, from the closed list of sync:D007",
       "fingerprint": "4200-89354653c70b88a2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_impact.py",
+      "lines": 3,
+      "name": "test_every_reason_that_makes_the_impact_high_is_given: why it is high, from the closed list of sync:D007",
+      "fingerprint": "fde2-da2a45fccb192336"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_impact.py",

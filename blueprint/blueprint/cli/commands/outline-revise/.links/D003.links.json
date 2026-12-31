@@ -66,6 +66,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 6,
+      "name": "test_a_mark_on_units_is_a_conflict_also_when_a_mark_on_none_follows: it refuses a mark that covers a unit's place which the old outline's marks did not cover",
+      "fingerprint": "4e62-efc5089b24db1deb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
       "lines": 9,
       "name": "test_a_unit_already_in_a_marked_place_does_not_block_keeping_the_mark: a unit already under a mark stays where it is",
       "fingerprint": "c403-8acf6c1f30f8b113"
@@ -125,11 +131,5 @@
       "fingerprint": "1433-87d05365d47ac21c"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "So is such a mark when another mark follows it in the list",
-      "note": "outline/commands.py:45-46 one indent less: only the last mark is held to the units, so [data, scope] with a unit in data alone is accepted. P4 has its unit under the last mark, P1 and P8 send one mark, and no other test sends a held mark before one that is not."
-    }
-  ]
+  "references": {}
 }
