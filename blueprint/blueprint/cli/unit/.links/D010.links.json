@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "dbd222694ac0b98d",
   "anchors": [
     {
@@ -69,6 +69,12 @@
       "lines": 4,
       "name": "test_units_of_different_kinds_may_share_a_title: a create with a title a unit of that kind has is a conflict that names that unit",
       "fingerprint": "ff05-a8e6d4384feb017f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 7,
+      "name": "test_a_revised_title_is_compared_with_the_units_of_its_own_kind_alone: so is a revise",
+      "fingerprint": "13cf-8b5b8a26b5d60445"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",

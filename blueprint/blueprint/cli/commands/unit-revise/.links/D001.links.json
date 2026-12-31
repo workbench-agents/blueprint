@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "7b95d12199043894",
   "anchors": [
     {
@@ -28,6 +28,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 7,
+      "name": "test_a_revised_title_is_compared_with_the_units_of_its_own_kind_alone: the checks of a new unit are run",
+      "fingerprint": "13cf-8b5b8a26b5d60445"
+    },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
       "lines": 5,

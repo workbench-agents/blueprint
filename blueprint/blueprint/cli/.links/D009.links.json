@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "4ee1a3518afad381",
   "anchors": [
     {
@@ -57,6 +57,12 @@
       "lines": 11,
       "name": "test_a_misplaced_unit_is_an_issue_with_the_problem_and_fix_of_record_show: A misplaced unit or an empty required place sits in an ok reply",
       "fingerprint": "1433-87d05365d47ac21c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 7,
+      "name": "test_a_record_folder_whose_name_is_no_short_name_is_invalid_in_the_summary: All that record validate reports sits in an ok reply, damaged files too",
+      "fingerprint": "0c30-0023eb2ef646ed25"
     }
   ],
   "references": {}
