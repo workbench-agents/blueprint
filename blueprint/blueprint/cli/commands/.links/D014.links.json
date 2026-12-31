@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "262240844834b9b1",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/cli/index.py",
-      "lines": 4,
+      "lines": 18,
       "name": "COMMANDS: a command is blueprint, a noun and a verb; COMMANDS: no two verbs mean nearly the same",
-      "fingerprint": "eb1a-5a32f81044b86b76"
+      "fingerprint": "eb1a-ea4649bee123567e"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",

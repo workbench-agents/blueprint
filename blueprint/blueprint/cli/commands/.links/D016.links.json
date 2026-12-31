@@ -1,19 +1,7 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "859ca89d6a872bf2",
   "anchors": [
-    {
-      "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 4,
-      "name": "badge setup writes only a workflow that differs: run a second time it is harmless or refused with a code that says why, and never does the work again",
-      "fingerprint": "cdba-fcee5bb20ceb5f4d"
-    },
-    {
-      "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 15,
-      "name": "badge setup: a command validates everything before it writes",
-      "fingerprint": "2e76-51ca45d527c68a7b"
-    },
     {
       "file": "plugin/cli/blueprint/links/linking.py",
       "lines": 8,
@@ -73,6 +61,18 @@
       "lines": 4,
       "name": "repo setup: a command validates everything before it writes",
       "fingerprint": "b77e-c3ebc9f302257efb"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 7,
+      "name": "badge setup writes only a workflow that differs: run a second time it is harmless or refused with a code that says why, and never does the work again",
+      "fingerprint": "093d-19f2f5bb3bfa09f8"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 15,
+      "name": "badge setup: a command validates everything before it writes",
+      "fingerprint": "2e76-3c4d3d35911d5634"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
@@ -183,6 +183,12 @@
       "lines": 17,
       "name": "test_a_repository_whose_place_on_github_is_not_known_is_refused: a command validates everything before it writes",
       "fingerprint": "af34-65e0604bce1cebc0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 10,
+      "name": "test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back, of ci setup: run a second time it is harmless or refused with a code that says why, and never does the work again",
+      "fingerprint": "e15c-7424b2fd83f536f1"
     },
     {
       "file": "tests/plugin/cli/blueprint/outline/test_commands.py",

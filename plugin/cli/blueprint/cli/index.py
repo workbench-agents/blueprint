@@ -1,4 +1,5 @@
 from blueprint.badge.commands import COMMANDS as BADGE
+from blueprint.ci.commands import COMMANDS as CI
 from blueprint.coverage.commands import COMMANDS as COVERAGE
 from blueprint.guide.commands import COMMANDS as GUIDE
 from blueprint.links.commands import COMMANDS as LINKS
@@ -15,7 +16,21 @@ from blueprint.verify.commands import COMMANDS as VERIFY
 
 COMMANDS: dict[tuple[str, str], Command] = {
     (command.noun, command.verb): command
-    for command in (*STATUS, *GUIDE, *REPO, *TREE, *RECORD, *UNIT, *OUTLINE, *LINKS, *SYNC, *VERIFY, *COVERAGE, *BADGE)
+    for command in (
+        *STATUS,
+        *GUIDE,
+        *REPO,
+        *TREE,
+        *RECORD,
+        *UNIT,
+        *OUTLINE,
+        *LINKS,
+        *SYNC,
+        *VERIFY,
+        *COVERAGE,
+        *BADGE,
+        *CI,
+    )
 }
 
 

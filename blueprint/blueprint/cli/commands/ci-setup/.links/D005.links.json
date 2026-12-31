@@ -1,0 +1,53 @@
+{
+  "state": "implemented",
+  "wording": "aaf31e17e8c7fa5b",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/ci/workflow.yml",
+      "lines": 1,
+      "name": "the first line: The workflow's first line says Blueprint wrote it",
+      "fingerprint": "d0c6-d0c694530184f86a"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "MARK: The workflow's first line says Blueprint wrote it",
+      "fingerprint": "55f7-55f7530861629c52"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 7,
+      "name": "write, the file: With that line, setup puts the file as this release writes it, and writes nothing when it is so already; write, the file: A file without the line is kept, and own is true",
+      "fingerprint": "093d-19f2f5bb3bfa09f8"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "write, the reply: A file without the line is kept, and own is true",
+      "fingerprint": "a356-a3561801ed7fe35d"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 10,
+      "name": "test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back: With that line, setup puts the file as this release writes it, and writes nothing when it is so already",
+      "fingerprint": "e15c-7424b2fd83f536f1"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 6,
+      "name": "test_a_workflow_without_the_mark_is_the_repositorys_own_and_kept: A file without the line is kept, and own is true",
+      "fingerprint": "fb5b-fc7c460a9d9bf93b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 9,
+      "name": "test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: The workflow's first line says Blueprint wrote it",
+      "fingerprint": "f621-2031eed2a5030daa"
+    }
+  ],
+  "references": {
+    "badge-setup:D004": "aaf31e17e8c7fa5b"
+  }
+}

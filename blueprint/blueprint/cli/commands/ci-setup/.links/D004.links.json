@@ -1,0 +1,57 @@
+{
+  "state": "implemented",
+  "wording": "752f2ec1d219cb3d",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/ci/workflow.yml",
+      "lines": 6,
+      "name": "each invalid record: It prints the issues of every invalid record, or the CLI's refusal to give them",
+      "fingerprint": "dbb2-b4b93f666762d035"
+    },
+    {
+      "file": "plugin/cli/blueprint/ci/workflow.yml",
+      "lines": 6,
+      "name": "each stale unit: It prints each stale unit with its reasons and the lines that changed",
+      "fingerprint": "5ff2-667cc57534b3286e"
+    },
+    {
+      "file": "plugin/cli/blueprint/ci/workflow.yml",
+      "lines": 1,
+      "name": "failed: A run makes the second check also when the first failed",
+      "fingerprint": "d4e5-d4e5bd3752f7a030"
+    },
+    {
+      "file": "plugin/cli/blueprint/ci/workflow.yml",
+      "lines": 19,
+      "name": "the links: A run makes the second check also when the first failed",
+      "fingerprint": "47cc-81070f1cf29bc59d"
+    },
+    {
+      "file": "plugin/cli/blueprint/ci/workflow.yml",
+      "lines": 15,
+      "name": "the records: A run makes the second check also when the first failed",
+      "fingerprint": "16b1-9161b5c197529710"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 10,
+      "name": "test_a_stale_unit_fails_it_with_its_reasons_and_its_lines: It prints each stale unit with its reasons and the lines that changed",
+      "fingerprint": "90dc-0d560f7921d62901"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 7,
+      "name": "test_an_invalid_record_fails_it_and_the_links_are_still_checked: A run makes the second check also when the first failed",
+      "fingerprint": "3cef-80298a74701aef11"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 14,
+      "name": "test_the_issues_of_every_invalid_record_are_printed_a_refused_one_too: It prints the issues of every invalid record, or the CLI's refusal to give them",
+      "fingerprint": "42e7-5d45fade7610d5dd"
+    }
+  ],
+  "references": {}
+}

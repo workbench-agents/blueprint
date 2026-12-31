@@ -1,30 +1,30 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "aaf31e17e8c7fa5b",
   "anchors": [
-    {
-      "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 2,
-      "name": "MARK: the workflow's first line says Blueprint wrote it",
-      "fingerprint": "b51e-9318a94f7bfb737f"
-    },
-    {
-      "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 7,
-      "name": "setup, the file: a file with that line is put as this release writes it, and not written when it is so; setup, the file: a file without it is kept, and own is true",
-      "fingerprint": "7b74-6d6711e78818ec10"
-    },
-    {
-      "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 1,
-      "name": "setup, the reply: a file without it is kept, and own is true",
-      "fingerprint": "75d7-75d7c6de3690e03b"
-    },
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
       "lines": 1,
       "name": "the first line: the workflow's first line says Blueprint wrote it",
       "fingerprint": "1a34-1a34aed674b6347f"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "MARK: the workflow's first line says Blueprint wrote it",
+      "fingerprint": "55f7-55f7530861629c52"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 7,
+      "name": "setup, the file: a file with that line is put as this release writes it, and not written when it is so; setup, the file: a file without it is kept, and own is true",
+      "fingerprint": "093d-19f2f5bb3bfa09f8"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "setup, the reply: a file without it is kept, and own is true",
+      "fingerprint": "a356-a3561801ed7fe35d"
     }
   ],
   "proofs": [

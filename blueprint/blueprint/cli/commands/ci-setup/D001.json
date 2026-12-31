@@ -1,0 +1,7 @@
+{
+  "id": "D001",
+  "title": "ci setup gives a repository a check of its records on GitHub",
+  "statement": "`blueprint ci setup` writes one GitHub workflow into the repository. It runs on every pull request and on each commit to the default branch, and fails when a record is invalid or an implemented or verified unit is stale.",
+  "why": "Without it a record that falls out of step goes unnoticed until someone runs the commands by hand (#383). One check for both was the user's choice. On the default branch it catches two pull requests that each passed alone.",
+  "topic": "purpose"
+}

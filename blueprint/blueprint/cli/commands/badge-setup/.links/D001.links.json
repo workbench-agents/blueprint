@@ -1,30 +1,18 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "34e06d02f2b93c3b",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 1,
       "name": "WORKFLOW: setup writes one GitHub workflow",
-      "fingerprint": "d38a-d38afe50b148dde9"
+      "fingerprint": "914d-914d91b58f11bded"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 1,
       "name": "setup, the address: the README shows them from that branch",
-      "fingerprint": "bb91-bb91b80ef9470fb0"
-    },
-    {
-      "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 1,
-      "name": "setup, the branch: it runs on each commit to the default branch",
-      "fingerprint": "0a5f-0a5feebf22df5769"
-    },
-    {
-      "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 7,
-      "name": "setup, the file: setup writes one GitHub workflow",
-      "fingerprint": "7b74-6d6711e78818ec10"
+      "fingerprint": "e516-e51609a17fd33276"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
@@ -49,6 +37,18 @@
       "lines": 10,
       "name": "write the badges: it writes them to the branch badges",
       "fingerprint": "1af1-0a0932ea2db850cc"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "setup, the branch: it runs on each commit to the default branch",
+      "fingerprint": "86d9-86d9a14b7f5c60f3"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 7,
+      "name": "setup, the file: setup writes one GitHub workflow",
+      "fingerprint": "093d-19f2f5bb3bfa09f8"
     }
   ],
   "proofs": [

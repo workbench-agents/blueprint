@@ -1,0 +1,70 @@
+# Blueprint wrote this file (blueprint ci setup); to keep your own copy, edit it and delete this line.
+# The check of this repo's Blueprint records, on each pull request and each commit to @branch@. It fails when a record
+# is invalid or an implemented or verified unit is stale, and prints what is wrong with each. It runs on every pull
+# request, not only on those that touch blueprint/, as a change to the code is what makes a unit stale.
+name: Blueprint records
+
+on:
+  pull_request:
+  push:
+    branches: ['@branch@']
+
+permissions:
+  contents: read
+
+jobs:
+  blueprint-records:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0  # code that moved is looked for from the commit that last wrote the links file
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: false  # nothing here is worth a cache, and a repo may hold no file to key one by
+      - name: Check the records and their links
+        run: |
+          # The Blueprint release .workbench.toml pins now, so a move to another release needs no change here.
+          version=$(tr -d '\r' < .workbench.toml | awk '/^[ \t]*\[/ { inside = ($1 == "[blueprint]") } inside && /^version = "/ { split($0, part, "\""); print part[2]; exit }')
+          if [ -z "$version" ]; then echo "::error::No Blueprint release is pinned in .workbench.toml."; exit 1; fi
+          source=https://github.com/workbench-agents/blueprint
+          blueprint() { BLUEPRINT_VERSION=$version uvx --quiet --from "git+$source@blueprint--v$version#subdirectory=plugin/cli" blueprint "$@"; }
+          failed=0
+
+          # An invalid record is answered `ok` with `valid: false`, so the reply is read, not the exit status.
+          reply=$(blueprint record validate) || true
+          if jq -e '.status == "ok" and .valid == true' <<< "$reply" > /dev/null; then
+            jq -r '"All \(.checked) records are valid."' <<< "$reply"
+          else
+            failed=1
+            echo "::error::blueprint record validate found records with issues, or did not answer."
+            jq 'del(.next)' <<< "$reply" || echo "$reply"
+            # Every invalid record is shown, even when the CLI refuses one of them: its refusal is then printed.
+            for name in $(jq -r '.invalid // {} | keys[]' <<< "$reply" 2> /dev/null); do
+              echo "::group::Issues of $name"
+              detail=$(blueprint record validate "$name") || true
+              jq '.issues // del(.next)' <<< "$detail" || echo "$detail"
+              echo "::endgroup::"
+            done
+          fi
+
+          reply=$(blueprint links check) || true
+          if jq -e '.status == "ok" and .stale == []' <<< "$reply" > /dev/null; then
+            jq -r '"No unit is stale; \(.planned | length) are planned."' <<< "$reply"
+          else
+            failed=1
+            jq -r '.stale // [] | .[] | .unit as $unit | (.reasons | join(", ")) as $why
+              | "::error::\($unit) is stale: \($why)",
+                (.cited // [] | .[] | "  it cites \(.unit), which is \(if .gone then "gone" else "reworded" end)"),
+                (.places[] | select(.state == "changed" or .state == "lost")
+                  | "::error file=\(.file)\(if .was then ",line=\(.was.start),endLine=\(.was.end)" else "" end)::\($unit): \(.kind) \(.state) (\(.name // "no name"))")' \
+              <<< "$reply" || echo "$reply"
+            if jq -e '.status == "ok"' <<< "$reply" > /dev/null; then
+              echo "Ask Claude to run the skill blueprint:sync, which takes just these units and judges whether each still holds."
+            else
+              echo "::error::blueprint links check could not check every unit, or did not answer."
+              jq 'del(.next, .stale, .planned, .records)' <<< "$reply" || true
+            fi
+          fi
+          exit $failed

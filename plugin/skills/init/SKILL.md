@@ -8,7 +8,7 @@ allowed-tools: Bash(blueprint *)
 
 Walk the user through these steps in order, one at a time, saying what each does before you run it. Records change only through the `blueprint` command; never write their files by hand (the skill `/blueprint:records` says how to change them later).
 
-Tell the user first, plainly: Blueprint is under active development, its skill design does not exist yet, and a later version may change the records' format without a migration. What works today is keeping records through the command, and linking them to the code with the skill sync.
+Tell the user first, plainly: Blueprint is a work in progress, not ready for real work. Its skill design does not exist yet, and a later version may change the records' format without a migration. What works today is keeping records through the command, and linking them to the code with the skill sync.
 
 ## 1. What Blueprint needs
 
@@ -54,14 +54,18 @@ EOF
 
 ## 5. The badges
 
-When the repository is on GitHub, ask whether the user wants its README to show how far the records are built: how many units are planned, implemented, verified and stale, and how much of the code they cover. On a yes, do what `/blueprint:badges` says up to its commit, which is the one of step 6. On a no, add nothing; the skill can be run later.
+When the repository is on GitHub, ask whether the user wants its README to show how far the records are built: how many units are planned, implemented, verified and stale, and how much of the code they cover. On a yes, do what `/blueprint:badges` says up to its commit, which is the one of step 7. On a no, add nothing; the skill can be run later.
 
-## 6. Check and commit
+## 6. The check on GitHub
+
+When the repository is on GitHub, ask the user whether to add a check that fails a pull request when a record is invalid or a unit is stale: its code, its tests or a unit it cites changed since it was linked. Say what it costs them: a record whose units do not yet cover every topic its types require is invalid too, so once the first units are written the check stays red until the design is complete. On a yes, run `blueprint ci setup`, which writes one workflow that runs the pinned release on every pull request and every commit to the default branch; when it is refused, do what the hint says. The check only blocks a merge once the user makes `blueprint-records` a required check in the repository's settings. On a no, add nothing; the command can be run later.
+
+## 7. Check and commit
 
 - `blueprint record validate` checks every record: it should answer `"valid": true`, with `checked` the number of records made. A record with no units yet is valid; covering the topics its types require is the work of design. If a record is invalid, its `invalid` entry says what is wrong; fix it through the command.
 - Nothing goes into `CLAUDE.md`: once records exist, the plugin tells each session and each subagent that they change only through the `blueprint` command. A repository that uses Blueprint is assumed to have its plugin.
-- Commit `.workbench.toml`, `blueprint/` and, with badges, the workflow and the README, as the repository usually works; in a repository that uses caliper, through an issue and its branch (`/caliper:caliper`).
+- Commit `.workbench.toml`, `blueprint/` and what steps 5 and 6 added, the workflows and the README, as the repository usually works; in a repository that uses caliper, through an issue and its branch (`/caliper:caliper`).
 
-## 7. Next
+## 8. Next
 
 Units, the decisions, constraints and rejected approaches, are added with `blueprint unit create`, as `/blueprint:records` shows. If the repository also uses caliper, `/caliper:init` sets that up.

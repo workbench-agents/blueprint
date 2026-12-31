@@ -1,6 +1,6 @@
 {
-  "state": "verified",
-  "wording": "55d274fef7547317",
+  "state": "implemented",
+  "wording": "44656d2ba1947736",
   "anchors": [
     {
       "file": ".github/workflows/records.yml",
@@ -41,8 +41,14 @@
     {
       "file": "plugin/cli/blueprint/badge/workflow.yml",
       "lines": 2,
-      "name": "the badges workflow: blueprint badge show: The workflow badge setup writes calls the commands through uvx",
+      "name": "the badges workflow: blueprint badge show: The workflows badge setup and ci setup write call the commands through uvx",
       "fingerprint": "fdf1-3aabf291e9208846"
+    },
+    {
+      "file": "plugin/cli/blueprint/ci/workflow.yml",
+      "lines": 1,
+      "name": "the records workflow: the command: The workflows badge setup and ci setup write call the commands through uvx",
+      "fingerprint": "fdf1-fdf11dfc5bba26c5"
     },
     {
       "file": "plugin/cli/blueprint/guide/records.md",
@@ -151,8 +157,14 @@
     {
       "file": "tests/plugin/cli/blueprint/badge/test_workflow.py",
       "lines": 6,
-      "name": "test_the_badges_are_drawn_by_the_release_the_repository_pins: The workflow badge setup writes calls the commands through uvx",
+      "name": "test_the_badges_are_drawn_by_the_release_the_repository_pins: The workflows badge setup and ci setup write call the commands through uvx",
       "fingerprint": "11e9-f124d3535917264a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 7,
+      "name": "test_it_runs_the_release_the_repository_pins_from_blueprints_repository: The workflows badge setup and ci setup write call the commands through uvx",
+      "fingerprint": "6902-dc78be3eafddef63"
     },
     {
       "file": "tests/plugin/hooks/test_linked_units.py",
