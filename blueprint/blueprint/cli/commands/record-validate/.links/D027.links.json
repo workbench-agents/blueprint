@@ -13,14 +13,32 @@
       "lines": 3,
       "name": "an empty name is refused",
       "fingerprint": "b8e4-2e6b20eb558aec26"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "lines": 2,
+      "name": "the name may be left out: at most one record, and no flag",
+      "fingerprint": "af5e-ecdcd38b861a77ba"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 4,
+      "name": "test_a_new_planned_record_is_valid: at most one record, and no flag",
+      "fingerprint": "9736-278ace507e3b4e38"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 4,
       "name": "test_an_extra_or_malformed_argument_is_refused: at most one record, and no flag; test_an_extra_or_malformed_argument_is_refused: an empty name is refused",
       "fingerprint": "9314-e1c4e116c68fed2d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 17,
+      "name": "test_without_a_name_every_record_is_checked_and_only_the_broken_are_summarised: at most one record, and no flag",
+      "fingerprint": "31a3-555e126e145b5a0d"
     }
   ],
   "references": {}

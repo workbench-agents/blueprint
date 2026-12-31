@@ -1,7 +1,7 @@
 {
   "id": "D002",
   "title": "Blueprint draws the badges itself, in the look of shields.io",
-  "statement": "A badge is a whole picture: a label, then each part on its own colour, in the look of the badges of shields.io. Showing it needs no service outside the repository.",
+  "statement": "A badge is a whole picture: a label, then each part on its own colour, in the colours, font and height of the badges of shields.io. Showing it needs no service outside the repository.",
   "why": "A service outside cannot read a file of a private repository, and Blueprint need not rely on one. Badges in a README stand side by side, so they look alike (the user's decisions, #332).",
   "topic": "interface",
   "section": "output"
