@@ -1,0 +1,39 @@
+{
+  "state": "implemented",
+  "wording": "c059b6713ce526ce",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 11,
+      "name": "top_folder: it is not used again while the tree has a record",
+      "fingerprint": "d246-cd540b1a7e307332"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/commands.py",
+      "lines": 3,
+      "name": "init: it makes the first record of a repository",
+      "fingerprint": "eabc-b62aac5f64f6637c"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 7,
+      "name": "the skill init runs it with the user",
+      "fingerprint": "48f3-20f5e1087da66707"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 10,
+      "name": "test_a_second_init_is_a_conflict_that_names_the_top_record: it is not used again while the tree has a record",
+      "fingerprint": "6c2f-4bd652d4f65590f4"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 8,
+      "name": "test_init_creates_the_top_record_and_replies_as_record_create: it makes the first record of a repository",
+      "fingerprint": "3a9d-d9ef0d9ee1906e71"
+    }
+  ],
+  "references": {}
+}

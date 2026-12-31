@@ -1,0 +1,8 @@
+{
+  "id": "D004",
+  "title": "record create returns the record it wrote, and writes one file",
+  "statement": "The reply gives `record`, what `record.json` now holds, its schema version and first numbers among it, and `folder`, the full path. The only file written is that `record.json`.",
+  "why": "A record without an outline or links has no such file ([[outline:D001]], [[links:D013]]), so an empty record is one file. What the CLI filled in is shown, as the caller did not send it. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

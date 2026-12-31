@@ -1,0 +1,41 @@
+{
+  "state": "implemented",
+  "wording": "4a21391734a28f75",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 21,
+      "name": "revise: it changes what a unit says or where it sits; revise: the unit keeps its number",
+      "fingerprint": "6b7a-7076ff43a24ea052"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 10,
+      "name": "revise_fix: it repairs a damaged one",
+      "fingerprint": "305f-14c4c14e5a03d06b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 9,
+      "name": "test_revise_moves_a_unit_to_another_place_and_takes_its_place_away: it changes what a unit says or where it sits",
+      "fingerprint": "c220-97e4d0103bff6817"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 11,
+      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: the unit keeps its number",
+      "fingerprint": "9ca7-683ef5745f0d89f6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 10,
+      "name": "test_revise_repairs_each_of_several_damaged_units_and_keeps_its_id: it repairs a damaged one",
+      "fingerprint": "bc45-ee9d6426facccf21"
+    }
+  ],
+  "references": {
+    "fault:D006": "34631c7921ad262f"
+  }
+}

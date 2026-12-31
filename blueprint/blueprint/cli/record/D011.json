@@ -1,0 +1,7 @@
+{
+  "id": "D011",
+  "title": "This record covers the folder, its name and its place in the tree",
+  "statement": "It covers where records are, how one is found and locked, and what `record.json` holds. What sits in the folder beside it has a record of its own: [[unit:D001]], [[outline:D001]] and [[links:D009]].",
+  "why": "The files of a record change for different reasons: a unit with the design, a links file with the code, `record.json` when a number is handed out. Delegated (U4).",
+  "topic": "scope"
+}

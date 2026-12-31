@@ -1,0 +1,7 @@
+{
+  "id": "D003",
+  "title": "record create gives a new noun its place in the tree",
+  "statement": "`record create` makes an empty record beneath a system record: its name, short name and types, and no units yet. The top record alone is made with [[tree-init:D001]].",
+  "why": "A record starts from what it is about and what kind of thing that is; its units come one by one, as each is decided. Empty, it is planned and already shows what it has to answer. Delegated (U4).",
+  "topic": "purpose"
+}

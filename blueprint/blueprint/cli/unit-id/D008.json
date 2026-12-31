@@ -1,0 +1,7 @@
+{
+  "id": "D008",
+  "title": "An id says which unit, and nothing about it but its kind",
+  "statement": "An id holds the unit's kind and number. Its record, its parent, its place in the outline and its state are no part of it; the record's short name stands before it only where a unit is named from outside.",
+  "why": "Each of those can change while the unit stays the same, and an id that held one would change with it. The kind cannot ([[unit-revise:C001]]). Delegated (U4).",
+  "topic": "scope"
+}

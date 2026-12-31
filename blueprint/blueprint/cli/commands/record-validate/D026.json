@@ -1,0 +1,7 @@
+{
+  "id": "D026",
+  "title": "record validate tells whether a record as it stands can be relied on",
+  "statement": "`record validate` checks the files as they are on disk, whoever wrote them, and gives each fault of the record named with its fix. An agent runs it after a change, and the check of a pull request on every record.",
+  "why": "Each write is checked by its command, but a merge, a hand edit or a new release can leave a fault that no write saw ([[unit:D003]]). Delegated (U4).",
+  "topic": "purpose"
+}

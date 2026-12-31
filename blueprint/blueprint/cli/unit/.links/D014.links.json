@@ -1,0 +1,63 @@
+{
+  "state": "implemented",
+  "wording": "d02213bdb5c37f7c",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/shared/stdin.py",
+      "lines": 14,
+      "name": "read_model: the refusal says what is wrong",
+      "fingerprint": "8d20-48646ac88b97d439"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/create.py",
+      "lines": 25,
+      "name": "create: a refused create changes no file and uses up no number",
+      "fingerprint": "e401-d42163947b4de20c"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/revise.py",
+      "lines": 21,
+      "name": "revise: a refused revise changes no file",
+      "fingerprint": "6b7a-7076ff43a24ea052"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 13,
+      "name": "test_a_refused_create_writes_nothing_and_uses_up_no_number: a refused create changes no file and uses up no number",
+      "fingerprint": "af34-a08ddd8613335712"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 5,
+      "name": "test_a_unit_refused_for_its_place_uses_up_no_number: a refused create changes no file and uses up no number",
+      "fingerprint": "2f8c-9c97600253aa37b9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 5,
+      "name": "test_every_failing_field_is_named_at_once: the refusal says what is wrong",
+      "fingerprint": "384f-023000864c286d48"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 6,
+      "name": "test_a_revise_refused_for_its_of_leaves_the_unit_as_it_was: a refused revise changes no file",
+      "fingerprint": "fc87-f8ef50481882783c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 8,
+      "name": "test_revise_refuses_a_title_another_unit_of_its_kind_has: a refused revise changes no file",
+      "fingerprint": "f47e-9d2209f7a5746d23"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 26,
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: a refused revise changes no file",
+      "fingerprint": "af34-0bab8ddcf948cc97"
+    }
+  ],
+  "references": {}
+}

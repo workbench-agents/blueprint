@@ -793,3 +793,20 @@ def test_units_of_two_records_judged_at_once_are_each_recorded_in_their_own_and_
     ]
     assert state(linked) == "verified"
     assert show(cli)["unproven"] == {"billing": ["D001"]}
+
+
+def test_a_write_that_fails_names_the_units_recorded_before_it(linked, cli, monkeypatch):
+    real = linking.write
+
+    def fails_on_d002(folder: Path, number: str, new: LinksFile) -> bool:
+        if number == "D002":
+            raise PermissionError(13, "Permission denied")
+        return real(folder, number, new)
+
+    assert cli("unit", "link", "auth", "--unit", "D002", stdin=LINK)[0] == 0
+    sent = [judged(cli), judged(cli, unit="D002")]
+    monkeypatch.setattr(linking, "write", fails_on_d002)
+    reply = refused(cli, *sent)
+    assert reply["error"] == "environment"
+    assert "Written before it: auth:D001" in reply["message"]
+    assert (state(linked), state(linked, "D002")) == ("verified", "implemented")

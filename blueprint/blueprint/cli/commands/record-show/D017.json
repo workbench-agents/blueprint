@@ -1,0 +1,7 @@
+{
+  "id": "D017",
+  "title": "record show is how a record is read",
+  "statement": "`record show` returns a record or some of its units, for an agent to work from or a user to read, and changes nothing. What else a reader may want of a unit, what it cites and where its code is, is asked of the same command.",
+  "why": "The files are for the machine ([[record:D003]]). One command to learn, with a flag for each view, spares the agent a choice among several that each show a part. Delegated (U4).",
+  "topic": "purpose"
+}

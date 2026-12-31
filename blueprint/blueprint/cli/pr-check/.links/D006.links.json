@@ -1,0 +1,33 @@
+{
+  "state": "implemented",
+  "wording": "c48cb937447f1749",
+  "anchors": [
+    {
+      "file": ".github/workflows/records.yml",
+      "lines": 7,
+      "name": "it fails and prints the issues of each invalid record, with their fix",
+      "fingerprint": "5cc3-cf78ec9ce782986d"
+    },
+    {
+      "file": ".github/workflows/records.yml",
+      "lines": 7,
+      "name": "it fails and prints what it got when there is no reply it can read",
+      "fingerprint": "0b1c-836354b6438dd53f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/github/workflows/test_records.py",
+      "lines": 9,
+      "name": "test_an_answer_that_cannot_be_used_fails_the_check_and_is_printed: it fails and prints what it got when there is no reply it can read",
+      "fingerprint": "53b7-19932244290088ba"
+    },
+    {
+      "file": "tests/github/workflows/test_records.py",
+      "lines": 17,
+      "name": "test_the_issues_of_every_invalid_record_are_printed_each_with_its_fix: it fails and prints the issues of each invalid record, with their fix",
+      "fingerprint": "1afa-325dd77356461ff5"
+    }
+  ],
+  "references": {}
+}

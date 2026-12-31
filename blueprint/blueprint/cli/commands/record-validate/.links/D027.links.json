@@ -1,0 +1,27 @@
+{
+  "state": "implemented",
+  "wording": "0be4d00f882b097b",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 5,
+      "name": "VALIDATE: at most one record, and no flag",
+      "fingerprint": "35f0-a40dfe388f48c072"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/args.py",
+      "lines": 3,
+      "name": "an empty name is refused",
+      "fingerprint": "b8e4-2e6b20eb558aec26"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 4,
+      "name": "test_an_extra_or_malformed_argument_is_refused: at most one record, and no flag; test_an_extra_or_malformed_argument_is_refused: an empty name is refused",
+      "fingerprint": "9314-e1c4e116c68fed2d"
+    }
+  ],
+  "references": {}
+}

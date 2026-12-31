@@ -1,0 +1,49 @@
+{
+  "state": "implemented",
+  "wording": "0ea57e5655236856",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 37,
+      "name": "NewUnit: what a unit says and its limits",
+      "fingerprint": "466a-c3da2399c3c89cf8"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/model.py",
+      "lines": 16,
+      "name": "UnitFile: the file holds no state and no code",
+      "fingerprint": "bb81-e767efb7af155012"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/writing.py",
+      "lines": 11,
+      "name": "check_links: its citations",
+      "fingerprint": "2bba-86fff667c6fa34f2"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_model.py",
+      "lines": 12,
+      "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: what a unit says and its limits",
+      "fingerprint": "d7ea-20fc979487279bed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_store.py",
+      "lines": 7,
+      "name": "test_a_unit_file_holds_its_id_and_its_written_fields: the file holds no state and no code",
+      "fingerprint": "de81-0172a6666f3b1764"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 26,
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: its citations",
+      "fingerprint": "af34-0bab8ddcf948cc97"
+    }
+  ],
+  "references": {
+    "links:D001": "ce84e04798039862",
+    "outline:D004": "77c90125ac7386eb",
+    "unit-id:D001": "b5c1f75202a7be95"
+  }
+}

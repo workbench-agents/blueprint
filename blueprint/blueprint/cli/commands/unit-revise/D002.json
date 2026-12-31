@@ -1,0 +1,7 @@
+{
+  "id": "D002",
+  "title": "unit revise changes a decision and keeps what points at it",
+  "statement": "`unit revise` changes what a unit says or where it sits, and repairs a damaged one ([[fault:D006]]). The unit keeps its number, so whatever cites it or is linked to it still leads to it.",
+  "why": "A decision that is refined is still that decision. Removed and written anew, it would leave every reference to it broken. Delegated (U4).",
+  "topic": "purpose"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "D013",
+  "title": "This record covers a unit's text, not its number, place or code",
+  "statement": "It covers what a unit says, its limits, its citations, and what holds when one is written or removed. Its number is [[unit-id:D001]]'s, its place [[outline:D004]]'s, and its state and code [[links:D001]]'s.",
+  "why": "Those change without a word of the unit changing, and a change of its text leaves its number as it is. Delegated (U4).",
+  "topic": "scope"
+}

@@ -1,0 +1,45 @@
+{
+  "state": "implemented",
+  "wording": "c15f73894edd5d3d",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 7,
+      "name": "SHOW: it takes the record's short name",
+      "fingerprint": "605f-4f90322664cef254"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 45,
+      "name": "show: --citations and --links each add a field, in either format",
+      "fingerprint": "6aca-7a4c5d555609aa5a"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 10,
+      "name": "wanted_units: --unit narrows it, in the order given, one given twice once",
+      "fingerprint": "efbb-7e6c9fc2b5383ef9"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
+      "name": "test_an_extra_argument_is_refused: it takes the record's short name",
+      "fingerprint": "af34-0177c39b2bcb8e52"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 3,
+      "name": "test_citations_and_links_are_each_returned_only_when_asked_for: --citations and --links each add a field, in either format",
+      "fingerprint": "ae5f-bd04924470387873"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 15,
+      "name": "test_units_named_with_unit_are_flat_in_the_order_asked_and_carry_their_of: --unit narrows it, in the order given, one given twice once",
+      "fingerprint": "b26a-ef017ebc48e9856d"
+    }
+  ],
+  "references": {}
+}
