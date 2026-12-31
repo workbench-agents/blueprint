@@ -22,8 +22,8 @@ ASK_ABOUT = (
 )
 
 LET_THROUGH_ABOUT = (
-    "The unit is linked without asking though its impact is high, as --own-change says that the session made this "
-    "small change itself. Name it to the user in the report."
+    "The unit is linked, and --own-change names it as a small decision the session changed itself. An edited test "
+    "alone did not make it wait. Name it to the user in the report."
 )
 
 

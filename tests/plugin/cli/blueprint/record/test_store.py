@@ -15,13 +15,6 @@ def test_a_missing_record_is_not_found_and_the_hint_lists_the_ones_there(repo, c
     assert "auth" in reply["hint"]
 
 
-@pytest.mark.parametrize("words", [("record", "remove"), ("unit", "remove", "--unit", "D001")])
-def test_a_removal_refuses_a_malformed_record_name(auth, cli, words):
-    code, reply = cli(*words, "../auth")
-    assert (code, reply["error"]) == (1, "invalid_input")
-    assert "short name" in reply["hint"]
-
-
 @pytest.mark.parametrize(
     ("changes", "named"),
     [

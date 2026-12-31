@@ -1,55 +1,67 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "0f2ff7613a2f451e",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/creation.py",
       "lines": 9,
-      "name": "under_folder: the top record of a branch is of type system",
+      "name": "under_folder: The top of a branch, a record with records beneath it, is of type system",
       "fingerprint": "99d1-e6b558b935f6624c"
     },
     {
       "file": "plugin/cli/blueprint/record/model.py",
       "lines": 4,
-      "name": "types field: it may have a second type",
+      "name": "types: It may have a second type",
       "fingerprint": "c3c8-fa36f66d4f901a2c"
     },
     {
       "file": "plugin/cli/blueprint/record/structure.py",
       "lines": 9,
-      "name": "not_a_system: the top record of a branch is of type system",
+      "name": "not_a_system: The top of a branch, a record with records beneath it, is of type system",
       "fingerprint": "a4c8-c438361be74a627a"
     },
     {
+      "file": "plugin/cli/blueprint/record/structure.py",
+      "lines": 5,
+      "name": "structure_issues: The top of a branch, a record with records beneath it, is of type system",
+      "fingerprint": "a239-31caa628a207b067"
+    },
+    {
       "file": "plugin/cli/blueprint/topics/model.py",
-      "lines": 9,
-      "name": "the system type: it answers purpose, scope with context, components with responsibilities, and conventions",
-      "fingerprint": "475d-17eda9084e96c25f"
+      "lines": 7,
+      "name": "the system type: It answers purpose, scope with context, components with responsibilities, and conventions",
+      "fingerprint": "890a-b610efd035985149"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 6,
+      "name": "test_a_record_that_is_a_system_among_other_types_holds_records: It may have a second type",
+      "fingerprint": "e91f-b42410de896425ac"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 8,
-      "name": "test_under_has_to_name_a_system: the top record of a branch is of type system",
+      "name": "test_under_has_to_name_a_system: The top of a branch, a record with records beneath it, is of type system",
       "fingerprint": "8475-7adcf7a3fd155793"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 8,
-      "name": "test_a_record_that_holds_records_and_is_no_system_is_a_structure_issue: the top record of a branch is of type system",
+      "name": "test_a_record_that_holds_records_and_is_no_system_is_a_structure_issue: The top of a branch, a record with records beneath it, is of type system",
       "fingerprint": "36dc-d863371e60eb79f0"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 4,
-      "name": "test_a_records_required_topics_are_the_union_of_its_types_in_reading_order: it may have a second type",
+      "name": "test_a_records_required_topics_are_the_union_of_its_types_in_reading_order: It may have a second type",
       "fingerprint": "2758-7748886f90fe2fcc"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 5,
-      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: it answers purpose, scope with context, components with responsibilities, and conventions",
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: It answers purpose, scope with context, components with responsibilities, and conventions",
       "fingerprint": "7f83-4b15684afb9c2640"
     }
   ],

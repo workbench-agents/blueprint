@@ -35,6 +35,12 @@
       "fingerprint": "02ee-fcecf97e0dd6de7f"
     },
     {
+      "file": "tests/github/workflows/test_records.py",
+      "lines": 2,
+      "name": "test_the_check_runs_on_every_pull_request_and_on_each_push_to_main: one check refuses records with a fault",
+      "fingerprint": "5bf0-5089bb6cb3bedda3"
+    },
+    {
       "file": "tests/github/workflows/test_stale_units.py",
       "lines": 30,
       "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: the other refuses stale units, on each pull request",

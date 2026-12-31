@@ -42,6 +42,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 14,
+      "name": "test_a_write_that_fails_names_every_unit_recorded_before_it_and_no_other: a write that fails names the units written before it",
+      "fingerprint": "1437-e223ffaa32671d70"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 15,
       "name": "test_a_write_that_fails_names_the_units_recorded_before_it: a write that fails names the units written before it",
       "fingerprint": "cb01-18fdb11a4eb1c5d7"

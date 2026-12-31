@@ -130,8 +130,8 @@ COMMANDS = [
     Command(
         "links",
         "check",
-        "Report every unit whose code, tests or cited units changed since it was linked, and why, with each "
-        "record's spread of states.",
+        "Report every unit whose code, tests or cited units changed since it was linked, and why, with the units "
+        "never linked and each record's spread of states.",
         check,
     ),
     Command(

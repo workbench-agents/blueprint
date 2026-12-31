@@ -1,37 +1,61 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "4ee1a3518afad381",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 2,
-      "name": "show: misplaced units: A rule the record breaks while every file was used sits in an ok reply",
-      "fingerprint": "165c-c4a68e47a48c34f9"
+      "lines": 6,
+      "name": "show: A misplaced unit or an empty required place sits in an ok reply",
+      "fingerprint": "165c-39c246a0dff37e9b"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 36,
-      "name": "validate_all, validate: All that record validate reports sits in an ok reply",
-      "fingerprint": "5a0c-72753ff8a3533654"
+      "lines": 35,
+      "name": "validate_all, validate: All that record validate reports sits in an ok reply, damaged files too",
+      "fingerprint": "5a0c-050d4f108910173b"
     }
   ],
   "proofs": [
     {
       "file": "tests/github/workflows/test_records.py",
       "lines": 14,
-      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: All that record validate reports sits in an ok reply",
+      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: All that record validate reports sits in an ok reply, damaged files too",
       "fingerprint": "02ee-fcecf97e0dd6de7f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 31,
+      "name": "test_a_unit_whose_place_the_record_does_not_allow_is_returned_as_misplaced_and_covers_nothing: A misplaced unit or an empty required place sits in an ok reply",
+      "fingerprint": "af34-8ef784edb92dc52b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 10,
+      "name": "test_a_system_has_no_state_while_the_file_of_a_record_beneath_it_cannot_be_used: All that record validate reports sits in an ok reply, damaged files too",
+      "fingerprint": "ddb1-941942b1f6c37f34"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 5,
+      "name": "test_a_record_file_that_cannot_be_read_hides_whether_the_record_may_hold_records: All that record validate reports sits in an ok reply, damaged files too",
+      "fingerprint": "9173-bd2acee20433aa10"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 18,
-      "name": "damaged files too",
+      "name": "test_a_broken_record_is_validated_with_the_status_ok_since_its_faults_are_the_answer: All that record validate reports sits in an ok reply, damaged files too",
       "fingerprint": "e98a-ac4f01f8003efb53"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 23,
+      "name": "test_a_faulty_record_file_is_an_issue_and_the_units_are_still_checked: All that record validate reports sits in an ok reply, damaged files too",
+      "fingerprint": "af34-273cfb19c96733e8"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 11,
-      "name": "test_a_misplaced_unit_is_an_issue_with_the_problem_and_fix_of_record_show: A rule the record breaks while every file was used sits in an ok reply",
+      "name": "test_a_misplaced_unit_is_an_issue_with_the_problem_and_fix_of_record_show: A misplaced unit or an empty required place sits in an ok reply",
       "fingerprint": "1433-87d05365d47ac21c"
     }
   ],

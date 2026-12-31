@@ -3,10 +3,10 @@ from pathlib import Path
 
 from blueprint.links import batch, linking
 from blueprint.links.code import content_of, located
-from blueprint.links.impact import OF_THE_UNIT, HighImpact, level
+from blueprint.links.impact import HighImpact, level
 from blueprint.links.model import LinksFile, NewLinks, NewPlace, Place
 from blueprint.links.report import Report
-from blueprint.links.stale import Kind, Reason
+from blueprint.links.stale import Kind
 from blueprint.record.loaded import Loaded
 from blueprint.shared import repo
 from blueprint.shared.args import Usage, parse
@@ -38,7 +38,7 @@ COLUMNS = ("Unit", "Verdict", "Sure", "Impact", "Reason", "What happens")
 
 @dataclass(frozen=True)
 class Flags:
-    # The units named with each flag: approved on the user's word, own_change on the agent's (sync:D027).
+    # The units named with each flag: approved on the user's word, own_change on the agent's (sync:D028).
     approved: list[str]
     own_change: list[str]
 
@@ -122,23 +122,31 @@ def action_of(judged: Judgement, found: Report, new: LinksFile | None, flags: Fl
         return Action.RAISE
     if judged.unit in flags.approved:
         return Action.LINKED
+    own = judged.unit in flags.own_change
     if found.never_linked(judged.unit):
-        return Action.ASK if judged.confidence is Confidence.LOW else Action.LINKED
-    if judged.confidence is not Confidence.HIGH:
+        sure = judged.confidence is not Confidence.LOW
+    else:
+        little = judged.unit not in found.stale or not found.impact_of(judged.unit)
+        sure = judged.confidence is Confidence.HIGH and (little or own)
+    if not sure:
         return Action.ASK
-    if judged.unit not in found.stale or not found.impact_of(judged.unit):
-        return Action.LINKED
-    return Action.LET_THROUGH if judged.unit in flags.own_change else Action.ASK
+    return Action.LET_THROUGH if own else Action.LINKED
+
+
+def reworded(found: Report, unit: str) -> bool:
+    # Its title or its statement. A stale unit that only cites others than before is not.
+    short_name, _, number = unit.partition(":")
+    return found.records[short_name].units.sound[number].wording != found.linked[unit].wording
 
 
 def check_own_changes(found: Report, own_change: list[str]) -> None:
-    # The rule of sync:D027, each part a fact read from the files, as --own-change is the agent's word alone. A unit
-    # that is not stale needs no flag, and is let be, so that the same call can be sent again.
+    # The part of sync:D028 that the files can tell, as --own-change is the agent's word alone. A unit that is not stale
+    # need not be reworded, so that the same call can be sent again.
     wrong = []
     for name in own_change:
-        if matters := [why for why in found.impact_of(name) if why in OF_THE_UNIT]:
-            wrong.append(f"{name} is not a small decision ({', '.join(matters)})")
-        elif name in found.stale and Reason.UNIT_REVISED not in found.stale[name].reasons:
+        if matters := [why for why in found.impact_of(name) if why is not HighImpact.PROOF_CHANGED]:
+            wrong.append(f"the impact of {name} is high for more than an edited test ({', '.join(matters)})")
+        elif name in found.stale and not reworded(found, name):
             wrong.append(f"{name} was not reworded since it was linked")
     if wrong:
         raise RefusalError(
@@ -206,7 +214,7 @@ def shown(judged: Judgement, action: Action, found: Report, new: LinksFile | Non
 
 HAPPENS = {
     Action.LINKED: "linked",
-    Action.LET_THROUGH: "linked without asking, a small change of the session's own",
+    Action.LET_THROUGH: "linked, a small change of the session's own",
     Action.ASK: "waits for the user",
     Action.RAISE: "the user decides",
 }

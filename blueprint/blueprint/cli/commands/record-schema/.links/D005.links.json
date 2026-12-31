@@ -23,6 +23,12 @@
       "fingerprint": "6561-74428e71e231bd46"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 4,
+      "name": "test_every_unknown_type_is_named_in_one_refusal: it is refused as invalid_input, each unknown name named",
+      "fingerprint": "b561-822ff00f7ecb562c"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/shared/test_described.py",
       "lines": 2,
       "name": "test_the_description_of_the_set_names_each_member_with_its_own: the hint lists every type with its description",

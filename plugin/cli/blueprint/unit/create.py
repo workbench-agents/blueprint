@@ -50,7 +50,7 @@ def create(args: list[str]) -> dict[str, object]:
         same = repeated(units, new, kind)
         if same is not None:
             return reply(folder, same)
-        check_of(folder, units.numbers, new, None)
+        check_of(folder, units, new, None)
         check_links(root, folder, units.numbers, new, None)
         check_place(folder, record, outline, new, None)
         check_title(folder, units, new, kind, None)

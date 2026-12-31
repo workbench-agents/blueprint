@@ -48,9 +48,9 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 19,
-      "name": "test_remove_checks_and_deletes_under_the_repositorys_lock_and_checks_git_under_the_records_too: It removes them through the step record remove uses",
-      "fingerprint": "b2e0-df81a640afc06bf9"
+      "lines": 22,
+      "name": "test_every_step_of_a_removal_runs_under_its_locks: It removes them through the step record remove uses",
+      "fingerprint": "6aaf-ab284c5daf521cfd"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
@@ -84,9 +84,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 5,
-      "name": "test_remove_holds_the_records_lock: It removes them through the step record remove uses; test_remove_holds_the_records_lock: It does so under the record's own lock",
-      "fingerprint": "79cc-672359094a3eb63c"
+      "lines": 6,
+      "name": "test_remove_checks_what_git_holds_and_deletes_under_the_records_lock: It removes them through the step record remove uses; test_remove_checks_what_git_holds_and_deletes_under_the_records_lock: It does so under the record's own lock",
+      "fingerprint": "4169-989190e298a87f3c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 17,
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: It checks every unit before it removes any",
+      "fingerprint": "2616-f54511bfccbb588e"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
@@ -127,8 +133,8 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 5,
-      "name": "test_what_git_holds_is_checked_under_the_records_lock: It does so under the record's own lock",
-      "fingerprint": "b612-340cc2536fadc086"
+      "name": "test_remove_waits_while_a_unit_left_behind_is_damaged: It checks every unit before it removes any",
+      "fingerprint": "4259-57ff5d2b76253a2a"
     }
   ],
   "references": {

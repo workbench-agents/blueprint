@@ -1,7 +1,7 @@
 {
   "id": "D034",
   "title": "links check also returns the units never linked and each record's spread",
-  "statement": "Beside stale, `links check` returns moved ([[D040]]); planned, every planned unit; system_unlinked, a system's units with no link; and records, each record's state, its units' states and how many are stale. A stale unit is its answer, in an ok reply; a damaged unit or links file fails it ([[fault:D008]]).",
+  "statement": "Beside stale, `links check` returns moved ([[D040]]); planned, every planned unit; system_unlinked, a system's units with no link; and records, each record's state as [[record-show:D012]] tells it, and how many are stale. A stale unit is its answer, in an ok reply; a damaged unit or links file fails it ([[fault:D008]]).",
   "why": "The merge gate counts stale units from the reply and lets the planned ones through ([[lifecycle:D009]]), so a stale unit is no failure of the command itself. A damaged unit is never taken for a revised one. system_unlinked is apart from planned, as most of its units wait for no code ([[D042]], #544). This was delegated (U4).",
   "topic": "interface"
 }

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "92de0b5ba0cc045f",
   "anchors": [
     {
@@ -36,6 +36,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 5,
+      "name": "test_each_type_requires_its_topics_and_under_them_its_sections: it covers the types, the topics and the required sections",
+      "fingerprint": "7f83-4b15684afb9c2640"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
       "lines": 9,
       "name": "test_the_topics_are_one_list_in_reading_order_each_described_once: it covers the types, the topics and the required sections",
       "fingerprint": "ae91-9f0999d2ec53ba4c"
@@ -49,6 +55,6 @@
   ],
   "references": {
     "outline:D001": "5585654bc41382a5",
-    "outline:D006": "24686e1d87760ae3"
+    "outline:D006": "1f8e5367970f36e8"
   }
 }
