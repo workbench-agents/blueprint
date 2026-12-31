@@ -13,7 +13,7 @@ If the button is missing or the form refuses you, email [dimalurie@gmail.com](ma
 
 A flaw in the latest release, or on `main` before it is released, is looked at, and a fix ships in a new release; an older release is not patched.
 
-Blueprint is not usable yet (see the [README](https://github.com/workbench-agents/blueprint#readme)), so no one should depend on it today.
+Blueprint is a work in progress, not ready for real work (see the [README](https://github.com/workbench-agents/blueprint#readme)), so no one should depend on it today.
 
 ## What to expect
 
