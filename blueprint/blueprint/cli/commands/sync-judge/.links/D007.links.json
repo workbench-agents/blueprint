@@ -43,5 +43,11 @@
   ],
   "references": {
     "sync:D016": "1b59ea1c35b7d19e"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "The same, when the name's words begin before the claim's",
+      "note": "Leave (^|: |; ) out of the pattern at model.py 176 and every test stays green: 'login: it never refuses', sent under the claim 'refuses', is kept, so the place is named after another claim. test_a_name_that_holds_the_claim_already_is_kept_as_it_is has only the other side ('check: login' under 'log'). A case such as names('login', 'check: relogin') == ['check: relogin: login'] would prove it. Tried in a scratch copy of the function."
+    }
+  ]
 }

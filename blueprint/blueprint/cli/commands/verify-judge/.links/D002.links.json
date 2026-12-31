@@ -74,5 +74,11 @@
   "references": {
     "links:D041": "c71cd4ed98a57c46",
     "sync:D016": "1b59ea1c35b7d19e"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "A place whose lines are not UTF-8 is given with its text too",
+      "note": "seen.py:55: with errors=\"replace\" left out of decode, verify show crashes on a linked line that is not UTF-8, and gives no text. No test links such a file: searched tests/plugin/cli for bytes that are not UTF-8, and found them only for badge, repo and stdin."
+    }
+  ]
 }
