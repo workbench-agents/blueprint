@@ -202,6 +202,50 @@ def test_of_has_to_name_another_unit_that_is_there_and_not_lead_back(repo, auth,
     assert "unit revise auth --unit D002" in found[1]["fix"]
 
 
+def test_a_constraint_has_to_name_a_decision(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 7, "R": 2})
+    add_unit(repo, "D001")
+    # A decision whose own file is damaged is still a decision.
+    add_unit(repo, "D002", title="")
+    add_unit(repo, "R001")
+    for unit, of in (("C001", None), ("C002", "C003"), ("C003", "D001"), ("C004", "R001"), ("C005", "D002")):
+        add_unit(repo, unit, **({} if of is None else {"of": of}))
+    add_unit(repo, "C006", of="D009")
+    found = [issue for issue in issues(cli) if issue["unit"] != "D002"]
+    assert kinds(found) == ["reference"] * 4
+    assert [(issue["file"], issue["unit"], issue["problem"]) for issue in found] == [
+        ("C001.json", "C001", "of: it is missing, and a constraint names the decision it follows from."),
+        ("C002.json", "C002", "of: C003 is not a decision, and a constraint names the decision it follows from."),
+        ("C004.json", "C004", "of: R001 is not a decision, and a constraint names the decision it follows from."),
+        ("C006.json", "C006", "of: the record has no unit D009."),
+    ]
+    for issue in found:
+        assert "with of naming the decision it follows from" in issue["fix"]
+        assert f"unit revise auth --unit {issue['unit']}" in issue["fix"]
+
+
+def test_a_decision_or_a_rejected_approach_may_belong_to_a_unit_that_is_no_decision(repo, auth, cli):
+    edit_record(repo, next_number={"D": 3, "C": 2, "R": 3})
+    add_unit(repo, "D001")
+    add_unit(repo, "C001", of="D001")
+    add_unit(repo, "D002", of="C001")
+    add_unit(repo, "R001", of="C001")
+    add_unit(repo, "R002", of="R001")
+    assert issues(cli) == []
+
+
+def test_a_constraint_with_a_topic_passes_once_revised_as_its_fix_says(repo, auth, cli):
+    edit_record(repo, next_number={"D": 2, "C": 2, "R": 1})
+    add_unit(repo, "D001")
+    add_unit(repo, "C001", topic="interface", section="failure")
+    [issue] = issues(cli)
+    assert "all its fields but topic and section" in issue["fix"]
+    revised = {"title": "Mended", "statement": "A statement.", "why": "A reason.", "of": "D001"}
+    code, reply = cli("unit", "revise", "auth", "--unit", "C001", stdin=revised)
+    assert code == 0, reply
+    assert issues(cli) == []
+
+
 def test_every_unit_of_a_circle_that_follows_sound_ones_is_reported(repo, auth, cli):
     edit_record(repo, next_number={"D": 6, "C": 1, "R": 1})
     add_unit(repo, "D001")

@@ -1,0 +1,8 @@
+{
+  "id": "D002",
+  "title": "It takes no argument, and reads the pin and the default branch",
+  "statement": "It takes no argument. It reads the pin in .workbench.toml, and from git the address of the remote origin and its default branch.",
+  "why": "All of it is in the repository already, as for [[badge-setup:D006]]. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}

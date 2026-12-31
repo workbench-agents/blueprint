@@ -1,0 +1,8 @@
+{
+  "id": "D004",
+  "title": "A run makes both checks and prints all that is wrong",
+  "statement": "A run makes the second check also when the first failed. It prints the issues of every invalid record, or the CLI's refusal to give them, and each stale unit with its reasons and the lines that changed.",
+  "why": "One run then shows everything there is to fix. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

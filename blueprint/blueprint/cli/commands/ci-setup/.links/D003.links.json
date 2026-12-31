@@ -1,0 +1,39 @@
+{
+  "state": "verified",
+  "wording": "a0b0019cbda4cf30",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/ci/workflow.yml",
+      "lines": 1,
+      "name": "no pin: With no pin it fails",
+      "fingerprint": "c6e6-c6e6439937f56bb3"
+    },
+    {
+      "file": "plugin/cli/blueprint/ci/workflow.yml",
+      "lines": 4,
+      "name": "the version and the command: The workflow holds no Blueprint version: it reads the pin on each run and checks with that release",
+      "fingerprint": "794a-87e256c12f0b3b10"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 7,
+      "name": "test_it_runs_the_release_the_repository_pins_from_blueprints_repository: The workflow holds no Blueprint version: it reads the pin on each run and checks with that release",
+      "fingerprint": "6902-dc78be3eafddef63"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 8,
+      "name": "test_the_pin_is_read_whatever_its_line_endings_and_under_an_indented_header: The workflow holds no Blueprint version: it reads the pin on each run and checks with that release",
+      "fingerprint": "af34-979d87eb99be73b9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 5,
+      "name": "test_with_no_pin_it_fails_and_fetches_nothing: With no pin it fails",
+      "fingerprint": "4772-61e5cab6ade40fd3"
+    }
+  ],
+  "references": {}
+}
