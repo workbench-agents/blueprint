@@ -247,5 +247,11 @@
   ],
   "references": {
     "sync:D010": "c52ac6409d415307"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "the same text sent from another file is neither gained nor lost",
+      "note": "commands.py:61: return `elsewhere` without the pass over the other files (in_its_file=False). A place whose text is sent from another file is then told as gained and lost, though links:D030 calls it the same link. All tests of gained/lost stay green: P9's renamed file is already renamed in kept_places, P12 has the copy in its own file. Case missing: lines lost with their file after a squash merge, or a copy sent in place of the original, exact text; expect gained == lost == []."
+    }
+  ]
 }
