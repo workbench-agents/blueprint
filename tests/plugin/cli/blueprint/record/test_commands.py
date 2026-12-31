@@ -186,6 +186,13 @@ def test_type_adds_the_topics_and_sections_of_the_types_named_only(cli):
     assert interface["sections"]["handoff"].startswith("What it leaves when it ends")
 
 
+def test_with_a_type_named_the_schema_and_the_types_not_named_are_still_there(cli):
+    bare = cli("record", "schema")[1]
+    named = cli("record", "schema", "--type", "agent")[1]
+    assert named["schema"] == bare["schema"]
+    assert named["types"] == bare["types"] | {"agent": named["types"]["agent"]}
+
+
 def test_a_type_has_the_same_description_named_or_not(cli):
     bare = cli("record", "schema")[1]["types"]
     named = cli("record", "schema", *(word for name in bare for word in ("--type", name)))[1]["types"]
@@ -511,6 +518,16 @@ def test_every_unit_and_links_file_of_every_other_record_is_searched_for_referen
     assert "payments/D002.json names auth:D001" in reply["message"]
     assert "payments/.links/D002.links.json names auth:D001" in reply["message"]
     assert "once that unit no longer cites them, `blueprint unit link" in reply["hint"]
+
+
+def test_each_record_that_refers_to_the_one_to_remove_is_named(two_records, cli):
+    for name in ("blueprint", "billing"):
+        citing = UNIT | {"title": "Sign in first", "statement": "Signs in as [[auth:D001]] says."}
+        assert cli("unit", "create", name, "--kind", "D", stdin=citing)[0] == 0
+    code, reply = cli("record", "remove", "auth")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "blueprint/D001.json names auth:D001" in reply["message"]
+    assert "billing/D002.json names auth:D001" in reply["message"]
 
 
 def test_a_unit_file_a_merge_left_in_conflict_still_stops_the_removal_of_what_it_cites(two_records, cli):

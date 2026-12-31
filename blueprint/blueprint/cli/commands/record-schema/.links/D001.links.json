@@ -53,6 +53,12 @@
       "fingerprint": "4adb-03a6a39bff4c3207"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 5,
+      "name": "test_with_a_type_named_the_schema_and_the_types_not_named_are_still_there: --type, repeatable, adds for the types named their topics and required sections, all described; test_with_a_type_named_the_schema_and_the_types_not_named_are_still_there: record schema returns the schema of a record and every type with its one-line description",
+      "fingerprint": "dc99-dc66bf63f63316bf"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_model.py",
       "lines": 7,
       "name": "test_the_schema_holds_only_the_fields_the_caller_writes: record schema returns the schema of a record and every type with its one-line description",
@@ -71,15 +77,5 @@
       "fingerprint": "9f6b-1629d4ad4cac2ba6"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "With --type the reply still has the schema: the flag adds",
-      "note": "No test reads `schema` from a call with --type. Break: commands.py:72, `schema` put in only when `named` is empty, as `detail` is at :73. Followed P1-P6 and every other test that calls record schema (record/test_commands.py:173-196, topics/test_model.py:18, cli/test_main.py:154): all stay green."
-    },
-    {
-      "claim": "With --type the types not named are still listed with their description",
-      "note": "Break: commands.py:71, `for name in named or TypeName`, so with --type only the named types are listed. P2 looks only at which types have topics; P3 and P6 name every type; P5 reads the named one. No other test calls it with --type and looks at the rest."
-    }
-  ]
+  "references": {}
 }

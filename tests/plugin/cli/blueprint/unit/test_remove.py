@@ -111,6 +111,17 @@ def test_remove_refuses_a_unit_named_elsewhere(three, repo, cli, where):
     assert ("blueprint unit link" in reply["hint"]) == where.startswith(".links")
 
 
+@pytest.mark.parametrize("numbers", [("R001", "D002"), ("D002", "R001")])
+def test_none_of_several_units_is_removed_while_one_of_them_is_named_elsewhere(three, repo, cli, numbers):
+    path = three / "D001.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"statement": "As [[R001]] says."}))
+    commit_all(repo)
+    code, reply = cli("unit", "remove", "auth", *(word for number in numbers for word in ("--unit", number)))
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "auth/D001.json names auth:R001" in reply["message"]
+    assert all((three / f"{number}.json").is_file() for number in numbers)
+
+
 def test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again(three, repo, cli):
     # The usual case: the unit is linked and still cites the one to remove.
     path = three / "D001.json"
