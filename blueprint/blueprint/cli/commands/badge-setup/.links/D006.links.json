@@ -5,32 +5,8 @@
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 1,
-      "name": "ON_GITHUB: It reads the address of origin from git",
-      "fingerprint": "3267-3267b448c8f4f6af"
-    },
-    {
-      "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 1,
       "name": "SETUP: It takes no argument",
       "fingerprint": "3b13-3b13f7bfae901b5e"
-    },
-    {
-      "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 3,
-      "name": "default_branch: It reads the default branch from git",
-      "fingerprint": "31d2-8c46246102445471"
-    },
-    {
-      "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 1,
-      "name": "on_github, the name: It reads the address of origin from git",
-      "fingerprint": "e386-e3868c7c8ddabe03"
-    },
-    {
-      "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 2,
-      "name": "on_github: It reads the address of origin from git",
-      "fingerprint": "bb40-5c860ff5f01702d1"
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
@@ -40,18 +16,42 @@
     },
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
-      "lines": 1,
-      "name": "setup, the branch: It reads the default branch from git",
-      "fingerprint": "0a5f-0a5feebf22df5769"
-    },
-    {
-      "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 2,
       "name": "setup, the coverage table: It reads the pin and the coverage table",
       "fingerprint": "33df-1663b96150e5d6c6"
     },
     {
-      "file": "plugin/cli/blueprint/badge/commands.py",
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "ON_GITHUB: It reads the address of origin from git",
+      "fingerprint": "3267-3267b448c8f4f6af"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 2,
+      "name": "default_branch: It reads the default branch from git",
+      "fingerprint": "db90-2a9eb7231e0dd9d5"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "on_github, the name: It reads the address of origin from git",
+      "fingerprint": "e386-e3868c7c8ddabe03"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 2,
+      "name": "on_github: It reads the address of origin from git",
+      "fingerprint": "bb40-5c860ff5f01702d1"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "setup, the branch: It reads the default branch from git",
+      "fingerprint": "86d9-86d9a14b7f5c60f3"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
       "lines": 1,
       "name": "setup, the pin: It reads the pin and the coverage table",
       "fingerprint": "2e76-2e76895d0cae7deb"

@@ -1,0 +1,59 @@
+{
+  "state": "verified",
+  "wording": "22c9849f8ecff710",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "PLAIN_BRANCH: With no default branch known and plainly named it is refused as not_allowed_now, with what to do first",
+      "fingerprint": "d345-d345d5d30ce0a48e"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 18,
+      "name": "default_branch: With no default branch known and plainly named it is refused as not_allowed_now, with what to do first",
+      "fingerprint": "231a-44187aa9f991a7cb"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 11,
+      "name": "on_github: With no origin on github.com it is refused as not_allowed_now, with what to do first",
+      "fingerprint": "b5e7-33a9cee6422e8b9b"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 6,
+      "name": "write, no pin: With no pin it is refused as not_allowed_now, with what to do first",
+      "fingerprint": "2e76-3fe59c1a162e3f43"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 15,
+      "name": "write, refusals before the write: Nothing is written then",
+      "fingerprint": "2e76-3c4d3d35911d5634"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 17,
+      "name": "test_a_repository_whose_place_on_github_is_not_known_is_refused: With no origin on github.com it is refused as not_allowed_now, with what to do first; test_a_repository_whose_place_on_github_is_not_known_is_refused: With no default branch known and plainly named it is refused as not_allowed_now, with what to do first",
+      "fingerprint": "af34-65e0604bce1cebc0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 6,
+      "name": "test_a_repository_that_pins_no_release_is_refused: With no pin it is refused as not_allowed_now, with what to do first; test_a_repository_that_pins_no_release_is_refused: Nothing is written then",
+      "fingerprint": "0b49-8b063b3c92c475aa"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 13,
+      "name": "test_a_repository_whose_place_on_github_is_not_known_is_refused: With no origin on github.com it is refused as not_allowed_now, with what to do first; test_a_repository_whose_place_on_github_is_not_known_is_refused: With no default branch known and plainly named it is refused as not_allowed_now, with what to do first; test_a_repository_whose_place_on_github_is_not_known_is_refused: Nothing is written then",
+      "fingerprint": "af34-1d6d2ff1a18a8bb7"
+    }
+  ],
+  "references": {
+    "badge-setup:D007": "22c9849f8ecff710"
+  }
+}

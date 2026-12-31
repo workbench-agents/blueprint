@@ -1,7 +1,7 @@
 {
   "id": "D003",
   "title": "Around the commands are their callers, the launcher and the reply",
-  "statement": "Skills, agents, the plugin's hooks, the checks of a pull request and a user at a terminal call the commands through the launcher, and the workflow `badge setup` writes calls them through uvx. They act on a reply's status, its fields or both. What every reply of the CLI follows, a command's included, is in `reply`.",
+  "statement": "Skills, agents, the plugin's hooks, the checks of a pull request and a user at a terminal call the commands through the launcher, and the workflows `badge setup` and `ci setup` write call them through uvx. They act on a reply's status, its fields or both. What every reply of the CLI follows, a command's included, is in `reply`.",
   "why": "The reply is shared with the launcher and with a crash, which are not commands.",
   "topic": "scope",
   "section": "context"

@@ -1,6 +1,6 @@
 {
   "state": "verified",
-  "wording": "4f812449441d3fa9",
+  "wording": "8b41d56ed7ac68c6",
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
@@ -34,6 +34,12 @@
     },
     {
       "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "the check on GitHub: It asks before it adds the check of ci-setup:D001",
+      "fingerprint": "1f84-1f841a213365fd99"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
       "lines": 26,
       "name": "the top record and the first beneath it: It creates the top record and the ones beneath it",
       "fingerprint": "58ec-3c82f77f17fedb3a"
@@ -48,7 +54,7 @@
       "file": "plugin/skills/init/SKILL.md",
       "lines": 1,
       "name": "what does not exist yet: It says what Blueprint cannot do yet",
-      "fingerprint": "bec0-bec078c346060fe3"
+      "fingerprint": "0694-06946a3e380e671e"
     }
   ],
   "proofs": [
@@ -66,6 +72,12 @@
     },
     {
       "file": "tests/plugin/skills/init/test_skill.py",
+      "lines": 8,
+      "name": "test_the_skill_asks_about_the_check_and_adds_none_on_a_no: It asks before it adds the check of ci-setup:D001",
+      "fingerprint": "a198-0ccef5754114ba15"
+    },
+    {
+      "file": "tests/plugin/skills/init/test_skill.py",
       "lines": 5,
       "name": "test_the_skill_is_named_after_its_folder_and_says_when_to_use_it: The plugin ships the skill init",
       "fingerprint": "bd5a-dd78929736de26f2"
@@ -77,5 +89,7 @@
       "fingerprint": "622d-e3756647bbc5c57e"
     }
   ],
-  "references": {}
+  "references": {
+    "ci-setup:D001": "0107d0f9b966beec"
+  }
 }

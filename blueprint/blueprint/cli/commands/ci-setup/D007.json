@@ -1,0 +1,8 @@
+{
+  "id": "D007",
+  "title": "A run that gets no answer fails",
+  "statement": "When the pinned release cannot be fetched, or a check is refused or gives no answer, as for a damaged links file, the run fails and says so.",
+  "why": "A check that passes without having checked is worse than none. Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}
