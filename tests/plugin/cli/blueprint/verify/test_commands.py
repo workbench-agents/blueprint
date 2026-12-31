@@ -283,6 +283,13 @@ def test_the_same_finding_again_writes_nothing_though_the_code_moved(linked, cli
     assert links_file(linked, "D001").read_bytes() == before
 
 
+def test_another_finding_with_the_same_verdict_takes_the_place_of_the_first(linked, cli):
+    found_unproven(cli)
+    [unit] = judge(cli, judged(cli, PROVEN, UNPROVEN | {"claim": "never sleeps"}))["units"]
+    assert (unit["verdict"], unit["written"]) == ("unproven", True)
+    assert kept(cli) == [{"claim": "never sleeps", "note": "No test logs in."}]
+
+
 def test_a_unit_judged_unproven_can_still_be_named_and_is_shown_without_what_was_found(linked, cli):
     [before] = show(cli, "auth", "--unit", "D001")["units"]
     found_unproven(cli)
@@ -680,6 +687,18 @@ def test_a_judgement_with_wrong_ids_alone_is_invalid(linked, cli, wrong, told):
     reply = refused(cli, judged(cli, PROVEN | wrong))
     assert reply["error"] == "invalid_input"
     assert told in reply["message"]
+
+
+def test_the_tenth_place_is_named_by_its_id_like_the_others(linked, cli):
+    (linked / "tests" / "test_ten.py").write_text(
+        "".join(f"def test_{n}():\n    assert login({n})\n" for n in range(10))
+    )
+    git(linked, "add", "-A")
+    proofs = [{"file": "tests/test_ten.py", "start": 2 * n + 1, "end": 2 * n + 2} for n in range(10)]
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK | {"proofs": proofs})[0] == 0
+    used = [{"proof": f"P{n}", "breaks": "return None in login"} for n in range(1, 11)]
+    [unit] = judge(cli, judged(cli, PROVEN | {"proofs": used}))["units"]
+    assert (unit["verdict"], unit["idle"]) == ("verified", [])
 
 
 def test_the_units_to_fix_are_named_with_the_most_serious_first(linked, cli):

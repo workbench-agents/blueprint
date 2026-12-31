@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "7546a1292d3cf31f",
   "anchors": [
     {
@@ -103,19 +103,25 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 6,
-      "name": "test_a_low_confidence_leaves_a_planned_unit_to_the_user: says what happens next; test_a_low_confidence_leaves_a_planned_unit_to_the_user: links what may be linked, and no other unit",
+      "name": "test_a_low_confidence_leaves_a_planned_unit_to_the_user: links what may be linked, and no other unit; test_a_low_confidence_leaves_a_planned_unit_to_the_user: says what happens next",
       "fingerprint": "e24d-623d76d8f8e04606"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
-      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: takes the judgement of units: claims, marks, places and confidence; test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: gives a unit linked before its impact; test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: links what may be linked, and no other unit",
+      "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: links what may be linked, and no other unit; test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: gives a unit linked before its impact; test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: takes the judgement of units: claims, marks, places and confidence",
       "fingerprint": "d81e-8412752cbc89d918"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_a_proof_a_link_gains_is_told: links what may be linked, and no other unit",
+      "fingerprint": "638c-b4b57fc73df8ac4c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 11,
-      "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: gives a unit linked before its impact; test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: links what may be linked, and no other unit",
+      "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: links what may be linked, and no other unit; test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: gives a unit linked before its impact",
       "fingerprint": "b8be-3c20d94bbc514230"
     },
     {
@@ -127,7 +133,7 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 12,
-      "name": "test_a_unit_not_in_step_is_not_linked: gives each unit its verdict; test_a_unit_not_in_step_is_not_linked: says what happens next; test_a_unit_not_in_step_is_not_linked: links what may be linked, and no other unit",
+      "name": "test_a_unit_not_in_step_is_not_linked: links what may be linked, and no other unit; test_a_unit_not_in_step_is_not_linked: says what happens next; test_a_unit_not_in_step_is_not_linked: gives each unit its verdict",
       "fingerprint": "af34-839f65dd1e45d9e0"
     },
     {
@@ -145,13 +151,19 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 5,
+      "name": "test_an_approval_links_the_unit_it_names_and_no_other_that_waits: links what may be linked, and no other unit; test_an_approval_links_the_unit_it_names_and_no_other_that_waits: says what happens next",
+      "fingerprint": "f5d0-192db84dbd19c36d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
       "name": "test_the_judgement_can_be_in_a_file: takes the judgement of units: claims, marks, places and confidence",
       "fingerprint": "86f2-7ef351920fb64464"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 11,
-      "name": "test_the_reply_and_the_table_tell_each_of_several_units_apart: says what happens next; test_the_reply_and_the_table_tell_each_of_several_units_apart: returns the table of the report",
+      "name": "test_the_reply_and_the_table_tell_each_of_several_units_apart: returns the table of the report; test_the_reply_and_the_table_tell_each_of_several_units_apart: says what happens next",
       "fingerprint": "df31-02b89b3c5c3364f2"
     },
     {

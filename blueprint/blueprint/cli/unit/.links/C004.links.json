@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "bb6da2a049b711b0",
   "anchors": [
     {
@@ -41,9 +41,15 @@
       "fingerprint": "90c5-9252004c40338d83"
     },
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 8,
+      "name": "test_each_link_between_two_pieces_of_code_is_checked_and_read: one that names its own record is refused, and the refusal gives the short form",
+      "fingerprint": "b43b-07e7ad27c3a9ba25"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
       "lines": 26,
-      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: one that names its own record is refused, and the refusal gives the short form; test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: links stand in the statement and the why only; a title holds none",
+      "name": "test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: links stand in the statement and the why only; a title holds none; test_a_link_that_names_no_unit_is_refused_and_nothing_is_written: one that names its own record is refused, and the refusal gives the short form",
       "fingerprint": "af34-0bab8ddcf948cc97"
     }
   ],

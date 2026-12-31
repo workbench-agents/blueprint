@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "4f7412d58455027e",
   "anchors": [
     {
@@ -28,6 +28,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 6,
+      "name": "test_a_damaged_unit_is_removed: A unit the record does not have is not_found, and nothing is removed",
+      "fingerprint": "db38-e68305fd3b2453e8"
+    },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 4,

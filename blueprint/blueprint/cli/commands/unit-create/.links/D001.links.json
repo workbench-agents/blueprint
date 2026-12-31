@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "59e3c7cf29d4a119",
   "anchors": [
     {
@@ -69,6 +69,12 @@
       "lines": 6,
       "name": "test_a_missing_or_unknown_kind_is_refused_with_the_three_letters_and_their_meaning: a missing or unknown kind is refused, with the three letters and what each means",
       "fingerprint": "049a-148d28732c75f614"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 4,
+      "name": "test_the_refusal_of_a_kind_says_what_each_letter_stands_for: a missing or unknown kind is refused, with the three letters and what each means",
+      "fingerprint": "04c8-9a3dbf44cc39cf83"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
