@@ -895,6 +895,22 @@ def test_a_file_renamed_in_the_working_tree_alone_is_named_under_both_its_names(
     assert stale(cli)["auth:D001"]["uncommitted"] == ["blueprint/auth/D001.json", "src/auth.py", "src/login.py"]
 
 
+@pytest.mark.parametrize(("committed", "named"), [(True, ["src/auth.py"]), (False, ["src/auth.py", "src/login.py"])])
+def test_a_renamed_file_is_named_by_its_new_name_also_when_the_linked_lines_were_edited(linked, cli, committed, named):
+    steps = "\n".join(f"STEP_{number} = {number}" for number in range(20))  # so that git sees a rename
+    source = linked / "src" / "login.py"
+    source.write_text(f"{source.read_text()}\n{steps}\n")
+    commit(linked, "more steps")
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK | {"proofs": []})[0] == 0
+    commit(linked, "link again")
+    git(linked, "mv", "src/login.py", "src/auth.py")
+    if committed:
+        commit(linked, "rename")
+    edit(linked, "src/auth.py", "return check(user)", "return None")
+    unit = stale(cli)["auth:D001"]
+    assert (unit["reasons"], unit["uncommitted"]) == (["anchor_changed"], named)
+
+
 def test_a_stale_unit_git_does_not_hold_names_its_file_and_not_the_baseline_of_a_unit_it_cites(linked, cli):
     record = linked / "blueprint" / "auth" / "record.json"
     record.write_text(json.dumps(json.loads(record.read_text()) | {"types": ["system", "code"]}))
@@ -950,6 +966,7 @@ def test_the_files_of_units_cited_in_other_records_are_named_also_when_their_rec
     commit(linked, "cite two records")
     assert cli("unit", "revise", "card", "--unit", "D001", stdin=UNIT | {"title": "Reworded"})[0] == 0
     shutil.rmtree(linked / "blueprint" / "auth" / "pay")
+    revised(linked, "D001")  # of auth, which the unit does not cite
     named = ["blueprint/auth/card/D001.json", "blueprint/auth/pay/D001.json"]
     assert stale(cli)["billing:D001"]["uncommitted"] == named
 

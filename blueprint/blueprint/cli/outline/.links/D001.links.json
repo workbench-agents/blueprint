@@ -71,6 +71,18 @@
       "fingerprint": "0468-2809be666e3729d0"
     },
     {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 9,
+      "name": "test_a_wrong_entry_is_found_between_right_ones: it marks a required topic or section not applicable, with a reason",
+      "fingerprint": "0aa4-50b44b4a2f01ca72"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 31,
+      "name": "test_what_the_types_do_not_require_is_refused_and_nothing_is_written: it marks a required topic or section not applicable, with a reason",
+      "fingerprint": "af34-ef218b296918470a"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/outline/test_store.py",
       "lines": 6,
       "name": "test_an_outline_file_that_fits_is_read: both are held in outline.json in the record's folder",

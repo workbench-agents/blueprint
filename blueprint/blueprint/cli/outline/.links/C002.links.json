@@ -17,6 +17,12 @@
     {
       "file": "plugin/cli/blueprint/outline/places.py",
       "lines": 4,
+      "name": "Places.order: the hint lists the places allowed",
+      "fingerprint": "e86b-a434925ad146bc18"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 4,
       "name": "Places.problem, the mark: a place marked not applicable is not allowed either",
       "fingerprint": "240f-6cfc9dba5480536b"
     },
@@ -45,6 +51,12 @@
       "fingerprint": "092e-2529e791444df2b4"
     },
     {
+      "file": "plugin/cli/blueprint/topics/model.py",
+      "lines": 11,
+      "name": "required: a unit names only a topic the record's types require",
+      "fingerprint": "8390-2163e852c375a996"
+    },
+    {
       "file": "plugin/cli/blueprint/unit/create.py",
       "lines": 1,
       "name": "create: on a write another place is refused as invalid_input",
@@ -64,6 +76,18 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 5,
+      "name": "test_a_section_two_types_require_is_one_place: a unit names only a topic the record's types require; test_a_section_two_types_require_is_one_place: only a section the types require or the record declares",
+      "fingerprint": "a5c8-e19aaef3051a80b5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_text.py",
+      "lines": 45,
+      "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: the hint lists the places allowed",
+      "fingerprint": "99c7-f2be2cbcd3b3c37a"
+    },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",
       "lines": 20,

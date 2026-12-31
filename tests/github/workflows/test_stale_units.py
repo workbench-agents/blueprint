@@ -61,19 +61,23 @@ def test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read(tmp_path, 
     assert said in result.stdout
 
 
-def test_every_stale_unit_is_printed_with_its_reasons_and_the_lines_that_changed(tmp_path):
+def test_every_stale_unit_is_printed_with_its_reasons_and_the_lines_that_changed_or_were_lost(tmp_path):
     folder = tmp_path / "blueprint" / "auth"
     folder.mkdir(parents=True)
     record = AUTH | {"schema_version": 1, "next_number": {"D": 3, "C": 1, "R": 1}}
     (folder / "record.json").write_text(json.dumps(record))
     code = "def login(user):\n    return check(user)\n"
-    (tmp_path / "a.py").write_text(code)
     anchor = {"file": "a.py", "lines": 2, "fingerprint": code_fingerprint(code), "name": "login"}
+    for file in ("a.py", "b.py"):
+        (tmp_path / file).write_text(code)
     for number in ("D001", "D002"):
         add_unit(tmp_path, number)
-        write_links(tmp_path, number, json.dumps(LINKED_LINKS | {"anchors": [anchor], "proofs": []}))
+        write_links(
+            tmp_path, number, json.dumps(LINKED_LINKS | {"anchors": [anchor, anchor | {"file": "b.py"}], "proofs": []})
+        )
     commit_all(tmp_path)
     (tmp_path / "a.py").write_text(code.replace("check", "find"))
+    (tmp_path / "b.py").unlink()
     launcher = tmp_path / "plugin" / "bin" / "blueprint"
     launcher.parent.mkdir(parents=True)
     launcher.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{CLI / "run.py"}" "$@"\n')
@@ -83,8 +87,9 @@ def test_every_stale_unit_is_printed_with_its_reasons_and_the_lines_that_changed
 
     assert result.returncode == 1, result.stdout + result.stderr
     for unit in ("auth:D001", "auth:D002"):
-        assert f"::error::{unit} is stale: anchor_changed, unit_revised\n" in result.stdout
+        assert f"::error::{unit} is stale: anchor_changed, anchor_lost, unit_revised\n" in result.stdout
         assert f"::error file=a.py,line=1,endLine=2::{unit}: anchor changed (login)\n" in result.stdout
+        assert f"::error file=b.py,line=1,endLine=2::{unit}: anchor lost (login)\n" in result.stdout
 
 
 def test_the_check_runs_on_every_pull_request_and_on_each_push_to_main():
