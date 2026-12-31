@@ -1,7 +1,13 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "45c2f002399dfef8",
   "anchors": [
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 1,
+      "name": "the wordings of every record: Stale when the wording of a cited unit differs",
+      "fingerprint": "1904-190486b3c2f943fd"
+    },
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 20,
@@ -87,6 +93,12 @@
       "lines": 6,
       "name": "With none of these it is not stale",
       "fingerprint": "23bf-c64b4aabb9a357de"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 11,
+      "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised: Stale when the wording of a cited unit differs",
+      "fingerprint": "2817-35c46fb62074ffa5"
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",

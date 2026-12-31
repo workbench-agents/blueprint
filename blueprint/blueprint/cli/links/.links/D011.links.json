@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "bd38321d8ef6410d",
   "anchors": [
     {
@@ -97,7 +97,7 @@
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 18,
-      "name": "test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses a file git does not track; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses lines that are all empty, and no others for a blank line; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses lines the file does not have; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: the CLI checks each anchor and each proof, and refuses",
+      "name": "test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses a file git does not track; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses lines the file does not have; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: refuses lines that are all empty, and no others for a blank line; test_an_anchor_that_is_no_real_code_is_refused_with_a_hint_and_nothing_is_written: the CLI checks each anchor and each proof, and refuses",
       "fingerprint": "af34-43304c0a9ff6fc7f"
     },
     {
@@ -111,6 +111,12 @@
       "lines": 43,
       "name": "test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: takes the fingerprints; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: sets the state and the wordings; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: writes the file; test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited_wordings: the agent gives each anchor's and proof's file, lines and optional name",
       "fingerprint": "3e3f-521dd846e82690fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 10,
+      "name": "test_linking_again_replaces_the_anchors_and_proofs_the_unit_had: writes the file",
+      "fingerprint": "8d30-779a80742a9efb53"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",

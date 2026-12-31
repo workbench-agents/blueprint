@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "75bce9e3614cf688",
   "anchors": [
     {
@@ -129,6 +129,12 @@
       "lines": 4,
       "name": "test_a_damaged_links_file_of_a_system_beneath_does_not_stop_a_system_as_its_state_needs_none: A command is stopped only by a damaged file it reads",
       "fingerprint": "4777-0e1687c3714e7079"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 10,
+      "name": "test_a_damaged_links_file_of_any_component_leaves_a_system_with_no_state: A damaged unit or links file stops record show",
+      "fingerprint": "834d-7e81374b967a3ca2"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",

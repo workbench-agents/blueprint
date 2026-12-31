@@ -120,6 +120,15 @@ def test_remove_refuses_a_unit_named_elsewhere(three, repo, cli, where):
     assert ("blueprint unit link" in reply["hint"]) == where.startswith(".links")
 
 
+def test_remove_refuses_a_unit_named_in_a_file_that_comes_after_its_own(three, repo, cli):
+    path = three / "R001.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"statement": "Unlike [[D002]]."}))
+    commit_all(repo)
+    code, reply = cli("unit", "remove", "auth", "--unit", "D002")
+    assert (code, reply["error"]) == (1, "not_allowed_now")
+    assert "auth/R001.json names auth:D002" in reply["message"]
+
+
 @pytest.mark.parametrize("numbers", [("R001", "D002"), ("D002", "R001")])
 def test_none_of_several_units_is_removed_while_one_of_them_is_named_elsewhere(three, repo, cli, numbers):
     path = three / "D001.json"

@@ -277,6 +277,14 @@ def test_of_two_places_with_the_same_text_the_one_left_out_is_told(linked, cli):
     assert [place["file"] for place in unit["lost"]] == ["src/copy.py"]
 
 
+def test_the_same_text_sent_from_another_file_is_neither_gained_nor_lost(linked, cli):
+    (linked / "src/copy.py").write_text((linked / "src/login.py").read_text())
+    commit(linked, "copy login")
+    copy = {"claim": "x", "mark": "holds", "anchors": [ANCHOR | {"file": "src/copy.py"}], "proofs": [PROOF]}
+    [unit] = judge(cli, judged("auth:D001", copy))["units"]
+    assert (unit["gained"], unit["lost"]) == ([], [])
+
+
 @pytest.mark.parametrize(
     ("lines", "lost"),
     [([(4, 5), (8, 9)], 0), ([(1, 9)], 0), ([(4, 8), (8, 9)], 0), ([(4, 8)], 1), ([(4, 5), (9, 9)], 1)],
