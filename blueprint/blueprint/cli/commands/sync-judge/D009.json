@@ -1,7 +1,7 @@
 {
   "id": "D009",
-  "title": "A place whose lines are all still linked is not lost",
-  "statement": "`lost` leaves out a place when each of its lines, but for empty ones, is in a place of the same kind that is sent: it was split or widened, or lies inside another. A place with a line that no place sent holds is lost.",
+  "title": "An unedited place whose lines are all still linked is not lost",
+  "statement": "`lost` leaves out a place when its lines still stand together and each, but for empty ones, is in a place of the same kind that is sent: it was split or widened, or lies inside another. A place that was edited, also by a line put inside it, or that has a line no place sent holds, is lost.",
   "why": "Most places named as lost had only been cut otherwise, and each had to be compared by hand. A line that nobody links any more has to be seen, also by a user who is asked to approve the link. Delegated (U4).",
   "of": "D004"
 }
