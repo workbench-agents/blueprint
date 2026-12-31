@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "1be05317c5cc9eeb",
   "anchors": [
     {
@@ -27,6 +27,12 @@
       "lines": 7,
       "name": "test_revise_writes_the_whole_outline_and_returns_it_with_the_folder: it declares sections and marks required places, with the reason",
       "fingerprint": "ddf8-3a19b3690b71b091"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_commands.py",
+      "lines": 7,
+      "name": "test_several_sections_of_one_topic_are_declared_and_marked_together: it declares sections and marks required places, with the reason",
+      "fingerprint": "d8cc-0f30f924125262c8"
     }
   ],
   "references": {}

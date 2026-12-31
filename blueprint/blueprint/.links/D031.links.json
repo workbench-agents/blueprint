@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "0f2ff7613a2f451e",
   "anchors": [
     {
@@ -45,6 +45,12 @@
       "lines": 8,
       "name": "test_under_has_to_name_a_system: The top of a branch, a record with records beneath it, is of type system",
       "fingerprint": "8475-7adcf7a3fd155793"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 10,
+      "name": "test_a_fault_in_a_nested_records_folder_is_reported_on_that_record_alone: The top of a branch, a record with records beneath it, is of type system",
+      "fingerprint": "ed80-4c8326c24e6e62bf"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
