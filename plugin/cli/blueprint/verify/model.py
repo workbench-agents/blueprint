@@ -27,8 +27,8 @@ NEEDS_NO_TEST_ABOUT = (
     "The claim holds, and no test is worth asking for: only a text for an agent carries it, and an anchor is the line "
     "that says it; or it says that something does not exist, such as a command, a flag or a call to a model, and only "
     "a deliberate addition would end that. The note says which line was read, or what was searched and not found. A "
-    "claim that code carries and a slip could break is none, also when it says what code never does on a path it has, "
-    "such as 'a refusal writes nothing'."
+    "claim that a linked test proves is proven, and one that a slip in a line already there could break is none, such "
+    "as 'a refusal writes nothing'."
 )
 WRONG_LINK_ABOUT = (
     "A claim has no anchor though code could carry it, or its test is not linked, or a linked place serves no claim. "
@@ -43,7 +43,7 @@ class Mark(DescribedEnum):
     NEEDS_NO_TEST = "needs_no_test", NEEDS_NO_TEST_ABOUT
     UNANCHORED = "unanchored", "Code could carry the claim, and none of the anchors does."
     BROKEN = "broken", "The linked code does something else than the claim says."
-    NOT_CODE = "not_code", SyncMark.NOT_CODE.about
+    NOT_CODE = "not_code", f"{SyncMark.NOT_CODE.about} The note says which."
 
 
 class Verdict(DescribedEnum):

@@ -1,7 +1,7 @@
 {
   "id": "D012",
   "title": "An exception another unit settles breaks no claim",
-  "statement": "Before verify calls a claim broken, it looks for a unit that settles the case: in the unit's own record, its rejected approaches too, and where a comment of the code names one. When one does, the claim holds, and the report names the unit that does not cite it.",
-  "why": "In the run over 53 older units, claims came back broken where only a citation was missing. The one that settled the case was in the same record, or named in the code, and was neither given nor cited. Delegated (U4).",
+  "statement": "Before verify calls a claim broken, it looks for a unit that settles the case: in the unit's own record, its rejected approaches too, where a comment of the code names one, and in every other record. When one does, the claim holds, and the report names the unit that does not cite it.",
+  "why": "In the run over 53 older units, claims came back broken where only a citation was missing. Limited to the unit's own record and to comments, 17 of 52 later verifiers met a unit elsewhere that settled the case, and did not know if it counted. Delegated (U4).",
   "topic": "flow"
 }
