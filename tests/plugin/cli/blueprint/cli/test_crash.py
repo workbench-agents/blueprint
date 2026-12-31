@@ -2,10 +2,12 @@ import json
 import platform
 from datetime import UTC, datetime
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from pydantic import BaseModel
 
+from blueprint.cli import crash
 from blueprint.cli.crash import short_path
 from blueprint.cli.main import BUG_FORM, main
 from blueprint.shared.command import Command
@@ -79,6 +81,19 @@ def test_the_report_is_saved_in_the_home_folder_when_no_state_folder_is_set(caps
 
     [saved] = (tmp_path / ".local" / "state" / "blueprint" / "crashes").iterdir()
     assert str(saved) in reply["hint"]
+
+
+@pytest.mark.parametrize("second", [(12, 0, 0, 2), (12, 0, 1, 1)])
+def test_a_later_crash_leaves_the_report_of_an_earlier_one(capsys, monkeypatch, tmp_path, second):
+    # Another process in the same second, and the same process number a second later.
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path))
+    register(monkeypatch, Command("test", "crash", "crashes", crashing))
+    for hour, minute, at, process in ((12, 0, 0, 1), second):
+        clock = SimpleNamespace(now=lambda _, now=datetime(2026, 1, 1, hour, minute, at, tzinfo=UTC): now)
+        monkeypatch.setattr(crash, "datetime", clock)
+        monkeypatch.setattr(crash.os, "getpid", lambda process=process: process)
+        run(capsys, "test", "crash")
+    assert len(list((tmp_path / "blueprint" / "crashes").iterdir())) == 2
 
 
 def test_the_report_says_when_on_what_and_where_it_crashed(capsys, monkeypatch, tmp_path):

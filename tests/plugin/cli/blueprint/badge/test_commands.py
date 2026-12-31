@@ -160,6 +160,11 @@ def test_a_badge_is_cut_to_its_round_corners_and_shaded_and_its_texts_are_centre
     assert len(root.findall(f"{SVG}linearGradient/{SVG}stop")) == 2
     look = {"text-anchor": "middle", "font-size": "110", "transform": "scale(.1)"}
     assert look.items() <= texts.attrib.items()
+    # Each colour fills the badge's height, no text stands above or below it, and what it is cut to is the whole badge.
+    assert {box.attrib["height"] for box in boxes} == {"20"}
+    assert all(100 < int(text.attrib["y"]) < 200 for text in texts)
+    [cut] = root.findall(f"{SVG}clipPath/{SVG}rect")
+    assert (cut.attrib["width"], cut.attrib["height"]) == (root.attrib["width"], "20")
 
 
 def test_a_badge_needs_nothing_outside_its_file(linked, cli):
