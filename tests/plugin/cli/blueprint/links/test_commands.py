@@ -296,8 +296,25 @@ def test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are
     reply = check(cli)
     assert [unit["unit"] for unit in reply["stale"]] == ["auth:D001", "billing:D001"]
     assert reply["planned"] == []
+    assert reply["system_unlinked"] == ["auth:D002"]
     spread = {"state": "partly_built", "unit_states": {"planned": 0, "implemented": 1, "verified": 0}}
+    of = reply["records"]["auth"].pop("state_of")
+    assert "Its own units are not counted" in of
     assert reply["records"] == {"auth": spread | {"stale": 2}, "billing": spread | {"stale": 1}}
+
+
+def test_the_units_of_systems_never_linked_are_named_apart_from_the_planned_ones(linked, cli):
+    # Those of every system, constraints too; no rejected approach, and none of a component.
+    assert check(cli)["system_unlinked"] == []
+    edit_record(linked, types=["system", "code"])
+    for name, types in (("mail", ["system"]), ("billing", ["code"])):
+        sent = AUTH | {"name": name.title(), "short_name": name, "types": types}
+        assert cli("record", "create", "--under", "auth", stdin=sent)[0] == 0
+        for kind in ("D", "C", "R"):
+            assert cli("unit", "create", name, "--kind", kind, stdin=UNIT)[0] == 0
+    reply = check(cli)
+    assert reply["system_unlinked"] == ["auth:D002", "mail:C001", "mail:D001"]
+    assert reply["planned"] == ["billing:C001", "billing:D001"]
 
 
 def test_a_check_writes_no_lines_anew_for_a_unit_that_only_shifted(linked, cli):

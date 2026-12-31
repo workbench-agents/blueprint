@@ -28,6 +28,7 @@ def check(args: list[str]) -> dict[str, object]:
         "stale": [stale_unit(root, found, name, dirty) for name in found.stale],
         "moved": [{"unit": name, "places": [told(place) for place in places]} for name, places in found.moved.items()],
         "planned": found.planned,
+        "system_unlinked": found.system_unlinked,
         "records": {short_name: spread(found, short_name) for short_name in found.records},
     }
 

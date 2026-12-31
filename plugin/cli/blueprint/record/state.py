@@ -16,13 +16,19 @@ class RecordState(DescribedEnum):
         return self.value.replace("_", " ")
 
 
+# Told with a system's state, which else reads as that of its own units.
+OF_COMPONENTS = "The components beneath it. Its own units are not counted: `links check` names those never linked."
+
+
 @dataclass(frozen=True)
 class State:
     state: RecordState
     units: dict[UnitState, int]
+    of_components: bool
 
     def fields(self) -> dict[str, object]:
-        return {"state": self.state.value, "unit_states": {state.value: count for state, count in self.units.items()}}
+        fields = {"state": self.state.value, "unit_states": {state.value: count for state, count in self.units.items()}}
+        return fields | ({"state_of": OF_COMPONENTS} if self.of_components else {})
 
 
 def unit_states(record: Loaded) -> list[UnitState]:
@@ -47,7 +53,7 @@ def state_of(record: Loaded) -> State:
             own[state] += 1
             counts[state] += 1
         states.append(computed(own))
-    return State(combined(states), counts)
+    return State(combined(states), counts, of_components=record.is_system)
 
 
 def computed(counts: dict[UnitState, int]) -> RecordState:
