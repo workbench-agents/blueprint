@@ -169,5 +169,11 @@
   ],
   "references": {
     "badge-setup:D004": "aaf31e17e8c7fa5b"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "Each hint of the launcher says what can be done instead",
+      "note": "bin/blueprint refuses in 8 places. The hint is asserted for no uv (P1) and, in tests not linked, for a pin that names no release and one not found (test_blueprint.py:621, 633). Leave out the second argument of refuse at line 25 (release before the package), 44 (unreadable settings), 92 and 113 (no reply) or 99 (unreadable lock): the hint is empty and every test stays green, as they read only the error or the message. P13 reads Python alone."
+    }
+  ]
 }

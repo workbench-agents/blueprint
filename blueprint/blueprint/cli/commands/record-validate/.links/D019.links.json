@@ -151,5 +151,11 @@
   ],
   "references": {
     "record:D009": "2e72272fc04e0a7c"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "A link in a record's folder is one too, whatever it points at",
+      "note": "P2's one link, loop, points at a folder that is no record and has no unit's name. A5 without follow_symlinks=False takes a link to a record's folder for a record held there, and A4 without entry.is_file() takes a link D005.json to a folder, or to nothing, for a unit file: neither is reported and every test stays green. R007 says each such link is still a structure issue. A test needs a link to a record beneath a system, and one named D005.json."
+    }
+  ]
 }

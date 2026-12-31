@@ -119,5 +119,15 @@
       "fingerprint": "af79-037976b42a731f47"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The CLI's compiled files are in that folder",
+      "note": "No test looks for cache/blueprint/pycache. With PYTHONPYCACHEPREFIX=\"pycache\" at bin/blueprint:101, $cache/ left out, Python writes a folder pycache in the folder the command runs in, so in the user's repository, and every test stays green: P2 lists the plugin's files alone, and no test lists the folder the launcher ran in. An assert in P2 that cache/blueprint/pycache is there would prove it."
+    },
+    {
+      "claim": "Nothing goes in a repository",
+      "note": "The same break as for the compiled files: PYTHONPYCACHEPREFIX=\"pycache\" at bin/blueprint:101 writes into the repository the command runs in, and no test lists that folder. For the environment, the tag's commit, the newest release and what was shown, P1, P6, P11 and P9 look in the cache itself, so a file put elsewhere is caught."
+    }
+  ]
 }
