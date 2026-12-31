@@ -3,6 +3,5 @@
   "title": "Nothing git does not hold is removed",
   "statement": "`record remove` refuses, as `not_allowed_now`, while the record's folder holds files that are untracked, changed, staged or ignored by git, and names them. A file only deleted does not count, nor an ignored `.DS_Store`. Outside a working git repository it is `environment`.",
   "why": "The removal rests on git holding what came before ([[D001]]); a file it does not hold would be lost for good. macOS leaves a `.DS_Store` in any folder. Ignored files: #563; the user left the form to the agent.",
-  "topic": "interface",
-  "section": "failure"
+  "of": "D001"
 }
