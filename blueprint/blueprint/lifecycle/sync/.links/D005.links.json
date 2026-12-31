@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "be1db3b5ea42ffbb",
   "anchors": [
     {
@@ -72,6 +72,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 7,
+      "name": "test_a_linked_unit_not_in_step_is_told_which_claims_are_unmet_and_only_those_that_hold_as_not_proven: only a unit in step is linked",
+      "fingerprint": "0707-e378d3463d3b5dae"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 12,
       "name": "test_a_unit_not_in_step_is_not_linked: only a unit in step is linked",
       "fingerprint": "af34-839f65dd1e45d9e0"
@@ -97,7 +103,7 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 16,
-      "name": "test_the_verdict_follows_from_the_marks_and_from_what_was_meant: the verdict follows from the marks; test_the_verdict_follows_from_the_marks_and_from_what_was_meant: the verdicts are in step, revise, conflict, not built and not code",
+      "name": "test_the_verdict_follows_from_the_marks_and_from_what_was_meant: the verdicts are in step, revise, conflict, not built and not code; test_the_verdict_follows_from_the_marks_and_from_what_was_meant: the verdict follows from the marks",
       "fingerprint": "af34-3e8979691b82a580"
     }
   ],

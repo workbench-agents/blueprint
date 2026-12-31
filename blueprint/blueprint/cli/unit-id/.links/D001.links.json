@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "b5c1f75202a7be95",
   "anchors": [
     {
@@ -63,6 +63,12 @@
       "lines": 11,
       "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: A reference is a wikilink, [[D003]] inside the record and [[auth:D003]] from another",
       "fingerprint": "5b11-50382924d3aeface"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 8,
+      "name": "test_each_link_between_two_pieces_of_code_is_checked_and_read: A reference is a wikilink, [[D003]] inside the record and [[auth:D003]] from another",
+      "fingerprint": "b43b-07e7ad27c3a9ba25"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",

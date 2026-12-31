@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5d7ceaa32952afc5",
   "anchors": [
     {
@@ -51,6 +51,12 @@
       "lines": 7,
       "name": "test_every_failing_field_is_named_at_once_and_nothing_is_written: a record has one or more types",
       "fingerprint": "d225-70caebf4b95385a2"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 4,
+      "name": "test_a_command_beside_a_skill_lists_the_interface_sections_in_one_order: its required topics are those of all its types together, by name",
+      "fingerprint": "10f9-28384914164c7e87"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",

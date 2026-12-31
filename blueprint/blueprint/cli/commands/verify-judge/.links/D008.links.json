@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "1c883d0f94534712",
   "anchors": [
     {
@@ -111,6 +111,12 @@
       "lines": 15,
       "name": "test_a_verified_unit_stays_so_in_whatever_order_its_places_are_sent: in its links file, each place under the file its lines are in now",
       "fingerprint": "ef56-12d66988e12efb50"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 5,
+      "name": "test_another_finding_with_the_same_verdict_takes_the_place_of_the_first: one judged unproven keeps its unproven claims",
+      "fingerprint": "3509-cd31f726a186b4b1"
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",

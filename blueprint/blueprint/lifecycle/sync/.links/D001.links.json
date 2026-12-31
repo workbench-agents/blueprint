@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "96c5600e841d254e",
   "anchors": [
     {
@@ -78,6 +78,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_a_proof_a_link_gains_is_told: links each planned unit it is given to its code and tests",
+      "fingerprint": "638c-b4b57fc73df8ac4c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 7,
       "name": "test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: links it again, has its wording revised, or raises it with the user",
       "fingerprint": "53a8-0ff30a86ea41e26c"
@@ -99,6 +105,12 @@
       "lines": 14,
       "name": "test_a_write_that_fails_names_the_units_linked_before_it: links each planned unit it is given to its code and tests",
       "fingerprint": "cddd-dc5f3f6520b3a18b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_an_approval_links_the_unit_it_names_and_no_other_that_waits: links it again, has its wording revised, or raises it with the user",
+      "fingerprint": "f5d0-192db84dbd19c36d"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
