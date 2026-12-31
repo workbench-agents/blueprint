@@ -202,20 +202,13 @@ def test_of_has_to_name_another_unit_that_is_there_and_not_lead_back(repo, auth,
     assert "unit revise auth --unit D002" in found[1]["fix"]
 
 
-def test_every_unit_of_a_longer_circle_is_reported(repo, auth, cli):
-    edit_record(repo, next_number={"D": 4, "C": 1, "R": 1})
-    for unit, of in (("D001", "D002"), ("D002", "D003"), ("D003", "D001")):
+def test_every_unit_of_a_circle_that_follows_sound_ones_is_reported(repo, auth, cli):
+    edit_record(repo, next_number={"D": 6, "C": 1, "R": 1})
+    add_unit(repo, "D001")
+    for unit, of in (("D002", "D001"), ("D003", "D004"), ("D004", "D005"), ("D005", "D003")):
         add_unit(repo, unit, of=of)
     found = [(issue["unit"], issue["kind"]) for issue in issues(cli)]
-    assert found == [("D001", "reference"), ("D002", "reference"), ("D003", "reference")]
-
-
-def test_a_faulty_of_is_reported_after_units_that_are_sound(repo, auth, cli):
-    edit_record(repo, next_number={"D": 4, "C": 1, "R": 1})
-    add_unit(repo, "D001")
-    add_unit(repo, "D002", of="D001")
-    add_unit(repo, "D003", of="D009")
-    assert [(issue["unit"], issue["kind"]) for issue in issues(cli)] == [("D003", "reference")]
+    assert found == [("D003", "reference"), ("D004", "reference"), ("D005", "reference")]
 
 
 def test_of_may_name_a_unit_whose_file_is_faulty(repo, auth, cli):
@@ -383,18 +376,14 @@ def test_validating_writes_nothing_and_a_repeat_answers_the_same(repo, auth, cli
     assert {path: path.read_bytes() for path in folder.rglob("*") if path.is_file()} == before
 
 
-def test_validating_every_record_writes_nothing(repo, auth, cli):
+@pytest.mark.parametrize("argv", [[], ["auth"]])
+def test_validating_writes_nothing_and_takes_no_lock(repo, auth, cli, monkeypatch, argv):
     add_unit(repo, "D001")  # at its counter, which a validate must not put right
     before = {path: path.read_bytes() for path in repo.rglob("*") if path.is_file()}
-    assert validated(cli)["invalid"]
-    assert {path: path.read_bytes() for path in repo.rglob("*") if path.is_file()} == before
-
-
-@pytest.mark.parametrize("argv", [[], ["auth"]])
-def test_validating_takes_no_lock(repo, auth, cli, monkeypatch, argv):
     taken = []
     monkeypatch.setattr("fcntl.flock", lambda handle, how: taken.append(how))
-    validated(cli, *argv)
+    assert not validated(cli, *argv)["valid"]
+    assert {path: path.read_bytes() for path in repo.rglob("*") if path.is_file()} == before
     assert taken == []
 
 

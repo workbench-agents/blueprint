@@ -112,32 +112,21 @@ def test_a_declared_section_that_has_units_cannot_be_left_out(repo, auth, cli):
     assert code == 0, reply
 
 
-def test_a_unit_holds_its_declared_section_whichever_of_them_it_is(auth, cli):
-    other = RETRIES | {"section": "timeouts", "description": "How long a call may take."}
-    cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES, other]})
-    placed(cli, "one", topic="interface", section="timeouts")
-    code, reply = cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
-    assert (code, reply["error"]) == (1, "conflict")
-    assert "interface / timeouts is left out, but units D001 sit in it" in reply["message"]
-
-
-def test_each_mark_and_each_unit_is_looked_at_for_a_conflict(auth, cli):
-    cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
-    placed(cli, "one", topic="scope")
-    placed(cli, "two", topic="interface", section="retries")
-    marks = [NO_DATA, {"topic": "scope", "reason": "Nothing sits around it."}]
-    code, reply = cli("outline", "revise", "auth", stdin={"not_applicable": marks})
-    assert (code, reply["error"]) == (1, "conflict")
-    assert "not_applicable.1: scope has units D001" in reply["message"]
-    assert "declared_sections: interface / retries is left out, but units D002 sit in it" in reply["message"]
-
-
-def test_a_mark_on_units_is_a_conflict_also_when_a_mark_on_none_follows(auth, cli):
+def test_every_place_in_conflict_is_named(auth, cli):
+    timeouts = RETRIES | {"section": "timeouts", "description": "How long a call may take."}
+    cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES, timeouts]})
     placed(cli, "one", topic="data")
-    marks = [NO_DATA, {"topic": "scope", "reason": "Nothing sits around it."}]
-    code, reply = cli("outline", "revise", "auth", stdin={"not_applicable": marks})
+    placed(cli, "two", topic="scope")
+    placed(cli, "three", topic="interface", section="timeouts")
+    # The mark on purpose, on which no unit sits, is in no conflict.
+    marks = [NO_DATA, *({"topic": topic, "reason": "Nothing to say."} for topic in ("purpose", "scope"))]
+    revised = {"declared_sections": [RETRIES], "not_applicable": marks}
+    code, reply = cli("outline", "revise", "auth", stdin=revised)
     assert (code, reply["error"]) == (1, "conflict")
     assert "not_applicable.0: data has units D001" in reply["message"]
+    assert "not_applicable.2: scope has units D002" in reply["message"]
+    assert "interface / timeouts is left out, but units D003 sit in it" in reply["message"]
+    assert "purpose" not in reply["message"]
 
 
 def test_a_damaged_outline_is_replaced_whatever_sits_in_it_and_validate_reports_what_lost_its_place(repo, auth, cli):

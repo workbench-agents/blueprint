@@ -1,6 +1,6 @@
 {
-  "state": "verified",
-  "wording": "d94155d6d2cc4e74",
+  "state": "implemented",
+  "wording": "59046ab80ef333b0",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/badge/drawing.py",
       "lines": 7,
-      "name": "Colour: In the look of the badges of shields.io",
+      "name": "Colour: In the colours, font and height of the badges of shields.io",
       "fingerprint": "41d2-3fa39a7a4304cb06"
     },
     {
@@ -23,16 +23,22 @@
     {
       "file": "plugin/cli/blueprint/badge/drawing.py",
       "lines": 10,
-      "name": "badge, the picture: In the look of the badges of shields.io; badge, the picture: Showing it needs no service outside the repository",
+      "name": "badge, the picture: In the colours, font and height of the badges of shields.io; badge, the picture: Showing it needs no service outside the repository",
       "fingerprint": "7376-ade64dfbb5c76a23"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "lines": 18,
-      "name": "test_a_badge_has_the_look_of_those_of_shields_io: In the look of the badges of shields.io",
-      "fingerprint": "a346-88712b403dc0656b"
+      "lines": 12,
+      "name": "test_a_badge_has_the_look_of_those_of_shields_io: In the colours, font and height of the badges of shields.io",
+      "fingerprint": "a346-82933c3255be59ae"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 12,
+      "name": "test_a_badge_is_cut_to_its_round_corners_and_shaded_and_its_texts_are_centred_and_scaled_down: In the colours, font and height of the badges of shields.io",
+      "fingerprint": "6d5d-226a87dfb8f381d5"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
@@ -43,7 +49,7 @@
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 8,
-      "name": "test_a_stale_unit_counts_as_stale_alone_and_in_red: In the look of the badges of shields.io",
+      "name": "test_a_stale_unit_counts_as_stale_alone_and_in_red: In the colours, font and height of the badges of shields.io",
       "fingerprint": "6757-17a15e481e05cae3"
     },
     {
@@ -67,7 +73,7 @@
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 13,
-      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: A label, then each part on its own colour; test_the_units_badge_counts_each_state_on_a_colour_of_its_own: In the look of the badges of shields.io",
+      "name": "test_the_units_badge_counts_each_state_on_a_colour_of_its_own: A label, then each part on its own colour; test_the_units_badge_counts_each_state_on_a_colour_of_its_own: In the colours, font and height of the badges of shields.io",
       "fingerprint": "4022-2896244e5206dba5"
     }
   ],

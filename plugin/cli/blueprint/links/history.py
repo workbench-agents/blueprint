@@ -61,8 +61,8 @@ def left(root: Path, commit: str) -> str:
     return base.decode().strip()
 
 
-# Each change by itself, with no line around it, whatever the user's settings say.
-PLAIN = ["-U0", "--inter-hunk-context=0", "--no-color", "--no-ext-diff", "--no-textconv"]
+# Each change by itself, with no line around it, whatever the user's settings and .gitattributes say.
+PLAIN = ["-U0", "--inter-hunk-context=0", "--no-color", "--no-ext-diff", "--no-textconv", "--text"]
 HUNK = re.compile(rb"^@@ -\S+ \+(\d+)(?:,(\d+))? @@", re.MULTILINE)
 
 

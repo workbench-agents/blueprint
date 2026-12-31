@@ -1,6 +1,6 @@
 {
   "state": "verified",
-  "wording": "396f2fa8082e82af",
+  "wording": "99773786f2188a34",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/records.md",
@@ -25,6 +25,24 @@
       "lines": 3,
       "name": "RecordFile: it has a schema",
       "fingerprint": "2de0-bb396c46b75e2dbd"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 9,
+      "name": "counter_faults: a damaged record.json alone is repaired by hand, by the user",
+      "fingerprint": "b41d-ce119a588fee864f"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 12,
+      "name": "read_record, does not fit: a damaged record.json alone is repaired by hand, by the user",
+      "fingerprint": "f023-fff428c56070ef60"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/store.py",
+      "lines": 5,
+      "name": "read_record, not JSON: a damaged record.json alone is repaired by hand, by the user",
+      "fingerprint": "f023-0ae79e61626e59cd"
     },
     {
       "file": "plugin/cli/blueprint/record/store.py",
@@ -95,6 +113,12 @@
       "fingerprint": "af34-c0bccd58a239af29"
     },
     {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 25,
+      "name": "test_no_write_to_a_record_goes_on_until_the_user_has_repaired_its_file: a damaged record.json alone is repaired by hand, by the user",
+      "fingerprint": "af34-2a40190da17c8de2"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_model.py",
       "lines": 12,
       "name": "test_the_schema_holds_the_written_fields_with_their_limits_and_the_kinds: it has a schema",
@@ -113,5 +137,7 @@
       "fingerprint": "af34-45c0a71feedc848f"
     }
   ],
-  "references": {}
+  "references": {
+    "fault:D002": "c64e3656b2a43f35"
+  }
 }

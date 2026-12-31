@@ -4,9 +4,21 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 7,
+      "name": "create, the command: it makes a record beneath a system record",
+      "fingerprint": "e401-87251240ec4e1164"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 10,
       "name": "missing_under: the top record alone is made with tree init",
       "fingerprint": "2af8-d660cd5436afed42"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 23,
+      "name": "create, what makes the record: it makes a record beneath a system record; create, what makes the record: with a name, a short name and types, and no units",
+      "fingerprint": "31a5-560956066ffa1699"
     },
     {
       "file": "plugin/cli/blueprint/record/creation.py",

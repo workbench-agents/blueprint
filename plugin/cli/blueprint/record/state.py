@@ -51,7 +51,6 @@ def state_of(record: Loaded) -> State:
 
 
 def computed(counts: dict[UnitState, int]) -> RecordState:
-    # Declared unproven counts as verified (D023) once a links file can say it.
     if counts[UnitState.IMPLEMENTED] + counts[UnitState.VERIFIED] == 0:
         return RecordState.PLANNED
     if counts[UnitState.VERIFIED] == sum(counts.values()):

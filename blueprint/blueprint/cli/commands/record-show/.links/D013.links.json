@@ -5,33 +5,69 @@
     {
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 3,
-      "name": "show: --citations",
+      "name": "show: With --citations, record show adds citations: for each unit shown, cites and cited_by",
       "fingerprint": "e209-82f763fac66ba00f"
     },
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
       "lines": 11,
-      "name": "by_unit",
+      "name": "by_unit: With --citations, record show adds citations: for each unit shown, cites and cited_by",
       "fingerprint": "ed97-ee1217131ed5d674"
     },
     {
       "file": "plugin/cli/blueprint/unit/citations.py",
-      "lines": 20,
-      "name": "citing, of_units",
-      "fingerprint": "5eba-242fdd1584aa39e8"
+      "lines": 8,
+      "name": "cited: Each as auth:D003",
+      "fingerprint": "14ef-4f0f0f8bdfdac6a1"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 8,
+      "name": "citing: cited_by holds the units anywhere in the tree, with --unit too",
+      "fingerprint": "5eba-c521374334ce3783"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 11,
+      "name": "in_file: cited_by holds the units anywhere in the tree, with --unit too",
+      "fingerprint": "fd3c-57eea2964de021dd"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/citations.py",
+      "lines": 10,
+      "name": "of_units: With --citations, record show adds citations: for each unit shown, cites and cited_by",
+      "fingerprint": "6c23-977b3bf13df7ad11"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 6,
+      "name": "test_a_unit_file_a_merge_left_in_conflict_still_stops_the_removal_of_what_it_cites: cited_by holds the units anywhere in the tree, with --unit too",
+      "fingerprint": "ea61-067ca723bc94eb74"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 3,
+      "name": "test_citations_and_links_are_each_returned_only_when_asked_for: Without the switch the reply is unchanged",
+      "fingerprint": "ae5f-bd04924470387873"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 11,
-      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it",
+      "name": "test_show_of_several_units_with_citations_names_every_unit_that_cites_each: With --citations, record show adds citations: for each unit shown, cites and cited_by; test_show_of_several_units_with_citations_names_every_unit_that_cites_each: cited_by holds the units anywhere in the tree, with --unit too",
+      "fingerprint": "e1e1-df73388a9ccab03c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: With --citations, record show adds citations: for each unit shown, cites and cited_by; test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: Each as auth:D003; test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: cited_by holds the units anywhere in the tree, with --unit too; test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: Without the switch the reply is unchanged",
       "fingerprint": "5b11-50382924d3aeface"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
-      "name": "test_what_a_damaged_unit_of_another_record_cites_still_counts",
+      "name": "test_what_a_damaged_unit_of_another_record_cites_still_counts: cited_by holds the units anywhere in the tree, with --unit too",
       "fingerprint": "a9eb-5b17f12abe4f9414"
     }
   ],

@@ -1,61 +1,109 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "15782db498130fd6",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 2,
-      "name": "from whether the unit was ever linked",
-      "fingerprint": "abfd-512bfc120356b804"
+      "name": "approved: one that waits is linked with --approved and its name",
+      "fingerprint": "843d-490b9689985cbba8"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 1,
+      "name": "before anything is linked: --approved is refused for a unit judged otherwise",
+      "fingerprint": "4978-4978bebca813d5aa"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
       "lines": 9,
-      "name": "one judged otherwise cannot be approved",
+      "name": "check_approved: --approved is refused for a unit judged otherwise",
       "fingerprint": "b403-69cb06d2be0c89a0"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",
-      "lines": 12,
-      "name": "read from the confidence, the impact and whether the unit was ever linked",
-      "fingerprint": "e3ea-781986c5a6209871"
+      "lines": 1,
+      "name": "each by its own name: one that waits is linked with --approved and its name",
+      "fingerprint": "5bdb-5bdbb2bcd44d4d93"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 2,
+      "name": "one not in step is raised: only a unit in step is linked",
+      "fingerprint": "67f9-d97116522b626392"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 4,
+      "name": "only one in step gets a link: only a unit in step is linked",
+      "fingerprint": "afe8-3546d143e6b64f63"
+    },
+    {
+      "file": "plugin/cli/blueprint/sync/commands.py",
+      "lines": 6,
+      "name": "the rule: who is asked is read from the confidence; the rule: from the impact, and from whether the unit is stale; the rule: from whether it was ever linked",
+      "fingerprint": "abfd-e0c65050b6cd75c3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 7,
-      "name": "from the confidence",
-      "fingerprint": "53a8-0ff30a86ea41e26c"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 11,
-      "name": "from the impact, and linked with --approved",
-      "fingerprint": "b8be-3c20d94bbc514230"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 8,
-      "name": "from whether the unit is stale",
+      "name": "test_a_constraint_waits_for_the_user_only_when_it_is_stale: from the impact, and from whether the unit is stale",
       "fingerprint": "8ee9-d4bd1ec1000ca51b"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
-      "lines": 15,
-      "name": "from whether the unit is stale",
-      "fingerprint": "af34-35e7402781a746e7"
+      "lines": 5,
+      "name": "test_a_linked_unit_that_is_not_stale_is_linked_anew_only_when_the_agent_is_sure: who is asked is read from the confidence",
+      "fingerprint": "8b9d-5863d6195160f586"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 6,
-      "name": "from whether the unit was ever linked",
+      "name": "test_a_linked_unit_to_be_reworded_waits_for_the_user_however_sure_the_judgement: only a unit in step is linked",
+      "fingerprint": "b2db-1803476794e0f2be"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 6,
+      "name": "test_a_low_confidence_leaves_a_planned_unit_to_the_user: from whether it was ever linked",
       "fingerprint": "e24d-623d76d8f8e04606"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 11,
+      "name": "test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: from the impact, and from whether the unit is stale; test_a_stale_unit_of_high_impact_waits_for_the_user_and_is_linked_once_approved: one that waits is linked with --approved and its name",
+      "fingerprint": "b8be-3c20d94bbc514230"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 7,
+      "name": "test_a_stale_unit_of_low_impact_is_linked_only_when_the_agent_is_sure: who is asked is read from the confidence",
+      "fingerprint": "53a8-0ff30a86ea41e26c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 12,
+      "name": "test_a_unit_not_in_step_is_not_linked: only a unit in step is linked",
+      "fingerprint": "af34-839f65dd1e45d9e0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 15,
+      "name": "test_a_unit_that_is_not_stale_is_linked_whatever_depends_on_it_and_what_its_link_gains_and_loses_is_told: from the impact, and from whether the unit is stale",
+      "fingerprint": "af34-35e7402781a746e7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 5,
+      "name": "test_an_approval_links_the_unit_it_names_and_no_other_that_waits: one that waits is linked with --approved and its name",
+      "fingerprint": "f5d0-192db84dbd19c36d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 6,
-      "name": "refused for a unit judged otherwise",
+      "name": "test_only_a_unit_judged_in_step_can_be_approved: --approved is refused for a unit judged otherwise",
       "fingerprint": "4b40-05ff20e360b1f48a"
     }
   ],
