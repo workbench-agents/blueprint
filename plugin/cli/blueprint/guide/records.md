@@ -25,7 +25,7 @@ A repository that uses Blueprint keeps its design in records, in the `blueprint/
    EOF
    ```
 
-   Don't choose a number: the command takes the next one from the record and returns the unit with its id. A rejected approach (`R`) usually names the decision it was rejected for in `of`, such as `"of": "D002"`.
+   Don't choose a number: the command takes the next one from the record and returns the unit with its id. A constraint (`C`) names the decision it follows from in `of`, and `record validate` reports one that does not; a fact imposed from outside is not a constraint but part of the why of each decision it shapes. A rejected approach (`R`) usually names the decision it was rejected for in `of`, such as `"of": "D002"`.
 
 3. Cite another unit in the statement or the why with a link: `[[D003]]` for a unit of the same record, `[[auth:D003]]` for a unit of another. Only a link counts as a citation: plain `auth:D003` is not checked and does not stop the unit it names from being removed. The command refuses a link that names no unit, and a link in backticks is an example, which it does not read.
 

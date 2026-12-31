@@ -15,7 +15,7 @@ from blueprint.record.state import RecordState, state_of
 from blueprint.record.tree import in_loop
 from blueprint.shared.stored import Faulty
 from blueprint.unit import citations
-from blueprint.unit.model import NUMBER_PATTERN
+from blueprint.unit.model import NUMBER_PATTERN, Kind, UnitFile
 from blueprint.unit.store import Units, revise_fix
 
 UNIT_FILE = re.compile(rf"{NUMBER_PATTERN}\.json")
@@ -64,17 +64,32 @@ def unit_file_issues(units: Units, short_name: str) -> list[Issue]:
     ]
 
 
+def of_fix(number: str, unit: UnitFile, short_name: str) -> str:
+    revise = f"to `blueprint unit revise {short_name} --unit {number}`."
+    if unit.kind is not Kind.CONSTRAINT:
+        return f"Send all its fields, with of naming another unit or left out, {revise}"
+    return (
+        f"Send all its fields but topic and section, with of naming the decision it follows from, {revise} If it "
+        "follows from none, it is a fact from outside: tell it in the why of each decision it shapes, and remove it."
+    )
+
+
 def of_issues(units: Units, short_name: str) -> list[Issue]:
     found = []
     for number, unit in units.sound.items():
+        constraint = unit.kind is Kind.CONSTRAINT
         if unit.of is None:
-            continue
-        if unit.of == number:
+            if not constraint:
+                continue
+            problem = "it is missing, and a constraint names the decision it follows from"
+        elif unit.of == number:
             problem = f"{number} cannot belong to itself"
         elif unit.of not in units.numbers:
             problem = f"the record has no unit {unit.of}"
         elif in_loop(number, units.sound):
             problem = f"{unit.of} leads back to {number}, so these units belong to each other in a circle"
+        elif constraint and Kind(unit.of[0]) is not Kind.DECISION:
+            problem = f"{unit.of} is not a decision, and a constraint names the decision it follows from"
         else:
             continue
         found.append(
@@ -83,8 +98,7 @@ def of_issues(units: Units, short_name: str) -> list[Issue]:
                 unit=number,
                 kind=IssueKind.REFERENCE,
                 problem=f"of: {problem}.",
-                fix=f"Send all its fields, with of naming another unit or left out, "
-                f"to `blueprint unit revise {short_name} --unit {number}`.",
+                fix=of_fix(number, unit, short_name),
             )
         )
     return found

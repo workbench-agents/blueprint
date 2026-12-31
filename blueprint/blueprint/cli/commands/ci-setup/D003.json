@@ -1,0 +1,8 @@
+{
+  "id": "D003",
+  "title": "The workflow runs the release the repository pins when it runs",
+  "statement": "The workflow holds no Blueprint version: it reads the pin in .workbench.toml on each run and checks with that release. With no pin it fails.",
+  "why": "The records are written by that release, so another could refuse what is fine. A move to a new release changes one line, the pin. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

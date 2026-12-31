@@ -22,9 +22,9 @@
     },
     {
       "file": "plugin/cli/blueprint/cli/index.py",
-      "lines": 4,
+      "lines": 18,
       "name": "the index of commands: Every call but one for help is blueprint <noun> <verb>",
-      "fingerprint": "eb1a-5a32f81044b86b76"
+      "fingerprint": "eb1a-ea4649bee123567e"
     },
     {
       "file": "plugin/cli/blueprint/cli/main.py",

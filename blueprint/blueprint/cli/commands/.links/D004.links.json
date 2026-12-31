@@ -1,6 +1,6 @@
 {
-  "state": "verified",
-  "wording": "1d5eca1b14f14123",
+  "state": "implemented",
+  "wording": "71bfd275bacd9ca6",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
@@ -9,10 +9,16 @@
       "fingerprint": "977a-328143635d083c83"
     },
     {
+      "file": "plugin/cli/blueprint/ci/commands.py",
+      "lines": 8,
+      "name": "ci COMMANDS: The commands built are the ones listed",
+      "fingerprint": "977a-9c791f2de44221bc"
+    },
+    {
       "file": "plugin/cli/blueprint/cli/index.py",
-      "lines": 4,
+      "lines": 18,
       "name": "the index of commands: The commands built are the ones listed",
-      "fingerprint": "eb1a-5a32f81044b86b76"
+      "fingerprint": "eb1a-ea4649bee123567e"
     },
     {
       "file": "plugin/cli/blueprint/coverage/commands.py",
@@ -82,6 +88,12 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 9,
+      "name": "test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: The commands built are the ones listed",
+      "fingerprint": "f621-5ca445962117b2bf"
+    },
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
       "lines": 4,

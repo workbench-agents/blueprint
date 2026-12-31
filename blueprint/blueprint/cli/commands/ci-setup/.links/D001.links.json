@@ -1,0 +1,81 @@
+{
+  "state": "verified",
+  "wording": "0107d0f9b966beec",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/ci/commands.py",
+      "lines": 1,
+      "name": "setup: It writes one GitHub workflow into the repository",
+      "fingerprint": "036f-036fe3c5b10c248c"
+    },
+    {
+      "file": "plugin/cli/blueprint/ci/workflow.yml",
+      "lines": 1,
+      "name": "the exit: It fails when a record is invalid",
+      "fingerprint": "def0-def031f239e2cda0"
+    },
+    {
+      "file": "plugin/cli/blueprint/ci/workflow.yml",
+      "lines": 19,
+      "name": "the links: It fails when an implemented or verified unit is stale",
+      "fingerprint": "47cc-81070f1cf29bc59d"
+    },
+    {
+      "file": "plugin/cli/blueprint/ci/workflow.yml",
+      "lines": 16,
+      "name": "the records: It fails when a record is invalid",
+      "fingerprint": "16b1-097fefe4faddebdd"
+    },
+    {
+      "file": "plugin/cli/blueprint/ci/workflow.yml",
+      "lines": 5,
+      "name": "the trigger: It runs on every pull request, in a merge queue and on each commit to the default branch",
+      "fingerprint": "e96d-ef76bae4950b64e1"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 1,
+      "name": "write, the branch: It runs on every pull request, in a merge queue and on each commit to the default branch",
+      "fingerprint": "86d9-86d9a14b7f5c60f3"
+    },
+    {
+      "file": "plugin/cli/blueprint/repo/workflow.py",
+      "lines": 7,
+      "name": "write: It writes one GitHub workflow into the repository",
+      "fingerprint": "093d-19f2f5bb3bfa09f8"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_commands.py",
+      "lines": 9,
+      "name": "test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: It writes one GitHub workflow into the repository; test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the_default_branch: It runs on every pull request, in a merge queue and on each commit to the default branch",
+      "fingerprint": "f621-5ca445962117b2bf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 9,
+      "name": "test_a_repository_with_no_record_yet_passes: It fails when a record is invalid",
+      "fingerprint": "fe4e-fefa6b1fa1cefdbd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 16,
+      "name": "test_a_stale_unit_alone_fails_it_with_its_reasons_and_the_lines_that_changed_or_were_lost: It fails when an implemented or verified unit is stale",
+      "fingerprint": "e7ed-84712f31fa7b5190"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 7,
+      "name": "test_an_invalid_record_fails_it_and_the_links_are_still_checked: It fails when a record is invalid",
+      "fingerprint": "3cef-80298a74701aef11"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 5,
+      "name": "test_valid_records_with_no_stale_unit_pass: It fails when a record is invalid; test_valid_records_with_no_stale_unit_pass: It fails when an implemented or verified unit is stale",
+      "fingerprint": "08f5-e432d1defc3d03fd"
+    }
+  ],
+  "references": {}
+}
