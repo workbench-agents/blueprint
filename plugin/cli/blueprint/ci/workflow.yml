@@ -8,6 +8,7 @@ on:
   pull_request:
   push:
     branches: ['@branch@']
+  merge_group:  # a merge queue waits for its required checks
 
 permissions:
   contents: read
@@ -41,12 +42,13 @@ jobs:
             echo "::error::blueprint record validate found records with issues, or did not answer."
             jq 'del(.next)' <<< "$reply" || echo "$reply"
             # Every invalid record is shown, even when the CLI refuses one of them: its refusal is then printed.
-            for name in $(jq -r '.invalid // {} | keys[]' <<< "$reply" 2> /dev/null); do
+            # Read line by line, as the name of a folder that is no record's can hold a space.
+            while IFS= read -r name; do
               echo "::group::Issues of $name"
-              detail=$(blueprint record validate "$name") || true
+              detail=$(blueprint record validate "$name" < /dev/null) || true
               jq '.issues // del(.next)' <<< "$detail" || echo "$detail"
               echo "::endgroup::"
-            done
+            done < <(jq -r '.invalid // {} | keys[]' <<< "$reply" 2> /dev/null)
           fi
 
           reply=$(blueprint links check) || true

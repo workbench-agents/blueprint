@@ -35,6 +35,7 @@ def test_the_skill_asks_about_the_check_and_adds_none_on_a_no():
     _, _, rest = text.partition("\n## 6. The check on GitHub\n")
     step = rest.partition("\n## ")[0]
     assert "ask the user whether to add a check" in step
+    assert "red from the first link until then" in step
     assert "On a yes, run `blueprint ci setup`" in step
     assert "On a no, add nothing" in step
 

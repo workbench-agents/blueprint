@@ -30,7 +30,7 @@ def test_setup_writes_one_workflow_for_every_pull_request_and_each_commit_to_the
     assert setup(cli) == {"file": str(hosted / WORKFLOW), "written": True, "own": False}
     text = (hosted / WORKFLOW).read_text()
     assert text.startswith("# Blueprint wrote this file")
-    assert "\non:\n  pull_request:\n  push:\n    branches: ['trunk']\n\n" in text
+    assert "\non:\n  pull_request:\n  push:\n    branches: ['trunk']\n  merge_group:" in text
     assert "@branch@" not in text
     after = git(hosted, "status", "--short", "--untracked-files=all").splitlines()
     assert set(after) - set(before) == {f"?? {WORKFLOW}"}

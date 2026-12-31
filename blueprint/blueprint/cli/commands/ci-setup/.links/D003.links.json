@@ -29,5 +29,11 @@
       "fingerprint": "4772-61e5cab6ade40fd3"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "It reads the pin in .workbench.toml on each run",
+      "note": "Leave out tr -d '\\r' at ci/workflow.yml:29, or make $1 == there $0 ==, and all tests stay green: a pin in a file with CRLF, which repo setup keeps, or under an indented header or one with a comment, is then not read and each run fails. badge/test_workflow.py:66-73 tests both, but for the badges' own copy of the line. The same two tests are missing in ci/test_workflow.py."
+    }
+  ]
 }

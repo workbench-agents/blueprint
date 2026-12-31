@@ -77,5 +77,11 @@
       "fingerprint": "08f5-e432d1defc3d03fd"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "It fails when an implemented or verified unit is stale",
+      "note": "Drop failed=1 at ci/workflow.yml:56 and every test stays green while a stale unit passes the check (tried: exit 0). In P5 the record is invalid too: AUTH is of type code and D001 covers none of its topics, so the first check has set failed=1 already and status 1 proves nothing of the second. A record that is valid with one stale unit would prove it. tests/github/workflows/test_stale_units.py runs another workflow."
+    }
+  ]
 }

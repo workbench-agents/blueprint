@@ -8,7 +8,15 @@ from pathlib import Path
 
 import pytest
 
-from tests.plugin.cli.blueprint.support import AUTH, CLI, LINKED_LINKS, add_unit, commit_all, write_links
+from tests.plugin.cli.blueprint.support import (
+    AUTH,
+    CLI,
+    LINKED_LINKS,
+    add_unit,
+    code_fingerprint,
+    commit_all,
+    write_links,
+)
 
 TEMPLATE = CLI / "blueprint" / "ci" / "workflow.yml"
 OWN = Path(__file__).parents[5] / ".github" / "workflows"
@@ -38,15 +46,22 @@ def project(tmp_path) -> Path:
     return root
 
 
-def check(root: Path, answers: str = "") -> tuple[int, str, str]:
-    # The step as GitHub runs it, with a uvx that runs this checkout's CLI, or answers as given, and what uvx was
-    # called with.
+# What the uvx of a test does, by the noun it is called with: runs this checkout's CLI, or gives no answer.
+REAL = f'while [ "$1" != blueprint ]; do shift; done; shift\nexec "{sys.executable}" "{CLI / "run.py"}" "$@"\n'
+NONE = "echo 'no such release' >&2\nexit 1\n"
+VALID = """echo '{"status": "ok", "valid": true, "checked": 1}'\n"""
+
+
+def check(root: Path, records: str = REAL, links: str = REAL) -> tuple[int, str, str]:
+    # The step as GitHub runs it, with a uvx that does as given for each of the two checks, and what it was called with.
     commit_all(root)
     uvx = root.parent / "bin" / "uvx"
     uvx.parent.mkdir()
     called = root.parent / "called"
-    real = f'while [ "$1" != blueprint ]; do shift; done; shift\nexec "{sys.executable}" "{CLI / "run.py"}" "$@"\n'
-    uvx.write_text(f'#!/bin/sh\necho "$BLUEPRINT_VERSION $*" >> "{called}"\n{answers or real}')
+    uvx.write_text(
+        f'#!/bin/sh\necho "$BLUEPRINT_VERSION $*" >> "{called}"\n'
+        f'case " $* " in\n*" record validate "*)\n{records};;\n*)\n{links};;\nesac\n'
+    )
     uvx.chmod(0o755)
     done = subprocess.run(
         ["bash", "-e", "-c", script()],
@@ -57,6 +72,13 @@ def check(root: Path, answers: str = "") -> tuple[int, str, str]:
         check=False,
     )
     return done.returncode, done.stdout + done.stderr, called.read_text() if called.exists() else ""
+
+
+def link(project: Path, links: str) -> None:
+    record = AUTH | {"schema_version": 1, "next_number": {"D": 2, "C": 1, "R": 1}}
+    (project / "blueprint" / "auth" / "record.json").write_text(json.dumps(record))
+    add_unit(project, "D001")
+    write_links(project, "D001", links)
 
 
 def test_valid_records_with_no_stale_unit_pass(project):
@@ -102,33 +124,73 @@ def test_the_issues_of_every_invalid_record_are_printed_a_refused_one_too(projec
     assert '"status": "failed"' in refused
 
 
-def test_a_stale_unit_fails_it_with_its_reasons_and_its_lines(project):
-    record = AUTH | {"schema_version": 1, "next_number": {"D": 2, "C": 1, "R": 1}}
-    (project / "blueprint" / "auth" / "record.json").write_text(json.dumps(record))
-    add_unit(project, "D001")
-    write_links(project, "D001", json.dumps(LINKED_LINKS))
-    status, said, _ = check(project)
+def test_an_invalid_record_whose_folder_has_a_space_is_asked_about_whole(project):
+    folder = project / "blueprint" / "my rec"
+    folder.mkdir()
+    (folder / "record.json").write_text((project / "blueprint" / "auth" / "record.json").read_text())
+    status, said, called = check(project)
     assert status == 1
-    assert "::error::auth:D001 is stale: " in said
-    assert "::error file=" in said
+    assert "::group::Issues of my rec\n" in said
+    assert "blueprint record validate my rec\n" in called
+
+
+def test_a_stale_unit_alone_fails_it_with_its_reasons_and_the_lines_that_changed_or_were_lost(project):
+    code = "def login(user):\n    return check(user)\n"
+    anchor = {"file": "a.py", "lines": 2, "fingerprint": code_fingerprint(code), "name": "login"}
+    for file in ("a.py", "b.py"):
+        (project / file).write_text(code)
+    link(project, json.dumps(LINKED_LINKS | {"anchors": [anchor, anchor | {"file": "b.py"}], "proofs": []}))
+    commit_all(project)
+    (project / "a.py").write_text(code.replace("check", "find"))
+    (project / "b.py").unlink()
+    status, said, _ = check(project, records=VALID)
+    assert ALL_VALID in said
+    assert status == 1, said
+    assert "::error::auth:D001 is stale: anchor_changed, anchor_lost, unit_revised\n" in said
+    assert "::error file=a.py,line=1,endLine=2::auth:D001: anchor changed (login)\n" in said
+    assert "::error file=b.py,line=1,endLine=2::auth:D001: anchor lost (login)\n" in said
     assert "blueprint:sync" in said
 
 
-def test_a_links_file_that_cannot_be_read_fails_it(project):
-    record = AUTH | {"schema_version": 1, "next_number": {"D": 2, "C": 1, "R": 1}}
-    (project / "blueprint" / "auth" / "record.json").write_text(json.dumps(record))
-    add_unit(project, "D001")
-    write_links(project, "D001", "{")
-    status, said, _ = check(project)
+def test_a_unit_that_a_stale_one_cites_is_printed_as_reworded_or_gone(project):
+    link(project, json.dumps(LINKED_LINKS | {"references": {"auth:D002": "0" * 16, "auth:D003": "0" * 16}}))
+    add_unit(project, "D002")
+    _, said, _ = check(project)
+    assert "\n  it cites auth:D002, which is reworded\n" in said
+    assert "\n  it cites auth:D003, which is gone\n" in said
+
+
+def test_a_links_file_that_cannot_be_read_fails_it_alone(project):
+    link(project, "{")
+    status, said, _ = check(project, records=VALID)
     assert status == 1
     assert "::error::blueprint links check could not check every unit, or did not answer." in said
 
 
-def test_no_answer_from_the_command_fails_it(project):
-    status, said, _ = check(project, "echo 'no such release' >&2; exit 1\n")
+def test_no_answer_to_the_first_check_fails_it_and_the_second_is_made(project):
+    status, said, _ = check(project, records=NONE)
     assert status == 1
-    assert "or did not answer." in said
+    assert "::error::blueprint record validate found records with issues, or did not answer." in said
     assert "no such release" in said
+    assert NONE_STALE in said
+
+
+def test_no_answer_to_the_second_check_fails_it(project):
+    status, said, _ = check(project, links=NONE)
+    assert status == 1
+    assert ALL_VALID in said
+    assert "::error::blueprint links check could not check every unit, or did not answer." in said
+    assert "no such release" in said
+
+
+@pytest.mark.parametrize(
+    "section", ['[blueprint]\r\nversion = "1.2.3"\r\n', '  [blueprint]  # ours\nversion = "1.2.3"\n']
+)
+def test_the_pin_is_read_whatever_its_line_endings_and_under_an_indented_header(project, section):
+    (project / ".workbench.toml").write_text(f'[caliper]\nversion = "9.9.9"\n\n{section}', newline="")
+    status, _, called = check(project)
+    assert status == 0
+    assert called.startswith("1.2.3 ")
 
 
 def test_it_runs_the_release_the_repository_pins_from_blueprints_repository(project):
