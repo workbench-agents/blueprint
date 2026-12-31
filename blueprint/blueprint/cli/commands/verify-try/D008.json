@@ -1,0 +1,8 @@
+{
+  "id": "D008",
+  "title": "The copy is deleted however the call ends",
+  "statement": "The copy is deleted when the call ends, is refused, or is stopped by a signal a program can answer.",
+  "why": "It can hold much, and nobody would look for it. One that is killed outright leaves it in the temporary folder. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

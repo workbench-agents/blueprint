@@ -1,0 +1,105 @@
+{
+  "state": "implemented",
+  "wording": "72a52b8726d48e39",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/verify/breaks.py",
+      "lines": 1,
+      "name": "a call takes at most 50",
+      "fingerprint": "7287-72875f5c37e4686a"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/breaks.py",
+      "lines": 1,
+      "name": "a call takes at most 50",
+      "fingerprint": "911f-911f6019bfbddab8"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 10,
+      "name": "a test run is stopped after 2 minutes, a setup after 4",
+      "fingerprint": "9184-0022745a78fa07d1"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 2,
+      "name": "either is stopped when it prints without end",
+      "fingerprint": "dff8-132325c5989f084b"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 1,
+      "name": "a test run is stopped after 2 minutes, a setup after 4",
+      "fingerprint": "5b8d-5b8d1ee2f781649e"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 1,
+      "name": "a test run is stopped after 2 minutes, a setup after 4",
+      "fingerprint": "6bd4-6bd498faef01924a"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 1,
+      "name": "no run starts more than 7 minutes into the call: the breaks left are not_tried",
+      "fingerprint": "d487-d4875393c70b81e0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 2,
+      "name": "no run starts more than 7 minutes into the call: the breaks left are not_tried",
+      "fingerprint": "4988-978033afb0983908"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 2,
+      "name": "no run starts more than 7 minutes into the call: the breaks left are not_tried",
+      "fingerprint": "73b8-3c2c2ea406028f00"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/trial.py",
+      "lines": 2,
+      "name": "no run starts more than 7 minutes into the call: the breaks left are not_tried",
+      "fingerprint": "c74f-842adb57431cd696"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 15,
+      "name": "a call takes at most 50",
+      "fingerprint": "af34-b4bcc5cdab2aa0b5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 4,
+      "name": "a test run is stopped after 2 minutes, a setup after 4",
+      "fingerprint": "f563-7b050b439b2c7ee5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 6,
+      "name": "either is stopped when it prints without end",
+      "fingerprint": "0ebe-25ad40f336aa1fcd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 3,
+      "name": "no run starts more than 7 minutes into the call: the breaks left are not_tried",
+      "fingerprint": "10d7-727599c45ce230fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 3,
+      "name": "no run starts more than 7 minutes into the call: the breaks left are not_tried",
+      "fingerprint": "bb0a-fd90cc219ae01738"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 3,
+      "name": "no run starts more than 7 minutes into the call: the breaks left are not_tried",
+      "fingerprint": "e910-43b785273aa8b4a6"
+    }
+  ],
+  "references": {}
+}

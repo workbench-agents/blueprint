@@ -1,7 +1,7 @@
 {
   "id": "R001",
-  "title": "The CLI breaks the code and runs the proofs",
-  "statement": "For each proof, the CLI would make the change the verifier names in a copy of the repository, run the test, and record as proven only what failed.",
-  "why": "It would be certain where reading is not, but for the harm and the set-up. Of 13 claims the third draft called proven, a break made by hand was caught for 12 (#528). To revisit if verified units turn out not to be proven.",
+  "title": "The CLI gives the verdict from the breaks it ran",
+  "statement": "The CLI would run the break named for each proof, and record a claim as proven only when the test failed.",
+  "why": "The CLI runs the breaks ([[verify-try:D001]]), but one caught break does not prove a claim ([[D007]]), code that no longer loads fails every test too, and in some repositories the tests cannot run. Telling these apart takes judgement.",
   "of": "D003"
 }

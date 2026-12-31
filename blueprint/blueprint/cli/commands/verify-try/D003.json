@@ -1,0 +1,8 @@
+{
+  "id": "D003",
+  "title": "A run finds nothing of the user's by itself",
+  "statement": "A run gets an empty home and temporary folder, and of the environment only where programs are, the language, and how the network is reached. The copy has no remote and no link that leads out of it. On PATH, no folder of the repository's working trees stays. It is no sandbox.",
+  "why": "A run on broken code deleted the user's config folder on 2026-12-28. Code that names a folder of theirs in full still reaches it: a real sandbox differs by system and has to be installed. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}

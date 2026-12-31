@@ -1,0 +1,8 @@
+{
+  "id": "D007",
+  "title": "A call ends within ten minutes",
+  "statement": "A test run is stopped after 2 minutes, a setup after 4, and either when it prints without end. No run starts more than 7 minutes into the call: the breaks left are `not_tried`. A call takes at most 50.",
+  "why": "Claude Code stops a command after ten minutes at most, and all that was found would be lost with it. Delegated (U4).",
+  "topic": "interface",
+  "section": "output"
+}

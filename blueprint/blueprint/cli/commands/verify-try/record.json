@@ -1,0 +1,8 @@
+{
+  "name": "verify try",
+  "short_name": "verify-try",
+  "types": [
+    "command"
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,105 @@
+{
+  "state": "implemented",
+  "wording": "716c5720fa00eca3",
+  "anchors": [
+    {
+      "file": "docs/details.md",
+      "lines": 1,
+      "name": "it is no sandbox",
+      "fingerprint": "b93b-b93be3619654ad37"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 2,
+      "name": "an empty home and temporary folder",
+      "fingerprint": "456d-200ae33eedd452b5"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 2,
+      "name": "an empty home and temporary folder",
+      "fingerprint": "ef7c-c147aea5daaf162c"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 5,
+      "name": "no link that leads out of it",
+      "fingerprint": "46b0-47b20a800e4e0db0"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 7,
+      "name": "no link that leads out of it",
+      "fingerprint": "2f43-136092a87006aba9"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 1,
+      "name": "of the environment only where programs are, the language, and how the network is reached",
+      "fingerprint": "ae9c-ae9ce8efe7891572"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 3,
+      "name": "of the environment only where programs are, the language, and how the network is reached",
+      "fingerprint": "8c92-f2192f529bcb9a46"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 7,
+      "name": "on PATH, no folder of the repository's working trees stays",
+      "fingerprint": "4d57-2a359dc87e93cf04"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 1,
+      "name": "the copy has no remote",
+      "fingerprint": "67ee-67eeb8d3a7d23884"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/scratch.py",
+      "lines": 1,
+      "name": "the copy has no remote",
+      "fingerprint": "ab5d-ab5ddd66c0bfe56a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 18,
+      "name": "an empty home and temporary folder",
+      "fingerprint": "0121-1b487cb392180466"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 26,
+      "name": "an empty home and temporary folder; of the environment only where programs are, the language, and how the network is reached; the copy has no remote; on PATH, no folder of the repository's working trees stays",
+      "fingerprint": "c627-592ffb4d4f832e3b"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 9,
+      "name": "no link that leads out of it",
+      "fingerprint": "7d73-1308f554d03433e0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 18,
+      "name": "no link that leads out of it",
+      "fingerprint": "862b-63f6a571298d3f18"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 9,
+      "name": "on PATH, no folder of the repository's working trees stays",
+      "fingerprint": "51f5-6bb52af6bed3d616"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_scratch.py",
+      "lines": 14,
+      "name": "the copy has no remote",
+      "fingerprint": "2dff-012ba501a070ded9"
+    }
+  ],
+  "references": {}
+}

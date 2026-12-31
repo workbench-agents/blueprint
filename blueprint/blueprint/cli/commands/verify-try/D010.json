@@ -1,0 +1,8 @@
+{
+  "id": "D010",
+  "title": "A break that does not fit the code is refused before anything runs",
+  "statement": "Each edit names a file by its path from the root and text that stands there once. When one does not, or the file is a link or ignored, no break is tried, and each fault is named. The edits of a break are made one after the other.",
+  "why": "A break made elsewhere than meant gives a result that looks real and is not. A path out of the copy would change the user's own file. Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

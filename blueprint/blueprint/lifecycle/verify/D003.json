@@ -1,7 +1,7 @@
 {
   "id": "D003",
-  "title": "Verify reads, and runs no test",
-  "statement": "Verify names the change that would break a claim, and follows the test with it by reading. It makes no such change and runs no test. It may run the code as it is, in a scratch folder outside the repository with a throwaway home folder.",
-  "why": "A test suite has to be set up to run, each project in its own way, and running it on code broken on purpose can do harm: such a run deleted the user's config folder on 2026-12-28. Code run as it is, apart from the user's files, confirmed two crashes. Delegated (U4).",
+  "title": "Verify runs the breaks it makes up, where the tests can run",
+  "statement": "Verify makes up the breaks of a claim by reading, tries them with `verify try` ([[verify-try:D001]]) and judges by what the tests did. Where that is refused it follows the tests by reading and says so. It runs broken code in no other way. Code as it is it may run apart from the user's files.",
+  "why": "Of breaks tried on units called verified, about 5% left every linked test green. On 32 units with a known miss, reading found 6 and running 11, at the same cost in tokens (#688). The user's decision, 2026-12-31; before, it only read, as a run could do harm.",
   "topic": "scope"
 }

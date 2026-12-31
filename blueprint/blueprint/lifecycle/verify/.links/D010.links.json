@@ -1,18 +1,18 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "632686b5c69d6f45",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "does not stop at the first gap of a claim or a unit; names all the gaps it finds; sees whether each breaks a claim of another unit it was given",
-      "fingerprint": "e429-e42989f4562f3ee5"
+      "name": "names all the gaps it finds",
+      "fingerprint": "c78e-c78e9f86c3513a39"
     },
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "names all the gaps it finds",
-      "fingerprint": "b573-b573e83b452e284a"
+      "name": "names all the gaps it finds; does not stop at the first gap of a claim or a unit; sees whether each breaks a claim of another unit it was given",
+      "fingerprint": "e429-e42989f4562f3ee5"
     }
   ],
   "proofs": [],

@@ -1,0 +1,8 @@
+{
+  "id": "D004",
+  "title": "The copy is the working tree as it is",
+  "statement": "The copy holds what git does and each file changed or not yet added, with what was deleted gone. What git ignores is left out, and so is what a submodule holds. The repository itself is not changed.",
+  "why": "The verifier judges the code as it is now, committed or not. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}

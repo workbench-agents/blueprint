@@ -1,0 +1,7 @@
+{
+  "id": "D001",
+  "title": "verify try tells whether tests fail because of a break",
+  "statement": "`blueprint verify try` takes breaks, each some edits and the tests that should catch it, makes each in a throwaway copy of the repository and runs those tests there. It returns what came of each, and gives no verdict on a unit.",
+  "why": "Reading a test finds fewer of the breaks it misses than running it ([[verify:D003]]). Whether a break counts takes judgement, which is not the CLI's. The user's decision, #688.",
+  "topic": "purpose"
+}

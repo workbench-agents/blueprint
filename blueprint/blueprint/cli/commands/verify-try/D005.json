@@ -1,0 +1,8 @@
+{
+  "id": "D005",
+  "title": "Every run starts from the same state",
+  "statement": "Each run starts from the copy as it was after the setup, home and temporary folder included, whatever the run before it wrote or deleted. What a run left running is stopped. A changed file is newer than all that the setup built.",
+  "why": "A file left by one break made the next look caught, and a tool that keeps what it built runs the old code when a file's time and size are the same. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}
