@@ -156,6 +156,12 @@
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 10,
+      "name": "test_the_users_uv_settings_do_not_stop_the_cli: uv fetches what it needs on first run",
+      "fingerprint": "af34-f7c4735577dac53e"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 9,
       "name": "test_without_uv_the_reply_is_an_environment_error: It runs, with uv, the bundled program or the release the repository pins",
       "fingerprint": "ebf2-eecae580847a377d"

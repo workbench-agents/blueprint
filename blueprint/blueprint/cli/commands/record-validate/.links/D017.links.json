@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "b1d82d321cd182c0",
   "anchors": [
     {
@@ -81,6 +81,12 @@
       "lines": 7,
       "name": "test_a_record_folder_whose_name_is_no_short_name_is_invalid_in_the_summary: one whose name is not a short name is listed as invalid",
       "fingerprint": "0c30-0023eb2ef646ed25"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 10,
+      "name": "test_the_records_beneath_each_of_several_records_are_found: a record is any folder the walk finds with a record.json, at any depth",
+      "fingerprint": "6a06-43c5986c350c98d9"
     },
     {
       "file": "tests/plugin/cli/blueprint/tree/test_store.py",

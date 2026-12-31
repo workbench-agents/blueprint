@@ -246,6 +246,12 @@ def test_gaps_gives_each_run_of_lines_no_unit_covers_over_the_blank_ones(linked,
     assert gaps(cli) == {}
 
 
+def test_gaps_goes_through_the_lines_of_a_file_in_order(linked, cli):
+    # Python gives the set of these four numbers as 8, 1, 4, 5.
+    add(linked, "src/none.py", "a = 1\n\n\nb = 4\nc = 5\n\n\nd = 8\n")
+    assert gaps(cli)["src/none.py"] == [(1, 8)]
+
+
 def test_gaps_counts_the_lines_that_are_not_blank(linked, cli):
     add(linked, "src/none.py", "x = 1\n\n\ny = 2\n")
     assert {row["file"]: row["lines"] for row in cli("coverage", "gaps")[1]["files"]} == {

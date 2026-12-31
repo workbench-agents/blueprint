@@ -238,6 +238,14 @@ def test_the_planned_units_of_every_record_are_listed(linked, cli):
     assert check(cli)["planned"] == ["billing:D001", "mail:D001", "mail:D002"]
 
 
+@pytest.mark.parametrize("line", ["return check(user)", "return True"])
+def test_a_change_to_any_one_of_a_units_places_makes_it_stale(linked, cli, line):
+    places = [*LINK["anchors"], {"file": "src/login.py", "start": 8, "end": 9}]
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK | {"anchors": places})[0] == 0
+    edit(linked, "src/login.py", line, "return None")
+    assert stale(cli)["auth:D001"]["reasons"] == ["anchor_changed"]
+
+
 def test_each_reason_a_unit_is_stale_is_given_when_several_hold(linked, cli):
     assert cli("unit", "revise", "auth", "--unit", "D001", stdin=UNIT | {"statement": "As [[D002]] says."})[0] == 0
     assert cli("unit", "link", "auth", "--unit", "D001", stdin=LINK)[0] == 0

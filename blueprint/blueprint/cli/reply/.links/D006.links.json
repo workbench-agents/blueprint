@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5e39ed320ec840a5",
   "anchors": [
     {
@@ -63,6 +63,12 @@
       "lines": 11,
       "name": "test_a_crash_still_answers_when_the_details_cannot_be_saved: the CLI saves a report to a local file",
       "fingerprint": "449a-4778b1b6f521d251"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
+      "lines": 11,
+      "name": "test_a_crash_still_answers_when_there_is_no_home_folder_to_save_in: after a crash no traceback is printed",
+      "fingerprint": "6018-48b3cf19ad755d2e"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
