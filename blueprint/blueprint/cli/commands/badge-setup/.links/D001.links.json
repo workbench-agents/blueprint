@@ -60,6 +60,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 8,
+      "name": "test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back: setup writes one GitHub workflow",
+      "fingerprint": "e15c-e7e4a91ff314831c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 11,
       "name": "test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: setup writes one GitHub workflow; test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: the README shows them from that branch; test_setup_writes_the_workflow_for_the_default_branch_and_gives_the_readme_lines: it runs on each commit to the default branch",
       "fingerprint": "f8dd-81a8f54587b1fb26"

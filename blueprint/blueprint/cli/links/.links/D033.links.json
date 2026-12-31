@@ -90,6 +90,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 13,
+      "name": "test_a_file_renamed_on_a_branch_after_linking_is_lost_after_a_squash_merge: when not found, the lines it had at the baseline, if it was there",
+      "fingerprint": "5437-b29f6d6e484f68bf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 6,
       "name": "test_a_moved_place_of_a_stale_unit_is_listed_under_its_new_name: each place not intact with its state and where it is now",
       "fingerprint": "93da-170cbd43632147f1"

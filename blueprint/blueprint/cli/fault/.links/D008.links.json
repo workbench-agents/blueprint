@@ -186,9 +186,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 14,
-      "name": "test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal: A command is stopped only by a damaged file it reads",
-      "fingerprint": "af34-166490aa24a43d00"
+      "lines": 6,
+      "name": "test_a_damaged_links_file_does_not_stop_the_removal_of_another_unit: A command is stopped only by a damaged file it reads",
+      "fingerprint": "3693-645faa9f0410d4f0"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

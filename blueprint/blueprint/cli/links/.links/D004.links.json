@@ -11,7 +11,7 @@
     {
       "file": "plugin/cli/blueprint/links/stale.py",
       "lines": 20,
-      "name": "Stale when an anchor or a proof changed or was lost; Stale when its wording differs from the one kept; Stale when the wording of a cited unit differs; With none of these it is not stale; The check computes it and never stores it",
+      "name": "Stale when the wording of a cited unit differs; Stale when an anchor or a proof changed or was lost; Stale when its wording differs from the one kept; With none of these it is not stale; The check computes it and never stores it",
       "fingerprint": "96ad-34a8e49e415ed5a4"
     }
   ],
@@ -96,6 +96,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 6,
+      "name": "test_a_change_to_any_one_of_a_units_places_makes_it_stale: Stale when an anchor or a proof changed or was lost",
+      "fingerprint": "a44c-d6fa7f3bdc660ac9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
       "lines": 11,
       "name": "test_a_unit_cited_in_another_record_is_found_there_and_one_whose_record_is_gone_counts_as_revised: Stale when the wording of a cited unit differs",
       "fingerprint": "2817-35c46fb62074ffa5"
@@ -105,12 +111,6 @@
       "lines": 9,
       "name": "test_every_reworded_cited_unit_is_named_and_the_first_alone_makes_a_unit_stale: Stale when the wording of a cited unit differs",
       "fingerprint": "6732-1f2b2eefa9273632"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
-      "lines": 15,
-      "name": "Stale when an anchor or a proof changed or was lost",
-      "fingerprint": "ef56-12d66988e12efb50"
     }
   ],
   "references": {

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "a9cc6105750c00e9",
   "anchors": [
     {
@@ -42,6 +42,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 7,
+      "name": "test_a_fault_beside_a_links_folder_is_reported: a structure issue is on the record whose folder holds the fault",
+      "fingerprint": "aaa6-7e203b3cf9438a80"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
       "lines": 10,
       "name": "test_a_fault_in_a_nested_records_folder_is_reported_on_that_record_alone: a structure issue is on the record whose folder holds the fault",
       "fingerprint": "ed80-4c8326c24e6e62bf"
@@ -69,6 +75,12 @@
       "lines": 8,
       "name": "test_anything_beside_the_top_records_folder_is_a_structure_issue_of_the_top_record: a fault outside every record's folder is on the top record",
       "fingerprint": "d6c9-f3b615ac31e17b28"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_structure.py",
+      "lines": 8,
+      "name": "test_each_of_several_names_two_records_hold_is_reported: a duplicate name is on each record that holds it",
+      "fingerprint": "b032-b137006e48f57848"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_structure.py",

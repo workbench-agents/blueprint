@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "28301e87abf43f4a",
   "anchors": [
     {
@@ -51,6 +51,18 @@
       "lines": 4,
       "name": "test_an_empty_text_and_a_short_name_that_is_too_long_are_told_what_they_have_to_be: a short name is at most 40 lowercase letters, digits and hyphens, and starts with a letter",
       "fingerprint": "f68f-1c08746e772c845e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_store.py",
+      "lines": 5,
+      "name": "test_a_removal_refuses_a_malformed_record_name: a short name is at most 40 lowercase letters, digits and hyphens, and starts with a letter",
+      "fingerprint": "d8cb-ff840d47499ec260"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 4,
+      "name": "test_an_extra_or_malformed_argument_is_refused: a short name is at most 40 lowercase letters, digits and hyphens, and starts with a letter",
+      "fingerprint": "9314-e1c4e116c68fed2d"
     }
   ],
   "references": {}

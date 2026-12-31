@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "8a5c4cb0aa5f246a",
   "anchors": [
     {
@@ -69,6 +69,12 @@
       "lines": 13,
       "name": "test_a_unit_takes_its_state_from_its_links_file: its state is computed from its units",
       "fingerprint": "68ef-8cd7685e2dcc1c08"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 6,
+      "name": "test_a_verified_unit_is_counted_apart_from_an_implemented_one: its state is computed from its units",
+      "fingerprint": "b07b-f6a878b4db19bd16"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",
