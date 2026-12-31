@@ -49,5 +49,11 @@
   ],
   "references": {
     "record-validate:D017": "b1d82d321cd182c0"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "When the call for one record gives no reply it can read, it prints what it got",
+      "note": "records.yml:43: drop `|| echo \"$detail\"` and what the CLI said for that record is not printed, and the step stops before the next record. P3 answers no JSON to the first call too, so it never enters the loop; in P1, P2 and P4 every reply for one record is JSON. No other test runs this step. Missing: a launcher that answers the whole check with an invalid record, and no JSON for that record."
+    }
+  ]
 }

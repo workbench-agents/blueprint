@@ -49,5 +49,11 @@
   ],
   "references": {
     "unit-id:C001": "70e6b40a025db327"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "That refusal too names the folder that has the record.json",
+      "note": "creation.py:52, `taken = [folder]` changed to [folder.parent] or [folder / RECORD_FILE] names another path in the message, and every test stays green: P5 and P6 assert only the exit status, the error and the unchanged file, and P3 and P4 take their folder from the walk. No other test creates over a file the walk misses. An assertion on reply['message'] in P5 would prove it."
+    }
+  ]
 }
