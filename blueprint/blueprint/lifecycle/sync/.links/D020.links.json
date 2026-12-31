@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5994dd9718046564",
   "anchors": [
     {
@@ -24,7 +24,7 @@
       "file": "plugin/cli/blueprint/guide/sync.md",
       "lines": 1,
       "name": "what follows from them comes from the reply of sync judge",
-      "fingerprint": "8aba-8aba0ee546e168f0"
+      "fingerprint": "f1f7-f1f7111a6a03dc4c"
     },
     {
       "file": "plugin/cli/blueprint/sync/commands.py",

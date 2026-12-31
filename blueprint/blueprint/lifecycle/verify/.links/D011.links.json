@@ -1,12 +1,12 @@
 {
-  "state": "verified",
-  "wording": "3614990e02d85a27",
+  "state": "implemented",
+  "wording": "0c9eaef09c6a9864",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/guide/verify.md",
       "lines": 1,
-      "name": "each item of a list is a claim; each case a sentence joins is a claim",
-      "fingerprint": "dd03-dd037114d6b1eeae"
+      "name": "each item of a list is a claim; each case a sentence joins is a claim; a condition claims that without it the thing does not happen; an exception claims that what it allows works",
+      "fingerprint": "67ff-67ffbdce28cb0148"
     }
   ],
   "proofs": [],

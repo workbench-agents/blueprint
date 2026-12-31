@@ -1,0 +1,7 @@
+{
+  "id": "D018",
+  "title": "A claim that the tests check something is proven by those tests",
+  "statement": "When a unit says that the tests check something, the test that does so is the proof, by a break in what it checks, and the claim needs no anchor.",
+  "why": "No test tests a test, so read as a claim about code it would never be proven, though its test is there and watched. A unit of level says so of its hooks. Delegated (U4).",
+  "of": "D007"
+}

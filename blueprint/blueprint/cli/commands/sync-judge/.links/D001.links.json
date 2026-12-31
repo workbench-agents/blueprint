@@ -84,7 +84,7 @@
       "file": "plugin/cli/blueprint/sync/model.py",
       "lines": 16,
       "name": "places: links what may be linked, and no other unit",
-      "fingerprint": "a9b1-ce5d98bf9bac161c"
+      "fingerprint": "a9b1-0377d6b583fc5f99"
     },
     {
       "file": "plugin/cli/blueprint/sync/model.py",

@@ -439,8 +439,35 @@ def test_edited_lines_are_a_place_gained_and_one_lost(linked, cli):
     [unit] = judge(cli, judged("auth:D001"))["units"]
     kept = json.loads(git(linked, "show", f"HEAD:{links_file(linked, 'D001').relative_to(linked)}"))["anchors"][0]
     place = {"kind": "anchor", "file": "src/login.py", "lines": 2}
-    assert unit["gained"] == [place | {"name": "login checks"}]
-    assert unit["lost"] == [place | {"name": kept.get("name")}]
+    assert unit["gained"] == [place | {"name": "login checks", "start": 4, "end": 5}]
+    assert unit["lost"] == [place | {"name": kept.get("name"), "start": None, "end": None}]
+
+
+def test_two_places_of_one_name_are_told_apart_by_where_their_lines_are_now(linked, cli):
+    def told(*starts: tuple[int, int]) -> dict[str, list[tuple]]:
+        anchors = [{"file": "src/login.py", "start": start, "end": end} for start, end in starts]
+        claim = {"claim": "x", "mark": "holds", "anchors": anchors, "proofs": [PROOF]}
+        [unit] = judge(cli, judged("auth:D001", claim))["units"]
+        return {
+            side: sorted((one["name"], one["start"], one["end"]) for one in unit[side]) for side in ("gained", "lost")
+        }
+
+    told((1, 1))
+    assert told((4, 5), (8, 9))["gained"] == [("x", 4, 5), ("x", 8, 9)]
+    file = linked / "src/login.py"
+    file.write_text("# moved\n" + file.read_text())
+    assert told((2, 2))["lost"] == [("x", 5, 6), ("x", 9, 10)]
+
+
+def test_a_name_that_holds_the_claim_already_is_kept_as_it_is(linked, cli):
+    def names(claim: str, name: str) -> list[str]:
+        judge(cli, judged("auth:D001", {"claim": claim, "mark": "holds", "anchors": [ANCHOR | {"name": name}]}))
+        return [place["name"] for place in json.loads(links_file(linked, "D001").read_text())["anchors"]]
+
+    assert names("login checks", "check") == ["check: login checks"]
+    assert names("login checks", "check: login checks; check: it refuses") == ["check: login checks; check: it refuses"]
+    assert names("login checks", "login checks; it refuses") == ["login checks; it refuses"]
+    assert names("log", "check: login") == ["check: login: log"]
 
 
 def test_of_two_places_with_the_same_text_the_one_left_out_is_told(linked, cli):

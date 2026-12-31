@@ -1,0 +1,20 @@
+{
+  "state": "implemented",
+  "wording": "667422bd5e047e43",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "the test that checks it is the proof, by a break in what it checks; such a claim needs no anchor",
+      "fingerprint": "d06b-d06b72c2a1f21494"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/model.py",
+      "lines": 4,
+      "name": "such a claim needs no anchor",
+      "fingerprint": "57a9-b8d76eb7c5cf99f1"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

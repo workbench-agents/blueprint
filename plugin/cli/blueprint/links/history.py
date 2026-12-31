@@ -16,7 +16,8 @@ def check_full_history(root: Path) -> None:
     if git(root, "rev-parse", "--is-shallow-repository").strip() == b"true":
         raise RefusalError(
             ErrorCode.ENVIRONMENT,
-            "This clone is shallow, so the commits the links files were last written in may be missing from it.",
+            "This clone is shallow, so the commits to compare with may be missing from it. `links check` "
+            "needs them only once a unit is stale or its code moved, so it can have answered here before.",
             "Fetch the whole history, with `git fetch --unshallow`, or in CI with a checkout of fetch-depth 0, then "
             "run the check again.",
         )

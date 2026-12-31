@@ -97,12 +97,18 @@ def kept_places(unit: str, found: Report, kind: Kind) -> list[Place]:
 
 
 def changed_places(judged: Judgement, found: Report, new: LinksFile) -> dict[str, object]:
-    # The places a linked unit gains and loses with the link sent.
+    # The places a linked unit gains and loses with the link sent, each with where its lines are now: nowhere for one
+    # that was edited.
     unit, root, sent = judged.unit, found.records[judged.record].root, places(judged.claims)
     anchors, proofs = kept_places(unit, found, Kind.ANCHOR), kept_places(unit, found, Kind.PROOF)
 
     def told(kind: str, places: list[Place]) -> list[dict[str, object]]:
-        return [{"kind": kind, "file": place.file, "lines": place.lines, "name": place.name} for place in places]
+        found = [(place, located(content_of(root, place.file), place, place.file)) for place in places]
+        return [
+            {"kind": kind, "file": place.file, "start": at and at.start, "end": at and at.end}
+            | {"lines": place.lines, "name": place.name}
+            for place, at in found
+        ]
 
     def lost(old: list[Place], other: list[Place], into: list[NewPlace]) -> list[Place]:
         return [place for place in beyond(old, other) if not still_linked(root, place, into)]
