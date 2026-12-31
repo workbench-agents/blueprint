@@ -77,5 +77,11 @@
       "fingerprint": "4022-2896244e5206dba5"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Each box is as high as the badge, its text stands at its height in it, and the shading and corners are really drawn",
+      "note": "All tests stay green, linked or not, when drawing.py drops: height=\"20\" of a part's rect (:57), so no colour shows; y=\"140\" or y=\"150\" of a text (:61-62), so the text or its shadow is off the badge, or swaps the two; id=\"s\" or id=\"r\" (:69, :71), so url(#s) or url(#r) names nothing; width or height of the clip's rect (:71), so all is cut away. P1, P4, P5 read only x, width and fill; P6 and P7 the outer sizes and the references."
+    }
+  ]
 }

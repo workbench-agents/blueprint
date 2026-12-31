@@ -47,5 +47,11 @@
       "fingerprint": "e165-005ee7c05cfebd84"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Each crash has a file of its own: a later one leaves an earlier one's as it is",
+      "note": "crash.py:68: the name is the second and the process id. With the process id left out, or the time cut to the day, a later crash overwrites the earlier report (O_TRUNC), and every test stays green: each crashes once in a new folder. A test with two crashes, of two processes or two times, is missing."
+    }
+  ]
 }

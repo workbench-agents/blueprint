@@ -49,5 +49,11 @@
   ],
   "references": {
     "pr-check:D001": "79bedbb3eb15261b"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "The check of the records runs on every pull request",
+      "note": "records.yml:9: `pull_request:` left out, or limited to paths, leaves every test green: test_records.py takes only the step's script. The twin of P3 for records.yml is missing in tests/github/workflows/test_records.py."
+    }
+  ]
 }

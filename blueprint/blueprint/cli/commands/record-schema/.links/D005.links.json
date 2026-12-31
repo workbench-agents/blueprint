@@ -29,5 +29,11 @@
       "fingerprint": "8fc3-78439738333e07be"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "With several such names, the refusal names each",
+      "note": "commands.py:63: `{unknown[0]!r}` for the join, or a loop that raises at the first unknown name. P1, the only test of this refusal, sends one unknown name at a time, beside agent. A call with two, both looked for in the message, would prove it."
+    }
+  ]
 }

@@ -50,5 +50,11 @@
   "references": {
     "links:D004": "45c2f002399dfef8",
     "unit:D006": "3f7531334b15ae7c"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "No other file is written: another unit's, the outline",
+      "note": "P4 reads D002.json and the counters only; no test, linked or not, compares the record's other files after a revise that succeeds. A write_unit that also hits D001.json, or a write of the outline read at revise.py:33, stays green. test_writing.py compares all files, but only for a refused revise. A test: snapshot blueprint/ before and after, and expect only the unit's file to differ."
+    }
+  ]
 }

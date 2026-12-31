@@ -65,5 +65,11 @@
       "fingerprint": "0dc7-02cf9955108abae7"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "it names all the units written before it, and only those",
+      "note": "P5 has one unit written before the failure and looks for the start of the list alone: `join(new)` in place of `join(written)`, which names D002 too, or only the first of several written, stays green. The same test of sync judge (sync/test_commands.py:385-398) misses both too."
+    }
+  ]
 }

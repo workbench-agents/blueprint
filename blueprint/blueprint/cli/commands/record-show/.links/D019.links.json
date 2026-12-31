@@ -17,5 +17,15 @@
       "fingerprint": "12c9-f691d975bdba679e"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "it names each such number",
+      "note": "P1 has one number that is not there. `missing[0]` in place of the join names the first alone and stays green. No test of record show gives two that are not there."
+    },
+    {
+      "claim": "it lists the units there are",
+      "note": "P1's record has one unit, D001, which is also asked for, and it only looks for D001 in the hint: `present[0]`, or `asked` in place of `present`, stays green. No other test reads this hint."
+    }
+  ]
 }
