@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "3d015042d92e6353",
   "anchors": [
     {
@@ -48,33 +48,15 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
+      "lines": 15,
+      "name": "test_a_field_that_does_not_fit_the_mark_of_its_claim_or_is_too_long_is_refused: places for a claim that does not hold are refused; test_a_field_that_does_not_fit_the_mark_of_its_claim_or_is_too_long_is_refused: new wording with no difference is refused; test_a_field_that_does_not_fit_the_mark_of_its_claim_or_is_too_long_is_refused: a unit in step with no anchor is refused",
+      "fingerprint": "af34-f1be0295cac6c54d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
       "lines": 20,
       "name": "test_a_judgement_that_does_not_fit_itself_is_refused: places for a claim that does not hold are refused; test_a_judgement_that_does_not_fit_itself_is_refused: a unit to revise with no new wording is refused; test_a_judgement_that_does_not_fit_itself_is_refused: new wording with no difference is refused; test_a_judgement_that_does_not_fit_itself_is_refused: a unit in step with no anchor is refused",
       "fingerprint": "af34-2d0115b5cabbeeb7"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "lines": 3,
-      "name": "test_a_proof_does_not_stand_in_for_the_anchor_of_a_unit_in_step: a unit in step with no anchor is refused",
-      "fingerprint": "d660-8181b5af73e5f260"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "lines": 4,
-      "name": "test_new_wording_is_refused_for_every_verdict_without_a_difference: new wording with no difference is refused",
-      "fingerprint": "efd1-2cd0dadbddd39d81"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "lines": 4,
-      "name": "test_places_are_refused_for_every_mark_that_does_not_hold: places for a claim that does not hold are refused",
-      "fingerprint": "7baa-f68e61977a593936"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "lines": 3,
-      "name": "test_proofs_alone_are_refused_for_a_claim_that_does_not_hold: places for a claim that does not hold are refused",
-      "fingerprint": "8d23-3f6bebac7f2115f6"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",

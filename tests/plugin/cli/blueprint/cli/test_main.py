@@ -199,3 +199,25 @@ def test_any_other_reply_names_only_status_show_as_next(capsys, argv, status):
     _, reply = run(capsys, *argv)
     assert reply["status"] == status
     assert [action["command"] for action in reply["next"]] == ["blueprint status show"]
+
+
+@pytest.mark.parametrize(
+    ("argv", "told"),
+    [
+        (["record", "remove", "../auth"], "short name"),
+        (["unit", "remove", "../auth", "--unit", "D001"], "short name"),
+        (["verify", "show", "../auth"], "short name"),
+        (["verify", "show", "auth", "--unit", "../record"], "Not a unit number: ../record."),
+        (["record", "show", "auth", "--unit", "D001", "--unit", "../record"], "Not a unit number: ../record."),
+        (["sync", "judge", "../auth:D001"], "units.0.unit: "),
+        (["sync", "judge", "auth:D001/x"], "units.0.unit: "),
+        (["verify", "judge", "../auth:D001"], "units.0.unit: "),
+        (["verify", "judge", "auth:D001/x"], "units.0.unit: "),
+    ],
+)
+def test_a_command_given_a_malformed_name_or_number_refuses_it(auth, cli, argv, told):
+    # What judge takes is sent on standard input.
+    judge = argv[1] == "judge"
+    code, reply = cli(*argv[:2], stdin={"units": [{"unit": argv[2]}]}) if judge else cli(*argv)
+    assert (code, reply["error"]) == (1, "invalid_input"), reply
+    assert told in reply["message"] + reply["hint"]

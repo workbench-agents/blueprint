@@ -78,15 +78,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "lines": 5,
-      "name": "test_a_name_that_is_too_long_is_told_beside_the_other_fields_of_its_place: When what was sent does not fit its schema, the error lists every failing field at once",
-      "fingerprint": "aa3e-bd47a3da485a3a07"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/sync/test_model.py",
-      "lines": 11,
+      "lines": 12,
       "name": "test_each_name_of_a_place_that_is_too_long_is_told_beside_the_other_fields: When what was sent does not fit its schema, the error lists every failing field at once",
-      "fingerprint": "6ddb-1ab74ef4be4354c6"
+      "fingerprint": "6ddb-059c8c617cb0c9e5"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",

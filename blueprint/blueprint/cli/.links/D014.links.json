@@ -96,9 +96,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 21,
+      "lines": 27,
       "name": "test_a_command_reads_each_file_of_a_record_once: What a record holds comes from one reading of each of its files",
-      "fingerprint": "af34-b3ef11ed21d025df"
+      "fingerprint": "af34-82c7c86e9a4ecba8"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
@@ -120,15 +120,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 9,
-      "name": "test_measuring_the_code_reads_no_file_of_a_record_again: What a record holds comes from one reading of each of its files",
-      "fingerprint": "4873-e2bb311a43456277"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 6,
-      "name": "test_the_outline_is_read_once: What a record holds comes from one reading of each of its files",
-      "fingerprint": "cd83-01a1b1a76816caed"
+      "lines": 8,
+      "name": "test_the_wording_of_a_cited_unit_that_a_link_keeps_comes_from_the_same_reading: What a record holds comes from one reading of each of its files",
+      "fingerprint": "26bd-e631d1aa5b27f227"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
@@ -141,6 +135,12 @@
       "lines": 14,
       "name": "test_a_damaged_links_file_that_names_the_unit_still_stops_a_removal: Another reading takes only the text of a file",
       "fingerprint": "af34-166490aa24a43d00"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 11,
+      "name": "test_judging_waits_for_the_lock_of_the_record: It is read only once the lock is held, by a command that locks the record",
+      "fingerprint": "dd0c-1b1e65abb1346799"
     }
   ],
   "references": {}

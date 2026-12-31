@@ -1,20 +1,50 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "da9fc76844e30872",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/unit/remove.py",
-      "lines": 49,
-      "name": "files_of, delete",
-      "fingerprint": "4b72-ab10dcb8a282eeab"
+      "lines": 8,
+      "name": "files_of: with their links files",
+      "fingerprint": "4b72-a9fb57d18669dd58"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 1,
+      "name": "the delete: unit remove deletes units of a record, several in one call",
+      "fingerprint": "213e-213e00812fc45e3c"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 1,
+      "name": "the units named: unit remove deletes units of a record, several in one call",
+      "fingerprint": "d62e-d62e66a210dbe459"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/remove.py",
+      "lines": 1,
+      "name": "their files: unit remove deletes units of a record, several in one call",
+      "fingerprint": "798e-798e88123f7bd93d"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/unit/test_create.py",
+      "lines": 6,
+      "name": "test_the_number_of_a_deleted_unit_is_not_handed_out_again: their numbers are never handed out again: the counters stay as they are",
+      "fingerprint": "1735-b1f2ed7d3320f3de"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
       "lines": 17,
-      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers",
+      "name": "test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: unit remove deletes units of a record, several in one call; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: with their links files; test_remove_deletes_several_units_with_their_links_files_and_keeps_the_numbers: their numbers are never handed out again: the counters stay as they are",
       "fingerprint": "2616-f54511bfccbb588e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
+      "lines": 7,
+      "name": "test_the_links_file_of_every_unit_removed_goes_with_it: with their links files",
+      "fingerprint": "ea5c-a5b4eaa31878ebc1"
     }
   ],
   "references": {

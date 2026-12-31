@@ -273,8 +273,17 @@ def test_a_damaged_file_a_command_does_not_read_does_not_stop_it(linked, cli):
         assert cli(*command)[0] == 0
     assert cli("outline", "revise", "auth", stdin={})[0] == 0
     write_links(linked, "D001", "{")
+    assert cli("unit", "create", "auth", "--kind", "D", stdin=UNIT | {"title": "Pepper them"})[0] == 0
+    commit(linked, "D003")
+    assert cli("unit", "remove", "auth", "--unit", "D003")[0] == 0
     assert cli("unit", "revise", "auth", "--unit", "D002", stdin=UNIT | {"title": "Salt them"})[0] == 0
     assert cli("outline", "revise", "auth", stdin={"not_applicable": [NO_DATA]})[0] == 0
+
+
+@pytest.mark.parametrize("unit", ["R001", "D009"])
+def test_a_damaged_links_file_with_no_unit_to_belong_to_does_not_stop_the_check(linked, cli, unit):
+    write_links(linked, unit, "{")
+    assert check(cli)["stale"] == []
 
 
 def test_the_damaged_files_of_every_record_are_named_with_the_command_for_each(linked, cli):
@@ -298,6 +307,16 @@ def test_a_systems_spread_comes_from_its_components_and_its_own_linked_units_are
     assert reply["planned"] == []
     spread = {"state": "partly_built", "unit_states": {"planned": 0, "implemented": 1, "verified": 0}}
     assert reply["records"] == {"auth": spread | {"stale": 2}, "billing": spread | {"stale": 1}}
+
+
+def test_a_reworded_unit_of_a_system_makes_none_of_the_units_beneath_stale_but_those_that_cite_it(linked, cli):
+    edit_record(linked, types=["system", "code"])
+    cli("record", "create", "--under", "auth", stdin=AUTH | {"name": "Billing", "short_name": "billing"})
+    for number, fields in (("D001", {}), ("D002", {"title": "Bill", "why": "As [[auth:D001]] says."})):
+        assert cli("unit", "create", "billing", "--kind", "D", stdin=UNIT | fields)[0] == 0
+        assert cli("unit", "link", "billing", "--unit", number, stdin=LINK)[0] == 0
+    revised(linked, "D001")
+    assert stale(cli).keys() == {"auth:D001", "billing:D002"}
 
 
 def test_a_check_writes_no_lines_anew_for_a_unit_that_only_shifted(linked, cli):

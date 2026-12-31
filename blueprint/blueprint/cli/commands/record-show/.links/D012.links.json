@@ -64,9 +64,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
-      "lines": 7,
+      "lines": 6,
       "name": "computed: state is planned, partly_built or built",
-      "fingerprint": "d57b-03add1c5c1bee511"
+      "fingerprint": "d57b-001a16122be3446a"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
@@ -144,6 +144,6 @@
     }
   ],
   "references": {
-    "blueprint:D023": "9924630a66d32848"
+    "blueprint:D023": "f0e21c0fec9b00df"
   }
 }

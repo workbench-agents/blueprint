@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "1539098a6f9f4cd2",
   "anchors": [
     {
@@ -23,8 +23,8 @@
     {
       "file": "plugin/cli/blueprint/links/store.py",
       "lines": 6,
-      "name": "Linked again before another unit is removed; A fault no command can repair is left to the user",
-      "fingerprint": "0677-a41d79cf02d64d4a"
+      "name": "RELINK: Linked again before another unit is removed; RELINK: A fault no command can repair is left to the user",
+      "fingerprint": "0677-453eb4b5c28d1c1d"
     },
     {
       "file": "plugin/cli/blueprint/record/faults.py",
@@ -84,9 +84,9 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
-      "lines": 11,
-      "name": "test_a_removal_stopped_by_a_unit_and_its_links_file_tells_to_link_it_again: Linked again before another unit is removed",
-      "fingerprint": "f304-8b692cebb5fdf101"
+      "lines": 17,
+      "name": "test_every_unit_and_links_file_of_every_other_record_is_searched_for_references: Linked again before another unit is removed",
+      "fingerprint": "d20d-5ff26cdf3327605a"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
@@ -120,6 +120,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 8,
+      "name": "test_a_citation_of_a_unit_another_record_lacks_is_refused_though_the_citing_record_has_its_number: A unit is revised or repaired before it is linked",
+      "fingerprint": "cf4d-515937fac28bdae0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 16,
       "name": "test_a_citation_of_no_unit_is_fixed_by_revising_the_unit_and_then_it_links: A unit is revised or repaired before it is linked",
       "fingerprint": "af34-4b5682953b3a6a77"
@@ -141,6 +147,12 @@
       "lines": 3,
       "name": "test_a_damaged_unit_is_repaired_before_it_is_linked: A unit is revised or repaired before it is linked",
       "fingerprint": "fc5b-fc0f241b29657a73"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 11,
+      "name": "test_a_links_file_whose_unit_has_no_code_any_more_is_removed_by_the_user_and_then_the_unit_it_names: A fault no command can repair is left to the user",
+      "fingerprint": "0c29-dc890ffc95c79a12"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",

@@ -17,9 +17,21 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/shared/test_repo.py",
+      "lines": 6,
+      "name": "test_a_created_record_file_can_be_read_like_any_other_file: it makes blueprint/ and writes record.json alone",
+      "fingerprint": "d46a-5f4586a278f304a6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
+      "lines": 10,
+      "name": "test_a_second_init_is_a_conflict_that_names_the_top_record: it makes blueprint/ and writes record.json alone",
+      "fingerprint": "6c2f-4bd652d4f65590f4"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/tree/test_commands.py",
       "lines": 8,
-      "name": "test_init_creates_the_top_record_and_replies_as_record_create: the reply gives the record and its folder; test_init_creates_the_top_record_and_replies_as_record_create: it makes blueprint/ and writes record.json alone",
+      "name": "test_init_creates_the_top_record_and_replies_as_record_create: it makes blueprint/ and writes record.json alone; test_init_creates_the_top_record_and_replies_as_record_create: the reply gives the record and its folder",
       "fingerprint": "3a9d-d9ef0d9ee1906e71"
     }
   ],

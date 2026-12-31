@@ -103,9 +103,14 @@ def changed(root: Path, *args: str, failed: str = "") -> list[tuple[str, list[st
     # Each file the working tree or the index has otherwise than HEAD: git's two status letters, and its path from the
     # root, with the old one after it when it was renamed. args narrows or widens what git lists.
     answer = git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all", *args, failed=failed)
-    # Each entry is the letters, a space and the path; a rename carries its old path as the next entry.
+    # Each entry is the letters, a space and the path; a rename carries its old path as the next entry. One of
+    # `git mv` is told by the first letter, one of `git add -N` by the second.
     entries = iter(answer.decode(errors="surrogateescape").split("\0"))
-    return [(entry[:2], [entry[3:], next(entries)] if entry[0] in "RC" else [entry[3:]]) for entry in entries if entry]
+    return [
+        (entry[:2], [entry[3:], next(entries)] if set(entry[:2]) & {"R", "C"} else [entry[3:]])
+        for entry in entries
+        if entry
+    ]
 
 
 def uncommitted(root: Path, paths: list[Path]) -> list[str]:

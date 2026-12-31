@@ -6,7 +6,7 @@
       "file": "plugin/bin/blueprint",
       "lines": 5,
       "name": "pinned: the run through uvx: A release with no entry point is refused, never run; pinned: the run through uvx: Run as a package it has no manifest beside it, so the launcher names the release in BLUEPRINT_VERSION",
-      "fingerprint": "a600-763fbac5c95c56c8"
+      "fingerprint": "a600-02eb411c879ce5bd"
     },
     {
       "file": "plugin/bin/blueprint",

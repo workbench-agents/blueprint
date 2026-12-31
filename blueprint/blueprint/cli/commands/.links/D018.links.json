@@ -1,7 +1,13 @@
 {
   "state": "verified",
-  "wording": "2e1dbf399cfbd3fc",
+  "wording": "d8419fa5d392354b",
   "anchors": [
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 7,
+      "name": "the launcher, a pin it cannot read: --help answers in any folder but one whose pin cannot be read, and runs nothing",
+      "fingerprint": "577d-9ac85753bc483f2c"
+    },
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 8,
@@ -11,7 +17,7 @@
     {
       "file": "plugin/cli/blueprint/cli/main.py",
       "lines": 2,
-      "name": "dispatch, help: blueprint alone lists every command with its usage; dispatch, help: --help as the last argument lists those that start with the noun and the verb before it; dispatch, help: in any folder, and it runs nothing; dispatch: a call that ends with --help is answered first: an unknown flag is refused in any call that does not end with --help",
+      "name": "dispatch, help: blueprint alone lists every command with its usage; dispatch, help: --help as the last argument lists those that start with the noun and the verb before it; dispatch, help: --help answers in any folder but one whose pin cannot be read, and runs nothing; dispatch: a call that ends with --help is answered first: an unknown flag is refused in any call that does not end with --help",
       "fingerprint": "6c39-959e3d6eaa7443a8"
     },
     {
@@ -53,7 +59,7 @@
     {
       "file": "plugin/cli/blueprint/shared/args.py",
       "lines": 2,
-      "name": "parse, before the command does anything: in any folder, and it runs nothing",
+      "name": "parse, before the command does anything: --help answers in any folder but one whose pin cannot be read, and runs nothing",
       "fingerprint": "0ba5-93b970113d254546"
     },
     {
@@ -65,6 +71,12 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 4,
+      "name": "test_help_too_is_refused_where_the_pin_names_no_release: --help answers in any folder but one whose pin cannot be read, and runs nothing",
+      "fingerprint": "d109-38d8f52cd846b272"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 6,
       "name": "test_every_command_refuses_an_unknown_flag: an unknown flag is refused in any call that does not end with --help",
@@ -73,7 +85,7 @@
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 8,
-      "name": "test_help_after_a_command_gives_its_usage_and_does_nothing: --help as the last argument lists those that start with the noun and the verb before it; test_help_after_a_command_gives_its_usage_and_does_nothing: in any folder, and it runs nothing",
+      "name": "test_help_after_a_command_gives_its_usage_and_does_nothing: --help as the last argument lists those that start with the noun and the verb before it; test_help_after_a_command_gives_its_usage_and_does_nothing: --help answers in any folder but one whose pin cannot be read, and runs nothing",
       "fingerprint": "f307-b71c4342e8ab2b26"
     },
     {
@@ -109,7 +121,7 @@
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",
       "lines": 6,
-      "name": "test_help_is_given_where_the_settings_file_stops_every_command: in any folder, and it runs nothing",
+      "name": "test_help_is_given_where_the_settings_file_stops_every_command: --help answers in any folder but one whose pin cannot be read, and runs nothing",
       "fingerprint": "fccb-60dee2bc2b294bfd"
     },
     {
