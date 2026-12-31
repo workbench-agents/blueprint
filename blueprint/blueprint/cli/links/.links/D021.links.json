@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "9db4422f015d82d8",
   "anchors": [
     {
@@ -46,9 +46,9 @@
     },
     {
       "file": "plugin/cli/blueprint/shared/repo.py",
-      "lines": 7,
-      "name": "those the working tree or the index has otherwise than HEAD",
-      "fingerprint": "d3b5-17cb876e673ffebf"
+      "lines": 12,
+      "name": "changed: those the working tree or the index has otherwise than HEAD",
+      "fingerprint": "d3b5-15483b9af1decb95"
     }
   ],
   "proofs": [

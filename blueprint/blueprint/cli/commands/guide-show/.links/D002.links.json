@@ -5,22 +5,52 @@
     {
       "file": "plugin/cli/blueprint/guide/commands.py",
       "lines": 6,
-      "name": "init is not among them: one name: badges, records, sync or verify, and init is none",
+      "name": "Guide: The names are badges, records, sync and verify",
       "fingerprint": "6ae0-a771add09a4e7d1e"
     },
     {
       "file": "plugin/cli/blueprint/guide/commands.py",
       "lines": 1,
-      "name": "one name, of those there are: one name: badges, records, sync or verify, and init is none",
+      "name": "SHOW: guide show takes one name",
       "fingerprint": "2d14-2d14a1641b1d32ae"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/commands.py",
+      "lines": 4,
+      "name": "show: init is not one of them",
+      "fingerprint": "1270-cb134a04ab049f15"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
       "lines": 5,
-      "name": "test_a_name_that_is_no_guide_is_refused: one name: badges, records, sync or verify, and init is none",
+      "name": "test_a_name_that_is_no_guide_is_refused: guide show takes one name; test_a_name_that_is_no_guide_is_refused: init is not one of them",
       "fingerprint": "12cb-6079c6fee094299d"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "lines": 2,
+      "name": "test_an_extra_argument_is_refused: guide show takes one name",
+      "fingerprint": "013a-1d6fb20db48a8e00"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "lines": 6,
+      "name": "test_every_command_that_changes_a_record_is_in_the_guide_to_records: The names are badges, records, sync and verify",
+      "fingerprint": "626c-b6082c08bf0515ed"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "lines": 4,
+      "name": "test_the_guide_to_badges_names_the_commands_it_runs_on_and_a_table_coverage_takes: The names are badges, records, sync and verify",
+      "fingerprint": "9200-e5176d667816a888"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/guide/test_commands.py",
+      "lines": 7,
+      "name": "test_the_guides_to_sync_and_verify_name_the_commands_they_run_on: The names are badges, records, sync and verify",
+      "fingerprint": "fef8-c357042f3859945f"
     }
   ],
   "references": {}

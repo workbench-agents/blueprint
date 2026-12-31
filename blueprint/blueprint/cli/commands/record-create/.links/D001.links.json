@@ -4,34 +4,70 @@
   "anchors": [
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 19,
-      "name": "missing_under, create",
-      "fingerprint": "2af8-8f8ec2a4cd574edd"
+      "lines": 1,
+      "name": "create: The record is named by short name, never by path",
+      "fingerprint": "7c29-7c29f190dd937c13"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 4,
+      "name": "create: record create requires --under; without it the call is invalid_input, its hint naming tree init when there is no tree",
+      "fingerprint": "ab57-9ba4d426a3172ca9"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 10,
+      "name": "missing_under: record create requires --under; without it the call is invalid_input, its hint naming tree init when there is no tree",
+      "fingerprint": "2af8-d660cd5436afed42"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 1,
+      "name": "create: the folder: The new record is written in the folder of the record named",
+      "fingerprint": "3185-3185497952fe60fe"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 2,
+      "name": "create: the write: The new record is written in the folder of the record named",
+      "fingerprint": "99ed-58fe753142f74ad9"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 9,
+      "name": "under_folder: The new record is written in the folder of the record named",
+      "fingerprint": "99d1-e6b558b935f6624c"
     },
     {
       "file": "plugin/cli/blueprint/tree/store.py",
       "lines": 11,
-      "name": "find: not found",
+      "name": "find: An unknown name is not_found",
       "fingerprint": "f2dd-fcfaacd4e54f7888"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 9,
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: The new record is written in the folder of the record named",
+      "fingerprint": "e377-b39e58e8e84aa737"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 6,
-      "name": "test_under_has_to_be_a_short_name",
+      "name": "test_under_has_to_be_a_short_name: The record is named by short name, never by path",
       "fingerprint": "639d-b9199c28a6a80eea"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 8,
-      "name": "test_under_has_to_name_a_record",
+      "name": "test_under_has_to_name_a_record: An unknown name is not_found",
       "fingerprint": "6ecb-5a7240e04278f0a5"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
       "lines": 15,
-      "name": "test_under_is_required_and_its_hint_names_tree_init_when_there_is_no_tree",
+      "name": "test_under_is_required_and_its_hint_names_tree_init_when_there_is_no_tree: record create requires --under; without it the call is invalid_input, its hint naming tree init when there is no tree",
       "fingerprint": "5a4d-46aee2770a63b493"
     }
   ],
