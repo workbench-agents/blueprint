@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "436940c1c4e5628c",
   "anchors": [
     {
@@ -18,21 +18,15 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "lines": 5,
-      "name": "test_validating_every_record_writes_nothing: A repeated call is harmless, as it only reads",
-      "fingerprint": "a78b-f7f244f55744285a"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
-      "lines": 6,
-      "name": "test_validating_takes_no_lock: It takes no lock",
-      "fingerprint": "fa69-dff663e1e175bdda"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 6,
       "name": "test_validating_writes_nothing_and_a_repeat_answers_the_same: A repeated call is harmless, as it only reads",
       "fingerprint": "157a-68f45148895db165"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 9,
+      "name": "test_validating_writes_nothing_and_takes_no_lock: A repeated call is harmless, as it only reads; test_validating_writes_nothing_and_takes_no_lock: It takes no lock",
+      "fingerprint": "fa69-61c542d402ba6c7d"
     }
   ],
   "references": {}

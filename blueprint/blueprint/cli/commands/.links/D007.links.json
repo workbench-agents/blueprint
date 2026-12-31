@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "de7271348b1c9ae6",
   "anchors": [
     {
@@ -12,7 +12,7 @@
       "file": "plugin/bin/blueprint",
       "lines": 5,
       "name": "pinned: uvx: uv fetches what it needs on first run; pinned: uvx: The noun, the verb and the rest of the call reach the program",
-      "fingerprint": "a600-763fbac5c95c56c8"
+      "fingerprint": "a600-02eb411c879ce5bd"
     },
     {
       "file": "plugin/bin/blueprint",

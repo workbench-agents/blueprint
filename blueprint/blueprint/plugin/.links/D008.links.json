@@ -30,7 +30,7 @@
       "file": "plugin/bin/blueprint",
       "lines": 16,
       "name": "pinned: A pin other than its own release runs as a package, which uvx installs",
-      "fingerprint": "a600-41fc5f24b242d8a5"
+      "fingerprint": "a600-52aa6711ea194dbe"
     },
     {
       "file": "plugin/bin/blueprint",

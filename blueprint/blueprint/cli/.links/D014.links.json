@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "3df57b28a38e3aba",
   "anchors": [
     {
@@ -96,9 +96,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 21,
+      "lines": 27,
       "name": "test_a_command_reads_each_file_of_a_record_once: What a record holds comes from one reading of each of its files",
-      "fingerprint": "af34-b3ef11ed21d025df"
+      "fingerprint": "af34-82c7c86e9a4ecba8"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
@@ -117,18 +117,6 @@
       "lines": 8,
       "name": "test_a_system_and_the_records_beneath_it_are_each_read_once: What a record holds comes from one reading of each of its files",
       "fingerprint": "d943-b098af288b1c4b33"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 9,
-      "name": "test_measuring_the_code_reads_no_file_of_a_record_again: What a record holds comes from one reading of each of its files",
-      "fingerprint": "4873-e2bb311a43456277"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 6,
-      "name": "test_the_outline_is_read_once: What a record holds comes from one reading of each of its files",
-      "fingerprint": "cd83-01a1b1a76816caed"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",

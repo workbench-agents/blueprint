@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "d94155d6d2cc4e74",
   "anchors": [
     {
@@ -30,9 +30,9 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
-      "lines": 18,
+      "lines": 12,
       "name": "test_a_badge_has_the_look_of_those_of_shields_io: In the look of the badges of shields.io",
-      "fingerprint": "a346-88712b403dc0656b"
+      "fingerprint": "a346-82933c3255be59ae"
     },
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
