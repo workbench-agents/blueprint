@@ -197,6 +197,19 @@ def test_a_crash_whose_details_cannot_be_saved_prints_no_traceback(capsys, monke
     assert not captured.err
 
 
+def test_a_crash_still_answers_when_there_is_no_home_folder_to_save_in(capsys, monkeypatch):
+    def no_home() -> Path:
+        # As Python raises it for a user with no entry in the system's list and no HOME, usual in a container.
+        raise RuntimeError("Could not determine home directory.")
+
+    monkeypatch.delenv("XDG_STATE_HOME", raising=False)
+    monkeypatch.setattr(Path, "home", no_home)
+    register(monkeypatch, Command("test", "crash", "crashes", crashing))
+    code, reply = run(capsys, "test", "crash")
+    assert (code, reply["error"]) == (1, "internal")
+    assert "could not be saved" in reply["hint"]
+
+
 @pytest.mark.parametrize(
     ("error", "code"),
     [

@@ -101,6 +101,14 @@ def test_a_damaged_unit_is_removed(three, repo, cli):
     assert not (three / "R001.json").exists()
 
 
+def test_a_damaged_links_file_does_not_stop_the_removal_of_another_unit(three, repo, cli):
+    write_links(repo, "D001", "{")
+    commit_all(repo)
+    code, reply = cli("unit", "remove", "auth", "--unit", "R001")
+    assert code == 0, reply
+    assert not (three / "R001.json").exists()
+
+
 @pytest.mark.parametrize("where", ["D001.json", ".links/D001.links.json"])
 def test_remove_refuses_a_unit_named_elsewhere(three, repo, cli, where):
     path = three / where
