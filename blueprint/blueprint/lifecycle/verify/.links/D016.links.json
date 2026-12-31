@@ -1,0 +1,57 @@
+{
+  "state": "implemented",
+  "wording": "4796f45aba5351b5",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/guide/verify.md",
+      "lines": 1,
+      "name": "what it could not tell it says in its report",
+      "fingerprint": "c6ff-c6ff34a2133ea3a1"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 12,
+      "name": "judge: for all the units of a call or for none",
+      "fingerprint": "ebee-b9ad4b1f2e8bcb08"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 24,
+      "name": "show: a unit not judged waits",
+      "fingerprint": "6aca-2161bf8e753ceed3"
+    },
+    {
+      "file": "plugin/cli/blueprint/verify/commands.py",
+      "lines": 10,
+      "name": "state_in: a verdict is recorded only by verify judge",
+      "fingerprint": "52aa-669d04e251f318f6"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing: a verdict is recorded only by verify judge",
+      "fingerprint": "f3eb-f3faf13ebe50de7e"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 8,
+      "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: for all the units of a call or for none",
+      "fingerprint": "d88c-0ba93cd24471e405"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 3,
+      "name": "test_one_refused_unit_keeps_a_proven_one_from_being_recorded: for all the units of a call or for none",
+      "fingerprint": "d93e-84038b31532d13f7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 6,
+      "name": "test_show_names_the_units_that_wait_and_no_planned_stale_or_verified_one: a unit not judged waits",
+      "fingerprint": "0dc7-02cf9955108abae7"
+    }
+  ],
+  "references": {}
+}

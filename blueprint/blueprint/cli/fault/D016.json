@@ -1,0 +1,7 @@
+{
+  "id": "D016",
+  "title": "Faulty files are the files a record is made of, and no others",
+  "statement": "It covers a unit file, `outline.json`, a links file and `record.json` whose content does not fit. A file the system cannot read ([[reply:D009]]), a settings file ([[plugin:D007]]) and what is wrong with a record whose files all fit ([[record-validate:D005]]) are not faulty files.",
+  "why": "Each of those has another repair: the user fixes a path or a setting, and a sound file at fault is an issue like any other. Taken together, one rule would fit none of them. Delegated (U4).",
+  "topic": "scope"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "D005",
+  "title": "outline revise fits the questions of its types to one record",
+  "statement": "`outline revise` changes a record's outline: it declares sections of the record's own, and marks a required place that does not apply, with the reason. It changes no unit.",
+  "why": "The types ask the same of every record of their kind, and some records need a question more or have nothing to say to one. Said through a command, it is checked against the types and the units. Delegated (U4).",
+  "topic": "purpose"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "D005",
+  "title": "The checks refuse what the CLI can tell, and judge nothing",
+  "statement": "They refuse a fault `record validate` reports and a unit `links check` calls stale. A planned unit, a unit with no proof and an implemented one no verifier judged all pass. Whether a unit is well written or a link is right is not theirs to say.",
+  "why": "The CLI calls no model ([[cli:D006]]), so a check gives the same answer each time and needs no key. Refusing what is only unfinished would hold back honest work in steps. Delegated (U4).",
+  "topic": "scope"
+}

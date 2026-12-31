@@ -1,0 +1,87 @@
+{
+  "state": "implemented",
+  "wording": "5e608794f2ed1d85",
+  "anchors": [
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 2,
+      "name": "the CLI's environments and compiled files are kept there",
+      "fingerprint": "925b-3425c65a9767069d"
+    },
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 1,
+      "name": "the commit of a pinned release's tag is kept there",
+      "fingerprint": "c744-c744ba0842f0f038"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "lines": 1,
+      "name": "the units a session was shown are kept there",
+      "fingerprint": "74c5-74c508132f27424f"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 5,
+      "name": "the newest release is kept there",
+      "fingerprint": "f104-a25898ea50494046"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "lines": 6,
+      "name": "Blueprint's folder of the user's cache",
+      "fingerprint": "60cc-f696540b2f95c06d"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 12,
+      "name": "test_a_pinned_release_runs_again_offline_without_asking_the_network: the commit of a pinned release's tag is kept there",
+      "fingerprint": "44ba-1d4b0f00932baa09"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 10,
+      "name": "test_a_relative_cache_home_is_ignored: Blueprint's folder of the user's cache",
+      "fingerprint": "5540-24e5500bc430767d"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 11,
+      "name": "test_each_lock_has_an_environment_of_its_own: the CLI's environments and compiled files are kept there",
+      "fingerprint": "0528-bbe3a2bc5e152fd3"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 8,
+      "name": "test_nothing_is_written_into_a_writable_plugin: nothing is written in the plugin's folder",
+      "fingerprint": "729d-86d19d2d2b13c499"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 13,
+      "name": "test_the_environment_is_kept_in_the_cache_of_a_read_only_plugin: the CLI's environments and compiled files are kept there",
+      "fingerprint": "21fc-fbc975bc3c3dc5d4"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 10,
+      "name": "test_a_unit_is_shown_once_in_a_session_whatever_file_brings_it: the units a session was shown are kept there",
+      "fingerprint": "6361-2d09a04c1079dafb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 4,
+      "name": "test_the_cache_follows_an_absolute_cache_home: Blueprint's folder of the user's cache",
+      "fingerprint": "e8ae-04d39d0c52773720"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 4,
+      "name": "test_the_newest_release_is_asked_at_most_once_a_day: the newest release is kept there",
+      "fingerprint": "af79-037976b42a731f47"
+    }
+  ],
+  "references": {}
+}

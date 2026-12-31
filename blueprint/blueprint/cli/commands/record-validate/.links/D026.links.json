@@ -1,0 +1,47 @@
+{
+  "state": "implemented",
+  "wording": "230d04d83be13135",
+  "anchors": [
+    {
+      "file": ".github/workflows/records.yml",
+      "lines": 1,
+      "name": "the check of a pull request runs it on every record",
+      "fingerprint": "0b1c-0b1c7e09e072ed1a"
+    },
+    {
+      "file": "plugin/cli/blueprint/guide/records.md",
+      "lines": 1,
+      "name": "an agent runs it after a change",
+      "fingerprint": "6428-6428fb7fab363255"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 13,
+      "name": "Issue: it checks the files on disk and gives each fault with its fix",
+      "fingerprint": "bd18-c546c76aabc98d94"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/validation.py",
+      "lines": 19,
+      "name": "issues_of: it checks the files on disk and gives each fault with its fix",
+      "fingerprint": "d7c6-cf62991963c861a6"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/github/workflows/test_records.py",
+      "lines": 14,
+      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: the check of a pull request runs it on every record",
+      "fingerprint": "02ee-fcecf97e0dd6de7f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 15,
+      "name": "test_every_fault_of_a_record_is_in_one_reply_in_a_fixed_order: it checks the files on disk and gives each fault with its fix",
+      "fingerprint": "7fd6-2f3673331ea2df7b"
+    }
+  ],
+  "references": {
+    "unit:D003": "efea7b532138596a"
+  }
+}

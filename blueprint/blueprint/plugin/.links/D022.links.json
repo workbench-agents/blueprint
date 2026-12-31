@@ -1,0 +1,90 @@
+{
+  "state": "implemented",
+  "wording": "ffe96bb3c19cd68d",
+  "anchors": [
+    {
+      "file": "plugin/bin/blueprint",
+      "lines": 5,
+      "name": "the launcher answers when the CLI cannot run",
+      "fingerprint": "9a0a-0bb8e233cedfe849"
+    },
+    {
+      "file": "plugin/hooks/linked-units.sh",
+      "lines": 2,
+      "name": "the hook of a file about to be touched refuses nothing, and says nothing with no answer",
+      "fingerprint": "7c6a-dd2f2e9c58c1b74f"
+    },
+    {
+      "file": "plugin/hooks/release-note.sh",
+      "lines": 2,
+      "name": "the note of a newer release says nothing with no network or cache",
+      "fingerprint": "dd3e-ec43dab9a129d593"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 4,
+      "name": "the check of what is missing fails no session",
+      "fingerprint": "5f36-7c4784ebbeb80d50"
+    },
+    {
+      "file": "plugin/hooks/stale-warning.sh",
+      "lines": 3,
+      "name": "the stale warning blocks no command, and says nothing with no answer",
+      "fingerprint": "7461-5b95f457a66999ca"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 11,
+      "name": "test_when_the_cli_gives_no_reply_the_launcher_answers: the launcher answers when the CLI cannot run",
+      "fingerprint": "5ba0-a91f4f95f9aea4c8"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 9,
+      "name": "test_without_uv_the_reply_is_an_environment_error: the launcher answers when the CLI cannot run",
+      "fingerprint": "ebf2-eecae580847a377d"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 9,
+      "name": "test_a_file_the_command_answered_for_is_not_asked_about_again_and_one_it_did_not_is: the hook of a file about to be touched refuses nothing, and says nothing with no answer",
+      "fingerprint": "f43a-82b8b1ddada2f307"
+    },
+    {
+      "file": "tests/plugin/hooks/test_linked_units.py",
+      "lines": 4,
+      "name": "test_without_units_in_the_answer_it_says_nothing: the hook of a file about to be touched refuses nothing, and says nothing with no answer",
+      "fingerprint": "8dd2-c7d0a5ba19019596"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 8,
+      "name": "test_a_cache_that_cannot_be_written_is_never_asked_from: the note of a newer release says nothing with no network or cache",
+      "fingerprint": "12dd-bb8ef2a8c9d54dbb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_release_note.py",
+      "lines": 4,
+      "name": "test_offline_it_says_nothing_and_asks_again_only_the_next_day: the note of a newer release says nothing with no network or cache",
+      "fingerprint": "57d0-fff0c0e4cd557255"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 8,
+      "name": "test_without_uv_it_says_how_to_install_it: the check of what is missing fails no session",
+      "fingerprint": "f84b-12df94d32df47836"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 4,
+      "name": "test_without_an_answer_from_the_check_it_says_nothing: the stale warning blocks no command, and says nothing with no answer",
+      "fingerprint": "682c-9a592f140c9198b3"
+    }
+  ],
+  "references": {
+    "lifecycle:D009": "66c4ff4d42353e8e",
+    "reply:D007": "a4fb5445e53816e6"
+  }
+}

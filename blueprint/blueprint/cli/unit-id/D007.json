@@ -1,0 +1,7 @@
+{
+  "id": "D007",
+  "title": "An id lets anything name a unit and still find it later",
+  "statement": "An id is how a unit is named wherever one is meant: in a command, in another unit's text, in a links file, in a comment of the code or in a pull request. It leads to the same unit after a rewording, a move in the outline or a move of its record.",
+  "why": "Titles change and are long, and a path changes when a record moves. A reference has to outlast all of that, as nobody goes back to mend it. Delegated (U4).",
+  "topic": "purpose"
+}

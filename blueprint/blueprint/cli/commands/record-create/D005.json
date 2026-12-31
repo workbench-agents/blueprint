@@ -1,0 +1,8 @@
+{
+  "id": "D005",
+  "title": "A record that is already there is a conflict, and nothing is overwritten",
+  "statement": "A short name a record of the tree holds is refused as `conflict`, with the folder that has it, though the record sent be the same. So is one whose folder holds a `record.json` the walk does not see. A conflict leaves no new folder or file.",
+  "why": "After a lost reply the conflict says that the first call did its work. A record written over another would lose its counters, and a removed unit's number would be handed out again ([[unit-id:C001]]). Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "D011",
+  "title": "The reply covers what all answers share, not what one command returns",
+  "statement": "It covers the status, the failure's fields and codes, what is next, the exit status and the crash report, for the CLI and the launcher alike. The fields a command adds are its own record's, and may not take a name of the envelope ([[commands:D010]]).",
+  "why": "What is shared has to hold for answers no command gives, a crash and the launcher's own. What a command returns changes with that command. Delegated (U4).",
+  "topic": "scope"
+}

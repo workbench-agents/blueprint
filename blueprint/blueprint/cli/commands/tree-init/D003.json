@@ -1,0 +1,8 @@
+{
+  "id": "D003",
+  "title": "A second top record is refused with the way to add a record",
+  "statement": "Once the tree has a record, `tree init` answers `conflict`, whatever record is sent. It gives the folder of the top record, or of each when several are misplaced at the top, and its hint names `record create --under`. Nothing is written.",
+  "why": "After a lost reply the folder shows that the first call did its work. An agent that wanted another record is told the command for it. Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

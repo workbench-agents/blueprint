@@ -1,0 +1,39 @@
+{
+  "state": "implemented",
+  "wording": "e9bcb224c8608531",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 14,
+      "name": "Coverage.missing: a place with neither a unit nor a mark shows as a gap",
+      "fingerprint": "244f-76190013cc9b77a7"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 20,
+      "name": "Coverage.outline: it lists the topics and sections with the units in each",
+      "fingerprint": "a385-ff888eadee733e2b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 8,
+      "name": "test_a_mark_is_carried_by_its_place_and_on_a_topic_covers_its_sections: a place with neither a unit nor a mark shows as a gap",
+      "fingerprint": "5cd6-11fca999261098a7"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 8,
+      "name": "test_a_new_record_has_its_types_outline_and_all_of_it_is_missing: a place with neither a unit nor a mark shows as a gap",
+      "fingerprint": "e720-c7f9aa3bf65c87bf"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 11,
+      "name": "test_each_unit_is_in_its_place_and_a_unit_with_of_sits_with_its_parent: it lists the topics and sections with the units in each",
+      "fingerprint": "b845-6d6d95c360d063b7"
+    }
+  ],
+  "references": {}
+}

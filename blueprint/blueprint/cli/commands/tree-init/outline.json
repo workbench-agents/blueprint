@@ -1,0 +1,15 @@
+{
+  "declared_sections": [],
+  "not_applicable": [
+    {
+      "topic": "interface",
+      "section": "input",
+      "reason": "It takes the same JSON on standard input as `record create`, and no argument or flag (D001)."
+    },
+    {
+      "topic": "interface",
+      "section": "output",
+      "reason": "It writes and replies as `record create` does (D001)."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "state": "implemented",
+  "wording": "a7ed07aeb411fb0a",
+  "anchors": [
+    {
+      "file": ".github/workflows/records.yml",
+      "lines": 1,
+      "name": "a fault record validate reports is refused",
+      "fingerprint": "350e-350ee50c5b42b467"
+    },
+    {
+      "file": ".github/workflows/stale-units.yml",
+      "lines": 4,
+      "name": "a unit links check calls stale is refused, and no planned, unproven or unverified one",
+      "fingerprint": "ec0a-e2fd9e85f52f370a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/github/workflows/test_records.py",
+      "lines": 14,
+      "name": "test_the_check_passes_when_the_reply_says_valid_whatever_the_exit_status: a fault record validate reports is refused",
+      "fingerprint": "02ee-fcecf97e0dd6de7f"
+    },
+    {
+      "file": "tests/github/workflows/test_stale_units.py",
+      "lines": 30,
+      "name": "test_the_check_fails_on_a_stale_unit_and_on_a_file_it_cannot_read: a unit links check calls stale is refused, and no planned, unproven or unverified one",
+      "fingerprint": "af34-adf3fa08ecde4a04"
+    }
+  ],
+  "references": {
+    "cli:D006": "788eb84459b792ed"
+  }
+}

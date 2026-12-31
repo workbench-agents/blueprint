@@ -1,0 +1,55 @@
+{
+  "state": "implemented",
+  "wording": "5cf116c9c223430f",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "lines": 12,
+      "name": "RecordFile: what record.json holds",
+      "fingerprint": "2de0-b907469cfcbaff3b"
+    },
+    {
+      "file": "plugin/cli/blueprint/shared/repo.py",
+      "lines": 8,
+      "name": "locked: how one is locked",
+      "fingerprint": "561f-c1bbc063e6b483d0"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 19,
+      "name": "find: where records are and how one is found",
+      "fingerprint": "f2dd-54caf710d3105d5d"
+    },
+    {
+      "file": "plugin/cli/blueprint/tree/store.py",
+      "lines": 19,
+      "name": "records_under: where records are and how one is found",
+      "fingerprint": "c295-a3bf8a745b08eede"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 9,
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: what record.json holds",
+      "fingerprint": "e377-b39e58e8e84aa737"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/tree/test_store.py",
+      "lines": 5,
+      "name": "test_an_unknown_name_lists_the_records_of_the_whole_tree: where records are and how one is found",
+      "fingerprint": "57bd-d06259d810b553f6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_writing.py",
+      "lines": 15,
+      "name": "test_a_unit_is_written_under_the_record_folders_lock: how one is locked",
+      "fingerprint": "a911-e7a690a27f8d29d3"
+    }
+  ],
+  "references": {
+    "links:D009": "25b8770d9c9cb6b6",
+    "outline:D001": "5585654bc41382a5",
+    "unit:D001": "3caf500a741e7d20"
+  }
+}

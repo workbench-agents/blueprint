@@ -1,0 +1,7 @@
+{
+  "id": "D010",
+  "title": "A reply tells an agent what happened and what to do about it",
+  "statement": "Every call of `blueprint` is answered with one JSON object, from which an agent reads whether it was done, what it gave or why it was refused, and what it can run next.",
+  "why": "The caller is an agent that cannot ask back. When every answer has one shape, it learns once how to go on, whatever the command. Delegated (U4).",
+  "topic": "purpose"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "D023",
+  "title": "What the plugin keeps is in the user's cache, and can be deleted",
+  "statement": "The hooks and the launcher store only in Blueprint's folder of the user's cache: the CLI's environments and compiled files, the commit of a pinned release's tag, the newest release and what a session was shown. They write nothing in the plugin's folder or a repository. What is deleted is made anew.",
+  "why": "Claude Code manages the plugin's folder, which may be read-only, and a repository holds only what its people review. A cache is where a user expects what can go at any time. Delegated (U4).",
+  "topic": "data"
+}

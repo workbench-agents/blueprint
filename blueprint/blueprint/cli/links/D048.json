@@ -1,0 +1,7 @@
+{
+  "id": "D048",
+  "title": "Links tell where a decision is carried out, and when that has changed",
+  "statement": "A link names the lines of code that carry out a decision or a constraint and the lines of the tests that prove it. From the links the CLI tells which units have changed code or tests, which units bind a file, and how much of the code no unit covers.",
+  "why": "Code and record drift apart unseen ([[blueprint:D008]]). A link says for each decision where to look, so a change is held against the units it touches and not against every record. Delegated (U4).",
+  "topic": "purpose"
+}

@@ -1,0 +1,59 @@
+{
+  "state": "implemented",
+  "wording": "391d73f70e276506",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 10,
+      "name": "missing_under: the top record alone is made with tree init",
+      "fingerprint": "2af8-d660cd5436afed42"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 11,
+      "name": "top_folder: the top record alone is made with tree init",
+      "fingerprint": "d246-cd540b1a7e307332"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/creation.py",
+      "lines": 9,
+      "name": "under_folder: it makes a record beneath a system record",
+      "fingerprint": "99d1-e6b558b935f6624c"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/model.py",
+      "lines": 28,
+      "name": "NewRecord: with a name, a short name and types, and no units",
+      "fingerprint": "ab1c-dfaa6047bb30b8b2"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 17,
+      "name": "test_a_created_record_is_returned_by_show: with a name, a short name and types, and no units",
+      "fingerprint": "d1a2-b72aa4cb8f49e452"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 9,
+      "name": "test_a_record_is_created_in_the_folder_of_the_record_it_goes_under: it makes a record beneath a system record",
+      "fingerprint": "e377-b39e58e8e84aa737"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 8,
+      "name": "test_under_has_to_name_a_system: it makes a record beneath a system record",
+      "fingerprint": "8475-7adcf7a3fd155793"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_creation.py",
+      "lines": 15,
+      "name": "test_under_is_required_and_its_hint_names_tree_init_when_there_is_no_tree: the top record alone is made with tree init",
+      "fingerprint": "5a4d-46aee2770a63b493"
+    }
+  ],
+  "references": {
+    "tree-init:D001": "5ae40aa0391dbd5b"
+  }
+}

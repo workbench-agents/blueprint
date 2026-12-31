@@ -1,0 +1,65 @@
+{
+  "state": "implemented",
+  "wording": "f9f43e5f08dd5a70",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/outline/model.py",
+      "lines": 33,
+      "name": "Outline: it covers declared sections, marks and where a unit sits",
+      "fingerprint": "4959-0b2681e8f2317e7c"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 34,
+      "name": "Places: it covers declared sections, marks and where a unit sits",
+      "fingerprint": "f69a-ffb222963ca642cd"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 7,
+      "name": "applied: a declared section is never a required one",
+      "fingerprint": "b28d-925a0a7fabadd2da"
+    },
+    {
+      "file": "plugin/cli/blueprint/outline/places.py",
+      "lines": 8,
+      "name": "required_places: the required places come from the types",
+      "fingerprint": "092e-2529e791444df2b4"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/coverage.py",
+      "lines": 3,
+      "name": "Coverage.marking: a place marked is still in the outline, with its reason",
+      "fingerprint": "359b-b66622e06eb089fc"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 21,
+      "name": "test_applied_adds_the_declared_sections_and_a_mark_on_a_topic_covers_its_sections: it covers declared sections, marks and where a unit sits",
+      "fingerprint": "1fb5-54acf688dcb7f632"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/outline/test_places.py",
+      "lines": 31,
+      "name": "test_what_the_types_do_not_require_is_refused_and_nothing_is_written: the required places come from the types",
+      "fingerprint": "af34-ef218b296918470a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 6,
+      "name": "test_a_declared_section_is_in_the_outline_and_never_missing: a declared section is never a required one",
+      "fingerprint": "448e-0aa03b8556a9ed6f"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
+      "lines": 7,
+      "name": "test_a_mark_on_a_section_is_carried_by_the_section: a place marked is still in the outline, with its reason",
+      "fingerprint": "a9af-36d208a9ff3830ad"
+    }
+  ],
+  "references": {
+    "type:D001": "5d7ceaa32952afc5"
+  }
+}

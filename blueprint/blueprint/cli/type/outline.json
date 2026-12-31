@@ -1,0 +1,14 @@
+{
+  "declared_sections": [],
+  "not_applicable": [
+    {
+      "topic": "interface",
+      "section": "failure",
+      "reason": "The types are a list the CLI holds, so nothing about them can fail. A type or a topic that is not in it is refused by the command it was given to (D010)."
+    },
+    {
+      "topic": "data",
+      "reason": "The types and topics are held in the CLI (D001) and stored in no repository. A record keeps only the names of its types, in record.json, which the record `record` holds."
+    }
+  ]
+}

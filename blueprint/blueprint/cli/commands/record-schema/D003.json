@@ -1,0 +1,7 @@
+{
+  "id": "D003",
+  "title": "record schema is read before a record is created",
+  "statement": "`record schema` tells what `record create` and `tree init` take, and what each type of record is for, so an agent can propose the types to the user before anything is written.",
+  "why": "The types decide which questions the design has to answer, so they are chosen first, with the user. The list is the CLI's ([[type:D001]]), so no skill repeats it. Delegated (U4).",
+  "topic": "purpose"
+}

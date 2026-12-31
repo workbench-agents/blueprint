@@ -1,0 +1,8 @@
+{
+  "id": "D004",
+  "title": "record schema takes the types by name, and no record",
+  "statement": "`--type <name>` is given once for each type, and one given twice counts once. It takes no record and nothing on standard input, and answers outside a repository too.",
+  "why": "It is asked before there is a record to name, and what it returns depends on the release alone. Delegated (U4).",
+  "topic": "interface",
+  "section": "input"
+}

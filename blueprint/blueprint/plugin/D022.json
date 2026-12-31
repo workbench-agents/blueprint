@@ -1,0 +1,8 @@
+{
+  "id": "D022",
+  "title": "A hook that fails or finds nothing holds nothing up",
+  "statement": "No hook refuses a session, an edit or a command, whatever it finds. One that cannot learn what it would tell, as with no network, no cache or no answer from the CLI, says nothing. When the CLI itself cannot run, the launcher answers in its place ([[reply:D007]]).",
+  "why": "The hooks run in every session, in repositories without records too, so a fault of Blueprint's must not stop work that has nothing to do with it. The refusal that counts is the merge gate's ([[lifecycle:D009]]). Delegated (U4).",
+  "topic": "interface",
+  "section": "failure"
+}

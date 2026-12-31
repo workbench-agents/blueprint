@@ -1,0 +1,42 @@
+{
+  "state": "implemented",
+  "wording": "a85d54c8976c82a9",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/unit/store.py",
+      "lines": 2,
+      "name": "write_unit: only the unit's own file is written",
+      "fingerprint": "9071-7159014184d8b851"
+    },
+    {
+      "file": "plugin/cli/blueprint/unit/writing.py",
+      "lines": 2,
+      "name": "reply: the reply gives the unit and the folder",
+      "fingerprint": "6a6f-015934a386ec96fc"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 10,
+      "name": "test_a_reworded_cited_unit_makes_the_unit_stale: only the unit's own file is written",
+      "fingerprint": "6fe0-046729cf60aa6e49"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 8,
+      "name": "test_a_reworded_unit_is_stale_until_it_is_linked_again_each_time: only the unit's own file is written",
+      "fingerprint": "0c1e-4d8113df1eb8d209"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_revise.py",
+      "lines": 11,
+      "name": "test_revise_overwrites_the_unit_and_keeps_its_id: the reply gives the unit and the folder",
+      "fingerprint": "9ca7-683ef5745f0d89f6"
+    }
+  ],
+  "references": {
+    "links:D004": "45c2f002399dfef8",
+    "unit:D006": "3f7531334b15ae7c"
+  }
+}

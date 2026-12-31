@@ -1,0 +1,10 @@
+{
+  "declared_sections": [],
+  "not_applicable": [
+    {
+      "topic": "interface",
+      "section": "input",
+      "reason": "It takes no argument, flag or standard input: the release it writes is the one running (D002). The only file it reads is the one it writes."
+    }
+  ]
+}

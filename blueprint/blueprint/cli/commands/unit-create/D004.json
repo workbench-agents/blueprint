@@ -1,0 +1,7 @@
+{
+  "id": "D004",
+  "title": "unit create writes down one decision as it is made",
+  "statement": "`unit create` adds one unit to a record and gives it the next number of its kind. A call adds one, and there is no call that takes several.",
+  "why": "A decision is settled one at a time, with the user. One to a call, a refusal is about that one alone and the others are safely stored. Delegated (U4).",
+  "topic": "purpose"
+}
