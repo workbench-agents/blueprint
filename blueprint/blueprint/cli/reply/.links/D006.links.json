@@ -96,9 +96,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
-      "lines": 9,
+      "lines": 12,
       "name": "test_the_report_is_saved_in_the_home_folder_when_no_state_folder_is_set: the CLI saves a report to a local file",
-      "fingerprint": "e165-005ee7c05cfebd84"
+      "fingerprint": "2888-63975948be70fe41"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_main.py",

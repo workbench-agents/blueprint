@@ -47,6 +47,12 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/cli/blueprint/links/test_commands.py",
+      "lines": 13,
+      "name": "test_a_damaged_file_a_command_does_not_read_does_not_stop_it: It refuses, as not_allowed_now, files git does not hold, as record remove does",
+      "fingerprint": "0d67-314d90125a4124db"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 22,
       "name": "test_every_step_of_a_removal_runs_under_its_locks: It removes them through the step record remove uses",
@@ -60,9 +66,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 26,
+      "lines": 27,
       "name": "test_a_record_a_command_writes_to_is_read_only_once_it_is_locked: It does so under the record's own lock",
-      "fingerprint": "af34-16615fa724292c73"
+      "fingerprint": "af34-537f00656a098495"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

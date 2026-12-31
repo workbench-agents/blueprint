@@ -66,6 +66,18 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 11,
+      "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: all the flags go together, in either format",
+      "fingerprint": "5b11-50382924d3aeface"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 7,
+      "name": "test_show_with_links_and_unit_returns_the_links_of_the_units_asked_for: all the flags go together, in either format",
+      "fingerprint": "3bc9-ba0bdfa3d9d1871c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 15,
       "name": "test_titles_gives_the_outline_with_numbers_and_titles_and_nothing_else_of_the_units: --titles narrows each unit to its number and title",
       "fingerprint": "70b5-096d6da16ed0a9ce"

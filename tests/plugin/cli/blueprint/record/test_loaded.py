@@ -128,8 +128,9 @@ def test_a_record_a_command_writes_to_is_read_only_once_it_is_locked(repo, cli, 
 
         return call
 
-    for module, read in ((loaded, "read_record"), (loaded, "read_unit"), (links, "read_links")):
-        monkeypatch.setattr(module, read, probed(getattr(module, read)))
+    for read in ("read_record", "unit_numbers", "read_unit"):
+        monkeypatch.setattr(loaded, read, probed(getattr(loaded, read)))
+    monkeypatch.setattr(links, "read_links", probed(links.read_links))
     code, reply = cli(*argv, stdin=sent)
     assert code == 0, reply
     assert set(held) == {True}

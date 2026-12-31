@@ -60,6 +60,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
+      "lines": 7,
+      "name": "test_every_stale_unit_is_printed: It prints each stale unit with its reasons and the lines that changed",
+      "fingerprint": "f419-0c6b6804823366fd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/ci/test_workflow.py",
       "lines": 6,
       "name": "test_no_answer_to_the_first_check_fails_it_and_the_second_is_made: A run makes the second check also when the first failed",
       "fingerprint": "7294-06326d2fa4c413d1"

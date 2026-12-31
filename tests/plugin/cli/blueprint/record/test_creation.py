@@ -14,11 +14,12 @@ def test_creating_the_same_record_twice_is_a_conflict(repo, cli):
     cli(*UNDER, stdin=AUTH)
     path = repo / "blueprint" / "blueprint" / "auth" / "record.json"
     before = path.read_text()
-    code, reply = cli(*UNDER, stdin=AUTH | {"name": "Another"})
-    assert code == 1
-    assert reply["error"] == "conflict"
-    assert "record show auth" in reply["hint"]
-    assert path.read_text() == before
+    for again in (AUTH, AUTH | {"name": "Another"}):
+        code, reply = cli(*UNDER, stdin=again)
+        assert code == 1
+        assert reply["error"] == "conflict"
+        assert "record show auth" in reply["hint"]
+        assert path.read_text() == before
 
 
 def test_a_name_a_record_elsewhere_in_the_tree_holds_is_refused(repo, cli):

@@ -150,6 +150,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 8,
+      "name": "test_a_decision_or_a_rejected_approach_may_belong_to_a_unit_that_is_no_decision: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
+      "fingerprint": "e88a-0217149ea6005ef0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
       "lines": 9,
       "name": "test_a_faulty_outline_is_an_issue_and_hides_places_and_coverage: a file that is not record.json, outline.json or a unit file, spelled just so, is one",
       "fingerprint": "5f27-f331f1d3abe88101"

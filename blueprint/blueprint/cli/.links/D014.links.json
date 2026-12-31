@@ -108,9 +108,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",
-      "lines": 26,
+      "lines": 27,
       "name": "test_a_record_a_command_writes_to_is_read_only_once_it_is_locked: It is read only once the lock is held, by a command that locks the record",
-      "fingerprint": "af34-16615fa724292c73"
+      "fingerprint": "af34-537f00656a098495"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_loaded.py",

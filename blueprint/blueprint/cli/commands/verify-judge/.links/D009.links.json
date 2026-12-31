@@ -78,6 +78,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
+      "lines": 12,
+      "name": "test_a_judgement_with_wrong_ids_alone_is_invalid: the faults of all units are told at once",
+      "fingerprint": "af34-559e26f37e3b1b82"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/verify/test_commands.py",
       "lines": 8,
       "name": "test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: the faults of all units are told at once; test_every_fault_of_every_unit_is_told_at_once_and_nothing_is_recorded: and nothing is recorded",
       "fingerprint": "d88c-0ba93cd24471e405"

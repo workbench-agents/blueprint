@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "ce1b6474946ecd24",
+  "wording": "bc3ea41494a8981f",
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
@@ -10,14 +10,14 @@
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "lines": 10,
+      "lines": 14,
       "name": "a folder it cannot enter: It is silent when there is no such folder or no answer",
-      "fingerprint": "3ce4-bd345134ecdcee68"
+      "fingerprint": "b3f0-401dd54d888ceaf6"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 7,
-      "name": "a note only, and exit 0: It blocks nothing",
+      "name": "a note only, and exit 0: Claude is told which units are stale: a note, no more",
       "fingerprint": "a408-89eb9d330a0e2bd2"
     },
     {
@@ -35,7 +35,7 @@
     {
       "file": "plugin/hooks/stale-warning.sh",
       "lines": 8,
-      "name": "the command read: with git commit or git push, and only -C, -c or --name options between",
+      "name": "the command read: after the agent's git commit or push, also with -C, -c or --name options between, other forms may go unseen",
       "fingerprint": "58bf-fc8edbc164308ae0"
     },
     {
@@ -46,9 +46,9 @@
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "lines": 15,
+      "lines": 18,
       "name": "the folder found: it tells Claude the folder: git -C's or a leading cd's, else the session's",
-      "fingerprint": "9c95-64fee0b966461978"
+      "fingerprint": "9c95-7096ea3959f7f52d"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
@@ -83,6 +83,18 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 10,
+      "name": "test_a_byte_in_a_path_that_is_not_utf_8_keeps_the_refusal_json: it tells Claude the folder: git -C's or a leading cd's, else the session's",
+      "fingerprint": "0b85-a9eb525b359efb63"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_control_character_in_a_path_keeps_the_refusal_json: it tells Claude the folder: git -C's or a leading cd's, else the session's",
+      "fingerprint": "c9c9-19f199e54d897512"
+    },
+    {
       "file": "tests/plugin/hooks/test_hooks.py",
       "lines": 8,
       "name": "test_the_stale_warning_is_registered_for_git_commands_that_worked_and_that_failed: After a command of the agent's, a failed one too",
@@ -114,6 +126,18 @@
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 2,
+      "name": "test_a_followed_cd_is_known_by_its_name_with_a_slash_at_the_end_too: it tells Claude the folder: git -C's or a leading cd's, else the session's",
+      "fingerprint": "711b-310f780022bdc374"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 4,
+      "name": "test_a_git_c_with_the_name_of_the_folder_it_is_in_is_not_taken_as_followed: It is silent when there is no such folder or no answer",
+      "fingerprint": "4442-c620138ae41ec4f4"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 5,
       "name": "test_a_path_with_quotes_backslashes_and_tabs_is_named_as_it_is: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "573c-78f957d743fc81d1"
@@ -133,7 +157,7 @@
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 24,
-      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: with git commit or git push, and only -C, -c or --name options between; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it tells Claude the folder: git -C's or a leading cd's, else the session's; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a hook runs links check and tells Claude its stale units, 20 at most by name; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: It blocks nothing",
+      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it tells Claude the folder: git -C's or a leading cd's, else the session's; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: after the agent's git commit or push, also with -C, -c or --name options between, other forms may go unseen; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a hook runs links check and tells Claude its stale units, 20 at most by name; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: Claude is told which units are stale: a note, no more",
       "fingerprint": "af34-a0911c0e6819455a"
     },
     {
@@ -145,7 +169,7 @@
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 4,
-      "name": "test_after_any_other_command_nothing_is_checked: with git commit or git push, and only -C, -c or --name options between",
+      "name": "test_after_any_other_command_nothing_is_checked: after the agent's git commit or push, also with -C, -c or --name options between, other forms may go unseen",
       "fingerprint": "77a6-3c1c55c2a0c9b06f"
     },
     {
@@ -195,10 +219,17 @@
       "lines": 4,
       "name": "test_without_an_answer_from_the_check_it_says_nothing: It is silent when there is no such folder or no answer",
       "fingerprint": "682c-9a592f140c9198b3"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 8,
+      "name": "test_without_iconv_the_folder_and_the_units_are_told_all_the_same: it tells Claude the folder: git -C's or a leading cd's, else the session's",
+      "fingerprint": "673a-8a3b377729aee743"
     }
   ],
   "references": {
     "lifecycle:D010": "22026b3524a0ccc8",
-    "plugin:D005": "652d64e8649915eb"
+    "plugin:D005": "652d64e8649915eb",
+    "plugin:D022": "d9dfc37015676e5b"
   }
 }

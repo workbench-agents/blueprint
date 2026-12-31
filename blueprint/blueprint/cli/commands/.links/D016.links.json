@@ -270,9 +270,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",
-      "lines": 10,
+      "lines": 11,
       "name": "test_creating_the_same_record_twice_is_a_conflict: run a second time it is harmless or refused with a code that says why, and never does the work again",
-      "fingerprint": "af20-792ad9a9cb3cf9fd"
+      "fingerprint": "af20-2f925d926c6fd527"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_creation.py",

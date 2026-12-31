@@ -54,6 +54,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 18,
+      "name": "test_remove_refuses_a_record_another_record_refers_to: a unit anywhere in the tree that links to it stops the removal",
+      "fingerprint": "cf97-d2d6972ce8028e4c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 11,
       "name": "test_show_with_citations_returns_what_each_unit_cites_and_what_cites_it: a unit anywhere in the tree that links to it stops the removal",
       "fingerprint": "5b11-50382924d3aeface"
@@ -84,9 +90,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",
-      "lines": 6,
+      "lines": 7,
       "name": "test_a_reference_from_a_unit_removed_with_it_does_not_count: a unit removed in the same call does not count",
-      "fingerprint": "d9c4-01d25f8470a7f20a"
+      "fingerprint": "d9c4-bd9850f084cd3280"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_remove.py",

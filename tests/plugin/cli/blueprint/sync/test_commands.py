@@ -6,7 +6,7 @@ import pytest
 from blueprint.links.model import LinksFile
 from blueprint.links import linking
 from tests.plugin.cli.blueprint.links.support import commit, edit, git, linked_repo
-from tests.plugin.cli.blueprint.support import UNIT, links_file, refused_as_damaged, unit_file
+from tests.plugin.cli.blueprint.support import AUTH, UNIT, edit_record, links_file, refused_as_damaged, unit_file
 
 ANCHOR = {"file": "src/login.py", "start": 4, "end": 5}
 PROOF = {"file": "tests/test_login.py", "start": 1, "end": 2}
@@ -148,6 +148,12 @@ def test_a_linked_unit_not_in_step_is_told_which_claims_are_unmet_and_only_those
     [unit] = judge(cli, judged("auth:D001", proven, unmet, text))["units"]
     assert (unit["not_proven"], unit["not_anchored"], unit["unmet"]) == ([], [], [unmet])
     assert not {"gained", "lost"} & set(unit)
+
+
+def test_the_proposal_of_a_unit_in_conflict_is_returned_whole(linked, cli):
+    proposal = {"title": "New", "statement": "New.", "why": "It changed."}
+    [unit] = judge(cli, judged("auth:D002", {"claim": "x", "mark": "differs"}, proposal=proposal))["units"]
+    assert (unit["verdict"], unit["proposal"]) == ("conflict", proposal)
 
 
 def test_a_low_confidence_leaves_a_planned_unit_to_the_user(linked, cli):
@@ -292,6 +298,19 @@ def test_an_own_change_is_refused_for_a_unit_never_linked(linked, cli):
     assert (code, reply["error"]) == (1, "invalid_input")
     assert "auth:D002 was never linked" in reply["message"]
     assert state(linked, "D002") == "planned"
+
+
+def test_every_unit_an_own_change_does_not_fit_is_told_at_once(linked, cli):
+    make_stale(linked)
+    flags = ("--own-change", "auth:D001", "--own-change", "auth:D002")
+    code, reply = cli("sync", "judge", *flags, stdin={"units": [judged("auth:D001"), judged("auth:D002")]})
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "auth:D001 was not reworded" in reply["message"]
+    assert "auth:D002 was never linked" in reply["message"]
+    not_in_step = [judged(unit, {"claim": "x", "mark": "differs"}) for unit in ("auth:D001", "auth:D002")]
+    code, reply = cli("sync", "judge", *flags, stdin={"units": not_in_step})
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "names auth:D001, auth:D002, which" in reply["message"]
 
 
 def test_an_own_change_that_leaves_out_a_test_it_had_waits_for_the_user(linked, cli):
@@ -587,6 +606,17 @@ def test_every_record_that_is_not_there_is_named_at_once(linked, cli):
     assert (code, reply["error"]) == (1, "not_found")
     assert "'aa'" in reply["message"]
     assert "'bb'" in reply["message"]
+
+
+def test_every_damaged_record_is_named_at_once(linked, cli):
+    edit_record(linked, types=["system", "code"])
+    assert cli("record", "create", "--under", "auth", stdin=AUTH | {"short_name": "billing"})[0] == 0
+    for folder in ("auth", "auth/billing"):
+        (linked / "blueprint" / folder / "record.json").write_text("{")
+    code, reply = cli("sync", "judge", stdin={"units": [judged("auth:D001"), judged("billing:D001")]})
+    assert (code, reply["error"]) == (1, "invalid_input")
+    assert "auth/record.json" in reply["message"]
+    assert "auth/billing/record.json" in reply["message"]
 
 
 def test_a_write_that_fails_names_the_units_linked_before_it(linked, cli, monkeypatch):

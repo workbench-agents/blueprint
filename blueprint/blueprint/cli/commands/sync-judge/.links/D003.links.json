@@ -79,6 +79,12 @@
     {
       "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
       "lines": 9,
+      "name": "test_every_damaged_record_is_named_at_once: first the records that cannot be used are told at once",
+      "fingerprint": "b443-d4aeb772c47e6536"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 9,
       "name": "test_every_faulty_judgement_is_told_at_once_and_nothing_is_written: then all the units at fault are told at once; test_every_faulty_judgement_is_told_at_once_and_nothing_is_written: when a unit cannot be linked as sent, nothing is written",
       "fingerprint": "9ccc-303fba056c6318de"
     },

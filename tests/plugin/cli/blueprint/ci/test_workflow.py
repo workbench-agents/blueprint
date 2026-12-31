@@ -152,6 +152,15 @@ def test_a_stale_unit_alone_fails_it_with_its_reasons_and_the_lines_that_changed
     assert "blueprint:sync" in said
 
 
+def test_every_stale_unit_is_printed(project):
+    link(project, json.dumps(LINKED_LINKS))
+    add_unit(project, "D002")
+    write_links(project, "D002", json.dumps(LINKED_LINKS))
+    _, said, _ = check(project)
+    assert "::error::auth:D001 is stale: " in said
+    assert "::error::auth:D002 is stale: " in said
+
+
 def test_a_unit_that_a_stale_one_cites_is_printed_as_reworded_or_gone(project):
     link(project, json.dumps(LINKED_LINKS | {"references": {"auth:D002": "0" * 16, "auth:D003": "0" * 16}}))
     add_unit(project, "D002")

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "7a1ab1dad03ed0cb",
   "anchors": [
     {
@@ -33,6 +33,12 @@
       "lines": 7,
       "name": "test_a_planned_unit_in_step_is_linked_and_its_places_named_after_their_claims: each anchor and proof is named after the claim it was sent under",
       "fingerprint": "d81e-8412752cbc89d918"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/sync/test_commands.py",
+      "lines": 14,
+      "name": "test_two_places_of_one_name_are_told_apart_by_where_their_lines_are_now: each anchor and proof is named after the claim it was sent under",
+      "fingerprint": "5d84-96f9bb6a64bb0a26"
     },
     {
       "file": "tests/plugin/cli/blueprint/sync/test_model.py",

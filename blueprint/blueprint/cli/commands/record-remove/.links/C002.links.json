@@ -48,6 +48,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 4,
+      "name": "test_a_file_whose_deletion_is_staged_does_not_stop_the_removal: A file only deleted does not count, nor an ignored .DS_Store",
+      "fingerprint": "5ad0-3455d107ac254afd"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
       "lines": 7,
       "name": "test_remove_outside_a_working_git_repository_is_refused: Outside a working git repository it is environment",
       "fingerprint": "f8c2-88c1f680c7c5189f"
