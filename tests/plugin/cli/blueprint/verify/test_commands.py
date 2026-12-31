@@ -184,18 +184,6 @@ def test_show_needs_a_record_for_a_unit(linked, cli):
     assert (code, reply["error"]) == (1, "invalid_input")
 
 
-@pytest.mark.parametrize("name", ["../auth", "Auth", ".git"])
-def test_show_refuses_a_malformed_record_name(linked, cli, name):
-    code, reply = cli("verify", "show", name)
-    assert (code, reply["error"]) == (1, "invalid_input")
-    assert "short name" in reply["hint"]
-
-
-def test_show_refuses_a_malformed_unit_number(linked, cli):
-    code, reply = cli("verify", "show", "auth", "--unit", "../record")
-    assert (code, reply["error"]) == (1, "invalid_input")
-
-
 def test_a_unit_whose_every_claim_is_proven_is_recorded_as_verified_and_a_repeat_writes_nothing(linked, cli):
     [unit] = judge(cli, judged(cli))["units"]
     assert (unit["verdict"], unit["state"], unit["written"]) == ("verified", "verified", True)

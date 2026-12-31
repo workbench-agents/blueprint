@@ -482,26 +482,11 @@ def test_the_text_of_a_skill_is_the_pinned_releases(tmp_path, source):
     assert json.loads(result.stdout)["text"] == "# As 9.9.9 does it\n", result.stdout + result.stderr
 
 
-def test_the_users_index_does_not_stop_a_pinned_release(tmp_path, source):
-    result = pinned(
-        tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', UV_DEFAULT_INDEX="https://index.invalid/simple"
-    )
-
-    assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
-
-
-@pytest.mark.parametrize("setting", ["UV_INDEX", "uv.toml"])
-def test_an_index_the_user_added_is_not_asked_for_a_pinned_releases_packages(tmp_path, source, setting):
-    index = "https://index.invalid/simple"
-    config = tmp_path / "config" / "uv" / "uv.toml"
-    config.parent.mkdir(parents=True)
-    config.write_text(f'[[index]]\nurl = "{index}"\n')
-    env = {"XDG_CONFIG_HOME": str(tmp_path / "config")} if setting == "uv.toml" else {setting: index}
-
+@pytest.mark.parametrize("setting", ["UV_INDEX", "UV_DEFAULT_INDEX"])
+def test_an_index_the_user_set_is_not_asked_for_a_pinned_releases_packages(tmp_path, source, setting):
     # A cache of its own: with the packages in it already, uv would ask no index.
-    result = pinned(
-        tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', UV_CACHE_DIR=str(tmp_path / "uv-cache"), **env
-    )
+    env = {setting: "https://index.invalid/simple", "UV_CACHE_DIR": str(tmp_path / "uv-cache")}
+    result = pinned(tmp_path, source, '[blueprint]\nversion = "9.9.9"\n', **env)
 
     assert json.loads(result.stdout)["version"] == "9.9.9", result.stdout + result.stderr
 

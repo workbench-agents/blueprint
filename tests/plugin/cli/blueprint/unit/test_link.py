@@ -252,69 +252,47 @@ class TestLogin:
 """
 
 
-@pytest.mark.parametrize(
-    ("start", "end", "first"),
-    [(6, 7, 1), (2, 7, 1), (9, 10, 8), (20, 21, 19), (1, 7, None), (8, 10, None), (11, 12, None), (16, 17, None)],
-)
-def test_a_proof_that_leaves_out_its_decorators_is_refused_with_the_line_it_starts_at(code, cli, start, end, first):
+def test_a_proof_that_leaves_out_its_decorators_is_refused_with_the_line_it_starts_at(code, cli):
     (code / "tests" / "test_login.py").write_text(DECORATED)
-    place = {"file": "tests/test_login.py", "start": start, "end": end}
-    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [place]})
-    if first is None:
-        assert code_ == 0, reply
-    else:
-        assert (code_, reply["error"]) == (1, "invalid_input")
+    cut = [((6, 7), 1), ((2, 7), 1), ((9, 10), 8), ((20, 21), 19)]
+    places = [{"file": "tests/test_login.py", "start": start, "end": end} for (start, end), _ in cut]
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": places})
+    assert (code_, reply["error"]) == (1, "invalid_input")
+    for index, ((start, end), first) in enumerate(cut):
         told = f"lines {start} to {end} leave out the decorators above them: start at line {first}"
-        assert f"proofs.0: tests/test_login.py {told}" in reply["message"]
-        assert "a proof starts at its test's first decorator" in reply["hint"]
+        assert f"proofs.{index}: tests/test_login.py {told}" in reply["message"]
+    assert "a proof starts at its test's first decorator" in reply["hint"]
     # An anchor may be the function alone.
-    assert cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": [place]})[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": places})[0] == 0
+    whole = [{"file": "tests/test_login.py", "start": a, "end": b} for a, b in ((1, 7), (8, 10), (11, 12), (16, 17))]
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": whole})
+    assert code_ == 0, reply
 
 
-@pytest.mark.parametrize(
-    ("start", "end", "more"),
-    [
-        (1, 6, 7),
-        (6, 6, 7),
-        (8, 9, 10),
-        (18, 20, 21),
-        (19, 20, 21),
-        (1, 7, None),
-        (11, 12, None),
-        (19, 21, None),
-    ],
-)
-def test_a_proof_that_ends_before_its_test_is_refused_with_a_line_it_leaves_out(code, cli, start, end, more):
+def test_a_proof_that_ends_before_its_test_is_refused_with_a_line_it_leaves_out(code, cli):
     next_method = "    def test_third(self):\n        assert login('cid')\n"
     (code / "tests" / "test_login.py").write_text(DECORATED + next_method)
-    place = {"file": "tests/test_login.py", "start": start, "end": end}
-    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [place]})
-    if more is None:
-        assert code_ == 0, reply
-    else:
-        assert (code_, reply["error"]) == (1, "invalid_input")
+    cut = [((1, 6), 7), ((6, 6), 7), ((8, 9), 10), ((18, 20), 21), ((19, 20), 21)]
+    places = [{"file": "tests/test_login.py", "start": start, "end": end} for (start, end), _ in cut]
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": places})
+    assert (code_, reply["error"]) == (1, "invalid_input")
+    for index, ((start, end), more) in enumerate(cut):
         told = f"lines {start} to {end} end before the test does: line {more} is still part of it"
-        assert f"proofs.0: tests/test_login.py {told}" in reply["message"]
-        assert "ends where the test does" in reply["hint"]
+        assert f"proofs.{index}: tests/test_login.py {told}" in reply["message"]
+    assert "ends where the test does" in reply["hint"]
     # An anchor may be a part of a function.
-    assert cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": [place]})[0] == 0
+    assert cli("unit", "link", "auth", "--unit", "D001", stdin={"anchors": places})[0] == 0
+    whole = [{"file": "tests/test_login.py", "start": a, "end": b} for a, b in ((1, 7), (11, 12), (19, 21))]
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": whole})
+    assert code_ == 0, reply
 
 
-@pytest.mark.parametrize("closing", ["])", "})", '], ids=["a"])', "}, ids=str)", ")\n"])
+@pytest.mark.parametrize("closing", ["])", "})", '], ids=["a"])', "}, ids=str)", "}.items())", ")\n"])
 def test_a_decorator_over_several_lines_is_seen_however_it_ends_and_from_an_empty_line_below_it(code, cli, closing):
     # The last case has an empty line below the decorator, at which the proof starts.
     test = f"@pytest.mark.parametrize('a', wrapped(\n    1,\n{closing}\ndef test_one(a):\n    assert a\n"
     (code / "tests" / "test_login.py").write_text(test)
     place = {"file": "tests/test_login.py", "start": 4, "end": len(test.splitlines())}
-    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [place]})
-    assert (code_, reply["error"]) == (1, "invalid_input")
-    assert "leave out the decorators above them: start at line 1" in reply["message"]
-
-
-def test_a_decorator_that_ends_in_a_call_on_its_cases_is_seen(code, cli):
-    test = "@pytest.mark.parametrize('a', {\n    1: 2,\n}.items())\ndef test_one(a):\n    assert a\n"
-    (code / "tests" / "test_login.py").write_text(test)
-    place = {"file": "tests/test_login.py", "start": 4, "end": 5}
     code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": [place]})
     assert (code_, reply["error"]) == (1, "invalid_input")
     assert "leave out the decorators above them: start at line 1" in reply["message"]

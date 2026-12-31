@@ -240,16 +240,11 @@ def gaps(cli, *args: str) -> dict[str, list[tuple[int, int]]]:
 def test_gaps_gives_each_run_of_lines_no_unit_covers_over_the_blank_ones(linked, cli):
     # login, lines 4 and 5, is linked; check, at 8 and 9, is not, and neither is the import.
     assert gaps(cli) == {"src/login.py": [(1, 1), (8, 9)]}
-    add(linked, "src/none.py", "x = 1\n\n\ny = 2\n")
-    assert gaps(cli)["src/none.py"] == [(1, 4)]
-    link(cli, anchors=[("src/login.py", 1, 9), ("src/none.py", 1, 4)])
-    assert gaps(cli) == {}
-
-
-def test_gaps_goes_through_the_lines_of_a_file_in_order(linked, cli):
     # Python gives the set of these four numbers as 8, 1, 4, 5.
     add(linked, "src/none.py", "a = 1\n\n\nb = 4\nc = 5\n\n\nd = 8\n")
     assert gaps(cli)["src/none.py"] == [(1, 8)]
+    link(cli, anchors=[("src/login.py", 1, 9), ("src/none.py", 1, 8)])
+    assert gaps(cli) == {}
 
 
 def test_gaps_counts_the_lines_that_are_not_blank(linked, cli):
