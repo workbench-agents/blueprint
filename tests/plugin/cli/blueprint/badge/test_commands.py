@@ -253,6 +253,11 @@ def test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back(host
     assert path.read_text() == text
 
 
+def test_a_workflow_with_the_mark_is_not_told_as_the_repositorys_own(hosted, cli):
+    setup(cli)
+    assert setup(cli)["own"] is False
+
+
 def test_a_workflow_without_the_mark_is_the_repositorys_own_and_kept(hosted, cli):
     path = hosted / WORKFLOW
     path.parent.mkdir(parents=True)

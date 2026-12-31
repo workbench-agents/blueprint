@@ -21,6 +21,10 @@ def test_the_schema_holds_the_sections_and_the_marks_with_their_limits(cli):
         assert trace not in told
 
 
+def test_the_schema_reply_says_that_both_lists_are_sent(cli):
+    assert "replaces the whole file, so send both lists" in cli("outline", "schema")[1]["detail"]
+
+
 @pytest.mark.parametrize(
     ("outline", "named"),
     [
@@ -71,3 +75,8 @@ def test_a_text_a_little_over_its_limit_is_accepted_and_trimmed(repo, auth, cli)
     )
     assert code == 0, reply
     assert reply["outline"]["declared_sections"][0]["description"] == long
+
+
+def test_the_reason_of_a_mark_a_little_over_its_limit_is_accepted_too(auth, cli):
+    code, reply = revised(cli, {"not_applicable": [NO_DATA | {"reason": "x" * 330}]})
+    assert code == 0, reply

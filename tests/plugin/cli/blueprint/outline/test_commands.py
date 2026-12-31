@@ -112,6 +112,15 @@ def test_a_declared_section_that_has_units_cannot_be_left_out(repo, auth, cli):
     assert code == 0, reply
 
 
+def test_a_unit_holds_its_declared_section_whichever_of_them_it_is(auth, cli):
+    other = RETRIES | {"section": "timeouts", "description": "How long a call may take."}
+    cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES, other]})
+    placed(cli, "one", topic="interface", section="timeouts")
+    code, reply = cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
+    assert (code, reply["error"]) == (1, "conflict")
+    assert "interface / timeouts is left out, but units D001 sit in it" in reply["message"]
+
+
 def test_each_mark_and_each_unit_is_looked_at_for_a_conflict(auth, cli):
     cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
     placed(cli, "one", topic="scope")
