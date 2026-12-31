@@ -10,9 +10,9 @@
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "lines": 10,
+      "lines": 14,
       "name": "a folder it cannot enter: It is silent when there is no such folder or no answer",
-      "fingerprint": "3ce4-bd345134ecdcee68"
+      "fingerprint": "b3f0-401dd54d888ceaf6"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
@@ -46,9 +46,9 @@
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
-      "lines": 15,
+      "lines": 18,
       "name": "the folder found: it tells Claude the folder: git -C's or a leading cd's, else the session's",
-      "fingerprint": "9c95-64fee0b966461978"
+      "fingerprint": "9c95-7096ea3959f7f52d"
     },
     {
       "file": "plugin/hooks/stale-warning.sh",
@@ -132,6 +132,12 @@
     },
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
+      "lines": 4,
+      "name": "test_a_git_c_with_the_name_of_the_folder_it_is_in_is_not_taken_as_followed: It is silent when there is no such folder or no answer",
+      "fingerprint": "4442-c620138ae41ec4f4"
+    },
+    {
+      "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 5,
       "name": "test_a_path_with_quotes_backslashes_and_tabs_is_named_as_it_is: it tells Claude the folder: git -C's or a leading cd's, else the session's",
       "fingerprint": "573c-78f957d743fc81d1"
@@ -151,7 +157,7 @@
     {
       "file": "tests/plugin/hooks/test_stale_warning.py",
       "lines": 24,
-      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: after the agent's git commit or push, also with -C, -c or --name options between, other forms may go unseen; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it tells Claude the folder: git -C's or a leading cd's, else the session's; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a hook runs links check and tells Claude its stale units, 20 at most by name; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: Claude is told which units are stale: a note, no more",
+      "name": "test_after_a_commit_or_a_push_claude_is_told_the_stale_units: it tells Claude the folder: git -C's or a leading cd's, else the session's; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: after the agent's git commit or push, also with -C, -c or --name options between, other forms may go unseen; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: a hook runs links check and tells Claude its stale units, 20 at most by name; test_after_a_commit_or_a_push_claude_is_told_the_stale_units: Claude is told which units are stale: a note, no more",
       "fingerprint": "af34-a0911c0e6819455a"
     },
     {

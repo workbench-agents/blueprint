@@ -21,17 +21,20 @@ git=$(printf '%s\n' "$command" |
 
 # The folder the command worked in: the one it began by entering, else the session's, and from there the one each git -C
 # names in turn. A worktree is often reached that way, and its units are the ones that count. Claude Code may have
-# followed the cd already; a folder that cannot be entered otherwise, such as one named by a variable, is not guessed
-# at, unless a full path comes after it.
+# followed the cd already, never a -C; a folder that cannot be entered otherwise, such as one named by a variable, is
+# not guessed at, unless a full path comes after it.
 lost=
+session=$(pwd 2>/dev/null)/
 while IFS= read -r there; do
+  # The first line is the cd's, empty when there is none: only it is held against the session's folder.
+  followed=$session session=
   there=$(printf '%s\n' "$there" | sed -E "s/^(['\"])(.*)['\"]\$/\2/")
   case $there in "~/"*) there=$HOME/${there#"~/"} ;; esac
   [ -n "$there" ] || continue
   if CDPATH= cd -- "$there" >/dev/null 2>&1; then
     case $there in /*) lost= ;; esac
   else
-    case $(pwd 2>/dev/null)/ in */"${there%/}"/) ;; *) lost=yes ;; esac
+    case $followed in */"${there%/}"/) ;; *) lost=yes ;; esac
   fi
 done <<EOF
 $(printf '%s\n' "$command" | sed -nE "s/^ *cd +$folder.*/\1/p" | head -n 1)

@@ -193,6 +193,12 @@ def test_a_followed_cd_is_known_by_its_name_with_a_slash_at_the_end_too(hook, re
     assert f"stale units in {repo}: " in (note(hook, repo / "blueprint", "cd blueprint/ && git push") or "")
 
 
+@pytest.mark.parametrize("command", ["git -C 'a repo' push", "cd 'a repo' && git -C 'a repo' push"])
+def test_a_git_c_with_the_name_of_the_folder_it_is_in_is_not_taken_as_followed(hook, repo, tmp_path, command):
+    assert note(hook, repo, command) is None
+    assert not (tmp_path / "ran").exists()
+
+
 def test_cdpath_puts_nothing_before_the_note(hook, repo):
     env = {"PATH": SYSTEM_PATH, "CDPATH": str(repo)}
     told = note(hook, repo, "cd blueprint && git push", env)
