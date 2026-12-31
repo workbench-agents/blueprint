@@ -16,6 +16,12 @@
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 5,
+      "name": "lines_in: Every place counts: several in one file, and those of the units of every record",
+      "fingerprint": "8a8d-52cac200f9a582a6"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 8,
       "name": "measure: coverage show returns the share of the lines that units are linked to",
       "fingerprint": "26c9-835f95607f307d3e"
@@ -28,12 +34,30 @@
     },
     {
       "file": "plugin/cli/blueprint/coverage/measure.py",
+      "lines": 7,
+      "name": "read, the lines of every unit in step: Every place counts: several in one file, and those of the units of every record",
+      "fingerprint": "0a20-1e7fd10fddec6a59"
+    },
+    {
+      "file": "plugin/cli/blueprint/coverage/measure.py",
       "lines": 3,
       "name": "share: coverage show returns the share of the lines that units are linked to",
       "fingerprint": "797c-ddfbb33686ed1dc9"
+    },
+    {
+      "file": "plugin/cli/blueprint/links/report.py",
+      "lines": 1,
+      "name": "report_of, the links of every record: Every place counts: several in one file, and those of the units of every record",
+      "fingerprint": "5df3-5df3513c81337475"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 8,
+      "name": "test_the_units_of_every_record_are_counted_each_one: Every place counts: several in one file, and those of the units of every record",
+      "fingerprint": "2bf8-b59676d402bf50e7"
+    },
     {
       "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
       "lines": 13,
@@ -45,6 +69,12 @@
       "lines": 17,
       "name": "test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: coverage show returns the share of the lines that units are linked to; test_code_is_covered_by_anchors_and_tests_by_proofs_in_all_and_by_file: In all and by file",
       "fingerprint": "bd04-b367d4cd5622b7a0"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/coverage/test_commands.py",
+      "lines": 3,
+      "name": "test_each_place_in_a_file_covers_its_lines: Every place counts: several in one file, and those of the units of every record",
+      "fingerprint": "3b6b-c2318b244da52266"
     }
   ],
   "references": {}

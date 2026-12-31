@@ -2,6 +2,6 @@
   "id": "D007",
   "title": "The write checks that of names another unit and closes no loop",
   "statement": "Creating or revising a unit is refused when the record has no unit that its `of` names, or when that is the unit itself or one that belongs to it, directly or through others.",
-  "why": "A mistyped `of` is then refused by the call that made it, and not found later, away from its cause.",
+  "why": "A mistyped `of` is then refused by the call that made it, and not found later, away from its cause. A damaged unit may be named, and what it belongs to is not read ([[fault:D008]]).",
   "topic": "interface"
 }

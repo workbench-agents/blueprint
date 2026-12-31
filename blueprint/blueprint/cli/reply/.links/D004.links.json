@@ -150,6 +150,12 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
+      "lines": 11,
+      "name": "test_no_refusal_anywhere_has_a_hint_that_is_empty_or_only_repeats_its_message: each hint says what can be done instead",
+      "fingerprint": "b720-302a3fcf3c415a8c"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
       "lines": 7,
       "name": "test_status_is_the_first_name_of_every_reply: failed is the reply to a command that did not do what was asked",
       "fingerprint": "e4db-63223045788da4c2"
@@ -163,11 +169,5 @@
   ],
   "references": {
     "badge-setup:D004": "aaf31e17e8c7fa5b"
-  },
-  "unproven": [
-    {
-      "claim": "Each hint says what can be done instead",
-      "note": "The hints of the launcher without uv, a crash, an unknown command and the arguments are caught. No test reads those of many other refusals: with the hint replaced by a repeat of the message all stay green in record/removal.py:32 (top record), links/history.py:55 (no such commit), sync/commands.py:128 (--approved), verify/commands.py:87 and 130, links/batch.py:61. Tests of some others are not linked, as in badge/test_commands.py and unit/test_link.py."
-    }
-  ]
+  }
 }

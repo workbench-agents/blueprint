@@ -28,6 +28,12 @@ def test_a_file_that_is_no_part_of_the_record_is_a_structure_issue(repo, auth, c
     assert "move it out of blueprint/ or remove it" in found[1]["fix"]
 
 
+def test_what_a_merge_tool_leaves_beside_a_unit_file_is_a_structure_issue(repo, auth, cli):
+    add_unit(repo, "D001")
+    (repo / "blueprint" / "auth" / "D001.json.orig").write_text("{}")
+    assert list(structure(issues(cli))) == ["D001.json.orig"]
+
+
 def test_a_name_that_starts_with_a_dot_is_skipped(repo, auth, cli):
     # What the operating system leaves, and the temporary file of a write that is under way.
     folder = repo / "blueprint" / "auth"

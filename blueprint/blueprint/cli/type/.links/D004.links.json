@@ -53,6 +53,12 @@
       "fingerprint": "ddf8-3a19b3690b71b091"
     },
     {
+      "file": "tests/plugin/cli/blueprint/outline/test_store.py",
+      "lines": 7,
+      "name": "test_an_outline_file_that_does_not_fit_the_model_is_faulty: a record may declare further sections under a topic, each with a name and a description",
+      "fingerprint": "877b-981c7e788829cf84"
+    },
+    {
       "file": "tests/plugin/cli/blueprint/record/test_coverage.py",
       "lines": 6,
       "name": "test_a_declared_section_is_in_the_outline_and_never_missing: a record may declare further sections under a topic, each with a name and a description",
@@ -63,6 +69,12 @@
       "lines": 5,
       "name": "test_a_section_two_types_require_is_one_place: a section two types require is one section, by name",
       "fingerprint": "a5c8-e19aaef3051a80b5"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_validation.py",
+      "lines": 9,
+      "name": "test_a_faulty_outline_is_an_issue_and_hides_places_and_coverage: a record may declare further sections under a topic, each with a name and a description",
+      "fingerprint": "5f27-f331f1d3abe88101"
     },
     {
       "file": "tests/plugin/cli/blueprint/topics/test_model.py",
