@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "f8af9b1b7126315a",
   "anchors": [
     {
@@ -31,6 +31,12 @@
       "lines": 1,
       "name": "planned is every planned unit",
       "fingerprint": "5685-5685f9bbd4212f86"
+    },
+    {
+      "file": "plugin/cli/blueprint/record/state.py",
+      "lines": 3,
+      "name": "components: records holds each record's state and its units' states",
+      "fingerprint": "d23a-7eae75183ba06f7e"
     },
     {
       "file": "plugin/cli/blueprint/record/state.py",
@@ -99,6 +105,18 @@
       "lines": 3,
       "name": "test_a_component_counts_its_decisions_and_constraints_and_no_rejected_approach: planned is every planned unit",
       "fingerprint": "0e5c-bb91ed21ecdabc86"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 7,
+      "name": "test_a_system_counts_the_components_beneath_it_at_any_depth_and_none_of_its_systems_units: records holds each record's state and its units' states",
+      "fingerprint": "017a-b189d4b6e81bcddb"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_state.py",
+      "lines": 9,
+      "name": "test_a_verified_component_beside_an_empty_one_leaves_its_system_partly_built: records holds each record's state and its units' states",
+      "fingerprint": "8793-cc1112098af43efb"
     },
     {
       "file": "tests/plugin/cli/blueprint/record/test_state.py",

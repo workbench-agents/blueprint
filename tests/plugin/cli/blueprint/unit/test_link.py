@@ -65,6 +65,16 @@ def test_link_marks_the_unit_implemented_with_its_wording_fingerprints_and_cited
     assert [issue for issue in validated["issues"] if issue["kind"] == "links"] == []
 
 
+def test_each_of_several_proofs_is_kept_with_its_lines_and_fingerprint(code, cli):
+    first, last = TEST.splitlines(keepends=True)
+    file = "tests/test_login.py"
+    proofs = [{"file": file, "start": 1, "end": 2}, {"file": file, "start": 2, "end": 2}]
+    code_, reply = cli("unit", "link", "auth", "--unit", "D001", stdin=ANCHORED | {"proofs": proofs})
+    assert code_ == 0, reply
+    kept = [(proof["file"], proof["lines"], proof["fingerprint"]) for proof in linked(code, "D001")["proofs"]]
+    assert sorted(kept) == [(file, 1, code_fingerprint(last)), (file, 2, code_fingerprint(first + last))]
+
+
 def three_folder(repo: Path) -> Path:
     return repo / "blueprint" / "auth"
 

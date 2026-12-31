@@ -30,6 +30,12 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
+      "lines": 6,
+      "name": "test_a_repeated_setup_leaves_the_file_untouched: a file with that line is put as this release writes it, and not written when it is so",
+      "fingerprint": "5df9-9dfd3c85edacf0e9"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/badge/test_commands.py",
       "lines": 8,
       "name": "test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back: a file with that line is put as this release writes it, and not written when it is so",
       "fingerprint": "e15c-e7e4a91ff314831c"
@@ -59,11 +65,5 @@
       "fingerprint": "f8dd-81a8f54587b1fb26"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "When the file is so already, setup writes nothing",
-      "note": "badge/commands.py line 109: `if not own:` for `if written:` writes the same file again on every call, and `written` stays false. test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back looks at the reply's `written` alone; it would need the file's st_mtime_ns too, as test_link.py lines 75-78 do for `unit link`. No other test runs setup twice and looks at the file."
-    }
-  ]
+  "references": {}
 }

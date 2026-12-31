@@ -1,6 +1,6 @@
 import pytest
 
-from blueprint.links.impact import impact
+from blueprint.links.impact import HighImpact, impact
 from blueprint.links.stale import Reason
 
 
@@ -20,3 +20,8 @@ from blueprint.links.stale import Reason
 )
 def test_the_impact_is_high_for_each_reason_of_the_closed_list(name, reasons, cited, owners, because):
     assert [why.value for why in impact(name, reasons, cited, owners)] == because
+
+
+def test_every_reason_that_makes_the_impact_high_is_given():
+    unit, reasons = "auth:C001", [Reason.ANCHOR_LOST, Reason.PROOF_LOST, Reason.PROOF_CHANGED]
+    assert impact(unit, reasons, (unit,), (unit,)) == list(HighImpact)

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "4db76deb3bf60ddd",
   "anchors": [
     {
@@ -30,27 +30,33 @@
   "proofs": [
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 27,
-      "name": "refuses a proof that ends where the next line that is not empty stands deeper than its first one, and names that line; an anchor may be a part",
-      "fingerprint": "af34-f56eeeb413833156"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
-      "lines": 17,
-      "name": "refuses a proof that starts below a decorator, a line that begins with @, right above it, and names the line to start at; an anchor may be a part",
-      "fingerprint": "af34-4061f46a78089535"
-    },
-    {
-      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 9,
       "name": "test_a_decorator_over_several_lines_is_seen_however_it_ends_and_from_an_empty_line_below_it: refuses a proof that starts below a decorator, a line that begins with @, right above it, and names the line to start at",
       "fingerprint": "a266-896d123692e81898"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 27,
+      "name": "test_a_proof_that_ends_before_its_test_is_refused_with_a_line_it_leaves_out: refuses a proof that ends where the next line that is not empty stands deeper than its first one, and names that line; test_a_proof_that_ends_before_its_test_is_refused_with_a_line_it_leaves_out: an anchor may be a part",
+      "fingerprint": "af34-f56eeeb413833156"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
       "lines": 6,
       "name": "test_a_proof_that_ends_halfway_through_the_body_before_an_empty_line_is_refused: refuses a proof that ends where the next line that is not empty stands deeper than its first one, and names that line",
       "fingerprint": "04ce-5060c14f3571ac14"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 17,
+      "name": "test_a_proof_that_leaves_out_its_decorators_is_refused_with_the_line_it_starts_at: refuses a proof that starts below a decorator, a line that begins with @, right above it, and names the line to start at; test_a_proof_that_leaves_out_its_decorators_is_refused_with_the_line_it_starts_at: an anchor may be a part",
+      "fingerprint": "af34-4061f46a78089535"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/unit/test_link.py",
+      "lines": 7,
+      "name": "test_every_place_at_fault_is_named_also_after_a_good_one: refuses a proof that ends where the next line that is not empty stands deeper than its first one, and names that line",
+      "fingerprint": "b80d-e4b118ea1a04009f"
     }
   ],
   "references": {}

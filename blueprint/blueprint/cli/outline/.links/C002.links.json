@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "be6ff23d5e60610e",
   "anchors": [
     {
@@ -87,6 +87,12 @@
       "lines": 45,
       "name": "test_the_gaps_come_first_then_the_units_by_topic_and_section_and_those_with_no_topic_last: the hint lists the places allowed",
       "fingerprint": "99c7-f2be2cbcd3b3c37a"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/topics/test_model.py",
+      "lines": 4,
+      "name": "test_a_command_beside_a_skill_lists_the_interface_sections_in_one_order: a unit names only a topic the record's types require; test_a_command_beside_a_skill_lists_the_interface_sections_in_one_order: only a section the types require or the record declares",
+      "fingerprint": "10f9-28384914164c7e87"
     },
     {
       "file": "tests/plugin/cli/blueprint/unit/test_create.py",

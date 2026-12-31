@@ -132,6 +132,14 @@ def test_each_mark_and_each_unit_is_looked_at_for_a_conflict(auth, cli):
     assert "declared_sections: interface / retries is left out, but units D002 sit in it" in reply["message"]
 
 
+def test_a_mark_on_units_is_a_conflict_also_when_a_mark_on_none_follows(auth, cli):
+    placed(cli, "one", topic="data")
+    marks = [NO_DATA, {"topic": "scope", "reason": "Nothing sits around it."}]
+    code, reply = cli("outline", "revise", "auth", stdin={"not_applicable": marks})
+    assert (code, reply["error"]) == (1, "conflict")
+    assert "not_applicable.0: data has units D001" in reply["message"]
+
+
 def test_a_damaged_outline_is_replaced_whatever_sits_in_it_and_validate_reports_what_lost_its_place(repo, auth, cli):
     cli("outline", "revise", "auth", stdin={"declared_sections": [RETRIES]})
     placed(cli, "one", topic="interface", section="retries")

@@ -253,6 +253,14 @@ def test_a_repeated_setup_writes_nothing_and_a_changed_workflow_is_put_back(host
     assert path.read_text() == text
 
 
+def test_a_repeated_setup_leaves_the_file_untouched(hosted, cli):
+    setup(cli)
+    path = hosted / WORKFLOW
+    before = path.stat().st_mtime_ns
+    setup(cli)
+    assert path.stat().st_mtime_ns == before
+
+
 def test_a_workflow_with_the_mark_is_not_told_as_the_repositorys_own(hosted, cli):
     setup(cli)
     assert setup(cli)["own"] is False
