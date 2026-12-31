@@ -11,7 +11,7 @@
     {
       "file": ".github/workflows/records.yml",
       "lines": 6,
-      "name": "the loop: it fails and prints the issues of each invalid record, with their fix; the loop: A record the CLI refuses, as a folder whose name is no short name, is printed with that refusal, and the others still are",
+      "name": "the loop: it fails and prints what it got when there is no reply it can read; the loop: it fails and prints the issues of each invalid record, with their fix; the loop: A record the CLI refuses, as a folder whose name is no short name, is printed with that refusal, and the others still are",
       "fingerprint": "5bba-a55d96aa7907aa1b"
     }
   ],
@@ -45,15 +45,15 @@
       "lines": 17,
       "name": "test_the_issues_of_every_invalid_record_are_printed_each_with_its_fix: it fails and prints the issues of each invalid record, with their fix",
       "fingerprint": "1afa-325dd77356461ff5"
+    },
+    {
+      "file": "tests/github/workflows/test_records.py",
+      "lines": 10,
+      "name": "test_what_the_cli_said_of_a_record_is_printed_when_it_is_no_json_and_the_others_still_are: it fails and prints what it got when there is no reply it can read",
+      "fingerprint": "3aa2-32577fa2f9a2e70c"
     }
   ],
   "references": {
     "record-validate:D017": "b1d82d321cd182c0"
-  },
-  "unproven": [
-    {
-      "claim": "When the call for one record gives no reply it can read, it prints what it got",
-      "note": "records.yml:43: drop `|| echo \"$detail\"` and what the CLI said for that record is not printed, and the step stops before the next record. P3 answers no JSON to the first call too, so it never enters the loop; in P1, P2 and P4 every reply for one record is JSON. No other test runs this step. Missing: a launcher that answers the whole check with an invalid record, and no JSON for that record."
-    }
-  ]
+  }
 }

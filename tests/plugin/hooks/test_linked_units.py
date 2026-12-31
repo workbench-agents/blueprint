@@ -221,6 +221,10 @@ def test_an_id_that_could_name_another_file_is_not_used(hook, repo, tmp_path, fi
     assert note(hook, tmp_path, repo / "src" / "login.py", **fields) is None
 
 
+def test_a_tool_call_that_names_no_file_is_let_through(hook, repo, tmp_path):
+    assert not run(hook, tmp_path, "PreToolUse", tool_input={})
+
+
 def test_many_units_stay_within_what_claude_code_passes_on_and_keep_their_titles(hook, repo, tmp_path):
     many = [{"unit": f"auth:D{n:03}", "title": f"Title {n}", "statement": "x" * 300} for n in range(1, 41)]
     answer(tmp_path, many)

@@ -31,14 +31,56 @@
       "lines": 15,
       "name": "to_json: it says whether it was done, what it gave or why not, and what can be run next",
       "fingerprint": "c267-130377d729fa7f42"
+    },
+    {
+      "file": "plugin/lib/common.sh",
+      "lines": 1,
+      "name": "json, the text in the launcher's reply: every call is answered with one JSON object",
+      "fingerprint": "4edf-4edf7626c67e234c"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 10,
+      "name": "test_a_byte_in_a_path_that_is_not_utf_8_keeps_the_refusal_json: every call is answered with one JSON object",
+      "fingerprint": "0b85-a9eb525b359efb63"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_control_character_in_a_path_keeps_the_refusal_json: every call is answered with one JSON object",
+      "fingerprint": "c9c9-19f199e54d897512"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_pin_file_that_names_no_release_is_an_environment_error: every call is answered with one JSON object",
+      "fingerprint": "cf58-1882b470b564b63a"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 7,
       "name": "test_a_pin_to_another_release_runs_that_release: every call is answered with one JSON object",
       "fingerprint": "abe0-7f8b99e6fe9c97f9"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 7,
+      "name": "test_a_tab_in_a_path_keeps_the_refusal_json: every call is answered with one JSON object",
+      "fingerprint": "84c6-08192d8343c8997f"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 5,
+      "name": "test_an_argument_with_spaces_and_a_backslash_reaches_a_pinned_release_and_comes_back_as_it_is: every call is answered with one JSON object",
+      "fingerprint": "f4db-8ceecd712e803cd3"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 3,
+      "name": "test_an_argument_with_spaces_and_a_backslash_reaches_the_command_and_comes_back_as_it_is: every call is answered with one JSON object",
+      "fingerprint": "9dcd-8e3840daad45d2a3"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
@@ -63,6 +105,12 @@
       "lines": 7,
       "name": "test_help_and_no_command_list_every_command: it says whether it was done, what it gave or why not, and what can be run next",
       "fingerprint": "e0e7-1786e29ccde5cbb6"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/shared/test_reply.py",
+      "lines": 13,
+      "name": "test_a_reply_that_would_not_be_strict_json_is_an_internal_error: every call is answered with one JSON object",
+      "fingerprint": "7a14-b4b3409a533dcecd"
     },
     {
       "file": "tests/plugin/cli/blueprint/shared/test_reply.py",

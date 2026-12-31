@@ -42,9 +42,9 @@
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
-      "lines": 11,
+      "lines": 20,
       "name": "test_a_later_crash_leaves_the_report_of_an_earlier_one: one file for each crash, which only the user can read",
-      "fingerprint": "5007-f928de214647f30e"
+      "fingerprint": "af34-85bc1cbef5d44c97"
     },
     {
       "file": "tests/plugin/cli/blueprint/cli/test_crash.py",
@@ -53,11 +53,5 @@
       "fingerprint": "e165-005ee7c05cfebd84"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "A crash of the same process number in a later minute, hour or day has a file of its own too",
-      "note": "crash.py:68: leave `%M`, `%H` or the date out of the name, and a crash at the same second of a later minute, hour or day by the same process number, as in a container, overwrites the first report. Both cases of P3 keep 2026-01-01 12:00, so two files are still there; no other test looks at the file's name. Missing: cases of P3 with another minute, hour, day, month and year."
-    }
-  ]
+  "references": {}
 }
