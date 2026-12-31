@@ -53,5 +53,11 @@
       "fingerprint": "e165-005ee7c05cfebd84"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Each crash writes one text file, a file of its own",
+      "note": "The name is `{now:%Y%m%dT%H%M%S}-{pid}.txt`. P3 goes through the second, minute, hour, day and process number, not the month or the year: with %m or %Y dropped, a crash of the same process number a month or a year later to the second overwrites the earlier report and every test stays green. Two more cases in P3 (2026-02-01 and 2027-01-01, at 12:00:00) prove it. Rare in use."
+    }
+  ]
 }

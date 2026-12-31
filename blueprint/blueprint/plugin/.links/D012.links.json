@@ -194,5 +194,11 @@
   "references": {
     "lifecycle:D010": "22026b3524a0ccc8",
     "plugin:D005": "652d64e8649915eb"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "It finds the command also in an event with no space after a colon, as Claude Code's JSON has none",
+      "note": "stale-warning.sh:13 reads '\"command\": *\"'. With the * lost (': \"') a compact event, as JSON.stringify writes it, matches nothing: the hook is silent after every real commit. Every test sends json.dumps text, or in test_hooks.py a literal, with a space after the colon, so all stay green. One event sent with separators=(',', ':') would prove it; no test under tests/plugin/hooks sends one."
+    }
+  ]
 }
