@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "6a77daa1bcedab5e",
   "anchors": [
     {
@@ -18,7 +18,7 @@
       "file": "plugin/cli/blueprint/record/commands.py",
       "lines": 5,
       "name": "show: --unit: only a damaged record.json or file of a unit asked for stops it; show: --unit: with --unit, only record.json and the files of the units asked for are read; show: --unit: their links files are read only for --links; show: --unit: no outline, missing places or misplaced units are returned",
-      "fingerprint": "1569-0b21a996228dda74"
+      "fingerprint": "1569-42459c6ce8479f68"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",

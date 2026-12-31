@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "4570cc8639e18296",
   "anchors": [
     {
@@ -12,7 +12,7 @@
       "file": "plugin/cli/blueprint/record/text.py",
       "lines": 2,
       "name": "outline_blocks, no topic: it is shown apart from the outline",
-      "fingerprint": "0fdb-796bc85ec2b807ec"
+      "fingerprint": "0fdb-a33e4c099b2c45ef"
     },
     {
       "file": "plugin/cli/blueprint/unit/model.py",

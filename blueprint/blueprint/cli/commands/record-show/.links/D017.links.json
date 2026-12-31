@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "cf509cf07ed9620a",
   "anchors": [
     {
@@ -10,15 +10,15 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 7,
+      "lines": 8,
       "name": "SHOW: what a unit cites and where its code is are asked of it too",
-      "fingerprint": "605f-4f90322664cef254"
+      "fingerprint": "605f-40fb182b31975f30"
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 45,
+      "lines": 52,
       "name": "show: it returns a record or some of its units",
-      "fingerprint": "6aca-7a4c5d555609aa5a"
+      "fingerprint": "6aca-b55c54a4b41c3ed5"
     }
   ],
   "proofs": [

@@ -1,11 +1,11 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "5e6b45636c8be3d0",
   "anchors": [
     {
       "file": "plugin/cli/blueprint/badge/commands.py",
       "lines": 16,
-      "name": "badge COMMANDS: A command writes the repository's pin or badges' workflow; badge COMMANDS: A command reports where the units stand",
+      "name": "badge COMMANDS: A command reports where the units stand; badge COMMANDS: A command writes the repository's pin or badges' workflow",
       "fingerprint": "977a-328143635d083c83"
     },
     {
@@ -34,9 +34,9 @@
     },
     {
       "file": "plugin/cli/blueprint/record/commands.py",
-      "lines": 33,
+      "lines": 34,
       "name": "record COMMANDS: A command reports what can be done or sent, and how; record COMMANDS: A command reads or writes a record",
-      "fingerprint": "977a-eb3ad804657fc520"
+      "fingerprint": "977a-482fc67d1e8103bd"
     },
     {
       "file": "plugin/cli/blueprint/repo/commands.py",

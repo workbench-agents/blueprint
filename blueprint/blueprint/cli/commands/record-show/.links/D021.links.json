@@ -1,0 +1,27 @@
+{
+  "state": "implemented",
+  "wording": "db6b9c20ee09d89b",
+  "anchors": [
+    {
+      "file": "plugin/cli/blueprint/record/commands.py",
+      "lines": 5,
+      "name": "show: the titles in place of the units: titles maps each unit's number to its title, and takes the place of units",
+      "fingerprint": "0606-31acfbe962383a8e"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 15,
+      "name": "test_titles_gives_the_outline_with_numbers_and_titles_and_nothing_else_of_the_units: titles maps each unit's number to its title, and takes the place of units",
+      "fingerprint": "70b5-096d6da16ed0a9ce"
+    },
+    {
+      "file": "tests/plugin/cli/blueprint/record/test_commands.py",
+      "lines": 9,
+      "name": "test_titles_of_the_units_asked_for_are_given_with_the_other_flags: titles maps each unit's number to its title, and takes the place of units",
+      "fingerprint": "5183-dac8859ea5f41ac9"
+    }
+  ],
+  "references": {}
+}
