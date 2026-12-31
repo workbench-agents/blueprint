@@ -326,6 +326,15 @@ def test_what_git_is_set_to_print_changes_no_gap(linked, cli):
     assert gaps(cli, "--since", start) == {"src/login.py": [(1, 1), (9, 9)]}
 
 
+@pytest.mark.parametrize("attribute", ["-diff", "binary", "diff=shorter"])
+def test_what_gitattributes_says_of_the_diff_of_a_file_changes_no_gap(linked, cli, attribute):
+    (linked / ".gitattributes").write_text(f"*.py {attribute}\n")
+    git(linked, "config", "diff.shorter.textconv", "tail -n +3")
+    start = commit(linked, "start")
+    edit(linked, "src/login.py", "    return True", "    return False")
+    assert gaps(cli, "--since", start) == {"src/login.py": [(9, 9)]}
+
+
 def test_a_rename_is_seen_and_the_file_after_it_too_when_git_is_set_to_look_for_none(linked, cli):
     start = commit(linked, "start")
     git(linked, "config", "diff.renames", "false")
