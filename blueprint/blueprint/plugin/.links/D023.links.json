@@ -5,7 +5,7 @@
     {
       "file": "plugin/bin/blueprint",
       "lines": 2,
-      "name": "launcher: the CLI's environments and compiled files are kept there",
+      "name": "launcher: the CLI's environments and compiled files are kept there; launcher: nothing is written in a repository; launcher: nothing is written in the plugin's folder",
       "fingerprint": "925b-3425c65a9767069d"
     },
     {
@@ -61,7 +61,7 @@
     {
       "file": "tests/plugin/bin/test_blueprint.py",
       "lines": 7,
-      "name": "test_a_pin_to_another_release_runs_that_release: the commit of a pinned tag is kept there; test_a_pin_to_another_release_runs_that_release: what is deleted is made anew",
+      "name": "test_a_pin_to_another_release_runs_that_release: what is deleted is made anew; test_a_pin_to_another_release_runs_that_release: the commit of a pinned tag is kept there",
       "fingerprint": "abe0-7f8b99e6fe9c97f9"
     },
     {
@@ -81,6 +81,12 @@
       "lines": 10,
       "name": "test_a_relative_cache_home_is_ignored: Blueprint's folder of the user's cache",
       "fingerprint": "5540-24e5500bc430767d"
+    },
+    {
+      "file": "tests/plugin/bin/test_blueprint.py",
+      "lines": 8,
+      "name": "test_a_run_writes_only_the_environment_and_the_compiled_files_and_only_in_the_cache: the CLI's environments and compiled files are kept there; test_a_run_writes_only_the_environment_and_the_compiled_files_and_only_in_the_cache: nothing is written in a repository; test_a_run_writes_only_the_environment_and_the_compiled_files_and_only_in_the_cache: nothing is written in the plugin's folder",
+      "fingerprint": "b377-2bacaee50dc48cf4"
     },
     {
       "file": "tests/plugin/bin/test_blueprint.py",
@@ -119,15 +125,5 @@
       "fingerprint": "af79-037976b42a731f47"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "The CLI's compiled files are in that folder",
-      "note": "No test looks for cache/blueprint/pycache. With PYTHONPYCACHEPREFIX=\"pycache\" at bin/blueprint:101, $cache/ left out, Python writes a folder pycache in the folder the command runs in, so in the user's repository, and every test stays green: P2 lists the plugin's files alone, and no test lists the folder the launcher ran in. An assert in P2 that cache/blueprint/pycache is there would prove it."
-    },
-    {
-      "claim": "Nothing goes in a repository",
-      "note": "The same break as for the compiled files: PYTHONPYCACHEPREFIX=\"pycache\" at bin/blueprint:101 writes into the repository the command runs in, and no test lists that folder. For the environment, the tag's commit, the newest release and what was shown, P1, P6, P11 and P9 look in the cache itself, so a file put elsewhere is caught."
-    }
-  ]
+  "references": {}
 }

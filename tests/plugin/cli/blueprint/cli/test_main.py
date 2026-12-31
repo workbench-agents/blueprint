@@ -8,7 +8,7 @@ from blueprint.cli.main import main
 from blueprint.shared.args import Usage
 from blueprint.shared.command import Command
 from blueprint.status.release import version
-from tests.plugin.cli.blueprint.support import AUTH, FAILURE_KEYS, register, run
+from tests.plugin.cli.blueprint.support import AUTH, COUNTERS, FAILURE_KEYS, add_unit, edit_record, register, run
 
 
 @pytest.mark.parametrize(
@@ -221,3 +221,13 @@ def test_a_command_given_a_malformed_name_or_number_refuses_it(auth, cli, argv, 
     code, reply = cli(*argv[:2], stdin={"units": [{"unit": argv[2]}]}) if judge else cli(*argv)
     assert (code, reply["error"]) == (1, "invalid_input"), reply
     assert told in reply["message"] + reply["hint"]
+
+
+@pytest.mark.parametrize("command", [("record", "show"), ("unit", "remove"), ("verify", "show")])
+def test_a_command_asked_for_a_unit_that_is_not_there_names_the_ones_that_are(repo, auth, cli, command):
+    add_unit(repo, "D001")
+    edit_record(repo, next_number=COUNTERS | {"D": 2})
+    code, reply = cli(*command, "auth", "--unit", "D007")
+    assert (code, reply["error"]) == (1, "not_found"), reply
+    assert "D007" in reply["message"]
+    assert "D001" in reply["hint"]
